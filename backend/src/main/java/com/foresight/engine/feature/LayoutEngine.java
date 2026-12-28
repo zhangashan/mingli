@@ -57,6 +57,30 @@ final class LayoutEngine {
         String yz = m.eOf(m.zhi[0]), mz = m.eOf(m.zhi[1]);
         f.put("layout.yearHelpsMonth", yz.equals(mz) || BaziTables.generates(yz, mz) || BaziTables.generates(m.eOf(m.gan[0]), m.eOf(m.gan[1])));
         f.put("layout.dayBranchGenerates", BaziTables.generates(m.eOf(m.t.mainStem(m.zhi[2])), m.dmE));
+
+        int pCai = firstGroupPos("财"), pYin = firstGroupPos("印");
+        f.put("layout.caiBeforeYin", pCai >= 0 && pYin >= 0 && pCai < pYin);
+        f.put("layout.yinBeforeCai", pCai >= 0 && pYin >= 0 && pYin < pCai);
+        int pSha = firstGodPos("七煞"), pShi = firstGodPos("食神");
+        f.put("layout.shaBeforeShi", pSha >= 0 && pShi >= 0 && pSha < pShi);
+        f.put("layout.shiBeforeSha", pSha >= 0 && pShi >= 0 && pShi < pSha);
+        int pGuan = firstGodPos("正官"), pShang = firstGodPos("伤官");
+        f.put("layout.guanBeforeShang", pGuan >= 0 && pShang >= 0 && pGuan < pShang);
+        f.put("layout.shangBeforeGuan", pGuan >= 0 && pShang >= 0 && pShang < pGuan);
+    }
+
+    private int firstGroupPos(String g) {
+        List<Integer> s = m.stemsOfGroup(g);
+        if (!s.isEmpty()) return s.get(0);
+        for (int i = 0; i < m.n; i++) if (group(m.zhiGod[i]).equals(g)) return i;
+        return -1;
+    }
+
+    private int firstGodPos(String god) {
+        List<Integer> s = m.stemsOfGod(god);
+        if (!s.isEmpty()) return s.get(0);
+        for (int i = 0; i < m.n; i++) if (m.zhiGod[i].equals(god)) return i;
+        return -1;
     }
 
     /** Stem positions of a god; falls back to main-qi branches when it is not exposed. */
@@ -93,6 +117,19 @@ final class LayoutEngine {
         String halves = early - late >= 2 ? "EARLY" : late - early >= 2 ? "LATE" : "EVEN";
         f.put("layout.lifeHalves", halves);
         f.put("layout.lifeHalvesName", switch (halves) { case "EARLY" -> "前半世"; case "LATE" -> "后半世"; default -> "前后均衡"; });
+
+        int usefulCount = 0;
+        for (ChartModel.God g : m.gods.values()) if (good(g.role) && g.present) usefulCount++;
+        f.put("personality.usefulGodCount", usefulCount);
+
+        boolean hourWeak = false;
+        if (hour) {
+            boolean cp = f.bool("pillars.hourZhi.clashed") || f.bool("pillars.hourZhi.punished");
+            String he = m.eOf(m.t.mainStem(m.zhi[3])), me = m.eOf(m.t.mainStem(m.zhi[1]));
+            boolean monthHelps = me.equals(he) || BaziTables.generates(me, he);
+            hourWeak = cp || (m.sh(he) < 10.0 && !monthHelps);
+        }
+        f.put("pillars.hourZhi.weak", hourWeak);
 
         flow();
         purity();

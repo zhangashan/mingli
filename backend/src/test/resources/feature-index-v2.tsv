@@ -402,3 +402,40 @@ year.zhengTaiSui	bool
 year.generatesLuck	bool
 year.fuYin	bool
 year.fanYin	bool
+dayMasterPolarity	YANG / YIN
+pillars.dayZhi.zhi	十二支
+branches.子.present	bool
+branches.丑.present	bool
+branches.寅.present	bool
+branches.卯.present	bool
+branches.辰.present	bool
+branches.巳.present	bool
+branches.午.present	bool
+branches.未.present	bool
+branches.申.present	bool
+branches.酉.present	bool
+branches.戌.present	bool
+branches.亥.present	bool
+rel.sanHeElements	list
+pattern.monthTransformedToYin	bool
+layout.caiBeforeYin	bool
+layout.yinBeforeCai	bool
+layout.shaBeforeShi	bool
+layout.shiBeforeSha	bool
+layout.guanBeforeShang	bool
+layout.shangBeforeGuan	bool
+rel.stemCombineStatus	NONE / NORMAL / BLOCKED / FAR / JEALOUS
+rel.clashResolvedByCombine	bool
+rel.combineTriggersClash	bool
+rel.birthBranchClashed	bool
+rel.peachBranchClashed	bool
+rel.clashDominance	NONE / STRONG_CLASHES_WEAK / WEAK_CLASHES_STRONG / BALANCED
+rel.tombClashType	NONE / USEFUL_TOMB / HARMFUL_TOMB
+strength.rootedInTomb	bool
+luck.ganRole	role
+luck.completePatternHarmful	bool
+luck.changePatternBeneficial	bool
+luck.revealedRescued	bool
+pattern.outerBrokenStem	bool
+personality.usefulGodCount	int
+pillars.hourZhi.weak	bool

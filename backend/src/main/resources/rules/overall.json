@@ -4192,6 +4192,13 @@
         "lineStart": 2354,
         "lineEnd": 2354,
         "quote": "吾儿又得儿者，必要局中有财，以成生育之意也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十八、附论杂格取运",
+        "lineStart": 2442,
+        "lineEnd": 2442,
+        "quote": "从格忌见比劫，而从儿有食伤引化，不忌比劫，此为不同之点。官煞大忌，印运亦忌。"
       }
     ],
     "status": "reviewed"
@@ -7538,6 +7545,2505 @@
         "lineStart": 151,
         "lineEnd": 151,
         "quote": "柔刚不一也，善为制者，但引其性情而已矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-CAIYIN-XIAN-128",
+    "name": "生克先后：先财后印反成其福",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.caiBeforeYin",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "先财后印晚境顺",
+      "textTemplate": "财星居前而印星殿后，虽前有财破，仍得后印生扶，晚境渐趋安稳。",
+      "plainTextTemplate": "财星排在前面（年月）、印星守在后面（日时），即便早年经历过财印牵扯或起伏，后半程依然能得到印星的托底与滋养，越往后越稳当。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1360,
+        "lineEnd": 1360,
+        "quote": "印格同是贪格坏印，而先后有殊。如甲用子印，己先癸后，即使不富，稍顺晚境"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1361,
+        "lineEnd": 1361,
+        "quote": "故甲用子印，己先癸后，是虽逢财破，仍得印生。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-YINCAI-HOU-129",
+    "name": "生克先后：先印后财晚景折损",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.yinBeforeCai",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "groups.财.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "先印后财须护晚景",
+      "textTemplate": "印星居前而忌财殿后，归宿之地为财所破，早年尚安而中晚年须防折损。",
+      "plainTextTemplate": "印星在前、忌神财星在后（日时），意味着前半程根基和助力尚可，但后半程容易因为财利纠葛或过度求财而损耗原有积蓄，中晚年宜守成稳健。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1360,
+        "lineEnd": 1360,
+        "quote": "若癸先而己在时，晚景亦悴矣。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1361,
+        "lineEnd": 1361,
+        "quote": "若癸先而己在时，是印之结局，为财所破也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-SHASHI-XIAN-130",
+    "name": "生克先后：先煞后食有制",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.shaBeforeShi",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.食神.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 54,
+    "then": {
+      "title": "先煞后食有制",
+      "textTemplate": "七煞居前而食神殿后，先历压力而后得食神制伏，先难后易，仍可成格。",
+      "plainTextTemplate": "七煞排在前面、食神守在后面，代表先遇到压力与考验，随后能够凭智慧和方法把难题化解掌控，属于先难后易、后劲充足的结构。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1367,
+        "lineEnd": 1367,
+        "quote": "七煞同是财食并透，而先后大殊。如己生卯月，癸先辛后，则为财以助用，而后煞用食制，不失大贵。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-SHISHA-HOU-131",
+    "name": "生克先后：先食后财党煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.shiBeforeSha",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.shiBeforeCai",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 54,
+    "then": {
+      "title": "食先财后党煞",
+      "textTemplate": "煞用食制而食神在前、财星殿后，财转食生而党煞，后运易趋萧索。",
+      "plainTextTemplate": "原本靠食神制伏七煞，但食神在前、财星在后，导致后期食神的力量被财星引去生助七煞，原本可控的压力反而反弹，后半程须谨防因贪利而失衡。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1367,
+        "lineEnd": 1367,
+        "quote": "若辛先而癸在时，则煞逢食制，而财转食党煞，非特不贵，后运萧索"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-GUANSHANG-132",
+    "name": "生克先后：先官后伤破格较重",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.guanBeforeShang",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.caiBetweenShangGuan",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 54,
+    "then": {
+      "title": "先官后伤防折损",
+      "textTemplate": "正官居前而伤官殿后，又无财星居中通关，先成后破，结局易损。",
+      "plainTextTemplate": "正官在前、伤官在后，中间又没有财星化解，意味着前期建立起来的规则、名声或职位，后期容易因情绪冲动或锋芒太露而受损，宜多修收敛之功。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1315,
+        "lineEnd": 1315,
+        "quote": "若戊先而丁后时，则为官遇财生，而后因伤破，即使上运稍顺，终无结局"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-SHANGGUAN-133",
+    "name": "生克先后：先伤后官得财通关",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.shangBeforeGuan",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.caiBetweenShangGuan",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 56,
+    "then": {
+      "title": "先伤后官得财解",
+      "textTemplate": "伤官居前而官星在后，中得财星间隔通关，伤生财而财生官，后运有结局。",
+      "plainTextTemplate": "伤官在前、正官在后，且中间有财星居中转化，形成“伤官生财、财生正官”的顺畅链条，才华能够顺利转化为成果与口碑，后程稳健有收成。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 1,
+      "tags": [
+        "先后",
+        "位置"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1315,
+        "lineEnd": 1315,
+        "quote": "假如甲用酉官，丁先戊后，后则以财为解伤，即不能贵，后运必有结局。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1406,
+        "lineEnd": 1406,
+        "quote": "中得辛金财星间隔，则伤生财，财生官，富中取贵。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-05-GEWEI-134",
+    "name": "合而不合：隔位遥合力量减半",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "rel.stemCombineStatus",
+      "op": "eq",
+      "value": "FAR"
+    },
+    "overrides": [],
+    "priority": 44,
+    "then": {
+      "title": "天干隔位遥合",
+      "textTemplate": "年时天干遥相作合，隔位太远而为半合，合而不全，其效用仅存十之二三。",
+      "plainTextTemplate": "年干与时干虽然存在五合关系，但中间相隔月日两柱，距离太远，只能算“遥合”或“半合”，有相合之意而实际牵制力大幅减弱。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "干支关系",
+        "天干五合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 325,
+        "lineEnd": 325,
+        "quote": "又有隔位太远，如甲在年干，己在时上，心虽相契，地则相远，如人天南地北，不能相合一般。然于有所制而不敢合者，亦稍有差，合而不能合也，半合也，其为祸福得十之二三而已。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-05-JIANGESHE-135",
+    "name": "合而不合：中隔克神不敢合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.stemCombineStatus",
+      "op": "eq",
+      "value": "BLOCKED"
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "中隔克神不敢合",
+      "textTemplate": "天干相合而中间隔以克制之神，制于势而不敢相合，有合之名而无合之实。",
+      "plainTextTemplate": "天干虽然有五合之象，但中间隔着克制它们的力量，好比两人想牵手却被人挡在中间，因此“合而不敢合”，名义上有合而实际上不发生合化或羁绊。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "干支关系",
+        "天干五合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 314,
+        "lineEnd": 314,
+        "quote": "譬如甲与己合，而甲己中间，以庚间隔之，则甲岂能越克我之庚而合己？此制于势然也，合而不敢合也，有若无也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-05-ZHENGHE-136",
+    "name": "合而不合：争合妒合用神不专",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.stemCombineStatus",
+      "op": "eq",
+      "value": "JEALOUS"
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "争合妒合情不专",
+      "textTemplate": "两干紧贴争合一干，虽终有合意，然用神之情不专，格局清纯度略减。",
+      "plainTextTemplate": "天干出现“二合一”紧贴争合的情况，虽然仍有相合的趋势，但力量容易分散、不够专一，在合作关系或格局聚焦度上宜明确主次。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "干支关系",
+        "天干五合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 378,
+        "lineEnd": 378,
+        "quote": "一丙合两辛，官星虽不合去，而用神之情不专矣。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 395,
+        "lineEnd": 395,
+        "quote": "然到底终有合意，但情不专耳。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-17-MUKU-XI-137",
+    "name": "墓库刑冲：喜用库同气冲动少妨碍",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.zaqi",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.tombClashType",
+      "op": "eq",
+      "value": "USEFUL_TOMB"
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "墓库同气冲动",
+      "textTemplate": "四墓库逢冲而库藏为喜用、不伤提纲，土自同气冲动而非相仇冲克，关碍较少。",
+      "plainTextTemplate": "辰戌或丑未四库相冲，但库中所藏为喜用之神且未伤及月令核心，属于同类五行互相激荡，妨碍较少，仍以天干透出清用为重（并非坊间所谓逢冲必暴发）。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "墓库",
+        "干支关系"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十七、论墓库刑冲之说",
+        "lineStart": 1295,
+        "lineEnd": 1295,
+        "quote": "却不知子午卯酉之类，二者相仇，乃冲克之冲，而四墓土自为冲，乃冲动之冲，非冲克之冲也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十七、论墓库刑冲之说",
+        "lineStart": 1291,
+        "lineEnd": 1291,
+        "quote": "然终以戊己干头为清用，干既透，即不冲而亦得也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-17-MUKU-JI-138",
+    "name": "墓库刑冲：冲伤库中喜用根气",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.zaqi",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.tombClashType",
+      "op": "eq",
+      "value": "HARMFUL_TOMB"
+    },
+    "overrides": [],
+    "priority": 48,
+    "then": {
+      "title": "墓库逢冲伤根",
+      "textTemplate": "四墓库逢冲而动起忌神，或拔损透干喜用之根气，反生波折，不可妄言冲开为吉。",
+      "plainTextTemplate": "墓库相冲如果冲动了库里的忌神，或者把天干喜用神所依托的库根给冲伤了，反而会削弱根基、引发波动，切不可轻信“见库必喜冲”的俗说。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "墓库",
+        "干支关系"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十七、论墓库刑冲之说",
+        "lineStart": 1290,
+        "lineEnd": 1290,
+        "quote": "至于甲生辰月，透壬为印，以辰为壬水之根，被戌冲则根拔，不能谓无害，岂能因冲而发乎？"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-03-YANGYIN-KU-139",
+    "name": "阴阳通根：阳干逢库有根、阴干逢库力弱",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "strength.rootedInTomb",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 38,
+    "then": {
+      "title": "日主逢库通根辨",
+      "textTemplate": "日主得墓库通根，须辨阴阳：阳干逢库仍作有根，阴干逢库则根气较弱，宜借印比助扶。",
+      "plainTextTemplate": "日主主要依靠四墓库（辰戌丑未）来通根时，阳干（甲丙戊庚壬）逢本库仍算有根基；阴干（乙丁己辛癸）逢库力量则相对偏弱，更需要其他柱的印星或比劫来帮扶。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "强弱",
+        "墓库"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三、论阴阳生死",
+        "lineStart": 268,
+        "lineEnd": 268,
+        "quote": "若是逢库，则阳为有根，而阴为无用。盖阳大阴小，阳得兼阴，阴不能兼阳，自然之理也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-WAIGE-PO-140",
+    "name": "外格补遗：化气从势见忌神透干破局",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "外格"
+        },
+        {
+          "path": "pattern.outerBrokenStem",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 82,
+    "then": {
+      "title": "外格见忌神透干",
+      "textTemplate": "化气或从势外格贵在纯一顺势，天干透出逆势忌神且无制化，格局受损降等。",
+      "plainTextTemplate": "化气格、从格等特殊外格最讲究气势纯粹、顺势而行；若天干透出逆反旺势的忌神又缺少合制，就会打断格局的纯度，成就感容易打折扣，须待行运去病方佳。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "外格",
+        "破格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "若透印则身赖印生而不从，有官煞则亦无从财兼从煞之理，其格不成。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十八、附论杂格取运",
+        "lineStart": 2374,
+        "lineEnd": 2374,
+        "quote": "化神喜行旺地，最宜东方寅卯辰比劫乡，而忌官煞，日主还原之地亦忌"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS08-SHENGFANG-161",
+    "name": "地支冲法：生方怕动",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.birthBranchClashed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 48,
+    "then": {
+      "title": "生方逢冲怕动",
+      "textTemplate": "寅申巳亥乃五行长生之地，最忌冲动；逢冲则根气动摇，多主奔波变动。",
+      "plainTextTemplate": "命局中寅申相冲或巳亥相冲属于“四长生”受冲，长生之地好比根基与源头，宜静不宜动；逢冲往往意味着环境、居所或工作容易有较大变动与奔波。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "干支关系",
+        "六冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 48,
+        "lineEnd": 48,
+        "quote": "生方怕动库宜开，败地逢冲仔细推。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 49,
+        "lineEnd": 49,
+        "quote": "寅、申、巳、亥生方也，忌冲动"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS08-BAIDI-162",
+    "name": "地支冲法：败地逢冲仔细推",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.peachBranchClashed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "四正败地逢冲",
+      "textTemplate": "子午卯酉为四正败地，逢冲有成有败，忌神冲去反成美，喜神受冲则损局，须详辨喜忌。",
+      "plainTextTemplate": "子午相冲或卯酉相冲属于“四正”之冲，力量直接而鲜明，不可一概论凶：冲走忌神反而利好格局，冲伤喜用则会带来波折，必须结合喜忌与合解细看。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "干支关系",
+        "六冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 48,
+        "lineEnd": 48,
+        "quote": "败地逢冲仔细推。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 49,
+        "lineEnd": 49,
+        "quote": "子、午、卯、酉四败也，有逢合而喜冲者，不若生地之必不可冲也；有逢冲而喜合者，不若库地之必不可闲也。须仔细详之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS08-WANGCHONG-163",
+    "name": "地支冲法：旺者冲衰衰者拔",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.clashDominance",
+      "op": "eq",
+      "value": "STRONG_CLASHES_WEAK"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "旺者冲衰衰者拔",
+      "textTemplate": "原局强旺之支冲克衰弱之支，衰支根气被拔而不能自立，若衰支为喜用则损力甚显。",
+      "plainTextTemplate": "地支相冲时如果一方当令强旺、另一方孤弱无助，弱的一方容易被连根拔起、失去作用；若被拔的是忌神反为好事，若为喜用神则须留意保护或待运补救。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "干支关系",
+        "六冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 54,
+        "lineEnd": 54,
+        "quote": "旺者冲衰衰者拔，衰神冲旺旺神发"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 55,
+        "lineEnd": 55,
+        "quote": "子旺午衰，冲则午拔不能立"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS08-SHUAICHONG-164",
+    "name": "地支冲法：衰神冲旺旺神发",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.clashDominance",
+      "op": "eq",
+      "value": "WEAK_CLASHES_STRONG"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "衰神冲旺旺神发",
+      "textTemplate": "衰弱之支反冲当令旺支，非但不能克倒旺支，反激旺神发动，喜忌效验愈显。",
+      "plainTextTemplate": "弱支去冲旺支时，旺支不仅冲不垮，反而会被激发出更强的势能；如果旺支正好是你的喜用神，这种激发往往会带来突破或助力。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "干支关系",
+        "六冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 54,
+        "lineEnd": 54,
+        "quote": "旺者冲衰衰者拔，衰神冲旺旺神发"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 55,
+        "lineEnd": 55,
+        "quote": "子衰午旺，冲则午发而为福。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-WUYANG-165",
+    "name": "阴阳总纲：五阳从气不从势",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterPolarity",
+          "op": "eq",
+          "value": "YANG"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "pattern.name",
+          "op": "ne",
+          "value": "外格"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "五阳从气不从势",
+      "textTemplate": "日主属阳干，禀阳刚之气，虽身弱而不轻从外势，但有微根或印星相扶，仍宜以扶抑立局。",
+      "plainTextTemplate": "你的日主属于五阳干（甲丙戊庚壬），本性阳刚独立，即便身弱、外势偏重，只要四柱略有一点通根或印星帮扶，就不轻易放弃自我去“从势”，仍以扶助自身为主线。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "阴阳",
+        "强弱"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 23,
+        "lineEnd": 23,
+        "quote": "五阳从气不从势，五阴从势无情义。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "一、论十干十二支",
+        "lineStart": 100,
+        "lineEnd": 100,
+        "quote": "盖阳干如君子，阳刚之性，只要四柱略有根，或印有根，则弱归其弱，而不能从"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-WUYIN-166",
+    "name": "阴阳总纲：五阴从势无情义",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterPolarity",
+          "op": "eq",
+          "value": "YIN"
+        },
+        {
+          "path": "pattern.outer",
+          "op": "in",
+          "value": [
+            "从财",
+            "从煞",
+            "从儿",
+            "假从"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "五阴顺势而从",
+      "textTemplate": "日主属阴干，禀柔顺之性，外局财官食伤成势时更易顺势而从，顺大势以成其功。",
+      "plainTextTemplate": "你的日主属于五阴干（乙丁己辛癸），本性柔和灵活、善于顺应环境；当命局外部气势极盛时，比阳干更容易顺势借力、随大势成就事业。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "阴阳",
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 23,
+        "lineEnd": 23,
+        "quote": "五阳从气不从势，五阴从势无情义。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "一、论十干十二支",
+        "lineStart": 100,
+        "lineEnd": 100,
+        "quote": "四柱财官偏盛，则从财官，即使日元稍有根苗，或通月令之气，亦所不论。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-07-JIECHONG-167",
+    "name": "刑冲解法：会合可以解刑冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.clashResolvedByCombine",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "会合解冲",
+      "textTemplate": "地支本有六冲，喜得三合或六合牵制化解，冲力减轻，化动荡为平顺。",
+      "plainTextTemplate": "原局地支原本存在冲撞，但恰好有三合或六合介入牵制，把正面冲突转化为合作与缓冲，大大降低了动荡和损耗。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "干支关系",
+        "解冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 641,
+        "lineEnd": 641,
+        "quote": "八字支中，刑冲俱非美事，而三合六合，可以解之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-07-CHONGJIEHE-168",
+    "name": "刑冲解法：刑冲亦可以解会合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "rel.combineCount",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "path": "rel.chongCount",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "path": "rel.clashResolvedByCombine",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 44,
+    "then": {
+      "title": "刑冲解会合",
+      "textTemplate": "原局会合与刑冲并见，会合能解冲，强冲亦能破合，须察地位紧贴与五行强弱定其胜负。",
+      "plainTextTemplate": "命局中同时存在会合与冲撞，二者互为牵制：有时会合能稳住局面，有时强力相冲也会打破原本的合局，具体走向要看哪一方位置更近、力量更旺。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "干支关系",
+        "会合刑冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 642,
+        "lineEnd": 642,
+        "quote": "会合可以解刑冲，刑冲亦可以解会合。此须看地位与性质之如何而定"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-07-YINJIEFANCHONG-169",
+    "name": "刑冲解法：因解而反得刑冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "rel.combineTriggersClash",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 54,
+    "then": {
+      "title": "因解反得刑冲",
+      "textTemplate": "原局二支并列本可不冲，因他支会合去其一，反引动余支刑冲，须防意外牵动。",
+      "plainTextTemplate": "原局原本靠“二对一”维持着微妙平衡、并未直接发生冲突，但因另一组会合带走了其中一个，反而让剩下的一对正面相冲，提示在看似调和的变动背后要防范连锁反应。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "干支关系",
+        "会合刑冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 679,
+        "lineEnd": 679,
+        "quote": "又有因解而反得刑冲者，何也？假如甲生子月，支逢二卯相并，二卯不刑一子，而支又逢戌，戌与卯合，本为解刑，而合去其一，则一合而一刑，是因解而反得刑冲也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 681,
+        "lineEnd": 681,
+        "quote": "一子不冲二午，因寅午之会，复引起子午之冲也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JIA-CHUN-141",
+    "name": "甲木体性：春不容金",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "甲"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "SPRING"
+        },
+        {
+          "path": "elements.METAL.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "elements.WOOD.share",
+          "op": "gte",
+          "value": 30
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 42,
+    "then": {
+      "title": "甲木春不容金",
+      "textTemplate": "甲木生于春令木旺之时，气势方盛，不宜以孤金硬伐，宜火泄秀为美。",
+      "plainTextTemplate": "甲木日主生在春天，木气正旺，这时候如果用孤立的金来硬克，反而容易激起对抗；用火（食伤）顺势疏泄才华会更顺畅。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "天干体性",
+        "甲木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "quote": "春不容金，秋不容土。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 26,
+        "lineEnd": 26,
+        "quote": "生于春则欺金，而不能容金也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JIA-QIU-142",
+    "name": "甲木体性：秋不容土",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "甲"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "AUTUMN"
+        },
+        {
+          "path": "elements.EARTH.share",
+          "op": "gte",
+          "value": 20
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 42,
+    "then": {
+      "title": "甲木秋不容土",
+      "textTemplate": "甲木生于秋令金旺之季，土多反生金克木，不宜再助土势。",
+      "plainTextTemplate": "甲木日主生在秋天，金气本就强旺克木，如果土再过多，土会生金进一步压制甲木，因此秋木忌厚土助金，更喜水火调护。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "天干体性",
+        "甲木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "quote": "春不容金，秋不容土。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 26,
+        "lineEnd": 26,
+        "quote": "生于秋则助金，而不能容土也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JIA-LONG-143",
+    "name": "甲木体性：火炽乘龙",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "甲"
+        },
+        {
+          "path": "pillars.dayZhi.zhi",
+          "op": "eq",
+          "value": "辰"
+        },
+        {
+          "path": "elements.FIRE.share",
+          "op": "gte",
+          "value": 25
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "甲木火炽乘龙",
+      "textTemplate": "甲木局中火势炽盛而日坐辰土，湿土晦火养根，火炽乘龙而能归。",
+      "plainTextTemplate": "甲木日主遇到全局火旺，幸好自己坐在湿润的辰土上，辰土既能泄火降温又能涵养木根，使过旺的火气有所归宿，格局得以安稳。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "甲木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "quote": "火炽乘龙，水宕骑虎。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 26,
+        "lineEnd": 26,
+        "quote": "寅午戌，丙丁多见而坐辰，则能归"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JIA-HU-144",
+    "name": "甲木体性：水宕骑虎",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "甲"
+        },
+        {
+          "path": "pillars.dayZhi.zhi",
+          "op": "eq",
+          "value": "寅"
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "gte",
+          "value": 25
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "甲木水宕骑虎",
+      "textTemplate": "甲木局中水势浩荡而日坐寅木，禄根深固，水宕骑虎而能纳。",
+      "plainTextTemplate": "甲木日主遇到全局水势浩荡，幸好自己坐在强根寅木上，根基稳固，不会被大水冲漂，反而能吸纳水气化为自身养分。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "甲木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "quote": "火炽乘龙，水宕骑虎。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 26,
+        "lineEnd": 26,
+        "quote": "申子辰，壬癸多见而坐寅，则能纳。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-YI-BINGDING-145",
+    "name": "乙木体性：怀丁抱丙不畏秋金",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "乙"
+        },
+        {
+          "path": "month.zhi",
+          "op": "in",
+          "value": [
+            "申",
+            "酉"
+          ]
+        },
+        {
+          "any": [
+            {
+              "path": "stems.丙.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "stems.丁.present",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "乙木怀丁抱丙",
+      "textTemplate": "乙木生于申酉金旺之月，喜见丙丁火透以制金护身，柔木得暖而不畏秋金。",
+      "plainTextTemplate": "乙木日主生在金旺的申月或酉月，好在天干有丙火或丁火相伴，既能暖局又能克制秋金，让柔弱的乙木依然可以舒展成长。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "乙木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 27,
+        "lineEnd": 27,
+        "quote": "怀丁抱丙，跨凤乘猴。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 28,
+        "lineEnd": 28,
+        "quote": "只要有一丙丁，则虽生申酉之月，亦不胃之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-YI-TENGLUO-146",
+    "name": "乙木体性：藤萝系甲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "乙"
+        },
+        {
+          "any": [
+            {
+              "path": "stems.甲.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "branches.寅.present",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 48,
+    "then": {
+      "title": "乙木藤萝系甲",
+      "textTemplate": "乙木得甲木或寅木相扶，如藤萝附乔木，可春可秋，不畏斫伐。",
+      "plainTextTemplate": "乙木日主在命局中得到甲木或寅木的帮扶，就像藤蔓攀附大树一样，借力生长、韧性极强，无论顺境逆境都能站稳脚跟。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "乙木"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 27,
+        "lineEnd": 27,
+        "quote": "藤萝系甲，可春可秋。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 28,
+        "lineEnd": 28,
+        "quote": "甲与寅字多见，弟从兄义，譬之藤萝附乔木，不畏斫伐也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-BING-GENG-147",
+    "name": "丙火体性：能煅庚金",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "丙"
+        },
+        {
+          "path": "stems.庚.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "丙火能煅庚金",
+      "textTemplate": "丙火阳刚猛烈，身旺见庚金则能煅炼成器，主开拓进取、驾驭财势。",
+      "plainTextTemplate": "丙火日主阳气充沛，自身有力量时见到庚金，能够把顽金锻炼成器，体现为敢闯敢拼、善于驾驭资源与开拓事业。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "丙火"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 29,
+        "lineEnd": 29,
+        "quote": "能煅庚金，逢辛反怯。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 30,
+        "lineEnd": 30,
+        "quote": "庚金虽顽，力能煅之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-BING-XIN-148",
+    "name": "丙火体性：逢辛反怯",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "丙"
+        },
+        {
+          "path": "stems.辛.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "rel.dayMasterCombined",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "丙火逢辛反怯",
+      "textTemplate": "丙火虽烈，逢辛金相合反失其刚猛之势，易因牵绊而减锋芒。",
+      "plainTextTemplate": "丙火本性热烈果断，但遇到辛金相合时，反而容易因为情感、利益或牵绊而变得柔和犹豫，原本的冲劲会有所收敛。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "天干体性",
+        "丙火"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 29,
+        "lineEnd": 29,
+        "quote": "能煅庚金，逢辛反怯。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 30,
+        "lineEnd": 30,
+        "quote": "辛金本柔，合而反弱。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-BING-FENMIE-149",
+    "name": "丙火体性：虎马犬乡甲来防燥",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "丙"
+        },
+        {
+          "path": "rel.sanHeElements",
+          "op": "contains",
+          "value": "FIRE"
+        },
+        {
+          "path": "stems.甲.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "丙火会局忌甲助燥",
+      "textTemplate": "丙火地支会寅午戌火局，再透甲木生火，过燥易焚，宜水土调候润局。",
+      "plainTextTemplate": "丙火日主在地支已经会成火局，天干又透出甲木继续添柴助火，容易火势过燥、物极必反，需要水或湿土来调和降温。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "天干体性",
+        "丙火"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 29,
+        "lineEnd": 29,
+        "quote": "虎马犬乡，甲木若来，必当焚灭"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 30,
+        "lineEnd": 30,
+        "quote": "至于未遂炎上之性，而遇寅午戌三位者，露甲木则燥而焚灭也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-DING-JIA-150",
+    "name": "丁火体性：秋冬得甲可秋可冬",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "丁"
+        },
+        {
+          "path": "month.season",
+          "op": "in",
+          "value": [
+            "AUTUMN",
+            "WINTER"
+          ]
+        },
+        {
+          "path": "stems.甲.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "丁火秋冬得甲",
+      "textTemplate": "丁火生于秋冬，得甲木嫡母生扶，衰而不穷，焰至无穷。",
+      "plainTextTemplate": "丁火日主生在秋冬季节，虽然火气偏弱，但只要有甲木作为源源不断的薪柴生助，就能长明不灭、后劲十足。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "丁火"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 31,
+        "lineEnd": 31,
+        "quote": "旺而不烈，衰而不穷，如有嫡母，可秋可冬。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 32,
+        "lineEnd": 32,
+        "quote": "生于秋冬，得一甲木，则倚之不灭，而焰至无穷也，故曰可秋可冬。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-WU-CHONG-151",
+    "name": "戊土体性：坐寅申怕冲宜静",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "戊"
+        },
+        {
+          "path": "pillars.dayZhi.zhi",
+          "op": "in",
+          "value": [
+            "寅",
+            "申"
+          ]
+        },
+        {
+          "path": "pillars.dayZhi.clashed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "戊土坐寅申逢冲",
+      "textTemplate": "戊土固重宜静，坐寅逢申冲或坐申逢寅冲，根基易动，行事宜稳不宜躁。",
+      "plainTextTemplate": "戊土本性厚重沉稳，日支坐寅或坐申时最怕寅申相冲动摇根基，平时做决定和规划生活宜求稳重，避免频繁折腾。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "天干体性",
+        "戊土"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 33,
+        "lineEnd": 33,
+        "quote": "若在艮坤，怕冲宜静。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 34,
+        "lineEnd": 34,
+        "quote": "坐寅怕申，坐申怕寅。盖冲则根动，非地道之正也，故宜静。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JI-HUOSHAO-152",
+    "name": "己土体性：火少火晦",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "己"
+        },
+        {
+          "path": "elements.FIRE.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "elements.FIRE.share",
+          "op": "lt",
+          "value": 12
+        },
+        {
+          "path": "groups.印.rooted",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 44,
+    "then": {
+      "title": "己土火少火晦",
+      "textTemplate": "己土卑湿，局中微火无根，难以暖土生身，反被湿土晦掩。",
+      "plainTextTemplate": "己土本性偏湿润，如果命局中只有微弱无根的火，不仅暖不热湿土，反而会被湿气掩盖，需要更有根基的火土来帮扶。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "天干体性",
+        "己土"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 35,
+        "lineEnd": 35,
+        "quote": "火少火晦，金多金光。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 36,
+        "lineEnd": 36,
+        "quote": "无根之火，不能生湿土，故火少而火反晦"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-JI-JINDUO-153",
+    "name": "己土体性：金多金光",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "己"
+        },
+        {
+          "path": "elements.METAL.share",
+          "op": "gte",
+          "value": 25
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "己土金多金光",
+      "textTemplate": "己土湿润能生金润金，局中金多则金气清莹有光彩，才华易显。",
+      "plainTextTemplate": "己土湿润温和，能够滋润金气而不埋金；命局中金气充沛时，往往思维清亮、才华外露，容易在专业技能或表达上出彩。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "己土"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 35,
+        "lineEnd": 35,
+        "quote": "火少火晦，金多金光。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 36,
+        "lineEnd": 36,
+        "quote": "湿土能润金气，故金多而金光彩，反清莹可观。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-GENG-SHUIHUO-154",
+    "name": "庚金体性：得水而清、得火而锐",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "庚"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "any": [
+            {
+              "path": "elements.WATER.share",
+              "op": "gte",
+              "value": 18
+            },
+            {
+              "path": "elements.FIRE.share",
+              "op": "gte",
+              "value": 18
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "庚金得水清、得火锐",
+      "textTemplate": "庚金刚健，得水则气流而清，得火则气纯而锐，刚柔得宜方成大器。",
+      "plainTextTemplate": "庚金日主刚健果敢，自身有力量时，遇到水能让思路清澈流畅，遇到火能把锋芒锤炼得更加纯粹锐利，二者得宜都能成就大器。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "庚金"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 37,
+        "lineEnd": 37,
+        "quote": "得水而清，得火而锐。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 38,
+        "lineEnd": 38,
+        "quote": "健而得水，则气流而清；刚而得火，则气纯而锐。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-GENG-TU-155",
+    "name": "庚金体性：土润则生、土干则脆",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "庚"
+        },
+        {
+          "path": "elements.EARTH.share",
+          "op": "gte",
+          "value": 20
+        },
+        {
+          "path": "elements.WATER.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 44,
+    "then": {
+      "title": "庚金忌燥土",
+      "textTemplate": "庚金喜湿土相生而忌燥土，局中土重无水则金易脆，宜得水润局。",
+      "plainTextTemplate": "庚金喜欢湿润的土来生扶，最怕干燥无水的厚土；如果命局土重而缺水，金气容易发脆、缺乏弹性，遇到水运润局会顺畅很多。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "天干体性",
+        "庚金"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 37,
+        "lineEnd": 37,
+        "quote": "土润则生，土干则脆。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 38,
+        "lineEnd": 38,
+        "quote": "有水之土，能全其生；有火之土，能使其脆。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-XIN-TUSHUI-156",
+    "name": "辛金体性：畏土之叠、乐水之盈",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "辛"
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "gte",
+          "value": 20
+        },
+        {
+          "path": "elements.EARTH.share",
+          "op": "lt",
+          "value": 30
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 48,
+    "then": {
+      "title": "辛金乐水之盈",
+      "textTemplate": "辛金温润而清，畏厚土掩埋而乐清水流盈，得水淘洗则秀气焕发。",
+      "plainTextTemplate": "辛金精致温润，怕厚重的土把它埋没，最喜欢清澈充沛的水来淘洗流通；水气充足时，聪明才智与审美品味都能充分展现。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "辛金"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 39,
+        "lineEnd": 39,
+        "quote": "畏土之叠，乐水之盈。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 40,
+        "lineEnd": 40,
+        "quote": "戊己土多而能埋，故畏之；壬癸水多而必秀，故乐之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-XIN-XIA_DONG-157",
+    "name": "辛金体性：热则喜母、寒则喜丁",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "辛"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "month.season",
+                  "op": "eq",
+                  "value": "SUMMER"
+                },
+                {
+                  "path": "stems.己.present",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "month.season",
+                  "op": "eq",
+                  "value": "WINTER"
+                },
+                {
+                  "path": "stems.丁.present",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "辛金夏喜己、冬喜丁",
+      "textTemplate": "辛金生于盛夏得己土晦火存身，生于隆冬得丁火敌寒养金，调候得宜，贵顺可期。",
+      "plainTextTemplate": "辛金日主生在炎夏时得到己土来降温护身，或生在寒冬时得到丁火来驱寒暖局，属于调候恰到好处，格局顺遂、发展可期。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "辛金"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 39,
+        "lineEnd": 39,
+        "quote": "热则喜母，寒则喜丁。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 40,
+        "lineEnd": 40,
+        "quote": "生于九夏而得己土，则能晦火而存之；生于隆冬而得丁火，则能敌寒而养之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-REN-CHONGBEN-158",
+    "name": "壬水体性：通根透癸冲天奔地",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "壬"
+        },
+        {
+          "path": "rel.sanHeElements",
+          "op": "contains",
+          "value": "WATER"
+        },
+        {
+          "path": "stems.癸.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "壬水通根透癸",
+      "textTemplate": "壬水支会水局而天干透癸，水势冲奔浩荡，宜顺势以木泄秀或财官调剂，不可强遏。",
+      "plainTextTemplate": "壬水日主地支会成水局且天干又透癸水，水势极其浩大；面对这种奔涌之势，不宜硬堵，最好用木（食伤）顺势疏导，或借财官合理调配。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "天干体性",
+        "壬水"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 41,
+        "lineEnd": 41,
+        "quote": "通根透癸，冲天奔地。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 42,
+        "lineEnd": 42,
+        "quote": "若申子辰全而又透癸，则其势冲奔，不可遏也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-GUI-LONG-159",
+    "name": "癸水体性：得龙而运",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "癸"
+        },
+        {
+          "path": "branches.辰.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 46,
+    "then": {
+      "title": "癸水得龙而运",
+      "textTemplate": "癸水至柔，柱中见辰土水库，如得龙以成云雨，润泽万物而功化斯神。",
+      "plainTextTemplate": "癸水虽然柔弱，但命局中有辰土（龙）作为水库与依托，就像水汽遇龙化作云雨，能够润泽全局、发挥出超乎表面的影响力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "癸水"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 43,
+        "lineEnd": 43,
+        "quote": "得龙而运，功化斯神。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 44,
+        "lineEnd": 44,
+        "quote": "达于天津，随天而运，得龙以成云雨，乃能润泽万物，功化斯神。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-GUI-HEWU-160",
+    "name": "癸水体性：合戊见火化象斯真",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "癸"
+        },
+        {
+          "path": "stems.戊.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "rel.dayMasterCombined",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "path": "stems.丙.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "stems.丁.present",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "癸水合戊见火",
+      "textTemplate": "癸水与戊土相合而天干透丙丁火，化火之象真切，气势流转有情。",
+      "plainTextTemplate": "癸水日主与戊土相合，天干又透出丙火或丁火引化，戊癸化火的意象十分真切，整体气势转换顺畅、格局有情。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "天干体性",
+        "癸水"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 43,
+        "lineEnd": 43,
+        "quote": "合戊见火，化象斯真。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 44,
+        "lineEnd": 44,
+        "quote": "凡戊癸得丙丁透者，不论衰旺，秋冬皆能化火，最为真也。"
       }
     ],
     "status": "reviewed"

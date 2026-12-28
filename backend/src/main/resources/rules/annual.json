@@ -2915,5 +2915,500 @@
     ],
     "status": "reviewed",
     "notes": "原文仅列“伏吟返吟”之名，判定口径采用通行子平定义，见 feature-engine-v2-spec。"
+  },
+  {
+    "id": "ZPZQ-26-CHENGGE-BUXI-055",
+    "name": "行运：逢成格而不喜",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.completesPattern",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "luck.completePatternHarmful",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-26-CHENGGE-017"
+    ],
+    "priority": 76,
+    "then": {
+      "title": "逢成格而不喜",
+      "textTemplate": "大运虽似凑成他格，然原局已有别用，运来反伤既有喜神或致混杂，故逢成格而不喜。",
+      "plainTextTemplate": "这步大运表面上像在补齐某种格局，但你的原局本来已有更合适的核心用神，大运介入反而冲撞了原有喜神、引起路线混杂，看似机会实则需谨慎取舍。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "大运",
+        "成格变格"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十六、论行运成格变格",
+        "lineStart": 1585,
+        "lineEnd": 1585,
+        "quote": "然亦有逢成格而不喜者，何也？如壬生午月，运透己官，而本命有甲乙之类是也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十六、论行运成格变格",
+        "lineStart": 1586,
+        "lineEnd": 1586,
+        "quote": "若原局丁甲并透，以财逢食生为用，则己土合甲，反伤喜神为忌矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-26-BIANGE-BUJI-056",
+    "name": "行运：逢变格而不忌",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.changesPattern",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "luck.changePatternBeneficial",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-26-BIANGE-018"
+    ],
+    "priority": 76,
+    "then": {
+      "title": "逢变格而不忌",
+      "textTemplate": "大运虽引动变格，幸原局有护神救应或转为清纯之势，故逢变格而不以为忌。",
+      "plainTextTemplate": "这步大运虽然会触发原有格局的变化，但好在原局自带护卫与化解机制，变化不仅不会造成伤害，反而可能帮你转轨升级、化险为夷。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "大运",
+        "成格变格"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十六、论行运成格变格",
+        "lineStart": 1587,
+        "lineEnd": 1587,
+        "quote": "又有逢变格而不忌者，何也？如丁生辰月，透壬用官，逢戊而命有甲；壬生亥月，透己用官，运逢卯未，而命有庚辛之类是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-27-GANZHI-GANJI-057",
+    "name": "行运干支有别：运干透忌而运支护用",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.ganRole",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "luck.zhiRole",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "运干忌而运支喜",
+      "textTemplate": "大运天干透忌而地支得用，干主动而显于表，支主静而固其根，外有波动而根基犹稳。",
+      "plainTextTemplate": "大运天干带来一些表层干扰或阶段性波动，但地支仍是助益用神的根基之地，因此表面虽有起伏，底盘稳健、整体仍可推进。",
+      "polarity": "NEUTRAL",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "大运",
+        "干支有别"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1592,
+        "lineEnd": 1592,
+        "quote": "命中喜忌，虽支干俱有，而干主天，动而有为，支主地，静以待用，且干主一而支藏多，为福为祸，安不得殊？"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1593,
+        "lineEnd": 1593,
+        "quote": "原局喜在去病，则干之力为专；喜在得地，则支之力为美。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-27-GANZHI-ZHIJI-058",
+    "name": "行运干支有别：运支逢忌实害重",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.ganRole",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "luck.zhiRole",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 52,
+    "then": {
+      "title": "运干喜而运支忌",
+      "textTemplate": "大运以地支方气为重，运干虽喜而运支为忌，表象虽顺而实效打折，须防根基动摇。",
+      "plainTextTemplate": "行运以地支所主的大方向为重，虽然大运天干看起来顺遂、有外在机会，但地支落入忌神领域，实际落地阻力较大，宜稳扎稳打、不宜冒进。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "大运",
+        "干支有别"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1593,
+        "lineEnd": 1593,
+        "quote": "运以方为重，即地支之方也"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1598,
+        "lineEnd": 1598,
+        "quote": "支因冲而动，因会而动，动则能作祫福。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-27-GANZHI-CAI-059",
+    "name": "财格行运干支有别：财露忌干见比劫",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "luck.ganTenGod",
+          "op": "in",
+          "value": [
+            "比肩",
+            "劫财"
+          ]
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 56,
+    "then": {
+      "title": "财露忌干见比劫",
+      "textTemplate": "财格财星透露，原局无官煞食伤制化，运干见比劫则明争财气，较地支见比劫为忌。",
+      "plainTextTemplate": "财格的财星已经透出天干，原局又没有官煞或食伤来护财、转化比劫，大运天干遇到比劫容易出现明显的竞争分利或财务损耗，合作与资金往来须多留心。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "大运",
+        "干支有别"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1596,
+        "lineEnd": 1596,
+        "quote": "甲用己财，财露则忌干见比劫，而支不忌。若原局官星透，或食伤透，则干有制化之神，亦不忌矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-28-TOUQING-JIU-060",
+    "name": "支中忌神逢运透清：原局有救应",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.revealedRole",
+          "op": "eq",
+          "value": "BAD"
+        },
+        {
+          "path": "luck.revealedRescued",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-28-TOUQINGJ-020"
+    ],
+    "priority": 58,
+    "then": {
+      "title": "忌神透清有救",
+      "textTemplate": "原局支中所藏忌神虽逢运透出，幸原局自有克合救应之神，能逢凶化吉。",
+      "plainTextTemplate": "地支潜藏的忌神在这步大运透出表面，本来容易带来波折，但好在原局天干早有克制或合化的力量加以应对，整体有惊无险、能够化解。",
+      "polarity": "NEUTRAL",
+      "level": "FAIR",
+      "score": 0,
+      "tags": [
+        "大运",
+        "透清"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1607,
+        "lineEnd": 1607,
+        "quote": "支中喜忌，固与干有别矣，而运逢透清，则静而待用者，正得其用，而喜忌之验，于此乃见。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1603,
+        "lineEnd": 1603,
+        "quote": "原局有救应，逢凶化吉。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-28-TOUQING-WUJIU-061",
+    "name": "支中忌神逢运透清：原局无救应",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.revealedRole",
+          "op": "eq",
+          "value": "BAD"
+        },
+        {
+          "path": "luck.revealedRescued",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-28-TOUQINGJ-020"
+    ],
+    "priority": 58,
+    "then": {
+      "title": "忌神透清无救",
+      "textTemplate": "支中静藏之忌神逢运透清，且原局无克合救应，隐患显化，宜守不宜攻。",
+      "plainTextTemplate": "原本藏在地支里的不利因素随着大运透出到明面，且原局缺少直接化解的力量，这阶段容易暴露旧问题或遇到阻力，宜稳守底线、减少高风险决策。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "大运",
+        "透清"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1608,
+        "lineEnd": 1608,
+        "quote": "原局支中所藏之神不一，为喜为忌，静而待用，逢运引出，其用方显。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1618,
+        "lineEnd": 1618,
+        "quote": "总之，喜忌清则吉凶之验显，若为闲杂之神，则关系亦轻耳。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ14-JIACONG-PO-062",
+    "name": "假从假化行运破格",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.outer",
+          "op": "in",
+          "value": [
+            "假从",
+            "假化"
+          ]
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-48-WAIJI-033"
+    ],
+    "priority": 66,
+    "then": {
+      "title": "假从假化逆运",
+      "textTemplate": "假从或假化之局本已气势未纯，大运再逆所从所化之势、助起忌神，易致破格动荡。",
+      "plainTextTemplate": "假从或假化格本身就依赖顺势而为，大运一旦走到逆反大势、扶起忌神的方向，原本维系的平衡容易被打破，这步运需格外稳健、避免逆势硬扛。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "大运",
+        "外格"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十八、附论杂格取运",
+        "lineStart": 2368,
+        "lineEnd": 2368,
+        "quote": "偏旺之格，取运大都须顺其气势，虽干支喜忌，须察四柱之配合，而顺势取运，大致有定。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2356,
+        "lineEnd": 2356,
+        "quote": "总之，从格最忌逆其旺势也。"
+      }
+    ],
+    "status": "reviewed"
   }
 ]

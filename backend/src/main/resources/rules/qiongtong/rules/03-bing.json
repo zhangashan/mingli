@@ -1,0 +1,2494 @@
+[
+  {
+    "id": "QT-BING-01-01",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬庚两透，定许科甲。",
+    "plainTextTemplate": "壬水与庚金同透，水源有继，水辅阳光，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1169,
+        "lineEnd": 1169,
+        "quote": "壬庚两透，定许科甲",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-02",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsHidden": [
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬透庚藏，虽不由科甲，恰有异途恩封。",
+    "plainTextTemplate": "壬透而庚藏，仍可发展，路径可能较为迂回。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1169,
+        "lineEnd": 1169,
+        "quote": "即壬透庚藏，虽不由科甲，恰有异途恩封。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-03",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemMax": {
+        "壬": 1
+      },
+      "stemsNotRevealed": [
+        "庚"
+      ],
+      "hasRoot": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一壬高透，有一二丙藏寅巳，显职可期。",
+    "plainTextTemplate": "一位壬水透出，丙火自身有根，气势清朗。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1171,
+        "lineEnd": 1171,
+        "quote": "若一壬高透，有一二丙藏寅巳，虽纳粟秦名，显职可期",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1172,
+        "lineEnd": 1172,
+        "quote": "丙人用壬，以身旺为第一要义，根以支为重，丙火通根寅巳，日元自旺",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-04",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemMin": {
+        "壬": 2
+      },
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "丙少壬多而无戊制，煞重身轻。",
+    "plainTextTemplate": "壬水过多而无戊土制约，丙火承受的压力偏大。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1173,
+        "lineEnd": 1173,
+        "quote": "或丙少壬多而无戊制，煞重身轻",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-05",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemMin": {
+        "壬": 2
+      },
+      "stemsRevealed": [
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "见一戊制壬，便是大富大贵。",
+    "plainTextTemplate": "壬水过多时有戊土制约，局面转为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1173,
+        "lineEnd": 1173,
+        "quote": "见一戊制壬，便是大富大贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-06",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemMin": {
+        "戊": 2
+      },
+      "stemsNotRevealed": [
+        "甲"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "一片戊泄，甲不出干，难成大器。",
+    "plainTextTemplate": "戊土过多遮蔽丙火，又无甲木透出救应，发展受限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1177,
+        "lineEnd": 1177,
+        "quote": "或一片戊泄，甲不出干，难成大器",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-07",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "hasRoot": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无壬用癸者，略富贵。",
+    "plainTextTemplate": "没有壬水而用有根的癸水，也可有一定收获。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1184,
+        "lineEnd": 1184,
+        "quote": "无壬用癸者，略富贵，且官杀亦要旺相有根",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-01-08",
+    "dayStem": "丙",
+    "monthBranch": "寅",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ],
+      "luckElements": [
+        "WOOD",
+        "FIRE"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "炎上格必须运行东南。",
+    "plainTextTemplate": "火局无水的炎上变格，行木火之运较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1181,
+        "lineEnd": 1181,
+        "quote": "凡炎上格必须运行东南",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丙火",
+        "lineStart": 1180,
+        "lineEnd": 1180,
+        "quote": "四柱无壬癸，则成炎上格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-01",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "丁"
+      ],
+      "anyRevealed": [
+        "庚",
+        "辛"
+      ],
+      "hasRoot": [
+        "壬"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬透不见丁化，加以庚辛亦透，壬水有根，科甲无疑。",
+    "plainTextTemplate": "壬水透出有根，并有庚辛生助，且无丁火合绊，配合完整。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1255,
+        "lineEnd": 1255,
+        "quote": "壬透不见丁化，加以庚辛亦透，壬水有根，科甲无疑",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-02",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "壬"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬藏支，亦主秀才，但必庚辛方妙。",
+    "plainTextTemplate": "壬水藏支，若有庚辛相生，仍有一定发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1255,
+        "lineEnd": 1255,
+        "quote": "或壬藏支，亦主秀才，但必庚辛方妙。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-03",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemCombine": [
+        "丁壬"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "丁透羁合用神，故以为忌。",
+    "plainTextTemplate": "丁火合住壬水，用神被牵绊。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1256,
+        "lineEnd": 1256,
+        "quote": "丁透羁合用神，故以为忌。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-04",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementAbsent": [
+        "WATER"
+      ],
+      "stemsRevealed": [
+        "己"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无壬癸，姑用己土，但是常人。",
+    "plainTextTemplate": "没有壬癸水时可暂用己土，生活尚可，成就有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1257,
+        "lineEnd": 1257,
+        "quote": "或无壬癸，姑用己土，但是常人，虽有才学，不得成名，不过衣禄充足。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-05",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "戊",
+        "壬"
+      ],
+      "elementExcess": [
+        "WATER"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "一派壬水，见一戊透，不失异途显达。",
+    "plainTextTemplate": "壬水过多时有戊土透出制约，可另辟途径发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1259,
+        "lineEnd": 1259,
+        "quote": "或一派壬水，见一戊透，虽不科甲，不失异途显达",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-02-06",
+    "dayStem": "丙",
+    "monthBranch": "卯",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "elementExcess": [
+        "EARTH"
+      ],
+      "luckElements": [
+        "WOOD"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派戊土，仍以壬水为用，喜行东方木运。",
+    "plainTextTemplate": "土多克水时，行木运较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丙火",
+        "lineStart": 1261,
+        "lineEnd": 1261,
+        "quote": "或一派戊土，仍以壬水为用，喜行东方木运",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-01",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ],
+      "stemsNotRevealed": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬甲两透，科甲有准。",
+    "plainTextTemplate": "壬水与甲木同透，且无金来破甲，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "壬甲两透，科甲有准，但忌金出干破甲",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-02",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ],
+      "anyRevealed": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "忌金出干破甲，止於秀才能士。",
+    "plainTextTemplate": "用壬甲时金透出克甲，层次有所下降。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "但忌金出干破甲，止於秀才能士",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-03",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsHidden": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬透甲藏，富大贵小。",
+    "plainTextTemplate": "壬透甲藏，偏向财资方面的收获。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "壬透甲藏，富大贵小",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-04",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "庚"
+      ],
+      "stemsAbsent": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无甲用庚助壬，又能泄土气。",
+    "plainTextTemplate": "没有甲木时，可用庚金助壬并泄土气。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "无甲用庚助壬，又能泄土气",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-05",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "甲"
+      ],
+      "stemsAbsent": [
+        "壬"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有甲无壬，劳碌小富。",
+    "plainTextTemplate": "有甲无壬，多需辛勤经营。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "有甲无壬，劳碌小富",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-06",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "stemsAbsent": [
+        "壬",
+        "甲"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "无壬无甲，贫贱之格。",
+    "plainTextTemplate": "壬、甲俱缺，调候明显不足。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1288,
+        "lineEnd": 1288,
+        "quote": "无壬无甲，贫贱之格。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-07",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ],
+      "anyRevealed": [
+        "丁",
+        "己"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "丁己离乱，常人。",
+    "plainTextTemplate": "丁火合壬或己土合甲，用神受牵绊。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1290,
+        "lineEnd": 1290,
+        "quote": "或丁己离乱，常人。",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1291,
+        "lineEnd": 1291,
+        "quote": "见丁合壬，见己合甲，失用煞印之意，闲神羁绊，平庸之命。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-03-08",
+    "dayStem": "丙",
+    "monthBranch": "辰",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "水局"
+      ],
+      "stemsRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "支成水局，宜用戊土，勿用壬，戊透稍富贵。",
+    "plainTextTemplate": "地支成水局时，改用戊土制水。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丙火",
+        "lineStart": 1292,
+        "lineEnd": 1292,
+        "quote": "或支成水局，宜用戊土，勿用壬，戊透稍富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-01",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "庚"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "己"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬庚两透，不见戊己出干，号曰湖海汪洋，广映太阳。",
+    "plainTextTemplate": "壬庚同透且无戊己干扰，水火既济，气象清明。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1336,
+        "lineEnd": 1336,
+        "quote": "壬庚两透，不见戊己出干，号曰湖海汪洋，广映太阳，光辉显著，文明之象",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-02",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "branchesPresent": [
+        "申"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "无壬透，宜用申中壬水。",
+    "plainTextTemplate": "壬水不透而地支有申，申中长生之水也可为用。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1338,
+        "lineEnd": 1338,
+        "quote": "戊无壬透，宜用申中壬水，亥水恐甲泄无力，用申中水，亦主科甲",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-03",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "branchesPresent": [
+        "亥"
+      ],
+      "branchesAbsent": [
+        "申"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "亥水不过生员能士，富贵皆轻。",
+    "plainTextTemplate": "只用亥中壬水，力量较弱。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1338,
+        "lineEnd": 1338,
+        "quote": "亥水不过生员能士，富贵皆轻。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-04",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "庚",
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无壬水，癸水姑用，庚癸两透，不贵而富多。",
+    "plainTextTemplate": "无壬而庚癸同透，偏向财资收获。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1340,
+        "lineEnd": 1340,
+        "quote": "或无壬水，癸水姑用，庚癸两透，不贵而富多",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-05",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "癸壬俱无，火炎土燥。",
+    "plainTextTemplate": "局中缺水，火炎土燥，调候失衡。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1342,
+        "lineEnd": 1342,
+        "quote": "或癸壬俱无，无用人也，火炎土燥",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-04-06",
+    "dayStem": "丙",
+    "monthBranch": "巳",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "branchCombo": [
+        "水局"
+      ],
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "支成水局，又一二壬透，无一戊制。",
+    "plainTextTemplate": "水局又透壬水而无戊土制约，水势过重。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丙火",
+        "lineStart": 1346,
+        "lineEnd": 1346,
+        "quote": "或支成水局，又一二壬透，无一戊制",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-01",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemMin": {
+        "壬": 2
+      },
+      "stemsRevealed": [
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "得二壬一庚出干，方为上格。",
+    "plainTextTemplate": "两位壬水配一位庚金透出，是五月丙火的上佳组合。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1376,
+        "lineEnd": 1376,
+        "quote": "五月火气愈炎，得二壬一庚出干，方为上格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-02",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "庚",
+        "壬"
+      ],
+      "stemMax": {
+        "壬": 1
+      }
+    },
+    "level": "吉",
+    "textTemplate": "庚壬两透，富贵非轻，但运气不扶，出仕不显。",
+    "plainTextTemplate": "庚壬同透，配合良好，仍需岁运扶助。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1382,
+        "lineEnd": 1382,
+        "quote": "或庚壬两透，富贵非轻，但运气不扶，出仕不显",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-03",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemMax": {
+        "壬": 1
+      },
+      "stemsAbsent": [
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "一壬无庚，贡监生员，还须好运。",
+    "plainTextTemplate": "只有一位壬水而无庚金，水源不足，需要好运相助。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1376,
+        "lineEnd": 1376,
+        "quote": "或一壬无庚，贡监生员，还须好运",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-04",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "anyRevealed": [
+        "戊",
+        "己"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "戊己出干，则为平人。",
+    "plainTextTemplate": "戊己土透出克制壬水，削弱解炎之力。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1376,
+        "lineEnd": 1376,
+        "quote": "或戊己出干，加丁出干，与壬化合，则为平人",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1377,
+        "lineEnd": 1377,
+        "quote": "但忌戊己克制",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-05",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "stemsNotRevealed": [
+        "庚",
+        "壬",
+        "戊",
+        "己"
+      ],
+      "branchesPresent": [
+        "申"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "不透庚壬，而有申宫长生之水，济之以坐禄之金，至妙。",
+    "plainTextTemplate": "庚壬虽不透，地支有申，申中金水相生，同样可用。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1376,
+        "lineEnd": 1376,
+        "quote": "即不透庚壬，而有申宫长生之水，济之以坐禄之金 ，至妙",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-06",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "庚",
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "庚癸两透，衣禄充足。",
+    "plainTextTemplate": "庚癸同透，生活较为充裕。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1382,
+        "lineEnd": 1382,
+        "quote": "或庚癸两透，衣禄充足",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-07",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "METAL",
+        "WATER"
+      ],
+      "anyRevealed": [
+        "甲",
+        "乙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "成炎上格，柱运不见庚辛，多见甲乙者，大富大贵。",
+    "plainTextTemplate": "火局无金水而有木生扶，可按炎上变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1380,
+        "lineEnd": 1380,
+        "quote": "或成炎上格，柱运不见庚辛，多见甲乙者，大富大贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-08",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "METAL",
+        "WATER"
+      ],
+      "luckElements": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "炎上格，亦不可见水运。",
+    "plainTextTemplate": "炎上格遇水运，容易激起冲突。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1380,
+        "lineEnd": 1380,
+        "quote": "然亦不可见水运",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1381,
+        "lineEnd": 1381,
+        "quote": "见水激之则破格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-05-09",
+    "dayStem": "丙",
+    "monthBranch": "午",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "土局"
+      ],
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "支成土局，得壬辅火，甲出制土。",
+    "plainTextTemplate": "土局泄气过重时，壬水与甲木同透可恢复平衡。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丙火",
+        "lineStart": 1384,
+        "lineEnd": 1384,
+        "quote": "或支成土局，又为泄气太过，得壬辅火，甲出制土",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-01",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "庚",
+        "壬"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "庚壬两透，贴身相生，可云科甲名宦。",
+    "plainTextTemplate": "庚金与壬水同透相生，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1420,
+        "lineEnd": 1420,
+        "quote": "庚壬两透，贴身相生，可云科甲名宦",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-02",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "庚",
+        "戊",
+        "己"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无庚贴，有壬不见戊出，秀才小富。",
+    "plainTextTemplate": "有壬无庚，水源不足，发展规模较小。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1420,
+        "lineEnd": 1420,
+        "quote": "若无庚贴，有壬不见戊出，秀才小富",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-03",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ],
+      "stemsNotRevealed": [
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "见戊制壬，不过一方能人。",
+    "plainTextTemplate": "戊土制约壬水，发展受到束缚。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1420,
+        "lineEnd": 1420,
+        "quote": "见戊制壬，不过一方能人",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-04",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsPresent": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "己"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "己土出干混浊。",
+    "plainTextTemplate": "己土透出会使壬水混浊，难以发挥。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1420,
+        "lineEnd": 1420,
+        "quote": "或己土出干混浊",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1421,
+        "lineEnd": 1421,
+        "quote": "若己土则不能制水，反而浊水，水土混浊",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-05",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "stemsAbsent": [
+        "壬"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "无壬下格。",
+    "plainTextTemplate": "缺少壬水，丙火失去映照。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1420,
+        "lineEnd": 1420,
+        "quote": "无壬下格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-06-06",
+    "dayStem": "丙",
+    "monthBranch": "未",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "dayMasterWeak": true,
+      "luckElements": [
+        "WOOD",
+        "FIRE"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "六月丙火用壬，运入东南，家富千金。",
+    "plainTextTemplate": "六月丙火偏弱而用壬时，行木火之运较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丙火",
+        "lineStart": 1424,
+        "lineEnd": 1424,
+        "quote": "总之，六月丙火用壬，不同余月用壬，故运入东南，家富千金",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-01",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "申中有壬，又有壬出干，又见戊透，科甲有准。",
+    "plainTextTemplate": "壬水与戊土同透，水势得到适度控制。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1463,
+        "lineEnd": 1463,
+        "quote": "申中有壬，又有壬出干，又见戊透，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-02",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsHidden": [
+        "戊"
+      ],
+      "anyBranch": [
+        "辰",
+        "戌"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "如辰戌藏戊，不过生员。",
+    "plainTextTemplate": "戊土只藏在辰戌之中，制约之力较弱。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1463,
+        "lineEnd": 1463,
+        "quote": "如辰戌藏戊，不过生员",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-03",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemMin": {
+        "壬": 2
+      },
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "多壬无戊制，常人。",
+    "plainTextTemplate": "壬水过多而无戊土制约，趋于平常。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1463,
+        "lineEnd": 1463,
+        "quote": "多壬无戊制，常人",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-04",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "stemMin": {
+        "戊": 2
+      }
+    },
+    "level": "平",
+    "textTemplate": "申中一壬，多见戊制，亦属常人。",
+    "plainTextTemplate": "壬水不透而戊土过多，制约太过。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1463,
+        "lineEnd": 1463,
+        "quote": "或申中一壬，多见戊制，亦属常人",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-05",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "elementExcess": [
+        "METAL"
+      ],
+      "stemsNotRevealed": [
+        "丙",
+        "丁",
+        "甲",
+        "乙",
+        "辛"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "一派庚金，不见比印及辛金者，又为弃命从财。",
+    "plainTextTemplate": "金势极旺且无比印和辛金，可按从财变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1465,
+        "lineEnd": 1465,
+        "quote": "或见一派庚金，不见比印及辛金者，又为弃命从财，奇特之造，虽不科甲，异途显达",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-07-06",
+    "dayStem": "丙",
+    "monthBranch": "申",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "用壬水不能无印，专取煞印相生。",
+    "plainTextTemplate": "用壬水时有甲木透出，可化水生火。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1468,
+        "lineEnd": 1468,
+        "quote": "用壬水不能无印，专取煞印相生",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-01",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemMax": {
+        "壬": 1
+      },
+      "anyRevealed": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "四柱多丙，一壬高透为奇，富贵无穷。",
+    "plainTextTemplate": "丙火自身有力，又有一位壬水透出，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1493,
+        "lineEnd": 1493,
+        "quote": "四柱多丙，一壬高透为奇，富贵无穷",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-02",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "壬"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "独壬藏支，定至秀才。",
+    "plainTextTemplate": "壬水只藏地支，力量较弱。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1493,
+        "lineEnd": 1493,
+        "quote": "如独壬藏支，定至秀才",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-03",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsPresent": [
+        "壬"
+      ],
+      "elementExcess": [
+        "EARTH"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "土多困水，不过一方能士。",
+    "plainTextTemplate": "土多困住壬水，发展受限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1493,
+        "lineEnd": 1493,
+        "quote": "或土多困水，不过一方能士",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-04",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "若无壬水，癸亦可用，但发达不久。",
+    "plainTextTemplate": "无壬可用癸水，但持续性稍弱。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1493,
+        "lineEnd": 1493,
+        "quote": "若无壬水，癸亦可用，但发达不久。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-05",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "stemsRevealed": [
+        "辛"
+      ],
+      "stemsNotRevealed": [
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "支成金局，有辛出干，不见比劫，正从财格。",
+    "plainTextTemplate": "金局且辛金透出、无比劫，可按从财变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1497,
+        "lineEnd": 1497,
+        "quote": "如支成金局，有辛出干，不见比劫，正从财格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-08-06",
+    "dayStem": "丙",
+    "monthBranch": "酉",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "stemsNotRevealed": [
+        "辛"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "支成金局，无辛出干，不作从财论。",
+    "plainTextTemplate": "金局而辛金不透，不能按从财论，财多身弱。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1497,
+        "lineEnd": 1497,
+        "quote": "或支成金局，无辛出干，不作从财论",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-01",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "壬"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "甲壬两透，科甲有准，富贵非凡。",
+    "plainTextTemplate": "甲木与壬水同透，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1532,
+        "lineEnd": 1532,
+        "quote": "甲壬两透，科甲有准，富贵非凡",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-02",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无壬辅丙资甲，得癸透干，亦主异途显达。",
+    "plainTextTemplate": "无壬而有癸水透出，也可另辟途径发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1532,
+        "lineEnd": 1532,
+        "quote": "若无壬辅丙资甲，得癸透干，亦主异途显达",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-03",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "甲"
+      ],
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "甲藏壬透，无庚破甲，可许秀才。",
+    "plainTextTemplate": "甲藏壬透且无庚破甲，有一定发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1532,
+        "lineEnd": 1532,
+        "quote": "甲藏壬透，无庚破甲，可许秀才",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-04",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "any": [
+        {
+          "stemsRevealed": [
+            "甲",
+            "庚"
+          ]
+        },
+        {
+          "stemsRevealed": [
+            "壬",
+            "戊"
+          ]
+        }
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "庚困木戊困水，定是庸才。",
+    "plainTextTemplate": "庚金克甲或戊土困水，用神受损。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1532,
+        "lineEnd": 1532,
+        "quote": "或庚困木戊困水，定是庸才",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-05",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "stemsAbsent": [
+        "甲",
+        "壬",
+        "癸"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "无甲壬癸者下格。",
+    "plainTextTemplate": "甲、壬、癸俱缺，调候明显不足。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1532,
+        "lineEnd": 1532,
+        "quote": "无甲壬癸者下格。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-06",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "己"
+      ],
+      "stemsNotRevealed": [
+        "甲"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "己土出干，甲木不透，难制当权之土。",
+    "plainTextTemplate": "己土透出而甲木不透，难以制约当令之土。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1538,
+        "lineEnd": 1538,
+        "quote": "或己土出干，甲木不透，虽有比肩助身，难制当权之土",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-09-07",
+    "dayStem": "丙",
+    "monthBranch": "戌",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "luckElements": [
+        "METAL"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "支成火局，炎上失令，运入西方，贫乏异常。",
+    "plainTextTemplate": "九月火局不合时令，行金运较为不利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1536,
+        "lineEnd": 1536,
+        "quote": "或支成火局，炎上失令，运入西方，贫乏异常",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-01",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "戊"
+      ],
+      "stemsPresent": [
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "甲戊庚齐透，科甲有准。",
+    "plainTextTemplate": "甲、戊、庚三者齐透，生扶与制化兼备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1569,
+        "lineEnd": 1569,
+        "quote": "见甲戊庚齐透，科甲 有准",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-02",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "WOOD"
+      ],
+      "stemsRevealed": [
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "木多用庚。",
+    "plainTextTemplate": "木多时用庚金修剪。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1577,
+        "lineEnd": 1577,
+        "quote": "总之十月丙火，木多用庚",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-03",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsRevealed": [
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "水多用戊。",
+    "plainTextTemplate": "水多时用戊土堤防。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1577,
+        "lineEnd": 1577,
+        "quote": "水多用戊",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-04",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "FIRE"
+      ],
+      "stemsRevealed": [
+        "壬"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "火多用壬。",
+    "plainTextTemplate": "火多时用壬水映照。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1577,
+        "lineEnd": 1577,
+        "quote": "火多用壬，随宜酌用可也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-05",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "水多无戊，常人而已。",
+    "plainTextTemplate": "水多而无戊土制约，趋于平常。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1577,
+        "lineEnd": 1577,
+        "quote": "若水多无戊，木盛无庚，常人而已。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-06",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "elementExcess": [
+        "WOOD"
+      ],
+      "stemsNotRevealed": [
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "木盛无庚，常人而已。",
+    "plainTextTemplate": "木盛而无庚金修剪，趋于平常。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1577,
+        "lineEnd": 1577,
+        "quote": "木盛无庚，常人而已。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-07",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsRevealed": [
+        "甲",
+        "己"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "水多但有甲无戊，须用己土混壬煞方妙。",
+    "plainTextTemplate": "水多有甲无戊时，宜用己土调和壬水。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1573,
+        "lineEnd": 1573,
+        "quote": "或水多但有甲无戊，却难从杀，须用己土混壬煞方妙。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-10-08",
+    "dayStem": "丙",
+    "monthBranch": "亥",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "stemsRevealed": [
+        "辛"
+      ],
+      "branchesPresent": [
+        "辰"
+      ],
+      "branchCombo": [
+        "水局"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙日辛透，又见辰字，化合逢时。",
+    "plainTextTemplate": "辛金透出、见辰且水势成局，可考虑丙辛化水的变格。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1571,
+        "lineEnd": 1571,
+        "quote": "或丙日辛透，又见辰字，化合逢时，大贵之命。",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1572,
+        "lineEnd": 1572,
+        "quote": "生於亥月水旺之时，支成水局，或全北方，又见辰字，方为真化",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-01",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬戊两透，科甲有准。",
+    "plainTextTemplate": "壬水与戊土同透，配合得宜。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1607,
+        "lineEnd": 1607,
+        "quote": "壬戊两透，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-02",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "戊",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "用戊者，不可少甲。",
+    "plainTextTemplate": "用戊土时有甲木配合，可避免土来遮光。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1607,
+        "lineEnd": 1607,
+        "quote": "用戊者，不可少甲",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1608,
+        "lineEnd": 1608,
+        "quote": "用壬不可少甲，用戊更不可无甲",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-03",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "水多无戊，配合不得中和。",
+    "plainTextTemplate": "水多而无戊土制约，配合失衡。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1609,
+        "lineEnd": 1609,
+        "quote": "或水多无戊，火多无壬，配合不得中和。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-04",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "elementExcess": [
+        "FIRE"
+      ],
+      "stemsAbsent": [
+        "壬"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "火多无壬，配合不得中和。",
+    "plainTextTemplate": "火多而无壬水映照，配合失衡。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1609,
+        "lineEnd": 1609,
+        "quote": "火多无壬，配合不得中和。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-05",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "壬"
+      ],
+      "stemsRevealed": [
+        "癸",
+        "丙"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无壬水，有癸出干，得金滋无伤，又有丙透以解冻，可许衣衿。",
+    "plainTextTemplate": "无壬而癸水透出，有金生扶并有丙火解冻，尚可取用。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1611,
+        "lineEnd": 1611,
+        "quote": "或无壬水，有癸出干，得金滋无伤，又有丙透以解冻，可许衣衿。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-06",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsAbsent": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "四柱多壬无甲，乃作弃命从杀。",
+    "plainTextTemplate": "水势极旺而无甲木，可按从杀变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1613,
+        "lineEnd": 1613,
+        "quote": "或四柱多壬无甲，乃作弃命从杀，亦有云路。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-11-07",
+    "dayStem": "丙",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsRevealed": [
+        "甲",
+        "己"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "水多有甲无戊，宜用己土浊壬。",
+    "plainTextTemplate": "水多有甲无戊时，宜用己土调和壬水。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1615,
+        "lineEnd": 1615,
+        "quote": "或水多有甲无戊，却非从杀，宜用己土浊壬",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-01",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬甲两透，科甲有准。",
+    "plainTextTemplate": "壬水与甲木同透，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1650,
+        "lineEnd": 1650,
+        "quote": "壬甲两透，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-02",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsHidden": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "甲藏，不过秀才。",
+    "plainTextTemplate": "壬透而甲藏，层次稍次。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1650,
+        "lineEnd": 1650,
+        "quote": "甲藏，不过秀才",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-03",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsAbsent": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无甲一壬透，富中取贵。",
+    "plainTextTemplate": "无甲而壬水透出，偏向财资收获。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1650,
+        "lineEnd": 1650,
+        "quote": "或无甲一壬透，富中取贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-04",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemMin": {
+        "己": 2
+      },
+      "stemsNotRevealed": [
+        "甲",
+        "乙"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "一派己土，不见甲乙，名假伤官格。",
+    "plainTextTemplate": "己土过多而无甲乙木，冬日缺少温暖，名利偏虚。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1652,
+        "lineEnd": 1652,
+        "quote": "或一派己土，不见甲乙，名假伤官格，聪明性傲，冬日无温，故假名假利",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-05",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "己",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "若见甲木，即当以伤官佩印为用，名利兼全矣。",
+    "plainTextTemplate": "己土透出时有甲木配合，可按伤官佩印看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1652,
+        "lineEnd": 1652,
+        "quote": "若见甲木，即当以伤官佩印为用，名利兼全矣。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-06",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "stemsRevealed": [
+        "癸",
+        "己"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "一派癸水，己土出干，必自创基业。",
+    "plainTextTemplate": "癸水与己土同透，多有自立创业的倾向。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1653,
+        "lineEnd": 1653,
+        "quote": "或一派癸水，己土出干，必自创基业",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-BING-12-07",
+    "dayStem": "丙",
+    "monthBranch": "丑",
+    "priority": 40,
+    "category": "luck_guidance",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsHidden": [
+        "甲"
+      ],
+      "luckElements": [
+        "WOOD",
+        "FIRE"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "甲藏而运程东南，木火得地，亦可取贵。",
+    "plainTextTemplate": "甲木藏支时，行木火之运可以得到补足。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1651,
+        "lineEnd": 1651,
+        "quote": "甲藏而运程东南，木火得地，亦可取贵也",
+        "note": null
+      }
+    ]
+  }
+]

@@ -15,7 +15,14 @@ public record Report(
         List<Section> sections,
         List<String> notices,
         @JsonInclude(JsonInclude.Include.NON_NULL) YearInfo yearInfo,
-        @JsonInclude(JsonInclude.Include.NON_NULL) DecadeInfo decadeInfo) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) DecadeInfo decadeInfo,
+        @JsonInclude(JsonInclude.Include.NON_NULL) TiaoHou tiaoHou) {
+
+    /** 兼容旧调用：无 tiaoHou。 */
+    public Report(Topic topic, String topicName, Integer targetYear, ChildrenSchool childrenSchool, String ruleSetVersion,
+                  Summary summary, List<Section> sections, List<String> notices, YearInfo yearInfo, DecadeInfo decadeInfo) {
+        this(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yearInfo, decadeInfo, null);
+    }
 
     /** 兼容旧调用：无 decadeInfo。 */
     public Report(Topic topic, String topicName, Integer targetYear, ChildrenSchool childrenSchool, String ruleSetVersion,
@@ -33,15 +40,24 @@ public record Report(
                     .map(t -> new DecadeTrend(t.index(), t.ganZhi(), t.startAge(), t.endAge(), null, null, t.level())).toList();
             di = new DecadeInfo(di.index(), di.ganZhi(), di.startAge(), di.endAge(), null, null, trend);
         }
-        if (yi == yearInfo && di == decadeInfo) return this;
-        return new Report(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yi, di);
+        TiaoHou th = tiaoHou == null ? null : tiaoHou.withoutBirthDate();
+        if (yi == yearInfo && di == decadeInfo && th == tiaoHou) return this;
+        return new Report(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yi, di, th);
     }
 
     public record Summary(String level, String text) {}
     public record Section(String key, String title, List<Conclusion> conclusions) {}
     public record Conclusion(String ruleId, String title, String text, String polarity, String level,
                              List<String> tags, String school, List<Citation> citations,
-                             String plainText) {}
+                             String plainText,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String category,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String grade) {
+        /** 兼容旧调用：无 category / grade。 */
+        public Conclusion(String ruleId, String title, String text, String polarity, String level,
+                          List<String> tags, String school, List<Citation> citations, String plainText) {
+            this(ruleId, title, text, polarity, level, tags, school, citations, plainText, null, null);
+        }
+    }
     public record YearInfo(int year, String ganZhi, YearDecade decade, List<Trend> trend) {}
     public record YearDecade(String ganZhi, Integer startYear, Integer endYear) {}
     public record Trend(int year, String ganZhi, String level) {}

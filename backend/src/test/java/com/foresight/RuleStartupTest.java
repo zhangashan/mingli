@@ -22,4 +22,17 @@ class RuleStartupTest {
         assertNotNull(t);
         assertTrue(t.getMessage().contains("BAD-001"));
     }
+
+    @Test
+    void applicationRefusesToStartWithBrokenTiaoHou(@TempDir Path dir) throws Exception {
+        Files.createDirectories(dir.resolve("rules"));
+        Files.writeString(dir.resolve("rules/manifest.json"), "{\"ruleSetVersion\":\"1.0.0\",\"mode\":\"TIAO_HOU\",\"sources\":{}}");
+        Throwable t = assertThrows(Throwable.class, () -> new SpringApplicationBuilder(ForesightApplication.class)
+                .profiles("test")
+                .run("--server.port=0", "--foresight.tiao-hou.location=" + dir.toUri(),
+                        "--spring.datasource.url=jdbc:h2:mem:qtstartup;MODE=MySQL;DATABASE_TO_LOWER=TRUE"));
+        while (t != null && !(t instanceof RuleLoadException)) t = t.getCause();
+        assertNotNull(t);
+        assertTrue(t.getMessage().contains("穷通调候"), t.getMessage());
+    }
 }

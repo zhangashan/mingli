@@ -15,7 +15,8 @@ public enum Topic {
     SIBLINGS("兄弟", false, false),
     HEALTH("健康", false, false),
     PERSONALITY("性情", false, false),
-    MIGRATION("迁移与外出", false, false);
+    MIGRATION("迁移与外出", false, false),
+    TIAO_HOU("穷通调候", false, false);
 
     public final String label;
     public final boolean requiresYear;

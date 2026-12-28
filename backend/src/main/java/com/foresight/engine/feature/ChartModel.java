@@ -298,6 +298,20 @@ final class ChartModel {
         f.put("strength.stem", Math.round(stem * cfg.stemWeight()));
         String mg = group(zhiGod[1]);
         f.put("strength.inSeason", mg.equals("比劫") || mg.equals("印") || rulingGroup.equals("比劫") || rulingGroup.equals("印"));
+        boolean hasStrongNonTomb = false, hasTombRoot = false;
+        for (int i = 0; i < n; i++) {
+            boolean dmInBranch = false, strongHidden = false;
+            for (BaziTables.Hidden h : t.hidden(zhi[i])) {
+                if (eOf(h.gan()).equals(dmE)) {
+                    dmInBranch = true;
+                    if (!h.weight().equals("RESIDUAL")) strongHidden = true;
+                }
+            }
+            if (!dmInBranch) continue;
+            if (tomb(zhi[i])) hasTombRoot = true;
+            else if (strongHidden || Set.of("长生", "临官", "帝旺").contains(t.stage(dm, zhi[i]))) hasStrongNonTomb = true;
+        }
+        f.put("strength.rootedInTomb", !hasStrongNonTomb && hasTombRoot);
     }
 
     // ------------------------------------------------------------------ §7
@@ -359,6 +373,7 @@ final class ChartModel {
         f.put("gender", chart.gender().name());
         f.put("dayMaster", dm);
         f.put("dayMasterElement", dmE);
+        f.put("dayMasterPolarity", yang(dm) ? "YANG" : "YIN");
         f.put("hasHourPillar", hasHour());
         f.put("month.zhi", zhi[1]);
         f.put("month.season", season);
@@ -391,6 +406,8 @@ final class ChartModel {
         Set<String> seen = new HashSet<>();
         for (int i = 0; i < n; i++) { seen.add(gan[i]); for (BaziTables.Hidden h : t.hidden(zhi[i])) seen.add(h.gan()); }
         for (String s : BaziTables.GAN) f.put("stems." + s + ".present", seen.contains(s));
+        Set<String> seenZhi = new HashSet<>(Arrays.asList(zhi));
+        for (String z : BaziTables.ZHI) f.put("branches." + z + ".present", seenZhi.contains(z));
 
         God top = null;
         for (God g : gods.values()) {
@@ -432,6 +449,7 @@ final class ChartModel {
                 }
                 continue;
             }
+            if (i == 2) f.put(zk + "zhi", zhi[2]);
             f.put(zk + "mainTenGod", zhiGod[i]);
             f.put(zk + "group", group(zhiGod[i]));
             f.put(zk + "clashed", rel.has("CHONG", i));
@@ -471,5 +489,84 @@ final class ChartModel {
         f.put("rel.monthTombClash", tomb(zhi[1]) && monthClash);
         f.put("rel.dayMasterCombined", rel.dayMasterPartner >= 0);
         f.put("rel.dayMasterCombineGod", rel.dayMasterPartner >= 0 ? ganGod[rel.dayMasterPartner] : null);
+
+        List<String> sanHeElems = new ArrayList<>();
+        for (List<String> group : t.relations("SANHE")) {
+            String a = group.get(0), mid = group.get(1), c = group.get(2);
+            if (seenZhi.contains(mid) && (seenZhi.contains(a) || seenZhi.contains(c))) {
+                String e = t.element(mid);
+                if (!sanHeElems.contains(e)) sanHeElems.add(e);
+            }
+        }
+        f.put("rel.sanHeElements", List.copyOf(sanHeElems));
+        f.put("rel.stemCombineStatus", stemCombineStatus());
+        f.put("rel.clashResolvedByCombine", rel.branchPairs.stream().anyMatch(p -> p.type().equals("CHONG") && p.resolved()));
+        f.put("rel.combineTriggersClash", combineTriggersClash());
+        f.put("rel.birthBranchClashed", rel.branchPairs.stream().anyMatch(p -> p.type().equals("CHONG") && !p.resolved() && "寅申巳亥".contains(zhi[p.a()])));
+        f.put("rel.peachBranchClashed", rel.branchPairs.stream().anyMatch(p -> p.type().equals("CHONG") && !p.resolved() && cardinal(zhi[p.a()])));
+        f.put("rel.clashDominance", clashDominance());
+    }
+
+    private String stemCombineStatus() {
+        for (int k = 1; k + 1 < n; k++) {
+            if (t.paired("HE", gan[k - 1], gan[k]) && t.paired("HE", gan[k], gan[k + 1])) return "JEALOUS";
+        }
+        for (int a = 0; a < n; a++) {
+            for (int b = a + 2; b < n; b++) {
+                if (!t.paired("HE", gan[a], gan[b])) continue;
+                String ea = eOf(gan[a]), eb = eOf(gan[b]);
+                for (int mid = a + 1; mid < b; mid++) {
+                    String em = eOf(gan[mid]);
+                    if (BaziTables.controls(em, ea) || BaziTables.controls(em, eb)) return "BLOCKED";
+                }
+            }
+        }
+        if (n == 4 && t.paired("HE", gan[0], gan[3])) return "FAR";
+        for (int i = 0; i + 1 < n; i++) if (t.paired("HE", gan[i], gan[i + 1])) return "NORMAL";
+        return "NONE";
+    }
+
+    private boolean sameSanHe(String a, String b) {
+        if (a.equals(b)) return false;
+        for (List<String> grp : t.relations("SANHE")) if (grp.contains(a) && grp.contains(b)) return true;
+        return false;
+    }
+
+    private boolean combineTriggersClash() {
+        if (n < 4) return false;
+        for (int i = 0; i < n; i++) {
+            String z = zhi[i];
+            int cnt = 0;
+            for (String b : zhi) if (b.equals(z)) cnt++;
+            if (cnt != 2) continue;
+            String opp = null, fourth = null;
+            for (String b : zhi) {
+                if (b.equals(z)) continue;
+                if (t.paired("CHONG", z, b)) opp = b;
+                else fourth = b;
+            }
+            if (opp != null && fourth != null && (t.paired("LIUHE", z, fourth) || sameSanHe(z, fourth))) return true;
+        }
+        return false;
+    }
+
+    private String clashDominance() {
+        boolean any = false, weakClashesStrong = false, strongClashesWeak = false;
+        for (RelationAnalyzer.Pair p : rel.branchPairs) {
+            if (!p.type().equals("CHONG") || p.resolved()) continue;
+            any = true;
+            double sa = sh(eOf(zhi[p.a()])), sb = sh(eOf(zhi[p.b()]));
+            double diff = Math.abs(sa - sb);
+            if (diff >= 12.0) {
+                int strongIdx = sa > sb ? p.a() : p.b();
+                int weakIdx = sa > sb ? p.b() : p.a();
+                if ((strongIdx == 1 || strongIdx == 2) && weakIdx > strongIdx) weakClashesStrong = true;
+                else strongClashesWeak = true;
+            }
+        }
+        if (!any) return "NONE";
+        if (weakClashesStrong) return "WEAK_CLASHES_STRONG";
+        if (strongClashesWeak) return "STRONG_CLASHES_WEAK";
+        return "BALANCED";
     }
 }

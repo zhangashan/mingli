@@ -1618,5 +1618,117 @@
       }
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-SHI-YINCAI-040",
+    "name": "食神：印来夺食透财以解",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "食神带印透财"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "印夺食透财解",
+      "textTemplate": "食神格遇印夺食本为格病，透财制印护食，以财为药，可得富贵。",
+      "plainTextTemplate": "食神格原本怕印星压制食神、断了生财之源，但透出财星后正好反过来克制印星、护住食神，属于“有病得药”，财路反而能打开。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "财运",
+        "救应"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1959,
+        "lineEnd": 1959,
+        "quote": "更有印来夺食，透财以解，亦有富贵，须就其全局之势而断之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-43-YR-CAIWUSHI-049",
+    "name": "阳刃：用财无食伤通关",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.blade",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 56,
+    "then": {
+      "title": "阳刃见财无食伤",
+      "textTemplate": "阳刃见财而无食伤转刃生财，亦无官煞制刃，刃财相搏，难成富局。",
+      "plainTextTemplate": "阳刃格见到财星，但缺少食伤居中疏通转化，也没有官煞约束阳刃，容易形成硬碰硬的局面，财来财去、不易蓄积。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "财运",
+        "阳刃"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十三、论阳刃",
+        "lineStart": 2207,
+        "lineEnd": 2207,
+        "quote": "更若阳刃用财，格所不喜，然财根深而用伤食，以转刃生财，虽不比建禄月劫，可以取贵，亦可就富。不然，则刃与财相搏，不成局矣。"
+      }
+    ],
+    "status": "reviewed"
   }
 ]

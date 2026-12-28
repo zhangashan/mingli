@@ -1931,5 +1931,1149 @@
       }
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-31-GUAN-DANYONG-031",
+    "name": "正官：单用财胜于单用印",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.officer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "官用财"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "正官单用财",
+      "textTemplate": "正官格身旺单用财星生官，任事有为，较单用印护更为显赫。",
+      "plainTextTemplate": "正官格且日主自身有力量，单独用财星来生扶正官，做事主动担当、成就感更突出，比单靠印星庇护更容易崭露头角。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "正官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1717,
+        "lineEnd": 1717,
+        "quote": "若财印不以两用，则单用印不若单用财，以印能护官，亦能泄官，而财生官也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1718,
+        "lineEnd": 1718,
+        "quote": "身旺任事，自较受庇于人为显赫，若身弱，则转不如受庇之为安逸矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-31-GUAN-HUAYIN-032",
+    "name": "正官：化官为印而透财",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.officer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.monthTransformedToYin",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "化官为印透财",
+      "textTemplate": "月令正官会合化印，天干透财损印清局，秀气非常，为贵格。",
+      "plainTextTemplate": "月令正官在地支会合成印星格局，天干又透出财星来适当节制过旺的印星，使全局清透秀气，属于高层次的事业格局。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "正官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1717,
+        "lineEnd": 1717,
+        "quote": "若化官为印而透财，则又为甚秀，大贵之格也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-31-GUAN-SHANGYIN-033",
+    "name": "正官：官带伤用印忌见财",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.officer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "官带伤用印"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.caiYinCombined",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "官带伤用印见财",
+      "textTemplate": "官格透伤本赖印护，再见财星则去印护伤，官星反受其累。",
+      "plainTextTemplate": "正官格遇上伤官，原本全靠印星克制伤官来护住官星；此时如果又出现财星，财星会先克坏印星、反而放任伤官去冲击官星，容易让事业进展受阻。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "格局",
+        "正官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1721,
+        "lineEnd": 1721,
+        "quote": "至于官格透伤用印者，又忌见财，以财能去印，未能生官，而适以护伤故也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-31-GUAN-DIEYIN-034",
+    "name": "正官：官带伤叠印合财反成救应",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.officer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "官带伤用印"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.stemCount",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "path": "layout.caiYinCombined",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-31-GUAN-SHANGYIN-033"
+    ],
+    "priority": 68,
+    "then": {
+      "title": "叠印合财护官",
+      "textTemplate": "官带伤用印而逢财，喜两印并透，一印合去财星，一印制伤护官，反成救应之贵。",
+      "plainTextTemplate": "正官带伤用印本来忌见财星，但天干同时透出两重印星：一重印星把财星合住，另一重印星继续制伏伤官、护住官星，化隐患为助力，反而成就佳局。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1721,
+        "lineEnd": 1721,
+        "quote": "却不知丙丁并透，用一而足，以丁合壬而财去，以丙制伤而官清，无情而愈有情。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-SHABING-035",
+    "name": "印绶：身轻印重或身重印轻用七煞",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "印用七煞"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "VERY_STRONG"
+                  ]
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "MODERATE"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "VERY_WEAK"
+                  ]
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "印用七煞有情",
+      "textTemplate": "印格用七煞生印，适逢身重印轻或身轻印重，有所不足而借煞补之，煞印有情。",
+      "plainTextTemplate": "印绶格用七煞来生印，正好命局属于身强印偏轻或身弱印偏重、略有欠缺的情况，七煞进来正好起到补足和转化的作用，压力能转化为资历与权责。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "印绶"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1861,
+        "lineEnd": 1861,
+        "quote": "有用偏官者，偏官本非美物，藉其生印，不得已而用之。故必身重印轻，或身轻印重，有所不足，始为有性。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-SHAZHONG-036",
+    "name": "印绶：身印并重再用七煞",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "印用七煞"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "身印并重用煞",
+      "textTemplate": "身旺印重而再用七煞，过犹不及，反嫌滞重劳碌，宜见财食疏通。",
+      "plainTextTemplate": "自身已经很强、印星也很厚重，此时再用七煞继续生印，反而显得过满拥堵，事业上容易辛苦劳碌而回报不对称，需要财星或食伤来疏通释放。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "格局",
+        "印绶"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1861,
+        "lineEnd": 1861,
+        "quote": "若身印并重而用七煞，非孤则贫矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-GUANSHANG-037",
+    "name": "印绶：印用官带伤食",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "印用官带伤食"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 56,
+    "then": {
+      "title": "印用官带伤食",
+      "textTemplate": "月令印绶，干透官星而兼见伤食，得印星制伤护官，不忌伤食破局。",
+      "plainTextTemplate": "印绶格透出正官，虽然同时见到食伤，但月令印星强而有力，能够克制食伤、保护正官，因此不致因才华锋芒而伤及职权与根基。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "格局",
+        "印绶"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1880,
+        "lineEnd": 1880,
+        "quote": "月令印绶，干透官印，兼透伤食，当以印绶制伤护官为用。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-JINGTOU-038",
+    "name": "印绶：官煞竞透须取清",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "印官煞竞透"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "印格官煞竞透",
+      "textTemplate": "印格官煞并透，须有合煞留官或食伤制煞以取清，取清则贵，混杂则减格。",
+      "plainTextTemplate": "印绶格同时透出正官和七煞，容易方向杂乱、权责不清；如果原局能合去或制伏其一、让格局变清，便能成贵格，否则成就容易打折扣。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "格局",
+        "清浊"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1869,
+        "lineEnd": 1869,
+        "quote": "又有印而兼透官煞者，或合煞，或有制，皆为贵格。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-SHI-SHACAI-039",
+    "name": "食神：食神带煞忌见财",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "食神带煞"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 62,
+    "then": {
+      "title": "食神带煞见财",
+      "textTemplate": "食神制煞最忌财星并透，财反泄食党煞，制伏失力，多生波折。",
+      "plainTextTemplate": "食神格原本以食神制伏七煞来立身，最忌讳再透出财星——财星会把食神的力量转去生助七煞，不但制不住压力反而助长压力，事业容易出现反复波折。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "格局",
+        "食神"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1964,
+        "lineEnd": 1964,
+        "quote": "若见财则食神生财，财生煞，不但不制，反转而生煞矣，故以为忌"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-SHI-GUANSHA-041",
+    "name": "食神：官煞竞出降格",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "groups.官煞.mixed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "食神官煞竞出",
+      "textTemplate": "食神格而官煞竞出，虽可成局，然泄财攻身、清气受损，难臻大贵。",
+      "plainTextTemplate": "食神格如果同时出现正官和七煞混杂，虽然仍能成局立业，但容易分散财气与精力，格局不够纯粹，职级或天花板相对受限。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "格局",
+        "食神"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1959,
+        "lineEnd": 1959,
+        "quote": "至于食神而官煞竞出，亦可成局，但不甚贵耳。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-39-SHA-DUOSHI-042",
+    "name": "偏官：煞用食制忌印透夺食",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.killer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "煞用食制"
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 62,
+    "then": {
+      "title": "煞用食制见印",
+      "textTemplate": "煞用食制，忌印透干夺食护煞；若煞强食泄而印露无财解救，格局转败。",
+      "plainTextTemplate": "七煞格用食神制伏七煞时，忌讳印星透出压制食神——食神一旦被夺，七煞就失去约束，容易感到施展不开、外部压力增大；需见财星制印方可解围。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "格局",
+        "七煞"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十九、论偏官",
+        "lineStart": 2046,
+        "lineEnd": 2046,
+        "quote": "煞用食制，不要露财透印，以财能转食生煞，而印能去食护煞也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十九、论偏官",
+        "lineStart": 2046,
+        "lineEnd": 2046,
+        "quote": "若煞强食泄而印露，则破局矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-39-SHA-RENDANG-043",
+    "name": "偏官：煞无食制而用刃当煞",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.killer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "煞用刃当"
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "煞用刃当",
+      "textTemplate": "七煞无食制而以阳刃抵挡，刚决有担当，纯煞无官混杂则能立威。",
+      "plainTextTemplate": "七煞格没有食神制伏，而是靠自身阳刃的强韧气势直接抵挡七煞，执行力与决断力强，适合在竞争激烈或需独当一面的领域建功，忌再混入正官。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "七煞"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十、论偏官取运",
+        "lineStart": 2105,
+        "lineEnd": 2105,
+        "quote": "煞无食制而用刃当煞，煞轻刃重则喜助煞，刃轻煞重，则宜制伏，无食可夺，印运何伤？七煞既纯，杂官不利。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-39-SHA-ZAGUAN-044",
+    "name": "偏官：煞带正官须去留取清",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.killer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "煞带正官"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "煞带正官取清",
+      "textTemplate": "七煞格杂见正官，贵在去官留煞或去煞留官以取清，月令真神留纯则贵。",
+      "plainTextTemplate": "七煞格同时混见正官，职权路线容易左右摇摆；若命局或行运能合去、制去其一（尤以留住月令当令的七煞为佳），格局变清后同样可以成就一番事业。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "格局",
+        "清浊"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十九、论偏官",
+        "lineStart": 2058,
+        "lineEnd": 2058,
+        "quote": "有煞而杂官者，或去官，或去煞，取清则贵。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-41-SG-SHAYIN-045",
+    "name": "伤官：伤官用煞印",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "伤官用煞印"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 62,
+    "then": {
+      "title": "伤官用煞印",
+      "textTemplate": "伤官带煞而透印，印能制伤扶身，煞因伤而有制，无财破印则为权威贵格。",
+      "plainTextTemplate": "伤官格同时见到七煞与印星，印星既化解七煞又收敛伤官、扶助自身，只要没有财星来破印，才华与威望兼备，容易在专业或管理岗位脱颖而出。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "伤官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2127,
+        "lineEnd": 2127,
+        "quote": "有伤官用煞印者，伤多身弱，赖煞生印以邦身而制伤"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2127,
+        "lineEnd": 2127,
+        "quote": "煞因伤而有制，两得其宜，只要无财，便为贵格"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-41-SG-CAIYIN-046",
+    "name": "伤官：兼用财印须两清不相碍",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "伤官兼用财印"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "伤官兼用财印",
+      "textTemplate": "伤官兼用财印，须干头位隔两清、调停中和方贵；若财印紧贴相战则格局不秀。",
+      "plainTextTemplate": "伤官格同时出现财星与印星，两者本性相克，关键看位置是否隔开、互不干扰：若位置清朗就能相辅相成、兼得才智与实利；若紧贴相战则容易进退失据。",
+      "polarity": "NEUTRAL",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "格局",
+        "伤官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2125,
+        "lineEnd": 2125,
+        "quote": "有伤官兼用财印者，财印相克，本不并用，只要干头两清而不相碍；又必生财者，财太旺而带印，佩印者印太重而带财，调停中和，遂为贵格。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-41-SG-DAISHA-047",
+    "name": "伤官：伤官带煞无印",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "伤官带煞"
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 56,
+    "then": {
+      "title": "伤官带煞无印",
+      "textTemplate": "伤官驾煞而原局无印，以伤制煞立威，行运喜印化煞制伤，忌财生煞攻身。",
+      "plainTextTemplate": "伤官格带七煞而原局没有印星，全凭自身锋芒与谋略去驾驭压力，做事果敢犀利；行运最喜见到印星调和，忌财星助长压力。",
+      "polarity": "NEUTRAL",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "格局",
+        "伤官"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十二、论伤官取运",
+        "lineStart": 2172,
+        "lineEnd": 2172,
+        "quote": "伤官带煞，喜印忌财，然伤重煞轻，运喜印而财亦吉。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十二、论伤官取运",
+        "lineStart": 2173,
+        "lineEnd": 2173,
+        "quote": "伤官带煞而原局无印，普通皆喜印化煞制伤扶身，为最佳之运"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-43-YR-HUAYIN-048",
+    "name": "阳刃：戊生午月化刃为印",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.blade",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "pattern.monthTransformedToYin",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 62,
+    "then": {
+      "title": "阳刃化印",
+      "textTemplate": "月令阳刃会火透印，化刃为印而去刃存印，其格愈清；最忌财煞并透破印。",
+      "plainTextTemplate": "月令阳刃因地支会局且天干透印，把刚猛的羊刃转化成了温和有力的印星，格局因此变得清纯体面；最忌讳财星与七煞一起透出破坏印星。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "阳刃"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十三、论阳刃",
+        "lineStart": 2205,
+        "lineEnd": 2205,
+        "quote": "若戊生午月，干透丙火，支会火乙，则化刃为印，或官或煞，透则去刃存印其格愈清。倘或财煞并透露，则犯去印存煞之忌，不作生煞制煞之例，富贵两空矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-45-JL-SHAZHI-050",
+    "name": "建禄月劫：禄劫用煞须食制",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.lu",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "禄劫用煞食制"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "禄劫用煞食制",
+      "textTemplate": "禄劫身旺用七煞，喜食神制伏得宜，忌财党煞或印夺食。",
+      "plainTextTemplate": "建禄月劫格自身气势充足，取七煞为用且配有食神制伏，能将竞争与压力转化为实权与业绩；平时忌讳财星助煞或印星压制食神。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "格局",
+        "禄劫"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2248,
+        "lineEnd": 2248,
+        "quote": "禄劫用煞，必须制伏台"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2249,
+        "lineEnd": 2249,
+        "quote": "禄劫用煞，与普通用煞相同，身旺煞强，以食神制煞为用。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-45-JL-JINGCHU-051",
+    "name": "建禄月劫：官煞竞出须取清",
+    "topics": [
+      "CAREER"
+    ],
+    "category": "career.lu",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "禄劫官煞并出"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "禄劫官煞并出",
+      "textTemplate": "禄劫格官煞竞出，必以合煞留官或制煞留官取清，方为贵格。",
+      "plainTextTemplate": "建禄月劫格同时透出正官和七煞，容易精力分散、角色重叠；需要通过合去或制伏其中一方来取清格局，方向专一后事业才能迈上新台阶。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "格局",
+        "清浊"
+      ],
+      "section": "career"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2254,
+        "lineEnd": 2254,
+        "quote": "更有禄劫而官煞竞出，必取清方为贵格。"
+      }
+    ],
+    "status": "reviewed"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "ruleSetVersion": "2.0.0",
+  "ruleSetVersion": "2.1.0",
   "schemaVersion": "1.0",
   "sources": {
     "原注滴天髓": "原注滴天髓.md",
@@ -19,5 +19,28 @@
     "health.json",
     "personality.json",
     "migration.json"
-  ]
+  ],
+  "counts": {
+    "totalRules": 482,
+    "totalCitations": 761,
+    "byFile": {
+      "overall.json": 169,
+      "career.json": 49,
+      "wealth.json": 28,
+      "marriage.json": 41,
+      "children.json": 39,
+      "annual.json": 62,
+      "parents.json": 15,
+      "siblings.json": 12,
+      "health.json": 17,
+      "personality.json": 41,
+      "migration.json": 9
+    },
+    "citationsByBook": {
+      "子平真诠评注": 365,
+      "滴天髓阐微": 96,
+      "原注滴天髓": 225,
+      "渊海子平": 75
+    }
+  }
 }

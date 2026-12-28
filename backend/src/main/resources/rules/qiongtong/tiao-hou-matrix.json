@@ -1,0 +1,6536 @@
+{
+  "ruleSetVersion": "1.0.0",
+  "schemaVersion": "1.0",
+  "mode": "TIAO_HOU",
+  "dayStems": [
+    "甲",
+    "乙",
+    "丙",
+    "丁",
+    "戊",
+    "己",
+    "庚",
+    "辛",
+    "壬",
+    "癸"
+  ],
+  "monthBranches": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+  ],
+  "entries": [
+    {
+      "dayStem": "甲",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春尚有余寒，雨水后木气渐旺",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "庚",
+        "丁",
+        "戊"
+      ],
+      "tabooStems": [
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "初春尚有余寒，得丙癸透，富贵双全。",
+        "plain": "正月甲木在雨水前仍带余寒，宜以丙火温暖、癸水滋润；雨水后木气转旺，则可转看庚金与丁火。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春甲木总论 / 正二月甲木一例",
+        "lineStart": 226,
+        "lineEnd": 282,
+        "sections": [
+          {
+            "chapter": "三春甲木总论",
+            "lineStart": 226,
+            "lineEnd": 228
+          },
+          {
+            "chapter": "正二月甲木一例",
+            "lineStart": 229,
+            "lineEnd": 282
+          }
+        ],
+        "note": "正二月甲木合为一例，正月、二月小标题下仅有命例。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二月甲木一例",
+          "lineStart": 231,
+          "lineEnd": 231,
+          "quote": "正月甲木，初春尚有余寒，得丙癸透，富贵双全，癸藏丙透，名寒木向阳，主大富贵倘风水不及，亦不失儒林俊秀，如无丙癸，平常人也。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三春甲木总论",
+          "lineStart": 228,
+          "lineEnd": 228,
+          "quote": "一初春，雨水之前，尚有余寒，丙癸并用，以丙火为主要，二仲春，雨水之后，鼓雨之前，重见生旺，必用庚金",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春木乘旺气，阳气渐壮",
+      "primaryStems": [
+        "庚",
+        "丁"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "正二月甲木一例，木乘旺气，先看庚、次取丁。",
+        "plain": "二月甲木正值旺相，宜先用庚金修剪，再用丁火制金泄秀，戊土可扶助庚金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正二月甲木一例",
+        "lineStart": 229,
+        "lineEnd": 282,
+        "sections": [
+          {
+            "chapter": "正二月甲木一例",
+            "lineStart": 229,
+            "lineEnd": 282
+          }
+        ],
+        "note": "正二月甲木合为一例，正月、二月小标题下仅有命例。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二月甲木一例",
+          "lineStart": 241,
+          "lineEnd": 241,
+          "quote": "正二月甲木一例，木乘旺气，无金必殃，先看庚、次取丁，有庚，木能成器，有丁，木火通明",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二月甲木一例",
+          "lineStart": 255,
+          "lineEnd": 255,
+          "quote": "总之，正二月甲木，有庚戊者上命，如有丁透，大富大贵之命，盖非戊庚金失母故也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春阳壮木渴，木气将竭",
+      "primaryStems": [
+        "庚",
+        "壬"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [
+        "丙",
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "三月木气将竭，先取庚，次取壬。",
+        "plain": "三月甲木已近春末，木气将竭又偏燥渴，宜先用庚金修整，再用壬水润泽。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月甲木",
+        "lineStart": 283,
+        "lineEnd": 320,
+        "sections": [
+          {
+            "chapter": "三月甲木",
+            "lineStart": 283,
+            "lineEnd": 320
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月甲木",
+          "lineStart": 285,
+          "lineEnd": 285,
+          "quote": "三月木气将竭，先取庚，次取壬。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月甲木",
+          "lineStart": 286,
+          "lineEnd": 286,
+          "quote": "三月春深木老，重见生旺，宜用庚金，有金啄凿，可成栋梁，阳盛木渴宜用壬水，泄庚润木，枝叶繁茂",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月甲木",
+          "lineStart": 295,
+          "lineEnd": 295,
+          "quote": "总之三月甲木，先庚次壬，或支成金局，方可用丁，不然，三月无用丁之法。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏木气已退，丙火司权，木性枯焦",
+      "primaryStems": [
+        "癸",
+        "丁"
+      ],
+      "secondaryStems": [
+        "庚",
+        "壬"
+      ],
+      "tabooStems": [
+        "丙",
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "四月木气已退，丙火司权，先癸次丁，又须有庚透。",
+        "plain": "四月甲木处在初夏燥热之中，首要是癸水润泽，其次用丁火泄秀，并宜有庚金为癸水提供源头。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏甲木总论 / 四月甲木",
+        "lineStart": 321,
+        "lineEnd": 347,
+        "sections": [
+          {
+            "chapter": "三夏甲木总论",
+            "lineStart": 321,
+            "lineEnd": 324
+          },
+          {
+            "chapter": "四月甲木",
+            "lineStart": 325,
+            "lineEnd": 347
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月甲木",
+          "lineStart": 327,
+          "lineEnd": 327,
+          "quote": "四月木气已退，丙火司权，先癸次丁，又须有庚透。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月甲木",
+          "lineStart": 328,
+          "lineEnd": 328,
+          "quote": "三夏木性枯焦，调候为急，以癸水为主要之神，根润木荣，宜泄其秀，故次用丁火",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏木性虚焦，火燥木枯",
+      "primaryStems": [
+        "癸",
+        "丁",
+        "庚"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月先癸后丁，庚金次之。",
+        "plain": "五月甲木燥热枯焦，先取癸水润泽，再取丁火，庚金用来生水配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏甲木总论 / 五六月甲木一例",
+        "lineStart": 321,
+        "lineEnd": 399,
+        "sections": [
+          {
+            "chapter": "三夏甲木总论",
+            "lineStart": 321,
+            "lineEnd": 324
+          },
+          {
+            "chapter": "五六月甲木一例",
+            "lineStart": 348,
+            "lineEnd": 399
+          }
+        ],
+        "note": "五六月甲木合为一例。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五六月甲木一例",
+          "lineStart": 350,
+          "lineEnd": 350,
+          "quote": "五六月甲木,木性虚焦，一理共推，五月先癸后丁，庚金次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五六月甲木一例",
+          "lineStart": 352,
+          "lineEnd": 352,
+          "quote": "木性虚焦，调候为急，不能缺癸，丁火为佐，水仗金生，以庚为配合",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏炎燥，大暑后三伏生寒",
+      "primaryStems": [
+        "丁",
+        "庚"
+      ],
+      "secondaryStems": [
+        "癸"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "六月三伏生寒，丁火退气，先丁后庚，无癸亦可。",
+        "plain": "六月甲木大暑前仍需癸水，大暑后金水进气，可先用丁火、后用庚金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏甲木总论 / 五六月甲木一例",
+        "lineStart": 321,
+        "lineEnd": 399,
+        "sections": [
+          {
+            "chapter": "三夏甲木总论",
+            "lineStart": 321,
+            "lineEnd": 324
+          },
+          {
+            "chapter": "五六月甲木一例",
+            "lineStart": 348,
+            "lineEnd": 399
+          }
+        ],
+        "note": "五六月甲木合为一例。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五六月甲木一例",
+          "lineStart": 351,
+          "lineEnd": 351,
+          "quote": "六月三伏生寒，丁火退气，先丁后庚，无癸亦可",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五六月甲木一例",
+          "lineStart": 354,
+          "lineEnd": 354,
+          "quote": "大暑前，无癸不能取贵，见庚丁，不过异途小富，同上四月，大暑后，无癸见庚丁，亦可取贵，此其不同之点",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋木性将枯，金土乘旺",
+      "primaryStems": [
+        "丁",
+        "庚"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "七月甲木，丁火为尊，庚金次之，但不可少。",
+        "plain": "七月甲木以丁火炼金为先，庚金为次，二者配合才能成器；遇水伤丁时需戊土救护。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋甲木总论 / 七月甲木",
+        "lineStart": 400,
+        "lineEnd": 438,
+        "sections": [
+          {
+            "chapter": "三秋甲木总论",
+            "lineStart": 400,
+            "lineEnd": 403
+          },
+          {
+            "chapter": "七月甲木",
+            "lineStart": 404,
+            "lineEnd": 438
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月甲木",
+          "lineStart": 416,
+          "lineEnd": 416,
+          "quote": "总之七月甲木，丁火为尊，庚金次之，但不可少",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月甲木",
+          "lineStart": 406,
+          "lineEnd": 406,
+          "quote": "七月甲堪为戟，然非丁不能造庚，非庚不能造甲，丁庚两透，科甲可许。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋木衰金旺，秋气渐深",
+      "primaryStems": [
+        "丁",
+        "丙",
+        "庚"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "八月甲木，木衰金旺，丁火为先，次用丙火，庚金再次。",
+        "plain": "八月甲木衰而金旺，先用丁火制金，其次用丙火调候，庚金再次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋甲木总论 / 八月甲木",
+        "lineStart": 400,
+        "lineEnd": 472,
+        "sections": [
+          {
+            "chapter": "三秋甲木总论",
+            "lineStart": 400,
+            "lineEnd": 403
+          },
+          {
+            "chapter": "八月甲木",
+            "lineStart": 439,
+            "lineEnd": 472
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月甲木",
+          "lineStart": 441,
+          "lineEnd": 441,
+          "quote": "八月甲木，木衰金旺，丁火为先，次用丙火，庚金再次。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月甲木",
+          "lineStart": 442,
+          "lineEnd": 442,
+          "quote": "八月甲木，木气休囚，金旺乘仅，用丁所以制金，用丙所以调候，月令金神当旺，故以丁火为先，无丁用丙，炼金丁火之力强，调候丙火之力足，各有优点",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋气寒土燥，木性凋零",
+      "primaryStems": [
+        "丁",
+        "癸",
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚",
+        "戊"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月甲木，木性凋零，丁火壬癸滋扶。",
+        "plain": "九月甲木凋零，月令又是燥土，宜有丁火温暖、壬癸水润泽，再配合庚金或戊土取用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋甲木总论 / 九月甲木",
+        "lineStart": 400,
+        "lineEnd": 531,
+        "sections": [
+          {
+            "chapter": "三秋甲木总论",
+            "lineStart": 400,
+            "lineEnd": 403
+          },
+          {
+            "chapter": "九月甲木",
+            "lineStart": 473,
+            "lineEnd": 531
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月甲木",
+          "lineStart": 475,
+          "lineEnd": 475,
+          "quote": "九月甲木，木性凋零，丁火壬癸滋扶。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月甲木",
+          "lineStart": 476,
+          "lineEnd": 476,
+          "quote": "九月秋深气寒，甲木凋残，月垣又为燥土，不能润水养木，故不论用戊用庚，四柱宜有丁火壬癸为配合，见水则土润，见火则木秀，凋残之木，得水火滋扶而用戊庚，方为上格。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬壬水当旺，木甫萌孽",
+      "primaryStems": [
+        "庚",
+        "丁"
+      ],
+      "secondaryStems": [
+        "丙",
+        "戊"
+      ],
+      "tabooStems": [
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "十月甲木，以庚为君，以丁为佐，丙火次之。",
+        "plain": "十月甲木以庚金为主、丁火为辅，丙火次之；若壬水过旺，需戊土来制约。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬甲木总论 / 十月甲木",
+        "lineStart": 532,
+        "lineEnd": 589,
+        "sections": [
+          {
+            "chapter": "三冬甲木总论",
+            "lineStart": 532,
+            "lineEnd": 535
+          },
+          {
+            "chapter": "十月甲木",
+            "lineStart": 536,
+            "lineEnd": 589
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月甲木",
+          "lineStart": 538,
+          "lineEnd": 538,
+          "quote": "十月甲木，以庚为君，以丁为佐，丙火次之，忌壬水泛木，须戊土为制。故戊又次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月甲木",
+          "lineStart": 548,
+          "lineEnd": 548,
+          "quote": "总之十月甲木，先庚后丁，戊土亦不可少。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬严寒，癸水司权",
+      "primaryStems": [
+        "丁",
+        "庚"
+      ],
+      "secondaryStems": [
+        "丙",
+        "戊"
+      ],
+      "tabooStems": [
+        "癸",
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "十一月甲木，本性生寒，先丁后庚，取丙佐之。",
+        "plain": "十一月甲木寒冷，先用丁火、后用庚金，并以丙火辅助温暖；癸水透出则妨碍火金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬甲木总论 / 十一月甲木",
+        "lineStart": 532,
+        "lineEnd": 632,
+        "sections": [
+          {
+            "chapter": "三冬甲木总论",
+            "lineStart": 532,
+            "lineEnd": 535
+          },
+          {
+            "chapter": "十一月甲木",
+            "lineStart": 590,
+            "lineEnd": 632
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月甲木",
+          "lineStart": 592,
+          "lineEnd": 592,
+          "quote": "十一月甲木，本性生寒，先丁后庚，取丙佐之，癸水司权，为火金之病。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月甲木",
+          "lineStart": 593,
+          "lineEnd": 593,
+          "quote": "十月庚先丁后，而十一月丁先庚后，木性生寒故也，寒木向阳，更宜丙火佐之，丙为太阳之火，调和气候，而丁火引木之性，故丙丁以并用为美，十一月癸水司令，癸不宜透，透则泄庚制丁，为火金之病也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "甲",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬寒冻，木性极寒",
+      "primaryStems": [
+        "庚",
+        "丁"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十二月甲木，天气寒冻，先用庚劈甲以引丁火。",
+        "plain": "十二月甲木极寒，先用庚金劈甲，再引丁火，并宜有丙火解冻。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬甲木总论 / 十二月甲木",
+        "lineStart": 532,
+        "lineEnd": 673,
+        "sections": [
+          {
+            "chapter": "三冬甲木总论",
+            "lineStart": 532,
+            "lineEnd": 535
+          },
+          {
+            "chapter": "十二月甲木",
+            "lineStart": 633,
+            "lineEnd": 673
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月甲木",
+          "lineStart": 635,
+          "lineEnd": 635,
+          "quote": "十二月甲木，天气寒冻，木性极寒，无发生之意，先用庚劈甲以引丁火，木火始有通明之象，故丁次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月甲木",
+          "lineStart": 636,
+          "lineEnd": 636,
+          "quote": "三冬甲木，为寒气所束缚，非丙火无发生之意，虽以庚丁取贵，不能无丙解冻也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春犹有余寒",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正月天气，犹有余寒，非丙不长，故先用丙，癸次之。",
+        "plain": "正月乙木仍有余寒，先用丙火温暖，再用癸水滋润。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春乙木总论 / 正月乙木",
+        "lineStart": 674,
+        "lineEnd": 723,
+        "sections": [
+          {
+            "chapter": "三春乙木总论",
+            "lineStart": 674,
+            "lineEnd": 677
+          },
+          {
+            "chapter": "正月乙木",
+            "lineStart": 678,
+            "lineEnd": 723
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月乙木",
+          "lineStart": 680,
+          "lineEnd": 680,
+          "quote": "正月天气，犹有余寒，非丙不长，虽有癸润，恐凝寒气，故先用丙，癸次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三春乙木总论",
+          "lineStart": 677,
+          "lineEnd": 677,
+          "quote": "丙火癸水，缺一不可，得丙照暖，枝叶繁茂，得癸滋养，根株润泽",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春阳气渐升，木不寒",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "二月阳气渐升，木不寒矣，以丙为君，癸为臣。",
+        "plain": "二月乙木已不寒冷，以丙火为主、癸水为辅，庚金宜藏支生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春乙木总论 / 二月乙木",
+        "lineStart": 674,
+        "lineEnd": 761,
+        "sections": [
+          {
+            "chapter": "三春乙木总论",
+            "lineStart": 674,
+            "lineEnd": 677
+          },
+          {
+            "chapter": "二月乙木",
+            "lineStart": 724,
+            "lineEnd": 761
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月乙木",
+          "lineStart": 726,
+          "lineEnd": 726,
+          "quote": "二月阳气渐升，木不寒矣，以丙为君，癸为臣，丙癸两透，庚藏，科甲富贵无疑。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月乙木",
+          "lineStart": 733,
+          "lineEnd": 733,
+          "quote": "二月乙木，与正月同看，丙癸并用，以丙为主，如四柱丙多，阳壮木渴，方用癸水。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春阳气愈炽",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [
+        "己",
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "三月阳气愈炽，先癸次丙。",
+        "plain": "三月阳气渐盛，乙木先取癸水滋养，再取丙火泄秀，不宜己土、庚金混杂。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春乙木总论 / 三月乙木",
+        "lineStart": 674,
+        "lineEnd": 792,
+        "sections": [
+          {
+            "chapter": "三春乙木总论",
+            "lineStart": 674,
+            "lineEnd": 677
+          },
+          {
+            "chapter": "三月乙木",
+            "lineStart": 762,
+            "lineEnd": 792
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月乙木",
+          "lineStart": 764,
+          "lineEnd": 764,
+          "quote": "三月阳气愈炽，先癸次丙。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月乙木",
+          "lineStart": 765,
+          "lineEnd": 765,
+          "quote": "乙为阴木，虽在春季，亦不能用庚金，阳盛宜癸水滋之，木盛宜丙火泄之",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月乙木",
+          "lineStart": 766,
+          "lineEnd": 766,
+          "quote": "癸丙两透，不见己庚，玉堂之客，见己庚者，平常之人",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏木性枯焦",
+      "primaryStems": [
+        "癸"
+      ],
+      "secondaryStems": [
+        "辛",
+        "庚",
+        "丙"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "四月乙木，专用癸水，丙火酌用，虽取庚辛佐癸，尤以辛透为清。",
+        "plain": "四月乙木燥热，专用癸水润泽，宜有辛金或庚金生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏乙木总论 / 四月乙木",
+        "lineStart": 793,
+        "lineEnd": 826,
+        "sections": [
+          {
+            "chapter": "三夏乙木总论",
+            "lineStart": 793,
+            "lineEnd": 804
+          },
+          {
+            "chapter": "四月乙木",
+            "lineStart": 805,
+            "lineEnd": 826
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月乙木",
+          "lineStart": 813,
+          "lineEnd": 813,
+          "quote": "总之四月乙木，专用癸水，丙火酌用，虽取庚辛佐癸，尤以辛透为清。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月乙木",
+          "lineStart": 808,
+          "lineEnd": 808,
+          "quote": "四月丙火临官，故专用癸水，但水至巳绝地，如无庚辛生之，则水无源，其将立涸，故必以庚辛为佐",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁火司权，禾稼俱旱",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "庚",
+        "辛",
+        "壬"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "五月乙木，上半月先癸次丙，下半月丙癸尊，余皆用癸水。",
+        "plain": "五月乙木炎旱，夏至前先癸后丙，夏至后丙癸并重，总体上仍以癸水为要。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏乙木总论 / 五月乙木 / 六月乙木",
+        "lineStart": 793,
+        "lineEnd": 884,
+        "sections": [
+          {
+            "chapter": "三夏乙木总论",
+            "lineStart": 793,
+            "lineEnd": 804
+          },
+          {
+            "chapter": "五月乙木",
+            "lineStart": 827,
+            "lineEnd": 846
+          },
+          {
+            "chapter": "六月乙木",
+            "lineStart": 847,
+            "lineEnd": 884
+          }
+        ],
+        "note": "引用「六月乙木」中「凡五六月乙木」一句。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月乙木",
+          "lineStart": 829,
+          "lineEnd": 829,
+          "quote": "五月乙木，丁火司权，禾稼俱旱，上半月属阳，先癸次丙，下半月属阴，三伏生寒，丙癸尊，四柱多金水，丙火为先，余皆用癸水。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月乙木",
+          "lineStart": 830,
+          "lineEnd": 830,
+          "quote": "五月乙木，以夏至为分界，夏至前阳盛，先癸次丙，夏至后阴生，丙癸俱尊，然三夏乙木，调候为急，除四柱多金水，用丙火为例外，其余皆以癸水为用也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏性枯，大暑后渐有寒意",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "庚",
+        "辛"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "夏月乙木，专用癸水，丙火酌用，庚辛次之。",
+        "plain": "六月乙木仍以癸水为主，丙火酌情配合；若金水偏多，则改以丙火为尊。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏乙木总论 / 六月乙木",
+        "lineStart": 793,
+        "lineEnd": 884,
+        "sections": [
+          {
+            "chapter": "三夏乙木总论",
+            "lineStart": 793,
+            "lineEnd": 804
+          },
+          {
+            "chapter": "六月乙木",
+            "lineStart": 847,
+            "lineEnd": 884
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月乙木",
+          "lineStart": 865,
+          "lineEnd": 865,
+          "quote": "总之夏月乙木，专用癸水，丙火酌用，庚辛次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月乙木",
+          "lineStart": 849,
+          "lineEnd": 849,
+          "quote": "六月乙木，性枯而寒，柱多金水，丙火为尊",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋庚金司令，木气休囚",
+      "primaryStems": [
+        "丙",
+        "癸",
+        "己"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "七月乙木，有己透加丙，方是上命。",
+        "plain": "七月乙木受旺金克制，宜用己土培根，再配丙火、癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋乙木总论 / 七月乙木",
+        "lineStart": 885,
+        "lineEnd": 917,
+        "sections": [
+          {
+            "chapter": "三秋乙木总论",
+            "lineStart": 885,
+            "lineEnd": 889
+          },
+          {
+            "chapter": "七月乙木",
+            "lineStart": 890,
+            "lineEnd": 917
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月乙木",
+          "lineStart": 892,
+          "lineEnd": 892,
+          "quote": "七月乙木，，庚金司令，庚虽输情於乙妹，而干乙难合支庚，见庚，乙必受伤，或丙癸出干，又加柱有三己，以污金，可许科甲，有己透加丙，方是上命",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月乙木",
+          "lineStart": 893,
+          "lineEnd": 893,
+          "quote": "如丙癸己俱透，大富大贵。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋金旺，秋分后寒气渐增",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "丁",
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "八月乙木，白露后专用癸水，秋分后宜先用丙，癸水次之。",
+        "plain": "八月乙木秋分前专用癸水，秋分后先用丙火、次用癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋乙木总论 / 八月乙木",
+        "lineStart": 885,
+        "lineEnd": 978,
+        "sections": [
+          {
+            "chapter": "三秋乙木总论",
+            "lineStart": 885,
+            "lineEnd": 889
+          },
+          {
+            "chapter": "八月乙木",
+            "lineStart": 918,
+            "lineEnd": 978
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月乙木",
+          "lineStart": 920,
+          "lineEnd": 920,
+          "quote": "八月乙木，芝兰禾稼均退，以丹桂为乙木，在白露过后，桂蕊未开，专用癸水，以滋桂，若秋分后，桂花已开，又当向阳，宜先用丙，癸水次之，丙癸两透，科甲名臣。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月乙木",
+          "lineStart": 921,
+          "lineEnd": 921,
+          "quote": "秋分前专用癸水，秋分后寒气渐增，寒木向阳，用癸化煞之外，更当用丙",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋枝枯叶落，燥土秉令",
+      "primaryStems": [
+        "癸"
+      ],
+      "secondaryStems": [
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月乙木，枝枯叶落，必赖癸水滋养。",
+        "plain": "九月乙木枯落，必须依靠癸水滋养，并宜有辛金为癸水发源。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋乙木总论 / 九月乙木",
+        "lineStart": 885,
+        "lineEnd": 1025,
+        "sections": [
+          {
+            "chapter": "三秋乙木总论",
+            "lineStart": 885,
+            "lineEnd": 889
+          },
+          {
+            "chapter": "九月乙木",
+            "lineStart": 979,
+            "lineEnd": 1025
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月乙木",
+          "lineStart": 981,
+          "lineEnd": 981,
+          "quote": "九月乙木，枝枯叶落，必赖癸水滋养",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋乙木总论",
+          "lineStart": 887,
+          "lineEnd": 887,
+          "quote": "惟九月专用癸水，用丙恐暖戊土为病也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬壬水司令，丙火不受气",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "十月乙木，丙不受气，壬水司令，丙为尊，或壬多，用戊土。",
+        "plain": "十月乙木以丙火为尊，壬水过多时用戊土制约。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月乙木",
+        "lineStart": 1026,
+        "lineEnd": 1079,
+        "sections": [
+          {
+            "chapter": "十月乙木",
+            "lineStart": 1026,
+            "lineEnd": 1079
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月乙木",
+          "lineStart": 1028,
+          "lineEnd": 1028,
+          "quote": "十月乙木，丙不受气，壬水司令，丙为尊，或壬多，用戊土。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月乙木",
+          "lineStart": 1037,
+          "lineEnd": 1037,
+          "quote": "但寒木向阳，必兼丙火为用。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬根叶寒冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [
+        "癸",
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "十一月根叶寒冻，喜丙复一阳，用丙火解冻，故专用丙火。",
+        "plain": "十一月乙木寒冻，专用丙火解冻，不宜癸水透出。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月乙木",
+        "lineStart": 1080,
+        "lineEnd": 1105,
+        "sections": [
+          {
+            "chapter": "十一月乙木",
+            "lineStart": 1080,
+            "lineEnd": 1105
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月乙木",
+          "lineStart": 1082,
+          "lineEnd": 1082,
+          "quote": "十一月根叶寒冻，喜丙复一阳，用丙火解冻，斯花木有向阳之意，不宜癸水出干以冻花木，故专用丙火。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月乙木",
+          "lineStart": 1090,
+          "lineEnd": 1090,
+          "quote": "总之冬月乙木，取戊止可补救，不可用相，必须用丙",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "乙",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬冻木枯枝",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "十二月寒木见丙，有回春之意。",
+        "plain": "十二月乙木见丙火照暖，才有回春之象。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月乙木",
+        "lineStart": 1106,
+        "lineEnd": 1157,
+        "sections": [
+          {
+            "chapter": "十二月乙木",
+            "lineStart": 1106,
+            "lineEnd": 1157
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月乙木",
+          "lineStart": 1108,
+          "lineEnd": 1108,
+          "quote": "十二月寒木见丙，有回春之意。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月乙木",
+          "lineStart": 1109,
+          "lineEnd": 1109,
+          "quote": "十二月冻木枯枝，见丙火照暖，则有回春之意，除丙火外，别无用神可取，与十一月同。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春三阳开泰，火气渐炎",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "正月三阳开泰，火气渐炎，取壬为尊，庚金为佐。",
+        "plain": "正月丙火以壬水映照为主，庚金生水为辅；戊土容易遮蔽丙火之光。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春丙火总论 / 正月丙火",
+        "lineStart": 1158,
+        "lineEnd": 1250,
+        "sections": [
+          {
+            "chapter": "三春丙火总论",
+            "lineStart": 1158,
+            "lineEnd": 1164
+          },
+          {
+            "chapter": "正月丙火",
+            "lineStart": 1165,
+            "lineEnd": 1250
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月丙火",
+          "lineStart": 1167,
+          "lineEnd": 1167,
+          "quote": "正月三阳开泰，火气渐炎，取壬为尊，庚金为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月丙火",
+          "lineStart": 1177,
+          "lineEnd": 1177,
+          "quote": "故正月丙火，最忌戊土晦光",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三春丙火总论",
+          "lineStart": 1163,
+          "lineEnd": 1163,
+          "quote": "三春丙火，用壬不用癸",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春阳气舒升",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚",
+        "辛"
+      ],
+      "tabooStems": [
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "二月丙火，阳气舒升，专用壬水。",
+        "plain": "二月丙火专用壬水，宜有庚辛金生助，忌丁火合壬。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春丙火总论 / 二月丙火",
+        "lineStart": 1158,
+        "lineEnd": 1283,
+        "sections": [
+          {
+            "chapter": "三春丙火总论",
+            "lineStart": 1158,
+            "lineEnd": 1164
+          },
+          {
+            "chapter": "二月丙火",
+            "lineStart": 1251,
+            "lineEnd": 1283
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月丙火",
+          "lineStart": 1253,
+          "lineEnd": 1253,
+          "quote": "二月丙火，阳气舒升，专用壬水。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月丙火",
+          "lineStart": 1256,
+          "lineEnd": 1256,
+          "quote": "二月用壬，庚辛为佐，专到其生助，非以制木，专用在壬，故壬透以柱有庚辛方妙，庚透辛藏，富贵无疑，壬藏支力薄，有庚辛生之，不止秀才，丁透羁合用神，故以为忌",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春火气渐炎，土重晦光",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲",
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月火气渐炎，专用壬水，或支成土局，取甲为辅，壬不可离。",
+        "plain": "三月丙火专用壬水，并以甲木制土为辅；无甲时才考虑用庚金助壬。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春丙火总论 / 三月丙火",
+        "lineStart": 1158,
+        "lineEnd": 1325,
+        "sections": [
+          {
+            "chapter": "三春丙火总论",
+            "lineStart": 1158,
+            "lineEnd": 1164
+          },
+          {
+            "chapter": "三月丙火",
+            "lineStart": 1284,
+            "lineEnd": 1325
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月丙火",
+          "lineStart": 1286,
+          "lineEnd": 1286,
+          "quote": "三月火气渐炎，专用壬水，或支成土局，取甲为辅，壬不可离。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月丙火",
+          "lineStart": 1289,
+          "lineEnd": 1289,
+          "quote": "申述用壬甲之法，有甲忌见庚金，无甲喜用庚金",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏丙火建禄，炎势旱离",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚",
+        "癸"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "四月丙火，建禄於巳，炎势旱离，专用壬水。",
+        "plain": "四月丙火旺盛炎热，专用壬水解炎，并需庚金为水源。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏丙火总论 / 四月丙火",
+        "lineStart": 1326,
+        "lineEnd": 1373,
+        "sections": [
+          {
+            "chapter": "三夏丙火总论",
+            "lineStart": 1326,
+            "lineEnd": 1333
+          },
+          {
+            "chapter": "四月丙火",
+            "lineStart": 1334,
+            "lineEnd": 1373
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月丙火",
+          "lineStart": 1336,
+          "lineEnd": 1336,
+          "quote": "四月丙火，建禄於巳，炎势旱离，专用壬水，解炎威之力，或既济之功，无壬，名孤阳失辅，难透清光，然必有庚，方为有源之水",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏火气愈炎",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚",
+        "癸"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "五月火气愈炎，得二壬一庚出干，方为上格。",
+        "plain": "五月丙火极炎，以壬水为正用、庚金为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏丙火总论 / 五月丙火",
+        "lineStart": 1326,
+        "lineEnd": 1415,
+        "sections": [
+          {
+            "chapter": "三夏丙火总论",
+            "lineStart": 1326,
+            "lineEnd": 1333
+          },
+          {
+            "chapter": "五月丙火",
+            "lineStart": 1374,
+            "lineEnd": 1415
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月丙火",
+          "lineStart": 1376,
+          "lineEnd": 1376,
+          "quote": "五月火气愈炎，得二壬一庚出干，方为上格",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月丙火",
+          "lineStart": 1387,
+          "lineEnd": 1387,
+          "quote": "五月丙火，以壬水为正用，庚金为佐也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏火气渐退，三伏生寒",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "六月火气渐退，三伏生寒，己土泄气，取庚佐壬用。",
+        "plain": "六月丙火仍用壬水，但因己土当旺，必须有庚金辅助。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三夏丙火总论 / 六月丙火",
+        "lineStart": 1326,
+        "lineEnd": 1458,
+        "sections": [
+          {
+            "chapter": "三夏丙火总论",
+            "lineStart": 1326,
+            "lineEnd": 1333
+          },
+          {
+            "chapter": "六月丙火",
+            "lineStart": 1416,
+            "lineEnd": 1458
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月丙火",
+          "lineStart": 1418,
+          "lineEnd": 1418,
+          "quote": "六月火气渐退，三伏生寒，己土泄气，取庚佐壬用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月丙火",
+          "lineStart": 1419,
+          "lineEnd": 1419,
+          "quote": "六月火炎土燥，大暑前与五月一理同推，大暑之后，金水进气，三伏生寒，用壬必以庚金为佐者，己土当旺故也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋太阳转西，阳气渐衰",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "戊",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "七月丙火，专壬次戊。",
+        "plain": "七月丙火阳气渐衰，专用壬水映照，壬多时用戊土制约，并宜有甲木生扶。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月丙火",
+        "lineStart": 1459,
+        "lineEnd": 1488,
+        "sections": [
+          {
+            "chapter": "七月丙火",
+            "lineStart": 1459,
+            "lineEnd": 1488
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月丙火",
+          "lineStart": 1469,
+          "lineEnd": 1469,
+          "quote": "总之，七月丙火，专壬次戊。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月丙火",
+          "lineStart": 1461,
+          "lineEnd": 1461,
+          "quote": "七月太阳转西，阳气渐衰，日近西山，见土皆晦，惟日照湖海，暮夜燃光，故专用壬水，辅映太阳光辉。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月丙火",
+          "lineStart": 1468,
+          "lineEnd": 1468,
+          "quote": "七月丙火，阳气已衰，不离生扶，用壬水不能无印，专取煞印相生，见戊制壬，亦防晦火，不能无甲木",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋日近黄昏，丙有余光",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸",
+        "甲"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "八月丙火，专壬次癸。",
+        "plain": "八月丙火仍以壬水映照为主，无壬时可用癸水，并宜有印比配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月丙火",
+        "lineStart": 1489,
+        "lineEnd": 1528,
+        "sections": [
+          {
+            "chapter": "八月丙火",
+            "lineStart": 1489,
+            "lineEnd": 1528
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月丙火",
+          "lineStart": 1499,
+          "lineEnd": 1499,
+          "quote": "总之，八月丙火，专壬次癸",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月丙火",
+          "lineStart": 1491,
+          "lineEnd": 1491,
+          "quote": "八月丙火，日近黄昏，丙有余光，存於湖海，仍用壬水辅映。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月丙火",
+          "lineStart": 1492,
+          "lineEnd": 1492,
+          "quote": "虽用壬水，不可无比印",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋丙火愈衰，土燥木枯",
+      "primaryStems": [
+        "甲",
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸"
+      ],
+      "tabooStems": [
+        "戊",
+        "己",
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "九月丙火愈衰，忌土晦光，先用甲木，次取壬水。",
+        "plain": "九月丙火衰弱，最怕土来遮光，先用甲木制土，再用壬水映照。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月丙火",
+        "lineStart": 1529,
+        "lineEnd": 1566,
+        "sections": [
+          {
+            "chapter": "九月丙火",
+            "lineStart": 1529,
+            "lineEnd": 1566
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月丙火",
+          "lineStart": 1531,
+          "lineEnd": 1531,
+          "quote": "九月丙火愈衰，忌土晦光，先用甲木，次取壬水。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月丙火",
+          "lineStart": 1532,
+          "lineEnd": 1532,
+          "quote": "丙火至九月，为墓地之火，最易为土晦光，而亦最忌晦光，见壬水，如太阳落於地平线下余光从江湖波浪中返映而上，分外光辉，故先取甲木制土，再用壬水辅映",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬太阳失令，壬水秉令",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "戊",
+        "庚",
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十月丙火，太阳失令，见甲戊庚齐透，科甲有准。",
+        "plain": "十月丙火失令，以甲木生扶为关键，戊、庚、壬随局配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月丙火",
+        "lineStart": 1567,
+        "lineEnd": 1602,
+        "sections": [
+          {
+            "chapter": "十月丙火",
+            "lineStart": 1567,
+            "lineEnd": 1602
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月丙火",
+          "lineStart": 1569,
+          "lineEnd": 1569,
+          "quote": "十月丙火，太阳失令，见甲戊庚齐透，科甲 有准",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月丙火",
+          "lineStart": 1578,
+          "lineEnd": 1578,
+          "quote": "总之十月丙火，以甲木为主要关键，庚戊壬随时损益可也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬天寒地冻，冬至后一阳来复",
+      "primaryStems": [
+        "壬",
+        "戊"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十一月冬至阳生，弱中生旺，先壬，戊佐之。",
+        "plain": "十一月丙火先用壬水、以戊土为佐，但甲木不可缺少。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月丙火",
+        "lineStart": 1603,
+        "lineEnd": 1645,
+        "sections": [
+          {
+            "chapter": "十一月丙火",
+            "lineStart": 1603,
+            "lineEnd": 1645
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月丙火",
+          "lineStart": 1605,
+          "lineEnd": 1605,
+          "quote": "十一月冬至阳生，弱中生旺，先壬，戊佐之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月丙火",
+          "lineStart": 1617,
+          "lineEnd": 1617,
+          "quote": "总之，十一月丙火，甲不可少",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丙",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬气进二阳，己土司令",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十二月气进二阳，应先壬为用，己土司令，己多须用甲为佐。",
+        "plain": "十二月丙火先用壬水，己土较多时须用甲木辅助。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月丙火",
+        "lineStart": 1646,
+        "lineEnd": 1690,
+        "sections": [
+          {
+            "chapter": "十二月丙火",
+            "lineStart": 1646,
+            "lineEnd": 1690
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月丙火",
+          "lineStart": 1648,
+          "lineEnd": 1648,
+          "quote": "十二月气进二阳，侮雪欺霜，应先壬为用，己土司令，己多须用甲为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月丙火",
+          "lineStart": 1649,
+          "lineEnd": 1649,
+          "quote": "非壬无以取贵，非甲不能生丙，不论土之有无多寡也。但己多则不可无甲耳。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春甲木当权，母旺",
+      "primaryStems": [
+        "庚",
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正月丁火，甲木当权，乃为母旺，非庚不能劈甲，何以引丁，先庚次壬。",
+        "plain": "正月丁火木旺，先用庚金劈甲引丁，再用壬水调和。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月丁火",
+        "lineStart": 1691,
+        "lineEnd": 1744,
+        "sections": [
+          {
+            "chapter": "正月丁火",
+            "lineStart": 1691,
+            "lineEnd": 1744
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月丁火",
+          "lineStart": 1693,
+          "lineEnd": 1693,
+          "quote": "正月丁火，甲木当权，乃为母旺，非庚不能劈甲，何以引丁，先庚次壬。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月丁火",
+          "lineStart": 1694,
+          "lineEnd": 1694,
+          "quote": "正月寅宫自有甲木，故先庚，然亦不可无水，无水木火太炎，气不中和，故以庚壬财官为用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月丁火",
+          "lineStart": 1707,
+          "lineEnd": 1707,
+          "quote": "总之，丁不离甲，见甲如子遇嫡母，可秋可冬，然亦不可少水，但不宜多。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春木旺火塞，湿乙伤丁",
+      "primaryStems": [
+        "庚",
+        "甲"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "二月因湿乙伤丁，非庚不能扫乙，非甲不能引丁，先庚后甲。",
+        "plain": "二月丁火受湿木阻滞，先用庚金去乙，再用甲木引丁。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月丁火",
+        "lineStart": 1745,
+        "lineEnd": 1793,
+        "sections": [
+          {
+            "chapter": "二月丁火",
+            "lineStart": 1745,
+            "lineEnd": 1793
+          }
+        ],
+        "note": "主力文本缺「二月丁火」标题，自第 1745 行起；《四库未收子部珍本汇刊〔五〕·穷通宝鉴评注》第 124 页有此标题。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月丁火",
+          "lineStart": 1745,
+          "lineEnd": 1745,
+          "quote": "二月因湿乙伤丁，非庚不能扫乙，非甲不能引丁，先庚后甲。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月丁火",
+          "lineStart": 1756,
+          "lineEnd": 1756,
+          "quote": "总之，二月丁火，乙木司权，不可无庚",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春戊土司令，泄弱丁气",
+      "primaryStems": [
+        "甲",
+        "庚"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月戊土司令，泄弱丁气，先用甲木引丁制戊，次看庚金。",
+        "plain": "三月土旺泄火，先用甲木引丁制土，再看庚金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月丁火",
+        "lineStart": 1794,
+        "lineEnd": 1823,
+        "sections": [
+          {
+            "chapter": "三月丁火",
+            "lineStart": 1794,
+            "lineEnd": 1823
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月丁火",
+          "lineStart": 1796,
+          "lineEnd": 1796,
+          "quote": "三月戊土司令，泄弱丁气，先用甲木引丁制戊，次看庚金。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月丁火",
+          "lineStart": 1803,
+          "lineEnd": 1803,
+          "quote": "三月丁火，不离庚甲为用，土盛用庚用甲皆可，并用尤妙",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏火气乘旺",
+      "primaryStems": [
+        "甲",
+        "庚"
+      ],
+      "secondaryStems": [
+        "壬"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "四月火气乘旺，虽取甲引丁，必须庚金制甲，有庚有甲，方云木火通明。",
+        "plain": "四月丁火以甲庚为正用，用甲引丁时忌癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月丁火",
+        "lineStart": 1824,
+        "lineEnd": 1863,
+        "sections": [
+          {
+            "chapter": "四月丁火",
+            "lineStart": 1824,
+            "lineEnd": 1863
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月丁火",
+          "lineStart": 1826,
+          "lineEnd": 1826,
+          "quote": "四月火气乘旺，虽取甲引丁，必须庚金制甲，有庚有甲，方云木火通明，甲多又取庚为先，但四柱忌见癸水，有水必滞庚湿甲，并伤丁火，故以癸为病。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月丁火",
+          "lineStart": 1836,
+          "lineEnd": 1836,
+          "quote": "四月丁火，以用甲庚为正轨，用壬癸及炎上格，皆格局之变也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁火建禄，火旺秉令",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸",
+        "庚",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月丁火，以用壬癸为正轨。",
+        "plain": "五月丁火建禄旺盛，以壬癸水解炎为主，庚金生水为辅。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月丁火",
+        "lineStart": 1864,
+        "lineEnd": 1900,
+        "sections": [
+          {
+            "chapter": "五月丁火",
+            "lineStart": 1864,
+            "lineEnd": 1900
+          }
+        ],
+        "note": "主力文本缺「五月丁火」标题，自第 1864 行起；汇刊本第 131 页作「五月丁火／时逢建禄……不贪丁合」，主力文本「不贪丁膈」疑为讹字，引文保留原貌。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月丁火",
+          "lineStart": 1879,
+          "lineEnd": 1879,
+          "quote": "五月丁火，以用壬癸为正轨，壬癸太旺用甲木，乃例外也。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月丁火",
+          "lineStart": 1869,
+          "lineEnd": 1869,
+          "quote": "盖月令建禄，以壬癸解炎为主要，但四五月水临绝地，更见支成火局，滴水烘乾，必须庚金发水之源",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏阴柔日弱，三伏生寒",
+      "primaryStems": [
+        "甲",
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "六月丁火，阴柔日弱，又值三伏生寒，丁弱极矣，专用甲木，壬水次之。",
+        "plain": "六月丁火转弱，专用甲木生扶，壬水次之，庚金为辅。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月丁火",
+        "lineStart": 1901,
+        "lineEnd": 1942,
+        "sections": [
+          {
+            "chapter": "六月丁火",
+            "lineStart": 1901,
+            "lineEnd": 1942
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月丁火",
+          "lineStart": 1903,
+          "lineEnd": 1903,
+          "quote": "六月丁火，阴柔日弱，又值三伏生寒，丁弱极矣，专用甲木，壬水次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月丁火",
+          "lineStart": 1911,
+          "lineEnd": 1911,
+          "quote": "总之六月丁火，专取甲木为尊，壬水次之。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋丁火阴柔退气",
+      "primaryStems": [
+        "甲",
+        "丙"
+      ],
+      "secondaryStems": [
+        "庚",
+        "乙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "七月甲丙，申中有庚。",
+        "plain": "七月丁火以甲木、丙火为主，申中自有庚金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋丁火一例 / 七月丁火",
+        "lineStart": 1943,
+        "lineEnd": 1972,
+        "sections": [
+          {
+            "chapter": "三秋丁火一例",
+            "lineStart": 1943,
+            "lineEnd": 1958
+          },
+          {
+            "chapter": "七月丁火",
+            "lineStart": 1959,
+            "lineEnd": 1972
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋丁火一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1945,
+          "lineEnd": 1945,
+          "quote": "三秋丁火，阴柔退气，专用甲木，金虽乘旺司权，无伤丁之理，仍取庚劈甲，为引火之物，又借丙暖金晒甲，不畏丙势夺丁",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1947,
+          "lineEnd": 1947,
+          "quote": "七月甲丙，申中有庚",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋丁火阴柔退气，气候渐寒",
+      "primaryStems": [
+        "甲",
+        "庚",
+        "丙"
+      ],
+      "secondaryStems": [
+        "乙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "八月甲丙庚皆用。",
+        "plain": "八月丁火甲木、庚金、丙火三者并用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋丁火一例 / 八月丁火",
+        "lineStart": 1943,
+        "lineEnd": 1997,
+        "sections": [
+          {
+            "chapter": "三秋丁火一例",
+            "lineStart": 1943,
+            "lineEnd": 1958
+          },
+          {
+            "chapter": "八月丁火",
+            "lineStart": 1973,
+            "lineEnd": 1997
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋丁火一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1947,
+          "lineEnd": 1947,
+          "quote": "八月甲丙庚皆用",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1946,
+          "lineEnd": 1946,
+          "quote": "故三秋丁火，以甲庚丙并透为上命也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋丁火退气，戊土当旺",
+      "primaryStems": [
+        "甲",
+        "庚"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月专用甲庚。",
+        "plain": "九月丁火专用甲木、庚金，乙木不足以替代甲木。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋丁火一例 / 九月丁火",
+        "lineStart": 1943,
+        "lineEnd": 2029,
+        "sections": [
+          {
+            "chapter": "三秋丁火一例",
+            "lineStart": 1943,
+            "lineEnd": 1958
+          },
+          {
+            "chapter": "九月丁火",
+            "lineStart": 1998,
+            "lineEnd": 2029
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋丁火一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1948,
+          "lineEnd": 1948,
+          "quote": "九月专用甲庚",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋丁火一例",
+          "lineStart": 1949,
+          "lineEnd": 1949,
+          "quote": "九月戊土当旺，晦火之光，必须有甲木制之，乙木无力，故七八月无甲，可用乙木，而九月必须用甲也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "冬季丁火微寒",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "庚",
+        "戊",
+        "癸"
+      ],
+      "tabooStems": [
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也。",
+        "plain": "冬季丁火微寒，以甲木为尊、庚金为佐，戊土和癸水视情况酌用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬丁火 / 十月丁火",
+        "lineStart": 2030,
+        "lineEnd": 2079,
+        "sections": [
+          {
+            "chapter": "三冬丁火",
+            "lineStart": 2030,
+            "lineEnd": 2044
+          },
+          {
+            "chapter": "十月丁火",
+            "lineStart": 2045,
+            "lineEnd": 2079
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三冬丁火」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2044,
+          "lineEnd": 2044,
+          "quote": "总之三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2032,
+          "lineEnd": 2032,
+          "quote": "三冬丁火微寒，专用甲庚，庚乃甲之良友，用甲木、庚不可少，无庚不能劈甲，无甲何以引丁，难云木火通明",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "冬季丁火微寒",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "庚",
+        "戊",
+        "癸"
+      ],
+      "tabooStems": [
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也。",
+        "plain": "冬季丁火微寒，以甲木为尊、庚金为佐，戊土和癸水视情况酌用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬丁火 / 十一月丁火",
+        "lineStart": 2030,
+        "lineEnd": 2102,
+        "sections": [
+          {
+            "chapter": "三冬丁火",
+            "lineStart": 2030,
+            "lineEnd": 2044
+          },
+          {
+            "chapter": "十一月丁火",
+            "lineStart": 2080,
+            "lineEnd": 2102
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三冬丁火」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2044,
+          "lineEnd": 2044,
+          "quote": "总之三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2032,
+          "lineEnd": 2032,
+          "quote": "三冬丁火微寒，专用甲庚，庚乃甲之良友，用甲木、庚不可少，无庚不能劈甲，无甲何以引丁，难云木火通明",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "丁",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "冬季丁火微寒",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "庚",
+        "戊",
+        "癸"
+      ],
+      "tabooStems": [
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也。",
+        "plain": "冬季丁火微寒，以甲木为尊、庚金为佐，戊土和癸水视情况酌用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三冬丁火 / 十二月丁火",
+        "lineStart": 2030,
+        "lineEnd": 2133,
+        "sections": [
+          {
+            "chapter": "三冬丁火",
+            "lineStart": 2030,
+            "lineEnd": 2044
+          },
+          {
+            "chapter": "十二月丁火",
+            "lineStart": 2103,
+            "lineEnd": 2133
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三冬丁火」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2044,
+          "lineEnd": 2044,
+          "quote": "总之三冬丁火，甲木为尊，庚金为佐，戊癸权宜酌用可也",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三冬丁火",
+          "lineStart": 2032,
+          "lineEnd": 2032,
+          "quote": "三冬丁火微寒，专用甲庚，庚乃甲之良友，用甲木、庚不可少，无庚不能劈甲，无甲何以引丁，难云木火通明",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春寒气未除，木旺土虚",
+      "primaryStems": [
+        "丙",
+        "甲",
+        "癸"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正二月先丙后甲，癸次之。",
+        "plain": "正月戊土先用丙火照暖，再用甲木疏土，癸水滋润次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正二三月戊土一例 / 正月戊土",
+        "lineStart": 2134,
+        "lineEnd": 2182,
+        "sections": [
+          {
+            "chapter": "正二三月戊土一例",
+            "lineStart": 2134,
+            "lineEnd": 2159
+          },
+          {
+            "chapter": "正月戊土",
+            "lineStart": 2160,
+            "lineEnd": 2182
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「正二三月戊土一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2136,
+          "lineEnd": 2136,
+          "quote": "三春戊土，无丙照暖，戊土不生，无甲疏劈，戊土不灵，无癸滋润，万物不长，正二月先丙后甲，癸次之",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2138,
+          "lineEnd": 2138,
+          "quote": "正二月宜先透丙，三月宜先透甲，盖正二月虽有癸甲，无丙亦难除寒气",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春木旺，阳气渐壮",
+      "primaryStems": [
+        "丙",
+        "甲",
+        "癸"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正二月先丙后甲，癸次之。",
+        "plain": "二月戊土先用丙火照暖，再用甲木疏土，癸水滋润次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正二三月戊土一例 / 二月戊土",
+        "lineStart": 2134,
+        "lineEnd": 2213,
+        "sections": [
+          {
+            "chapter": "正二三月戊土一例",
+            "lineStart": 2134,
+            "lineEnd": 2159
+          },
+          {
+            "chapter": "二月戊土",
+            "lineStart": 2183,
+            "lineEnd": 2213
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「正二三月戊土一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2136,
+          "lineEnd": 2136,
+          "quote": "三春戊土，无丙照暖，戊土不生，无甲疏劈，戊土不灵，无癸滋润，万物不长，正二月先丙后甲，癸次之",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2138,
+          "lineEnd": 2138,
+          "quote": "正二月宜先透丙，三月宜先透甲，盖正二月虽有癸甲，无丙亦难除寒气",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春戊土司令，土旺用事",
+      "primaryStems": [
+        "甲",
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月先甲后丙，癸亦次之，因戊土司令，故先用甲木也。",
+        "plain": "三月戊土当令，先用甲木疏土，再用丙火，癸水次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正二三月戊土一例 / 三月戊土",
+        "lineStart": 2134,
+        "lineEnd": 2243,
+        "sections": [
+          {
+            "chapter": "正二三月戊土一例",
+            "lineStart": 2134,
+            "lineEnd": 2159
+          },
+          {
+            "chapter": "三月戊土",
+            "lineStart": 2214,
+            "lineEnd": 2243
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「正二三月戊土一例」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2136,
+          "lineEnd": 2136,
+          "quote": "三月先甲后丙，癸亦次之，因戊土司令，故先用甲木也",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正二三月戊土一例",
+          "lineStart": 2150,
+          "lineEnd": 2150,
+          "quote": "土三月土旺用事，甲木为先，取癸为佐。以才生煞为上格，以印化煞为次格也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏阳气外发，火土炎燥",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "丙",
+        "癸"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "四月戊土，先取甲木疏劈，次取丙癸佐之。",
+        "plain": "四月戊土先用甲木疏土，再以丙火、癸水辅助，视燥湿而定。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月戊土",
+        "lineStart": 2244,
+        "lineEnd": 2267,
+        "sections": [
+          {
+            "chapter": "四月戊土",
+            "lineStart": 2244,
+            "lineEnd": 2267
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月戊土",
+          "lineStart": 2246,
+          "lineEnd": 2246,
+          "quote": "四月戊土，阳气外发，寒气内藏，外实内虚，不畏火炎，无阳气相催，万物不长，故先取甲木疏劈，次取丙癸佐之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月戊土",
+          "lineStart": 2247,
+          "lineEnd": 2247,
+          "quote": "厚重之土，宜甲疏劈，佐之以癸水，或丙火，须察土之燥湿定之",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏火炎土燥",
+      "primaryStems": [
+        "壬",
+        "甲"
+      ],
+      "secondaryStems": [
+        "丙",
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月戊土，火炎土燥，先看壬水，次取甲木，丙火酌用。",
+        "plain": "五月戊土炎燥，先看壬水，再取甲木，丙火酌情使用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月戊土",
+        "lineStart": 2268,
+        "lineEnd": 2306,
+        "sections": [
+          {
+            "chapter": "五月戊土",
+            "lineStart": 2268,
+            "lineEnd": 2306
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月戊土",
+          "lineStart": 2270,
+          "lineEnd": 2270,
+          "quote": "五月戊土，火炎土燥，先看壬水，次取甲木，丙火酌用。用癸恐其力微。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月戊土",
+          "lineStart": 2271,
+          "lineEnd": 2271,
+          "quote": "三夏戊土，不离壬癸，火炎土燥，得水方云中和，次取甲木者，有壬水方可用甲木，无壬则木化成灰，不能用也，三夏土实，得甲木则灵。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏土遇夏乾枯",
+      "primaryStems": [
+        "癸"
+      ],
+      "secondaryStems": [
+        "丙",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "六月戊土，遇夏乾枯，先看癸水，次用丙火甲木。",
+        "plain": "六月戊土干燥，先看癸水，再用丙火和甲木。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月戊土",
+        "lineStart": 2307,
+        "lineEnd": 2342,
+        "sections": [
+          {
+            "chapter": "六月戊土",
+            "lineStart": 2307,
+            "lineEnd": 2342
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月戊土",
+          "lineStart": 2309,
+          "lineEnd": 2309,
+          "quote": "六月戊土，遇夏乾枯，先看癸水，次用丙火甲木。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月戊土",
+          "lineStart": 2317,
+          "lineEnd": 2317,
+          "quote": "六月戊土，癸丙甲皆可为用，火多用土，土重用癸，水多用丙。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋阳气渐入，寒气渐出",
+      "primaryStems": [
+        "丙",
+        "癸",
+        "甲"
+      ],
+      "secondaryStems": [
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "七月戊土，阳气渐入，寒气渐出，先丙后癸，甲木次之。",
+        "plain": "七月戊土寒气渐生，先用丙火暖土，再用癸水，甲木次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月戊土",
+        "lineStart": 2343,
+        "lineEnd": 2375,
+        "sections": [
+          {
+            "chapter": "七月戊土",
+            "lineStart": 2343,
+            "lineEnd": 2375
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月戊土",
+          "lineStart": 2345,
+          "lineEnd": 2345,
+          "quote": "七月戊土，阳气渐入，寒气渐出，先丙后癸，甲木次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月戊土",
+          "lineStart": 2348,
+          "lineEnd": 2348,
+          "quote": "申述七月戊土，不离丙癸甲之理，秋土气寒，有丙火暖土而用财官，方为贵格",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋金泄身寒",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "丁"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "八月戊土，金泄身寒，赖丙照暖，喜水滋润，先丙后癸，不必木疏。",
+        "plain": "八月戊土被金泄气而偏寒，先用丙火照暖，再用癸水滋润，不必用木疏土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月戊土",
+        "lineStart": 2376,
+        "lineEnd": 2399,
+        "sections": [
+          {
+            "chapter": "八月戊土",
+            "lineStart": 2376,
+            "lineEnd": 2399
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月戊土",
+          "lineStart": 2378,
+          "lineEnd": 2378,
+          "quote": "八月戊土，金泄身寒，赖丙照暖，喜水滋润，先丙后癸，不必木疏。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月戊土",
+          "lineStart": 2379,
+          "lineEnd": 2379,
+          "quote": "八月金神福令，子旺母衰，气泄而寒，宜秋阳而曝之，燥土不生，宜雨露以润之，故先丙后癸取用，月令有当旺之金泄其秀，不必再用甲木疏土也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋戊土当权",
+      "primaryStems": [
+        "甲",
+        "癸"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月戊土当权，先看甲木，次取癸水，再取丙火配合。",
+        "plain": "九月戊土当权，先看甲木，再取癸水，丙火作为配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月戊土",
+        "lineStart": 2400,
+        "lineEnd": 2447,
+        "sections": [
+          {
+            "chapter": "九月戊土",
+            "lineStart": 2400,
+            "lineEnd": 2447
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月戊土",
+          "lineStart": 2402,
+          "lineEnd": 2402,
+          "quote": "九月戊土当权，取癸为妙，不必用丙，却忌戊与癸合，先看甲木，次取癸水 ，再取丙火配合支干，方成有生之土，合此定发云程，科甲有准。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月戊土",
+          "lineStart": 2403,
+          "lineEnd": 2403,
+          "quote": "九月戊土，亦不离甲癸丙为用，土旺秉令时。不必用丙火，先甲后癸者，以财滋弱煞为用也，忌癸与戊合，则财不出生煞，日元恋财而不向煞也，丙火为配合，火暖水润，方成有生之土",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬时值小阳，阳气略出",
+      "primaryStems": [
+        "甲",
+        "丙"
+      ],
+      "secondaryStems": [
+        "丁",
+        "戊"
+      ],
+      "tabooStems": [
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "十月戊土，时值小阳，阳气略出，先用甲木，次取丙火。",
+        "plain": "十月戊土先用甲木疏土，再用丙火暖土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月戊土",
+        "lineStart": 2448,
+        "lineEnd": 2488,
+        "sections": [
+          {
+            "chapter": "十月戊土",
+            "lineStart": 2448,
+            "lineEnd": 2488
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月戊土",
+          "lineStart": 2450,
+          "lineEnd": 2450,
+          "quote": "十月戊土，时值小阳，阳气略出，先用甲木，次取丙火，非甲土不灵，非丙土不暖，安能发生万物。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月戊土",
+          "lineStart": 2451,
+          "lineEnd": 2451,
+          "quote": "戊土厚重，非用甲木疏之，则土不灵，冬令收藏，非用丙火温之，则土不暖，十月戊土，专用甲丙而不生癸，因亥宫壬水得禄也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "严寒冰冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十一、二月严寒冰冻，丙火为尊，甲木为佐。",
+        "plain": "十一、十二月严寒，以丙火为尊，甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一、二月戊土总论 / 十一月戊土",
+        "lineStart": 2489,
+        "lineEnd": 2518,
+        "sections": [
+          {
+            "chapter": "十一、二月戊土总论",
+            "lineStart": 2489,
+            "lineEnd": 2504
+          },
+          {
+            "chapter": "十一月戊土",
+            "lineStart": 2505,
+            "lineEnd": 2518
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「十一、二月戊土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一、二月戊土总论",
+          "lineStart": 2491,
+          "lineEnd": 2491,
+          "quote": "十一、二月严寒冰冻，丙火为尊，甲木为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一、二月戊土总论",
+          "lineStart": 2492,
+          "lineEnd": 2492,
+          "quote": "十一、二月严寒土冻，调候为急，必用丙火为先，以甲为佐，无甲犹可，决不可缺丙",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "戊",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "严寒冰冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十一、二月严寒冰冻，丙火为尊，甲木为佐。",
+        "plain": "十一、十二月严寒，以丙火为尊，甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一、二月戊土总论 / 十二月戊土",
+        "lineStart": 2489,
+        "lineEnd": 2545,
+        "sections": [
+          {
+            "chapter": "十一、二月戊土总论",
+            "lineStart": 2489,
+            "lineEnd": 2504
+          },
+          {
+            "chapter": "十二月戊土",
+            "lineStart": 2519,
+            "lineEnd": 2545
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「十一、二月戊土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一、二月戊土总论",
+          "lineStart": 2491,
+          "lineEnd": 2491,
+          "quote": "十一、二月严寒冰冻，丙火为尊，甲木为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一、二月戊土总论",
+          "lineStart": 2492,
+          "lineEnd": 2492,
+          "quote": "十一、二月严寒土冻，调候为急，必用丙火为先，以甲为佐，无甲犹可，决不可缺丙",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春寒气未退，田园犹冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "癸",
+        "戊"
+      ],
+      "tabooStems": [
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "正月寒气未退，田园犹冻，丙暖为尊。",
+        "plain": "正月己土以丙火暖土为主，癸水为佐；壬水为病，需戊土作堤。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春己土总论 / 正月己土",
+        "lineStart": 2546,
+        "lineEnd": 2577,
+        "sections": [
+          {
+            "chapter": "三春己土总论",
+            "lineStart": 2546,
+            "lineEnd": 2549
+          },
+          {
+            "chapter": "正月己土",
+            "lineStart": 2550,
+            "lineEnd": 2577
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月己土",
+          "lineStart": 2552,
+          "lineEnd": 2552,
+          "quote": "正月寒气未退，田园犹冻，丙暖为尊，得丙照暖，万物自生，忌见壬水，盖壬不为丙优，反为己病",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月己土",
+          "lineStart": 2562,
+          "lineEnd": 2562,
+          "quote": "正月己土专以丙火为用，癸为佐，戊庚丁甲，皆应病之药也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春阳气渐升，田园未展",
+      "primaryStems": [
+        "甲",
+        "癸"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "二月己土，宜先取甲木疏之，次取癸水润之。",
+        "plain": "二月己土先用甲木疏土，再用癸水润泽，丙火次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春己土总论 / 二月己土",
+        "lineStart": 2546,
+        "lineEnd": 2614,
+        "sections": [
+          {
+            "chapter": "三春己土总论",
+            "lineStart": 2546,
+            "lineEnd": 2549
+          },
+          {
+            "chapter": "二月己土",
+            "lineStart": 2578,
+            "lineEnd": 2614
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月己土",
+          "lineStart": 2580,
+          "lineEnd": 2580,
+          "quote": "二月己土，阳气渐升，虽和稼未成，万物发生，但田园未展，宜先取甲，木疏之，忌合，次取癸水润之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三春己土总论",
+          "lineStart": 2548,
+          "lineEnd": 2548,
+          "quote": "二月先用甲疏，如犁之辅土，次用癸润，乃非旱田，丙火次之",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春正栽培和稼之时",
+      "primaryStems": [
+        "丙",
+        "癸",
+        "甲"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月己土，正栽培和稼之时，先丙后癸，令土暖而润，复用甲疏之。",
+        "plain": "三月己土先用丙火暖土、癸水润泽，再用甲木疏土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三春己土总论 / 三月己土",
+        "lineStart": 2546,
+        "lineEnd": 2648,
+        "sections": [
+          {
+            "chapter": "三春己土总论",
+            "lineStart": 2546,
+            "lineEnd": 2549
+          },
+          {
+            "chapter": "三月己土",
+            "lineStart": 2615,
+            "lineEnd": 2648
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月己土",
+          "lineStart": 2617,
+          "lineEnd": 2617,
+          "quote": "三月己土，正栽培和稼之时，先丙后癸，令土暖而润，复用甲疏之",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "夏季炎热，急须甘露为润",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "辛",
+        "壬"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "三夏己土，急须甘露为润，取癸为要，次用丙火。",
+        "plain": "夏季己土以癸水润泽为要，丙火次之，宜有辛金生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2649,
+        "lineEnd": 2691,
+        "sections": [
+          {
+            "chapter": "四月己土",
+            "lineStart": 2649,
+            "lineEnd": 2691
+          }
+        ],
+        "note": "主力文本「四月己土」下所载实为三夏己土总论，五月、六月己土仅有命例；汇刊本第 180 页题作「三夏己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2651,
+          "lineEnd": 2651,
+          "quote": "三夏己土，时值和稼在田，急须甘露为润，取癸为要，次用丙火，夏炎用丙何也？夏无太阳，和稼不长，愈炎愈长，故无癸曰旱田，无丙曰孤阴。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2663,
+          "lineEnd": 2663,
+          "quote": "三夏己土，不离癸丙为用，四五月专用癸水，六月金水进气，兼用丙火。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "夏季炎热，急须甘露为润",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "辛",
+        "壬"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "三夏己土，急须甘露为润，取癸为要，次用丙火。",
+        "plain": "夏季己土以癸水润泽为要，丙火次之，宜有辛金生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土 / 五月己土",
+        "lineStart": 2649,
+        "lineEnd": 2711,
+        "sections": [
+          {
+            "chapter": "四月己土",
+            "lineStart": 2649,
+            "lineEnd": 2691
+          },
+          {
+            "chapter": "五月己土",
+            "lineStart": 2692,
+            "lineEnd": 2711
+          }
+        ],
+        "note": "主力文本「四月己土」下所载实为三夏己土总论，五月、六月己土仅有命例；汇刊本第 180 页题作「三夏己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2651,
+          "lineEnd": 2651,
+          "quote": "三夏己土，时值和稼在田，急须甘露为润，取癸为要，次用丙火，夏炎用丙何也？夏无太阳，和稼不长，愈炎愈长，故无癸曰旱田，无丙曰孤阴。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2663,
+          "lineEnd": 2663,
+          "quote": "三夏己土，不离癸丙为用，四五月专用癸水，六月金水进气，兼用丙火。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "夏季炎热，急须甘露为润",
+      "primaryStems": [
+        "癸",
+        "丙"
+      ],
+      "secondaryStems": [
+        "辛",
+        "壬"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "三夏己土，急须甘露为润，取癸为要，次用丙火。",
+        "plain": "夏季己土以癸水润泽为要，丙火次之，宜有辛金生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土 / 六月己土",
+        "lineStart": 2649,
+        "lineEnd": 2725,
+        "sections": [
+          {
+            "chapter": "四月己土",
+            "lineStart": 2649,
+            "lineEnd": 2691
+          },
+          {
+            "chapter": "六月己土",
+            "lineStart": 2712,
+            "lineEnd": 2725
+          }
+        ],
+        "note": "主力文本「四月己土」下所载实为三夏己土总论，五月、六月己土仅有命例；汇刊本第 180 页题作「三夏己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2651,
+          "lineEnd": 2651,
+          "quote": "三夏己土，时值和稼在田，急须甘露为润，取癸为要，次用丙火，夏炎用丙何也？夏无太阳，和稼不长，愈炎愈长，故无癸曰旱田，无丙曰孤阴。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月己土",
+          "lineStart": 2663,
+          "lineEnd": 2663,
+          "quote": "三夏己土，不离癸丙为用，四五月专用癸水，六月金水进气，兼用丙火。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "秋季万物收藏，寒气渐升",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "壬",
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三秋己土，先丙后癸，取辛辅癸。",
+        "plain": "秋季己土以丙火温暖、癸水润泽为主，辛金可辅癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论 / 七月己土",
+        "lineStart": 2726,
+        "lineEnd": 2766,
+        "sections": [
+          {
+            "chapter": "三秋己土总论",
+            "lineStart": 2726,
+            "lineEnd": 2755
+          },
+          {
+            "chapter": "七月己土",
+            "lineStart": 2756,
+            "lineEnd": 2766
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2740,
+          "lineEnd": 2740,
+          "quote": "总之三秋己土，先丙扣癸，取辛辅癸，九月土盛，宜用甲木疏之，余须酌用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2741,
+          "lineEnd": 2741,
+          "quote": "三秋己土，气寒而泄，以丙癸为正用，用才不能缺印，用印不能无润，九月土盛，用甲木官星，癸丙为辅，最为普通也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "秋季万物收藏，寒气渐升",
+      "primaryStems": [
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "壬",
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三秋己土，先丙后癸，取辛辅癸。",
+        "plain": "秋季己土以丙火温暖、癸水润泽为主，辛金可辅癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论 / 八月己土",
+        "lineStart": 2726,
+        "lineEnd": 2774,
+        "sections": [
+          {
+            "chapter": "三秋己土总论",
+            "lineStart": 2726,
+            "lineEnd": 2755
+          },
+          {
+            "chapter": "八月己土",
+            "lineStart": 2767,
+            "lineEnd": 2774
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2740,
+          "lineEnd": 2740,
+          "quote": "总之三秋己土，先丙扣癸，取辛辅癸，九月土盛，宜用甲木疏之，余须酌用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2741,
+          "lineEnd": 2741,
+          "quote": "三秋己土，气寒而泄，以丙癸为正用，用才不能缺印，用印不能无润，九月土盛，用甲木官星，癸丙为辅，最为普通也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "秋季万物收藏，寒气渐升",
+      "primaryStems": [
+        "甲",
+        "丙",
+        "癸"
+      ],
+      "secondaryStems": [
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月土盛，宜用甲木疏之，余须酌用。",
+        "plain": "九月土盛，宜用甲木疏土，并以丙癸为辅。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论 / 九月己土",
+        "lineStart": 2726,
+        "lineEnd": 2808,
+        "sections": [
+          {
+            "chapter": "三秋己土总论",
+            "lineStart": 2726,
+            "lineEnd": 2755
+          },
+          {
+            "chapter": "九月己土",
+            "lineStart": 2775,
+            "lineEnd": 2808
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「三秋己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2740,
+          "lineEnd": 2740,
+          "quote": "总之三秋己土，先丙扣癸，取辛辅癸，九月土盛，宜用甲木疏之，余须酌用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三秋己土总论",
+          "lineStart": 2741,
+          "lineEnd": 2741,
+          "quote": "三秋己土，气寒而泄，以丙癸为正用，用才不能缺印，用印不能无润，九月土盛，用甲木官星，癸丙为辅，最为普通也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "冬季湿泥寒冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲",
+        "戊",
+        "丁"
+      ],
+      "tabooStems": [
+        "癸",
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸。",
+        "plain": "冬季己土寒湿，以丙火为尊，甲木可参用，不宜用癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论 / 十月己土",
+        "lineStart": 2809,
+        "lineEnd": 2839,
+        "sections": [
+          {
+            "chapter": "十月十一月十二月己土总论",
+            "lineStart": 2809,
+            "lineEnd": 2822
+          },
+          {
+            "chapter": "十月己土",
+            "lineStart": 2823,
+            "lineEnd": 2839
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「十月十一月十二月己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2811,
+          "lineEnd": 2811,
+          "quote": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸，戊土惟初冬壬水旺，用以为制，余皆用丙",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2812,
+          "lineEnd": 2812,
+          "quote": "调候为急，以丙为紧要用神，即使土旺用甲木制之，水旺用戊土制之，应病与药，丙火皆为不可缺之物也，故丙为尊，余皆随宜酌取，癸水为十一月当旺之神，然三冬己土，以寒冻为病，癸出则愈寒愈冻，故以为忌",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "冬季湿泥寒冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲",
+        "戊",
+        "丁"
+      ],
+      "tabooStems": [
+        "癸",
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸。",
+        "plain": "冬季己土寒湿，以丙火为尊，甲木可参用，不宜用癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论 / 十一月己土",
+        "lineStart": 2809,
+        "lineEnd": 2858,
+        "sections": [
+          {
+            "chapter": "十月十一月十二月己土总论",
+            "lineStart": 2809,
+            "lineEnd": 2822
+          },
+          {
+            "chapter": "十一月己土",
+            "lineStart": 2840,
+            "lineEnd": 2858
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「十月十一月十二月己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2811,
+          "lineEnd": 2811,
+          "quote": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸，戊土惟初冬壬水旺，用以为制，余皆用丙",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2812,
+          "lineEnd": 2812,
+          "quote": "调候为急，以丙为紧要用神，即使土旺用甲木制之，水旺用戊土制之，应病与药，丙火皆为不可缺之物也，故丙为尊，余皆随宜酌取，癸水为十一月当旺之神，然三冬己土，以寒冻为病，癸出则愈寒愈冻，故以为忌",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "己",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "冬季湿泥寒冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲",
+        "戊",
+        "丁"
+      ],
+      "tabooStems": [
+        "癸",
+        "壬"
+      ],
+      "corePrinciple": {
+        "classical": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸。",
+        "plain": "冬季己土寒湿，以丙火为尊，甲木可参用，不宜用癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论 / 十二月己土",
+        "lineStart": 2809,
+        "lineEnd": 2899,
+        "sections": [
+          {
+            "chapter": "十月十一月十二月己土总论",
+            "lineStart": 2809,
+            "lineEnd": 2822
+          },
+          {
+            "chapter": "十二月己土",
+            "lineStart": 2859,
+            "lineEnd": 2899
+          }
+        ],
+        "note": "本月篇目下仅有命例，规则取自「十月十一月十二月己土总论」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2811,
+          "lineEnd": 2811,
+          "quote": "三冬己土，湿泥寒冻，非丙暖不生，取丙为尊，甲木能参用，不可用癸，戊土惟初冬壬水旺，用以为制，余皆用丙",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月十一月十二月己土总论",
+          "lineStart": 2812,
+          "lineEnd": 2812,
+          "quote": "调候为急，以丙为紧要用神，即使土旺用甲木制之，水旺用戊土制之，应病与药，丙火皆为不可缺之物也，故丙为尊，余皆随宜酌取，癸水为十一月当旺之神，然三冬己土，以寒冻为病，癸出则愈寒愈冻，故以为忌",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春金之寒气未除，木旺克土",
+      "primaryStems": [
+        "丙",
+        "甲"
+      ],
+      "secondaryStems": [
+        "丁",
+        "己"
+      ],
+      "tabooStems": [
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "正月金之寒气未除，先用丙以暖庚性，次甲疏厚土。",
+        "plain": "正月庚金寒气未除，先用丙火温暖，再用甲木疏土，以免土厚埋金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月庚金",
+        "lineStart": 2900,
+        "lineEnd": 2945,
+        "sections": [
+          {
+            "chapter": "正月庚金",
+            "lineStart": 2900,
+            "lineEnd": 2945
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月庚金",
+          "lineStart": 2902,
+          "lineEnd": 2902,
+          "quote": "且金之寒气未除，先用丙以暖庚性，次甲疏厚土，令土势不能埋金。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月庚金",
+          "lineStart": 2903,
+          "lineEnd": 2903,
+          "quote": "如取土相生，则宜己土，忌戊土",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春阳和日暖，乙木当权",
+      "primaryStems": [
+        "丁",
+        "甲"
+      ],
+      "secondaryStems": [
+        "庚",
+        "丙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "二月庚金，专用丁火以抑其强，次用甲木引丁，又须用庚劈甲。",
+        "plain": "二月庚金专用丁火，次用甲木引丁，并需庚金比助。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月庚金",
+        "lineStart": 2946,
+        "lineEnd": 2982,
+        "sections": [
+          {
+            "chapter": "二月庚金",
+            "lineStart": 2946,
+            "lineEnd": 2982
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月庚金",
+          "lineStart": 2956,
+          "lineEnd": 2956,
+          "quote": "总之二月庚金，专用丁火以抑其强，次用甲木引丁，又须用庚劈甲，八字如无丁用丙火，富贵多出於勉强，即有富贵，亦是辛苦得来。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月庚金",
+          "lineStart": 2955,
+          "lineEnd": 2955,
+          "quote": "二月庚金，以用丁火为正",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春戊土司令，土旺金顽",
+      "primaryStems": [
+        "甲",
+        "丁"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [
+        "壬",
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "三月戊土司令，只怕埋金，先用甲疏土，次用丁火煅炼成器。",
+        "plain": "三月庚金怕土埋，先用甲木疏土，再用丁火锻炼。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月庚金",
+        "lineStart": 2983,
+        "lineEnd": 3016,
+        "sections": [
+          {
+            "chapter": "三月庚金",
+            "lineStart": 2983,
+            "lineEnd": 3016
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月庚金",
+          "lineStart": 2985,
+          "lineEnd": 2985,
+          "quote": "三月成土司令，不怕生过时，只怕埋金，先用甲疏土，次用丁火煅炼成器，庚金劈甲，此不必用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月庚金",
+          "lineStart": 2993,
+          "lineEnd": 2993,
+          "quote": "总之三月庚金，土旺金顽，不可少丁，戊多用甲，无甲不能自立，无丁不能成名，二者缺一，皆属常人，次看丙火，无丁姑用丙，壬癸皆为病神",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏丙火当旺，庚金长生在巳",
+      "primaryStems": [
+        "壬",
+        "戊"
+      ],
+      "secondaryStems": [
+        "丙",
+        "癸"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "四月庚金，宜先用壬水，方得中和，次取戊土，丙火佐之。",
+        "plain": "四月庚金先用壬水，次取戊土，丙火为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月庚金",
+        "lineStart": 3017,
+        "lineEnd": 3048,
+        "sections": [
+          {
+            "chapter": "四月庚金",
+            "lineStart": 3017,
+            "lineEnd": 3048
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月庚金",
+          "lineStart": 3019,
+          "lineEnd": 3019,
+          "quote": "四月庚金长生在巳，巳虽有丙，内有戊土，丙不镕金，故不畏火炎，但丙不可轻用，宜先用壬水，方得中和，书曰群金生夏，妙用元武，次取戊土，丙火佐之，三者高透，富贵无双，或透一二，亦主贡监衣衿。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月庚金",
+          "lineStart": 3025,
+          "lineEnd": 3025,
+          "quote": "庚生四月，以水为必需之物，丙戊为当令之神，故取用以此为先，无壬用癸，其意相同，应病与药，总不能无水",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁旺而烈，庚逢败地",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸",
+        "庚",
+        "辛"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "五月丁旺而烈，庚逢败地，专用壬水，癸又次之。",
+        "plain": "五月庚金受烈火锻炼，专用壬水，癸水次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月庚金",
+        "lineStart": 3049,
+        "lineEnd": 3078,
+        "sections": [
+          {
+            "chapter": "五月庚金",
+            "lineStart": 3049,
+            "lineEnd": 3078
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月庚金",
+          "lineStart": 3051,
+          "lineEnd": 3051,
+          "quote": "五月丁旺而烈，庚逢败地，专用壬水，癸又次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月庚金",
+          "lineStart": 3059,
+          "lineEnd": 3059,
+          "quote": "总之五月庚金，无水，必非上格。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏三伏生寒，土旺金顽",
+      "primaryStems": [
+        "丁"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "六月三伏生寒，金顽已极，先丁火，次取甲木。",
+        "plain": "六月庚金专用丁火，甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月庚金",
+        "lineStart": 3079,
+        "lineEnd": 3111,
+        "sections": [
+          {
+            "chapter": "六月庚金",
+            "lineStart": 3079,
+            "lineEnd": 3111
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月庚金",
+          "lineStart": 3081,
+          "lineEnd": 3081,
+          "quote": "六月三伏生寒，金顽已极，先丁火，次取甲木。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月庚金",
+          "lineStart": 3090,
+          "lineEnd": 3090,
+          "quote": "总之六月庚金，专用丁火，甲木为佐。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋庚金司令，刚锐已极",
+      "primaryStems": [
+        "丁"
+      ],
+      "secondaryStems": [
+        "甲",
+        "丙"
+      ],
+      "tabooStems": [
+        "壬",
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "七月庚金司令，刚锐已极，专用丁火煅炼，次取甲引丁光。",
+        "plain": "七月庚金刚锐，专用丁火锻炼，甲木引丁为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月庚金",
+        "lineStart": 3112,
+        "lineEnd": 3136,
+        "sections": [
+          {
+            "chapter": "七月庚金",
+            "lineStart": 3112,
+            "lineEnd": 3136
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月庚金",
+          "lineStart": 3114,
+          "lineEnd": 3114,
+          "quote": "七月庚金司令，刚锐已极，专用丁火煅炼，次取甲引丁光，书曰：秋金锐锐最为奇，壬癸相逢总不宜",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋刚锐未退，寒威日重",
+      "primaryStems": [
+        "丁",
+        "甲"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "八月庚金，刚锐未退，仍用丁甲，以丙佐之，丙火不可少也。",
+        "plain": "八月庚金仍用丁甲，并以丙火解除寒气。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月庚金",
+        "lineStart": 3137,
+        "lineEnd": 3190,
+        "sections": [
+          {
+            "chapter": "八月庚金",
+            "lineStart": 3137,
+            "lineEnd": 3190
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月庚金",
+          "lineStart": 3139,
+          "lineEnd": 3139,
+          "quote": "八月庚金，刚锐未退，仍用丁甲，以丙佐之，丙火不可少也。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月庚金",
+          "lineStart": 3140,
+          "lineEnd": 3140,
+          "quote": "八月庚金，月垣阳刃秉令，金气最为刚锐，秋气渐深，寒威日重，故须丙丁并用，以丁煅冶庚金，更以丙火解除寒气",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋戊土司令，大惧土厚埋金",
+      "primaryStems": [
+        "甲",
+        "壬"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "九月戊土司令，大惧土厚埋金，先用甲疏，次用壬洗。",
+        "plain": "九月庚金怕土厚埋金，先用甲木疏土，再用壬水洗金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月庚金",
+        "lineStart": 3191,
+        "lineEnd": 3228,
+        "sections": [
+          {
+            "chapter": "九月庚金",
+            "lineStart": 3191,
+            "lineEnd": 3228
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月庚金",
+          "lineStart": 3193,
+          "lineEnd": 3193,
+          "quote": "九月戊土司令，大惧土厚埋金，先用甲疏，次用壬洗，金自出矣，忌见己土浊壬。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月庚金",
+          "lineStart": 3194,
+          "lineEnd": 3194,
+          "quote": "故戊己二者，皆以出干为忌也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬水冷金寒",
+      "primaryStems": [
+        "丁"
+      ],
+      "secondaryStems": [
+        "丙",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十月水冷金寒，非丁不能造，非丙不能暖。",
+        "plain": "十月庚金水冷金寒，以丁火为主，丙火、甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月庚金",
+        "lineStart": 3229,
+        "lineEnd": 3258,
+        "sections": [
+          {
+            "chapter": "十月庚金",
+            "lineStart": 3229,
+            "lineEnd": 3258
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月庚金",
+          "lineStart": 3231,
+          "lineEnd": 3231,
+          "quote": "十月水冷金塞，非丁不能造，非丙不能暖。十壬水秉令，庚金气泄而寒，庚性坚刚，非丁不能锻炼，寒气渐增，非丙不能解寒，故官煞，必以并见为美，用丁不离甲木，丁为主，丙甲为佐",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月庚金",
+          "lineStart": 3235,
+          "lineEnd": 3235,
+          "quote": "书曰：水冷金寒爱丙丁。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬天气严寒",
+      "primaryStems": [
+        "丙",
+        "丁"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "十一月天气严寒，仍先取丙照。",
+        "plain": "十一月天气严寒，先取丙火照暖，丁火、甲木配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月庚金",
+        "lineStart": 3259,
+        "lineEnd": 3292,
+        "sections": [
+          {
+            "chapter": "十一月庚金",
+            "lineStart": 3259,
+            "lineEnd": 3292
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月庚金",
+          "lineStart": 3261,
+          "lineEnd": 3261,
+          "quote": "十一月天气严寒，仍先取丙照。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月庚金",
+          "lineStart": 3262,
+          "lineEnd": 3262,
+          "quote": "三冬庚金，同为金水真伤官，与十一理共推，专取丙丁为用，甲木为佐，此言先取丙照者，天气严寒，丙之为用，重於丁甲也。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月庚金",
+          "lineStart": 3263,
+          "lineEnd": 3263,
+          "quote": "金水伤官喜见官，以丁甲丙俱全为上格",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "庚",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬寒气太重，丑为湿泥",
+      "primaryStems": [
+        "丙",
+        "丁"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "十二月寒气太重，先用丙火解冻，次取丁火煅金，甲木亦不可少。",
+        "plain": "十二月寒重，先用丙火解冻，再用丁火锻炼，甲木也不可少。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月庚金",
+        "lineStart": 3293,
+        "lineEnd": 3326,
+        "sections": [
+          {
+            "chapter": "十二月庚金",
+            "lineStart": 3293,
+            "lineEnd": 3326
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月庚金",
+          "lineStart": 3295,
+          "lineEnd": 3295,
+          "quote": "十二月寒气太重，丑为湿泥，愈冻愈寒，先用丙火解冻，次取丁火煅金，甲木亦不可少。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月庚金",
+          "lineStart": 3297,
+          "lineEnd": 3297,
+          "quote": "三冬庚金，一理共推，以丙甲丁全为上格",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春阳气舒升，寒气犹有未除",
+      "primaryStems": [
+        "己",
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚",
+        "丙"
+      ],
+      "tabooStems": [
+        "甲"
+      ],
+      "corePrinciple": {
+        "classical": "正月辛金，先己后壬，取庚救己为佐，丙火酌用。",
+        "plain": "正月辛金先用己土生身，再用壬水淘洗，庚金救己为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月辛金",
+        "lineStart": 3327,
+        "lineEnd": 3349,
+        "sections": [
+          {
+            "chapter": "正月辛金",
+            "lineStart": 3327,
+            "lineEnd": 3349
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月辛金",
+          "lineStart": 3337,
+          "lineEnd": 3337,
+          "quote": "总之正月辛金，先己后壬，取庚救己为佐，丙火酌用",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月辛金",
+          "lineStart": 3329,
+          "lineEnd": 3329,
+          "quote": "性爱湿泥滋养，先取已土为生身之本，次用壬水淘洗，方能显辛金之用。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春阳气发於外",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲",
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "二月辛金，阳气发於外，壬水为尊。",
+        "plain": "二月辛金以壬水为尊，见戊己土时需甲木制约。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月辛金",
+        "lineStart": 3350,
+        "lineEnd": 3397,
+        "sections": [
+          {
+            "chapter": "二月辛金",
+            "lineStart": 3350,
+            "lineEnd": 3397
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月辛金",
+          "lineStart": 3352,
+          "lineEnd": 3352,
+          "quote": "二月辛金，阳气发於外，壬水为尊，见驻己便为辛病，有甲木制之，辛金不致埋没，壬水不致混浊",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月辛金",
+          "lineStart": 3359,
+          "lineEnd": 3359,
+          "quote": "总之二月辛金，柱不成局，壬甲两透者，科甲富贵无碍",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春戊土司令，母旺子相",
+      "primaryStems": [
+        "壬",
+        "甲"
+      ],
+      "secondaryStems": [
+        "癸"
+      ],
+      "tabooStems": [
+        "丙",
+        "戊"
+      ],
+      "corePrinciple": {
+        "classical": "三月辛金，先壬后甲。",
+        "plain": "三月辛金先用壬水，再用甲木防土晦塞。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月辛金",
+        "lineStart": 3398,
+        "lineEnd": 3418,
+        "sections": [
+          {
+            "chapter": "三月辛金",
+            "lineStart": 3398,
+            "lineEnd": 3418
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月辛金",
+          "lineStart": 3406,
+          "lineEnd": 3406,
+          "quote": "总之三月辛金，先壬后甲",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月辛金",
+          "lineStart": 3400,
+          "lineEnd": 3400,
+          "quote": "三月戊土司令，辛承正气，母旺子相。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月辛金",
+          "lineStart": 3402,
+          "lineEnd": 3402,
+          "quote": "所忌者，丙出贪合也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏忌火之烁，乐水之湿",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸",
+        "甲",
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "丙"
+      ],
+      "corePrinciple": {
+        "classical": "四月时逢首夏，忌丙之烁，乐水之湿。",
+        "plain": "四月辛金怕火旺，喜壬水润泽，甲木可去戊土之病。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月辛金",
+        "lineStart": 3419,
+        "lineEnd": 3440,
+        "sections": [
+          {
+            "chapter": "四月辛金",
+            "lineStart": 3419,
+            "lineEnd": 3440
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月辛金",
+          "lineStart": 3421,
+          "lineEnd": 3421,
+          "quote": "四月时逢首夏，忌丙之烁，乐水之湿。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月辛金",
+          "lineStart": 3422,
+          "lineEnd": 3422,
+          "quote": "故四月辛金，必喜庚壬为用，甲木为去病之药也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁火司令，辛金失令",
+      "primaryStems": [
+        "壬",
+        "己"
+      ],
+      "secondaryStems": [
+        "癸",
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月辛金失令，阴柔之极，不宜煅炼，须己壬兼用。",
+        "plain": "五月辛金柔弱，需己土与壬水兼用，无壬可用癸水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月辛金",
+        "lineStart": 3441,
+        "lineEnd": 3455,
+        "sections": [
+          {
+            "chapter": "五月辛金",
+            "lineStart": 3441,
+            "lineEnd": 3455
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月辛金",
+          "lineStart": 3443,
+          "lineEnd": 3443,
+          "quote": "五月丁火司公，辛金失令，阴柔之极，不宜煅炼，须己壬兼用，何也，己为泥沙，壬为湖海，己无壬不湿，辛无己不生，故壬己并用，无壬，癸亦可用，但癸力小。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月辛金",
+          "lineStart": 3447,
+          "lineEnd": 3447,
+          "quote": "总之，五月辛金，壬癸己三者并用，不可缺一",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏己土当权，滋扶太过",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "六月己土当权，滋扶太过，恐污金不耀，专用壬水为妙，次取庚金佐之。",
+        "plain": "六月辛金专用壬水，庚金为佐，忌戊己透出。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月辛金",
+        "lineStart": 3456,
+        "lineEnd": 3484,
+        "sections": [
+          {
+            "chapter": "六月辛金",
+            "lineStart": 3456,
+            "lineEnd": 3484
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月辛金",
+          "lineStart": 3458,
+          "lineEnd": 3458,
+          "quote": "六月己土当权，滋扶太过，恐污金不耀，专用壬水为妙，次取庚金佐之，",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月辛金",
+          "lineStart": 3461,
+          "lineEnd": 3461,
+          "quote": "总之，六月辛金，以不透戊己，专用壬庚为贵",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋庚金秉令，辛金不旺自旺",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "戊",
+        "甲"
+      ],
+      "tabooStems": [
+        "丙",
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "七月辛金，壬水为尊，戊甲酌用，丙丁总不宜作用神。",
+        "plain": "七月辛金以壬水为尊，宜少不宜多，戊甲酌情使用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月辛金",
+        "lineStart": 3485,
+        "lineEnd": 3506,
+        "sections": [
+          {
+            "chapter": "七月辛金",
+            "lineStart": 3485,
+            "lineEnd": 3506
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月辛金",
+          "lineStart": 3495,
+          "lineEnd": 3495,
+          "quote": "总之七月辛金，壬少为富，书曰，水浅金多，号曰体全之象，壬水为尊，戊甲酌用，丙丁总不宜作用神。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月辛金",
+          "lineStart": 3487,
+          "lineEnd": 3487,
+          "quote": "七月辛金，值庚秉令，不旺自旺，且申中有自然壬水",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋辛金当权得令，旺之极",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲",
+        "庚"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "八月辛金太旺，专用壬水，次取甲木破土，水得流通为妙。",
+        "plain": "八月辛金极旺，专用壬水淘洗泄秀，土多时用甲木破土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月辛金",
+        "lineStart": 3507,
+        "lineEnd": 3557,
+        "sections": [
+          {
+            "chapter": "八月辛金",
+            "lineStart": 3507,
+            "lineEnd": 3557
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月辛金",
+          "lineStart": 3527,
+          "lineEnd": 3527,
+          "quote": "总之八月辛金太旺，专用壬水，次取甲木破土，水得流通为妙。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月辛金",
+          "lineStart": 3509,
+          "lineEnd": 3509,
+          "quote": "八月辛金，当权，得令，旺之极矣，专用壬水淘之泄之为贵，故云金见水以流通。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋戊土司令，母旺子相",
+      "primaryStems": [
+        "壬"
+      ],
+      "secondaryStems": [
+        "甲",
+        "丙"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "九月辛金，火土为病，水木为药，专壬为用，佐以甲木，丙火酌用。",
+        "plain": "九月辛金专用壬水，甲木为佐，丙火酌用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月辛金",
+        "lineStart": 3558,
+        "lineEnd": 3608,
+        "sections": [
+          {
+            "chapter": "九月辛金",
+            "lineStart": 3558,
+            "lineEnd": 3608
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月辛金",
+          "lineStart": 3576,
+          "lineEnd": 3576,
+          "quote": "总之九月辛金，火土为病，水木为药，专壬为用，佐以甲木，丙火酌用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月辛金",
+          "lineStart": 3560,
+          "lineEnd": 3560,
+          "quote": "九月戊土司令，母旺子相之时，喜甲疏季土，壬泄旺金，先壬次甲。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬时值小阳，寒气未盛",
+      "primaryStems": [
+        "壬",
+        "丙"
+      ],
+      "secondaryStems": [
+        "戊"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十月时值小阳，阳气初潜，寒气未盛，先用壬水，次用丙火暖壬温辛。",
+        "plain": "十月辛金先用壬水，再用丙火温暖。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月辛金",
+        "lineStart": 3609,
+        "lineEnd": 3641,
+        "sections": [
+          {
+            "chapter": "十月辛金",
+            "lineStart": 3609,
+            "lineEnd": 3641
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月辛金",
+          "lineStart": 3611,
+          "lineEnd": 3611,
+          "quote": "十月时值小阳，阳气初潜，寒气未盛，先用壬水，次用丙火暖壬温辛。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月辛金",
+          "lineStart": 3620,
+          "lineEnd": 3620,
+          "quote": "总之十月辛金，先壬后丙，又或先丙次己，须酌用之。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬寒冬雨露，癸水得令",
+      "primaryStems": [
+        "丙",
+        "壬"
+      ],
+      "secondaryStems": [
+        "戊",
+        "甲"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "十一月子中癸水得令，最忌癸水出干，冻金而困丙火。",
+        "plain": "十一月辛金以丙火调候为先，壬水配合，最忌癸水透出。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月辛金",
+        "lineStart": 3642,
+        "lineEnd": 3684,
+        "sections": [
+          {
+            "chapter": "十一月辛金",
+            "lineStart": 3642,
+            "lineEnd": 3684
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月辛金",
+          "lineStart": 3644,
+          "lineEnd": 3644,
+          "quote": "十一月子中癸水得令，为寒冬雨露，最忌癸水出干，冻金而困丙火。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月辛金",
+          "lineStart": 3645,
+          "lineEnd": 3645,
+          "quote": "辛金不离壬丙为用，而仲冬金水，尤以丙火调候为先",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月辛金",
+          "lineStart": 3657,
+          "lineEnd": 3657,
+          "quote": "总之冬月辛金，须丙温暖为妙。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "辛",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬气寒水冻",
+      "primaryStems": [
+        "丙",
+        "壬"
+      ],
+      "secondaryStems": [
+        "戊",
+        "己"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十二月气寒水冻，先丙次壬，非丙不能解冻。",
+        "plain": "十二月辛金先用丙火解冻，再用壬水淘洗。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月辛金",
+        "lineStart": 3685,
+        "lineEnd": 3725,
+        "sections": [
+          {
+            "chapter": "十二月辛金",
+            "lineStart": 3685,
+            "lineEnd": 3725
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月辛金",
+          "lineStart": 3687,
+          "lineEnd": 3687,
+          "quote": "十二月气寒水冻，先丙次壬，非丙不能解冻，解冻水不成冰，方可用壬淘洗。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月辛金",
+          "lineStart": 3693,
+          "lineEnd": 3693,
+          "quote": "故十二月辛金，俱先丙次壬，戊己又次之。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春壬水失令，散漫而有寒气",
+      "primaryStems": [
+        "庚",
+        "丙",
+        "戊"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正月壬水，先用庚金发水之源，次取丙火以除寒气，又次取戊土以止其流。",
+        "plain": "正月壬水先用庚金生水，再用丙火除寒，水多时用戊土止流。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月壬水",
+        "lineStart": 3726,
+        "lineEnd": 3796,
+        "sections": [
+          {
+            "chapter": "正月壬水",
+            "lineStart": 3726,
+            "lineEnd": 3796
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月壬水",
+          "lineStart": 3728,
+          "lineEnd": 3728,
+          "quote": "正月壬水，汪洋之象，渊渊不息，既失其令，亦无泛滥之虞，盖水性秉弱故也，先用庚金发水之源，次取丙火以除寒气，又次取戊土以止其流，不致汪洋无度。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月壬水",
+          "lineStart": 3729,
+          "lineEnd": 3729,
+          "quote": "故必先以庚金为用，有金相生，方取丙火以除寒气，壬水重叠，则用戊土以止其流，虽云庚丙戊并用，序有先后也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春寒气悉除，清流湛深",
+      "primaryStems": [
+        "戊",
+        "辛"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [
+        "丙"
+      ],
+      "corePrinciple": {
+        "classical": "二月寒气悉除，清流湛深，不可用火，专取戊土为堤岸，辛发其源。",
+        "plain": "二月壬水先用戊土为堤，再用辛金生水，庚金次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月壬水",
+        "lineStart": 3797,
+        "lineEnd": 3830,
+        "sections": [
+          {
+            "chapter": "二月壬水",
+            "lineStart": 3797,
+            "lineEnd": 3830
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月壬水",
+          "lineStart": 3799,
+          "lineEnd": 3799,
+          "quote": "二月寒气悉除，清流湛深，不可用火，专取戊土为堤岸，辛发其源。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月壬水",
+          "lineStart": 3811,
+          "lineEnd": 3811,
+          "quote": "凡二月壬水，先戊次辛，又次取庚金。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春戊土司权，恐有塞河壅海之患",
+      "primaryStems": [
+        "甲",
+        "庚"
+      ],
+      "secondaryStems": [
+        "癸"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月戊土司权，恐有塞河壅海之患，先用甲疏季土，次取庚发水源。",
+        "plain": "三月壬水先用甲木疏土，再用庚金生水。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月壬水",
+        "lineStart": 3831,
+        "lineEnd": 3860,
+        "sections": [
+          {
+            "chapter": "三月壬水",
+            "lineStart": 3831,
+            "lineEnd": 3860
+          }
+        ],
+        "note": "主力文本第 3831 行标题残作「月壬水」，汇刊本第 259 页作「三月壬水」。"
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月壬水",
+          "lineStart": 3833,
+          "lineEnd": 3833,
+          "quote": "三月戊土司权，恐有塞河壅海之患，先用甲疏季土，次取庚发水源。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月壬水",
+          "lineStart": 3836,
+          "lineEnd": 3836,
+          "quote": "甲庚相济为用，不可缺一",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏丙火司权，壬为火土所燥",
+      "primaryStems": [
+        "壬",
+        "辛"
+      ],
+      "secondaryStems": [
+        "庚",
+        "癸"
+      ],
+      "tabooStems": [
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "四月巳宫，丙火司权，壬为火土所燥，专取壬水，为比助身强，次取辛金发水源。",
+        "plain": "四月壬水以比肩帮身为主，辛金生水为次，庚金为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月壬水",
+        "lineStart": 3861,
+        "lineEnd": 3897,
+        "sections": [
+          {
+            "chapter": "四月壬水",
+            "lineStart": 3861,
+            "lineEnd": 3897
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月壬水",
+          "lineStart": 3863,
+          "lineEnd": 3863,
+          "quote": "四月巳宫，丙火司权，壬为火土所燥，专取壬水，为比助身强次取辛金发水源，忌与丙火合化，又以庚金为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月壬水",
+          "lineStart": 3874,
+          "lineEnd": 3874,
+          "quote": "见丁火合壬助火，见戊土合癸破壬，皆忌也",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁旺壬弱",
+      "primaryStems": [
+        "庚",
+        "癸"
+      ],
+      "secondaryStems": [
+        "辛",
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月丁旺壬弱，取庚为君，癸为臣，无庚不能蓄源，无癸不能伤丁。",
+        "plain": "五月壬水以庚金为君、癸水为臣。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月壬水",
+        "lineStart": 3898,
+        "lineEnd": 3922,
+        "sections": [
+          {
+            "chapter": "五月壬水",
+            "lineStart": 3898,
+            "lineEnd": 3922
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月壬水",
+          "lineStart": 3900,
+          "lineEnd": 3900,
+          "quote": "五月丁旺壬弱，取庚为君，癸为臣，无庚不能蓄源，无癸不能伤丁。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月壬水",
+          "lineStart": 3906,
+          "lineEnd": 3906,
+          "quote": "总之辛金为用最清，庚金次之。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏己土当权，壬水怯弱",
+      "primaryStems": [
+        "辛",
+        "甲"
+      ],
+      "secondaryStems": [
+        "庚",
+        "壬"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "六月己土当权，壬水怯弱，先用辛金蓄源，次用甲木制己。",
+        "plain": "六月壬水先用辛金生水，再用甲木制己土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月壬水",
+        "lineStart": 3923,
+        "lineEnd": 3946,
+        "sections": [
+          {
+            "chapter": "六月壬水",
+            "lineStart": 3923,
+            "lineEnd": 3946
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月壬水",
+          "lineStart": 3925,
+          "lineEnd": 3925,
+          "quote": "六月己土当权，壬水怯弱，先用辛金蓄源，次用甲木制己。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月壬水",
+          "lineStart": 3935,
+          "lineEnd": 3935,
+          "quote": "总之辛甲为尊，庚金次之。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋壬水倚母当令，变弱为强",
+      "primaryStems": [
+        "戊"
+      ],
+      "secondaryStems": [
+        "丁"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "七月壬水，专用戊土，丁火为佐。",
+        "plain": "七月壬水转强，专用戊土堤防，丁火为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月壬水",
+        "lineStart": 3947,
+        "lineEnd": 3983,
+        "sections": [
+          {
+            "chapter": "七月壬水",
+            "lineStart": 3947,
+            "lineEnd": 3983
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月壬水",
+          "lineStart": 3957,
+          "lineEnd": 3957,
+          "quote": "七月壬水，专用戊土，丁火为佐。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月壬水",
+          "lineStart": 3949,
+          "lineEnd": 3949,
+          "quote": "七月壬水，倚母当令，变弱为强，专用戊土，次取丁制庚佐之，但宜用辰戌之土，不可用申中受病之土。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋辛金司权，金白水清",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [
+        "戊",
+        "己",
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "八月辛金司权，金白水清之时，忌戊己为病，专取甲木。",
+        "plain": "八月壬水金白水清，专用甲木，忌戊己混浊；水多时才用戊土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月壬水",
+        "lineStart": 3984,
+        "lineEnd": 4017,
+        "sections": [
+          {
+            "chapter": "八月壬水",
+            "lineStart": 3984,
+            "lineEnd": 4017
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月壬水",
+          "lineStart": 3986,
+          "lineEnd": 3986,
+          "quote": "八月辛金司权，金白水清之时，忌戊己为病，专取甲木。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月壬水",
+          "lineStart": 3994,
+          "lineEnd": 3994,
+          "quote": "总之八月壬水，专用甲木",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月壬水",
+          "lineStart": 3995,
+          "lineEnd": 3995,
+          "quote": "八月壬水，以用甲木为正，体全格为变，用戊土为应病与药，平常格局也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋壬水进气，其势将旺，土寒水冷",
+      "primaryStems": [
+        "甲"
+      ],
+      "secondaryStems": [
+        "丙",
+        "戊"
+      ],
+      "tabooStems": [
+        "己",
+        "庚"
+      ],
+      "corePrinciple": {
+        "classical": "九月壬水，专用甲木，次看丙火，戊土须酌用之。",
+        "plain": "九月壬水专用甲木，次看丙火，戊土酌用。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月壬水",
+        "lineStart": 4018,
+        "lineEnd": 4053,
+        "sections": [
+          {
+            "chapter": "九月壬水",
+            "lineStart": 4018,
+            "lineEnd": 4053
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月壬水",
+          "lineStart": 4026,
+          "lineEnd": 4026,
+          "quote": "总之九月壬水，专用甲木，次看丙火，戊土须酌用之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月壬水",
+          "lineStart": 4023,
+          "lineEnd": 4023,
+          "quote": "忌己合甲，忌庚破甲",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬亥水当令，有冲奔之势",
+      "primaryStems": [
+        "戊",
+        "丙"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十月壬水，专用戊丙，庚金次之。",
+        "plain": "十月壬水专用戊土、丙火，庚金次之。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月壬水",
+        "lineStart": 4054,
+        "lineEnd": 4098,
+        "sections": [
+          {
+            "chapter": "十月壬水",
+            "lineStart": 4054,
+            "lineEnd": 4098
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月壬水",
+          "lineStart": 4066,
+          "lineEnd": 4066,
+          "quote": "总之十月壬水，专用戊丙，庚金次之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月壬水",
+          "lineStart": 4056,
+          "lineEnd": 4056,
+          "quote": "十月亥水当令，用戊为尊。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月壬水",
+          "lineStart": 4057,
+          "lineEnd": 4057,
+          "quote": "十月壬水临官，有冲奔之势，故戊土为尊，丙火为佐。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬阳刃帮身，气候更寒",
+      "primaryStems": [
+        "戊",
+        "丙"
+      ],
+      "secondaryStems": [],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十一月壬水，阳刃帮身，较前更旺，先取戊土，次用丙火。",
+        "plain": "十一月壬水更旺更寒，先取戊土，再用丙火，二者不可缺一。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月壬水",
+        "lineStart": 4099,
+        "lineEnd": 4141,
+        "sections": [
+          {
+            "chapter": "十一月壬水",
+            "lineStart": 4099,
+            "lineEnd": 4141
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月壬水",
+          "lineStart": 4101,
+          "lineEnd": 4101,
+          "quote": "十一月壬水，阳刃帮身，较前更旺，先取戊土，次用丙火。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月壬水",
+          "lineStart": 4104,
+          "lineEnd": 4104,
+          "quote": "调候需丙，止水须戊，二者必须兼用，不可缺一。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "壬",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬壬水旺极复衰，金寒水冷",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "甲",
+        "辛",
+        "戊"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "腊月壬水，用丙火，或甲木为佐。",
+        "plain": "十二月壬水以丙火解冻为主，下半月兼用甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月壬水",
+        "lineStart": 4142,
+        "lineEnd": 4199,
+        "sections": [
+          {
+            "chapter": "十二月壬水",
+            "lineStart": 4142,
+            "lineEnd": 4199
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月壬水",
+          "lineStart": 4150,
+          "lineEnd": 4150,
+          "quote": "腊月壬水，用丙火，或甲木为佐",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月壬水",
+          "lineStart": 4144,
+          "lineEnd": 4144,
+          "quote": "十二月壬水旺极复衰，何也？上半月癸辛主事，壬水稍旺，专用丙火解冻，下半月己土主事，故丙火为先，徐用甲木为佐，术士不察，例作旺推，殊不知上半月壬癸只旺十二日，下半月土，则有十八日也，俱作旺推，安能有验，故有丙，名利两全。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "寅",
+      "monthName": "正月",
+      "climate": "初春值三阳之候，癸水至弱",
+      "primaryStems": [
+        "辛",
+        "丙"
+      ],
+      "secondaryStems": [
+        "庚"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "正月癸水，专取辛金发源，次取丙火照暖，名阴阳和合。",
+        "plain": "正月癸水先取辛金生水，再取丙火照暖。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月癸水",
+        "lineStart": 4200,
+        "lineEnd": 4226,
+        "sections": [
+          {
+            "chapter": "正月癸水",
+            "lineStart": 4200,
+            "lineEnd": 4226
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月癸水",
+          "lineStart": 4202,
+          "lineEnd": 4202,
+          "quote": "正月癸水，值三阳之候，为雨露之精，雨露之性至弱，专取辛金发源，次取丙火照暖，名阴阳和合，万物发生。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "正月癸水",
+          "lineStart": 4213,
+          "lineEnd": 4213,
+          "quote": "总之正月癸水，辛金为主，庚金次之，丙亦不可少",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "卯",
+      "monthName": "二月",
+      "climate": "仲春乙木司令，泄弱无神",
+      "primaryStems": [
+        "庚"
+      ],
+      "secondaryStems": [
+        "辛"
+      ],
+      "tabooStems": [
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "二月癸水，不刚不柔，但因乙木司令，泄弱无神，专用庚金为妙，辛金佐之。",
+        "plain": "二月癸水被乙木泄弱，专用庚金，辛金为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月癸水",
+        "lineStart": 4227,
+        "lineEnd": 4267,
+        "sections": [
+          {
+            "chapter": "二月癸水",
+            "lineStart": 4227,
+            "lineEnd": 4267
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月癸水",
+          "lineStart": 4229,
+          "lineEnd": 4229,
+          "quote": "二月癸水，不刚不柔，但因乙木司令，泄弱无神，专用庚金为妙，辛金佐之。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "二月癸水",
+          "lineStart": 4230,
+          "lineEnd": 4230,
+          "quote": "加以乙木司令，泄弱元神，故专用庚辛破木而发水源，庚辛并用者，恐乙庚相合，更佐之以辛也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "辰",
+      "monthName": "三月",
+      "climate": "暮春清明后火气未炽，谷雨后土旺",
+      "primaryStems": [
+        "丙",
+        "辛"
+      ],
+      "secondaryStems": [
+        "己",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "三月癸水专用丙辛，而己甲须酌用。",
+        "plain": "三月癸水专用丙火、辛金，清明后重丙，谷雨后需辛金为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月癸水",
+        "lineStart": 4268,
+        "lineEnd": 4301,
+        "sections": [
+          {
+            "chapter": "三月癸水",
+            "lineStart": 4268,
+            "lineEnd": 4301
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月癸水",
+          "lineStart": 4280,
+          "lineEnd": 4280,
+          "quote": "总之，三月癸水专用丙辛，而己甲须酌用。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "三月癸水",
+          "lineStart": 4270,
+          "lineEnd": 4270,
+          "quote": "三月癸水，要分清明鼓雨，清明后火气未炽，专用丙火，名阴阳承蔼，鼓雨后虽用丙火，还宜辛金佐之，富贵",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "巳",
+      "monthName": "四月",
+      "climate": "初夏火土两旺，癸水临於绝地",
+      "primaryStems": [
+        "辛"
+      ],
+      "secondaryStems": [
+        "庚",
+        "壬"
+      ],
+      "tabooStems": [
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "四月癸水，喜见辛母，无辛，庚亦可用，但不自然。",
+        "plain": "四月癸水喜辛金生扶，无辛可用庚金，忌丁火伤金。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月癸水",
+        "lineStart": 4302,
+        "lineEnd": 4337,
+        "sections": [
+          {
+            "chapter": "四月癸水",
+            "lineStart": 4302,
+            "lineEnd": 4337
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月癸水",
+          "lineStart": 4304,
+          "lineEnd": 4304,
+          "quote": "四月癸水，喜见辛母，无辛，庚亦可用，但不自然。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月癸水",
+          "lineStart": 4307,
+          "lineEnd": 4307,
+          "quote": "此言用辛金，忌丁火伤用",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "四月癸水",
+          "lineStart": 4314,
+          "lineEnd": 4314,
+          "quote": "凡无辛用庚，虽富不贵必异途得官，故专用辛为尊。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "午",
+      "monthName": "五月",
+      "climate": "仲夏丁火司权，癸水至弱无根",
+      "primaryStems": [
+        "庚",
+        "辛",
+        "壬"
+      ],
+      "secondaryStems": [
+        "癸"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "五月癸水，庚辛壬参酌并用可也。",
+        "plain": "五月癸水极弱，需庚辛金与壬癸水相互配合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "五月癸水",
+        "lineStart": 4338,
+        "lineEnd": 4367,
+        "sections": [
+          {
+            "chapter": "五月癸水",
+            "lineStart": 4338,
+            "lineEnd": 4367
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月癸水",
+          "lineStart": 4347,
+          "lineEnd": 4347,
+          "quote": "总之五月癸水，庚辛壬参酌并用可也。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "五月癸水",
+          "lineStart": 4340,
+          "lineEnd": 4340,
+          "quote": "五月癸水，至弱无根，本喜庚辛为生身之本，乃丁火司权，庚辛虽能滋癸，而不能与丁为敌，反怯丁也，须用比肩劫财，方得庚辛妙用。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "未",
+      "monthName": "六月",
+      "climate": "季夏上下半月有别，大暑后金水进气",
+      "primaryStems": [
+        "庚",
+        "辛"
+      ],
+      "secondaryStems": [
+        "壬",
+        "癸"
+      ],
+      "tabooStems": [
+        "丁"
+      ],
+      "corePrinciple": {
+        "classical": "六月癸水，作两节推，上半月庚辛无气，下半月庚辛有气，专用庚辛为主。",
+        "plain": "六月癸水专用庚辛金，上半月需比劫相助，下半月不必。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "六月癸水",
+        "lineStart": 4368,
+        "lineEnd": 4384,
+        "sections": [
+          {
+            "chapter": "六月癸水",
+            "lineStart": 4368,
+            "lineEnd": 4384
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月癸水",
+          "lineStart": 4370,
+          "lineEnd": 4370,
+          "quote": "六月癸水，作两节推，上半月庚辛无气，下半月庚辛有气，凡六癸日，人多推此月不验，何也，？不知未中有乙，与己同宫，欲破不破，癸水不能从煞，专用庚辛为主",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "六月癸水",
+          "lineStart": 4371,
+          "lineEnd": 4371,
+          "quote": "凡四季月，皆有上下半月之别，癸水生大暑前，看法与五月略同，其所以不能从煞者，因未中乙巳同宫，己土为乙木所制故也，专用印劫，大暑后金进气，可以专用庚辛，不必比劫为助，然忌丁火",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "申",
+      "monthName": "七月",
+      "climate": "初秋母旺子相，庚金秉令刚顽",
+      "primaryStems": [
+        "丁"
+      ],
+      "secondaryStems": [
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "七月癸水，庚金秉令刚顽，必取丁火为用，以制多金。",
+        "plain": "七月癸水金旺，必取丁火制金，甲木为佐。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "七月癸水",
+        "lineStart": 4385,
+        "lineEnd": 4416,
+        "sections": [
+          {
+            "chapter": "七月癸水",
+            "lineStart": 4385,
+            "lineEnd": 4416
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月癸水",
+          "lineStart": 4387,
+          "lineEnd": 4387,
+          "quote": "七月癸水，正母旺子相之时",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月癸水",
+          "lineStart": 4387,
+          "lineEnd": 4387,
+          "quote": "庚金秉令刚顽，必取丁火为用，以制多金",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "七月癸水",
+          "lineStart": 4387,
+          "lineEnd": 4387,
+          "quote": "用丁火不能无甲为佐也。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "酉",
+      "monthName": "八月",
+      "climate": "仲秋酉辛虚灵，金白水清",
+      "primaryStems": [
+        "辛"
+      ],
+      "secondaryStems": [
+        "丙"
+      ],
+      "tabooStems": [
+        "戊",
+        "己"
+      ],
+      "corePrinciple": {
+        "classical": "八月酉辛虚灵，非顽金可比，正金白水清之时，取辛为用，丙火佐之，名水暖金温。",
+        "plain": "八月癸水取辛金为用，丙火为佐，二者宜隔位不相合。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "八月癸水",
+        "lineStart": 4417,
+        "lineEnd": 4448,
+        "sections": [
+          {
+            "chapter": "八月癸水",
+            "lineStart": 4417,
+            "lineEnd": 4448
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月癸水",
+          "lineStart": 4419,
+          "lineEnd": 4419,
+          "quote": "八月酉辛虚灵，非顽金可比，正金白水清之时，取辛为用，丙火佐之，名水暖金温。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "八月癸水",
+          "lineStart": 4422,
+          "lineEnd": 4422,
+          "quote": "丙辛并用，最忌合化，两失其用，故透干必须隔位，或一透一藏，此为财印并用之要诀。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "戌",
+      "monthName": "九月",
+      "climate": "深秋戊土司权，癸水失令无根",
+      "primaryStems": [
+        "辛"
+      ],
+      "secondaryStems": [
+        "癸",
+        "甲"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "九月戊土司权，癸水失令无根，专用辛金，次用癸甲。",
+        "plain": "九月癸水专用辛金生水，次用癸水、甲木制土。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "九月癸水",
+        "lineStart": 4449,
+        "lineEnd": 4486,
+        "sections": [
+          {
+            "chapter": "九月癸水",
+            "lineStart": 4449,
+            "lineEnd": 4486
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月癸水",
+          "lineStart": 4451,
+          "lineEnd": 4451,
+          "quote": "九月戊土司权，癸水失令无根，专用辛金，（发水源），次用癸甲，（癸水滋甲制戊），有辛，水乃得母，有癸，木乃有根。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "九月癸水",
+          "lineStart": 4457,
+          "lineEnd": 4457,
+          "quote": "总之九月癸水，要见辛方吉，癸辛有用方妙。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "亥",
+      "monthName": "十月",
+      "climate": "初冬水旺秉令，气候转寒",
+      "primaryStems": [
+        "庚",
+        "辛"
+      ],
+      "secondaryStems": [
+        "丙",
+        "戊"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十月癸水，最忌支成木局，泄散元神，故旺中有弱，专用庚辛生发。",
+        "plain": "十月癸水怕木局泄散，专用庚辛生发；气候转寒时也需丙火调候。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月癸水",
+        "lineStart": 4487,
+        "lineEnd": 4524,
+        "sections": [
+          {
+            "chapter": "十月癸水",
+            "lineStart": 4487,
+            "lineEnd": 4524
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月癸水",
+          "lineStart": 4489,
+          "lineEnd": 4489,
+          "quote": "十月癸水，最忌支成木局，泄散元神，故旺中有弱，专用庚辛生发。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十月癸水",
+          "lineStart": 4490,
+          "lineEnd": 4490,
+          "quote": "亥月水旺秉令，气候转寒，专用丙火调候，与十一月一理共推，见壬水出干，宜兼用戊土",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "子",
+      "monthName": "十一月",
+      "climate": "仲冬严寒冰冻",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "辛"
+      ],
+      "tabooStems": [],
+      "corePrinciple": {
+        "classical": "十一月癸水，严寒冰冻，专用丙火解冻，方用辛金滋扶。",
+        "plain": "十一月癸水专用丙火解冻，再以辛金滋扶。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十一月癸水",
+        "lineStart": 4525,
+        "lineEnd": 4567,
+        "sections": [
+          {
+            "chapter": "十一月癸水",
+            "lineStart": 4525,
+            "lineEnd": 4567
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月癸水",
+          "lineStart": 4527,
+          "lineEnd": 4527,
+          "quote": "十一月癸水，严寒冰冻",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月癸水",
+          "lineStart": 4527,
+          "lineEnd": 4527,
+          "quote": "专用丙火解冻，不致变雨为雪，结露为霜，方用辛金滋扶，然无丙火，辛亦不妙",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十一月癸水",
+          "lineStart": 4536,
+          "lineEnd": 4536,
+          "quote": "十一月癸水，大都丙火为用，丙火太旺，则用辛金滋扶。",
+          "note": null
+        }
+      ]
+    },
+    {
+      "dayStem": "癸",
+      "monthBranch": "丑",
+      "monthName": "十二月",
+      "climate": "隆冬落地成冰",
+      "primaryStems": [
+        "丙"
+      ],
+      "secondaryStems": [
+        "壬",
+        "丁"
+      ],
+      "tabooStems": [
+        "癸"
+      ],
+      "corePrinciple": {
+        "classical": "十二月癸水，落地成冰，万物不能舒泰，专用丙火解冻。",
+        "plain": "十二月癸水专用丙火解冻，丙火需在地支有根。"
+      },
+      "sourceRef": {
+        "book": "穷通宝鉴评注",
+        "chapter": "十二月癸水",
+        "lineStart": 4568,
+        "lineEnd": 4629,
+        "sections": [
+          {
+            "chapter": "十二月癸水",
+            "lineStart": 4568,
+            "lineEnd": 4629
+          }
+        ],
+        "note": null
+      },
+      "citations": [
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月癸水",
+          "lineStart": 4570,
+          "lineEnd": 4570,
+          "quote": "十二月癸水，落地成冰，万物不能舒泰，专用丙火解冻。",
+          "note": null
+        },
+        {
+          "book": "穷通宝鉴评注",
+          "chapter": "十二月癸水",
+          "lineStart": 4586,
+          "lineEnd": 4586,
+          "quote": "凡冬月用丙，须丙火得地方妙，不然，即重重丙火出干，安能轻许富贵哉。",
+          "note": null
+        }
+      ]
+    }
+  ]
+}

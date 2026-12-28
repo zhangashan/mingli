@@ -21,4 +21,10 @@ public class MetaController {
 
     @GetMapping("/rules/version")
     public ApiResponse<Responses.RuleVersion> version() { return ApiResponse.ok(meta.ruleVersion()); }
+
+    @GetMapping("/tiao-hou/matrix")
+    public ApiResponse<List<Responses.TiaoHouCell>> tiaoHouMatrix() { return ApiResponse.ok(meta.tiaoHouMatrix()); }
+
+    @GetMapping("/tiao-hou/version")
+    public ApiResponse<Responses.RuleVersion> tiaoHouVersion() { return ApiResponse.ok(meta.tiaoHouVersion()); }
 }

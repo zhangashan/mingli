@@ -1,0 +1,2625 @@
+[
+  {
+    "id": "QT-JI-01-01",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙暖为尊，得丙照暖，万物自生。",
+    "plainTextTemplate": "丙火透出照暖，寒冻的田园得以生发。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2552,
+        "lineEnd": 2552,
+        "quote": "丙暖为尊，得丙照暖，万物自生",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-02",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬多见戊者，定主清雅富贵。",
+    "plainTextTemplate": "壬水透出时有戊土作堤，可保田园。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2552,
+        "lineEnd": 2552,
+        "quote": "须戊作堤，以保园圃，八子壬多见戊者，定主清雅富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-03",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无戊便是常人。",
+    "plainTextTemplate": "壬水透出而无戊土，土随水泛。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2552,
+        "lineEnd": 2552,
+        "quote": "无戊便是常人。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-04",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "FIRE"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派丙丁，加一癸透，科甲极品。",
+    "plainTextTemplate": "火旺时再有一位癸水透出，更为可贵。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2556,
+        "lineEnd": 2556,
+        "quote": "或一派丙丁，全不见水，亦为无碍，何也？正月己土寒湿，火盛反主厚禄，加一癸透，科甲极品",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-05",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "癸",
+        "戊"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "戊透，反作常人。",
+    "plainTextTemplate": "无壬水时戊土透出克癸，趋于平常。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2556,
+        "lineEnd": 2556,
+        "quote": "戊透，反作常人。",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2557,
+        "lineEnd": 2557,
+        "quote": "无壬水不需戊土，见戊克癸，便是常人。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-06",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "WOOD"
+      ],
+      "stemsRevealed": [
+        "庚",
+        "丙",
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派甲木，有庚出干，加以癸丙齐透，配得中和。",
+    "plainTextTemplate": "木多时庚金制木，并有丙癸配合，趋于中和。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2554,
+        "lineEnd": 2554,
+        "quote": "或一派甲木，有庚出干，加以癸丙齐透，配得中和",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-01-07",
+    "dayStem": "己",
+    "monthBranch": "寅",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemMin": {
+        "戊": 2
+      },
+      "stemsRevealed": [
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派戊土，宜甲出制，又主荣显。",
+    "plainTextTemplate": "戊土过多时，甲木透出制约较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "正月己土",
+        "lineStart": 2558,
+        "lineEnd": 2558,
+        "quote": "或一派戊土，宜甲出制，又主荣显。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-01",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "甲癸出干，定主科甲。",
+    "plainTextTemplate": "甲木与癸水同透，疏土润泽兼备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2582,
+        "lineEnd": 2582,
+        "quote": "甲癸出干，定主科甲",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-02",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "癸"
+      ],
+      "stemsPresent": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "加以丙火一位，官居极品。",
+    "plainTextTemplate": "甲癸之外再有丙火，配合更为完备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2582,
+        "lineEnd": 2582,
+        "quote": "加以丙火一位，官居极品",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-03",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "庚"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "见庚制甲，便是常人。",
+    "plainTextTemplate": "庚金克制甲木，用神受损。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2582,
+        "lineEnd": 2582,
+        "quote": "或见庚制甲，壬水戊土重重，便是常人",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-04",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "丙透犹有小富。",
+    "plainTextTemplate": "丙火透出，尚有一定收获。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2582,
+        "lineEnd": 2582,
+        "quote": "丙透犹有小富",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-05",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "stemsAbsent": [
+        "甲",
+        "癸",
+        "丙"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "柱中甲癸丙俱无，下格。",
+    "plainTextTemplate": "甲、癸、丙俱缺，调候不足。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2587,
+        "lineEnd": 2587,
+        "quote": "若柱中甲癸丙俱无，下格",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-06",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "木局"
+      ],
+      "stemsRevealed": [
+        "庚"
+      ],
+      "stemsNotRevealed": [
+        "乙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "支成木局，庚透富贵。",
+    "plainTextTemplate": "木局中庚金透出制木，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2584,
+        "lineEnd": 2584,
+        "quote": "或支成木局，庚透富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-02-07",
+    "dayStem": "己",
+    "monthBranch": "卯",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "branchCombo": [
+        "木局"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "己",
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "支成木局，无比印，作从煞论，大贵。",
+    "plainTextTemplate": "木局且无比印，可按从杀变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2585,
+        "lineEnd": 2585,
+        "quote": "无比印，作从煞论，大贵。",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "二月己土",
+        "lineStart": 2586,
+        "lineEnd": 2586,
+        "quote": "二月木旺秉令，支成亥卯未木局，或全寅卯辰东方，而无比印，则必作从煞论",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-01",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "癸",
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "三者俱透天干，官居极品。",
+    "plainTextTemplate": "丙、癸、甲三者同透，配合完整。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2618,
+        "lineEnd": 2618,
+        "quote": "三者俱透天干，官居极品",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-02",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "hasRoot": [
+        "丙"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "三者透一，亦主富贵，但要得所，无制。",
+    "plainTextTemplate": "丙火透出有根且无壬水制约，也有发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2618,
+        "lineEnd": 2618,
+        "quote": "或三者透一，亦主富贵但要得所，无制，用丙忌壬透",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-03",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "壬"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "用丙忌壬透。",
+    "plainTextTemplate": "用丙火时壬水透出会克制丙火。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2618,
+        "lineEnd": 2618,
+        "quote": "用丙忌壬透",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-04",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "甲",
+        "庚"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "用甲忌庚透。",
+    "plainTextTemplate": "用甲木时庚金透出会克制甲木。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2618,
+        "lineEnd": 2618,
+        "quote": "用甲忌庚透。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-05",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "甲"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙癸无甲，亦系才人能士。",
+    "plainTextTemplate": "有丙癸而无甲，仍有才能。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2620,
+        "lineEnd": 2620,
+        "quote": "有丙癸无甲，亦系才人能士",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-06",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "stemsNotRevealed": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙无癸，亦可致富，但不贵耳。",
+    "plainTextTemplate": "有丙而无癸透出，偏向财资。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2620,
+        "lineEnd": 2620,
+        "quote": "或有丙无癸，亦可致富，但不贵耳",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-07",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 55,
+    "category": "primary_missing",
+    "when": {
+      "stemsNotRevealed": [
+        "丙",
+        "癸"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "丙癸全无，流俗之辈。",
+    "plainTextTemplate": "丙癸都不透出，暖润不足。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2620,
+        "lineEnd": 2620,
+        "quote": "丙癸全无，流俗之辈。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-03-08",
+    "dayStem": "己",
+    "monthBranch": "辰",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsNotRevealed": [
+        "庚",
+        "辛"
+      ],
+      "stemsRevealed": [
+        "乙"
+      ],
+      "elementExcess": [
+        "WOOD"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "一派乙木，无金制伏。",
+    "plainTextTemplate": "乙木过多而无金制约，压力偏重。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三月己土",
+        "lineStart": 2622,
+        "lineEnd": 2622,
+        "quote": "或一派乙木，无金制伏",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-01",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "癸",
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙癸两透，又加辛金发癸之源，富贵极品。",
+    "plainTextTemplate": "丙、癸、辛三者同透，水源充足，配合完整。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "丙癸两透，又加辛金发癸之源，富贵极品",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-02",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "辛"
+      ],
+      "stemsHidden": [
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙火上炎，支藏癸水，又见辛金生之，名水火既济。",
+    "plainTextTemplate": "丙火透出，癸水藏支并有辛金相生，水火既济。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或丙火上炎，支藏癸水，又见辛金生之，名水火既济，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-03",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有癸无丙亦好。",
+    "plainTextTemplate": "有癸水而无丙火透出，也属可取。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或有癸无丙亦好",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-04",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "壬"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙无癸，有壬亦可，但不大发。",
+    "plainTextTemplate": "有丙无癸而有壬水，尚可，但发展有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "有丙无癸，有壬亦可，但不大发。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-05",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "戊"
+      ],
+      "stemsPresent": [
+        "癸"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "戊出干则伤癸晦丙。",
+    "plainTextTemplate": "戊土透出会伤癸水、遮蔽丙火。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "戊出干则伤癸晦丙，不可不辨",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-06",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "支成火局，无水。",
+    "plainTextTemplate": "火局而无水，燥热偏枯。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或支成火局，无水",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-07",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "癸透有源，富而有贵。",
+    "plainTextTemplate": "火局中癸水透出且有金相生，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或癸透有源，富而有贵",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2661,
+        "lineEnd": 2661,
+        "quote": "有源者，金水相生也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-04-08",
+    "dayStem": "己",
+    "monthBranch": "巳",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "壬",
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬癸两透，破丁火局，润己为湿泥，灵机四发。",
+    "plainTextTemplate": "火局中壬癸同透，润土解炎，思路灵活。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或见壬癸两透，破丁火局，润己为湿泥，灵机四发",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-01",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "癸"
+      ],
+      "stemsPresent": [
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙癸两透，又加辛金发癸之源，富贵极品。",
+    "plainTextTemplate": "丙、癸、辛三者同透，水源充足，配合完整。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "丙癸两透，又加辛金发癸之源，富贵极品",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-02",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "辛"
+      ],
+      "stemsHidden": [
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙火上炎，支藏癸水，又见辛金生之，名水火既济。",
+    "plainTextTemplate": "丙火透出，癸水藏支并有辛金相生，水火既济。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或丙火上炎，支藏癸水，又见辛金生之，名水火既济，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-03",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有癸无丙亦好。",
+    "plainTextTemplate": "有癸水而无丙火透出，也属可取。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或有癸无丙亦好",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-04",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "壬"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙无癸，有壬亦可，但不大发。",
+    "plainTextTemplate": "有丙无癸而有壬水，尚可，但发展有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "有丙无癸，有壬亦可，但不大发。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-05",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "戊"
+      ],
+      "stemsPresent": [
+        "癸"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "戊出干则伤癸晦丙。",
+    "plainTextTemplate": "戊土透出会伤癸水、遮蔽丙火。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "戊出干则伤癸晦丙，不可不辨",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-06",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "支成火局，无水。",
+    "plainTextTemplate": "火局而无水，燥热偏枯。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或支成火局，无水",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-07",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "癸透有源，富而有贵。",
+    "plainTextTemplate": "火局中癸水透出且有金相生，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或癸透有源，富而有贵",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2661,
+        "lineEnd": 2661,
+        "quote": "有源者，金水相生也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-05-08",
+    "dayStem": "己",
+    "monthBranch": "午",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "壬",
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬癸两透，破丁火局，润己为湿泥，灵机四发。",
+    "plainTextTemplate": "火局中壬癸同透，润土解炎，思路灵活。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或见壬癸两透，破丁火局，润己为湿泥，灵机四发",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-01",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "癸"
+      ],
+      "stemsPresent": [
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙癸两透，又加辛金发癸之源，富贵极品。",
+    "plainTextTemplate": "丙、癸、辛三者同透，水源充足，配合完整。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "丙癸两透，又加辛金发癸之源，富贵极品",
+        "note": "原文所述透干组合按五虎遁、五鼠遁在本月无法同时出现，条件已放宽为部分透出、其余在局或同类五行偏旺。"
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-02",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "辛"
+      ],
+      "stemsHidden": [
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "丙火上炎，支藏癸水，又见辛金生之，名水火既济。",
+    "plainTextTemplate": "丙火透出，癸水藏支并有辛金相生，水火既济。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或丙火上炎，支藏癸水，又见辛金生之，名水火既济，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-03",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有癸无丙亦好。",
+    "plainTextTemplate": "有癸水而无丙火透出，也属可取。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "或有癸无丙亦好",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-04",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "壬"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙无癸，有壬亦可，但不大发。",
+    "plainTextTemplate": "有丙无癸而有壬水，尚可，但发展有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "有丙无癸，有壬亦可，但不大发。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-05",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "戊"
+      ],
+      "stemsPresent": [
+        "癸"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "戊出干则伤癸晦丙。",
+    "plainTextTemplate": "戊土透出会伤癸水、遮蔽丙火。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2653,
+        "lineEnd": 2653,
+        "quote": "戊出干则伤癸晦丙，不可不辨",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-06",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "支成火局，无水。",
+    "plainTextTemplate": "火局而无水，燥热偏枯。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或支成火局，无水",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-07",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "癸透有源，富而有贵。",
+    "plainTextTemplate": "火局中癸水透出且有金相生，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或癸透有源，富而有贵",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2661,
+        "lineEnd": 2661,
+        "quote": "有源者，金水相生也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-06-08",
+    "dayStem": "己",
+    "monthBranch": "未",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "stemsRevealed": [
+        "壬",
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "壬癸两透，破丁火局，润己为湿泥，灵机四发。",
+    "plainTextTemplate": "火局中壬癸同透，润土解炎，思路灵活。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "四月己土",
+        "lineStart": 2660,
+        "lineEnd": 2660,
+        "quote": "或见壬癸两透，破丁火局，润己为湿泥，灵机四发",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-07-01",
+    "dayStem": "己",
+    "monthBranch": "申",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "癸",
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "先透癸，次透丙，自当雁塔题名。",
+    "plainTextTemplate": "癸水与丙火同透，温润兼备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "先透癸，次透丙，自当雁塔题名",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-07-02",
+    "dayStem": "己",
+    "monthBranch": "申",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "丙"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬丙两透，无癸，异途显职。",
+    "plainTextTemplate": "壬丙同透而无癸，可另辟途径发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "壬丙两透，无癸，异途显职",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-07-03",
+    "dayStem": "己",
+    "monthBranch": "申",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙火，无壬癸，假道斯文。",
+    "plainTextTemplate": "只有丙火而无水润泽，发展偏虚。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有丙火，无壬癸，假道斯文",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-07-04",
+    "dayStem": "己",
+    "monthBranch": "申",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "anyRevealed": [
+        "壬",
+        "癸"
+      ],
+      "stemsAbsent": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有壬癸，无丙者，一方能士，衣食充足而已。",
+    "plainTextTemplate": "只有水而无丙火，生活尚可。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有壬癸，无丙者，一方能士，衣食充足而已",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-07-05",
+    "dayStem": "己",
+    "monthBranch": "申",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "anyRevealed": [
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "三秋支成金局，如得丙丁，生己元神，富贵非轻。",
+    "plainTextTemplate": "金局中有丙丁火透出，可补己土元气。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2738,
+        "lineEnd": 2738,
+        "quote": "三秋支成金局，无丙丁出救，此人单寒孤苦，如得丙丁，生己元神，五福俱集，富贵非轻",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-01",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "癸",
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "先透癸，次透丙，自当雁塔题名。",
+    "plainTextTemplate": "癸水与丙火同透，温润兼备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "先透癸，次透丙，自当雁塔题名",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-02",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "丙"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬丙两透，无癸，异途显职。",
+    "plainTextTemplate": "壬丙同透而无癸，可另辟途径发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "壬丙两透，无癸，异途显职",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-03",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙火，无壬癸，假道斯文。",
+    "plainTextTemplate": "只有丙火而无水润泽，发展偏虚。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有丙火，无壬癸，假道斯文",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-04",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "anyRevealed": [
+        "壬",
+        "癸"
+      ],
+      "stemsAbsent": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有壬癸，无丙者，一方能士，衣食充足而已。",
+    "plainTextTemplate": "只有水而无丙火，生活尚可。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有壬癸，无丙者，一方能士，衣食充足而已",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-05",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "anyRevealed": [
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "三秋支成金局，如得丙丁，生己元神，富贵非轻。",
+    "plainTextTemplate": "金局中有丙丁火透出，可补己土元气。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2738,
+        "lineEnd": 2738,
+        "quote": "三秋支成金局，无丙丁出救，此人单寒孤苦，如得丙丁，生己元神，五福俱集，富贵非轻",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-08-06",
+    "dayStem": "己",
+    "monthBranch": "酉",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "stemsRevealed": [
+        "癸"
+      ],
+      "hasRoot": [
+        "癸"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "支成金局，癸透有根，必主大富。",
+    "plainTextTemplate": "金局中癸水透出有根，有利求财。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2732,
+        "lineEnd": 2732,
+        "quote": "或支成金局，癸透有根，必主大富，且富中取贵。",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2733,
+        "lineEnd": 2733,
+        "quote": "此言八月己土也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-01",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "癸",
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "先透癸，次透丙，自当雁塔题名。",
+    "plainTextTemplate": "癸水与丙火同透，温润兼备。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "先透癸，次透丙，自当雁塔题名",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-02",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "丙"
+      ],
+      "stemsAbsent": [
+        "癸"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "壬丙两透，无癸，异途显职。",
+    "plainTextTemplate": "壬丙同透而无癸，可另辟途径发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "壬丙两透，无癸，异途显职",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-03",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有丙火，无壬癸，假道斯文。",
+    "plainTextTemplate": "只有丙火而无水润泽，发展偏虚。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有丙火，无壬癸，假道斯文",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-04",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "anyRevealed": [
+        "壬",
+        "癸"
+      ],
+      "stemsAbsent": [
+        "丙"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "有壬癸，无丙者，一方能士，衣食充足而已。",
+    "plainTextTemplate": "只有水而无丙火，生活尚可。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2730,
+        "lineEnd": 2730,
+        "quote": "有壬癸，无丙者，一方能士，衣食充足而已",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-05",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "branchCombo": [
+        "金局"
+      ],
+      "anyRevealed": [
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "三秋支成金局，如得丙丁，生己元神，富贵非轻。",
+    "plainTextTemplate": "金局中有丙丁火透出，可补己土元气。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2738,
+        "lineEnd": 2738,
+        "quote": "三秋支成金局，无丙丁出救，此人单寒孤苦，如得丙丁，生己元神，五福俱集，富贵非轻",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-06",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "甲"
+      ],
+      "stemsPresent": [
+        "癸"
+      ],
+      "stemsNotRevealed": [
+        "庚"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "甲出见癸，不见庚伤，厚培元气，可期科甲。",
+    "plainTextTemplate": "甲木透出并见癸水，无庚伤甲，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2734,
+        "lineEnd": 2734,
+        "quote": "或甲出见癸，不见庚伤，厚培元气，可期科甲",
+        "note": null
+      },
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2735,
+        "lineEnd": 2735,
+        "quote": "此言九月己土也",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-07",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "branchCombo": [
+        "火局"
+      ],
+      "elementAbsent": [
+        "WATER"
+      ]
+    },
+    "level": "凶",
+    "textTemplate": "支成火局，无水为救。",
+    "plainTextTemplate": "火局而无水救应，火燥土顽。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2736,
+        "lineEnd": 2736,
+        "quote": "或支成火局，无水为救",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-09-08",
+    "dayStem": "己",
+    "monthBranch": "戌",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsRevealed": [
+        "丙"
+      ],
+      "stemsHidden": [
+        "癸"
+      ],
+      "anyPresent": [
+        "庚",
+        "辛"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "丙透癸藏，遇金生之，颇有选拔。",
+    "plainTextTemplate": "丙透癸藏并有金生水，有一定发展。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "三秋己土总论",
+        "lineStart": 2736,
+        "lineEnd": 2736,
+        "quote": "或丙透癸藏，遇金生之，颇有选拔",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-01",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "甲"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "干透一丙，支藏一丙，加以甲透无壬，科甲有准。",
+    "plainTextTemplate": "丙火透出并藏支，甲木透出且无壬水，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "或干透一丙，支藏一丙，加以甲透无壬，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-02",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "丙"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "藏丙无制，亦主衣衿。",
+    "plainTextTemplate": "丙火藏在地支，也有一定可取之处。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "即藏丙无制，亦主衣衿。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-03",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "丙"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无丙用丁，丁多衣禄安然。",
+    "plainTextTemplate": "无丙时可用丁火，但解冻之力有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2811,
+        "lineEnd": 2811,
+        "quote": "无丙用丁，但丁不能解冻除寒，不能火济，丁多衣禄安然。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-04",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "多见壬水，得戊透破之，财破身荣，富中取贵。",
+    "plainTextTemplate": "壬水多时有戊土透出制约，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "或多见壬水，得戊透破之，财破身荣，富中取贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-05",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "丙"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "三冬己土，见壬水出干，如水浸湖田。",
+    "plainTextTemplate": "壬水透出而无戊、丙，如水浸田地。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "凡三冬己土，见壬水出干，如水浸湖田",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-06",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "己",
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派癸水，不见比印，作从才论，反主富贵。",
+    "plainTextTemplate": "水势极旺且无比印，可按从财变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2817,
+        "lineEnd": 2817,
+        "quote": "或一派癸水，不见比印，作从才论，反主富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-07",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "EARTH"
+      ],
+      "stemsRevealed": [
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派戊己，取甲制之，甲透者富贵。",
+    "plainTextTemplate": "土多时甲木透出疏土，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2819,
+        "lineEnd": 2819,
+        "quote": "或一派戊己，取甲制之，甲透者富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-10-08",
+    "dayStem": "己",
+    "monthBranch": "亥",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "elementExcess": [
+        "METAL"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ],
+      "stemsHidden": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一片庚金，透丁藏丙，富贵无双。",
+    "plainTextTemplate": "金多时丁透丙藏，金温土暖。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2821,
+        "lineEnd": 2821,
+        "quote": "或一片庚金，虽用丙火还宜丁为为助，透丁藏丙，富贵无双，奇特之命。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-01",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "甲"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "干透一丙，支藏一丙，加以甲透无壬，科甲有准。",
+    "plainTextTemplate": "丙火透出并藏支，甲木透出且无壬水，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "或干透一丙，支藏一丙，加以甲透无壬，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-02",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "丙"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "藏丙无制，亦主衣衿。",
+    "plainTextTemplate": "丙火藏在地支，也有一定可取之处。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "即藏丙无制，亦主衣衿。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-03",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "丙"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无丙用丁，丁多衣禄安然。",
+    "plainTextTemplate": "无丙时可用丁火，但解冻之力有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2811,
+        "lineEnd": 2811,
+        "quote": "无丙用丁，但丁不能解冻除寒，不能火济，丁多衣禄安然。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-04",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "多见壬水，得戊透破之，财破身荣，富中取贵。",
+    "plainTextTemplate": "壬水多时有戊土透出制约，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "或多见壬水，得戊透破之，财破身荣，富中取贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-05",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "丙"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "三冬己土，见壬水出干，如水浸湖田。",
+    "plainTextTemplate": "壬水透出而无戊、丙，如水浸田地。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "凡三冬己土，见壬水出干，如水浸湖田",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-06",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "己",
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派癸水，不见比印，作从才论，反主富贵。",
+    "plainTextTemplate": "水势极旺且无比印，可按从财变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2817,
+        "lineEnd": 2817,
+        "quote": "或一派癸水，不见比印，作从才论，反主富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-07",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "EARTH"
+      ],
+      "stemsRevealed": [
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派戊己，取甲制之，甲透者富贵。",
+    "plainTextTemplate": "土多时甲木透出疏土，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2819,
+        "lineEnd": 2819,
+        "quote": "或一派戊己，取甲制之，甲透者富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-11-08",
+    "dayStem": "己",
+    "monthBranch": "子",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "elementExcess": [
+        "METAL"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ],
+      "stemsHidden": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一片庚金，透丁藏丙，富贵无双。",
+    "plainTextTemplate": "金多时丁透丙藏，金温土暖。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2821,
+        "lineEnd": 2821,
+        "quote": "或一片庚金，虽用丙火还宜丁为为助，透丁藏丙，富贵无双，奇特之命。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-01",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 90,
+    "category": "primary_complete",
+    "when": {
+      "stemsRevealed": [
+        "丙",
+        "甲"
+      ],
+      "stemsNotRevealed": [
+        "壬"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "干透一丙，支藏一丙，加以甲透无壬，科甲有准。",
+    "plainTextTemplate": "丙火透出并藏支，甲木透出且无壬水，配合良好。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "或干透一丙，支藏一丙，加以甲透无壬，科甲有准",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-02",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 60,
+    "category": "primary_partial",
+    "when": {
+      "stemsHidden": [
+        "丙"
+      ],
+      "anyBranch": [
+        "寅",
+        "巳"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "藏丙无制，亦主衣衿。",
+    "plainTextTemplate": "丙火藏在地支，也有一定可取之处。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2813,
+        "lineEnd": 2813,
+        "quote": "即藏丙无制，亦主衣衿。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-03",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsAbsent": [
+        "丙"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ]
+    },
+    "level": "平",
+    "textTemplate": "无丙用丁，丁多衣禄安然。",
+    "plainTextTemplate": "无丙时可用丁火，但解冻之力有限。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2811,
+        "lineEnd": 2811,
+        "quote": "无丙用丁，但丁不能解冻除寒，不能火济，丁多衣禄安然。",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-04",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "stemsRevealed": [
+        "壬",
+        "戊"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "多见壬水，得戊透破之，财破身荣，富中取贵。",
+    "plainTextTemplate": "壬水多时有戊土透出制约，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "或多见壬水，得戊透破之，财破身荣，富中取贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-05",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 80,
+    "category": "taboo_break",
+    "when": {
+      "stemsRevealed": [
+        "壬"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "丙"
+      ]
+    },
+    "level": "慎",
+    "textTemplate": "三冬己土，见壬水出干，如水浸湖田。",
+    "plainTextTemplate": "壬水透出而无戊、丙，如水浸田地。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2815,
+        "lineEnd": 2815,
+        "quote": "凡三冬己土，见壬水出干，如水浸湖田",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-06",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 70,
+    "category": "variant_pattern",
+    "when": {
+      "elementExcess": [
+        "WATER"
+      ],
+      "stemsNotRevealed": [
+        "戊",
+        "己",
+        "丙",
+        "丁"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派癸水，不见比印，作从才论，反主富贵。",
+    "plainTextTemplate": "水势极旺且无比印，可按从财变格看待。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2817,
+        "lineEnd": 2817,
+        "quote": "或一派癸水，不见比印，作从才论，反主富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-07",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 65,
+    "category": "secondary_assist",
+    "when": {
+      "elementExcess": [
+        "EARTH"
+      ],
+      "stemsRevealed": [
+        "甲"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一派戊己，取甲制之，甲透者富贵。",
+    "plainTextTemplate": "土多时甲木透出疏土，较为有利。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2819,
+        "lineEnd": 2819,
+        "quote": "或一派戊己，取甲制之，甲透者富贵",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "QT-JI-12-08",
+    "dayStem": "己",
+    "monthBranch": "丑",
+    "priority": 75,
+    "category": "root_and_combo",
+    "when": {
+      "elementExcess": [
+        "METAL"
+      ],
+      "stemsRevealed": [
+        "丁"
+      ],
+      "stemsHidden": [
+        "丙"
+      ]
+    },
+    "level": "吉",
+    "textTemplate": "一片庚金，透丁藏丙，富贵无双。",
+    "plainTextTemplate": "金多时丁透丙藏，金温土暖。",
+    "citations": [
+      {
+        "book": "穷通宝鉴评注",
+        "chapter": "十月十一月十二月己土总论",
+        "lineStart": 2821,
+        "lineEnd": 2821,
+        "quote": "或一片庚金，虽用丙火还宜丁为为助，透丁藏丙，富贵无双，奇特之命。",
+        "note": null
+      }
+    ]
+  }
+]

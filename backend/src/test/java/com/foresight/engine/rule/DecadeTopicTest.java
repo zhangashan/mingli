@@ -34,7 +34,7 @@ class DecadeTopicTest {
     @Test
     void thirtyFiveLuckOnlyRulesCarryDecade() {
         List<Rule> decade = SET.rules().stream().filter(r -> r.topics().contains("DECADE")).toList();
-        assertEquals(35, decade.size());
+        assertEquals(43, decade.size());
         for (Rule r : decade) assertEquals(List.of("YEAR", "DECADE"), r.topics(), r.id());
         assertEquals("十年大运", Topic.DECADE.label);
         assertFalse(Topic.DECADE.requiresYear);

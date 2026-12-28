@@ -21,6 +21,9 @@ public final class CalendarEngine {
 
     /** Ordered from 立春; index i corresponds to month branch (i + 2) % 12. */
     public static final List<String> JIE = List.of("立春", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒");
+    /** 各节气月内的中气，下标与 JIE 对应。 */
+    public static final List<String> QI = List.of("雨水", "春分", "谷雨", "小满", "夏至", "大暑", "处暑", "秋分", "霜降", "小雪", "冬至", "大寒");
+    private static final Map<Integer, List<LocalDateTime>> QI_CACHE = new ConcurrentHashMap<>();
 
     public record Term(String name, int index, LocalDateTime time) {
         public int zhiIndex() { return (index + 2) % 12; }
@@ -44,6 +47,27 @@ public final class CalendarEngine {
             out.sort(Comparator.comparing(Term::time));
             return List.copyOf(out);
         });
+    }
+
+    /** 该节所开启的节气月内的中气时刻（北京时间）。 */
+    public static LocalDateTime qiAfter(Term jie) {
+        int y = jie.time().getYear();
+        List<LocalDateTime> qs = QI_CACHE.computeIfAbsent(y, yy -> {
+            // 6tail 的 getJieQiTable() 含上一年冬至（键名 "冬至"），本年冬至在次年表或 "DONG_ZHI"
+            Map<String, Solar> table = Solar.fromYmd(yy, 6, 1).getLunar().getJieQiTable();
+            Map<String, Solar> next = Solar.fromYmd(yy + 1, 6, 1).getLunar().getJieQiTable();
+            List<LocalDateTime> out = new ArrayList<>();
+            for (String name : QI) {
+                Solar s = table.get(name);
+                if (s == null || s.getYear() != yy) s = next.get(name);
+                if (s == null) throw new IllegalStateException("missing solar term " + name);
+                LocalDateTime t = toLdt(s).truncatedTo(ChronoUnit.MINUTES);
+                if (t.getYear() != yy) throw new IllegalStateException("solar term year mismatch " + name + " " + t);
+                out.add(t);
+            }
+            return List.copyOf(out);
+        });
+        return qs.get(jie.index());
     }
 
     public static Term term(int year, String name) {

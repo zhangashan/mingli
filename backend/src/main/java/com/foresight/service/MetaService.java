@@ -5,6 +5,7 @@ import com.foresight.domain.Topic;
 import com.foresight.dto.Birthplace;
 import com.foresight.dto.Responses;
 import com.foresight.entity.BirthplaceEntity;
+import com.foresight.engine.qiongtong.TiaoHouEngine;
 import com.foresight.engine.rule.RuleRepository;
 import com.foresight.exception.ApiException;
 import com.foresight.repository.BirthplaceRepository;
@@ -16,9 +17,22 @@ import java.util.*;
 public class MetaService {
     private final BirthplaceRepository repo;
     private final RuleRepository rules;
+    private final TiaoHouEngine tiaoHou;
     private volatile Map<String, BirthplaceEntity> cache;
 
-    public MetaService(BirthplaceRepository repo, RuleRepository rules) { this.repo = repo; this.rules = rules; }
+    public MetaService(BirthplaceRepository repo, RuleRepository rules, TiaoHouEngine tiaoHou) {
+        this.repo = repo; this.rules = rules; this.tiaoHou = tiaoHou;
+    }
+
+    public List<Responses.TiaoHouCell> tiaoHouMatrix() {
+        return tiaoHou.ruleSet().cells().stream().map(c -> new Responses.TiaoHouCell(c.dayStem(), c.monthBranch(), c.monthName(),
+                c.primaryStems(), c.secondaryStems(), c.tabooStems())).toList();
+    }
+
+    public Responses.RuleVersion tiaoHouVersion() {
+        var s = tiaoHou.ruleSet();
+        return new Responses.RuleVersion(s.version(), s.rules().size(), Times.format(s.loadedAt()));
+    }
 
     private Map<String, BirthplaceEntity> all() {
         Map<String, BirthplaceEntity> c = cache;

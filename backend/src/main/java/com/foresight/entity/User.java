@@ -15,11 +15,19 @@ public class User {
     private String username;
     private String passwordHash;
     private String nickname;
+    @Column(length = 20)
+    private String phone;
+    @Column(name = "register_device_id", length = 128)
+    private String registerDeviceId;
     private boolean prefTrueSolar;
     private String prefBirthplaceCode;
     @Enumerated(EnumType.STRING)
     private ChildrenSchool prefChildrenSchool;
     private Long defaultProfileId;
+    @Column(length = 16, nullable = false)
+    private String role = "USER";
+    @Column(length = 16, nullable = false)
+    private String status = "ACTIVE";
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -30,6 +38,10 @@ public class User {
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String v) { this.passwordHash = v; }
     public String getNickname() { return nickname; }
+    public String getPhone() { return phone; }
+    public void setPhone(String v) { this.phone = v; }
+    public String getRegisterDeviceId() { return registerDeviceId; }
+    public void setRegisterDeviceId(String v) { this.registerDeviceId = v; }
     public void setNickname(String v) { this.nickname = v; }
     public boolean getPrefTrueSolar() { return prefTrueSolar; }
     public void setPrefTrueSolar(boolean v) { this.prefTrueSolar = v; }
@@ -39,6 +51,12 @@ public class User {
     public void setPrefChildrenSchool(ChildrenSchool v) { this.prefChildrenSchool = v; }
     public Long getDefaultProfileId() { return defaultProfileId; }
     public void setDefaultProfileId(Long v) { this.defaultProfileId = v; }
+    public String getRole() { return role == null ? "USER" : role; }
+    public void setRole(String v) { this.role = v; }
+    public String getStatus() { return status == null ? "ACTIVE" : status; }
+    public void setStatus(String v) { this.status = v; }
+    public boolean isDisabled() { return "DISABLED".equals(status); }
+    public boolean isAdmin() { return "ADMIN".equals(role); }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime v) { this.createdAt = v; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

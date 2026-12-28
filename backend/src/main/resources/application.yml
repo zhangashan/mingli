@@ -46,6 +46,13 @@ foresight:
       fair: 1
       caution: -1
     trend-span: 2
+  tiao-hou:
+    location: ${TIAO_HOU_LOCATION:classpath:rules/qiongtong/}
+
+app:
+  admin:
+    init-username: ${ADMIN_INIT_USERNAME:admin}
+    init-password: ${ADMIN_INIT_PASSWORD:ForesightAdmin2026!}
 
 bazi:
   late-zi-changes-day: ${BAZI_LATE_ZI_CHANGES_DAY:false}

@@ -168,6 +168,7 @@ public class FeatureExtractor {
         f.put("luck.ganZhi", gz);
         f.put("luck.ganTenGod", lgt);
         f.put("luck.zhiMainTenGod", lzt);
+        f.put("luck.ganRole", lgr);
         f.put("luck.zhiRole", lzr);
         f.put("luck.supportsUseful", supports);
         f.put("luck.harmsUseful", harms);
@@ -209,6 +210,7 @@ public class FeatureExtractor {
             }
         }
         f.put("luck.completesPattern", completes);
+        f.put("luck.completePatternHarmful", completes && (harms || awayU));
 
         boolean changes = false;
         String pe = m.godE(m.patternGod);
@@ -230,10 +232,21 @@ public class FeatureExtractor {
         boolean reveals = hiddenStem && !exposed;
         if (reveals && bad(lgr) && m.status.equals("SUCCESS")) changes = true;
         f.put("luck.changesPattern", changes);
-        f.put("luck.revealedRole", !reveals ? "NONE" : good(lgr) ? "GOOD" : bad(lgr) ? "BAD" : "NONE");
-        f.put("luck.patternFit", LuckFit.forModel(m).fit(lgt, lzt));
+        String revRole = !reveals ? "NONE" : good(lgr) ? "GOOD" : bad(lgr) ? "BAD" : "NONE";
+        f.put("luck.revealedRole", revRole);
+        String pfit = LuckFit.forModel(m).fit(lgt, lzt);
+        f.put("luck.patternFit", pfit);
+        f.put("luck.changePatternBeneficial", changes && (pfit.equals("GOOD") || (supports && !harms)));
         f.put("luck.bridges", m.bridge.equals("MISSING") && (group(lgt).equals(m.bridgeGroup) || lzg.equals(m.bridgeGroup)));
         String ge = t.element(lg), ze = t.element(lz);
+        boolean revRescued = false;
+        if (revRole.equals("BAD")) {
+            for (int i : m.stems()) {
+                if (m.rel.bound[i] || !good(m.role(m.ganGod[i]))) continue;
+                if (t.paired("HE", m.gan[i], lg) || BaziTables.controls(m.eOf(m.gan[i]), ge)) { revRescued = true; break; }
+            }
+        }
+        f.put("luck.revealedRescued", revRescued);
         f.put("luck.adjustsClimate", m.urgent && !m.satisfied && (ge.equals(m.needE) || ze.equals(m.needE)));
         String sb = "NONE";
         if (good(lzr) && BaziTables.controls(ge, ze)) sb = "GAITOU";

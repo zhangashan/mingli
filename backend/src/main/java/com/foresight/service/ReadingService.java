@@ -51,6 +51,10 @@ public class ReadingService {
     }
 
     private static Integer year(Topic t, Integer y) {
+        if (t == Topic.TIAO_HOU && y != null) {
+            ChartEngine.checkYear(y, "targetYear");
+            return y;
+        }
         if (t != Topic.YEAR) return null;
         if (y == null) throw ApiException.invalid("targetYear", "流年运势需要提供目标年份");
         ChartEngine.checkYear(y, "targetYear");

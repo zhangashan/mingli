@@ -10,7 +10,14 @@ public final class Requests {
     public record Register(
             @NotBlank(message = "请输入用户名") @Pattern(regexp = "^[A-Za-z0-9_]{4,32}$", message = "用户名须为4–32位字母、数字或下划线") String username,
             @NotNull(message = "请输入密码") @Size(min = 6, max = 64, message = "密码长度须为6–64位") String password,
-            @Size(max = 32, message = "昵称不能超过32个字符") String nickname) {}
+            @Size(max = 32, message = "昵称不能超过32个字符") String nickname,
+            @NotBlank(message = "请填写手机号") @Pattern(regexp = "^1[3-9]\\d{9}$", message = "请输入有效的11位中国大陆手机号") String phone,
+            @NotBlank(message = "缺少设备标识") @Size(min = 16, max = 128, message = "设备标识长度须为16–128位") String deviceId) {
+        public Register {
+            phone = phone == null ? null : phone.trim();
+            deviceId = deviceId == null ? null : deviceId.trim();
+        }
+    }
 
     public record Login(@NotBlank(message = "请输入用户名") String username, @NotEmpty(message = "请输入密码") String password) {}
 

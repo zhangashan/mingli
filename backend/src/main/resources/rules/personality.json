@@ -1758,5 +1758,200 @@
       }
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-YANGREN-039",
+    "name": "性情：羊刃局战则逞威、弱则怕事",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.name",
+      "op": "eq",
+      "value": "阳刃"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "羊刃性情",
+      "textTemplate": "羊刃成局，气盛逢冲战则刚勇逞威，若受克泄过弱则反趋谨慎畏事，中和为佳。",
+      "plainTextTemplate": "羊刃格的人骨子里带着一股刚强与冲劲：当气势旺盛又遇激荡时，容易显得果敢强势甚至好胜；若自身受制偏弱，则反而转为多虑谨慎。懂得收放自如最能发挥优势。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情",
+        "阳刃"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2802,
+        "lineEnd": 2802,
+        "quote": "羊刃局，战则逞威，弱则怕事"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2804,
+        "lineEnd": 2804,
+        "quote": "羊刃局，旺则心高志傲，战则恃势逞威，弱则多疑怕事，合则矫情立异。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-SHANGGUAN-040",
+    "name": "性情：伤官格清则谦和、浊则刚猛",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.name",
+      "op": "eq",
+      "value": "伤官"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "伤官清浊性情",
+      "textTemplate": "伤官格清而得用则恭谦和雅、才学出众，若格局混浊则易趋刚猛好胜。",
+      "plainTextTemplate": "伤官格的人聪明敏锐、表达力强：如果格局清纯得用，待人反而温润有礼、学识深厚；如果格局混杂偏浊，则容易显得脾气直硬、好强争胜，宜多修涵养。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情",
+        "伤官"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2802,
+        "lineEnd": 2802,
+        "quote": "伤官格，清则谦和，浊则刚猛。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2804,
+        "lineEnd": 2804,
+        "quote": "凡伤官格，清而得用，为人恭而有礼，和而中节，人才卓越，学问渊深"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-YONGSHENDUO-041",
+    "name": "性情：用神多者情性不常",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "personality.usefulGodCount",
+      "op": "gte",
+      "value": 3
+    },
+    "overrides": [],
+    "priority": 42,
+    "then": {
+      "title": "用神多而情性不常",
+      "textTemplate": "局中可用之神头绪过多，易心志多变、少恒定之守，宜专注一端。",
+      "plainTextTemplate": "命局中可用的方向和兴趣点偏多，思维灵活但容易三心二意、想法常变，做事建议抓准一两个核心目标深耕到底，避免频繁切换跑道。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2802,
+        "lineEnd": 2802,
+        "quote": "用神多者，情性不常"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2804,
+        "lineEnd": 2804,
+        "quote": "用神多者，少恒之志，多迁变之心"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-SHIZHIKU-042",
+    "name": "性情：时支柘（枯）者虎头蛇尾",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "pillars.hourZhi.weak",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 42,
+    "then": {
+      "title": "时支偏弱防始勤终怠",
+      "textTemplate": "时支气弱受损，行事易始勤终怠、虎头蛇尾，须重收尾恒心。",
+      "plainTextTemplate": "时支代表归宿与后劲，时支力量偏弱或受损时，做事容易开头热情高涨、到中后期却动力不足或犹豫拖延，平时有意识做好收尾和长期节奏管理会很受益。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2802,
+        "lineEnd": 2802,
+        "quote": "时支柘者，虎头蛇尾。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 2804,
+        "lineEnd": 2804,
+        "quote": "时支柘者，狐疑少决，始勤终怠"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原典刻本作「时支柘者」，「柘」疑为「枯」之形讹，引文照录原字，白话按「时支气弱枯乏」通俗转译。"
   }
 ]

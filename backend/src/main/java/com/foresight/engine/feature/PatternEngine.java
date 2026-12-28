@@ -58,6 +58,61 @@ final class PatternEngine {
         f.put("pattern.godDamaged", m.rel.has("CHONG", 1) || m.rel.has("XING", 1));
         f.put("pattern.godCombinedAway", m.god(m.patternGod).combinedAway);
         f.put("pattern.purity", purity());
+        f.put("pattern.monthTransformedToYin", monthTransformedToYin());
+        f.put("pattern.outerBrokenStem", outerBrokenStem());
+    }
+
+    private static String liuHeElement(String a, String b) {
+        String s = a + b;
+        if (s.equals("子丑") || s.equals("丑子")) return "EARTH";
+        if (s.equals("寅亥") || s.equals("亥寅")) return "WOOD";
+        if (s.equals("卯戌") || s.equals("戌卯")) return "FIRE";
+        if (s.equals("辰酉") || s.equals("酉辰")) return "METAL";
+        if (s.equals("巳申") || s.equals("申巳")) return "WATER";
+        if (s.equals("午未") || s.equals("未午")) return "FIRE";
+        return null;
+    }
+
+    private boolean monthTransformedToYin() {
+        if (!"正官".equals(m.pattern) && !"阳刃".equals(m.pattern)) return false;
+        String yinE = m.groupE("印");
+        RelationAnalyzer.Frame fr = m.monthFrame();
+        if (fr != null && yinE.equals(fr.element())) return true;
+        for (RelationAnalyzer.Pair p : m.rel.branchPairs) {
+            if (!p.type().equals("LIUHE") && !p.type().equals("LIUHE_FAR")) continue;
+            if (p.a() != 1 && p.b() != 1) continue;
+            if (yinE.equals(liuHeElement(m.zhi[p.a()], m.zhi[p.b()]))) return true;
+        }
+        Set<String> seen = new HashSet<>(Arrays.asList(m.zhi));
+        for (List<String> grp : m.t.relations("SANHE")) {
+            if (!grp.contains(m.zhi[1])) continue;
+            String elem = m.t.element(grp.get(1));
+            if (yinE.equals(elem) && seen.contains(grp.get(1)) && (seen.contains(grp.get(0)) || seen.contains(grp.get(2)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean outerBrokenStem() {
+        if (m.outer == null) return false;
+        for (int i : m.stems()) {
+            if (m.rel.bound[i]) continue;
+            String g = group(m.ganGod[i]);
+            switch (m.outer) {
+                case "化气", "假化" -> { if (m.transformE != null && BaziTables.controls(m.eOf(m.gan[i]), m.transformE)) return true; }
+                case "专旺" -> { if ("官煞".equals(g)) return true; }
+                case "从财" -> { if ("印".equals(g) || ("比劫".equals(g) && !m.grp("食伤").active)) return true; }
+                case "从煞" -> { if ("食伤".equals(g) || "印".equals(g) || "比劫".equals(g)) return true; }
+                case "从儿" -> { if ("印".equals(g) || "官煞".equals(g)) return true; }
+                case "假从" -> {
+                    if ("财".equals(m.followGroup) && ("印".equals(g) || ("比劫".equals(g) && !m.grp("食伤").active))) return true;
+                    if ("官煞".equals(m.followGroup) && ("食伤".equals(g) || "印".equals(g) || "比劫".equals(g))) return true;
+                }
+                default -> {}
+            }
+        }
+        return false;
     }
 
     /** The exposed stem representing a hidden stem: exact match first, then same element. */

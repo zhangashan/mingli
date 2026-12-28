@@ -38,8 +38,8 @@ class RuleEngineTest {
 
     @Test
     void loadsAllPhase2Rules() {
-        assertEquals("2.0.0", SET.version());
-        assertEquals(407, SET.rules().size());
+        assertEquals("2.1.0", SET.version());
+        assertEquals(482, SET.rules().size());
         Set<String> books = new HashSet<>();
         int citations = 0;
         for (Rule r : SET.rules()) {
@@ -48,14 +48,15 @@ class RuleEngineTest {
             r.citations().forEach(c -> books.add(c.book()));
             assertTrue(SET.templates().path("sections").has(r.then().section()), r.id());
         }
-        assertEquals(637, citations);
+        assertEquals(761, citations);
         assertEquals(Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平"), books);
         assertEquals(RuleLoader.BOOKS, books);
         for (Topic t : Topic.values()) {
+            if (t == Topic.TIAO_HOU) continue; // 独立的穷通调候规则库
             assertTrue(SET.rules().stream().anyMatch(r -> r.topics().contains(t.name())), t.name());
             assertTrue(SET.templates().path("summary").has(t.name()), t.name());
         }
-        assertEquals(407, new RuleLoader("classpath:rules/", false, true).load().rules().size());
+        assertEquals(482, new RuleLoader("classpath:rules/", false, true).load().rules().size());
     }
 
     @Test

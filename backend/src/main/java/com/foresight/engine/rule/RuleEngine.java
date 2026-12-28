@@ -8,6 +8,7 @@ import com.foresight.dto.Report;
 import com.foresight.engine.bazi.BaziTables;
 import com.foresight.engine.feature.ChartFeatures;
 import com.foresight.engine.feature.FeatureExtractor;
+import com.foresight.engine.qiongtong.TiaoHouEngine;
 import com.foresight.exception.ApiException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -31,17 +32,24 @@ public class RuleEngine {
     private final FeatureExtractor extractor;
     private final ForesightProperties.Level levels;
     private final int trendSpan;
+    private final TiaoHouEngine tiaoHou;
 
     @Autowired
-    public RuleEngine(RuleRepository repo, FeatureExtractor extractor, ForesightProperties props) {
-        this(repo.get(), extractor, props.rules().level(), props.rules().trendSpan());
+    public RuleEngine(RuleRepository repo, FeatureExtractor extractor, ForesightProperties props, TiaoHouEngine tiaoHou) {
+        this(repo.get(), extractor, props.rules().level(), props.rules().trendSpan(), tiaoHou);
     }
 
     public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan) {
+        this(set, extractor, levels, trendSpan, null);
+    }
+
+    public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan,
+                      TiaoHouEngine tiaoHou) {
         this.set = set;
         this.extractor = extractor;
         this.levels = levels;
         this.trendSpan = trendSpan;
+        this.tiaoHou = tiaoHou;
     }
 
     public boolean applies(Rule r, Topic topic, Gender gender, ChildrenSchool school) {
@@ -82,6 +90,7 @@ public class RuleEngine {
     }
 
     public Report report(Chart chart, Topic topic, ChildrenSchool school, Integer targetYear, Integer decadeIndex) {
+        if (topic == Topic.TIAO_HOU) return (tiaoHou != null ? tiaoHou : TiaoHouEngine.standalone()).report(chart, school, targetYear);
         ChartFeatures base = extractor.extract(chart);
         extractor.applyChildrenSchool(chart, base, school);
         if (topic == Topic.DECADE) {

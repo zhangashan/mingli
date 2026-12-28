@@ -44,6 +44,9 @@ class ApiIntegrationTest {
     }
 
     JsonNode call(HttpMethod m, String path, Who w, Object body, int status, int code) throws Exception {
+        return callFull(m, path, w, body, status, code).get("data");
+    }
+    JsonNode callFull(HttpMethod m, String path, Who w, Object body, int status, int code) throws Exception {
         MockHttpServletRequestBuilder b = request(m, "/api/v1" + path);
         if (w.jwt() != null) b.header("Authorization", "Bearer " + w.jwt());
         if (w.guest() != null) b.header("X-Guest-Token", w.guest());
@@ -54,7 +57,7 @@ class ApiIntegrationTest {
         JsonNode n = om.readTree(txt);
         assertEquals(code, n.get("code").asInt(), path + " -> " + txt);
         assertTrue(n.has("message") && n.has("data"));
-        return n.get("data");
+        return n;
     }
     JsonNode ok(HttpMethod m, String path, Who w, Object body) throws Exception { return call(m, path, w, body, 200, 0); }
     JsonNode get(String p, Who w) throws Exception { return ok(HttpMethod.GET, p, w, null); }
@@ -69,8 +72,21 @@ class ApiIntegrationTest {
         return new Who(null, d.get("guestToken").asText());
     }
     static String uname() { return "u" + UUID.randomUUID().toString().replace("-", "").substring(0, 12); }
+    static final java.util.concurrent.atomic.AtomicLong PHONE_SEQ = new java.util.concurrent.atomic.AtomicLong(13000000000L + (System.nanoTime() % 100000000L));
+    /** 每次生成不同的 11 位手机号，避免用例之间互相冲突。 */
+    static String phone() { return Long.toString(PHONE_SEQ.incrementAndGet()); }
+    static String device() { return "dev-" + UUID.randomUUID(); }
+    /** 带上合法手机号和设备标识的注册请求。 */
+    static Map<String, Object> reg(String username, String password) {
+        return reg(username, password, phone(), device());
+    }
+    static Map<String, Object> reg(String username, String password, String phone, String deviceId) {
+        Map<String, Object> m = new HashMap<>();
+        m.put("username", username); m.put("password", password); m.put("phone", phone); m.put("deviceId", deviceId);
+        return m;
+    }
     Who user() throws Exception {
-        JsonNode d = post("/auth/register", Who.NONE, Map.of("username", uname(), "password", "secret123"));
+        JsonNode d = post("/auth/register", Who.NONE, reg(uname(), "secret123"));
         assertTrue(d.get("claimed").isNull());
         return new Who(d.get("accessToken").asText(), null);
     }
@@ -89,10 +105,10 @@ class ApiIntegrationTest {
         JsonNode places = get("/meta/birthplaces", Who.NONE);
         assertTrue(places.size() >= 30);
         assertTrue(places.get(0).get("children").get(0).get("longitude").isNumber());
-        assertEquals(12, get("/meta/topics", Who.NONE).size());
+        assertEquals(13, get("/meta/topics", Who.NONE).size());
         JsonNode v = get("/meta/rules/version", Who.NONE);
-        assertEquals("2.0.0", v.get("version").asText());
-        assertEquals(407, v.get("ruleCount").asInt());
+        assertEquals("2.1.0", v.get("version").asText());
+        assertEquals(482, v.get("ruleCount").asInt());
     }
 
     @Test
@@ -140,7 +156,8 @@ class ApiIntegrationTest {
         assertEquals(t.name(), r.get("topic").asText());
         assertEquals(t.label, r.get("topicName").asText());
         assertEquals("ZHENQUAN_GUANSHA", r.get("childrenSchool").asText());
-        assertEquals("2.0.0", r.get("ruleSetVersion").asText());
+        assertEquals(t == Topic.TIAO_HOU ? "1.0.0" : "2.1.0", r.get("ruleSetVersion").asText());
+        assertEquals(t == Topic.TIAO_HOU, r.has("tiaoHou"));
         assertTrue(r.get("sections").isArray() && r.get("notices").isArray());
         if (t == Topic.YEAR) {
             assertEquals(2026, r.get("targetYear").asInt());
@@ -193,7 +210,11 @@ class ApiIntegrationTest {
         post("/profiles", g, profile("游客档案", LUNAR));
         post("/readings", g, reading("OVERALL"));
         String name = uname();
-        JsonNode d = post("/auth/register", g, Map.of("username", name, "password", "secret123", "nickname", "雨生"));
+        Map<String, Object> body = reg(name, "secret123");
+        body.put("nickname", "雨生");
+        String usedPhone = (String) body.get("phone");
+        String usedDevice = (String) body.get("deviceId");
+        JsonNode d = post("/auth/register", g, body);
         assertEquals(1, d.at("/claimed/claimedProfiles").asInt());
         assertEquals(1, d.at("/claimed/claimedRecords").asInt());
         assertEquals("雨生", d.at("/user/nickname").asText());
@@ -201,14 +222,82 @@ class ApiIntegrationTest {
         assertEquals(1, get("/profiles", u).get("total").asInt());
         assertEquals(1, get("/readings", u).get("total").asInt());
         call(HttpMethod.GET, "/profiles", g, null, 401, 40103);
-        assertTrue(users.findByUsername(name).orElseThrow().getPasswordHash().startsWith("$2"));
-        call(HttpMethod.POST, "/auth/register", Who.NONE, Map.of("username", name, "password", "secret123"), 409, 40901);
+        var saved = users.findByUsername(name).orElseThrow();
+        assertTrue(saved.getPasswordHash().startsWith("$2"));
+        assertEquals(usedPhone, saved.getPhone());
+        assertEquals(usedDevice, saved.getRegisterDeviceId());
+        JsonNode me = get("/users/me", u);
+        assertEquals(usedPhone.substring(0, 3) + "****" + usedPhone.substring(7), me.get("phone").asText());
+        call(HttpMethod.POST, "/auth/register", Who.NONE, reg(name, "secret123"), 409, 40901);
+    }
+
+    @Test
+    void registerRequiresPhoneAndDevice() throws Exception {
+        // 缺少手机号
+        Map<String, Object> noPhone = reg(uname(), "secret123");
+        noPhone.remove("phone");
+        JsonNode a = call(HttpMethod.POST, "/auth/register", Who.NONE, noPhone, 400, 40001);
+        assertEquals("请填写手机号", a.at("/errors/0/reason").asText());
+        // 手机号格式错误
+        for (String bad : List.of("12345678901", "1380013800", "23800138000", "1380013800a", "  ")) {
+            Map<String, Object> badPhone = reg(uname(), "secret123");
+            badPhone.put("phone", bad);
+            call(HttpMethod.POST, "/auth/register", Who.NONE, badPhone, 400, 40001);
+        }
+        // 缺少设备标识
+        Map<String, Object> noDevice = reg(uname(), "secret123");
+        noDevice.remove("deviceId");
+        JsonNode b = call(HttpMethod.POST, "/auth/register", Who.NONE, noDevice, 400, 40001);
+        assertEquals("缺少设备标识", b.at("/errors/0/reason").asText());
+        Map<String, Object> shortDevice = reg(uname(), "secret123");
+        shortDevice.put("deviceId", "short");
+        call(HttpMethod.POST, "/auth/register", Who.NONE, shortDevice, 400, 40001);
+    }
+
+    @Test
+    void registerRejectsDuplicatePhoneAndDevice() throws Exception {
+        String p = phone();
+        String dev = device();
+        String first = uname();
+        // 前后空格会被去掉后再保存
+        JsonNode ok = post("/auth/register", Who.NONE, reg(first, "secret123", " " + p + " ", " " + dev + " "));
+        assertFalse(ok.get("accessToken").asText().isBlank());
+        var saved = users.findByUsername(first).orElseThrow();
+        assertEquals(p, saved.getPhone());
+        assertEquals(dev, saved.getRegisterDeviceId());
+
+        // 同一设备、不同用户名和手机号 -> 409
+        JsonNode dupDevice = callFull(HttpMethod.POST, "/auth/register", Who.NONE, reg(uname(), "secret123", phone(), dev), 409, 40903);
+        assertEquals("当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录", dupDevice.get("message").asText());
+        // 同一手机号、新设备 -> 409
+        JsonNode dupPhone = callFull(HttpMethod.POST, "/auth/register", Who.NONE, reg(uname(), "secret123", p, device()), 409, 40902);
+        assertEquals("该手机号已注册，请直接登录或更换手机号", dupPhone.get("message").asText());
+
+        // 新设备 + 新手机号 -> 成功
+        String second = uname();
+        post("/auth/register", Who.NONE, reg(second, "secret123"));
+        assertTrue(users.findByUsername(second).isPresent());
+    }
+
+    @Test
+    void duplicateConstraintMessagesAreMapped() {
+        var device = new org.springframework.dao.DataIntegrityViolationException("x",
+                new RuntimeException("Duplicate entry 'abc' for key 'users.uk_users_register_device_id'"));
+        var phoneDup = new org.springframework.dao.DataIntegrityViolationException("x",
+                new RuntimeException("Duplicate entry '13800138000' for key 'users.uk_users_phone'"));
+        var user = new org.springframework.dao.DataIntegrityViolationException("x",
+                new RuntimeException("Duplicate entry 'bob' for key 'users.username'"));
+        assertEquals(com.foresight.exception.ErrorCode.DEVICE_REGISTERED, com.foresight.service.AuthService.duplicateOf(device).error());
+        assertEquals("当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录", com.foresight.service.AuthService.duplicateOf(device).getMessage());
+        assertEquals(com.foresight.exception.ErrorCode.PHONE_EXISTS, com.foresight.service.AuthService.duplicateOf(phoneDup).error());
+        assertEquals("该手机号已注册，请直接登录或更换手机号", com.foresight.service.AuthService.duplicateOf(phoneDup).getMessage());
+        assertEquals(com.foresight.exception.ErrorCode.USERNAME_EXISTS, com.foresight.service.AuthService.duplicateOf(user).error());
     }
 
     @Test
     void loginAutoClaims() throws Exception {
         String name = uname();
-        post("/auth/register", Who.NONE, Map.of("username", name, "password", "secret123"));
+        post("/auth/register", Who.NONE, reg(name, "secret123"));
         Who g = guest();
         post("/profiles", g, profile("a", SOLAR));
         post("/readings", g, reading("MARRIAGE"));
@@ -366,7 +455,7 @@ class ApiIntegrationTest {
         call(HttpMethod.GET, "/users/me", new Who("bad.token.value", null), null, 401, 40101);
         call(HttpMethod.GET, "/profiles", new Who(null, "g_invalid"), null, 401, 40103);
         call(HttpMethod.GET, "/profiles", Who.NONE, null, 401, 40101);
-        JsonNode v = call(HttpMethod.POST, "/auth/register", Who.NONE, Map.of("username", "a", "password", "1"), 400, 40001);
+        JsonNode v = call(HttpMethod.POST, "/auth/register", Who.NONE, reg("a", "1"), 400, 40001);
         assertTrue(v.get("errors").size() >= 2);
         call(HttpMethod.POST, "/charts/calculate", Who.NONE, "{oops", 400, 40001);
         call(HttpMethod.POST, "/charts/calculate", Who.NONE, Map.of("birth", Map.of("calendarType", "XX")), 400, 40001);
@@ -638,7 +727,7 @@ class ApiIntegrationTest {
     @Test
     void migrationTopicApi() throws Exception {
         JsonNode topics = get("/meta/topics", Who.NONE);
-        assertEquals(12, topics.size());
+        assertEquals(13, topics.size());
         boolean found = false;
         for (JsonNode t : topics) if (t.get("topic").asText().equals("MIGRATION")) {
             found = true;
@@ -646,7 +735,7 @@ class ApiIntegrationTest {
             assertFalse(t.get("requiresYear").asBoolean());
         }
         assertTrue(found, topics.toString());
-        assertEquals("MIGRATION", topics.get(topics.size() - 1).get("topic").asText());
+        assertEquals("MIGRATION", topics.get(11).get("topic").asText());
 
         Who g = guest();
         Map<String, Object> direct = Map.of("calendarType", "PILLARS", "gender", "MALE",

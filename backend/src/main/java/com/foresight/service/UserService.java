@@ -65,12 +65,18 @@ public class UserService {
         u.setUpdatedAt(Times.now());
     }
 
+    static String maskPhone(String phone) {
+        if (phone == null || phone.isBlank()) return null;
+        if (phone.length() < 8) return "****";
+        return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 4);
+    }
+
     private Responses.Me toDto(User u) {
         Responses.DefaultProfile dp = null;
         if (u.getDefaultProfileId() != null) {
             dp = profiles.findById(u.getDefaultProfileId()).map(profileService::toDto)
                     .map(p -> new Responses.DefaultProfile(p.id(), p.name(), p.gender(), p.pillarsText(), p.birthText())).orElse(null);
         }
-        return new Responses.Me(u.getId(), u.getUsername(), u.getNickname(), Times.format(u.getCreatedAt()), charts.preferences(u), dp);
+        return new Responses.Me(u.getId(), u.getUsername(), u.getNickname(), Times.format(u.getCreatedAt()), charts.preferences(u), dp, maskPhone(u.getPhone()), u.getRole(), u.getStatus());
     }
 }

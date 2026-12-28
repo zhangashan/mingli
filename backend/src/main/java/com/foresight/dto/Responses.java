@@ -9,14 +9,17 @@ public final class Responses {
 
     public record GuestSession(String guestToken, String expiresAt) {}
     public record Claim(int claimedProfiles, int claimedRecords) {}
-    public record UserBrief(Long id, String username, String nickname) {}
+    public record UserBrief(Long id, String username, String nickname, String role, String status) {}
     public record Auth(String accessToken, String expiresAt, UserBrief user, Claim claimed) {}
     public record DefaultProfile(Long id, String name, Gender gender, String pillarsText, String birthText) {}
-    public record Me(Long id, String username, String nickname, String createdAt, ChartOptions preferences, DefaultProfile defaultProfile) {}
+    /** phone 为脱敏后的手机号（如 138****1234），未填写时为 null。 */
+    public record Me(Long id, String username, String nickname, String createdAt, ChartOptions preferences, DefaultProfile defaultProfile, String phone, String role, String status) {}
     public record Province(String code, String name, List<City> children) {}
     public record City(String code, String name, Double longitude) {}
     public record TopicMeta(Topic topic, String name, boolean requiresYear, boolean supportsSchool) {}
     public record RuleVersion(String version, int ruleCount, String loadedAt) {}
+    public record TiaoHouCell(String dayStem, String monthBranch, String monthName, List<String> primaryStems,
+                              List<String> secondaryStems, List<String> tabooStems) {}
     public record Profile(Long id, String name, Relation relation, Gender gender, BirthInput birth, ChartOptions options,
                           String pillarsText, String birthText, boolean isDefault, String remark, String createdAt, String updatedAt) {}
     public record ProfileDetail(@JsonUnwrapped Profile profile, Chart chart) {}

@@ -223,5 +223,31 @@ final class UsefulGodEngine {
         }
         f.put("rel.harmfulClashed", hc);
         f.put("rel.usefulClashed", m.rootClashed(m.useful) || (m.xiang != null && m.rootClashed(m.xiang)));
+        f.put("rel.tombClashType", tombClashType());
+    }
+
+    private String tombClashType() {
+        Set<Integer> tombs = new LinkedHashSet<>();
+        for (RelationAnalyzer.Pair p : m.rel.branchPairs) {
+            if (!p.type().equals("CHONG") || p.resolved()) continue;
+            if (tomb(m.zhi[p.a()]) && tomb(m.zhi[p.b()])) { tombs.add(p.a()); tombs.add(p.b()); }
+        }
+        if (tombs.isEmpty()) return "NONE";
+        boolean harmful = false, useful = false;
+        List<Integer> uRoots = m.usefulRoots(m.useful);
+        for (int idx : tombs) {
+            if (idx == 1 && good(m.role(m.zhiGod[1]))) harmful = true;
+            if (bad(m.role(m.zhiGod[idx]))) harmful = true;
+            if (good(m.role(m.zhiGod[idx]))) useful = true;
+            for (BaziTables.Hidden h : m.t.hidden(m.zhi[idx])) {
+                String g = m.godOf(h.gan());
+                String r = m.role(g);
+                if (m.god(g).transparent && bad(r)) harmful = true;
+                if (good(r)) useful = true;
+            }
+            if (m.god(m.useful).transparent && uRoots.size() == 1 && uRoots.contains(idx)) harmful = true;
+        }
+        if (harmful) return "HARMFUL_TOMB";
+        return useful ? "USEFUL_TOMB" : "HARMFUL_TOMB";
     }
 }

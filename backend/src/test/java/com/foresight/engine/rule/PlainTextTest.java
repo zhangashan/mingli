@@ -17,7 +17,7 @@ class PlainTextTest {
 
     @Test
     void allRulesHavePlainTextTemplate() {
-        assertEquals(407, SET.rules().size());
+        assertEquals(482, SET.rules().size());
         for (Rule r : SET.rules()) {
             String p = r.then().plainTextTemplate();
             assertNotNull(p, r.id() + " missing plainTextTemplate");
