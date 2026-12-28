@@ -1,0 +1,769 @@
+[
+  {
+    "id": "ZPZQ-23-XD-001",
+    "name": "比劫为喜用",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.比劫.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "兄弟得力",
+      "textTemplate": "比劫（兄弟）为喜用，兄弟姐妹可互助而得益。",
+      "plainTextTemplate": "代表兄弟姐妹的比劫是有利的力量，兄弟姐妹之间可以互相帮助、彼此受益。比劫代表与自己同类的人，它有利时，手足之间的互助更为明显。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1512,
+        "lineEnd": 1512,
+        "quote": "至于比肩为兄弟，又理之显然者。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1518,
+        "lineEnd": 1518,
+        "quote": "兄弟互助而有益，或连累而相害，皆为可见。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-XD-002",
+    "name": "比劫为忌神",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.比劫.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "兄弟易有牵累",
+      "textTemplate": "比劫偏重且为忌神，兄弟姐妹之间易有利益牵累。",
+      "plainTextTemplate": "比劫偏重而且是不利的力量，兄弟姐妹之间容易因为利益产生牵累。比劫也代表竞争，它偏重且不利时，手足之间容易有利益纠葛。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1518,
+        "lineEnd": 1518,
+        "quote": "兄弟互助而有益，或连累而相害，皆为可见。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论兄弟姊妹",
+        "lineStart": 480,
+        "lineEnd": 480,
+        "quote": "甲乙寅卯既多，则兄弟姊妹夺财不和，争斗是非。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-003",
+    "name": "财官旺比劫助主",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "any": [
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "兄弟助身",
+      "textTemplate": "财官旺而身弱，比劫助身，兄弟关系较好。",
+      "plainTextTemplate": "财星、官星旺盛而自身偏弱，比劫来帮助自身，说明兄弟关系比较好。自身弱时得到比劫帮助，说明兄弟能成为你的助力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "财官旺，三者出其助主之功，兄弟必美"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-004",
+    "name": "财官弱比劫攘夺",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "兄弟争强",
+      "textTemplate": "财官弱而比劫旺，兄弟个性较强，彼此易有竞争。",
+      "plainTextTemplate": "财星、官星弱而比劫旺盛，兄弟个性比较强，彼此之间容易有竞争。比劫也代表竞争，比劫旺而财官弱时，兄弟之间容易争强。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "财官弱，三者显其攘夺之迹，兄弟必强"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-005",
+    "name": "身与财官平比劫伏",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "eq",
+          "value": "BALANCED"
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "兄弟有成",
+      "textTemplate": "身与财官平衡而比劫伏藏不透，兄弟多有成就。",
+      "plainTextTemplate": "自身与财星、官星力量平衡，比劫藏着没有透出，兄弟多有成就。力量平衡、比劫又不显露争夺，兄弟各自发展，多有成就。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "身与财官平，而三者伏而不出，兄弟必贵"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-006",
+    "name": "比肩重而财杀亦旺",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "兄弟富足",
+      "textTemplate": "比劫虽重而财官亦旺，兄弟多富足。",
+      "plainTextTemplate": "比劫虽然重，但财星、官星也旺盛，兄弟多半比较富足。财官旺盛说明资源和地位充足，兄弟之间不必为资源争抢，多能过得不错。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "比肩重而伤民财杀亦旺者，兄弟必富。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-007",
+    "name": "身弱有印兄弟多",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "兄弟较多",
+      "textTemplate": "身弱而比劫不显，但有印绶生扶，兄弟姐妹较多。",
+      "plainTextTemplate": "自身偏弱，比劫不明显，但有印星来生助，兄弟姐妹比较多。印星能生助代表兄弟姐妹的比劫，所以有兄弟姐妹较多的说法。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "身弱而帮者不显，有印而兄弟必多"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 1718,
+        "lineEnd": 1718,
+        "quote": "日主虽衰，印旺月提，兄弟成群"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XD-008",
+    "name": "身旺比劫显而无官",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "兄弟助力弱",
+      "textTemplate": "身旺而比劫又透，且无官星约束，兄弟助力偏弱。",
+      "plainTextTemplate": "自身旺盛，比劫又透出，而且没有官星来约束，兄弟能给的助力偏弱。比劫多而没有官星约束，容易各自为政，兄弟之间的帮助相对较少。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 187,
+        "lineEnd": 187,
+        "quote": "身旺而三者又显，无官而兄弟必衰。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 1718,
+        "lineEnd": 1718,
+        "quote": "身旺逢枭，劫重无官，独自主持"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-XD-009",
+    "name": "财轻劫重食伤化劫",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-23-XD-002",
+      "DTS-XD-004"
+    ],
+    "priority": 60,
+    "then": {
+      "title": "食伤化劫",
+      "textTemplate": "财轻劫重而得食伤化劫，兄弟之间不易因财失和。",
+      "plainTextTemplate": "财星轻而劫财重，幸而有食伤把劫财的力量转化开，兄弟之间不容易因为钱财失和。食伤能把争夺的力量转化为生财的力量，兄弟之间的利益冲突因此减少。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 1718,
+        "lineEnd": 1718,
+        "quote": "财轻劫重，食伤化劫，可无斗粟尺布之谣"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-XD-010",
+    "name": "财轻遇劫官星明显",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-23-XD-002"
+    ],
+    "priority": 60,
+    "then": {
+      "title": "官星制劫",
+      "textTemplate": "财轻遇劫而得官星约束，兄弟之间不易反目。",
+      "plainTextTemplate": "财星轻又遇到劫财，幸而有官星来约束，兄弟之间不容易反目。官星能约束代表争夺的劫财，有它在，兄弟之间不易因利益反目。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 1718,
+        "lineEnd": 1718,
+        "quote": "财轻遇劫。官得明显，不作煮豆燃萁之咏。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XD-011",
+    "name": "官杀多难为兄弟",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "官杀克比劫",
+      "textTemplate": "官杀偏重而比劫弱，兄弟姐妹助力较少，宜多相互扶持。",
+      "plainTextTemplate": "官煞偏重而比劫弱，兄弟姐妹能给的助力比较少，宜多相互扶持。官煞会克制代表兄弟姐妹的比劫，所以手足之间的助力较少。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 456,
+        "lineEnd": 456,
+        "quote": "官杀多者，难为兄弟"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论兄弟姊妹",
+        "lineStart": 477,
+        "lineEnd": 477,
+        "quote": "比肩者，兄弟也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XD-012",
+    "name": "月令兄弟门户",
+    "topics": [
+      "SIBLINGS"
+    ],
+    "category": "siblings.palace",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.monthZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "palaces.month.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "兄弟门户得力",
+      "textTemplate": "月令为父母兄弟门户，月支为喜用且无刑冲，手足关系较和。",
+      "plainTextTemplate": "出生月份代表父母兄弟所在的位置，月支是有利的力量而且没有刑冲，手足之间的关系比较和睦。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "兄弟"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 455,
+        "lineEnd": 455,
+        "quote": "年为祖上，月为父母伯叔兄弟门户，日为妻妾己身。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·四、兄弟",
+        "lineStart": 186,
+        "lineEnd": 186,
+        "quote": "兄弟谁废与谁兴，提用财神看重轻。"
+      }
+    ],
+    "status": "reviewed"
+  }
+]

@@ -1,0 +1,2566 @@
+[
+  {
+    "id": "ZPZQ-24-HQ-XI-001",
+    "name": "妻宫为喜神则为美（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pillars.dayZhi.role",
+      "op": "in",
+      "value": [
+        "USEFUL",
+        "FAVORABLE"
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "妻宫为喜用",
+      "textTemplate": "日支（妻宫）为{pillars.dayZhi.mainTenGod}，属喜用，妻宫为美。",
+      "plainTextTemplate": "男命以日支代表妻子所在的位置（妻宫）。你的日支是{pillars.dayZhi.mainTenGod}，属于对你有利的力量，说明妻子所在的位置条件较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "总之妻宫为喜神，则为美，妻宫为忌神，则为凶"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "日支为妻宫"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-JI-002",
+    "name": "妻宫为忌神则为凶（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pillars.dayZhi.role",
+      "op": "eq",
+      "value": "UNFAVORABLE"
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "妻宫为忌",
+      "textTemplate": "日支（妻宫）为{pillars.dayZhi.mainTenGod}，属忌神，妻宫不利，需结合妻星与岁运参看。",
+      "plainTextTemplate": "男命以日支代表妻子所在的位置（妻宫）。你的日支是{pillars.dayZhi.mainTenGod}，属于对你不利的力量，妻宫不太有利，需要结合代表妻子的财星和大运流年一起看。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "总之妻宫为喜神，则为美，妻宫为忌神，则为凶"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-QX-CHENG-003",
+    "name": "妻星透干成局，主内助（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "妻星成局",
+      "textTemplate": "财星（妻星）透干而为喜用，即使日支无用，也主得内助。",
+      "plainTextTemplate": "代表妻子的财星透出在天干上，而且是对你有利的力量，即使日支本身不算有利，也说明能得到妻子的帮助。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1521,
+        "lineEnd": 1521,
+        "quote": "妻星者，干头之财也。妻透而成局，若官格透财、印多逢财、食伤透财为用之类，即坐下无用，亦主内助。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论妻妾",
+        "lineStart": 501,
+        "lineEnd": 501,
+        "quote": "财命有气，妻妾和顺，是得妻力。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-QX-PO-007",
+    "name": "妻透而破格（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "妻星破格",
+      "textTemplate": "财星（妻星）透干而为忌神，即使日支有用，婚姻亦需多加经营。",
+      "plainTextTemplate": "代表妻子的财星透出在天干上，但却是对你不利的力量，即使日支本身有利，婚姻也需要多花心思经营。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1521,
+        "lineEnd": 1521,
+        "quote": "妻透而破格，若印轻财露、食神伤官、透煞逢财之类，即坐下有用，亦防刑克。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-CHONG-004",
+    "name": "妻宫有用而坐下刑冲，得美妻而难偕老（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.dayZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "palaces.day.damaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "妻宫逢刑冲",
+      "textTemplate": "妻宫有用，但日支逢刑冲，有“得美妻而难偕老”之嫌，宜留意相处与岁运。",
+      "plainTextTemplate": "妻子所在的位置本身有利，但日支受到刑或冲的扰动，有“娶到好妻子却难以白头偕老”的说法，宜留意夫妻相处，并结合大运流年观察。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1521,
+        "lineEnd": 1521,
+        "quote": "又有妻透成格，或妻宫有用而坐下刑冲，未免得美妻而难偕老。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-QX-ZA-008",
+    "name": "妻星两透偏正杂出（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "groups.财.mixed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "妻星偏正杂出",
+      "textTemplate": "正财偏财并透，妻星偏正杂出，感情上宜专一稳定。",
+      "plainTextTemplate": "正财和偏财同时透出，代表妻子的财星正偏混杂，感情上宜专一、保持稳定。两种财星都代表妻子，同时出现时，感情上容易出现多重牵挂。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1521,
+        "lineEnd": 1521,
+        "quote": "又若妻星两透，偏正杂出，何一夫而多妻？亦防刑克之道也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-SHANG-009",
+    "name": "妻坐伤官反主内助（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.dayZhi.mainTenGod",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "pattern.name",
+          "op": "in",
+          "value": [
+            "财",
+            "七煞"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "妻坐伤官反吉",
+      "textTemplate": "日支坐伤官，而财格得之生财、煞格得之制煞，反主妻能内助。",
+      "plainTextTemplate": "日支坐着伤官，如果是财格，伤官能生财；如果是七煞格，伤官能克制七煞，所以反而说明妻子能够在家里给予帮助。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1519,
+        "lineEnd": 1519,
+        "quote": "妻坐伤官，凶也，而财格逢之，可以生堸，煞格逢之，可以制煞，反主妻能内助。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-REN-010",
+    "name": "妻坐刃而帮身（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.dayZhi.group",
+          "op": "eq",
+          "value": "比劫"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "妻宫帮身",
+      "textTemplate": "日主偏弱，全凭日支比劫帮身，妻必能相关扶助。",
+      "plainTextTemplate": "你自身偏弱，全靠日支上的比劫来帮助自身，说明妻子一定会关心你、扶助你。日支是妻子所在的位置，这个位置能帮助自身，说明妻子会是你的依靠。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1519,
+        "lineEnd": 1519,
+        "quote": "而日主无气，全凭日刃帮身，则妻必能相关。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-GUAN-011",
+    "name": "伤官格妻坐官（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "pillars.dayZhi.mainTenGod",
+          "op": "eq",
+          "value": "正官"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "妻坐官与格相背",
+      "textTemplate": "伤官格忌官而妻宫坐官，夫妻心意易有背驰。",
+      "plainTextTemplate": "伤官格忌讳官星，而妻子所在的日支恰好坐着官星，夫妻之间的心意容易出现不一致。格局所忌讳的力量出现在妻子的位置上，夫妻容易在想法上产生分歧。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1519,
+        "lineEnd": 1519,
+        "quote": "妻坐官，吉也，而伤官逢之，岂能顺意？"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-HQ-JINSHUI-012",
+    "name": "冬令金水伤官妻宫见官（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "path": "pillars.dayZhi.group",
+          "op": "eq",
+          "value": "官煞"
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-24-HQ-GUAN-011"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "冬金妻宫见官",
+      "textTemplate": "冬令金水伤官，妻宫见官反为吉兆。",
+      "plainTextTemplate": "冬天出生、金属性水属性的伤官，妻子所在的位置见到官星，反而算是好的征兆。冬天最需要调和寒气，这时官星出现在妻子的位置上并不构成冲突。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻宫",
+        "调候"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "然冬令金水伤官，妻宫见官，又为吉兆"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FQ-XI-005",
+    "name": "喜神即是财神，其妻美而且富贵（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.role",
+          "op": "eq",
+          "value": "USEFUL"
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "喜神即财神",
+      "textTemplate": "财为用神，即喜神就是财神，主妻美而且得力。",
+      "plainTextTemplate": "财星是你的用神，也就是说你命中最有利的力量正好是代表妻子的财星，说明妻子条件好，而且对你很有帮助。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 178,
+        "lineEnd": 178,
+        "quote": "在率依财看妻，如喜神即是财神，其妻美而且富贵",
+        "note": "原文“在率”疑为“大率”之误，摘录保留原字"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1589,
+        "lineEnd": 1589,
+        "quote": "夫财以妻论，财星清，则中馈贤能"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1589,
+        "lineEnd": 1589,
+        "quote": "清者，喜神即是财星，不争不妒是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FQ-DU-013",
+    "name": "喜神与财神相妒（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "kin.spouse.conflictsUseful",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "喜神与财相妒",
+      "textTemplate": "喜神与财星相克相妒，夫妻之间易有不和。",
+      "plainTextTemplate": "你命中有利的力量和代表妻子的财星互相克制、彼此不容，夫妻之间容易出现不和。两种力量互相排斥，这种关系反映到夫妻之间，就容易产生摩擦。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 178,
+        "lineEnd": 178,
+        "quote": "喜神与财神不相妒忌亦好，否则克妻，亦或不美，或欠和。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1589,
+        "lineEnd": 1589,
+        "quote": "浊者，生煞坏印，争妒无情是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FQ-BUQUAN-014",
+    "name": "非夫妇全美（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "WEAK"
+              ]
+            },
+            {
+              "path": "groups.比劫.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.比劫.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "VERY_STRONG"
+              ]
+            },
+            {
+              "path": "groups.财.present",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财弱或无财",
+      "textTemplate": "财星偏弱而比劫透露，或身旺无财，夫妻关系难言全美。",
+      "plainTextTemplate": "财星偏弱而比劫显露在外，或者自身旺却没有财星，夫妻关系很难说得上圆满。财星代表妻子，财星弱或缺失，代表妻子的力量不足，夫妻关系容易有缺憾。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 178,
+        "lineEnd": 178,
+        "quote": "或财神泄气太重，比劫透露，及身旺无财者，必非夫妇全美者也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-KEQI-015",
+    "name": "身旺喜财逢比劫（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "比劫分财",
+      "textTemplate": "身旺喜财而逢比劫分夺，妻星受扰，婚姻宜防外扰。",
+      "plainTextTemplate": "自身旺，喜欢财星，却遇到比劫来分夺财星，代表妻子的财星受到干扰，婚姻中宜防外来因素的干扰。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1515,
+        "lineEnd": 1515,
+        "quote": "身旺喜财而逢比劫分夺，则克妻"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1590,
+        "lineEnd": 1590,
+        "quote": "旧书不管日主之衰旺，总以阳刃劫财主克妻，究其理则实非，须分日主衰旺喜忌之别，四柱配合活看为是。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-04-HEQI-016",
+    "name": "妻星被合去（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "groups.财.combinedAway",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "妻星被合",
+      "textTemplate": "财星（妻星）被别干合去，夫妻亲近度易受影响。",
+      "plainTextTemplate": "代表妻子的财星被别的天干合住，夫妻之间的亲近程度容易受到影响。财星被合住，就像被别的力量牵走，夫妻之间的联系容易变淡。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 300,
+        "lineEnd": 300,
+        "quote": "如男以财为妻，而被别干合去，财妻岂能亲其夫乎？"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-QIMEI-017",
+    "name": "财神清而身旺者妻美（男命）",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.mixed",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "purity.level",
+          "op": "in",
+          "value": [
+            "CLEAR"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财清身旺",
+      "textTemplate": "财神清而身旺，主妻美。",
+      "plainTextTemplate": "代表妻子的财星清纯，你自身也旺，说明妻子条件好。财星清纯说明代表妻子的力量不杂乱，自身旺则有能力经营好这段关系。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 191,
+        "lineEnd": 191,
+        "quote": "但财神清而身旺者妻美"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-NM-FU-006",
+    "name": "女命：官星明顺，夫贵而吉",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "kin.spouse.group",
+          "op": "eq",
+          "value": "官煞"
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.mixed",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.官煞.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "官星明顺",
+      "textTemplate": "女命官星（夫星）明顺，不混杂、不被伤官，主夫缘较顺。",
+      "plainTextTemplate": "女命以官星代表丈夫。你的官星清晰顺畅，既不混杂，也没有被伤官克制，说明丈夫缘分比较顺。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "局中官星明顺，夫贵而吉，理自然矣。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1906,
+        "lineEnd": 1906,
+        "quote": "官旺明显，夫主峥嵘"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-NM-BIAN-018",
+    "name": "女命：夫星变例得力",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "kin.spouse.group",
+          "op": "ne",
+          "value": "官煞"
+        },
+        {
+          "path": "kin.spouse.state",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "夫星得力",
+      "textTemplate": "按女命变例，本局以{kin.spouse.group}为夫，夫星得力，婚姻较顺。",
+      "plainTextTemplate": "按照女命的特殊取法，你的命局以{kin.spouse.group}代表丈夫，这个代表丈夫的力量得力，婚姻比较顺。女命通常以官星代表丈夫，特殊情况下会改用其他力量来代表。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "若官星太旺，以伤官为夫，官星太微，以财为夫；比肩旺而无官，以伤官为夫；伤官旺而无财官，以印为夫"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "凡女命之夫星，即是用神，女命之子星，即是喜神，不可专论官星为夫、伤食为子。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-NM-BIAN-019",
+    "name": "女命：夫星不利",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "kin.spouse.state",
+      "op": "eq",
+      "value": "BAD"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "夫星不利",
+      "textTemplate": "本局以{kin.spouse.group}论夫，夫星为忌或受损，婚姻需多加沟通经营。",
+      "plainTextTemplate": "你的命局以{kin.spouse.group}来论丈夫，这个代表丈夫的力量对你不利或受到损害，婚姻中需要多沟通、多经营。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "不必专执官星而论夫。专执伤食而论子。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-21-GUIZHONG-020",
+    "name": "女命：官星叠出",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "groups.官煞.mixed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.stemCount",
+          "op": "gte",
+          "value": 2
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "夫星叠出",
+      "textTemplate": "女命官煞叠出或混杂，感情选择较多，宜慎重专一。",
+      "plainTextTemplate": "女命中官星、七煞重复出现或混杂在一起，感情上的选择比较多，宜慎重并保持专一。代表丈夫的力量重复或混杂，感情上容易面临较多选择或干扰。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十一、论星辰无关格局",
+        "lineStart": 1480,
+        "lineEnd": 1480,
+        "quote": "贵众者，官众也，女以官为夫，正夫岂可叠出乎？"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论妇人总诀",
+        "lineStart": 553,
+        "lineEnd": 553,
+        "quote": "七杀正官，只要一位者良"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-05-HEFU-021",
+    "name": "女命：夫星被合去",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "groups.官煞.combinedAway",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "夫星被合",
+      "textTemplate": "官星（夫星）被他干合去，夫星透而不透，感情易有牵绊。",
+      "plainTextTemplate": "代表丈夫的官星被别的天干合住，官星虽然透出却发挥不了作用，感情上容易有牵绊。官星被合住，就像被别的力量牵走，感情中容易出现牵扯不清的情况。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 300,
+        "lineEnd": 300,
+        "quote": "女以官为夫，而被他干合去，官夫岂能爱其妻乎？"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 362,
+        "lineEnd": 362,
+        "quote": "是以己之夫星，被姊妹合去，夫星透而不透矣。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论妇人总诀",
+        "lineStart": 554,
+        "lineEnd": 554,
+        "quote": "官杀被合，乃婢妾姊妹争权。",
+        "note": "仅取夫星被合之义"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-05-QINHE-022",
+    "name": "女命：日主合官",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "rel.dayMasterCombined",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "rel.dayMasterCombineGod",
+          "op": "eq",
+          "value": "正官"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "日主合官",
+      "textTemplate": "日主与官星相合，如夫妻相亲，其情愈密。",
+      "plainTextTemplate": "你自身和官星相合，就像夫妻相亲相爱，感情会更加亲密。相合代表亲近和吸引，自身与代表丈夫的官星相合，夫妻之间的感情更为紧密。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "五、论十干合而不合",
+        "lineStart": 362,
+        "lineEnd": 362,
+        "quote": "又如女以官为夫，丁日逢壬，是我之夫，是我合之，正如夫妻相亲，其情愈密。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-FUGONG-023",
+    "name": "女命：夫宫为喜用",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pillars.dayZhi.role",
+      "op": "in",
+      "value": [
+        "USEFUL",
+        "FAVORABLE"
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "夫宫为喜用",
+      "textTemplate": "日支（夫妻宫）为{pillars.dayZhi.mainTenGod}，属喜用，配偶宫位得力。",
+      "plainTextTemplate": "日支代表夫妻所在的位置。你的日支是{pillars.dayZhi.mainTenGod}，属于对你有利的力量，配偶所在的位置比较得力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "喜用聚于日支者，妻宫必得力"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文以男命妻宫立论，女命按同一宫分喜忌原则类推。"
+  },
+  {
+    "id": "ZPZQ-23-FUGONG-024",
+    "name": "女命：夫宫为忌",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pillars.dayZhi.role",
+      "op": "eq",
+      "value": "UNFAVORABLE"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "夫宫为忌",
+      "textTemplate": "日支（夫妻宫）为{pillars.dayZhi.mainTenGod}，属忌神，婚姻相处需多包容。",
+      "plainTextTemplate": "日支代表夫妻所在的位置。你的日支是{pillars.dayZhi.mainTenGod}，属于对你不利的力量，婚姻相处中需要多一些包容。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "总之妻宫为喜神，则为美，妻宫为忌神，则为凶"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文以男命妻宫立论，女命按同一宫分喜忌原则类推。"
+  },
+  {
+    "id": "DTS-NM-JING-025",
+    "name": "女命：气静平和",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "BALANCED"
+        },
+        {
+          "path": "rel.earthWar",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "purity.level",
+          "op": "in",
+          "value": [
+            "CLEAR",
+            "HALF"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气静平和",
+      "textTemplate": "全局气静平和，女命以安祥顺静为贵。",
+      "plainTextTemplate": "整个命局气势平静和谐，女命以安详、柔顺、沉静为好，你的命局符合这一点。气势平和，反映在性格和婚姻上，多表现为安稳、顺和。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 208,
+        "lineEnd": 208,
+        "quote": "气静平和妇道章"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "但以安祥顺静为贵"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1906,
+        "lineEnd": 1906,
+        "quote": "气静和平，妇道柔顺。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-XIN-026",
+    "name": "女命：辛金冬月见丙",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.female",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMaster",
+          "op": "eq",
+          "value": "辛"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "path": "stems.丙.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "辛金冬月见丙",
+      "textTemplate": "辛金生于冬月而见丙火，按《滴天髓》天干篇，婚姻易有不和。",
+      "plainTextTemplate": "辛金出生在冬天又见到丙火，按《滴天髓》讲天干的篇章，婚姻容易出现不和。这是针对辛金日主在冬月见丙火这一特定组合的说法。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 40,
+        "lineEnd": 40,
+        "quote": "故辛金生于冬月，见丙火则男命不贵，虽贵亦不忠；女命克夫，不克亦不和。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FQ-027",
+    "name": "财神轻而无官比劫多",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "比劫争财",
+      "textTemplate": "财星轻而无官星护财，比劫又多，婚姻关系易受外界干扰。",
+      "plainTextTemplate": "代表妻子的财星力量轻，没有官星保护财星，比劫又多，婚姻关系容易受到外界的干扰。比劫代表争夺，财星缺少保护时，代表妻子的力量更容易受到外界影响。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1591,
+        "lineEnd": 1591,
+        "quote": "如财神轻而无官，比劫多，主克妻。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-028",
+    "name": "财神重而身弱无比劫",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "财重身弱",
+      "textTemplate": "财星重而身弱，无比劫帮身，婚姻中压力较大，宜多沟通分担。",
+      "plainTextTemplate": "代表妻子的财星很重，而你自身偏弱，又没有比劫帮助自身，婚姻中压力比较大，宜多沟通、分担。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1592,
+        "lineEnd": 1592,
+        "quote": "财神重而身弱，无比劫，主克妻。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论妻妾",
+        "lineStart": 500,
+        "lineEnd": 500,
+        "quote": "财多身弱，妻反胜夫。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-029",
+    "name": "官杀旺而用印见财星",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "usefulGod.group",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "财星坏印",
+      "textTemplate": "官杀旺而用印，又见财星坏印，婚姻中需防意见分歧。",
+      "plainTextTemplate": "官星、七煞旺盛，以印星为用，但又见到财星破坏印星，婚姻中要防止意见分歧。印星是命局所依靠的力量，它被破坏后，婚姻中的平衡容易被打破。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1593,
+        "lineEnd": 1593,
+        "quote": "官杀旺而用印，见财星，主妻陋而克。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1600,
+        "lineEnd": 1600,
+        "quote": "官多用印，财星坏印"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-030",
+    "name": "官杀轻而身旺见财遇比劫",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财星遇比劫",
+      "textTemplate": "身旺官轻，财星透出又遇比劫，配偶条件不差，但关系需用心维护。",
+      "plainTextTemplate": "自身旺而官星轻，财星透出又遇到比劫，配偶的条件不差，但关系需要用心维护。财星代表妻子，遇到比劫争夺时，关系中容易出现竞争或干扰。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1594,
+        "lineEnd": 1594,
+        "quote": "官杀轻而身旺，见财星，遇比劫，主妻美而克。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-031",
+    "name": "劫刃旺财轻有食伤",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "DTSCW-FQ-027"
+    ],
+    "priority": 60,
+    "then": {
+      "title": "食伤化劫生财",
+      "textTemplate": "劫刃旺而财轻，得食伤化劫生财，配偶贤能，婚姻较为和谐。",
+      "plainTextTemplate": "劫财、阳刃旺盛而财星轻，幸而有食伤把劫财的力量转化过来生助财星，说明配偶贤能，婚姻比较和谐。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1597,
+        "lineEnd": 1597,
+        "quote": "劫刃旺，而财轻，有食伤，妻贤不克"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FQ-032",
+    "name": "食伤化劫逢枭印",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "枭印夺食",
+      "textTemplate": "劫刃重、财星轻，虽有食伤却逢印绶夺食，婚姻中需多关心配偶。",
+      "plainTextTemplate": "劫财、阳刃重而财星轻，虽然有食伤，却遇到印星克制食伤，婚姻中需要多关心配偶。食伤本可以化解劫财对财星的争夺，被印星克制后，这种化解作用减弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1595,
+        "lineEnd": 1595,
+        "quote": "劫刃重，财星轻，有食伤，逢枭印，主妻遭凶死。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-033",
+    "name": "财星微官杀旺有印",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财微生杀",
+      "textTemplate": "财星微弱而官杀旺，无食伤生财，宜多留意配偶的身心状态。",
+      "plainTextTemplate": "财星微弱而官星、七煞旺盛，又没有食伤来生助财星，宜多留意配偶的身心状态。财星代表妻子，财星弱而承受的压力大时，配偶的状态更需要关心。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1596,
+        "lineEnd": 1596,
+        "quote": "财星微，官杀旺，无食伤，有印绶，主妻有弱病。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-034",
+    "name": "财星为用妻贤",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "VERY_STRONG"
+              ]
+            },
+            {
+              "path": "groups.官煞.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "WEAK"
+              ]
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.官煞.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "WEAK"
+              ]
+            },
+            {
+              "path": "groups.食伤.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.印.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "MODERATE",
+                "STRONG"
+              ]
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "财星得用",
+      "textTemplate": "财星在局中起到滋官、化伤或制印的作用，配偶贤能，或可得配偶助力。",
+      "plainTextTemplate": "财星在命局中起到生助官星、化解伤官或克制印星的作用，说明配偶贤能，或者能得到配偶的助力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1599,
+        "lineEnd": 1599,
+        "quote": "身强煞浅，财星滋杀，官轻伤重，财星化伤，印绶重叠，财星得气者，主妻贤而美，或得妻财臻富。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FQ-035",
+    "name": "财星为忌",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "WEAK",
+                "VERY_WEAK"
+              ]
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "pattern.subtype",
+              "op": "eq",
+              "value": "伤官佩印"
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "财星为忌",
+      "textTemplate": "财星在局中党杀或坏印，婚姻中需防因配偶或经济问题而生困扰。",
+      "plainTextTemplate": "财星在命局中帮助七煞，或者破坏印星，婚姻中要防止因配偶或经济问题产生困扰。财星在这里起的是不利作用，容易通过配偶或金钱方面带来困扰。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1600,
+        "lineEnd": 1600,
+        "quote": "杀重身轻，财星党杀，官多用印，财星坏印，伤官佩印，财星得局者，主妻不贤而陋，或因妻招祸伤身。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-FQ-036",
+    "name": "日主坐财为喜用",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.dayZhi.group",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "pillars.dayZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "日坐喜用财星",
+      "textTemplate": "日主坐财且财为喜用，可得配偶在经济上的助力。",
+      "plainTextTemplate": "你自身坐在财星上，而且财星是对你有利的力量，可以得到配偶在经济上的帮助。自身所坐的日支是配偶所在的位置，这里有有利的财星，对婚姻和财务都有帮助。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1601,
+        "lineEnd": 1601,
+        "quote": "日主坐财，财为喜用者，必得妻财。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论妻妾",
+        "lineStart": 495,
+        "lineEnd": 495,
+        "quote": "日下月下坐财官，主妻多内助，更得妻财。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-NM-037",
+    "name": "女命身旺无官财星得令",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "month.rulingGroup",
+          "op": "eq",
+          "value": "财"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "身旺财星得令",
+      "textTemplate": "身旺无官而财星得令，格局较好，婚姻与家运有依托。",
+      "plainTextTemplate": "自身旺而没有官星，但代表财的力量正当令，格局比较好，婚姻和家庭运势有所依托。财星得令说明财的力量充足，能为婚姻和家庭提供较好的依靠。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1907,
+        "lineEnd": 1907,
+        "quote": "财乃天之恩星，女命身旺无官，财星得令得局者，上格也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-NM-038",
+    "name": "女命官弱身强",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "官弱身强",
+      "textTemplate": "官星偏弱而身强，又无财星生官，婚姻中宜多相互尊重与体谅。",
+      "plainTextTemplate": "官星偏弱而自身强，又没有财星来生助官星，婚姻中宜多一些相互尊重和体谅。官星代表丈夫，官星弱而自身强，夫妻之间容易在谁做主的问题上产生摩擦。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1906,
+        "lineEnd": 1906,
+        "quote": "不敬丈夫，皆因官弱身强。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1907,
+        "lineEnd": 1907,
+        "quote": "官星微，无财星，比劫旺，必欺夫"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-NM-039",
+    "name": "女命官旺印轻",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "官旺印轻",
+      "textTemplate": "官星旺而印绶轻，婚姻中压力较大，宜寻求支持与沟通。",
+      "plainTextTemplate": "官星旺盛而印星轻，婚姻中压力比较大，宜寻求支持和多沟通。官星代表丈夫，也代表压力，印星难以化解时，婚姻中的压力会比较明显。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1907,
+        "lineEnd": 1907,
+        "quote": "官星旺，印绶轻，必克夫"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "YHZP-NM-040",
+    "name": "女命财旺生官",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财旺生官",
+      "textTemplate": "财星有力而生官星，官星为喜用，配偶较有福气。",
+      "plainTextTemplate": "财星有力量，能够生助官星，而官星是对你有利的力量，说明配偶比较有福气。代表丈夫的官星得到财星滋养，对婚姻是有利的组合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论妇人总诀",
+        "lineStart": 537,
+        "lineEnd": 537,
+        "quote": "取官为夫，为福星；财旺生官，则夫纳福。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "阴命赋",
+        "lineStart": 573,
+        "lineEnd": 573,
+        "quote": "凡观阴命，先观夫主之盛衰；次论身荣，要见子息之强弱。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-NM-041",
+    "name": "女命伤官见官",
+    "topics": [
+      "MARRIAGE"
+    ],
+    "category": "marriage.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "伤官见官",
+      "textTemplate": "伤官与正官并透而无财印调停，婚姻中需防言语冲突。",
+      "plainTextTemplate": "伤官和正官同时透出，又没有财星或印星来调和，婚姻中要防止言语上的冲突。伤官代表直言和锋芒，正官代表丈夫，两者冲突时容易因说话方式产生矛盾。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "婚姻"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论妇人总诀",
+        "lineStart": 547,
+        "lineEnd": 547,
+        "quote": "伤官见官，剋夫再嫁、身心劳役"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  }
+]

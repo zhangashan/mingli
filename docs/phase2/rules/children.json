@@ -1,0 +1,2512 @@
+[
+  {
+    "id": "ZPZQ-24-ZV-GONG-001",
+    "name": "时支为子息之宫，喜用聚于时支",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "pillars.hourZhi.role",
+      "op": "in",
+      "value": [
+        "USEFUL",
+        "FAVORABLE"
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "子孙宫得力",
+      "textTemplate": "时支为子孙宫，喜用聚于时支，子孙得力，晚运尤佳。",
+      "plainTextTemplate": "时支代表子女所在的位置（子孙宫），有利的力量聚集在时支上，说明子女得力，晚年运势尤其好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女",
+        "子孙宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "时支为子孙宫"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "聚于时支者，子孙必得力，晚运尤佳。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论月令",
+        "lineStart": 60,
+        "lineEnd": 60,
+        "quote": "时有用神，得子孙力"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "v2 改为两派通用：子孙宫位与子星取法无关。"
+  },
+  {
+    "id": "ZPZQ-24-ZV-GONGJI-008",
+    "name": "子孙宫为忌",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "pillars.hourZhi.role",
+      "op": "eq",
+      "value": "UNFAVORABLE"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "子孙宫为忌",
+      "textTemplate": "时支（子孙宫）为{pillars.hourZhi.mainTenGod}，属忌神，子女方面需多用心。",
+      "plainTextTemplate": "时支代表子女所在的位置（子孙宫）。你的时支是{pillars.hourZhi.mainTenGod}，属于不利的力量，子女方面需要多用心。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "子孙宫"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "时支者，子息之宫分也。配合喜忌，与论妻略同"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-SHIGAN-003",
+    "name": "时干有用，主子贵",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.hour",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "pillars.hourGan.role",
+      "op": "in",
+      "value": [
+        "USEFUL",
+        "FAVORABLE"
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "时干有用",
+      "textTemplate": "时干所透为喜用，即时干有用，主子贵。",
+      "plainTextTemplate": "时柱的天干透出的是有利的力量，也就是时干有用，说明子女有出息。时柱对应子女和晚年，时干有利，子女方面的条件比较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "hour"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1528,
+        "lineEnd": 1528,
+        "quote": "如财格而时干透食，官格而时干透财之类，皆谓时干有用，即使时逢死绝，亦主子贵，但不甚繁耳。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1529,
+        "lineEnd": 1529,
+        "quote": "时干有用，看时干所透之神，为喜为用，即有用，不必定是官煞也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-SHIGANJI-009",
+    "name": "时干不好",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.hour",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "pillars.hourGan.role",
+      "op": "eq",
+      "value": "UNFAVORABLE"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "时干为忌",
+      "textTemplate": "时干所透为忌神，子女方面宜多留意。",
+      "plainTextTemplate": "时柱的天干透出的是不利的力量，子女方面宜多留意。时柱对应子女和晚年，时干不利，子女方面需要多花心思。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "hour"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1528,
+        "lineEnd": 1528,
+        "quote": "若时干不好，子透破局，即逢生旺，难为子息。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-XING-002",
+    "name": "官煞派：官煞为子星，子星为喜用（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "子星为喜用",
+      "textTemplate": "以官煞为子星，子星在局中为喜用，子息缘分较好。",
+      "plainTextTemplate": "按官煞代表子女的说法，代表子女的力量在命局中是有利的，子女缘分较好。官煞派是判断子女的一种流派，以官星、七煞作为代表子女的力量。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "官煞者，子星也；时支者，子息之宫分也。配合喜忌，与论妻略同"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1512,
+        "lineEnd": 1512,
+        "quote": "财为妻妾，则官煞为子女矣。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 454,
+        "lineEnd": 454,
+        "quote": "男取剋干为嗣"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论子息",
+        "lineStart": 505,
+        "lineEnd": 505,
+        "quote": "七杀者子也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-ZV-GUAN-006",
+    "name": "《原注滴天髓》子女：喜神即是官星，其子贤俊（男命，官煞派可用）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.role",
+          "op": "eq",
+          "value": "USEFUL"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "喜神即官星",
+      "textTemplate": "喜神即是官星，主其子贤俊。",
+      "plainTextTemplate": "命中有利的力量正好是官星，说明子女贤良出众。在官煞派的看法里，官星代表子女，它有利时子女方面的条件较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 181,
+        "lineEnd": 181,
+        "quote": "大率依官看子。如喜神即是官星，其子贤俊"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-JI-010",
+    "name": "官煞派：子星为忌（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "子星为忌",
+      "textTemplate": "以官煞为子星，子星在局中为忌神，子女方面需多用心。",
+      "plainTextTemplate": "按官煞代表子女的说法，代表子女的力量在命局中是不利的，子女方面需要多用心。这个代表子女的力量不利时，与子女相关的事情需要多花心思。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "官煞者，子星也；时支者，子息之宫分也。配合喜忌，与论妻略同"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 181,
+        "lineEnd": 181,
+        "quote": "喜神与官星不相妒亦好，否则无子，或不肖"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-WUZHI-011",
+    "name": "官煞派：官煞旺而无制化（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "子星过旺无制",
+      "textTemplate": "官煞旺而无制化，身轻难任，子息方面阻力较大。",
+      "plainTextTemplate": "官煞旺盛却没有被克制或化解，自身偏弱难以承受，子女方面的阻力比较大。代表子女的力量过强而自身难以承受，子女方面的事情容易遇到阻碍。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "官煞旺而无制化，身轻而财旺破印，亦必无子"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-ZV-WUGUAN-012",
+    "name": "官煞派：无官星只论财（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "无官论财",
+      "textTemplate": "局中无官星，转看财星，财星得力亦可暗生子息。",
+      "plainTextTemplate": "命局中没有官星，就转而看财星；财星得力的话，也可以间接生出子女缘分。因为财星能够生出官星，所以得力的财星也能间接带来子女缘分。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 181,
+        "lineEnd": 181,
+        "quote": "无官星，只论财"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "财旺暗生官煞，即使四柱不明见子星，亦必多子"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-SHENGWANG-013",
+    "name": "官煞派：子星在时支生旺（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.palace",
+    "ruleType": "heuristic",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "kin.childStage",
+          "op": "eq",
+          "value": "WANG"
+        },
+        {
+          "path": "pillars.hourGan.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "子星生旺于时",
+      "textTemplate": "官煞子星在时支处生旺之地，又得时干有用，子息较繁。",
+      "plainTextTemplate": "按官煞代表子女的说法，代表子女的官煞在时支处于旺盛的阶段，时干又是有利的力量，子女缘分较旺。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1528,
+        "lineEnd": 1528,
+        "quote": "若又逢生旺，则麟儿绕膝，岂可量乎？"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1525,
+        "lineEnd": 1525,
+        "quote": "从喜用之生旺衰败断其多少，以喜用之成败救应决其有无"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-ZV-SIJUE-014",
+    "name": "官煞派：子星在时支死绝（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.palace",
+    "ruleType": "heuristic",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "kin.childStage",
+          "op": "eq",
+          "value": "JUE"
+        },
+        {
+          "path": "pillars.hourGan.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "子星死绝于时",
+      "textTemplate": "官煞子星在时支处死绝之地，时干又为忌，子息缘分偏薄。",
+      "plainTextTemplate": "按官煞代表子女的说法，代表子女的官煞在时支处于衰弱无力的阶段，时干又是不利的力量，子女缘分偏薄。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1528,
+        "lineEnd": 1528,
+        "quote": "若又死绝，无所望矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-DUOZI-015",
+    "name": "官星浊而身旺者多子（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "heuristic",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.官煞.mixed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "官浊身旺",
+      "textTemplate": "官星虽浊而身旺，按何知章有多子之象。",
+      "plainTextTemplate": "官星虽然不够清纯，但自身旺盛，按《滴天髓》“何知章”的说法，有子女较多的迹象。官星在这里代表子女，自身旺则有能力承担，所以有这样的说法。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 193,
+        "lineEnd": 193,
+        "quote": "官星浊而身旺者必多子"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-ZV-SS-004",
+    "name": "食伤派：以食伤为子，食伤为喜用（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "子星为喜用（食伤）",
+      "textTemplate": "按《滴天髓征义》一系以食伤为子，食伤在局中为喜用，子息缘分较好。",
+      "plainTextTemplate": "按《滴天髓征义》一派以食伤代表子女的说法，食伤在命局中是有利的力量，子女缘分较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "《滴天髓征义》以印为父母，以食伤为子女，颇合于京焦之易，理论相通，无须拘执。",
+        "note": "《子平真诠评注》转述《滴天髓征义》"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "《滴天髓征义》以食伤为子，财为妻，财旺暗生官煞，即使四柱不明见子星，亦必多子",
+        "note": "《子平真诠评注》转述《滴天髓征义》"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1588,
+        "lineEnd": 1588,
+        "quote": "我生者为子女，食神伤官是也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1626,
+        "lineEnd": 1626,
+        "quote": "今更定以食伤为子女。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "用户提供的《原注滴天髓》六亲论“二、子女”原文为“大率依官看子”（F1 第 181 行），食伤派依据来自 F2 对《滴天髓征义》的转述。"
+  },
+  {
+    "id": "DTS-ZV-SS-JI-005",
+    "name": "食伤派：食伤为忌或被夺（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "groups.食伤.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.食伤.role",
+              "op": "eq",
+              "value": "UNFAVORABLE"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.食伤.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "tenGods.偏印.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "子星不利（食伤）",
+      "textTemplate": "按食伤为子之说，食伤为忌或透偏印夺食，子息方面需多留意。",
+      "plainTextTemplate": "按食伤代表子女的说法，食伤是不利的力量，或者透出偏印克制食伤，子女方面需要多留意。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "《滴天髓征义》以印为父母，以食伤为子女",
+        "note": "《子平真诠评注》转述《滴天髓征义》"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 973,
+        "lineEnd": 973,
+        "quote": "食神逢枭印，则食为枭印所夺矣"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-ZV-SS-CAI-016",
+    "name": "食伤派：食伤生财多子（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "食伤生财",
+      "textTemplate": "按食伤为子之说，食伤生财、财旺流通，子息缘分较厚。",
+      "plainTextTemplate": "按食伤代表子女的说法，食伤能生助财星，财星旺盛、气势流通，子女缘分比较厚。财星是食伤生出的成果，这条流通的路线顺畅，说明子女缘分较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "财旺暗生官煞，即使四柱不明见子星，亦必多子，如食伤生财格等是也。",
+        "note": "《子平真诠评注》转述《滴天髓征义》"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-ZV-SS-WU-017",
+    "name": "食伤派：局中无食伤（男命）",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "heuristic",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "食伤不显（食伤）",
+      "textTemplate": "按食伤为子之说，局中食伤不显而印旺，子息方面宜多留意。",
+      "plainTextTemplate": "按食伤代表子女的说法，命局中食伤不明显而印星旺盛，子女方面宜多留意。印星会克制食伤，食伤不显而印旺时，子女缘分容易受到影响。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "《滴天髓征义》以印为父母，以食伤为子女",
+        "note": "《子平真诠评注》转述《滴天髓征义》"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "印绶旺而无伤官者，以财为子也",
+        "note": "此句出自女命章，男命食伤派类推参考"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-NM-ZV-007",
+    "name": "女命：伤官清显，子贵而亲",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "kin.child.group",
+          "op": "eq",
+          "value": "食伤"
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "groups.食伤.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "kin.child.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "伤官清显",
+      "textTemplate": "女命以食伤为子，食伤清显为喜用，主子贵而亲。",
+      "plainTextTemplate": "女命以食伤代表子女，食伤清晰显露而且是有利的力量，说明子女有出息，与父母亲近。食伤清晰有利，子女不仅有出息，亲子关系也比较亲近。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "局中伤官清显，子贵而亲，不必言也。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 453,
+        "lineEnd": 453,
+        "quote": "食神是男；伤官是女。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 454,
+        "lineEnd": 454,
+        "quote": "女取干生为子息及奴婢也。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "school 为 ANY：女命在两种流派下都按食伤看子女。"
+  },
+  {
+    "id": "DTS-NM-ZV-018",
+    "name": "女命：子星变例得力",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "kin.child.group",
+          "op": "ne",
+          "value": "食伤"
+        },
+        {
+          "path": "kin.child.state",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "子星得力",
+      "textTemplate": "按女命变例，本局以{kin.child.group}为子，子星得力，子女缘分较好。",
+      "plainTextTemplate": "按照女命的特殊取法，你的命局以{kin.child.group}代表子女，这个代表子女的力量得力，子女缘分较好。女命通常以食伤代表子女，特殊情况下会改用其他力量来代表。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "若伤官太旺，以印为子；伤官太微，以比肩为子，印绶旺而无伤官者，以财为子也；财神旺而泄食伤者，以比肩为子也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "女命之子星，即是喜神"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-NM-ZV-019",
+    "name": "女命：子星不利",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.female",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "kin.child.state",
+      "op": "eq",
+      "value": "BAD"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "子星不利",
+      "textTemplate": "本局以{kin.child.group}论子，子星为忌或受损，子女方面需多用心。",
+      "plainTextTemplate": "你的命局以{kin.child.group}来论子女，这个代表子女的力量不利或受到损害，子女方面需要多用心。女命通常以食伤代表子女，这里是按特殊取法来判断的。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女",
+        "女命"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 209,
+        "lineEnd": 209,
+        "quote": "不必专执官星而论夫。专执伤食而论子。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1524,
+        "lineEnd": 1524,
+        "quote": "配合喜忌，与论妻略同"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XE-020",
+    "name": "小儿：四柱和平易养成",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.infant",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.balance",
+          "op": "in",
+          "value": [
+            "BALANCED"
+          ]
+        },
+        {
+          "path": "rel.earthWar",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "not": {
+            "all": [
+              {
+                "path": "groups.财.active",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "path": "tenGods.七煞.active",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "四柱和平",
+      "textTemplate": "四柱和平，财不党煞，按小儿篇主易养成。",
+      "plainTextTemplate": "四柱平和，财星也不去帮助七煞，按讲小儿的篇章，孩子比较容易养育成人。四柱平和说明命局没有过激的冲突，这样的环境对孩子成长比较有利。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女",
+        "小儿"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·七、小儿",
+        "lineStart": 211,
+        "lineEnd": 211,
+        "quote": "四柱和平易养成，气势攸长无削丧，杀关虽有不伤身。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·七、小儿",
+        "lineStart": 212,
+        "lineEnd": 212,
+        "quote": "财神不党七杀，主旺精神贯足，干支安顿和平。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论小儿",
+        "lineStart": 521,
+        "lineEnd": 521,
+        "quote": "夫小儿命，大要身旺，最喜印綬生之，无财剋之，则易生灾少。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-ZV-021",
+    "name": "官格财先伤后，子嗣亦难",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.order",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "layout.caiBeforeShang",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "财先伤后",
+      "textTemplate": "官格财星在前而伤官在后，先成后破，子嗣方面亦宜留意。",
+      "plainTextTemplate": "官格中财星出现在前面而伤官出现在后面，事情先成后破，子女方面也宜留意。财星和伤官出现的先后顺序会影响格局的成败，这种先成后破的情况也关系到子女。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "hour"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1315,
+        "lineEnd": 1315,
+        "quote": "若戊先而丁后时，则为官遇财生，而后因伤破，即使上运稍顺，终无结局，子嗣亦难矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-022",
+    "name": "食神有寿妻多子",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.食神.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        },
+        {
+          "path": "tenGods.食神.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "tenGods.食神.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "食神有力",
+      "textTemplate": "食神有力且为喜用，子女缘较厚。",
+      "plainTextTemplate": "食神有力量而且是有利的力量，子女缘比较厚。在以食伤代表子女的看法里，食神有力且有利，说明子女缘分比较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1627,
+        "lineEnd": 1627,
+        "quote": "食神有寿妻多子"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-023",
+    "name": "日主旺无印绶有食伤",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "身旺有食伤",
+      "textTemplate": "日主旺，无印绶克制而有食伤，子女缘较厚。",
+      "plainTextTemplate": "自身旺盛，没有印星克制，又有食伤，子女缘比较厚。食伤代表子女，自身旺又能生出食伤，且没有印星压制，子女缘分较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1628,
+        "lineEnd": 1628,
+        "quote": "日主旺，无印绶，有食伤，子必多。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-024",
+    "name": "日主旺印绶重食伤轻",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "印重食轻",
+      "textTemplate": "日主旺而印绶重、食伤轻，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身旺盛，印星重而食伤轻，子女缘偏薄，宜顺其自然。印星会克制代表子女的食伤，印重食轻时，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1629,
+        "lineEnd": 1629,
+        "quote": "日主旺，印绶重，食伤轻，子必少。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-025",
+    "name": "日主旺印绶重食伤轻有财星",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "DTSCW-ZN-024"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "财星制印护食",
+      "textTemplate": "印绶重而食伤轻，得财星制印护食，子女缘转厚且多有出息。",
+      "plainTextTemplate": "印星重而食伤轻，幸而有财星克制印星、保护食伤，子女缘转为较厚，而且子女多有出息。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1630,
+        "lineEnd": 1630,
+        "quote": "日主旺，印绶重，食伤轻，有财星，子多而贤。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-026",
+    "name": "日主旺印绶多无食伤有财星",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "DTS-ZV-SS-WU-017"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "以财为子",
+      "textTemplate": "日主旺、印绶多而无食伤，有财星制印，子女多能干。",
+      "plainTextTemplate": "自身旺、印星多而没有食伤，有财星来克制印星，子女多半能干。没有食伤时，能克制印星的财星也可以代表子女，财星起作用说明子女能干。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1631,
+        "lineEnd": 1631,
+        "quote": "日主旺，印绶多，无食伤，有财星，子多而能。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1643,
+        "lineEnd": 1643,
+        "quote": "大率身旺财为子，身衰印作儿"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-ZN-027",
+    "name": "日主弱印绶轻有财星",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "身弱财坏印",
+      "textTemplate": "日主弱而印绶轻，又见财星坏印，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身弱、印星轻，又见到财星破坏印星，子女缘偏薄，宜顺其自然。印星代表生助自身的力量，自身弱又失去印星的帮助，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1632,
+        "lineEnd": 1632,
+        "quote": "日主弱，印绶轻，有财星，子必无。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-ZN-028",
+    "name": "日主弱食伤重印绶无",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "身弱食重",
+      "textTemplate": "日主弱而食伤重、无印绶，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身弱而食伤重，又没有印星，子女缘偏薄，宜顺其自然。食伤会消耗自身，自身弱而食伤重又无人扶助，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1633,
+        "lineEnd": 1633,
+        "quote": "日主弱，食伤重，印绶无，亦无子。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-ZN-029",
+    "name": "日主弱食伤轻无比劫有官星",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "身弱无比劫",
+      "textTemplate": "日主弱、食伤轻而无比劫帮身，又见官星，子女缘偏薄。",
+      "plainTextTemplate": "自身弱、食伤轻，没有比劫帮助自身，又见到官星，子女缘偏薄。自身弱又缺少帮助，还受到官星的压力，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1634,
+        "lineEnd": 1634,
+        "quote": "日主弱，食伤轻，无比劫，有官星，子必无。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-ZN-032",
+    "name": "日主弱官杀重无印比",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.比劫.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "身弱杀重无印比",
+      "textTemplate": "日主弱而官杀重，无印比扶助，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身弱而官煞重，没有印星和比劫来扶助，子女缘偏薄，宜顺其自然。官煞代表压力，自身弱又无人扶助时，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1637,
+        "lineEnd": 1637,
+        "quote": "日主弱，官杀重，无印比，子必无。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-ZN-036",
+    "name": "日主弱官杀旺有印遇财",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "heuristic",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "官杀旺逢印遇财",
+      "textTemplate": "日主弱、官杀旺，有印绶又遇财星，与子女的沟通需多耐心。",
+      "plainTextTemplate": "自身弱、官煞旺，有印星却又遇到财星，与子女沟通时需要多一些耐心。印星本可化解官煞的压力，但财星破坏印星，这种化解作用受到影响。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1641,
+        "lineEnd": 1641,
+        "quote": "日主弱，官杀旺，有印绶，遇财星，有子必逆。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-ZN-037",
+    "name": "日主旺无印绶食伤伏",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "DITIAN_SHISHANG",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.食伤.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "any": [
+            {
+              "path": "groups.官煞.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.比劫.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "食伤伏藏",
+      "textTemplate": "日主旺而无印绶，食伤虽伏藏，子女缘仍较厚。",
+      "plainTextTemplate": "自身旺盛而没有印星，食伤虽然藏在地支中没有透出，子女缘仍然比较厚。食伤藏着不显露，但自身旺且没有印星压制，子女缘分仍然较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1642,
+        "lineEnd": 1642,
+        "quote": "又有日主旺，无印绶，食伤伏，有官杀，子必多者。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1643,
+        "lineEnd": 1643,
+        "quote": "又有日主旺，比劫多，无印绶，食伤伏，子必多者。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-NMZN-038",
+    "name": "女命身旺伤官旺有财",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "食伤生财",
+      "textTemplate": "身旺而食伤旺，无印绶而有财星，子女缘厚且多有出息。",
+      "plainTextTemplate": "自身旺、食伤也旺，没有印星，又有财星，子女缘厚，而且子女多有出息。食伤代表女命的子女，食伤旺又能生财，说明子女缘分好，子女也有出息。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "日主旺，伤官旺，无印绶，有财星，子多而贵"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-NMZN-039",
+    "name": "女命身弱食伤重有印",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "身弱有印",
+      "textTemplate": "身弱而食伤重，得印绶扶助且无财星坏印，子女缘仍在。",
+      "plainTextTemplate": "自身弱而食伤重，得到印星扶助，又没有财星破坏印星，子女缘仍然存在。印星能扶助偏弱的自身，印星完好时，子女缘分不会因此受损。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "日主弱，食伤重，有印绶，无财星，必有子。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-NMZN-040",
+    "name": "女命身旺印重无财",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "印重无财",
+      "textTemplate": "身旺而印绶重、无财星制印，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身旺而印星重，没有财星来克制印星，子女缘偏薄，宜顺其自然。印星过多会压制代表子女的食伤，没有财星来平衡时，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "日主旺，印绶重，无财星，必无子"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论子息",
+        "lineStart": 510,
+        "lineEnd": 510,
+        "quote": "若见印綬梟神，难得子也。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-NMZN-041",
+    "name": "女命身弱食伤旺无印",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "身弱食旺无印",
+      "textTemplate": "身弱而食伤旺、无印绶，子女缘偏薄，宜顺其自然。",
+      "plainTextTemplate": "自身弱而食伤旺，又没有印星，子女缘偏薄，宜顺其自然。食伤消耗偏弱的自身，又没有印星来扶助，子女缘分相对偏弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "日主弱，食伤旺，无印绶，必无子。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "DTSCW-NMZN-042",
+    "name": "女命寒暖燥湿失衡",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.climate",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "FEMALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "path": "climate",
+              "op": "in",
+              "value": [
+                "COLD",
+                "HOT"
+              ]
+            },
+            {
+              "path": "climateInfo.moisture",
+              "op": "in",
+              "value": [
+                "DRY",
+                "WET"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "寒暖燥湿失衡",
+      "textTemplate": "全局寒暖燥湿失衡，子女缘上宜多留意身心调养。",
+      "plainTextTemplate": "整个命局寒暖燥湿失衡，在子女缘分上，宜多留意身体和心理的调养。气候失衡会影响整体状态，照顾子女时也宜关注自身和家人的身心健康。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1908,
+        "lineEnd": 1908,
+        "quote": "火炎土燥无子，土金湿滞无子，水泛木浮无子，金寒水冷无子"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  },
+  {
+    "id": "YHZP-ZX-043",
+    "name": "官杀得地而禀中和",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "MODERATE"
+          ]
+        },
+        {
+          "path": "kin.child.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "官杀中和",
+      "textTemplate": "官杀（子星）得地而中和，子女缘较稳。",
+      "plainTextTemplate": "代表子女的官煞处在有利的位置，而且力量适中，子女缘比较稳定。在以官煞代表子女的看法里，官煞位置好、力量适中，子女缘分比较平稳。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论子息",
+        "lineStart": 511,
+        "lineEnd": 511,
+        "quote": "男命官杀得地，而稟中和者，言其有子。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-ZX-044",
+    "name": "食伤多克子星",
+    "topics": [
+      "CHILDREN"
+    ],
+    "category": "children.star",
+    "ruleType": "composite",
+    "school": "ZHENQUAN_GUANSHA",
+    "gender": "MALE",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "食伤克子星",
+      "textTemplate": "食伤偏多而官杀（子星）偏弱，子女缘上宜多耐心。",
+      "plainTextTemplate": "食伤偏多，而代表子女的官煞偏弱，在子女缘分上宜多一些耐心。食伤会克制官煞，食伤多而官煞弱时，与子女相处宜多一些耐心。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "子女"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 456,
+        "lineEnd": 456,
+        "quote": "伤官食神多，难为子息"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文断语偏重，文案改为中性提醒。"
+  }
+]

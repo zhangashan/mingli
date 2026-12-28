@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import Icon from '@/components/ui/Icon.vue'
+import { useIsMobile } from '@/composables/useMedia'
+import { useAuthStore } from '@/stores/auth'
+import { useUiStore } from '@/stores/ui'
+import ModeSwitch from './ModeSwitch.vue'
+import Sidebar from './Sidebar.vue'
+import SpeedDial from './SpeedDial.vue'
+
+const route = useRoute()
+const ui = useUiStore()
+const auth = useAuthStore()
+const mobile = useIsMobile()
+const title = computed(() => String(route.meta.title ?? '观象'))
+watch(() => route.fullPath, () => (ui.drawerOpen = false))
+watch(mobile, () => (ui.drawerOpen = false))
+</script>
+
+<template>
+  <div class="shell">
+    <a class="skip" href="#main">跳到主要内容</a>
+    <Sidebar v-if="!mobile" />
+    <Transition name="drawer">
+      <div v-if="mobile && ui.drawerOpen" class="drawer-mask" @click.self="ui.drawerOpen = false" @keydown.esc="ui.drawerOpen = false">
+        <Sidebar drawer role="dialog" aria-modal="true" @navigate="ui.drawerOpen = false" />
+      </div>
+    </Transition>
+    <div class="main">
+      <header class="topbar">
+        <button v-if="mobile" type="button" class="icon-btn" aria-label="打开菜单" :aria-expanded="ui.drawerOpen" @click="ui.drawerOpen = true"><Icon name="menu" :size="22" /></button>
+        <span class="crumb serif">{{ title }}</span>
+        <span class="spacer" />
+        <ModeSwitch />
+        <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
+        <RouterLink v-else to="/profile" class="icon-btn" aria-label="个人中心"><Icon name="user" /></RouterLink>
+      </header>
+      <main id="main" tabindex="-1">
+        <RouterView v-slot="{ Component }">
+          <Transition name="rise" mode="out-in"><component :is="Component" /></Transition>
+        </RouterView>
+      </main>
+    </div>
+    <SpeedDial />
+  </div>
+</template>
+
+<style scoped>
+.shell { display: flex; min-height: 100dvh; }
+.main { flex: 1; min-width: 0; background-image: radial-gradient(rgba(150, 120, 80, 0.05) 1px, transparent 1px); background-size: 6px 6px; }
+main { outline: none; }
+.skip { position: fixed; left: -999px; top: 8px; z-index: 300; background: var(--ink); color: #fff; padding: 8px 12px; }
+.skip:focus { left: 8px; }
+.topbar { position: sticky; top: 0; z-index: 15; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 32px;
+  background: rgba(246, 242, 233, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.crumb { font-size: 17px; letter-spacing: 0.12em; }
+.login { min-height: 34px; padding: 0 14px; }
+.drawer-mask { position: fixed; inset: 0; z-index: 80; background: rgba(22, 21, 19, 0.5); }
+.drawer-enter-active, .drawer-leave-active { transition: opacity 0.25s; }
+.drawer-enter-active :deep(.sidebar), .drawer-leave-active :deep(.sidebar) { transition: transform 0.32s var(--ease); }
+.drawer-enter-from, .drawer-leave-to { opacity: 0; }
+.drawer-enter-from :deep(.sidebar), .drawer-leave-to :deep(.sidebar) { transform: translateX(-100%); }
+@media (max-width: 860px) {
+  .topbar { height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; gap: 4px; }
+  .login { min-height: 44px; }
+}
+</style>

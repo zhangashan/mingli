@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "DTS-TS07-001",
+    "name": "甲日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "甲"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "甲日主",
+      "textTemplate": "日主为{dayMaster}，正直向上，有担当，喜舒展发挥。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，为人正直、积极向上，有担当，喜欢舒展自己、发挥才能。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 25,
+        "lineEnd": 25,
+        "quote": "甲木参天，脱胎要火。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-002",
+    "name": "乙日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "乙"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "乙日主",
+      "textTemplate": "日主为{dayMaster}，柔韧灵活，善于借势与适应。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，性格柔韧灵活，善于借助外部条件，也善于适应环境。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 27,
+        "lineEnd": 27,
+        "quote": "乙木虽柔，刲羊解牛。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-003",
+    "name": "丙日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "丙"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "丙日主",
+      "textTemplate": "日主为{dayMaster}，热情明朗，积极外向，不畏压力。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，为人热情开朗，积极外向，面对压力也不轻易退缩。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 29,
+        "lineEnd": 29,
+        "quote": "丙火猛烈，欺霜侮雪。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-004",
+    "name": "丁日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "丁"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "丁日主",
+      "textTemplate": "日主为{dayMaster}，外柔内明，细腻而有韧性。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，外表柔和而内心明亮，心思细腻，而且有韧性。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 31,
+        "lineEnd": 31,
+        "quote": "丁火柔中，内性昭融。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-005",
+    "name": "戊日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "戊"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "戊日主",
+      "textTemplate": "日主为{dayMaster}，稳重厚实，守信而有定力。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，为人稳重踏实，讲信用，做事有定力。这样的人做事踏实可靠，往往能给人稳定的感觉。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 33,
+        "lineEnd": 33,
+        "quote": "戊土固重，既中且正。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-006",
+    "name": "己日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "己"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "己日主",
+      "textTemplate": "日主为{dayMaster}，包容谦和，善于积蓄与调和。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，为人包容、谦和，善于积累，也善于调和各方关系。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 35,
+        "lineEnd": 35,
+        "quote": "己土卑湿，中正蓄藏。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-007",
+    "name": "庚日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "庚"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "庚日主",
+      "textTemplate": "日主为{dayMaster}，刚健果断，重义气，执行力强。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，性格刚健果断，重义气，做事执行力强。这样的人做事干脆，讲原则，重承诺。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 37,
+        "lineEnd": 37,
+        "quote": "庚金带煞，刚健为最。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-008",
+    "name": "辛日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "辛"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "辛日主",
+      "textTemplate": "日主为{dayMaster}，温润清秀，注重品质与分寸。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，气质温润清秀，注重品质，做事讲究分寸。这样的人待人接物比较讲究，注重细节和品质。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 39,
+        "lineEnd": 39,
+        "quote": "辛金软弱，温润而清。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-009",
+    "name": "壬日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "壬"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "壬日主",
+      "textTemplate": "日主为{dayMaster}，胸怀开阔，思维流动，善于变通。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，胸怀开阔，思维活跃，善于随机应变。这样的人心思灵活，遇到变化也能较快调整。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 41,
+        "lineEnd": 41,
+        "quote": "壬水通河，能泄金气，刚中之德，周流不滞。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS07-010",
+    "name": "癸日主性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.stem",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "dayMaster",
+      "op": "eq",
+      "value": "癸"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "癸日主",
+      "textTemplate": "日主为{dayMaster}，沉静细腻，感知敏锐，善于润物无声。",
+      "plainTextTemplate": "你的日主（八字中代表你自己的天干）是{dayMaster}，性格沉静细腻，感受力敏锐，善于在不知不觉中影响他人。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·七、天干",
+        "lineStart": 43,
+        "lineEnd": 43,
+        "quote": "癸水至弱，达于天津。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-011",
+    "name": "五气不戾性情中和",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "BALANCED"
+        },
+        {
+          "path": "purity.level",
+          "op": "in",
+          "value": [
+            "CLEAR",
+            "HALF"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "性情中和",
+      "textTemplate": "五行不悖，性情较为中和平和。",
+      "plainTextTemplate": "命局中的五行互不冲突，性情比较中正平和。五行关系和谐，反映在性格上就是情绪稳定、待人平和。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 270,
+        "lineEnd": 270,
+        "quote": "五气不戾，性情中和"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-012",
+    "name": "浊乱偏枯",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "EXTREME"
+        },
+        {
+          "path": "purity.level",
+          "op": "eq",
+          "value": "TURBID"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "性情起伏",
+      "textTemplate": "五行偏枯或浊乱，性情起伏较大，宜修心养性。",
+      "plainTextTemplate": "五行偏于一方或杂乱不清，性情起伏比较大，宜修养心性。五行失衡或杂乱，反映在性格上就是情绪容易波动。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 270,
+        "lineEnd": 270,
+        "quote": "浊乱偏枯，性情乖逆。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-013",
+    "name": "火烈性燥",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.dominant",
+          "op": "eq",
+          "value": "FIRE"
+        },
+        {
+          "path": "elements.FIRE.share",
+          "op": "gte",
+          "value": 35
+        },
+        {
+          "any": [
+            {
+              "path": "elements.METAL.share",
+              "op": "gte",
+              "value": 15
+            },
+            {
+              "path": "elements.WATER.share",
+              "op": "gte",
+              "value": 15
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "性急易躁",
+      "textTemplate": "火势偏烈又遇金水激发，性情较急躁。",
+      "plainTextTemplate": "火的力量偏猛烈，又遇到金、水的激发，性情比较急躁。火代表热情和急切，火过旺时，性子容易急、容易上火。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 272,
+        "lineEnd": 272,
+        "quote": "火烈而性燥者，遇金水之激。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-014",
+    "name": "水奔性柔",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.dominant",
+          "op": "eq",
+          "value": "WATER"
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "gte",
+          "value": 35
+        },
+        {
+          "any": [
+            {
+              "path": "elements.METAL.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "elements.WOOD.present",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "外柔内急",
+      "textTemplate": "水势偏盛，得金木引泄，外柔而内有急劲。",
+      "plainTextTemplate": "水的力量偏盛，又得到金、木的引导和疏泄，外表柔和，内心却有一股急劲。水代表柔和，但水势过盛时内里也有冲劲，所以会显得外柔内急。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 274,
+        "lineEnd": 274,
+        "quote": "水奔而性柔者，当火土之神。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 275,
+        "lineEnd": 275,
+        "quote": "水盛而奔，其性至刚至急，惟有金以行之，木以泄之，则柔矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-015",
+    "name": "木奔南而软怯",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "SUMMER"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "温和谦让",
+      "textTemplate": "木日主生于夏令，仁性行于礼，性情温和谦让。",
+      "plainTextTemplate": "木属性的你出生在夏天，仁厚的本性表现在礼让上，性情温和、懂得谦让。木代表仁厚，夏天属火、代表礼，仁厚因此表现为温和有礼。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 276,
+        "lineEnd": 276,
+        "quote": "木奔南而软怯。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 277,
+        "lineEnd": 277,
+        "quote": "木之性见火为慈"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-XQ-016",
+    "name": "金见水以流通",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "gte",
+          "value": 20
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "方正而流通",
+      "textTemplate": "金日主见水，义性行而为智，处事有分寸且能变通。",
+      "plainTextTemplate": "金属性的你见到水，讲义气的本性转化为智慧，处事有分寸，也能灵活变通。金代表义气和原则，水代表智慧，原则性强的人因此也能懂得变通。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 278,
+        "lineEnd": 278,
+        "quote": "金见水以流通。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十四、性情",
+        "lineStart": 279,
+        "lineEnd": 279,
+        "quote": "金之性，最方正，有断制执毅，见水则义之性行而为智"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-CD-022",
+    "name": "德胜才",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.virtue",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "purity.level",
+          "op": "eq",
+          "value": "CLEAR"
+        },
+        {
+          "path": "pattern.status",
+          "op": "eq",
+          "value": "SUCCESS"
+        },
+        {
+          "path": "pattern.name",
+          "op": "in",
+          "value": [
+            "正官",
+            "印",
+            "财",
+            "食神"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "德胜才",
+      "textTemplate": "格局清和平顺，主辅得宜，为人宽厚端正。",
+      "plainTextTemplate": "格局清纯、平和顺畅，主次安排得当，为人宽厚端正。这里说的是品德胜过才干的一类人，待人宽厚，行事端正。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·八、才德",
+        "lineStart": 214,
+        "lineEnd": 214,
+        "quote": "德胜才者，局合君子之风"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·八、才德",
+        "lineStart": 215,
+        "lineEnd": 215,
+        "quote": "清和平顺，主辅得宜"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-CD-023",
+    "name": "才胜德",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.virtue",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "purity.level",
+          "op": "in",
+          "value": [
+            "HALF",
+            "TURBID"
+          ]
+        },
+        {
+          "any": [
+            {
+              "path": "groups.食伤.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "才胜德",
+      "textTemplate": "局中多能之象明显，才思敏捷、善于应变，宜守正而行。",
+      "plainTextTemplate": "命局中多才多能的迹象明显，才思敏捷、善于应变，宜守住正道行事。这里说的是才干突出的一类人，聪明能干，但行事仍宜守正。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·八、才德",
+        "lineStart": 214,
+        "lineEnd": 214,
+        "quote": "才胜德者，用显多能之象。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FY-024",
+    "name": "奋发",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.drive",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "any": [
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "MODERATE",
+                "STRONG"
+              ]
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "MODERATE",
+                "STRONG"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "usefulGod.strong",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "奋发进取",
+      "textTemplate": "身旺而财官有力，用神得力，精神奋发、积极进取。",
+      "plainTextTemplate": "自身旺盛，财星、官星有力量，用神也得力，精神振奋，积极进取。自身有力量，又有财官可以追求，所以做事有冲劲、积极向上。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·九、奋郁",
+        "lineStart": 217,
+        "lineEnd": 217,
+        "quote": "局中显奋发之机者，神舒意畅"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·九、奋郁",
+        "lineStart": 218,
+        "lineEnd": 218,
+        "quote": "若纯阳之势，身旺而财官旺者必奋"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FY-025",
+    "name": "困郁",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.drive",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "易感困郁",
+      "textTemplate": "身弱而官杀偏多，压力感较重，宜主动疏解。",
+      "plainTextTemplate": "自身偏弱而官星、七煞偏多，压力感比较重，宜主动排解。官杀代表压力和约束，自身力量不足时，面对这些压力容易感到压抑。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·九、奋郁",
+        "lineStart": 217,
+        "lineEnd": 217,
+        "quote": "象内多沉埋之气者，心郁志灰。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·九、奋郁",
+        "lineStart": 218,
+        "lineEnd": 218,
+        "quote": "纯阴之局，身弱而官杀多者多困。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-EY-026",
+    "name": "恩怨",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.relation",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.usefulCombinedAway",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "情谊易生芥蒂",
+      "textTemplate": "喜神被合或受离间，人际情谊中易生芥蒂。",
+      "plainTextTemplate": "有利的力量被合住或受到阻隔，人际交往和情谊中容易产生隔阂。遇到这种情况，与人相处时宜多一些坦诚沟通，避免误会积累。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十、恩怨",
+        "lineStart": 220,
+        "lineEnd": 220,
+        "quote": "有情却被人离间，怨起恩中死不灰。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-XQ-027",
+    "name": "藏食露伤",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "性情偏刚",
+      "textTemplate": "食神格而透伤官，性情偏刚直。",
+      "plainTextTemplate": "食神格中透出伤官，性情偏向刚直。食神代表温和，伤官代表锋芒，伤官透出后，性格会显得更直率、更有棱角。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1949,
+        "lineEnd": 1949,
+        "quote": "藏食露伤，主人性刚"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-41-XQ-028",
+    "name": "食伤为用聪明颖异",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "usefulGod.group",
+      "op": "eq",
+      "value": "食伤"
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "聪明颖异",
+      "textTemplate": "以食伤为用，多聪明颖异，富有才思。",
+      "plainTextTemplate": "以食伤为用神，大多聪明出众，富有才思。食伤代表才华和表达能力，以它为用神的人，往往头脑灵活、想法多。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2116,
+        "lineEnd": 2116,
+        "quote": "而以食伤为用者，人必聪明颖异"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-032",
+    "name": "WOOD性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.dominant",
+      "op": "eq",
+      "value": "WOOD"
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "五行性情",
+      "textTemplate": "木气为主，多仁厚慈和。",
+      "plainTextTemplate": "命局以木的气息为主，为人多半仁厚、慈爱和善。木在五行中对应仁，所以木气旺的人多表现为善良、宽厚。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 102,
+        "lineEnd": 102,
+        "quote": "且如木曰曲直，味酸，主仁。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-033",
+    "name": "FIRE性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.dominant",
+      "op": "eq",
+      "value": "FIRE"
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "五行性情",
+      "textTemplate": "火气为主，多热情重礼。",
+      "plainTextTemplate": "命局以火的气息为主，为人多半热情，重视礼节。火在五行中对应礼，所以火气旺的人多表现为热情、懂礼。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 103,
+        "lineEnd": 103,
+        "quote": "火曰炎上，味苦，主礼。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-034",
+    "name": "METAL性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.dominant",
+      "op": "eq",
+      "value": "METAL"
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "五行性情",
+      "textTemplate": "金气为主，多刚毅重义。",
+      "plainTextTemplate": "命局以金的气息为主，为人多半刚毅，重视义气。金在五行中对应义，所以金气旺的人多表现为刚强、讲义气。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 104,
+        "lineEnd": 104,
+        "quote": "金曰从革，味辛辣也，主义。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-035",
+    "name": "WATER性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.dominant",
+      "op": "eq",
+      "value": "WATER"
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "五行性情",
+      "textTemplate": "水气为主，多聪慧善谋。",
+      "plainTextTemplate": "命局以水的气息为主，为人多半聪明，善于谋划。水在五行中对应智，所以水气旺的人多表现为聪明、善于思考。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 105,
+        "lineEnd": 105,
+        "quote": "水曰润下，味咸，主智。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-036",
+    "name": "EARTH性情",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.element",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.dominant",
+      "op": "eq",
+      "value": "EARTH"
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "五行性情",
+      "textTemplate": "土气为主，多敦厚守信。",
+      "plainTextTemplate": "命局以土的气息为主，为人多半敦厚，讲信用。土在五行中对应信，所以土气旺的人多表现为厚道、守信用。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 106,
+        "lineEnd": 106,
+        "quote": "土曰稼穡勾陈，味甘，主信。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-037",
+    "name": "日干弱",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.strength",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "strength.level",
+      "op": "in",
+      "value": [
+        "WEAK",
+        "VERY_WEAK"
+      ]
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "内敛谨慎",
+      "textTemplate": "日干偏弱，性情较为内敛谨慎。",
+      "plainTextTemplate": "日干偏弱，性情比较内敛、谨慎。日干代表你自己，自身力量偏弱时，性格多表现为低调、做事小心。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 107,
+        "lineEnd": 107,
+        "quote": "且如日干弱，则退缩怕羞"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XQ-038",
+    "name": "日干强",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.strength",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "strength.level",
+      "op": "in",
+      "value": [
+        "STRONG",
+        "VERY_STRONG"
+      ]
+    },
+    "overrides": [],
+    "priority": 25,
+    "then": {
+      "title": "自信主见",
+      "textTemplate": "日干偏强，性情自信而有主见。",
+      "plainTextTemplate": "日干偏强，性情自信，有自己的主见。日干代表你自己，自身力量偏强时，性格多表现为有信心、不易随波逐流。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论性情",
+        "lineStart": 107,
+        "lineEnd": 107,
+        "quote": "日干强，则妄诞，执一自傲。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-039",
+    "name": "正官心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "正官"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "正官心性",
+      "textTemplate": "正官为主，性情端正宽和。",
+      "plainTextTemplate": "命局以正官为主，性情端正、宽和。正官代表规矩和责任，以它为主的人，多表现为守规矩、待人宽和。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1132,
+        "lineEnd": 1132,
+        "quote": "官星愷悌，贵气轩昂"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-040",
+    "name": "正印心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "正印"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "正印心性",
+      "textTemplate": "正印为主，聪慧而心地宽厚。",
+      "plainTextTemplate": "命局以正印为主，聪明，而且心地宽厚。正印代表学识和包容，以它为主的人，多表现为好学、心地善良。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1133,
+        "lineEnd": 1133,
+        "quote": "印綬主多智慧、丰身自在心慈。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-041",
+    "name": "食神心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "食神"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "食神心性",
+      "textTemplate": "食神为主，性情宽和、懂得享受生活。",
+      "plainTextTemplate": "命局以食神为主，性情宽和，懂得享受生活。食神代表温和与享受，以它为主的人，多表现为随和、热爱生活。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1134,
+        "lineEnd": 1134,
+        "quote": "食神善能饮食、体厚而喜謳歌。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-042",
+    "name": "七煞心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "七煞"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "七煞心性",
+      "textTemplate": "七煞为主，性情刚强果决，有魄力。",
+      "plainTextTemplate": "命局以七煞为主，性情刚强果断，有魄力。七煞代表威严和冲劲，以它为主的人，多表现为坚强、敢作敢为。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1135,
+        "lineEnd": 1135,
+        "quote": "偏官七杀，势压三公"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-043",
+    "name": "偏印心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "偏印"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "偏印心性",
+      "textTemplate": "偏印为主，兴趣广泛，宜专注一事。",
+      "plainTextTemplate": "命局以偏印为主，兴趣广泛，宜专注一事。偏印代表独特的想法，以它为主的人兴趣多，但容易分散精力。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1136,
+        "lineEnd": 1136,
+        "quote": "好学艺而多学少成"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-044",
+    "name": "伤官心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "eq",
+      "value": "伤官"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "伤官心性",
+      "textTemplate": "伤官为主，多才多艺，个性鲜明。",
+      "plainTextTemplate": "命局以伤官为主，多才多艺，个性鲜明。伤官代表才华和个性，以它为主的人，多表现为才艺出众、有自己的风格。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1139,
+        "lineEnd": 1139,
+        "quote": "伤官伤尽，多艺多能"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-XX-045",
+    "name": "财星心性",
+    "topics": [
+      "PERSONALITY"
+    ],
+    "category": "personality.god",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.dominant",
+      "op": "in",
+      "value": [
+        "正财",
+        "偏财"
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "财星心性",
+      "textTemplate": "财星为主，务实重义，善于经营人情。",
+      "plainTextTemplate": "命局以财星为主，务实、重义气，善于经营人际关系。财星代表务实和人际往来，以它为主的人，多表现为踏实、善于与人相处。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "性情"
+      ],
+      "section": "personality"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1138,
+        "lineEnd": 1138,
+        "quote": "偏正财露，轻财好义"
+      }
+    ],
+    "status": "reviewed"
+  }
+]

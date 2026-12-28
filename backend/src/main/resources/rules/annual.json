@@ -1,0 +1,2919 @@
+[
+  {
+    "id": "ZPZQ-25-LN-XI-001",
+    "name": "行运助喜用为美运，流年亦同",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.supportsUseful",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "year.supportsUseful",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "运岁助喜用",
+      "textTemplate": "大运与流年都扶助命中喜用，此年较为顺遂。",
+      "plainTextTemplate": "大运和流年都在扶助你命中有利的力量，这一年比较顺遂。大运管十年，流年管一年，两者同时有利时，这一年做事比较顺利。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 3,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1536,
+        "lineEnd": 1536,
+        "quote": "何为喜？命中所喜之神，我得而助之者是也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1534,
+        "lineEnd": 1534,
+        "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-LN-JI-002",
+    "name": "行运逆喜用为忌",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "luck.harmsUseful",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "year.harmsUseful",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运岁伤喜用",
+      "textTemplate": "大运或流年克伤命中用神或喜神，此年需多留意。",
+      "plainTextTemplate": "大运或流年克伤了你命中的用神或有利的力量，这一年需要多留意。用神和喜神是命中最需要的力量，它们受到克伤时，这一年容易遇到阻碍。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "何谓忌？命中所忌，我逆而施之者是也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1550,
+        "lineEnd": 1550,
+        "quote": "行运助我喜用为吉运，逆我喜用为劣运。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-LN-CHONG-003",
+    "name": "运虽为喜而流年并冲，亦不为吉",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.supportsUseful",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "path": "year.clashesLuck",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "year.clashesUsefulPosition",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-25-LN-XI-001"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "喜运逢流年冲",
+      "textTemplate": "大运虽为喜，但流年并冲，此年不为吉，宜稳守。",
+      "plainTextTemplate": "大运虽然对你有利，但流年与它相冲，这一年不算吉利，宜稳妥守成。流年的冲撞会打乱大运原本的好处，所以这一年不宜冒进。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1566,
+        "lineEnd": 1566,
+        "quote": "冲克须看喜忌，运喜而冲忌则轻，运忌而冲喜则重。更须推看流年，或运虽为喜而流年并冲，亦不为吉。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-ZHONG-004",
+    "name": "岁运：大运重地支，太岁重天干",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.zhiRole",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "year.ganRole",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-25-LN-JI-002"
+    ],
+    "priority": 40,
+    "then": {
+      "title": "运忌岁喜",
+      "textTemplate": "大运重地支，其支为忌；太岁重天干，其干为喜。运岁互见，吉凶相杂，宜分别看待。",
+      "plainTextTemplate": "大运的影响主要看它的地支，而这个地支是不利的；流年的影响主要看它的天干，而这个天干是有利的。大运和流年一好一坏，吉凶混在一起，宜分开看待。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 327,
+        "lineEnd": 327,
+        "quote": "大运譬所到之地，故重地支，未尝无天干。太岁譬所遇之人，故重天干，未偿无地支。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 326,
+        "lineEnd": 326,
+        "quote": "休囚系乎运，尤系乎岁，战冲视孰降，和好视孰切。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-CHONG-005",
+    "name": "岁运相冲，看喜忌与胜负",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "year.luckRelation",
+      "op": "eq",
+      "value": "CHONG"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "岁运相冲",
+      "textTemplate": "流年与大运相冲，须看所冲之神为喜为忌、孰强孰弱，变动较大。",
+      "plainTextTemplate": "流年和大运相冲，要看被冲的力量是有利还是不利、哪一方更强，这一年的变动比较大。相冲代表对立和变动，结果好坏要结合这两点来判断。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 326,
+        "lineEnd": 326,
+        "quote": "战冲视孰降，和好视孰切。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3271,
+        "lineEnd": 3271,
+        "quote": "任氏曰：冲者破也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-CHONGJI-006",
+    "name": "岁运相冲而喜神得胜",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "CHONG"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [
+      "DTS-SY-CHONG-005",
+      "ZPZQ-25-LN-CHONG-003"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "冲而得胜",
+      "textTemplate": "岁运相冲，所喜之神得助而胜，反主吉利。",
+      "plainTextTemplate": "流年和大运相冲，但你所喜欢的力量得到帮助并占了上风，反而主吉利。可见相冲不一定是坏事，冲突之后有利的一方获胜，结果反而向好。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 331,
+        "lineEnd": 331,
+        "quote": "日主喜子，而午之党少，干头助子者必吉"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-ZHAN-007",
+    "name": "岁运相战",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "year.luckRelation",
+      "op": "eq",
+      "value": "ZHAN"
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "岁运相战",
+      "textTemplate": "流年与大运天干相克为战，须看喜神能否得胜。",
+      "plainTextTemplate": "流年和大运的天干互相克制，称为“战”，要看你所喜欢的力量能否占上风。天干相克就像两方交锋，有利的一方获胜则吉，不利的一方获胜则需留意。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 329,
+        "lineEnd": 329,
+        "quote": "如丙运庚年，谓之运伐岁。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3260,
+        "lineEnd": 3260,
+        "quote": "任氏曰：战者克也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-ZHANX-008",
+    "name": "岁运相战喜神受损",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "ZHAN"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [
+      "DTS-SY-ZHAN-007"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "战而伤喜",
+      "textTemplate": "岁运相战，所喜之神受克而无制化，此年宜谨慎。",
+      "plainTextTemplate": "流年和大运相克交战，你所喜欢的力量受到克制，又没有化解，这一年宜谨慎。有利的力量在交锋中落了下风又无人相救，这一年容易遇到不顺。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3260,
+        "lineEnd": 3260,
+        "quote": "如丙坐午寅，局中又无水土制化，必凶。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-HE-009",
+    "name": "岁运相和为喜",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "HE"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "岁运相和",
+      "textTemplate": "流年与大运相合，所合之神为喜，此年较为和顺。",
+      "plainTextTemplate": "流年和大运相合，而且所合的力量是你喜欢的，这一年比较和顺。相合代表结合与协作，合到有利的力量时，这一年人际和事务比较顺畅。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 333,
+        "lineEnd": 333,
+        "quote": "日主喜金则喜，日主喜木则不吉"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3274,
+        "lineEnd": 3274,
+        "quote": "任氏曰：和者合也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-HEJ-010",
+    "name": "岁运相和为忌",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "HE"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "合而羁绊",
+      "textTemplate": "流年与大运相合而合去喜神或合起忌神，反为羁绊。",
+      "plainTextTemplate": "流年和大运相合，但合住了有利的力量，或者合出了不利的力量，反而成了牵绊。可见相合不一定是好事，要看合住或合出的是什么力量。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 333,
+        "lineEnd": 333,
+        "quote": "日主喜木则不吉"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3274,
+        "lineEnd": 3274,
+        "quote": "合而不会，反为羁绊"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-HAO-011",
+    "name": "岁运相好",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "HAO"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "岁运相好",
+      "textTemplate": "流年与大运同类相助，且为所喜，此年助力较足。",
+      "plainTextTemplate": "流年和大运属于同类、互相帮助，而且帮助的是你喜欢的力量，这一年得到的助力比较足。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 335,
+        "lineEnd": 335,
+        "quote": "如庚运辛年，辛运庚年，申支酉年，酉支申年，则好。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3277,
+        "lineEnd": 3277,
+        "quote": "任氏曰：好者，类相同也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-SY-HAOJ-012",
+    "name": "岁运相好而为忌",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.luckRelation",
+          "op": "eq",
+          "value": "HAO"
+        },
+        {
+          "path": "year.luckOutcome",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "同类助忌",
+      "textTemplate": "流年与大运同类相助，但所助为忌神，此年阻力偏大。",
+      "plainTextTemplate": "流年和大运属于同类、互相帮助，但帮助的是不利的力量，这一年阻力偏大。同类相助会增强力量，增强的若是不利的力量，阻力就会变大。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 335,
+        "lineEnd": 335,
+        "quote": "凡此皆宜类推。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 327,
+        "lineEnd": 327,
+        "quote": "看喜行行何运，忌行何运。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-SIXI-013",
+    "name": "似喜而实忌",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.falseGood",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [
+      "ZPZQ-25-LN-XI-001"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "似喜实忌",
+      "textTemplate": "此运表面为喜，但与原局相合或混杂，实际为忌。",
+      "plainTextTemplate": "这一步运表面上看是好的，但它与原命局相合或混杂，实际上是不利的。也就是说，不能只看运势表面的好坏，还要结合原命局的配合来判断。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1551,
+        "lineEnd": 1551,
+        "quote": "其有似喜而实忌者，何也？如官逢印运，而本命有合，印逢官运，而本命用煞之类是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-SIJI-014",
+    "name": "似忌而实喜",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.falseBad",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [
+      "ZPZQ-25-LN-JI-002"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "逢凶化吉",
+      "textTemplate": "此运表面为忌，但原局有解神回护，逢凶化吉。",
+      "plainTextTemplate": "这一步运表面上看是不利的，但原命局中有能化解的力量来保护，可以逢凶化吉。也就是说，看似不利的运势因为有化解的力量，实际结果未必差。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1553,
+        "lineEnd": 1553,
+        "quote": "有似忌而实喜者，何也？如官逢伤运，而命透印，财行煞运，而命透食之类是也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1554,
+        "lineEnd": 1554,
+        "quote": "虽非佳运，而有解神，所谓逢凶化吉是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-CHONGYUE-015",
+    "name": "冲提纲月令为重",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.clashesMonth",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "pillars.monthZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运冲提纲",
+      "textTemplate": "大运冲月令提纲，且月令为喜用，变动较重。",
+      "plainTextTemplate": "大运冲到了出生月份的地支，而这个月令是有利的力量，变动比较重。月令是命局的核心位置，有利的月令被冲，影响比冲其他位置更大。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1563,
+        "lineEnd": 1563,
+        "quote": "冲年月则急，冲日时则缓也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1564,
+        "lineEnd": 1564,
+        "quote": "冲提纲月令为重，余支为轻；冲喜用所在地为重"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-25-CHONGJI-016",
+    "name": "运忌又冲喜",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "luck.harmsUseful",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "luck.clashesUseful",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "忌运冲喜",
+      "textTemplate": "大运既为忌又冲喜用，阻力较重，宜守不宜进。",
+      "plainTextTemplate": "大运本身不利，又冲到了有利的力量，阻力比较重，宜守不宜进。两种不利叠加在一起，这段时间保守行事更为稳妥。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1565,
+        "lineEnd": 1565,
+        "quote": "运本美而逢冲则轻，运既忌面又冲则重也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1566,
+        "lineEnd": 1566,
+        "quote": "运忌而冲喜则重。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-26-CHENGGE-017",
+    "name": "行运成格",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.completesPattern",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "行运成格",
+      "textTemplate": "原局用神成而未全，此运补其不足，格局得以完成。",
+      "plainTextTemplate": "原命局的用神已经成立但还不够完整，这一步运补上了它的不足，格局因此得以完成。就像拼图补上了最后一块，原本不够完整的格局变得完整。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十六、论行运成格变格",
+        "lineStart": 1581,
+        "lineEnd": 1581,
+        "quote": "何为成格？本命用神，成而未全，从而就之者是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-26-BIANGE-018",
+    "name": "行运变格",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.changesPattern",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "行运变格",
+      "textTemplate": "此运引出原局所藏忌神或会局变格，格局发生变化，宜谨慎应对。",
+      "plainTextTemplate": "这一步运引出了原命局中隐藏的不利力量，或者会合成局改变了格局，格局发生变化，宜谨慎应对。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十六、论行运成格变格",
+        "lineStart": 1573,
+        "lineEnd": 1573,
+        "quote": "命之格局，成于八字，然配之以运，亦有成格变格之要权。其成格变格，较之喜忌祸福尤重。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-28-TOUQING-019",
+    "name": "支中喜神逢运透清",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.revealedRole",
+      "op": "eq",
+      "value": "GOOD"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "喜神透清",
+      "textTemplate": "原局支中所藏喜神逢运透清，其用显现。",
+      "plainTextTemplate": "原命局地支中藏着的有利力量，遇到这一步运透出到天干，它的作用显现出来。藏着的力量平时不易显现，透出到天干后就会表现出来。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1607,
+        "lineEnd": 1607,
+        "quote": "而运逢透清，则静而待用者，正得其用，而喜忌之验，于此乃见。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-28-TOUQINGJ-020",
+    "name": "支中忌神逢运透清",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.revealedRole",
+      "op": "eq",
+      "value": "BAD"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "忌神透清",
+      "textTemplate": "原局支中所藏忌神逢运透清，隐患显现。",
+      "plainTextTemplate": "原命局地支中藏着的不利力量，遇到这一步运透出到天干，潜在的隐患显现出来。藏着的不利力量平时不易察觉，透出到天干后问题就容易暴露。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1607,
+        "lineEnd": 1607,
+        "quote": "而运逢透清，则静而待用者，正得其用，而喜忌之验，于此乃见。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十八、论支中喜忌逢运透清",
+        "lineStart": 1618,
+        "lineEnd": 1618,
+        "quote": "总之，喜忌清则吉凶之验显"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-27-GANZHI-021",
+    "name": "运干混煞重官",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "luck.ganTenGod",
+          "op": "in",
+          "value": [
+            "七煞",
+            "正官"
+          ]
+        },
+        {
+          "path": "tenGods.正官.transparent",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "运干混官",
+      "textTemplate": "正官已透，大运天干再见官煞，为混煞或重官，嫌其夹杂。",
+      "plainTextTemplate": "正官已经透出，大运的天干又出现官星或七煞，形成混杂或重复，嫌它夹杂不清。官星重复或与七煞混杂，会让原本清晰的官星变得不够纯净。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1596,
+        "lineEnd": 1596,
+        "quote": "甲用酉官而透辛，行运见庚为混，见申不见混；见辛为重，见酉不为重也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-04-YUNHE-022",
+    "name": "运合去喜用",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.combinesAwayUseful",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运合喜用",
+      "textTemplate": "大运天干合去原局喜用，护卫之力减弱。",
+      "plainTextTemplate": "大运的天干合住了原命局中有利的力量，保护的力量因此减弱。有利的力量被合住，就像被拴住一样，难以充分发挥作用。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 310,
+        "lineEnd": 310,
+        "quote": "而行运见戊，合去癸水，则丁火得伤其官星矣。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1560,
+        "lineEnd": 1560,
+        "quote": "合煞为喜，合官为忌。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-04-YUNHEJ-023",
+    "name": "运合去忌神",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.combinesAwayHarmful",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运合忌神",
+      "textTemplate": "大运天干合去原局忌神，用神得以舒展。",
+      "plainTextTemplate": "大运的天干合住了原命局中不利的力量，用神因此得以舒展发挥作用。不利的力量被合住，就像被拴住一样，不再妨碍用神发挥作用。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 310,
+        "lineEnd": 310,
+        "quote": "行运见壬，合去丁伤而官星得用矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-32-YUN-024",
+    "name": "正官格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "正官格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合正官这一类格局所喜欢的方向，运势比较顺。大运每十年一换，这一步大运与你的格局相合，适合把握机会。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十二、论正官取运",
+        "lineStart": 1727,
+        "lineEnd": 1727,
+        "quote": "如正官取运，即以正官所统之格分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-32-YUNJI-024",
+    "name": "正官格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "正官格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了正官这一类格局所忌讳的方向，宜稳妥守成。大运每十年一换，这一步大运与你的格局相冲突，不宜冒进。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十二、论正官取运",
+        "lineStart": 1727,
+        "lineEnd": 1727,
+        "quote": "如正官取运，即以正官所统之格分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-34-YUN-025",
+    "name": "财格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "财格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合财星这一类格局所喜欢的方向，这段时间运势比较顺。大运每十年一换，这一步大运对财格是助力，适合稳步推进计划。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十四、论财取运",
+        "lineStart": 1789,
+        "lineEnd": 1789,
+        "quote": "财格取运，即以财格所就之局，分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-34-YUNJI-025",
+    "name": "财格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "财格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了财星这一类格局所忌讳的方向，这段时间宜稳妥守成。大运每十年一换，这一步大运对财格不利，财务和事务上宜谨慎。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十四、论财取运",
+        "lineStart": 1789,
+        "lineEnd": 1789,
+        "quote": "财格取运，即以财格所就之局，分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-36-YUN-026",
+    "name": "印格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "印格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合印星这一类格局所喜欢的方向，这段时期的发展比较顺利。大运每十年一换，这一步大运有助于印格发挥优势。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十六、论印绶取运",
+        "lineStart": 1876,
+        "lineEnd": 1876,
+        "quote": "印格取运，即以印格所成之局，分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-36-YUNJI-026",
+    "name": "印格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "印格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了印星这一类格局所忌讳的方向，这段时期宜稳妥守成。大运每十年一换，这一步大运对印格不利，做事宜多留余地。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十六、论印绶取运",
+        "lineStart": 1876,
+        "lineEnd": 1876,
+        "quote": "印格取运，即以印格所成之局，分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-38-YUN-027",
+    "name": "食神格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "食神格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合食神这一类格局所喜欢的方向，这段运里做事比较顺。大运每十年一换，这一步大运有助于食神格施展才华。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十八、论食神取运",
+        "lineStart": 1966,
+        "lineEnd": 1966,
+        "quote": "食神取运，即以食神所成之局，分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-38-YUNJI-027",
+    "name": "食神格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "食神格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了食神这一类格局所忌讳的方向，这段运里宜稳妥守成。大运每十年一换，这一步大运对食神格不利，宜放慢节奏。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十八、论食神取运",
+        "lineStart": 1966,
+        "lineEnd": 1966,
+        "quote": "食神取运，即以食神所成之局，分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-40-YUN-028",
+    "name": "七煞格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "七煞格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合七煞这一类格局所喜欢的方向，这段大运对你比较有利。大运每十年一换，这一步大运有助于七煞格把压力化为动力。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十、论偏官取运",
+        "lineStart": 2065,
+        "lineEnd": 2065,
+        "quote": "偏官取运，即以偏官所成之局分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-40-YUNJI-028",
+    "name": "七煞格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "七煞格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了七煞这一类格局所忌讳的方向，这段大运宜稳妥守成。大运每十年一换，这一步大运对七煞格不利，宜避免硬碰硬。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十、论偏官取运",
+        "lineStart": 2065,
+        "lineEnd": 2065,
+        "quote": "偏官取运，即以偏官所成之局分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-42-YUN-029",
+    "name": "伤官格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "伤官格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合伤官这一类格局所喜欢的方向，这段时间整体运势比较顺。大运每十年一换，这一步大运有助于伤官格发挥才智。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十二、论伤官取运",
+        "lineStart": 2138,
+        "lineEnd": 2138,
+        "quote": "伤官取运，即以伤官所成之局，分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-42-YUNJI-029",
+    "name": "伤官格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "伤官格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了伤官这一类格局所忌讳的方向，这段时间宜稳妥守成。大运每十年一换，这一步大运对伤官格不利，言行上宜多注意分寸。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十二、论伤官取运",
+        "lineStart": 2138,
+        "lineEnd": 2138,
+        "quote": "伤官取运，即以伤官所成之局，分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-44-YUN-030",
+    "name": "阳刃格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "阳刃格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合阳刃这一类格局所喜欢的方向，这段运势比较顺畅。大运每十年一换，这一步大运有助于阳刃格把刚强的力量用在正处。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十四、论阳刃取运",
+        "lineStart": 2210,
+        "lineEnd": 2210,
+        "quote": "阳刃用官，则运喜助官"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-44-YUNJI-030",
+    "name": "阳刃格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "阳刃格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了阳刃这一类格局所忌讳的方向，这段运势宜稳妥守成。大运每十年一换，这一步大运对阳刃格不利，宜控制冲动。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十四、论阳刃取运",
+        "lineStart": 2210,
+        "lineEnd": 2210,
+        "quote": "阳刃用官，则运喜助官"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-46-YUN-031",
+    "name": "建禄月劫格取运：喜运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "建禄月劫格喜运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}合于本格所喜，运势较顺。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}符合建禄、月劫这一类格局所喜欢的方向，这段时期运势比较顺。大运每十年一换，这一步大运有助于这类格局发挥自身的力量。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十六、论建禄月劫取运",
+        "lineStart": 2265,
+        "lineEnd": 2265,
+        "quote": "禄劫取运，即以禄劫所成之局，分而配之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-46-YUNJI-031",
+    "name": "建禄月劫格取运：忌运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 58,
+    "then": {
+      "title": "建禄月劫格忌运",
+      "textTemplate": "本局为{pattern.subtype}，当前大运{luck.ganZhi}犯本格所忌，宜稳守。",
+      "plainTextTemplate": "你的命局属于{pattern.subtype}，当前的大运{luck.ganZhi}触犯了建禄、月劫这一类格局所忌讳的方向，这段时期宜稳妥守成。大运每十年一换，这一步大运对这类格局不利，宜守住现有成果。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "取运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十六、论建禄月劫取运",
+        "lineStart": 2265,
+        "lineEnd": 2265,
+        "quote": "禄劫取运，即以禄劫所成之局，分而配之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十五、论行运",
+        "lineStart": 1543,
+        "lineEnd": 1543,
+        "quote": "如此之类，皆败运也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-48-WAI-032",
+    "name": "外格取运：顺势",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "外格"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "外格顺势",
+      "textTemplate": "本局为{pattern.outerName}，当前大运顺其旺势，较为有利。",
+      "plainTextTemplate": "你的命局属于特殊格局{pattern.outerName}，当前的大运顺着它旺盛的气势，比较有利。特殊格局讲究顺势，大运方向一致时，发展比较顺利。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "score": 2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十八、附论杂格取运",
+        "lineStart": 2368,
+        "lineEnd": 2368,
+        "quote": "命理不外乎五行，气势虽为偏旺，而偏旺之中，仍有正理"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2345,
+        "lineEnd": 2345,
+        "quote": "运亦喜印绶比劫之乡，财食亦吉，官煞则忌矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-48-WAIJI-033",
+    "name": "外格取运：逆势",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "外格"
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "BAD"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "外格逆势",
+      "textTemplate": "本局为{pattern.outerName}，当前大运逆其旺势，宜谨慎。",
+      "plainTextTemplate": "你的命局属于特殊格局{pattern.outerName}，当前的大运逆着它旺盛的气势，宜谨慎。特殊格局讲究顺势，大运方向相反时，容易遇到阻力。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十八、附论杂格取运",
+        "lineStart": 2370,
+        "lineEnd": 2370,
+        "quote": "官煞运最忌，财运亦不宜。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "运喜财官，不宜身旺，食伤则尤忌矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ14-JIACONGYUN-034",
+    "name": "假从假化得运",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.outer",
+          "op": "in",
+          "value": [
+            "假从",
+            "假化"
+          ]
+        },
+        {
+          "path": "luck.patternFit",
+          "op": "eq",
+          "value": "GOOD"
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-48-WAI-032"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "假从假化得运",
+      "textTemplate": "假从或假化之局，得运扶起所从所化之神，亦可发身。",
+      "plainTextTemplate": "不完全顺从或不完全化气的命局，如果遇到大运把所顺从或所化出的力量扶起来，也可以有所发展。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十四、假从",
+        "lineStart": 236,
+        "lineEnd": 236,
+        "quote": "至于岁运财官得地，虽是假从，亦可取富贵"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十五、假化",
+        "lineStart": 239,
+        "lineEnd": 239,
+        "quote": "至于岁运扶起合神，制伏忌神，虽为假化，亦可取富贵"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十四、假从",
+        "lineStart": 2300,
+        "lineEnd": 2300,
+        "quote": "然假从之象，只要行运安顿，假行真运，亦可取富贵。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-08-TONGGUANYUN-035",
+    "name": "岁运通关",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.bridges",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运来通关",
+      "textTemplate": "原局两神对峙，此运带来通关之神，气势得以流通。",
+      "plainTextTemplate": "原命局中有两种力量互相冲突对峙，这一步运带来了能在中间衔接的力量，气势因此得以流通。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 948,
+        "lineEnd": 948,
+        "quote": "通关之法，极为重要，如原局无通关之神，亦必运程弥其缺憾，方有发展。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十、通关",
+        "lineStart": 131,
+        "lineEnd": 131,
+        "quote": "岁运相逢，乃为通关也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十、通关",
+        "lineStart": 894,
+        "lineEnd": 894,
+        "quote": "倘原局无印，必须岁运逢印，向而通之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-08-TIAOHOUYUN-036",
+    "name": "岁运调候",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.adjustsClimate",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "运来调候",
+      "textTemplate": "原局气候偏颇，此运带来调候之神，寒暖燥湿得以调和。",
+      "plainTextTemplate": "原命局的气候有偏颇，这一步运带来了能调节气候的力量，寒暖燥湿因此得到调和。就像过冷时送来温暖、过燥时送来湿润，这一步运弥补了命局气候上的不足。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 897,
+        "lineEnd": 897,
+        "quote": "病药为用，如原局无去病之神，必须运程弥欺缺，方得发展，调候亦然。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十九、寒暖",
+        "lineStart": 158,
+        "lineEnd": 158,
+        "quote": "得气之寒，遇暖而发；得气之暖，逢寒而成。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-SY-TKDC-039",
+    "name": "天克地冲",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "year.tianKeDiChong",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 75,
+    "then": {
+      "title": "天克地冲",
+      "textTemplate": "流年与大运或日柱天克地冲，变动剧烈，宜谨慎行事。",
+      "plainTextTemplate": "流年与大运或日柱之间，天干相克、地支相冲同时发生，变动剧烈，宜谨慎行事。上下同时受到冲克，是变动较大的组合，做事宜多加小心。",
+      "polarity": "NEGATIVE",
+      "level": "CAUTION",
+      "score": -2,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3241,
+        "lineEnd": 3241,
+        "quote": "最凶者天克地冲，岁运冲克"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-SY-TKDCW-040",
+    "name": "日主旺相逢天克地冲",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.tianKeDiChong",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "DTSCW-SY-TKDC-039"
+    ],
+    "priority": 80,
+    "then": {
+      "title": "旺相逢冲",
+      "textTemplate": "流年天克地冲，但日主旺相，虽有波动尚可承受。",
+      "plainTextTemplate": "流年出现天干相克、地支相冲，但你自身处于旺盛状态，虽然有波动，还能承受得住。自身旺盛时底子较好，面对冲撞带来的变化，承受能力相对较强。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3241,
+        "lineEnd": 3241,
+        "quote": "日主旺相虽凶无碍"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-SY-GAITOU-041",
+    "name": "大运盖头",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.stemBranch",
+      "op": "eq",
+      "value": "GAITOU"
+    },
+    "overrides": [
+      "ZPZQ-25-LN-XI-001"
+    ],
+    "priority": 62,
+    "then": {
+      "title": "大运盖头",
+      "textTemplate": "大运地支为喜而天干克之，为盖头，吉力减半。",
+      "plainTextTemplate": "大运的地支是有利的，但天干克制了这个地支，就像被盖住了头，好处会减半。大运由天干和地支组成，下面的好处被上面的天干克制，效果就会打折扣。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "score": 0,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3238,
+        "lineEnd": 3238,
+        "quote": "何谓盖头？如喜木运而遇庚寅辛卯"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3239,
+        "lineEnd": 3239,
+        "quote": "寅卯本为吉运，因盖头有庚辛之克，虽有十分之吉，亦减其半。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-SY-JIEJIAO-042",
+    "name": "大运截脚",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.stemBranch",
+      "op": "eq",
+      "value": "JIEJIAO"
+    },
+    "overrides": [
+      "ZPZQ-25-LN-XI-001"
+    ],
+    "priority": 62,
+    "then": {
+      "title": "大运截脚",
+      "textTemplate": "大运天干为喜而地支不载，为截脚，喜神难以发挥。",
+      "plainTextTemplate": "大运的天干是有利的，但地支不能承载它，就像脚被截断，有利的力量难以发挥。天干的好处需要地支作为根基来支撑，地支不配合时，好处难以落实。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3238,
+        "lineEnd": 3238,
+        "quote": "何谓截脚？如喜木运而遇甲申、乙酉、乙丑、乙巳"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3240,
+        "lineEnd": 3240,
+        "quote": "故运逢吉不见其吉，运逢凶不见其凶者，缘盖头截脚之故也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-TS-FAN-043",
+    "name": "日犯岁君",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.dayOffendsYear",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "year.rescued",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "日犯岁君",
+      "textTemplate": "日干克流年天干而日主偏弱，又无解救，此年宜防是非破耗。",
+      "plainTextTemplate": "你的日干克制流年的天干，而自身偏弱，又没有化解的力量，这一年宜防是非和破财损耗。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论太岁吉凶",
+        "lineStart": 62,
+        "lineEnd": 62,
+        "quote": "太岁乃年中天子，故不可犯，犯之则凶。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3241,
+        "lineEnd": 3241,
+        "quote": "日犯岁君，日主旺相无咎，日主休囚必凶"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-TS-JIU-044",
+    "name": "犯岁君有救",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.dayOffendsYear",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "year.rescued",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "犯岁有救",
+      "textTemplate": "日干虽克流年天干，但局中有解救之神，反可招财。",
+      "plainTextTemplate": "你的日干虽然克制流年的天干，但命局中有化解的力量，反而可以招来财运。化解的力量能把冲突转为有利，所以这一年反而有得财的机会。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论太岁吉凶",
+        "lineStart": 62,
+        "lineEnd": 62,
+        "quote": "五行有救，其年反必招财。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论太岁吉凶",
+        "lineStart": 64,
+        "lineEnd": 64,
+        "quote": "大抵太岁不可伤之，相生者吉；乃五行有救，其年反必为财。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-ZTS-045",
+    "name": "征太岁",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.zhengTaiSui",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "year.rescued",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "征太岁",
+      "textTemplate": "日柱或大运与流年冲克，为征太岁，此年宜防冲突变动。",
+      "plainTextTemplate": "日柱或大运与流年发生冲克，称为“征太岁”，这一年宜防冲突和变动。太岁指的就是流年，与流年冲克意味着这一年容易有对立和变化。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论征太岁",
+        "lineStart": 70,
+        "lineEnd": 70,
+        "quote": "日干支冲剋太岁曰征，运支干伤冲太岁亦曰征，太岁干支冲日干支者亦曰征；但看八字有无救助。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-DY-SHENG-047",
+    "name": "岁运相生",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "year.generatesLuck",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "luck.supportsUseful",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "岁运相生",
+      "textTemplate": "流年与大运相生，且大运为喜，此年较为顺遂。",
+      "plainTextTemplate": "流年和大运相互生助，而且大运是有利的，这一年比较顺遂。相生代表互相帮助，流年与有利的大运相生，这一年得到的助力较多。",
+      "polarity": "POSITIVE",
+      "level": "FAIR",
+      "score": 1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论大运",
+        "lineStart": 85,
+        "lineEnd": 85,
+        "quote": "岁运相生者吉"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-DY-JIEMU-048",
+    "name": "交运接木",
+    "topics": [
+      "YEAR",
+      "DECADE"
+    ],
+    "category": "luck.year",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "luck.transition",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "交运接木",
+      "textTemplate": "此年处于大运交接之际，且为转角接木，变动较多，宜平稳过渡。",
+      "plainTextTemplate": "这一年正处于大运交接的时候，而且是转折衔接的阶段，变动比较多，宜平稳过渡。大运交替时，前后两步运的影响交织，容易出现变化，宜稳中求进。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论大运",
+        "lineStart": 77,
+        "lineEnd": 77,
+        "quote": "丑运交寅，辰交巳，未交申，戌交亥，此乃转角接木。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论大运",
+        "lineStart": 75,
+        "lineEnd": 75,
+        "quote": "子平之法，大运看支，岁君看干，交运同接木。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-DY-FUYIN-049",
+    "name": "伏吟返吟",
+    "topics": [
+      "YEAR"
+    ],
+    "category": "luck.year",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "year.fuYin",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "year.fanYin",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "伏吟返吟",
+      "textTemplate": "流年与原局或大运出现伏吟或返吟，事情易反复或反复变动。",
+      "plainTextTemplate": "流年与原命局或大运出现相同的干支（伏吟），或天克地冲的干支（返吟），事情容易反复，或者反复变动。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "score": -1,
+      "tags": [
+        "流年"
+      ],
+      "section": "year"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论大运",
+        "lineStart": 82,
+        "lineEnd": 82,
+        "quote": "伏吟返吟"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文仅列“伏吟返吟”之名，判定口径采用通行子平定义，见 feature-engine-v2-spec。"
+  }
+]

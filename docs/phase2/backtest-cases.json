@@ -1,0 +1,2086 @@
+{
+  "version": "2.0.0",
+  "description": "回测命例。expected.features 为期望特征值，expected.rules 为期望命中的规则 id。带 luck 的命例在该大运下评估。",
+  "cases": [
+    {
+      "id": "BT-001",
+      "title": "薛相公命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "甲申",
+        "month": "壬申",
+        "day": "乙巳",
+        "hour": "戊寅"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1715,
+        "lineEnd": 1715,
+        "quote": "壬印戊财，以乙隔之，水与土不相碍，故为大贵。"
+      },
+      "conclusion": "壬印戊财，以乙隔之，水与土不相碍，故为大贵。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "乙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "申"
+          },
+          {
+            "path": "pattern.name",
+            "value": "正官"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "官财印并用"
+          },
+          {
+            "path": "layout.caiYinSeparated",
+            "value": true
+          }
+        ],
+        "rules": [
+          "ZPZQ-31-GUAN-007"
+        ]
+      }
+    },
+    {
+      "id": "BT-002",
+      "title": "宣参国命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "己卯",
+        "month": "辛未",
+        "day": "壬寅",
+        "hour": "辛亥"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1719,
+        "lineEnd": 1719,
+        "quote": "未中己官透干用清，支会水局，两辛解之，是遇伤而佩印也。"
+      },
+      "conclusion": "未中己官透干用清，支会水局，两辛解之，是遇伤而佩印也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "未"
+          },
+          {
+            "path": "pattern.name",
+            "value": "正官"
+          },
+          {
+            "path": "pattern.isZaQi",
+            "value": true
+          },
+          {
+            "path": "groups.印.active",
+            "value": true
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-003",
+      "title": "李参政命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚寅",
+        "month": "乙酉",
+        "day": "甲子",
+        "hour": "戊辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1719,
+        "lineEnd": 1719,
+        "quote": "甲用酉官，庚金混杂，乙以合之，合煞留官，是杂煞而取清也。"
+      },
+      "conclusion": "甲用酉官，庚金混杂，乙以合之，合煞留官，是杂煞而取清也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "正官"
+          },
+          {
+            "path": "tenGods.七煞.combinedAway",
+            "value": true
+          }
+        ],
+        "rules": [
+          "ZPZQ-09-ZG-HESHA-009"
+        ]
+      }
+    },
+    {
+      "id": "BT-004",
+      "title": "葛参政命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "壬申",
+        "month": "壬子",
+        "day": "戊午",
+        "hour": "乙卯"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1768,
+        "lineEnd": 1768,
+        "quote": "岂非财露？唯其生官，所以不忌也。"
+      },
+      "conclusion": "岂非财露？唯其生官，所以不忌也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "戊"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财旺生官"
+          },
+          {
+            "path": "groups.财.stemCount",
+            "value": 2
+          }
+        ],
+        "rules": [
+          "ZPZQ-33-CAI-007"
+        ]
+      }
+    },
+    {
+      "id": "BT-005",
+      "title": "杨侍郎命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "壬寅",
+        "month": "壬寅",
+        "day": "庚辰",
+        "hour": "辛巳"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1772,
+        "lineEnd": 1772,
+        "quote": "有财用食生者，身强而不露官，略带一位比劫，益觉有情"
+      },
+      "conclusion": "有财用食生者，身强而不露官，略带一位比劫，益觉有情",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "寅"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财用食生"
+          },
+          {
+            "path": "tenGods.正官.active",
+            "value": false
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-006",
+      "title": "曾参政命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "乙未",
+        "month": "甲申",
+        "day": "丙申",
+        "hour": "庚寅"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1774,
+        "lineEnd": 1774,
+        "quote": "有财格佩印者，盖孤财不贵，佩印帮身，即印取贵。"
+      },
+      "conclusion": "有财格佩印者，盖孤财不贵，佩印帮身，即印取贵。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "申"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财格佩印"
+          },
+          {
+            "path": "layout.caiYinSeparated",
+            "value": true
+          }
+        ],
+        "rules": [
+          "ZPZQ-33-CAI-011"
+        ]
+      }
+    },
+    {
+      "id": "BT-007",
+      "title": "财印相碍例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "乙未",
+        "month": "己卯",
+        "day": "庚寅",
+        "hour": "辛巳"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1774,
+        "lineEnd": 1774,
+        "quote": "乙与己两不相能，即有好处，小富而已。"
+      },
+      "conclusion": "乙与己两不相能，即有好处，小富而已。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "layout.caiYinSeparated",
+            "value": false
+          }
+        ],
+        "rules": [
+          "ZPZQ-33-CAI-012"
+        ]
+      }
+    },
+    {
+      "id": "BT-008",
+      "title": "汪学士命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "甲子",
+        "month": "辛未",
+        "day": "辛酉",
+        "hour": "壬辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1778,
+        "lineEnd": 1778,
+        "quote": "甲透未库，逢辛为劫，壬以化劫生财"
+      },
+      "conclusion": "甲透未库，逢辛为劫，壬以化劫生财",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "辛"
+          },
+          {
+            "path": "month.zhi",
+            "value": "未"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财带伤官"
+          },
+          {
+            "path": "pattern.isZaQi",
+            "value": true
+          },
+          {
+            "path": "pattern.changed",
+            "value": true
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-009",
+      "title": "毛状元命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "乙酉",
+        "month": "庚辰",
+        "day": "甲午",
+        "hour": "戊辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1780,
+        "lineEnd": 1780,
+        "quote": "合煞存财也"
+      },
+      "conclusion": "合煞存财也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "辰"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财带七煞"
+          },
+          {
+            "path": "tenGods.七煞.combinedAway",
+            "value": true
+          }
+        ],
+        "rules": [
+          "ZPZQ-09-CAI-ZHISHA-014",
+          "ZPZQ-33-CAI-014"
+        ]
+      }
+    },
+    {
+      "id": "BT-010",
+      "title": "李御史命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚辰",
+        "month": "戊子",
+        "day": "戊寅",
+        "hour": "甲寅"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1780,
+        "lineEnd": 1780,
+        "quote": "制煞生财也"
+      },
+      "conclusion": "制煞生财也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "戊"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "财"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "财带七煞"
+          }
+        ],
+        "rules": [
+          "ZPZQ-09-CAI-ZHISHA-014"
+        ]
+      }
+    },
+    {
+      "id": "BT-011",
+      "title": "张参政命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丙寅",
+        "month": "戊戌",
+        "day": "辛酉",
+        "hour": "戊子"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1855,
+        "lineEnd": 1855,
+        "quote": "有印而透官者"
+      },
+      "conclusion": "有印而透官者",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "辛"
+          },
+          {
+            "path": "month.zhi",
+            "value": "戌"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "印绶用官"
+          }
+        ],
+        "rules": [
+          "ZPZQ-35-YIN-014"
+        ]
+      }
+    },
+    {
+      "id": "BT-012",
+      "title": "李状元命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊戌",
+        "month": "乙卯",
+        "day": "丙午",
+        "hour": "乙亥"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1859,
+        "lineEnd": 1859,
+        "quote": "有印而用伤食者，身强印旺，恐其太过，泄身以为秀气。"
+      },
+      "conclusion": "有印而用伤食者，身强印旺，恐其太过，泄身以为秀气。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "印用伤食"
+          }
+        ],
+        "rules": [
+          "ZPZQ-35-YIN-015"
+        ]
+      }
+    },
+    {
+      "id": "BT-013",
+      "title": "茅状元命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "己巳",
+        "month": "癸酉",
+        "day": "癸未",
+        "hour": "庚申"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1861,
+        "lineEnd": 1861,
+        "quote": "此身轻印重也"
+      },
+      "conclusion": "此身轻印重也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "印用七煞"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-014",
+      "title": "浙西某富翁子",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚申",
+        "month": "戊寅",
+        "day": "丙申",
+        "hour": "乙未"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1866,
+        "lineEnd": 1866,
+        "quote": "丙火身弱，赖印滋助，而印被财"
+      },
+      "conclusion": "丙火身弱，赖印滋助，而印被财",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "寅"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "pillars.monthZhi.clashed",
+            "value": true
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-015",
+      "title": "梁丞相命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丁未",
+        "month": "癸卯",
+        "day": "癸亥",
+        "hour": "癸丑"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1945,
+        "lineEnd": 1945,
+        "quote": "如身强食旺而财透，大贵之格。"
+      },
+      "conclusion": "如身强食旺而财透，大贵之格。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "食神"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "食神生财"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-016",
+      "title": "谢阁老命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "己未",
+        "month": "壬申",
+        "day": "戊子",
+        "hour": "庚申"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1945,
+        "lineEnd": 1945,
+        "quote": "食神生财，美格也。"
+      },
+      "conclusion": "食神生财，美格也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "戊"
+          },
+          {
+            "path": "month.zhi",
+            "value": "申"
+          },
+          {
+            "path": "pattern.name",
+            "value": "食神"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "食神生财"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-017",
+      "title": "常国公命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "辛卯",
+        "month": "辛卯",
+        "day": "癸酉",
+        "hour": "己未"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1953,
+        "lineEnd": 1953,
+        "quote": "若不用财而就煞印，最为威权显赫。"
+      },
+      "conclusion": "若不用财而就煞印，最为威权显赫。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "食神"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "食用煞印"
+          }
+        ],
+        "rules": [
+          "ZPZQ-37-SHI-017"
+        ]
+      }
+    },
+    {
+      "id": "BT-018",
+      "title": "何参政命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丙寅",
+        "month": "戊戌",
+        "day": "壬戌",
+        "hour": "辛丑"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十九、论偏官",
+        "lineStart": 2048,
+        "lineEnd": 2048,
+        "quote": "戊与辛同通月令，是煞印有情也。"
+      },
+      "conclusion": "戊与辛同通月令，是煞印有情也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "戌"
+          },
+          {
+            "path": "pattern.name",
+            "value": "七煞"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "煞用印绶"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-019",
+      "title": "周丞相命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊戌",
+        "month": "甲子",
+        "day": "丁未",
+        "hour": "庚戌"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "三十九、论偏官",
+        "lineStart": 2052,
+        "lineEnd": 2052,
+        "quote": "戊被制不能伏煞，时透庚财，即以清食者，生不足之煞。"
+      },
+      "conclusion": "戊被制不能伏煞，时透庚财，即以清食者，生不足之煞。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丁"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "七煞"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "七煞用财"
+          }
+        ],
+        "rules": [
+          "ZPZQ-09-SHA-JIU-028"
+        ]
+      }
+    },
+    {
+      "id": "BT-020",
+      "title": "史春芳命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "壬午",
+        "month": "己酉",
+        "day": "戊午",
+        "hour": "庚申"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2117,
+        "lineEnd": 2117,
+        "quote": "故有伤官用财者"
+      },
+      "conclusion": "故有伤官用财者",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "戊"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "伤官"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "伤官用财"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-021",
+      "title": "蔡贵妃",
+      "gender": "FEMALE",
+      "pillars": {
+        "year": "己未",
+        "month": "丙子",
+        "day": "庚子",
+        "hour": "丙子"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2127,
+        "lineEnd": 2127,
+        "quote": "有伤官用煞印者，伤多身弱，赖煞生印以邦身而制伤"
+      },
+      "conclusion": "有伤官用煞印者，伤多身弱，赖煞生印以邦身而制伤",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "伤官"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "伤官用煞印"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-SG-JINSHUI-031"
+        ]
+      }
+    },
+    {
+      "id": "BT-022",
+      "title": "丞相格（伤官用官）",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊申",
+        "month": "甲子",
+        "day": "庚午",
+        "hour": "丁丑"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2129,
+        "lineEnd": 2129,
+        "quote": "藏癸露丁，戊甲为辅，官又得禄，所以为丞相之格。"
+      },
+      "conclusion": "藏癸露丁，戊甲为辅，官又得禄，所以为丞相之格。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "伤官"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "伤官用官"
+          }
+        ],
+        "rules": [
+          "ZPZQ-41-SG-020",
+          "ZPZQ-14-SG-JINSHUI-031"
+        ]
+      }
+    },
+    {
+      "id": "BT-023",
+      "title": "丞相命（阳刃用官）",
+      "gender": "MALE",
+      "pillars": {
+        "year": "己酉",
+        "month": "丙子",
+        "day": "壬寅",
+        "hour": "丙午"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十三、论阳刃",
+        "lineStart": 2201,
+        "lineEnd": 2201,
+        "quote": "官透有力，旺财生之，丞相命也。"
+      },
+      "conclusion": "官透有力，旺财生之，丞相命也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "阳刃"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "阳刃用官"
+          }
+        ],
+        "rules": [
+          "ZPZQ-43-YR-021"
+        ]
+      }
+    },
+    {
+      "id": "BT-024",
+      "title": "丞相命（阳刃用煞）",
+      "gender": "MALE",
+      "pillars": {
+        "year": "辛酉",
+        "month": "甲午",
+        "day": "丙申",
+        "hour": "壬辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十三、论阳刃",
+        "lineStart": 2201,
+        "lineEnd": 2201,
+        "quote": "透煞根浅，财印助之，亦丞相命也。"
+      },
+      "conclusion": "透煞根浅，财印助之，亦丞相命也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "午"
+          },
+          {
+            "path": "pattern.name",
+            "value": "阳刃"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "阳刃用煞"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-025",
+      "title": "龙济光造",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丁卯",
+        "month": "丙午",
+        "day": "丙子",
+        "hour": "壬辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1022,
+        "lineEnd": 1022,
+        "quote": "煞刃格成也"
+      },
+      "conclusion": "煞刃格成也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "午"
+          },
+          {
+            "path": "pattern.name",
+            "value": "阳刃"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "阳刃用煞"
+          },
+          {
+            "path": "tenGods.七煞.active",
+            "value": true
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-026",
+      "title": "金丞相命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚戌",
+        "month": "戊子",
+        "day": "癸酉",
+        "hour": "癸亥"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2240,
+        "lineEnd": 2240,
+        "quote": "有用官而印护者"
+      },
+      "conclusion": "有用官而印护者",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "建禄月劫"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "禄劫用官印护"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-027",
+      "title": "张都统命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "甲子",
+        "month": "丙子",
+        "day": "癸丑",
+        "hour": "壬辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2244,
+        "lineEnd": 2244,
+        "quote": "禄劫用财，须带食伤"
+      },
+      "conclusion": "禄劫用财，须带食伤",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "建禄月劫"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "禄劫用财带伤食"
+          }
+        ],
+        "rules": [
+          "ZPZQ-45-JL-022"
+        ]
+      }
+    },
+    {
+      "id": "BT-028",
+      "title": "张状元命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "甲子",
+        "month": "丙寅",
+        "day": "甲子",
+        "hour": "丙寅"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2252,
+        "lineEnd": 2252,
+        "quote": "木火通明也"
+      },
+      "conclusion": "木火通明也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "寅"
+          },
+          {
+            "path": "pattern.name",
+            "value": "建禄月劫"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "禄劫用伤食"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-TONGMING-075",
+          "ZPZQ-45-JL-025"
+        ]
+      }
+    },
+    {
+      "id": "BT-029",
+      "title": "金水相涵例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸卯",
+        "month": "庚申",
+        "day": "庚子",
+        "hour": "庚辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2252,
+        "lineEnd": 2252,
+        "quote": "金水相涵也"
+      },
+      "conclusion": "金水相涵也",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "申"
+          },
+          {
+            "path": "pattern.name",
+            "value": "建禄月劫"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "禄劫用伤食"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-XIANGHAN-076"
+        ]
+      }
+    },
+    {
+      "id": "BT-030",
+      "title": "前清某尚书造",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚寅",
+        "month": "戊子",
+        "day": "甲寅",
+        "hour": "丙寅"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1240,
+        "lineEnd": 1240,
+        "quote": "其时上丙火清纯，以泄身调候为用"
+      },
+      "conclusion": "其时上丙火清纯，以泄身调候为用",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "子"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "climate",
+            "value": "COLD"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-DONGMUHUO-071"
+        ]
+      }
+    },
+    {
+      "id": "BT-031",
+      "title": "清某观察造",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚辰",
+        "month": "壬午",
+        "day": "甲辰",
+        "hour": "丁卯"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1244,
+        "lineEnd": 1244,
+        "quote": "夏木丁火吐秀，日辰时卯，身不为弱，然喜壬水润泽"
+      },
+      "conclusion": "夏木丁火吐秀，日辰时卯，身不为弱，然喜壬水润泽",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "午"
+          },
+          {
+            "path": "pattern.name",
+            "value": "伤官"
+          },
+          {
+            "path": "climate",
+            "value": "HOT"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-XIAMU-072"
+        ]
+      }
+    },
+    {
+      "id": "BT-032",
+      "title": "夏木用财例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊戌",
+        "month": "丁巳",
+        "day": "甲寅",
+        "hour": "己巳"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1250,
+        "lineEnd": 1250,
+        "quote": "火旺木焚，而四柱无印，不得已取土泄火之气"
+      },
+      "conclusion": "火旺木焚，而四柱无印，不得已取土泄火之气",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "巳"
+          },
+          {
+            "path": "pattern.name",
+            "value": "食神"
+          }
+        ],
+        "rules": [
+          "ZPZQ-14-XIAMUCAI-073"
+        ]
+      }
+    },
+    {
+      "id": "BT-033",
+      "title": "吴相公命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸亥",
+        "month": "乙卯",
+        "day": "乙未",
+        "hour": "壬午"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2345,
+        "lineEnd": 2345,
+        "quote": "有取五行一方秀气者"
+      },
+      "conclusion": "有取五行一方秀气者",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "乙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "外格"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "专旺"
+          },
+          {
+            "path": "pattern.outerName",
+            "value": "曲直"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-ZHUANWANG-060"
+        ]
+      }
+    },
+    {
+      "id": "BT-034",
+      "title": "一品贵格命（化气）",
+      "gender": "MALE",
+      "pillars": {
+        "year": "甲戌",
+        "month": "丁卯",
+        "day": "壬寅",
+        "hour": "甲辰"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2347,
+        "lineEnd": 2347,
+        "quote": "有从化取格者，要化出之物，得时乘令，四支局全。"
+      },
+      "conclusion": "有从化取格者，要化出之物，得时乘令，四支局全。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "外格"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "化气"
+          },
+          {
+            "path": "pattern.transformElementName",
+            "value": "木"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-HUAQI-064"
+        ]
+      }
+    },
+    {
+      "id": "BT-035",
+      "title": "王十万命造",
+      "gender": "MALE",
+      "pillars": {
+        "year": "庚申",
+        "month": "乙酉",
+        "day": "丙申",
+        "hour": "乙丑"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "有弃命保财者，四柱皆财而身无气，舍而从之，格成大贵。"
+      },
+      "conclusion": "有弃命保财者，四柱皆财而身无气，舍而从之，格成大贵。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "外格"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "从财"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-CONGCAI-061"
+        ]
+      }
+    },
+    {
+      "id": "BT-036",
+      "title": "李侍郎命",
+      "gender": "MALE",
+      "pillars": {
+        "year": "乙酉",
+        "month": "乙酉",
+        "day": "乙酉",
+        "hour": "甲申"
+      },
+      "source": {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "有弃命从煞者，四柱皆煞，而日主无根，舍而从之，格成大贵。"
+      },
+      "conclusion": "有弃命从煞者，四柱皆煞，而日主无根，舍而从之，格成大贵。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "乙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "外格"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "从煞"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-CONGSHA-062"
+        ]
+      }
+    },
+    {
+      "id": "BT-037",
+      "title": "寒金坐禄例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸卯",
+        "month": "乙丑",
+        "day": "庚申",
+        "hour": "丁丑"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1606,
+        "lineEnd": 1608,
+        "quote": "此喜神即是财星也。更喜财星逢合，谓财来就我，其妻贤淑勤能"
+      },
+      "conclusion": "此喜神即是财星也。更喜财星逢合，谓财来就我，其妻贤淑勤能",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "庚"
+          },
+          {
+            "path": "month.zhi",
+            "value": "丑"
+          },
+          {
+            "path": "rel.dayMasterCombined",
+            "value": true
+          },
+          {
+            "path": "rel.dayMasterCombineGod",
+            "value": "正财"
+          },
+          {
+            "path": "groups.财.role",
+            "value": "USEFUL"
+          }
+        ],
+        "rules": [
+          "DTS-FQ-XI-005"
+        ]
+      }
+    },
+    {
+      "id": "BT-038",
+      "title": "丁火孟夏例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丁未",
+        "month": "乙巳",
+        "day": "丁酉",
+        "hour": "癸卯"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1612,
+        "lineEnd": 1614,
+        "quote": "最喜坐下酉金，冲去卯木，生起癸水。"
+      },
+      "conclusion": "最喜坐下酉金，冲去卯木，生起癸水。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丁"
+          },
+          {
+            "path": "month.zhi",
+            "value": "巳"
+          },
+          {
+            "path": "pillars.dayZhi.group",
+            "value": "财"
+          },
+          {
+            "path": "pattern.name",
+            "value": "建禄月劫"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-039",
+      "title": "丙火季春例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "乙亥",
+        "month": "庚辰",
+        "day": "丙申",
+        "hour": "壬辰"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·一、夫妻",
+        "lineStart": 1618,
+        "lineEnd": 1620,
+        "quote": "可嫌者，乙庚化金，生杀坏印"
+      },
+      "conclusion": "可嫌者，乙庚化金，生杀坏印",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "辰"
+          },
+          {
+            "path": "layout.caiYinCombined",
+            "value": true
+          },
+          {
+            "path": "pillars.dayZhi.group",
+            "value": "财"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "BT-040",
+      "title": "日主旺比劫多例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "辛丑",
+        "month": "辛丑",
+        "day": "戊戌",
+        "hour": "癸丑"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1644,
+        "lineEnd": 1646,
+        "quote": "此因命之美，印星不现，辛金明润不杂木火之妙也。"
+      },
+      "conclusion": "此因命之美，印星不现，辛金明润不杂木火之妙也。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "戊"
+          },
+          {
+            "path": "month.zhi",
+            "value": "丑"
+          },
+          {
+            "path": "groups.印.transparent",
+            "value": false
+          },
+          {
+            "path": "groups.食伤.active",
+            "value": true
+          }
+        ],
+        "rules": [
+          "DTSCW-ZN-023"
+        ]
+      },
+      "childrenSchool": "DITIAN_SHISHANG"
+    },
+    {
+      "id": "BT-041",
+      "title": "壬水孟冬例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊子",
+        "month": "癸亥",
+        "day": "壬戌",
+        "hour": "甲辰"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二、子女",
+        "lineStart": 1662,
+        "lineEnd": 1664,
+        "quote": "壬水生于孟冬，喜其无金，食神独透"
+      },
+      "conclusion": "壬水生于孟冬，喜其无金，食神独透",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "亥"
+          },
+          {
+            "path": "groups.印.transparent",
+            "value": false
+          },
+          {
+            "path": "tenGods.食神.active",
+            "value": true
+          }
+        ],
+        "rules": [
+          "DTSCW-ZN-023"
+        ]
+      },
+      "childrenSchool": "DITIAN_SHISHANG"
+    },
+    {
+      "id": "BT-042",
+      "title": "年月官印相生例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸卯",
+        "month": "乙丑",
+        "day": "丙子",
+        "hour": "己丑"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 1691,
+        "lineEnd": 1693,
+        "quote": "年月官印相生，亦出身官家"
+      },
+      "conclusion": "年月官印相生，亦出身官家",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "丑"
+          },
+          {
+            "path": "pillars.yearGan.group",
+            "value": "官煞"
+          },
+          {
+            "path": "pillars.monthGan.group",
+            "value": "印"
+          }
+        ],
+        "rules": [
+          "DTSCW-FM-014"
+        ]
+      }
+    },
+    {
+      "id": "BT-043",
+      "title": "女命夫荣子贵例",
+      "gender": "FEMALE",
+      "pillars": {
+        "year": "丁巳",
+        "month": "戊申",
+        "day": "癸丑",
+        "hour": "乙卯"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1960,
+        "lineEnd": 1962,
+        "quote": "夫荣子贵，受两代一品之封。"
+      },
+      "conclusion": "夫荣子贵，受两代一品之封。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "申"
+          },
+          {
+            "path": "kin.spouse.group",
+            "value": "官煞"
+          },
+          {
+            "path": "kin.child.group",
+            "value": "食伤"
+          }
+        ],
+        "rules": [
+          "YHZP-NM-040"
+        ]
+      }
+    },
+    {
+      "id": "BT-044",
+      "title": "女命气静和平例",
+      "gender": "FEMALE",
+      "pillars": {
+        "year": "乙亥",
+        "month": "癸酉",
+        "day": "甲辰",
+        "hour": "丙寅"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·六、女命章",
+        "lineStart": 1965,
+        "lineEnd": 1967,
+        "quote": "气静和平纯粹，生化有情。夫荣子贵，受一品之封。"
+      },
+      "conclusion": "气静和平纯粹，生化有情。夫荣子贵，受一品之封。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "酉"
+          },
+          {
+            "path": "pattern.name",
+            "value": "正官"
+          },
+          {
+            "path": "kin.spouse.group",
+            "value": "官煞"
+          }
+        ],
+        "rules": [
+          "DTS-NM-FU-006"
+        ]
+      }
+    },
+    {
+      "id": "BT-045",
+      "title": "从旺例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸卯",
+        "month": "乙卯",
+        "day": "甲寅",
+        "hour": "乙亥"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十二 从象",
+        "lineStart": 2239,
+        "lineEnd": 2241,
+        "quote": "旺之极矣，从其旺神。"
+      },
+      "conclusion": "旺之极矣，从其旺神。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "甲"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "外格"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "专旺"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-ZHUANWANG-060"
+        ]
+      }
+    },
+    {
+      "id": "BT-046",
+      "title": "壬水化木例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "己卯",
+        "month": "丁卯",
+        "day": "壬午",
+        "hour": "甲辰"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十三、化象",
+        "lineStart": 2280,
+        "lineEnd": 2282,
+        "quote": "壬水生于仲春，化象斯真。"
+      },
+      "conclusion": "壬水生于仲春，化象斯真。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "壬"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "化气"
+          },
+          {
+            "path": "pattern.transformElementName",
+            "value": "木"
+          }
+        ],
+        "rules": [
+          "ZPZQ-47-HUAQI-064"
+        ]
+      }
+    },
+    {
+      "id": "BT-047",
+      "title": "水木从儿例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "丁巳",
+        "month": "癸卯",
+        "day": "癸卯",
+        "hour": "丙辰"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十六、顺局",
+        "lineStart": 2360,
+        "lineEnd": 2362,
+        "quote": "癸水生于仲春，木旺乘权，四柱无金，亦水木从儿。"
+      },
+      "conclusion": "癸水生于仲春，木旺乘权，四柱无金，亦水木从儿。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.outer",
+            "value": "从儿"
+          }
+        ],
+        "rules": [
+          "DTS-LQ16-CONGER-063"
+        ]
+      }
+    },
+    {
+      "id": "BT-048",
+      "title": "丙寅卯月行运例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "戊子",
+        "month": "乙卯",
+        "day": "丙寅",
+        "hour": "丁酉"
+      },
+      "source": {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十八、岁运",
+        "lineStart": 3250,
+        "lineEnd": 3252,
+        "quote": "交庚申辛酉运，竟获居奇之利，发财十余万。"
+      },
+      "conclusion": "交庚申辛酉运，竟获居奇之利，发财十余万。",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "丙"
+          },
+          {
+            "path": "month.zhi",
+            "value": "卯"
+          },
+          {
+            "path": "pattern.name",
+            "value": "印"
+          },
+          {
+            "path": "pattern.subtype",
+            "value": "印用伤食"
+          },
+          {
+            "path": "luck.patternFit",
+            "value": "GOOD"
+          }
+        ],
+        "rules": [
+          "ZPZQ-36-YUN-026"
+        ]
+      },
+      "luck": {
+        "ganZhi": "庚申"
+      }
+    },
+    {
+      "id": "BT-049",
+      "title": "源流例",
+      "gender": "MALE",
+      "pillars": {
+        "year": "癸丑",
+        "month": "壬戌",
+        "day": "癸丑",
+        "hour": "壬子"
+      },
+      "source": {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十九、源流",
+        "lineStart": 128,
+        "lineEnd": 128,
+        "quote": "以土为源头，止水方，只生得一个身子"
+      },
+      "conclusion": "以土为源头，止水方，只生得一个身子",
+      "expected": {
+        "features": [
+          {
+            "path": "dayMaster",
+            "value": "癸"
+          },
+          {
+            "path": "month.zhi",
+            "value": "戌"
+          },
+          {
+            "path": "pattern.name",
+            "value": "正官"
+          },
+          {
+            "path": "flow.endName",
+            "value": "比劫"
+          }
+        ],
+        "rules": []
+      }
+    }
+  ]
+}

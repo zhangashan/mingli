@@ -1,0 +1,7545 @@
+[
+  {
+    "id": "ZPZQ-08-YONGSHEN-001",
+    "name": "月令用神总纲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.basis",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.name",
+      "op": "exists"
+    },
+    "overrides": [],
+    "priority": 95,
+    "then": {
+      "title": "月令取格",
+      "textTemplate": "本局以{pattern.name}论格（{pattern.subtype}），用神取{usefulGod.tenGod}，取用之法为{usefulGod.methodName}。",
+      "plainTextTemplate": "你的命局按出生月份所在的节气来定格局，属于{pattern.name}（具体为{pattern.subtype}）。命局最关键的那个因素叫“用神”，你的用神是{usefulGod.tenGod}，选取它的方法是{usefulGod.methodName}。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "格局"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 792,
+        "lineEnd": 792,
+        "quote": "八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 800,
+        "lineEnd": 800,
+        "quote": "取用之法，大约不外此五者，皆从月令推定。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·十二、八格",
+        "lineStart": 603,
+        "lineEnd": 603,
+        "quote": "八格者，命中之正理也。先观月令所得何支，次看天干透出何神，再究司令以定真假，然后取用，以分清浊"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十二、八格",
+        "lineStart": 104,
+        "lineEnd": 104,
+        "quote": "财官印绶发偏正，兼论食伤八格定。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "凡例",
+        "lineStart": 85,
+        "lineEnd": 85,
+        "quote": "《真诠》以月令用神为经，诸神为纬"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十九、论时说拘泥格局",
+        "lineStart": 1639,
+        "lineEnd": 1639,
+        "quote": "月令，本也；外格，未也。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "每个命盘都会命中的总纲说明，不计分。"
+  },
+  {
+    "id": "ZPZQ-08-SHUN-002",
+    "name": "善神顺用",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.basis",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.mode",
+      "op": "eq",
+      "value": "SHUN"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "顺用之格",
+      "textTemplate": "财官印食为善神，宜顺用，喜有生扶与护卫之神。",
+      "plainTextTemplate": "你的格局以财、官、印、食神这类温和有益的力量为主，适合顺着它们的特性去生扶和保护，让这些好的力量得到滋养和护卫。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "格局"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 792,
+        "lineEnd": 792,
+        "quote": "财官印食，此用神之善而顺用之者也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-08-NI-003",
+    "name": "不善之神逆用",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.basis",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.mode",
+      "op": "eq",
+      "value": "NI"
+    },
+    "overrides": [],
+    "priority": 20,
+    "then": {
+      "title": "逆用之格",
+      "textTemplate": "煞伤劫刃为不善之神，宜逆用，喜有制伏或化泄之神。",
+      "plainTextTemplate": "你的格局以七煞、伤官、劫财、阳刃这类刚烈、带冲劲的力量为主，适合用克制或疏导的方式驾驭它们，把这股力量转化为可用的助力。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "格局"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 792,
+        "lineEnd": 792,
+        "quote": "煞伤劫刃，用神之不善而逆用之者也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-CHENG-001",
+    "name": "官格成：官逢财印，又无刑冲破害",
+    "topics": [
+      "OVERALL",
+      "CAREER"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "any": [
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.印.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.godDamaged",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.godCombinedAway",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "官格成",
+      "textTemplate": "月令正官，得财或印辅助，又无伤官克害与刑冲破害，官格成。",
+      "plainTextTemplate": "你的命局以出生月份的正官为核心，又得到财或印的辅助，也没有伤官来克制、没有刑冲破坏，所以这个正官格局是成立的，结构比较完整。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "官逢财印，又无刑冲破害，官格成也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-BAI-002",
+    "name": "官格败：官逢伤克",
+    "topics": [
+      "OVERALL",
+      "CAREER"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "官格败",
+      "textTemplate": "月令正官而透伤官，官星被伤克，官格有破。",
+      "plainTextTemplate": "你的命局以正官为核心，但天干上出现了伤官，伤官会克制正官，所以这个正官格局受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "官逢伤克刑冲，官格败也"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "v2 将原败格拆为“伤克”与“刑冲”两条，便于救应分别覆盖。"
+  },
+  {
+    "id": "ZPZQ-09-ZG-CHONG-006",
+    "name": "官格败：官星逢刑冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.godDamaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "官星逢刑冲",
+      "textTemplate": "月令正官而官星所在之地逢刑冲，官格受损。",
+      "plainTextTemplate": "你的命局以正官为核心，但正官所在的位置受到刑或冲的扰动，所以正官格局因此受损。这种扰动会削弱正官的力量，使格局不够稳固。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "官逢伤克刑冲，官格败也"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 970,
+        "lineEnd": 970,
+        "quote": "冲官星者，非伤即刃，同为破格也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-JIU-003",
+    "name": "救应：官逢伤而透印以解之",
+    "topics": [
+      "OVERALL",
+      "CAREER"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "xiangShen.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-ZG-BAI-002"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "败中有救",
+      "textTemplate": "官星虽逢伤官，但透印制伤护官，为败中有救。",
+      "plainTextTemplate": "正官虽然被伤官克制，但命局中又透出了印，印能压制伤官、保护正官，所以原本被破坏的格局得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "官逢伤而透印以解之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-JIECHONG-007",
+    "name": "救应：刑冲而会合以解之",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "rel.monthClashResolved",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "会合解冲",
+      "textTemplate": "月令官星本逢刑冲，得会合以解之，官格得以保全。",
+      "plainTextTemplate": "出生月份的正官原本受到刑冲，但命局中有会合的力量化解了这种冲撞，正官格局因此得以保住。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "刑冲而会合以解之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-HUNSHA-008",
+    "name": "官格杂煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "官煞混杂",
+      "textTemplate": "正官格中又透七煞，官煞混杂，格局不清。",
+      "plainTextTemplate": "你的正官格局中又透出了七煞，正官和七煞同时出现、混在一起，格局显得不够纯净清晰。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十七、论喜忌干支有别",
+        "lineStart": 1594,
+        "lineEnd": 1594,
+        "quote": "譬如甲用酉官，逢庚辛则官煞杂"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十二、论正官取运",
+        "lineStart": 1727,
+        "lineEnd": 1727,
+        "quote": "若官露而不可逢合，不可杂煞，不可重官。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-HESHA-009",
+    "name": "救应：杂煞而合煞以清之",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "tenGods.七煞.combinedAway",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-ZG-HUNSHA-008"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "合煞留官",
+      "textTemplate": "官格本杂七煞，七煞被合去，合煞留官，格局转清。",
+      "plainTextTemplate": "正官格局原本夹杂了七煞，但七煞被别的天干合住、失去了作用，只留下正官，格局因此重新变得清晰。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "杂煞而合煞以清之"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十一、论正官",
+        "lineStart": 1719,
+        "lineEnd": 1719,
+        "quote": "混煞贵乎取清"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-ZG-HEGUAN-010",
+    "name": "带忌：透官而又逢合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "正官"
+        },
+        {
+          "path": "pattern.godCombinedAway",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "官星被合",
+      "textTemplate": "透出的官星被他干合去，官非其官，为成中带忌。",
+      "plainTextTemplate": "天干上透出的正官被另一个天干合住了，正官被牵制、难以发挥应有的作用，所以格局虽然成立，却带着一点缺陷。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "带忌"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 978,
+        "lineEnd": 978,
+        "quote": "透官而又逢合"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 274,
+        "lineEnd": 274,
+        "quote": "如甲用辛官，透丙作合，而官非其官"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-CHENG-011",
+    "name": "财格成",
+    "topics": [
+      "OVERALL",
+      "WEALTH"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "tenGods.正官.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.伤官.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.食伤.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "BALANCED",
+                    "STRONG",
+                    "VERY_STRONG"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.印.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "layout.caiYinSeparated",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "财格成",
+      "textTemplate": "月令财星，或生官、或得食伤相生、或与印位置妥贴两不相克，财格成。",
+      "plainTextTemplate": "你的命局以出生月份的财星为核心，财星或者能生出官星，或者得到食伤的滋养，或者和印所处的位置合适、互不冲突，所以财格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "财格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "财生官旺，或财逢食生而身强带比，或财格透印而位置妥贴，两不相克，财格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-BAI-004",
+    "name": "财格败：财轻比重",
+    "topics": [
+      "OVERALL",
+      "WEALTH"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "MODERATE"
+          ]
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "财轻比重",
+      "textTemplate": "财轻而比劫重，财被分夺，财格有破。",
+      "plainTextTemplate": "命局中财星力量较弱，而代表同类竞争的比劫力量很重，财被分走、争夺，所以财格受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "财格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "财轻比重"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 971,
+        "lineEnd": 971,
+        "quote": "财轻比重，则财被分夺"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-JIU-005",
+    "name": "救应：财逢劫而透食以化之",
+    "topics": [
+      "OVERALL",
+      "WEALTH"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-CAI-BAI-004"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "败中有救",
+      "textTemplate": "财虽逢比劫，但透食伤化劫生财，为败中有救。",
+      "plainTextTemplate": "财星虽然被比劫争夺，但天干透出食伤，食伤能把比劫的力量转化过来再生助财星，所以原本被破坏的财格得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "财逢劫而透食以化之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-GUANZHI-012",
+    "name": "救应：财逢劫而生官以制之",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-CAI-BAI-004"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "生官制劫",
+      "textTemplate": "财逢比劫，得正官制劫护财，为败中有救。",
+      "plainTextTemplate": "财星遇到比劫争夺，但命局中有正官，正官能约束比劫、保护财星，所以原本被破坏的财格得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "财逢劫而透食以化之，生官以制之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-SHA-013",
+    "name": "财格败：财透七煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "财透七煞",
+      "textTemplate": "财格透七煞，财转而党煞攻身，财格有破。",
+      "plainTextTemplate": "财格中透出了七煞，财星转而去生助七煞、加重对自身的压力，所以财格受到了破坏。原本代表财富的力量反而成了压力的来源。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "财格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "财透七煞，财格败也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-ZHISHA-014",
+    "name": "救应：逢煞而食神制煞以生财",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.食神.active",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "path": "tenGods.七煞.combinedAway",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-CAI-SHA-013"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "制煞存财",
+      "textTemplate": "财格带煞，得食神制煞或合煞存财，为败中有救。",
+      "plainTextTemplate": "财格中带有七煞，但命局有食神来克制七煞，或者七煞被合住，财星得以保全，所以原本被破坏的财格得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "逢煞而食神制煞以生财，或存财而合煞"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-CAI-DAIJI-015",
+    "name": "带忌：财旺生官而又逢伤逢合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "tenGods.正官.transparent",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "path": "tenGods.伤官.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "tenGods.正官.combinedAway",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.财.combinedAway",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-CAI-CHENG-011"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "成中带忌",
+      "textTemplate": "财旺生官本为成格，又逢伤官或合去，为成中有败。",
+      "plainTextTemplate": "财星旺而能生出官星，本来是成立的格局，但又遇到伤官克制，或者官星被合住，所以成立之中又带有破损。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "带忌"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 978,
+        "lineEnd": 978,
+        "quote": "财旺生官而又逢伤逢合"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YIN-CHENG-016",
+    "name": "印格成",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "MODERATE"
+                  ]
+                },
+                {
+                  "path": "groups.官煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "VERY_STRONG"
+                  ]
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.食伤.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "VERY_STRONG"
+                  ]
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "MODERATE"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "印格成",
+      "textTemplate": "月令印绶，或印轻得官煞相生，或身印两旺得食伤泄秀，或印多得轻财裁抑，印格成。",
+      "plainTextTemplate": "你的命局以出生月份的印星为核心，印弱时有官煞来生印，自身和印都旺时有食伤来发挥才华，印太多时有少量财来适当削减，所以印格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "印格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "印轻逢煞，或官印双全，或身印两旺而用食伤泄气，或印多逢财而财透根轻，印格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YIN-BAI-017",
+    "name": "印格败：印轻逢财",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "MODERATE"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "印轻逢财",
+      "textTemplate": "印轻而财透，印被财破，印格有破。",
+      "plainTextTemplate": "命局中印星力量较弱，而财星透出，财会克制印，印被财破坏，所以印格受到了破坏。印星代表生助和依靠，它被削弱后，命局就少了一份支撑。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "印格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "印轻逢财"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 972,
+        "lineEnd": 972,
+        "quote": "印轻逢财，则印被财破"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YIN-JIU-018",
+    "name": "救应：印逢财而劫财以解之",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "MODERATE"
+                  ]
+                },
+                {
+                  "path": "groups.比劫.active",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "path": "groups.财.combinedAway",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-YIN-BAI-017"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "劫财护印",
+      "textTemplate": "印虽逢财，得比劫制财或合财存印，为败中有救。",
+      "plainTextTemplate": "印星虽然遇到财的克制，但命局中有比劫能克制财星，或者把财合住，印星得以保存，所以原本被破坏的印格得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "印逢财而劫财以解之，或合财而存印"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YIN-SHA-019",
+    "name": "印格败：身强印重而透煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "身强印重透煞",
+      "textTemplate": "身强印重，又透七煞生印，偏之又偏，印格有破。",
+      "plainTextTemplate": "自身本来就强，印星又很重，再加上七煞透出继续生助印星，力量过度偏向一边，所以印格受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "印格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "或身强印重而透煞，印格败也"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十二、 论用神格局高低",
+        "lineStart": 1186,
+        "lineEnd": 1186,
+        "quote": "而身强印旺，透煞孤贫"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YIN-DAIJI-020",
+    "name": "带忌：印透食以泄气而又遇财露",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "MODERATE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "泄秀遇财",
+      "textTemplate": "印格透食伤泄秀，又遇财露损印，为成中带忌。",
+      "plainTextTemplate": "印格透出食伤来发挥才华，本来是好事，但又有财星显露出来克损印星，所以成立之中带着一点缺陷。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "带忌"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 978,
+        "lineEnd": 978,
+        "quote": "印透食以泄气，而又遇财露"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHI-CHENG-021",
+    "name": "食神格成",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "tenGods.偏印.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "tenGods.偏印.transparent",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "食神格成",
+      "textTemplate": "月令食神，或食神生财，或食神带煞而无财，或弃食就煞印，食格成。",
+      "plainTextTemplate": "你的命局以出生月份的食神为核心，食神或者能生出财星，或者带着七煞而没有财星，或者放弃食神转而依靠七煞和印，所以食神格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "食神格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "食神生财，或食带煞而无财，弃食就煞而透印，食格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHI-BAI-022",
+    "name": "食神格败：食神逢枭",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "tenGods.偏印.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "枭神夺食",
+      "textTemplate": "食神格透偏印，食神被枭夺，食格有破。",
+      "plainTextTemplate": "食神格中透出了偏印（也叫枭神），偏印会克制食神，食神被夺去作用，所以食神格受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "食神格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "食神逢枭"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 973,
+        "lineEnd": 973,
+        "quote": "食神逢枭印，则食为枭印所夺矣"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHI-JIU-023",
+    "name": "救应：食逢枭而就煞以成格，或生财以护食",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "tenGods.偏印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "path": "tenGods.七煞.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "not": {
+            "all": [
+              {
+                "path": "tenGods.七煞.active",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "path": "groups.财.active",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SHI-BAI-022"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "护食成格",
+      "textTemplate": "食神虽逢枭，得七煞可弃食就煞，或得财星制枭护食，为败中有救。",
+      "plainTextTemplate": "食神虽然遇到偏印克制，但如果有七煞，可以放弃食神转而依靠七煞；或者有财星来克制偏印、保护食神，所以原本被破坏的格局得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "食逢枭而就煞以成格，或生财以护食"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHI-SHA-024",
+    "name": "食神格败：生财露煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "食神"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "生财露煞",
+      "textTemplate": "食神生财而露七煞，财转生煞，食格有破。",
+      "plainTextTemplate": "食神本来能生出财星，但命局中显露出七煞，财星转而去生助七煞，所以食神格受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "食神格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "或生财露煞，食神格败也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHA-CHENG-025",
+    "name": "煞格成：身强七煞逢制",
+    "topics": [
+      "OVERALL",
+      "CAREER"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "煞格成",
+      "textTemplate": "月令七煞，身强而有食伤制伏，煞格成。",
+      "plainTextTemplate": "你的命局以出生月份的七煞为核心，自身力量较强，又有食伤来克制七煞，所以七煞格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "煞格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "身强七煞逢制，煞格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHA-BAI-026",
+    "name": "煞格败：七煞逢财无制",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "七煞逢财无制",
+      "textTemplate": "七煞得财生助而无制化，煞势肆逞，煞格有破。",
+      "plainTextTemplate": "七煞得到财星的生助，却没有被克制或化解，七煞的力量肆意增强，所以七煞格受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "煞格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "七煞逢财无制，七煞格败也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHA-DAIJI-027",
+    "name": "带忌：七煞逢食制而又逢印",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.shiYinSeparated",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "印来护煞",
+      "textTemplate": "七煞本有食伤制伏，又逢印夺食护煞，为成中带忌。",
+      "plainTextTemplate": "七煞本来已经被食伤克制住，但命局中又出现印，印会克制食伤、反过来保护七煞，所以成立之中带着一点缺陷。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "带忌"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 978,
+        "lineEnd": 978,
+        "quote": "七煞逢食制而又逢印"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SHA-JIU-028",
+    "name": "救应：逢财以去印存食",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.shiYinSeparated",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SHA-DAIJI-027"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "去印存食",
+      "textTemplate": "煞逢食制而印来夺食，得财星去印存食，为败中有救。",
+      "plainTextTemplate": "七煞被食伤克制，却有印来克制食伤，这时如果有财星，财能克制印、保住食伤，所以原本被破坏的格局得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "煞逢食制，印来护煞，而逢财以去印存食"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-CHENG-029",
+    "name": "伤官格成",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.印.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.食伤.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.印.rooted",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "VERY_WEAK"
+                  ]
+                },
+                {
+                  "path": "groups.食伤.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.印.active",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "伤官格成",
+      "textTemplate": "月令伤官，或生财、或佩印、或配煞印、或带煞无财，伤官格成。",
+      "plainTextTemplate": "你的命局以出生月份的伤官为核心，伤官或者能生财，或者配有印星，或者配有七煞和印，或者带着七煞而没有财星，所以伤官格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "伤官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "伤官生财，或伤官佩印而伤官旺，印有根，或伤官旺、身主弱而透煞印，或伤官带煞而无财，伤官格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-BAI-030",
+    "name": "伤官格败：伤官非金水而见官",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "伤官见官",
+      "textTemplate": "伤官格透正官，伤官见官，伤官格有破。",
+      "plainTextTemplate": "伤官格中透出了正官，伤官会克制正官，两者相冲突，所以伤官格受到了破坏。伤官代表不受约束的才华，正官代表规矩和约束，两者的性质本来就相互对立。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "伤官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "伤官非金水而见官"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1241,
+        "lineEnd": 1241,
+        "quote": "伤官见官，为祸百端"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-SG-JINSHUI-031",
+    "name": "调候例外：金水伤官见官",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate.exception",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "any": [
+            {
+              "path": "tenGods.正官.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "tenGods.七煞.active",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SG-BAI-030"
+    ],
+    "priority": 80,
+    "then": {
+      "title": "金水伤官见官",
+      "textTemplate": "金水伤官生于冬令，调候为急，见官煞反为秀气。",
+      "plainTextTemplate": "金属性、水属性的伤官出生在冬天，这时最要紧的是调和寒冷，所以见到官星或七煞反而能显出才华，不算破坏。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "调候"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1241,
+        "lineEnd": 1241,
+        "quote": "伤官见官，为祸百端，而金水见之，反为秀气。非官之不畏夫伤，而调候为急，权而用之也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1242,
+        "lineEnd": 1242,
+        "quote": "独有金水伤官，生于冬令，金寒水冷，以见火为美，不论官煞也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS22-SG-KEJIAN-032",
+    "name": "伤官有财可见官",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.exception",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "notIn",
+          "value": [
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "layout.caiBetweenShangGuan",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SG-BAI-030"
+    ],
+    "priority": 75,
+    "then": {
+      "title": "伤官有财可见官",
+      "textTemplate": "伤官见官而有财星通关，伤官生财、财生官，可见官。",
+      "plainTextTemplate": "伤官和正官虽然同时出现，但中间有财星起衔接作用：伤官生财，财再生官，冲突被化解，所以这时见到正官也可以。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "伤官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十二、伤官",
+        "lineStart": 137,
+        "lineEnd": 137,
+        "quote": "大率伤官有财，皆可见官"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2118,
+        "lineEnd": 2118,
+        "quote": "则伤官生财，财生官，官星不但无伤，伤官反为生官之具，凶转为吉。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-SHA-033",
+    "name": "伤官格败：生财带煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "伤官生财带煞",
+      "textTemplate": "伤官生财而带七煞，财转党煞，伤官格有破。",
+      "plainTextTemplate": "伤官本来能生出财星，但命局带有七煞，财星转而去帮助七煞，所以伤官格受到了破坏。伤官生财的好处被七煞截走，格局因此失去了依靠。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "伤官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "或生财生带煞",
+        "note": "原文“生财生带煞”疑衍一“生”字，摘录保留原字"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-JIU-034",
+    "name": "救应：伤官生财透煞而煞逢合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.combinedAway",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SG-SHA-033"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "合煞存财",
+      "textTemplate": "伤官生财本透七煞，七煞逢合，为败中有救。",
+      "plainTextTemplate": "伤官生财的格局中原本透出了七煞，但七煞被合住、失去了作用，所以原本被破坏的伤官格得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "伤官生财透煞而煞逢合"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-YIN-035",
+    "name": "伤官格败：佩印而伤轻身旺",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "伤轻身旺佩印",
+      "textTemplate": "伤官轻而身旺，再佩印则无用，伤官格有破。",
+      "plainTextTemplate": "伤官力量较弱而自身很旺，这时再配上印星也起不到作用，所以伤官格受到了破坏。印星本来用来约束过旺的伤官，伤官本身不强时，印星反而成了多余的负担。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "伤官格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "或佩印而伤轻身旺，伤官格败也"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2123,
+        "lineEnd": 2123,
+        "quote": "故伤轻身重而印绶多见，贫穷之格也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-SG-DAIJI-036",
+    "name": "带忌：伤官生财而财又逢合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.flaw",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "groups.财.combinedAway",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "财被合去",
+      "textTemplate": "伤官生财而财星被合，气势不流通，为成中带忌。",
+      "plainTextTemplate": "伤官生财本来是好的组合，但财星被合住了，气势不能顺畅流通，所以成立之中带着一点缺陷。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "格局",
+        "带忌"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 978,
+        "lineEnd": 978,
+        "quote": "伤官生财而财又逢合"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YR-CHENG-037",
+    "name": "阳刃格成",
+    "topics": [
+      "OVERALL",
+      "CAREER"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "path": "groups.财.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.印.present",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "阳刃格成",
+      "textTemplate": "月令阳刃，透官煞制刃并有财印相随，不见伤官，阳刃格成。",
+      "plainTextTemplate": "你的命局以出生月份的阳刃为核心，天干透出官星或七煞来约束阳刃，又有财和印相配合，也没有伤官干扰，所以阳刃格是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "阳刃"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "阳刃透官煞而露财印，不见伤官，阳刃格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YR-BAI-038",
+    "name": "阳刃格败：阳刃无官煞",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "groups.官煞.present",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "阳刃无官煞",
+      "textTemplate": "阳刃而无官煞制伏，刃旺无裁抑，刃格有破。",
+      "plainTextTemplate": "阳刃格局中没有官星或七煞来约束阳刃，阳刃过旺而缺少节制，所以阳刃格受到了破坏。阳刃代表非常刚强的力量，缺少约束时容易走向偏激。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "阳刃"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "阳刃无官煞，刃格败也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-YR-JIU-039",
+    "name": "救应：阳刃用官煞带伤食，而重印以护之",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "重印护官煞",
+      "textTemplate": "阳刃用官煞而带食伤，得重印护官煞，为败中有救。",
+      "plainTextTemplate": "阳刃格依靠官星或七煞，但又带着食伤会克制它们，这时如果印星很重，印能保护官星和七煞，所以原本被破坏的格局得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "阳刃用官煞带伤食，而重印以护之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-JL-CHENG-040",
+    "name": "建禄月劫格成",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.success",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "tenGods.正官.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "any": [
+                    {
+                      "path": "groups.财.present",
+                      "op": "eq",
+                      "value": true
+                    },
+                    {
+                      "path": "groups.印.present",
+                      "op": "eq",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "path": "tenGods.伤官.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.食伤.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "tenGods.七煞.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "groups.食伤.active",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "建禄月劫格成",
+      "textTemplate": "建禄月劫，或用官得财印、或用财得食伤、或用煞得制伏，格成。",
+      "plainTextTemplate": "你的命局属于建禄或月劫格，如果用官星则有财和印配合，用财星则有食伤生财，用七煞则七煞得到克制，所以格局是成立的。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "格局",
+        "建禄月劫"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 958,
+        "lineEnd": 958,
+        "quote": "建禄月劫，透官而逢财印，透财而逢食伤，透煞而遇制伏，建禄月劫之格成也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-JL-BAI-041",
+    "name": "建禄月劫格败：无财官，透煞印",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.failure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "建禄月劫格败",
+      "textTemplate": "建禄月劫无财官而透煞印，煞生印转而助身，格有破。",
+      "plainTextTemplate": "建禄或月劫格中既没有财星也没有官星，却透出七煞和印，七煞生印、印又反过来增强自身，使自身更加过旺，所以格局受到了破坏。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "格局",
+        "建禄月劫"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 969,
+        "lineEnd": 969,
+        "quote": "建禄月劫，无财官，透煞印，建禄月劫之格败也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-09-JL-JIU-042",
+    "name": "救应：建禄月劫伤被合或煞被合",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.rescue",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "建禄月劫"
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "tenGods.正官.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.伤官.combinedAway",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.财.active",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "tenGods.七煞.combinedAway",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "合去忌神",
+      "textTemplate": "建禄月劫用官而伤官被合，或用财而七煞被合，为败中有救。",
+      "plainTextTemplate": "建禄或月劫格用官星时，克制官星的伤官被合住；或者用财星时，干扰财星的七煞被合住，所以原本被破坏的格局得到了补救。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "九、论用神成败救应",
+        "lineStart": 1023,
+        "lineEnd": 1023,
+        "quote": "建禄月劫用官，遇伤而伤被合，用财带煞而煞被合"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-10-BIANHUA-043",
+    "name": "用神变化",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.change",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.changed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "用神变化",
+      "textTemplate": "月令本气为{pattern.baseGod}，因{pattern.changeReason}而改取{pattern.god}为格。",
+      "plainTextTemplate": "出生月份地支的主气本来是{pattern.baseGod}，但因为{pattern.changeReason}，格局改按{pattern.god}来论。也就是说，定格局时还要结合命局中透出和会合的情况，而不只看月份地支的主气。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十、论用神变化",
+        "lineStart": 1052,
+        "lineEnd": 1052,
+        "quote": "然月令所藏不一，而用神遂有变化。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十、论用神变化",
+        "lineStart": 1057,
+        "lineEnd": 1057,
+        "quote": "凡此之类皆用神之变化也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-10-BIANSHAN-044",
+    "name": "变之而善",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.change",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.changeEffect",
+      "op": "eq",
+      "value": "GOOD"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "变之而善",
+      "textTemplate": "用神变化后更合日主需要，变之而善，其格愈美。",
+      "plainTextTemplate": "格局发生变化之后，变得更符合你自身的需要，这种变化是向好的方向发展，格局因此更加出色。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十、论用神变化",
+        "lineStart": 1061,
+        "lineEnd": 1061,
+        "quote": "变之而善，其格愈美；变之不善，其格遂坏"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-10-BIANBUSHAN-045",
+    "name": "变之不善",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.change",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.changeEffect",
+      "op": "eq",
+      "value": "BAD"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "变之不善",
+      "textTemplate": "用神变化后不合日主需要，变之不善，其格受损。",
+      "plainTextTemplate": "格局发生变化之后，变得不符合你自身的需要，这种变化是不利的方向，格局因此受到损害。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十、论用神变化",
+        "lineStart": 1061,
+        "lineEnd": 1061,
+        "quote": "变之不善，其格遂坏"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十、论用神变化",
+        "lineStart": 1063,
+        "lineEnd": 1063,
+        "quote": "如此之类亦多，皆变之不善者也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-11-CHUN-046",
+    "name": "用神纯",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.purity",
+      "op": "eq",
+      "value": "PURE"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "用神纯",
+      "textTemplate": "月令所透诸神互用而两相得，用神纯，气势纯一。",
+      "plainTextTemplate": "出生月份透出的几种力量能够互相配合、彼此得益，用神纯净，整个命局的气势比较专一。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十一、论用神纯杂",
+        "lineStart": 1094,
+        "lineEnd": 1094,
+        "quote": "纯者吉，杂者凶。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十一、论用神纯杂",
+        "lineStart": 1096,
+        "lineEnd": 1096,
+        "quote": "何谓纯？互用而两相得者是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-11-ZA-047",
+    "name": "用神杂",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.purity",
+      "op": "eq",
+      "value": "MIXED"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "用神杂",
+      "textTemplate": "月令所透诸神互用而两不相谋，用神杂，牵掣较多。",
+      "plainTextTemplate": "出生月份透出的几种力量互相配合时各行其是、不能协调，用神显得杂乱，彼此牵制的地方比较多。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十一、论用神纯杂",
+        "lineStart": 1098,
+        "lineEnd": 1098,
+        "quote": "何谓杂？互用而两不相谋者是也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-16-ZAQI-048",
+    "name": "杂气取用",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.zaqi",
+    "ruleType": "lookup",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.isZaQi",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "杂气取用",
+      "textTemplate": "生于四季杂气之月，按透干会支取其清者为用，本局取{pattern.god}。",
+      "plainTextTemplate": "你出生在辰、戌、丑、未这几个季末月份，地支里藏着多种力量，要看天干透出什么、地支会合成什么，选取其中最清晰的作为用神，你的命局取的是{pattern.god}。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十六、论杂气如何取用",
+        "lineStart": 1273,
+        "lineEnd": 1273,
+        "quote": "透干会取其清者用之，杂而不杂也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十六、论杂气如何取用",
+        "lineStart": 1275,
+        "lineEnd": 1275,
+        "quote": "一透则一用，兼透则兼用，透而又会，则透与会并用。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-17-MUKU-049",
+    "name": "四墓不忌刑冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.zaqi",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.isZaQi",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "rel.monthTombClash",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "四墓逢冲",
+      "textTemplate": "月令四墓逢冲，属同气冲动，妨碍较少，但刑冲未必成格。",
+      "plainTextTemplate": "出生月份是辰、戌、丑、未这类库，遇到冲撞属于同类之间的冲动，妨碍比较少；不过遇到刑冲也不一定就能成就格局。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十七、论墓库刑冲之说",
+        "lineStart": 1297,
+        "lineEnd": 1297,
+        "quote": "是故四墓不忌刑冲，刑冲未必成格。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十七、论墓库刑冲之说",
+        "lineStart": 1296,
+        "lineEnd": 1296,
+        "quote": "至于墓之冲，最少关碍。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-12-GAO-050",
+    "name": "格局高：有情兼有力",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.grade",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.grade",
+      "op": "eq",
+      "value": "HIGH"
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "格局有情有力",
+      "textTemplate": "用神与相神配合有情且有力，格局层次较高。",
+      "plainTextTemplate": "命局的用神和辅助用神的“相神”配合默契，而且力量充足，所以格局的层次比较高。用神是命局的核心，相神是帮助它发挥作用的力量，两者都好，整体就更出色。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十二、 论用神格局高低",
+        "lineStart": 1113,
+        "lineEnd": 1113,
+        "quote": "然其理之大纲，亦在有情、有力无力之间而已。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十二、 论用神格局高低",
+        "lineStart": 1180,
+        "lineEnd": 1180,
+        "quote": "又有有情而兼有力，有力而兼有情者。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-12-DI-051",
+    "name": "格局低：无情无力",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.grade",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.grade",
+      "op": "eq",
+      "value": "LOW"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "格局欠情欠力",
+      "textTemplate": "用神配合不合日主需要或力量不足，格局层次偏低。",
+      "plainTextTemplate": "命局中各力量的配合不符合你自身的需要，或者力量不够，所以格局的层次偏低。这种情况下，命局的优势不容易充分发挥出来。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十二、 论用神格局高低",
+        "lineStart": 1113,
+        "lineEnd": 1113,
+        "quote": "然其理之大纲，亦在有情、有力无力之间而已。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十二、 论用神格局高低",
+        "lineStart": 1187,
+        "lineEnd": 1187,
+        "quote": "用神配合辅佐，全在合于日主之需要。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-15-XIANG-052",
+    "name": "相神无破",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.xiang",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "xiangShen.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "xiangShen.damaged",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.status",
+          "op": "eq",
+          "value": "SUCCESS"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 62,
+    "then": {
+      "title": "相神无破",
+      "textTemplate": "相神{xiangShen.tenGod}辅佐用神而无破损，贵格已成。",
+      "plainTextTemplate": "辅助用神的相神是{xiangShen.tenGod}，它能辅佐用神，而且自身没有受到破坏，所以好的格局已经成立。相神就像用神的助手，助手完好，用神才能充分发挥作用。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十五、论相神紧要",
+        "lineStart": 1265,
+        "lineEnd": 1265,
+        "quote": "相神无破，贵格已成"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十五、论相神紧要",
+        "lineStart": 1259,
+        "lineEnd": 1259,
+        "quote": "凡全局之格，赖此一字而成者，均谓之相也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-15-XIANGSHANG-053",
+    "name": "相神相伤",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.xiang",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "xiangShen.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "xiangShen.damaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 72,
+    "then": {
+      "title": "相神受伤",
+      "textTemplate": "相神{xiangShen.tenGod}被合或被冲克，格局随之受损。",
+      "plainTextTemplate": "辅助用神的相神是{xiangShen.tenGod}，它被合住，或者被冲、被克，格局也因此跟着受损。相神就像用神的助手，助手出了问题，用神也难以充分发挥作用。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十五、论相神紧要",
+        "lineStart": 1265,
+        "lineEnd": 1265,
+        "quote": "相神相伤，立败其格。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十五、论相神紧要",
+        "lineStart": 1261,
+        "lineEnd": 1261,
+        "quote": "伤用神甚于伤身，伤相甚于伤用。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-13-YINCHENG-054",
+    "name": "因成得败",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.reversal",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.reversal",
+      "op": "eq",
+      "value": "SUCCESS_TO_FAILURE"
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "因成得败",
+      "textTemplate": "本可成格，因会合变化使救应化为忌，属因成得败。",
+      "plainTextTemplate": "命局本来可以成立格局，但因为会合引起了变化，原本起补救作用的力量变成了不利因素，属于本来能成、却因此变坏的情况。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十三、论用神因成得败因败得成",
+        "lineStart": 1211,
+        "lineEnd": 1211,
+        "quote": "救应化为忌，则因成而得败矣"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-13-YINBAI-055",
+    "name": "因败得成",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.reversal",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.reversal",
+      "op": "eq",
+      "value": "FAILURE_TO_SUCCESS"
+    },
+    "overrides": [],
+    "priority": 70,
+    "then": {
+      "title": "因败得成",
+      "textTemplate": "本有破格之嫌，因会合或位置使忌神化为喜，属因败得成。",
+      "plainTextTemplate": "命局本来有被破坏的迹象，但因为会合或位置的关系，不利的力量反而变成了有利的力量，属于本来有破、却因此变好的情况。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十三、论用神因成得败因败得成",
+        "lineStart": 1211,
+        "lineEnd": 1211,
+        "quote": "忌化为喜，则因败而得成矣"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-18-JISHEN-056",
+    "name": "四吉神能破格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.reversal",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.auspiciousBreaks",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "吉神破格",
+      "textTemplate": "财官印食虽为吉神，用之不当亦能破格，本局{pattern.breaker}即为破格之神。",
+      "plainTextTemplate": "财、官、印、食神虽然通常算好的力量，但如果用得不恰当，同样会破坏格局；你的命局中，{pattern.breaker}就是破坏格局的那个因素。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十八、论四吉神能破格",
+        "lineStart": 1300,
+        "lineEnd": 1300,
+        "quote": "财官印食，四吉神也，然用之不当，亦能破格。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-19-XIONGSHEN-057",
+    "name": "四凶神能成格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.reversal",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.inauspiciousHelps",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "凶神成格",
+      "textTemplate": "煞伤枭刃虽称凶神，施之得宜亦能成格，本局以{xiangShen.tenGod}为相。",
+      "plainTextTemplate": "七煞、伤官、偏印、阳刃虽然通常被称为不利的力量，但只要运用得当，也能成就格局；你的命局以{xiangShen.tenGod}作为辅助用神的相神。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十九、论四凶神能成格",
+        "lineStart": 1308,
+        "lineEnd": 1308,
+        "quote": "煞伤枭刃，四凶神也，然施之得宜，亦能成格。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-XIANHOU-058",
+    "name": "生克先后：时上为忌",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.lateHarm",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "pattern.status",
+          "op": "in",
+          "value": [
+            "SUCCESS_WITH_FLAW",
+            "FAILURE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "先后有别",
+      "textTemplate": "忌神落在时柱归宿之地，先成后破，晚景宜多加留意。",
+      "plainTextTemplate": "不利的力量落在代表归宿的时柱上，事情往往先顺利、后受阻，晚年阶段宜多加留意。时柱在八字中对应人生较晚的阶段，所以这种影响多在后期显现。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1313,
+        "lineEnd": 1313,
+        "quote": "然有同此生克，而先后之间，遂分吉凶者"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1361,
+        "lineEnd": 1361,
+        "quote": "时遇忌神生旺，晚景必悴。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十六、生时",
+        "lineStart": 118,
+        "lineEnd": 118,
+        "quote": "生时乃归宿之地"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-20-WANJI-059",
+    "name": "生克先后：时上为喜",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.order",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.lateHelp",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "pattern.status",
+          "op": "in",
+          "value": [
+            "FAILURE_WITH_RESCUE",
+            "SUCCESS_WITH_FLAW",
+            "SUCCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "晚景有助",
+      "textTemplate": "喜用落在时柱归宿之地，先难后成，晚运较佳。",
+      "plainTextTemplate": "有利的力量落在代表归宿的时柱上，事情往往先有困难、后来成就，晚年的运势比较好。时柱在八字中对应人生较晚的阶段，所以这种助力多在后期显现。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1361,
+        "lineEnd": 1361,
+        "quote": "时逢喜神生旺，晚福必佳"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-ZHUANWANG-060",
+    "name": "一方专旺格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "专旺"
+    },
+    "overrides": [],
+    "priority": 85,
+    "then": {
+      "title": "专旺格",
+      "textTemplate": "日主得一方秀气，成{pattern.outerName}，宜顺其旺势，忌官煞逆之。",
+      "plainTextTemplate": "你自身得到同一类五行的强力支持，形成了{pattern.outerName}。这种格局适合顺着这股旺盛的气势走，不适合用官星或七煞去逆着压制。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2345,
+        "lineEnd": 2345,
+        "quote": "有取五行一方秀气者"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2346,
+        "lineEnd": 2346,
+        "quote": "得一方秀气者，有曲直、炎上、稼穑、从革、润下五种格局，以一方专旺之气也。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十、形象",
+        "lineStart": 88,
+        "lineEnd": 88,
+        "quote": "一者为独，曲直炎上之类也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-CONGCAI-061",
+    "name": "从财格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "从财"
+    },
+    "overrides": [],
+    "priority": 85,
+    "then": {
+      "title": "从财格",
+      "textTemplate": "日主无根而财势偏旺，舍而从财，宜顺财势，不宜扶身。",
+      "plainTextTemplate": "你自身没有根基支撑，而财星的势力特别旺，所以放弃自身、顺从财星，适合顺着财的气势，不宜再去增强自身。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "有弃命保财者，四柱皆财而身无气，舍而从之，格成大贵。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十二 从象",
+        "lineStart": 230,
+        "lineEnd": 230,
+        "quote": "日主孤立无气，无地人元，绝无一毫生扶之意，财官强甚，乃为真从也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十二 从象",
+        "lineStart": 2209,
+        "lineEnd": 2209,
+        "quote": "满局财星，谓之从财。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-CONGSHA-062",
+    "name": "从煞格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "从煞"
+    },
+    "overrides": [],
+    "priority": 85,
+    "then": {
+      "title": "从煞格",
+      "textTemplate": "日主无根而官煞偏旺，舍而从煞，宜顺官煞之势。",
+      "plainTextTemplate": "你自身没有根基支撑，而官星、七煞的势力特别旺，所以放弃自身、顺从官煞，适合顺着官煞的气势走。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "有弃命从煞者，四柱皆煞，而日主无根，舍而从之，格成大贵。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十二 从象",
+        "lineStart": 2209,
+        "lineEnd": 2209,
+        "quote": "满局官星，谓之从官"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ16-CONGER-063",
+    "name": "从儿格（顺局）",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "从儿"
+    },
+    "overrides": [],
+    "priority": 85,
+    "then": {
+      "title": "从儿格",
+      "textTemplate": "食伤成势而又得财，气势流通，为顺局从儿。",
+      "plainTextTemplate": "命局中食伤形成了强大的气势，又得到财星承接，气势顺畅流通，属于顺从食伤的“从儿格”，是一种顺势的格局。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十六、顺局",
+        "lineStart": 242,
+        "lineEnd": 242,
+        "quote": "从儿不管身强弱，只要吾儿又得儿。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十六、顺局",
+        "lineStart": 243,
+        "lineEnd": 243,
+        "quote": "此为流通，必然富贵。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十六、顺局",
+        "lineStart": 2354,
+        "lineEnd": 2354,
+        "quote": "吾儿又得儿者，必要局中有财，以成生育之意也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-HUAQI-064",
+    "name": "化气格",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "化气"
+    },
+    "overrides": [],
+    "priority": 85,
+    "then": {
+      "title": "化气格",
+      "textTemplate": "日干与他干相合，化神得时乘令，成化气格（化{pattern.transformElementName}），宜顺化神。",
+      "plainTextTemplate": "你的日干和另一个天干相合，合化出来的五行又正好当令得势，因此成为化气格（化为{pattern.transformElementName}），适合顺着化出来的五行发展。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2347,
+        "lineEnd": 2347,
+        "quote": "有从化取格者，要化出之物，得时乘令，四支局全。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十三、化象",
+        "lineStart": 232,
+        "lineEnd": 232,
+        "quote": "化得真者只论化"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ14-JIACONG-065",
+    "name": "假从",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "假从"
+    },
+    "overrides": [],
+    "priority": 80,
+    "then": {
+      "title": "假从",
+      "textTemplate": "日主弱而财官强，中有比劫暗生，从之不真，须待岁运扶助所从之神。",
+      "plainTextTemplate": "你自身偏弱而财星、官星很强，但命局中还有比劫在暗中生助自身，所以顺从得不彻底，需要等到大运流年去扶助所顺从的力量。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十四、假从",
+        "lineStart": 235,
+        "lineEnd": 235,
+        "quote": "真从之象有几人，假从亦可发其身。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十四、假从",
+        "lineStart": 236,
+        "lineEnd": 236,
+        "quote": "中有比劫暗生，从之不真。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十四、假从",
+        "lineStart": 2300,
+        "lineEnd": 2300,
+        "quote": "假从者，如人之根浅力薄，不能自立，局中虽有劫印，亦自顾不暇，而日主亦难依靠，只得投从于人也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ15-JIAHUA-066",
+    "name": "假化",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "假化"
+    },
+    "overrides": [],
+    "priority": 80,
+    "then": {
+      "title": "假化",
+      "textTemplate": "日干逢合而化神不足或有暗扶，为假化，须待岁运扶起化神。",
+      "plainTextTemplate": "日干虽然与别的天干相合，但合化出来的五行力量不足，或者自身还有暗中的扶助，属于不完全的“假化”，需要等到大运流年把化出的五行扶起来。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "外格"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十五、假化",
+        "lineStart": 238,
+        "lineEnd": 238,
+        "quote": "假化之人亦多贵"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十五、假化",
+        "lineStart": 239,
+        "lineEnd": 239,
+        "quote": "则不真化。至于岁运扶起合神，制伏忌神，虽为假化，亦可取富贵"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十五、假化",
+        "lineStart": 2329,
+        "lineEnd": 2329,
+        "quote": "故假化比真化尤难，更宜细究，庶得假化之机。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS10-LIANGQI-067",
+    "name": "两气成象",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.twoQi",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "两气成象",
+      "textTemplate": "全局由{image.twoQiName}两气构成，象不可破，宜顺其势。",
+      "plainTextTemplate": "整个命局只由{image.twoQiName}两种五行构成，这种组合的形态不能被破坏，适合顺着它的气势发展。一旦有其他五行介入打破这种组合，原有的优势就会消失。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十、形象",
+        "lineStart": 83,
+        "lineEnd": 83,
+        "quote": "两气合而成象，象不可破也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS10-CHENGJU-069",
+    "name": "成局干透一官星",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "pattern.image",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "image.selfFrame",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "成局透官",
+      "textTemplate": "地支成日主之局而干透一官星，官星无力，名利难成。",
+      "plainTextTemplate": "地支会合成了与你自身同类的局，但天干只透出一个官星，这个官星力量不足，名利方面难以成就。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "pattern"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十、形象",
+        "lineStart": 101,
+        "lineEnd": 101,
+        "quote": "成局干透一官星，左边右边空碌碌。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-DONGMU-070",
+    "name": "冬木逢水难贵",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "elements.FIRE.significant",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "冬木寒冻",
+      "textTemplate": "木生冬令而印绶当令，冻水不能生木，局中缺火，宜待火运调候。",
+      "plainTextTemplate": "木属性的你出生在冬天，印星（水）正当令，寒冷的水难以滋养木，命局中又缺少火，适合等到有火的运来调和寒气。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1239,
+        "lineEnd": 1239,
+        "quote": "而冬木逢水，虽透官星，亦难必贵，盖金寒而水益冻，冻水不能生木，其理然也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-DONGMUHUO-071",
+    "name": "冬木透食伤调候",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-14-DONGMU-070"
+    ],
+    "priority": 80,
+    "then": {
+      "title": "寒木向阳",
+      "textTemplate": "冬木逢火，既可泄身又可调候，尤为秀气。",
+      "plainTextTemplate": "冬天出生的木遇到火，火既能疏泄自身过旺的力量，又能温暖寒冷，所以格外能显出才华。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1239,
+        "lineEnd": 1239,
+        "quote": "而用之冬木，尤为秀气，以冬木逢火，不惟可以泄身，而即可以调候也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-XIAMU-072",
+    "name": "夏木伤官佩印",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "SUMMER"
+        },
+        {
+          "path": "pattern.name",
+          "op": "in",
+          "value": [
+            "伤官",
+            "食神"
+          ]
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SG-YIN-035",
+      "ZPZQ-09-SHI-BAI-022"
+    ],
+    "priority": 80,
+    "then": {
+      "title": "夏木得润",
+      "textTemplate": "夏木火炎，得印绶之水润泽，其秀百倍。",
+      "plainTextTemplate": "夏天出生的木火气旺盛，得到印星之水的滋润，才华能够成倍地显现出来。夏天炎热干燥，木最需要水分，有水润泽，才华就更容易展现。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1243,
+        "lineEnd": 1243,
+        "quote": "伤官佩印，随时可用，而用之夏木，其秀百倍，火济水，水济火也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1253,
+        "lineEnd": 1253,
+        "quote": "而夏木火盛，轻用之亦秀而贵"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-XIAMUCAI-073",
+    "name": "夏木伤官用财",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "SUMMER"
+        },
+        {
+          "path": "pattern.name",
+          "op": "in",
+          "value": [
+            "伤官",
+            "食神"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "夏木用财",
+      "textTemplate": "夏木用财，燥土不甚灵秀，贵而不甚秀。",
+      "plainTextTemplate": "夏天出生的木以财星为用，但这时的土偏干燥，灵秀之气不足，即使有地位，才华也不算特别出众。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1249,
+        "lineEnd": 1249,
+        "quote": "伤官用财，即为秀气，而用之夏木，贵而不甚秀，燥土不甚灵秀也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-DONGSHUI-074",
+    "name": "冬水伤官用财",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "WINTER"
+        },
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "伤官"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "elements.FIRE.significant",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-SG-CHENG-029"
+    ],
+    "priority": 60,
+    "then": {
+      "title": "冬金伤官用财",
+      "textTemplate": "冬令金水伤官用财而无火，冻水不能生木，即使小富亦多不贵。",
+      "plainTextTemplate": "冬天出生、金属性水属性的伤官以财星为用，但命局中没有火，寒冷的水难以滋养木，即使有些小财富，也多半难以显达。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1247,
+        "lineEnd": 1247,
+        "quote": "伤官用财，本为贵格，而用之冬水，即使小富，亦多不贵，冻水不能生木也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-TONGMING-075",
+    "name": "木火通明",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "SPRING"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "木火通明",
+      "textTemplate": "春木逢火，木火通明，秀气发露。",
+      "plainTextTemplate": "春天出生的木遇到火，木生火、火显木，木与火互相映衬，才华得以充分显露。春天的木生机旺盛，火能把这份生机化作光彩，是一种很有灵气的组合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1251,
+        "lineEnd": 1251,
+        "quote": "春木逢火，木火通明，不利见官"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2252,
+        "lineEnd": 2252,
+        "quote": "盖木逢火则明"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-XIANGHAN-076",
+    "name": "金水相涵",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "month.season",
+          "op": "eq",
+          "value": "AUTUMN"
+        },
+        {
+          "any": [
+            {
+              "path": "groups.食伤.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "image.frameElement",
+              "op": "eq",
+              "value": "WATER"
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "金水相涵",
+      "textTemplate": "秋金遇水，金水相涵，秀气流通。",
+      "plainTextTemplate": "秋天出生的金遇到水，金生水、水润金，金与水互相滋养，才华得以顺畅流通。秋天的金比较锐利，有水调和后会变得柔和，是一种很有灵气的组合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1251,
+        "lineEnd": 1251,
+        "quote": "秋金遇水，则为金水相涵"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2252,
+        "lineEnd": 2252,
+        "quote": "金生水则灵"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS29-HAN-077",
+    "name": "寒之甚",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climate",
+          "op": "eq",
+          "value": "COLD"
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气候偏寒",
+      "textTemplate": "全局偏寒而缺暖，寒之甚则发育不易，宜待暖运。",
+      "plainTextTemplate": "整个命局偏寒冷而缺少温暖，寒气过重时不利于生发成长，适合等到温暖的运来调和。就像天气太冷万物难以生长，命局过寒时各方面的发展也会受到限制。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十九、寒暖",
+        "lineStart": 157,
+        "lineEnd": 157,
+        "quote": "天道有寒暖，发育万物，人道行之，不可过也。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十九、寒暖",
+        "lineStart": 158,
+        "lineEnd": 158,
+        "quote": "得气之寒，遇暖而发"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS29-NUAN-078",
+    "name": "暖之至",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climate",
+          "op": "eq",
+          "value": "HOT"
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气候偏暖",
+      "textTemplate": "全局偏暖而缺寒，暖之至则燥烈，宜待寒运调剂。",
+      "plainTextTemplate": "整个命局偏温暖而缺少寒凉，过热时会显得燥烈，适合等到寒凉的运来调节。就像天气太热容易焦躁，命局过暖时也需要一些清凉来平衡。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十九、寒暖",
+        "lineStart": 158,
+        "lineEnd": 158,
+        "quote": "得气之暖，逢寒而成。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS30-ZAO-079",
+    "name": "过于燥",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climateInfo.moisture",
+          "op": "eq",
+          "value": "DRY"
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气候偏燥",
+      "textTemplate": "全局过于燥，烈而有祸，宜得湿润调剂。",
+      "plainTextTemplate": "整个命局过于干燥，燥烈容易带来波折，适合得到湿润的力量来调节。就像土地久旱缺水，命局需要水分滋润才能恢复平衡。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十、燥湿",
+        "lineStart": 161,
+        "lineEnd": 161,
+        "quote": "过于燥者，烈而有祸。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS30-SHI-080",
+    "name": "过于湿",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climateInfo.moisture",
+          "op": "eq",
+          "value": "WET"
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气候偏湿",
+      "textTemplate": "全局过于湿，滞而无成，宜得温暖调剂。",
+      "plainTextTemplate": "整个命局过于潮湿，湿滞容易让事情难以成就，适合得到温暖的力量来调节。就像连日阴雨不晴，命局需要阳光和温暖来驱散湿气。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十、燥湿",
+        "lineStart": 161,
+        "lineEnd": 161,
+        "quote": "过于湿者，滞而无成"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-14-TIAOHOU-081",
+    "name": "调候得宜",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climateInfo.urgent",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "调候得宜",
+      "textTemplate": "气候虽偏，局中已有{climateInfo.needElementName}调候，寒暖燥湿得以调和。",
+      "plainTextTemplate": "命局的气候虽然有所偏颇，但局中已经有{climateInfo.needElementName}来调节，寒暖燥湿得到了调和。也就是说，命局自身已经具备了弥补气候偏差的条件。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1237,
+        "lineEnd": 1237,
+        "quote": "论命惟以月令用神为主，然亦须配气候而互参之。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 797,
+        "lineEnd": 797,
+        "quote": "气候太寒太燥，以调和气候为急。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-02-SISHI-082",
+    "name": "四时五行宜忌得宜",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "climateInfo.seasonalFit",
+      "op": "eq",
+      "value": "GOOD"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "四时得宜",
+      "textTemplate": "日主生于{month.seasonName}，局中配置合乎四时五行所宜。",
+      "plainTextTemplate": "你出生在{month.seasonName}，命局中的配置符合这个季节里五行所适宜的方向。不同季节出生的人对五行冷暖燥湿的需求不同，你的命局与出生季节的需要相合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论五行生克制化宜忌（录徐大升）",
+        "lineStart": 162,
+        "lineEnd": 162,
+        "quote": "要知命理深微，无非四时五行、生克制化、衰顺逆之理"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之木宜忌（节录《穷通宝鉴》）",
+        "lineStart": 132,
+        "lineEnd": 132,
+        "quote": "春月之木，余寒犹存，喜火温煖"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之火宜忌（节录《穷通宝鉴》）",
+        "lineStart": 138,
+        "lineEnd": 138,
+        "quote": "夏月之火，乘旺秉权。逢水制则免自焚之咎"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附四时之土宜忌（节录《穷通宝鉴》）",
+        "lineStart": 142,
+        "lineEnd": 142,
+        "quote": "春月之土，其势孤虚。喜火生扶，恶木太过"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之金宜忌（节录《穷通宝鉴》）",
+        "lineStart": 149,
+        "lineEnd": 149,
+        "quote": "秋月之金，得令当权。火来煅炼，遂成钟鼎之材"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之水宜忌（节录《穷通宝鉴》）",
+        "lineStart": 155,
+        "lineEnd": 155,
+        "quote": "冬月之水，司令当权。遇火则暖除寒"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "具体宜忌按 F2 第132–155行四时五行宜忌表计算，见 feature-engine-v2-spec。"
+  },
+  {
+    "id": "ZPZQ-02-SISHIJI-083",
+    "name": "四时五行犯忌",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "climate",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "climateInfo.seasonalFit",
+      "op": "eq",
+      "value": "BAD"
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "四时犯忌",
+      "textTemplate": "日主生于{month.seasonName}，局中所旺之神犯四时五行所忌。",
+      "plainTextTemplate": "你出生在{month.seasonName}，命局中旺盛的力量恰好触犯了这个季节里五行所忌讳的方向。不同季节出生的人对五行冷暖燥湿的需求不同，你命局中的旺气与出生季节的需要相冲突。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "调候"
+      ],
+      "section": "climate"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论五行生克制化宜忌（录徐大升）",
+        "lineStart": 162,
+        "lineEnd": 162,
+        "quote": "要知命理深微，无非四时五行、生克制化、衰顺逆之理"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之木宜忌（节录《穷通宝鉴》）",
+        "lineStart": 133,
+        "lineEnd": 133,
+        "quote": "切忌火旺，而招自焚之患"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之火宜忌（节录《穷通宝鉴》）",
+        "lineStart": 139,
+        "lineEnd": 139,
+        "quote": "遇水克，难免损灭之灾"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附四时之土宜忌（节录《穷通宝鉴》）",
+        "lineStart": 143,
+        "lineEnd": 143,
+        "quote": "忌火煅炼焦坼"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之金宜忌（节录《穷通宝鉴》）",
+        "lineStart": 150,
+        "lineEnd": 150,
+        "quote": "水盛未免沉潜之患"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论四时之水宜忌（节录《穷通宝鉴》）",
+        "lineStart": 153,
+        "lineEnd": 153,
+        "quote": "忌火旺太炎"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS17-WANG-084",
+    "name": "旺则宜泄宜伤",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "strength.level",
+      "op": "in",
+      "value": [
+        "STRONG",
+        "VERY_STRONG"
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "日主偏旺",
+      "textTemplate": "日主偏旺，宜泄宜伤，喜食伤、财、官煞裁抑。",
+      "plainTextTemplate": "你自身的力量偏旺，适合疏泄和适当消耗，喜欢食伤、财星、官煞这类能发挥或节制自身的力量来平衡。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "旺衰"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十七、衰旺",
+        "lineStart": 122,
+        "lineEnd": 122,
+        "quote": "旺则宜泄宜伤，衰则喜帮喜助，子平之理也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 795,
+        "lineEnd": 795,
+        "quote": "日元强者抑之，日元弱者扶之"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十三、体用",
+        "lineStart": 109,
+        "lineEnd": 109,
+        "quote": "要在扶之抑之得其宜。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS17-SHUAI-085",
+    "name": "衰则喜帮喜助",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "strength.level",
+      "op": "in",
+      "value": [
+        "WEAK",
+        "VERY_WEAK"
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "日主偏弱",
+      "textTemplate": "日主偏弱，喜帮喜助，宜印比生扶。",
+      "plainTextTemplate": "你自身的力量偏弱，喜欢得到帮助和支持，适合印星和比劫这类能生助自身的力量。自身力量不足时，有了生助才能更好地承担命局中的其他力量。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "旺衰"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十七、衰旺",
+        "lineStart": 122,
+        "lineEnd": 122,
+        "quote": "旺则宜泄宜伤，衰则喜帮喜助，子平之理也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十、论时说以讹传讹",
+        "lineStart": 1704,
+        "lineEnd": 1704,
+        "quote": "论生克，则不察喜忌，而以伤旺扶弱为定法",
+        "note": "扶抑只是取用之一，须结合格局喜忌"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-06-DESHI-086",
+    "name": "得时不旺",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.inSeason",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "得时不旺",
+      "textTemplate": "日主虽得月令，但克泄过重、助者寡少，得时而不旺。",
+      "plainTextTemplate": "你自身虽然出生在有利的月份，但受到的克制和消耗过重，帮助自身的力量又少，所以虽然得时，却并不算旺。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "旺衰"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "六、论十干得时不旺失时不弱",
+        "lineStart": 626,
+        "lineEnd": 626,
+        "quote": "犹如春木虽强，金太重而木亦危。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "六、论十干得时不旺失时不弱",
+        "lineStart": 627,
+        "lineEnd": 627,
+        "quote": "大致得时为旺，失时为衰；党众为强，助寡为弱。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·十七、衰旺",
+        "lineStart": 717,
+        "lineEnd": 717,
+        "quote": "是得时不旺也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-06-SHISHI-087",
+    "name": "失时不弱",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.inSeason",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "失时不弱",
+      "textTemplate": "日主虽失月令，但根深党众，失时而不弱。",
+      "plainTextTemplate": "你自身虽然出生在不利的月份，但根基深厚、同类的助力众多，所以虽然失时，却并不算弱。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "旺衰"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "六、论十干得时不旺失时不弱",
+        "lineStart": 626,
+        "lineEnd": 626,
+        "quote": "秋木虽弱，木根深而木亦强。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "六、论十干得时不旺失时不弱",
+        "lineStart": 628,
+        "lineEnd": 628,
+        "quote": "是故十干不论月令休囚，只要四柱有根，便能受财官食神而当伤官七煞。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·十七、衰旺",
+        "lineStart": 717,
+        "lineEnd": 717,
+        "quote": "是失时不弱也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS18-ZHONGHE-088",
+    "name": "中和",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "eq",
+          "value": "BALANCED"
+        },
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "BALANCED"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "五行中和",
+      "textTemplate": "日主与五行较为中和，中和为子平要法。",
+      "plainTextTemplate": "你自身与命局中的五行力量比较均衡，不过强也不过弱，这种中和是八字判断中很看重的状态。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "旺衰"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十八、中和",
+        "lineStart": 125,
+        "lineEnd": 125,
+        "quote": "到底中和，乃为至贵。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "十四、论用神配气候得失",
+        "lineStart": 1257,
+        "lineEnd": 1257,
+        "quote": "凡八字必以中和为贵"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十四、精神",
+        "lineStart": 112,
+        "lineEnd": 112,
+        "quote": "要在损之益之得其中。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS19-YUANLIU-089",
+    "name": "源流得所",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "flow.result",
+      "op": "eq",
+      "value": "GOOD"
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "源流得所",
+      "textTemplate": "全局以{flow.sourceName}为源头，流至{flow.endName}而止，所止为喜神，归路良好。",
+      "plainTextTemplate": "整个命局以{flow.sourceName}为起点，气势一路流动到{flow.endName}为止，而最终落脚的正是有利的力量，所以气势的归宿很好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "源流"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十九、源流",
+        "lineStart": 128,
+        "lineEnd": 128,
+        "quote": "流去之处，是所喜之神，即在此住了，乃为好归路"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS19-ZUZHI-090",
+    "name": "源流受阻",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "flow.result",
+      "op": "eq",
+      "value": "BLOCKED"
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "源流受阻",
+      "textTemplate": "全局以{flow.sourceName}为源头，中途受{flow.blockerName}阻节，气势不畅。",
+      "plainTextTemplate": "整个命局以{flow.sourceName}为起点，但中途受到{flow.blockerName}的阻挡，气势不能顺畅流通。就像河流被拦住，气势难以顺利到达它该去的地方。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "源流"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十九、源流",
+        "lineStart": 128,
+        "lineEnd": 128,
+        "quote": "如未曾流到吉方，中间即遇阻节，看其阻住之神何神，以断其休咎"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS20-TONGGUAN-091",
+    "name": "通关有神",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "flow.bridge",
+      "op": "eq",
+      "value": "PRESENT"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "通关有神",
+      "textTemplate": "{flow.conflictName}两神对峙，得{flow.bridgeName}通关，气势得以流通。",
+      "plainTextTemplate": "{flow.conflictName}两种力量互相冲突对峙，幸而有{flow.bridgeName}在中间起衔接作用，气势因此得以流通。这就像在两个对立的力量之间架起一座桥梁，把冲突转化为流通。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "通关"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十、通关",
+        "lineStart": 130,
+        "lineEnd": 130,
+        "quote": "此关若通也，相邀入洞户。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 799,
+        "lineEnd": 799,
+        "quote": "两神对峙，强弱均平，各不相下，须调和之为美，此以通关为用也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十、通关",
+        "lineStart": 894,
+        "lineEnd": 894,
+        "quote": "通关者，引通克制之神也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS20-QUE-092",
+    "name": "两神对峙缺通关",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "flow.bridge",
+      "op": "eq",
+      "value": "MISSING"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "缺通关之神",
+      "textTemplate": "{flow.conflictName}两神对峙而缺{flow.bridgeName}通关，须待岁运弥补。",
+      "plainTextTemplate": "{flow.conflictName}两种力量互相冲突对峙，却缺少{flow.bridgeName}在中间衔接，需要等到大运流年带来这种力量来弥补。没有这座中间的桥梁，两种力量的冲突就难以化解。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "通关"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "八、论用神",
+        "lineStart": 948,
+        "lineEnd": 948,
+        "quote": "通关之法，极为重要，如原局无通关之神，亦必运程弥其缺憾，方有发展。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS23-QING-093",
+    "name": "清气",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "purity.level",
+      "op": "eq",
+      "value": "CLEAR"
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "一局清气",
+      "textTemplate": "全局清纯，诸神循序得所，一清到底有精神。",
+      "plainTextTemplate": "整个命局清纯，各种力量各就其位、井然有序，从头到尾清晰一致，显得有精神。清纯意味着各种力量不杂乱、不互相干扰，整体结构比较理想。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "清浊"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十三、清气",
+        "lineStart": 139,
+        "lineEnd": 139,
+        "quote": "一清到底有精神，管取生平富贵真。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十三、清气",
+        "lineStart": 1292,
+        "lineEnd": 1292,
+        "quote": "清而有气，则精神贯足"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS24-ZHUO-094",
+    "name": "浊气",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "purity.level",
+      "op": "eq",
+      "value": "TURBID"
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "浊气偏重",
+      "textTemplate": "全局浊气偏重，喜忌交杂，须待行运去浊。",
+      "plainTextTemplate": "整个命局杂乱之气偏重，有利和不利的力量交错混杂，需要等到行运时去除这些杂乱。浊气意味着各种力量混杂、互相干扰，整体结构不够清晰。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "清浊"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十四、浊气",
+        "lineStart": 142,
+        "lineEnd": 142,
+        "quote": "满盘浊气令人苦，一局清枯也苦人"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十四、浊气",
+        "lineStart": 143,
+        "lineEnd": 143,
+        "quote": "柱中要寻他清气不出，行运又不能去其浊气，必是贫贱。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十四、浊气",
+        "lineStart": 1312,
+        "lineEnd": 1312,
+        "quote": "浊者四柱混杂之谓也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS24-BAN-095",
+    "name": "半浊半清",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "purity.level",
+      "op": "eq",
+      "value": "HALF"
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "半浊半清",
+      "textTemplate": "全局清浊参半，多成多败，起伏较多。",
+      "plainTextTemplate": "整个命局清晰与杂乱各占一半，事情往往成败交替，起伏比较多。好处和不足同时存在，所以运势容易时好时坏。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "清浊"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十四、浊气",
+        "lineStart": 142,
+        "lineEnd": 142,
+        "quote": "半浊半清犹是可，多成多败度晨昏。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS25-ZHEN-096",
+    "name": "真神得用",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.trueGod",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "真神得用",
+      "textTemplate": "月令当旺之神透出得用，真神得用，生平可贵。",
+      "plainTextTemplate": "出生月份当令旺盛的力量透出到天干并得到运用，这是真正得力的用神，一生较为可贵。月令当旺的力量根基最深，透出后作用更加可靠。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "真假"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十五、真神",
+        "lineStart": 145,
+        "lineEnd": 145,
+        "quote": "真神得用生平贵"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十五、真神",
+        "lineStart": 1333,
+        "lineEnd": 1333,
+        "quote": "真者，得时秉令之神也；假者，失时退气之神也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS26-JIA-097",
+    "name": "假神为用",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.falseGod",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "假神为用",
+      "textTemplate": "用神不出于月令真神，真假参差，须看暗处是否有真。",
+      "plainTextTemplate": "用神并不是出自出生月份当令的真正力量，真假混杂，还要看隐藏在地支中的力量里是否藏有真正的用神。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "真假"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十六、假神",
+        "lineStart": 148,
+        "lineEnd": 148,
+        "quote": "真假参差难辨论，不明不暗受困顿。提纲不与真神照，暗处寻真也有真。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "通神论·二十六、假神",
+        "lineStart": 1355,
+        "lineEnd": 1355,
+        "quote": "此谓真神失势，假神得局，亦可取用"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS21-GUANSHA-098",
+    "name": "官杀混杂可混",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "purity",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "ZPZQ-09-ZG-HUNSHA-008"
+    ],
+    "priority": 65,
+    "then": {
+      "title": "官杀可混",
+      "textTemplate": "官杀并见而比劫亦旺，官杀同流共派，可以混用。",
+      "plainTextTemplate": "正官和七煞同时出现，但比劫也很旺，这时正官和七煞属于同一类力量，可以一起使用，不算混杂之弊。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "purity"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十一、官杀",
+        "lineStart": 133,
+        "lineEnd": 133,
+        "quote": "官杀混杂来问我，有可有不可。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十一、官杀",
+        "lineStart": 134,
+        "lineEnd": 134,
+        "quote": "败财与比肩双至者，杀可使官混也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS28-SHUNNI-099",
+    "name": "气势不可逆",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.dominantForce",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "气势偏旺",
+      "textTemplate": "全局气势偏于{elements.dominantName}，势已成，可顺而不可逆。",
+      "plainTextTemplate": "整个命局的气势偏向{elements.dominantName}，这种气势已经形成，只可以顺着它，不可以逆着它。就像水流已经有了方向，顺着走比较顺利，硬要逆着走则会遇到阻力。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十八、顺逆",
+        "lineStart": 154,
+        "lineEnd": 154,
+        "quote": "顺逆不齐也，不可逆者，其气势而已矣。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十八、顺逆",
+        "lineStart": 155,
+        "lineEnd": 155,
+        "quote": "其势已成，可顺而不可逆也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS31-YINXIAN-100",
+    "name": "吉神太露",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "usefulGod.transparent",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "usefulGod.exposed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "吉神太露",
+      "textTemplate": "所喜之神透于天干而少护卫，岁运易遇忌神争夺。",
+      "plainTextTemplate": "命局所喜欢的力量显露在天干上，却缺少保护，遇到大运流年时容易被不利的力量争夺。就像宝物露在外面容易被人觊觎，缺少保护时好处容易被削弱。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十一、隐显",
+        "lineStart": 163,
+        "lineEnd": 163,
+        "quote": "吉神太露，起争夺之风"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS32-ZHONGGUA-102",
+    "name": "众寡之势",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.manyVsFew",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "强众敌寡",
+      "textTemplate": "全局众寡悬殊，{elements.dominantName}强众而{elements.weakestName}孤寡，势在去寡。",
+      "plainTextTemplate": "命局中力量强弱悬殊，{elements.dominantName}一方众多而强，{elements.weakestName}一方孤立而少，趋势是顺着强的一方、去掉孤立的一方。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十二、众寡",
+        "lineStart": 167,
+        "lineEnd": 167,
+        "quote": "强众而敌寡者，势在去其寡；强寡而敌众者，势在成乎众。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ18-ZHAN-103",
+    "name": "地战",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.earthWar",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "地支交战",
+      "textTemplate": "地支多相冲交战，地战急如火，变动较急。",
+      "plainTextTemplate": "地支之间多有相冲、互相交战，地支的冲突来得急，生活中的变动也比较急促。地支是命局的根基，根基之间冲突多，变化往往来得比较突然。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "刑冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十八、战局",
+        "lineStart": 251,
+        "lineEnd": 251,
+        "quote": "天战犹自可，地战急如火。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ19-HE-104",
+    "name": "合多不为奇",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.combineCount",
+      "op": "gte",
+      "value": 3
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "合多不流通",
+      "textTemplate": "全局合处较多，合多则不流通、不奋发。",
+      "plainTextTemplate": "命局中相合的地方比较多，合多了气势就不容易流通，人也容易缺少奋发向上的劲头。相合会把力量牵绊在一起，合得太多，各种力量就难以自由发挥作用。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·合局",
+        "lineStart": 254,
+        "lineEnd": 254,
+        "quote": "合有宜不宜，合多不为奇。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·合局",
+        "lineStart": 255,
+        "lineEnd": 255,
+        "quote": "大率多合则不流通，不奋发"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-04-HEXIONG-105",
+    "name": "忌神因合化吉",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.harmfulCombinedAway",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "合去忌神",
+      "textTemplate": "忌神被合去，凶不为凶，格局反清。",
+      "plainTextTemplate": "不利的力量被合住、失去了作用，原本的不利不再成为问题，格局反而变得清晰。相合就像把不利的力量拴住，使它无法再对命局造成妨碍。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 277,
+        "lineEnd": 277,
+        "quote": "此四忌神因合化吉者也。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 278,
+        "lineEnd": 278,
+        "quote": "喜神因合而失其吉，忌神亦因合而失其凶"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-04-HEXI-106",
+    "name": "喜神因合失吉",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.usefulCombinedAway",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "喜神被合",
+      "textTemplate": "喜用被他干合去，吉不为吉，作用减弱。",
+      "plainTextTemplate": "有利的力量被别的天干合住、受到牵制，原本的好处难以发挥，作用因此减弱。相合就像把有利的力量拴住，使它不能自由地发挥作用。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "合"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四、论十干配合性情",
+        "lineStart": 278,
+        "lineEnd": 278,
+        "quote": "喜神因合而失其吉"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十一、闲神",
+        "lineStart": 226,
+        "lineEnd": 226,
+        "quote": "用神有合，不顾日主"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-07-CHONGJI-107",
+    "name": "忌神被冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.harmfulClashed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "冲去忌神",
+      "textTemplate": "忌神被冲，去其太过，反有助于成格。",
+      "plainTextTemplate": "不利的力量被冲散，去掉了它过多的部分，反而有助于格局的成立。可见冲撞不一定都是坏事，关键要看被冲掉的是好的力量还是坏的力量。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "刑冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 775,
+        "lineEnd": 775,
+        "quote": "喜用被冲，则非美事，忌神被冲，则以成格，非可一例言也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-07-CHONGXI-108",
+    "name": "喜用被冲",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "rel.usefulClashed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "喜用被冲",
+      "textTemplate": "喜用所在之支被冲，刑冲用神尤为破格。",
+      "plainTextTemplate": "有利力量所在的地支被冲，用神受到刑冲是破坏格局最明显的情况。有利的力量被冲散，就像根基被动摇，格局因此容易失去依靠。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "刑冲"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 738,
+        "lineEnd": 738,
+        "quote": "而刑冲用神，尤为破格"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 775,
+        "lineEnd": 775,
+        "quote": "喜用被冲，则非美事"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·八、地支",
+        "lineStart": 50,
+        "lineEnd": 50,
+        "quote": "支神只以冲为重，刑与穿兮动不动。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS09-SHIZHONG-109",
+    "name": "始终得所",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "layout.beginEndGood",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "始终得所",
+      "textTemplate": "年月为始，日时不反背，所喜之神引于时支，始终得所。",
+      "plainTextTemplate": "年柱、月柱是命局的开端，日柱、时柱与之不相违背，所喜欢的力量又延伸到时支，从头到尾都安排得当。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·九、干支总论",
+        "lineStart": 80,
+        "lineEnd": 80,
+        "quote": "始其所始，终其所终，富贵福寿，永乎无穷。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·九、干支总论",
+        "lineStart": 81,
+        "lineEnd": 81,
+        "quote": "凡局中所喜之神，引于时支，有所归者，为始终得所"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS09-TIANFU-110",
+    "name": "天全一气地不载",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.stemsUnrooted",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "干不载根",
+      "textTemplate": "天干一气而地支不能承载，干多无根，不足为贵。",
+      "plainTextTemplate": "天干上是清一色的同类力量，但地支不能给它们提供根基，天干虽多却没有根，所以不足以称为贵。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·九、干支总论",
+        "lineStart": 62,
+        "lineEnd": 62,
+        "quote": "天全一气，不可使地德莫之载。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三、论阴阳生死",
+        "lineStart": 269,
+        "lineEnd": 269,
+        "quote": "虽干支一气，而不通根，不足贵也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ17-MUCI-111",
+    "name": "母慈灭子",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "母慈灭子",
+      "textTemplate": "印绶太旺而无财、食伤调剂，母慈反灭子。",
+      "plainTextTemplate": "印星过于旺盛，又没有财星或食伤来调节，就像母亲过分溺爱反而害了孩子，过多的生助反而成了拖累。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十七、反局",
+        "lineStart": 245,
+        "lineEnd": 245,
+        "quote": "母慈灭子关因异"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十七、反局",
+        "lineStart": 248,
+        "lineEnd": 248,
+        "quote": "太旺谓之慈母，反使火炽百焚灭，是谓灭子。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论五行生克制化宜忌（录徐大升）",
+        "lineStart": 157,
+        "lineEnd": 157,
+        "quote": "木赖水火，水多木漂"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·十七、反局",
+        "lineStart": 2405,
+        "lineEnd": 2405,
+        "quote": "君赖臣生者，印绶太旺之意也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ17-ERJIU-112",
+    "name": "儿能救母",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "儿能救母",
+      "textTemplate": "日主受官煞克制，得食伤制官煞，为儿能救母。",
+      "plainTextTemplate": "你自身受到官星、七煞的克制，但有食伤出来克制官煞，就像孩子能解救母亲，自身因此得到保护。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十七、反局",
+        "lineStart": 245,
+        "lineEnd": 245,
+        "quote": "儿能救母泄天机"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十七、反局",
+        "lineStart": 247,
+        "lineEnd": 247,
+        "quote": "皆儿能生母之意。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ20-JUN-113",
+    "name": "君象",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.role",
+      "op": "eq",
+      "value": "JUN"
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "君盛臣弱",
+      "textTemplate": "日主与比劫满局而财星微弱，宜损上益下，多方助财。",
+      "plainTextTemplate": "你自身和比劫占满了整个命局，而财星非常微弱，适合削减过旺的自身、多方扶助财星，让强弱得到平衡。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十、君象",
+        "lineStart": 257,
+        "lineEnd": 257,
+        "quote": "君不可抗也。贵乎损上以益下。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ21-CHEN-114",
+    "name": "臣象",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.role",
+      "op": "eq",
+      "value": "CHEN"
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "臣盛君衰",
+      "textTemplate": "日主与比劫满局而官星微弱，宜多方助官。",
+      "plainTextTemplate": "你自身和比劫占满了整个命局，而官星非常微弱，适合多方扶助官星，让自身得到适当的约束。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十一、臣象",
+        "lineStart": 260,
+        "lineEnd": 260,
+        "quote": "臣不可过也，贵乎损下而益上"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ22-MU-115",
+    "name": "母象",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.role",
+      "op": "eq",
+      "value": "MU"
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "母旺子孤",
+      "textTemplate": "日主与比劫满局而食伤微弱，宜多方生助食伤。",
+      "plainTextTemplate": "你自身和比劫占满了整个命局，而食伤非常微弱，适合多方生助食伤，让自身的力量有地方发挥。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十二、母象",
+        "lineStart": 263,
+        "lineEnd": 263,
+        "quote": "知慈母恤孤之道，始有瓜瓞无疆之庆。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ23-ZI-116",
+    "name": "子象",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.role",
+      "op": "eq",
+      "value": "ZI"
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "子众母衰",
+      "textTemplate": "日主与比劫满局而印星微弱，宜多方安顿印星。",
+      "plainTextTemplate": "你自身和比劫占满了整个命局，而印星非常微弱，适合多方安顿和照顾印星。印星代表生助和滋养自身的力量，它太弱时，自身虽多却缺少滋养。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十三、子象",
+        "lineStart": 267,
+        "lineEnd": 267,
+        "quote": "知孝了奏亲之方，始克谐成大顺之风。",
+        "note": "原文“孝了”疑为“孝子”之误，摘录保留原字"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-JI-117",
+    "name": "何知其人吉",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "fortune",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "usefulGod.strong",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "xiangShen.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "xiangShen.damaged",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.status",
+          "op": "in",
+          "value": [
+            "SUCCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "喜神为辅弼",
+      "textTemplate": "用神有力，喜神左右辅弼，全局安和，主吉。",
+      "plainTextTemplate": "用神力量充足，有利的力量又在左右辅助它，整个命局安定和谐，主吉利。核心力量稳固，周围又有好的力量配合，整体状态比较安定。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "何知章"
+      ],
+      "section": "fortune"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 199,
+        "lineEnd": 199,
+        "quote": "何知其人吉？喜神为辅弼。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 200,
+        "lineEnd": 200,
+        "quote": "柱中所喜之神，左右终始，皆得其力者必吉"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1819,
+        "lineEnd": 1819,
+        "quote": "喜神者，辅用助主之神也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-XIONG-118",
+    "name": "何知其人凶",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "fortune",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "usefulGod.strong",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "harmful.overwhelming",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 65,
+    "then": {
+      "title": "忌神辗转攻",
+      "textTemplate": "用神无力而忌神过重，局内少备御之神，宜谨慎守成。",
+      "plainTextTemplate": "用神力量不足，而不利的力量过重，命局中又缺少抵御的力量，宜谨慎行事、守住已有的成果。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "何知章"
+      ],
+      "section": "fortune"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 201,
+        "lineEnd": 201,
+        "quote": "何知其人凶？忌神辗转攻。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 202,
+        "lineEnd": 202,
+        "quote": "至于忌神太多，或刑或冲，岁运助之。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1832,
+        "lineEnd": 1832,
+        "quote": "忌神者，损害体用之神也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-JIAN-119",
+    "name": "何知其人贱",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "fortune",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "strength.level",
+                  "op": "in",
+                  "value": [
+                    "WEAK",
+                    "VERY_WEAK"
+                  ]
+                },
+                {
+                  "path": "groups.官煞.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.官煞.level",
+                  "op": "in",
+                  "value": [
+                    "NONE",
+                    "WEAK"
+                  ]
+                },
+                {
+                  "path": "groups.印.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.财.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.官煞.present",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "groups.官煞.level",
+                  "op": "in",
+                  "value": [
+                    "STRONG",
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.印.present",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pattern.status",
+          "op": "eq",
+          "value": "FAILURE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "官星不见",
+      "textTemplate": "官星失其理会，或身轻官重、官轻印重、财重无官、官重无印，进取较难。",
+      "plainTextTemplate": "官星没有得到妥善的配合，比如自身弱而官星重、官星轻而印星重、财星重却没有官星、官星重却没有印星，这类情况下进取会比较难。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "何知章"
+      ],
+      "section": "fortune"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 197,
+        "lineEnd": 197,
+        "quote": "何知其人贱？官星还不见。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 198,
+        "lineEnd": 198,
+        "quote": "身轻官重，官轻印重，财重无官，官重无印者，皆是官星不见也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1801,
+        "lineEnd": 1801,
+        "quote": "如身弱官旺，不用印绶化之，反以伤官强制"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ28-ZHENYUAN-120",
+    "name": "贞元：前半世与后半世",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "fortune",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "path": "layout.lifeHalves",
+      "op": "in",
+      "value": [
+        "EARLY",
+        "LATE"
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "前后半世",
+      "textTemplate": "以年月为元亨、日时为利贞，本局喜用偏聚于{layout.lifeHalvesName}。",
+      "plainTextTemplate": "年柱、月柱代表前半生，日柱、时柱代表后半生；你命局中有利的力量偏重聚集在{layout.lifeHalvesName}。可以据此大致看出，有利的影响更偏向人生的哪一段。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "贞元"
+      ],
+      "section": "fortune"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十九、贞元",
+        "lineStart": 338,
+        "lineEnd": 338,
+        "quote": "年月吉者，前半世吉，日时吉者，后半世吉。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS33-ZHENDUI-121",
+    "name": "震兑相持",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.woodMetal",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "金木相持",
+      "textTemplate": "金木两气对峙，震兑势不两立而有相成者存，须看所喜在何方。",
+      "plainTextTemplate": "金和木两种力量互相对峙，金木之间势难两立，但也有互相成就的一面，需要看你所喜欢的是哪一方。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十三、震兑",
+        "lineStart": 170,
+        "lineEnd": 170,
+        "quote": "震兑主仁义之真机，势不两立，而有相成者存。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS34-KANLI-122",
+    "name": "坎离相持",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "flow",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "image.waterFire",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "水火相持",
+      "textTemplate": "水火两气对峙，坎离成不独成而有相持者在。",
+      "plainTextTemplate": "水和火两种力量互相对峙，水火难以单独成就，彼此之间存在相互牵制的关系。水火性质相反，力量相当时容易互相牵制，需要结合整体命局来判断利弊。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "总览"
+      ],
+      "section": "flow"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十四、坎离",
+        "lineStart": 173,
+        "lineEnd": 173,
+        "quote": "坎离宰天地之中气，成不独成，而有相持者在。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS15-YUELING-124",
+    "name": "喜神得令",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "usefulGod.inSeason",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "喜神得令",
+      "textTemplate": "喜用得月令之气，力量充足。",
+      "plainTextTemplate": "有利的力量得到了出生月份的旺气支持，力量充足。月令是八字中力量最强的位置，得到它的支持，有利力量的作用就更加明显。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·十五、月令",
+        "lineStart": 116,
+        "lineEnd": 116,
+        "quote": "气象得令者吉，喜神得令者吉"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-LQ11-XIANSHEN-125",
+    "name": "日主无私意牵制",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "relation",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "rel.dayMasterCombined",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "rel.usefulCombinedAway",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.status",
+          "op": "eq",
+          "value": "SUCCESS"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "用神无羁绊",
+      "textTemplate": "日主与用神均无合绊，足以成其大志。",
+      "plainTextTemplate": "你自身和用神都没有被合住牵绊，能够充分发挥作用，足以成就较大的志向。不受牵绊，意味着这两股力量都能自由施展。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·十一、闲神",
+        "lineStart": 228,
+        "lineEnd": 228,
+        "quote": "日主乘用神而驰骤，无私意牵制也；用神随日主而驰骤，无私情羁绊也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-02-SHENGKE-126",
+    "name": "五行过盛反伤",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "elements.overGeneration",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "生多为克",
+      "textTemplate": "{elements.overGenerationName}，生扶太过反成其害。",
+      "plainTextTemplate": "{elements.overGenerationName}，生助过多反而变成了伤害，就像溺爱过度也会带来坏处。帮助超过了实际需要，好事也可能变成坏事。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "总览"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "附论五行生克制化宜忌（录徐大升）",
+        "lineStart": 157,
+        "lineEnd": 157,
+        "quote": "金赖土生，土多金埋；土赖火生，火多土焦；火赖木生，木多火炽；木赖水火，水多木漂；水赖金生，金多水浊。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-TS27-GANGROU-127",
+    "name": "刚柔相济",
+    "topics": [
+      "OVERALL"
+    ],
+    "category": "strength",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "usefulGod.balancedTemper",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "刚柔相济",
+      "textTemplate": "制化之神能引日主性情，刚柔得宜。",
+      "plainTextTemplate": "命局中起克制和化解作用的力量能够引导你的性情，使刚强与柔和搭配得当。这样的性格既不过于强硬，也不过于软弱，处事比较得体。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "总览"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十七、刚柔",
+        "lineStart": 151,
+        "lineEnd": 151,
+        "quote": "柔刚不一也，善为制者，但引其性情而已矣。"
+      }
+    ],
+    "status": "reviewed"
+  }
+]

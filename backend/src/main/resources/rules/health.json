@@ -1,0 +1,1084 @@
+[
+  {
+    "id": "DTS-JB-001",
+    "name": "五行和者一世无灾",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "BALANCED"
+        },
+        {
+          "path": "rel.earthWar",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "climate",
+          "op": "notIn",
+          "value": [
+            "COLD",
+            "HOT"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "五行调和",
+      "textTemplate": "五行调和，气血较为平顺，整体健康倾向较好。",
+      "plainTextTemplate": "命局中的五行比较调和，气血运行较为平顺，整体的健康倾向比较好。五行平衡时身体状态相对稳定，但仍需保持良好的生活习惯。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 294,
+        "lineEnd": 294,
+        "quote": "五行和者，一世无灾。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 2852,
+        "lineEnd": 2852,
+        "quote": "或不和，或太过不及，则病有风、热、湿、燥、寒之症矣。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-JB-002",
+    "name": "血气乱者生平多疾",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "EXTREME"
+        },
+        {
+          "path": "rel.earthWar",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "气血不和",
+      "textTemplate": "五行偏枯或地支交战，气血易失和，健康上需多留意调养。",
+      "plainTextTemplate": "五行偏于某一方面，或者地支之间互相冲突，气血容易失调，健康上需要多留意调养。这类情况提示身体状态容易受影响，宜注意休息和保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 296,
+        "lineEnd": 296,
+        "quote": "血气乱者，生平多疾。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 297,
+        "lineEnd": 297,
+        "quote": "五气反逆，上下不通，往来不顺，谓之乱，主人多病。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-JB-003",
+    "name": "忌神入五脏",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "health.organ",
+      "op": "exists"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "需留意{health.organ}",
+      "textTemplate": "忌神{health.harmfulElementName}克入{health.targetElementName}，按五行对应，健康上需留意{health.organ}方面的调养。",
+      "plainTextTemplate": "不利的{health.harmfulElementName}克制了{health.targetElementName}，按五行与身体部位的对应关系，健康上需要留意{health.organ}方面的调养。这只是健康倾向上的提示，仅供参考，具体身体状况请以医生诊断为准。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 298,
+        "lineEnd": 298,
+        "quote": "忌神入五脏而病凶。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 299,
+        "lineEnd": 299,
+        "quote": "忌木而入土则脾病，忌火而入金则肺病，忌土而入水则肾病，忌金而入木则肝病，忌水而入火则心病。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-JB-005",
+    "name": "木不受水",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "palaces.day.damaged",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "elements.WATER.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "气血调养",
+      "textTemplate": "木日主坐支逢冲，木不受水，健康上需留意气血调养。",
+      "plainTextTemplate": "木属性的你，日支受到冲，木难以承受水的作用，健康上需要留意气血方面的调养。这只是健康倾向上的提示，仅供参考，平时宜注意休息和规律生活。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 302,
+        "lineEnd": 302,
+        "quote": "木不受水者血病。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 303,
+        "lineEnd": 303,
+        "quote": "水东流而木逢冲，或虚脱，皆不受水也"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-JB-006",
+    "name": "土不受火",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "EARTH"
+        },
+        {
+          "path": "palaces.day.damaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "脾胃与气机",
+      "textTemplate": "土日主坐支逢冲，土不受火，健康上需留意脾胃与气机。",
+      "plainTextTemplate": "土属性的你，日支受到冲，土难以承受火的作用，健康上需要留意脾胃和气机的调养。这只是健康倾向上的提示，仅供参考，平时宜注意饮食规律。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 304,
+        "lineEnd": 304,
+        "quote": "土不受火者气伤。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·二十五、疾病",
+        "lineStart": 305,
+        "lineEnd": 305,
+        "quote": "土逢冲而虚脱，则不受火"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-HZ-SHOU-007",
+    "name": "何知其人寿",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.longevity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "rel.chongCount",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "path": "rel.combineCount",
+          "op": "lte",
+          "value": 1
+        },
+        {
+          "path": "usefulGod.strong",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "elements.balance",
+          "op": "eq",
+          "value": "BALANCED"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "性定元神厚",
+      "textTemplate": "柱中少冲合，用神有力，性定元神厚，健康根基较稳。",
+      "plainTextTemplate": "四柱中冲、合较少，用神力量充足，心性安定、元气厚实，健康的根基比较稳。命局冲突少、核心力量稳固，反映在健康上是基础比较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 203,
+        "lineEnd": 203,
+        "quote": "何知其人寿？性定元神厚"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 204,
+        "lineEnd": 204,
+        "quote": "静者寿，柱中无冲无合，无缺无贪，则性定矣。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1844,
+        "lineEnd": 1844,
+        "quote": "四柱得地，五行停匀"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-HZ-YAO-008",
+    "name": "气浊神枯",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.longevity",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "groups.印.level",
+              "op": "in",
+              "value": [
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "WEAK",
+                "VERY_WEAK"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "eq",
+              "value": "VERY_WEAK"
+            },
+            {
+              "any": [
+                {
+                  "path": "groups.财.level",
+                  "op": "in",
+                  "value": [
+                    "EXCESS"
+                  ]
+                },
+                {
+                  "path": "groups.官煞.level",
+                  "op": "in",
+                  "value": [
+                    "EXCESS"
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "groups.印.present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "path": "pattern.name",
+              "op": "ne",
+              "value": "外格"
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "元气偏弱",
+      "textTemplate": "气势偏枯而日主少依倚，健康上需格外留意休养。",
+      "plainTextTemplate": "命局气势偏向一方，自身缺少依靠，健康上需要格外留意休息和保养。这种组合反映在健康上，是元气相对不足，更需要规律作息。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 205,
+        "lineEnd": 205,
+        "quote": "何知其人夭？气浊神枯了。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 206,
+        "lineEnd": 206,
+        "quote": "印绶太旺，日主无着落，财杀太旺，日主无依倚"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1882,
+        "lineEnd": 1882,
+        "quote": "身弱而印绶太重，身旺而克泄全无"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-TS29-JB-009",
+    "name": "寒暖失衡",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climate",
+          "op": "in",
+          "value": [
+            "COLD",
+            "HOT"
+          ]
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "寒暖失衡",
+      "textTemplate": "全局寒暖失衡而缺调候，健康上需留意作息与寒温调摄。",
+      "plainTextTemplate": "整个命局寒暖失衡，又缺少调节，健康上需要留意作息规律，并根据冷暖做好调养。过冷或过热都会影响身体状态，平时宜根据季节变化注意保暖和防暑。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·二十九、寒暖",
+        "lineStart": 157,
+        "lineEnd": 157,
+        "quote": "天道有寒暖，发育万物，人道行之，不可过也。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-TS30-JB-010",
+    "name": "燥湿失衡",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.climate",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "climateInfo.moisture",
+          "op": "in",
+          "value": [
+            "DRY",
+            "WET"
+          ]
+        },
+        {
+          "path": "climateInfo.satisfied",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "燥湿失衡",
+      "textTemplate": "全局燥湿失衡，健康上需留意饮食与环境调适。",
+      "plainTextTemplate": "整个命局过于干燥或过于潮湿，健康上需要留意饮食，并根据环境做好调适。过干或过湿都会影响身体状态，平时宜注意饮食清淡和居住环境的舒适。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·三十、燥湿",
+        "lineStart": 161,
+        "lineEnd": 161,
+        "quote": "过于湿者，滞而无成；过于燥者，烈而有祸。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 206,
+        "lineEnd": 206,
+        "quote": "湿而滞，燥而郁"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "DTS-TS09-JB-011",
+    "name": "地生天者天衰怕冲",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "layout.dayBranchGenerates",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "pillars.dayZhi.clashed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "根气受冲",
+      "textTemplate": "日支生日干而日主偏弱，又逢冲，根气受损，健康上需留意。",
+      "plainTextTemplate": "日支生助日干，但自身偏弱，又遇到冲，根基受到损伤，健康上需要留意。日支是自身的根基，根基受冲时，身体状态也容易受到影响。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·九、干支总论",
+        "lineStart": 70,
+        "lineEnd": 70,
+        "quote": "地生天者，天衰怕冲。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "通神论·九、干支总论",
+        "lineStart": 71,
+        "lineEnd": 71,
+        "quote": "如主衰逢冲，则根拔而祸更甚。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "ZPZQ-20-JB-012",
+    "name": "七煞食先财后",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.order",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": true,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "七煞"
+        },
+        {
+          "path": "layout.shiBeforeCai",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "食先财后",
+      "textTemplate": "七煞格食神在前而财星在后，财转党煞，晚年健康需多留意。",
+      "plainTextTemplate": "七煞格中食神出现在前面而财星出现在后面，财星转而去帮助七煞，晚年的健康需要多留意。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十、论生克先后分吉凶",
+        "lineStart": 1367,
+        "lineEnd": 1367,
+        "quote": "若辛先而癸在时，则煞逢食制，而财转食党煞，非特不贵，后运萧索，兼难永寿矣。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-013",
+    "name": "五行太旺不及",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.balance",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "health.imbalance",
+      "op": "exists"
+    },
+    "overrides": [],
+    "priority": 35,
+    "then": {
+      "title": "五行偏颇",
+      "textTemplate": "{health.imbalanceName}，五行太旺或不及，健康上需留意平衡调养。",
+      "plainTextTemplate": "{health.imbalanceName}，五行过于旺盛或过于不足，健康上需要留意平衡调养。五行失衡反映在健康上，提示需要通过调养来恢复平衡。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 89,
+        "lineEnd": 89,
+        "quote": "五行干支太旺、不及俱病。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-014",
+    "name": "肝胆倾向",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WOOD"
+        },
+        {
+          "path": "elements.METAL.share",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "需留意肝胆",
+      "textTemplate": "日主受克较重，按五行对应，健康上需留意肝胆方面的保养。",
+      "plainTextTemplate": "自身受到的克制比较重，按五行与身体部位的对应关系，健康上需要留意肝胆方面的保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 95,
+        "lineEnd": 95,
+        "quote": "木命见庚辛申酉多者，肝胆病。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 90,
+        "lineEnd": 90,
+        "quote": "甲肝，乙胆，丙小肠，丁心，戊胃，己脾乡，庚是大肠，辛属肺，壬是膀胱，癸肾脏。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-015",
+    "name": "心与小肠倾向",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "FIRE"
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "需留意心与小肠",
+      "textTemplate": "日主受克较重，按五行对应，健康上需留意心与小肠方面的保养。",
+      "plainTextTemplate": "自身受到的克制比较重，按五行与身体部位的对应关系，健康上需要留意心与小肠方面的保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 96,
+        "lineEnd": 96,
+        "quote": "火命见水及亥子旺地，主小肠、心经之患。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 90,
+        "lineEnd": 90,
+        "quote": "甲肝，乙胆，丙小肠，丁心，戊胃，己脾乡，庚是大肠，辛属肺，壬是膀胱，癸肾脏。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-016",
+    "name": "脾胃倾向",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "EARTH"
+        },
+        {
+          "path": "elements.WOOD.share",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "需留意脾胃",
+      "textTemplate": "日主受克较重，按五行对应，健康上需留意脾胃方面的保养。",
+      "plainTextTemplate": "自身受到的克制比较重，按五行与身体部位的对应关系，健康上需要留意脾胃方面的保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 97,
+        "lineEnd": 97,
+        "quote": "土命见木及寅卯旺乡，主脾、胃经受伤。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 90,
+        "lineEnd": 90,
+        "quote": "甲肝，乙胆，丙小肠，丁心，戊胃，己脾乡，庚是大肠，辛属肺，壬是膀胱，癸肾脏。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-017",
+    "name": "肺与大肠倾向",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "METAL"
+        },
+        {
+          "path": "elements.FIRE.share",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "需留意肺与大肠",
+      "textTemplate": "日主受克较重，按五行对应，健康上需留意肺与大肠方面的保养。",
+      "plainTextTemplate": "自身受到的克制比较重，按五行与身体部位的对应关系，健康上需要留意肺与大肠方面的保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 98,
+        "lineEnd": 98,
+        "quote": "金命见火及巳午旺处，主大肠、肺经受病。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 90,
+        "lineEnd": 90,
+        "quote": "甲肝，乙胆，丙小肠，丁心，戊胃，己脾乡，庚是大肠，辛属肺，壬是膀胱，癸肾脏。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  },
+  {
+    "id": "YHZP-JB-018",
+    "name": "肾与膀胱倾向",
+    "topics": [
+      "HEALTH"
+    ],
+    "category": "health.organ",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "dayMasterElement",
+          "op": "eq",
+          "value": "WATER"
+        },
+        {
+          "path": "elements.EARTH.share",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "需留意肾与膀胱",
+      "textTemplate": "日主受克较重，按五行对应，健康上需留意肾与膀胱方面的保养。",
+      "plainTextTemplate": "自身受到的克制比较重，按五行与身体部位的对应关系，健康上需要留意肾与膀胱方面的保养。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "健康"
+      ],
+      "section": "health"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 99,
+        "lineEnd": 99,
+        "quote": "水命见土及四季旺月，主膀胱、肾经受病。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论疾病",
+        "lineStart": 90,
+        "lineEnd": 90,
+        "quote": "甲肝，乙胆，丙小肠，丁心，戊胃，己脾乡，庚是大肠，辛属肺，壬是膀胱，癸肾脏。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "健康倾向，仅供参考，不构成医学判断。"
+  }
+]

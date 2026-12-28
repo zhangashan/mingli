@@ -1,0 +1,938 @@
+[
+  {
+    "id": "ZPZQ-23-ZUJI-001",
+    "name": "喜用聚于年月支",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.yearZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "pillars.monthZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "祖基父母得力",
+      "textTemplate": "喜用聚于年月支，祖基较丰，父母荫庇较厚。",
+      "plainTextTemplate": "有利的力量聚集在年支、月支上，说明祖上的根基比较丰厚，父母给予的荫庇和帮助也比较多。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "年支为祖基，月支为父母"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1511,
+        "lineEnd": 1511,
+        "quote": "凡喜用聚于年月支者，祖基必丰，父母之荫庇必厚，幼年享用现成"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-24-TIGANG-002",
+    "name": "提纲得力或年干有用",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "pillars.monthZhi.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "pillars.yearGan.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "父母得力",
+      "textTemplate": "月令提纲得力或年干有用，主父母得力。",
+      "plainTextTemplate": "出生月份的地支得力，或者年柱天干是有利的力量，说明能得到父母的帮助。月令和年干与早年的家庭环境有关，它们得力说明父母方面的条件较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1517,
+        "lineEnd": 1517,
+        "quote": "所以提纲得力，或年干有用，皆主父母双全得力。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论月令",
+        "lineStart": 59,
+        "lineEnd": 59,
+        "quote": "假令月令有用神，得父母力。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-ZUJIJI-003",
+    "name": "年月支为忌",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.yearZhi.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "pillars.monthZhi.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "祖基父母助力薄",
+      "textTemplate": "年月支均为忌神，祖基与父母助力偏薄，多靠自身奋斗。",
+      "plainTextTemplate": "年支和月支都是不利的力量，祖上根基和父母的助力偏薄，多靠自己努力奋斗。年月两柱与祖上和父母有关，它们不利时，家庭能提供的帮助相对较少。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1518,
+        "lineEnd": 1518,
+        "quote": "年为祖，仅能见其祖其厚薄，出身美恶"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论月令",
+        "lineStart": 60,
+        "lineEnd": 60,
+        "quote": "年有用神，得祖宗力；时有用神，得子孙力；反此则不得力。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FM-CHANG-004",
+    "name": "岁月不伤喜神",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "layout.yearHelpsMonth",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "palaces.year.harmsUseful",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "palaces.month.harmsUseful",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "父母昌盛",
+      "textTemplate": "年气有益于月令，年月不伤喜神，父母较昌盛。",
+      "plainTextTemplate": "年柱的气对月令有益，年柱、月柱也不伤害有利的力量，父母的境况比较兴旺。年月两柱代表父母和早年环境，它们配合得好，父母的境况也较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 183,
+        "lineEnd": 183,
+        "quote": "父母或降与或替，岁月所关果非细。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 184,
+        "lineEnd": 184,
+        "quote": "岁气有益于月令者，及岁月不伤夫喜神者，父母必昌。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-FU-005",
+    "name": "偏财父星为喜用",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.偏财.count",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "path": "tenGods.偏财.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "tenGods.偏财.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "父星得力",
+      "textTemplate": "偏财（父星）为喜用且不受损，与父亲缘分较厚。",
+      "plainTextTemplate": "代表父亲的偏财是有利的力量，而且没有受到损害，与父亲的缘分比较深厚。偏财有利且完好，说明与父亲之间的关系比较融洽。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1512,
+        "lineEnd": 1512,
+        "quote": "正印为母，则偏才为父矣。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论父",
+        "lineStart": 462,
+        "lineEnd": 462,
+        "quote": "偏财是父，乃印綬之官星也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FM-FU-006",
+    "name": "父星受克",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.偏财.damaged",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "父星受克",
+      "textTemplate": "偏财（父星）受比劫克夺或冲克，与父亲的相处或父亲的健康需多留意。",
+      "plainTextTemplate": "代表父亲的偏财被比劫克夺，或者受到冲克，与父亲的相处或父亲的健康需要多留意。偏财受到损害时，父亲方面的情况需要多关心。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 184,
+        "lineEnd": 184,
+        "quote": "岁月财气斩丧于时干者，先克父"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论父",
+        "lineStart": 464,
+        "lineEnd": 464,
+        "quote": "如甲旺戊衰，亦主有疾少靠。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论父",
+        "lineStart": 467,
+        "lineEnd": 467,
+        "quote": "居衰败受制之处、墓绝之地，主父平常，不得父力也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-MU-007",
+    "name": "正印母星为喜用",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.正印.count",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "path": "tenGods.正印.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "tenGods.正印.damaged",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "母星得力",
+      "textTemplate": "正印（母星）为喜用且不受损，与母亲缘分较厚。",
+      "plainTextTemplate": "代表母亲的正印是有利的力量，而且没有受到损害，与母亲的缘分比较深厚。正印有利且完好，说明与母亲之间的关系比较融洽。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1512,
+        "lineEnd": 1512,
+        "quote": "则正印也母，身所自出，取其生我也。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论母",
+        "lineStart": 473,
+        "lineEnd": 473,
+        "quote": "如印长生，主母慈淑寿长、益和子母。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-FM-MU-008",
+    "name": "母星受克",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "tenGods.正印.damaged",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "母星受克",
+      "textTemplate": "正印（母星）受财星克破，与母亲的相处或母亲的健康需多留意。",
+      "plainTextTemplate": "代表母亲的正印被财星克破，与母亲的相处或母亲的健康需要多留意。正印受到损害时，母亲方面的情况需要多关心。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 184,
+        "lineEnd": 184,
+        "quote": "岁月印气斩丧于时支者，先克母。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 456,
+        "lineEnd": 456,
+        "quote": "印綬见财，剋母及祖母也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-BAIZU-009",
+    "name": "日主喜印而逢财破",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.印.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "喜印逢财破",
+      "textTemplate": "日主喜印而逢财破，祖业不易守成。",
+      "plainTextTemplate": "你自身喜欢印星，但印星被财星破坏，祖上的产业不容易守住。印星代表祖上留下的依靠，它被破坏时，祖业较难保持。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1515,
+        "lineEnd": 1515,
+        "quote": "日主喜印而逢财破，则败祖业"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-XINGJIA-010",
+    "name": "日主忌印而逢财破",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.印.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "MODERATE",
+            "STRONG"
+          ]
+        }
+      ]
+    },
+    "overrides": [
+      "DTS-FM-MU-008"
+    ],
+    "priority": 55,
+    "then": {
+      "title": "忌印逢财破",
+      "textTemplate": "日主忌印而逢财破，主能兴家立业。",
+      "plainTextTemplate": "你自身不喜欢印星，而印星被财星破坏，说明能够兴家立业。印星在这里是不利的力量，它被财星去掉，反而有利于自己创业兴家。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1515,
+        "lineEnd": 1515,
+        "quote": "日主忌印而逢财破，则兴家立业矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-FUMUGONG-011",
+    "name": "父母宫逢冲",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "palaces.month.damaged",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "父母宫逢冲",
+      "textTemplate": "月支（父母宫）逢刑冲，家庭根基易有变动。",
+      "plainTextTemplate": "月支代表父母所在的位置，月支受到刑或冲，家庭根基容易有变动。父母所在的位置受到扰动，家庭环境或与父母的关系容易出现变化。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十三、论宫分用神配六亲",
+        "lineStart": 1513,
+        "lineEnd": 1513,
+        "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "七、论刑冲会合解法",
+        "lineStart": 641,
+        "lineEnd": 641,
+        "quote": "八字支中，刑冲俱非美事"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FM-012",
+    "name": "年月财官印为喜",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.yearGan.group",
+          "op": "in",
+          "value": [
+            "财",
+            "官煞",
+            "印"
+          ]
+        },
+        {
+          "path": "pillars.monthGan.group",
+          "op": "in",
+          "value": [
+            "财",
+            "官煞",
+            "印"
+          ]
+        },
+        {
+          "path": "pillars.yearGan.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        },
+        {
+          "path": "pillars.monthGan.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "年月财官印为喜",
+      "textTemplate": "财官印落在年月且为日主所喜，父母家境较好。",
+      "plainTextTemplate": "财星、官星、印星落在年柱、月柱，而且是你自身喜欢的力量，父母的家境比较好。年月两柱代表父母和家庭出身，有利的力量落在这里，说明出身条件较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 1690,
+        "lineEnd": 1690,
+        "quote": "总之财官印绶，在于年月，为日主之喜，父母不贵亦富"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FM-013",
+    "name": "年月财官印为忌",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.yearGan.group",
+          "op": "in",
+          "value": [
+            "财",
+            "官煞",
+            "印"
+          ]
+        },
+        {
+          "path": "pillars.monthGan.group",
+          "op": "in",
+          "value": [
+            "财",
+            "官煞",
+            "印"
+          ]
+        },
+        {
+          "path": "pillars.yearGan.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "pillars.monthGan.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "年月财官印为忌",
+      "textTemplate": "财官印落在年月却为日主所忌，父母助力有限。",
+      "plainTextTemplate": "财星、官星、印星落在年柱、月柱，但却是你自身不喜欢的力量，父母能给的助力有限。年月两柱代表父母和家庭出身，不利的力量落在这里，家庭的帮助相对有限。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 1690,
+        "lineEnd": 1690,
+        "quote": "为日主之忌，不贫亦贱，宜详说察之。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTSCW-FM-014",
+    "name": "年月官印相生",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "path": "pillars.yearGan.group",
+                  "op": "eq",
+                  "value": "官煞"
+                },
+                {
+                  "path": "pillars.monthGan.group",
+                  "op": "eq",
+                  "value": "印"
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "path": "pillars.yearGan.group",
+                  "op": "eq",
+                  "value": "印"
+                },
+                {
+                  "path": "pillars.monthGan.group",
+                  "op": "eq",
+                  "value": "官煞"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "pillars.monthGan.role",
+          "op": "in",
+          "value": [
+            "USEFUL",
+            "FAVORABLE"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "年月官印相生",
+      "textTemplate": "年月官印相生，祖上家风清正。",
+      "plainTextTemplate": "年柱、月柱中官星生助印星，说明祖上的家风清正。官星代表规矩，印星代表教养，两者在代表祖上的位置相生，说明家风端正。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "父母"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·三、父母",
+        "lineStart": 1690,
+        "lineEnd": 1690,
+        "quote": "年官月印，月官年印，祖上清高"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-FM-015",
+    "name": "比肩重叠损父",
+    "topics": [
+      "PARENTS"
+    ],
+    "category": "parents.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "tenGods.偏财.level",
+          "op": "in",
+          "value": [
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "比劫夺父星",
+      "textTemplate": "比劫重叠而偏财父星衰弱，父亲方面助力较少。",
+      "plainTextTemplate": "比劫重复出现，而代表父亲的偏财衰弱，父亲方面能给的助力比较少。比劫会克夺偏财，比劫多而父星弱时，父亲方面的帮助较少。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "父母"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "六亲总篇",
+        "lineStart": 460,
+        "lineEnd": 460,
+        "quote": "比肩重叠损严亲"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论父",
+        "lineStart": 463,
+        "lineEnd": 463,
+        "quote": "若得庚字申字救，庶无大害。"
+      }
+    ],
+    "status": "reviewed"
+  }
+]

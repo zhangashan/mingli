@@ -1,0 +1,24 @@
+package com.foresight.controller;
+
+import com.foresight.dto.*;
+import com.foresight.security.*;
+import com.foresight.service.*;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/meta")
+public class MetaController {
+    private final MetaService meta;
+    public MetaController(MetaService meta) { this.meta = meta; }
+
+    @GetMapping("/birthplaces")
+    public ApiResponse<List<Responses.Province>> birthplaces() { return ApiResponse.ok(meta.birthplaces()); }
+
+    @GetMapping("/topics")
+    public ApiResponse<List<Responses.TopicMeta>> topics() { return ApiResponse.ok(meta.topics()); }
+
+    @GetMapping("/rules/version")
+    public ApiResponse<Responses.RuleVersion> version() { return ApiResponse.ok(meta.ruleVersion()); }
+}

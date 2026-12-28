@@ -1,0 +1,67 @@
+import { ensureGuestSession, request } from './http'
+import type * as T from './types'
+
+export * from './types'
+export { ApiError, ensureGuestSession } from './http'
+
+async function owned<R>(config: Parameters<typeof request>[0]): Promise<R> {
+  await ensureGuestSession()
+  return request<R>(config)
+}
+
+export const guestApi = {
+  create: () => request<T.GuestSession>({ method: 'POST', url: '/guest/session', anonymous: true }),
+  claim: () => request<T.ClaimResult>({ method: 'POST', url: '/guest/claim', withGuest: true, silent: true }),
+}
+
+export const authApi = {
+  register: (data: { username: string; password: string; nickname?: string }) =>
+    request<T.AuthResult>({ method: 'POST', url: '/auth/register', data }),
+  login: (data: { username: string; password: string }) =>
+    request<T.AuthResult>({ method: 'POST', url: '/auth/login', data }),
+  logout: () => request<null>({ method: 'POST', url: '/auth/logout', silent: true }),
+}
+
+export const userApi = {
+  me: () => request<T.UserMe>({ method: 'GET', url: '/users/me' }),
+  update: (data: { nickname?: string; preferences?: T.ChartOptions }) =>
+    request<T.UserMe>({ method: 'PUT', url: '/users/me', data }),
+  password: (data: { oldPassword: string; newPassword: string }) =>
+    request<null>({ method: 'PUT', url: '/users/me/password', data }),
+}
+
+export const metaApi = {
+  birthplaces: () => request<T.Province[]>({ method: 'GET', url: '/meta/birthplaces', anonymous: true }),
+  topics: () => request<T.TopicMeta[]>({ method: 'GET', url: '/meta/topics', anonymous: true, silent: true }),
+  rulesVersion: () => request<T.RulesVersion>({ method: 'GET', url: '/meta/rules/version', anonymous: true, silent: true }),
+}
+
+export const chartApi = {
+  calculate: (data: { birth: T.BirthInput; options?: T.ChartOptions }, config: { signal?: AbortSignal; silent?: boolean } = {}) =>
+    request<T.Chart>({ method: 'POST', url: '/charts/calculate', data, signal: config.signal, silent: config.silent }),
+}
+
+export const profileApi = {
+  list: (params: { keyword?: string; page?: number; size?: number } = {}) =>
+    owned<T.Page<T.Profile>>({ method: 'GET', url: '/profiles', params }),
+  create: (data: T.ProfilePayload) => owned<T.Profile>({ method: 'POST', url: '/profiles', data }),
+  get: (id: number) => owned<T.ProfileDetail>({ method: 'GET', url: `/profiles/${id}` }),
+  update: (id: number, data: T.ProfilePayload) => owned<T.Profile>({ method: 'PUT', url: `/profiles/${id}`, data }),
+  remove: (id: number) => owned<null>({ method: 'DELETE', url: `/profiles/${id}` }),
+  setDefault: (id: number) => request<T.Profile>({ method: 'PUT', url: `/profiles/${id}/default` }),
+}
+
+export const readingApi = {
+  create: (data: T.ReadingRequest) => owned<T.ReadingResult>({ method: 'POST', url: '/readings', data }),
+  batch: (data: T.BatchReadingRequest) => owned<T.BatchReadingResult>({ method: 'POST', url: '/readings/batch', data }),
+  list: (params: T.ReadingQuery = {}) => owned<T.Page<T.ReadingListItem>>({ method: 'GET', url: '/readings', params }),
+  get: (id: number) => owned<T.ReadingDetail>({ method: 'GET', url: `/readings/${id}` }),
+  remove: (id: number) => owned<null>({ method: 'DELETE', url: `/readings/${id}` }),
+  favorite: (id: number, favorite: boolean) =>
+    request<unknown>({ method: 'PUT', url: `/readings/${id}/favorite`, data: { favorite } }),
+  share: (id: number, showBirthDate = false) =>
+    request<T.ShareLink>({ method: 'POST', url: `/readings/${id}/share`, data: { showBirthDate } }),
+  unshare: (id: number) => request<null>({ method: 'DELETE', url: `/readings/${id}/share` }),
+  shared: (shareToken: string) =>
+    request<T.SharedReport>({ method: 'GET', url: `/share/${encodeURIComponent(shareToken)}`, anonymous: true, silent: true }),
+}

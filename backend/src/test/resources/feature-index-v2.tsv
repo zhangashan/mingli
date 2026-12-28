@@ -1,0 +1,404 @@
+gender	MALE / FEMALE
+dayMaster	十干
+dayMasterElement	五行
+hasHourPillar	bool
+childrenSchool	ZHENQUAN_GUANSHA / DITIAN_SHISHANG
+month.zhi	十二支
+month.season	SPRING / SUMMER / AUTUMN / WINTER
+month.seasonName	春 / 夏 / 秋 / 冬
+month.rulingStem	十干
+month.rulingGroup	十神组
+climate	COLD / HOT / NEUTRAL
+climateInfo.moisture	DRY / WET / BALANCED
+climateInfo.urgent	bool
+climateInfo.satisfied	bool
+climateInfo.needElementName	五行中文名
+climateInfo.seasonalFit	GOOD / BAD / NEUTRAL
+strength.score	int 0–100
+strength.level	VERY_STRONG / STRONG / BALANCED / WEAK / VERY_WEAK
+strength.month	number
+strength.root	number
+strength.stem	number
+strength.inSeason	bool
+elements.WOOD.share	number 0–100
+elements.FIRE.share	number 0–100
+elements.EARTH.share	number 0–100
+elements.METAL.share	number 0–100
+elements.WATER.share	number 0–100
+elements.WOOD.present	bool
+elements.WOOD.significant	bool
+elements.FIRE.present	bool
+elements.FIRE.significant	bool
+elements.EARTH.present	bool
+elements.EARTH.significant	bool
+elements.METAL.present	bool
+elements.METAL.significant	bool
+elements.WATER.present	bool
+elements.WATER.significant	bool
+elements.balance	BALANCED / UNEVEN / EXTREME
+elements.dominant	五行
+elements.dominantName	五行中文名
+elements.weakestName	五行中文名
+elements.overGeneration	bool
+elements.overGenerationName	string
+stems.甲.present	bool
+stems.乙.present	bool
+stems.丙.present	bool
+stems.丁.present	bool
+stems.戊.present	bool
+stems.己.present	bool
+stems.庚.present	bool
+stems.辛.present	bool
+stems.壬.present	bool
+stems.癸.present	bool
+tenGods.比肩.count	int
+tenGods.劫财.count	int
+tenGods.食神.count	int
+tenGods.伤官.count	int
+tenGods.偏财.count	int
+tenGods.正财.count	int
+tenGods.七煞.count	int
+tenGods.正官.count	int
+tenGods.偏印.count	int
+tenGods.正印.count	int
+tenGods.比肩.stemCount	int
+tenGods.劫财.stemCount	int
+tenGods.食神.stemCount	int
+tenGods.伤官.stemCount	int
+tenGods.偏财.stemCount	int
+tenGods.正财.stemCount	int
+tenGods.七煞.stemCount	int
+tenGods.正官.stemCount	int
+tenGods.偏印.stemCount	int
+tenGods.正印.stemCount	int
+tenGods.比肩.transparent	bool
+tenGods.劫财.transparent	bool
+tenGods.食神.transparent	bool
+tenGods.伤官.transparent	bool
+tenGods.偏财.transparent	bool
+tenGods.正财.transparent	bool
+tenGods.七煞.transparent	bool
+tenGods.正官.transparent	bool
+tenGods.偏印.transparent	bool
+tenGods.正印.transparent	bool
+tenGods.比肩.rooted	bool
+tenGods.劫财.rooted	bool
+tenGods.食神.rooted	bool
+tenGods.伤官.rooted	bool
+tenGods.偏财.rooted	bool
+tenGods.正财.rooted	bool
+tenGods.七煞.rooted	bool
+tenGods.正官.rooted	bool
+tenGods.偏印.rooted	bool
+tenGods.正印.rooted	bool
+tenGods.比肩.positions	list
+tenGods.劫财.positions	list
+tenGods.食神.positions	list
+tenGods.伤官.positions	list
+tenGods.偏财.positions	list
+tenGods.正财.positions	list
+tenGods.七煞.positions	list
+tenGods.正官.positions	list
+tenGods.偏印.positions	list
+tenGods.正印.positions	list
+tenGods.比肩.present	bool
+tenGods.劫财.present	bool
+tenGods.食神.present	bool
+tenGods.伤官.present	bool
+tenGods.偏财.present	bool
+tenGods.正财.present	bool
+tenGods.七煞.present	bool
+tenGods.正官.present	bool
+tenGods.偏印.present	bool
+tenGods.正印.present	bool
+tenGods.比肩.active	bool
+tenGods.劫财.active	bool
+tenGods.食神.active	bool
+tenGods.伤官.active	bool
+tenGods.偏财.active	bool
+tenGods.正财.active	bool
+tenGods.七煞.active	bool
+tenGods.正官.active	bool
+tenGods.偏印.active	bool
+tenGods.正印.active	bool
+tenGods.比肩.combinedAway	bool
+tenGods.劫财.combinedAway	bool
+tenGods.食神.combinedAway	bool
+tenGods.伤官.combinedAway	bool
+tenGods.偏财.combinedAway	bool
+tenGods.正财.combinedAway	bool
+tenGods.七煞.combinedAway	bool
+tenGods.正官.combinedAway	bool
+tenGods.偏印.combinedAway	bool
+tenGods.正印.combinedAway	bool
+tenGods.比肩.floating	bool
+tenGods.劫财.floating	bool
+tenGods.食神.floating	bool
+tenGods.伤官.floating	bool
+tenGods.偏财.floating	bool
+tenGods.正财.floating	bool
+tenGods.七煞.floating	bool
+tenGods.正官.floating	bool
+tenGods.偏印.floating	bool
+tenGods.正印.floating	bool
+tenGods.比肩.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.劫财.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.食神.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.伤官.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.偏财.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.正财.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.七煞.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.正官.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.偏印.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.正印.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+tenGods.比肩.role	role
+tenGods.劫财.role	role
+tenGods.食神.role	role
+tenGods.伤官.role	role
+tenGods.偏财.role	role
+tenGods.正财.role	role
+tenGods.七煞.role	role
+tenGods.正官.role	role
+tenGods.偏印.role	role
+tenGods.正印.role	role
+tenGods.比肩.damaged	bool
+tenGods.劫财.damaged	bool
+tenGods.食神.damaged	bool
+tenGods.伤官.damaged	bool
+tenGods.偏财.damaged	bool
+tenGods.正财.damaged	bool
+tenGods.七煞.damaged	bool
+tenGods.正官.damaged	bool
+tenGods.偏印.damaged	bool
+tenGods.正印.damaged	bool
+tenGods.dominant	十神
+groups.比劫.count	int
+groups.食伤.count	int
+groups.财.count	int
+groups.官煞.count	int
+groups.印.count	int
+groups.比劫.stemCount	int
+groups.食伤.stemCount	int
+groups.财.stemCount	int
+groups.官煞.stemCount	int
+groups.印.stemCount	int
+groups.比劫.transparent	bool
+groups.食伤.transparent	bool
+groups.财.transparent	bool
+groups.官煞.transparent	bool
+groups.印.transparent	bool
+groups.比劫.rooted	bool
+groups.食伤.rooted	bool
+groups.财.rooted	bool
+groups.官煞.rooted	bool
+groups.印.rooted	bool
+groups.比劫.present	bool
+groups.食伤.present	bool
+groups.财.present	bool
+groups.官煞.present	bool
+groups.印.present	bool
+groups.比劫.active	bool
+groups.食伤.active	bool
+groups.财.active	bool
+groups.官煞.active	bool
+groups.印.active	bool
+groups.比劫.combinedAway	bool
+groups.食伤.combinedAway	bool
+groups.财.combinedAway	bool
+groups.官煞.combinedAway	bool
+groups.印.combinedAway	bool
+groups.比劫.floating	bool
+groups.食伤.floating	bool
+groups.财.floating	bool
+groups.官煞.floating	bool
+groups.印.floating	bool
+groups.比劫.mixed	bool
+groups.食伤.mixed	bool
+groups.财.mixed	bool
+groups.官煞.mixed	bool
+groups.印.mixed	bool
+groups.比劫.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+groups.食伤.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+groups.财.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+groups.官煞.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+groups.印.level	NONE / WEAK / MODERATE / STRONG / EXCESS
+groups.比劫.role	role
+groups.食伤.role	role
+groups.财.role	role
+groups.官煞.role	role
+groups.印.role	role
+pillars.yearZhi.mainTenGod	十神
+pillars.monthZhi.mainTenGod	十神
+pillars.dayZhi.mainTenGod	十神
+pillars.hourZhi.mainTenGod	十神
+pillars.yearZhi.group	十神组
+pillars.monthZhi.group	十神组
+pillars.dayZhi.group	十神组
+pillars.hourZhi.group	十神组
+pillars.yearZhi.role	role
+pillars.monthZhi.role	role
+pillars.dayZhi.role	role
+pillars.hourZhi.role	role
+pillars.yearZhi.clashed	bool
+pillars.monthZhi.clashed	bool
+pillars.dayZhi.clashed	bool
+pillars.hourZhi.clashed	bool
+pillars.yearZhi.punished	bool
+pillars.monthZhi.punished	bool
+pillars.dayZhi.punished	bool
+pillars.hourZhi.punished	bool
+pillars.yearGan.mainTenGod	十神
+pillars.monthGan.mainTenGod	十神
+pillars.hourGan.mainTenGod	十神
+pillars.yearGan.group	十神组
+pillars.monthGan.group	十神组
+pillars.hourGan.group	十神组
+pillars.yearGan.role	role
+pillars.monthGan.role	role
+pillars.hourGan.role	role
+pillars.yearGan.clashed	bool
+pillars.monthGan.clashed	bool
+pillars.hourGan.clashed	bool
+pillars.yearGan.punished	bool
+pillars.monthGan.punished	bool
+pillars.hourGan.punished	bool
+pattern.name	正官 / 七煞 / 财 / 印 / 食神 / 伤官 / 阳刃 / 建禄月劫 / 外格
+pattern.subtype	string
+pattern.mode	SHUN / NI
+pattern.god	十神
+pattern.baseGod	十神
+pattern.changed	bool
+pattern.changeReason	string
+pattern.changeEffect	GOOD / BAD / NEUTRAL
+pattern.isZaQi	bool
+pattern.purity	PURE / MIXED / SINGLE
+pattern.godDamaged	bool
+pattern.godCombinedAway	bool
+pattern.status	SUCCESS / SUCCESS_WITH_FLAW / FAILURE_WITH_RESCUE / FAILURE / UNDETERMINED
+pattern.grade	HIGH / MID / LOW
+pattern.reversal	SUCCESS_TO_FAILURE / FAILURE_TO_SUCCESS / NONE
+pattern.auspiciousBreaks	bool
+pattern.breaker	十神
+pattern.inauspiciousHelps	bool
+pattern.outer	专旺 / 从财 / 从煞 / 从儿 / 化气 / 假从 / 假化 / null
+pattern.outerName	string
+pattern.transformElementName	五行中文名
+pattern.trueGod	bool
+pattern.falseGod	bool
+usefulGod.tenGod	十神
+usefulGod.group	十神组
+usefulGod.methodName	格局 / 扶抑 / 调候 / 通关 / 从势 / 化气
+usefulGod.transparent	bool
+usefulGod.exposed	bool
+usefulGod.strong	bool
+usefulGod.inSeason	bool
+usefulGod.balancedTemper	bool
+xiangShen.present	bool
+xiangShen.tenGod	十神
+xiangShen.damaged	bool
+harmful.overwhelming	bool
+rel.chongCount	int
+rel.combineCount	int
+rel.earthWar	bool
+rel.monthClashResolved	bool
+rel.monthTombClash	bool
+rel.dayMasterCombined	bool
+rel.dayMasterCombineGod	十神 / null
+rel.harmfulCombinedAway	bool
+rel.usefulCombinedAway	bool
+rel.harmfulClashed	bool
+rel.usefulClashed	bool
+relations	list
+relations.yearClashesMonth	bool
+layout.caiYinSeparated	bool
+layout.shiYinSeparated	bool
+layout.caiBetweenShangGuan	bool
+layout.caiYinCombined	bool
+layout.lateHarm	bool
+layout.lateHelp	bool
+layout.beginEndGood	bool
+layout.lifeHalves	EARLY / LATE / EVEN
+layout.lifeHalvesName	前半世 / 后半世 / 前后均衡
+layout.caiBeforeShang	bool
+layout.shiBeforeCai	bool
+layout.yearHelpsMonth	bool
+layout.dayBranchGenerates	bool
+flow.result	GOOD / BLOCKED / NONE
+flow.sourceName	十神组
+flow.endName	十神组
+flow.blockerName	十神组
+flow.bridge	PRESENT / MISSING / NONE
+flow.conflictName	string
+flow.bridgeName	十神组
+purity.level	CLEAR / HALF / TURBID
+image.twoQi	bool
+image.twoQiName	string
+image.frameElement	五行 / null
+image.selfFrame	bool
+image.dominantForce	bool
+image.manyVsFew	bool
+image.stemsUnrooted	bool
+image.role	JUN / CHEN / MU / ZI / NONE
+image.woodMetal	bool
+image.waterFire	bool
+palaces.year.damaged	bool
+palaces.month.damaged	bool
+palaces.day.damaged	bool
+palaces.hour.damaged	bool
+palaces.year.harmsUseful	bool
+palaces.month.harmsUseful	bool
+palaces.day.harmsUseful	bool
+palaces.hour.harmsUseful	bool
+kin.spouse.group	十神组
+kin.spouse.state	GOOD / BAD / NEUTRAL
+kin.spouse.conflictsUseful	bool
+kin.child.group	十神组
+kin.child.state	GOOD / BAD / NEUTRAL
+kin.child.damaged	bool
+kin.childStage	WANG / JUE / MID
+health.organ	string / null
+health.harmfulElementName	五行中文名
+health.targetElementName	五行中文名
+health.imbalance	string / null
+health.imbalanceName	string
+luckOverview.quality	GOOD / POOR / MIXED
+luck.ganZhi	干支
+luck.ganTenGod	十神
+luck.zhiMainTenGod	十神
+luck.zhiRole	role
+luck.supportsUseful	bool
+luck.harmsUseful	bool
+luck.falseGood	bool
+luck.falseBad	bool
+luck.clashesMonth	bool
+luck.clashesUseful	bool
+luck.completesPattern	bool
+luck.changesPattern	bool
+luck.revealedRole	GOOD / BAD / NONE
+luck.combinesAwayUseful	bool
+luck.combinesAwayHarmful	bool
+luck.patternFit	GOOD / BAD / NEUTRAL
+luck.bridges	bool
+luck.adjustsClimate	bool
+luck.stemBranch	GAITOU / JIEJIAO / NONE
+luck.transition	bool
+year.gan	干 / 支
+year.zhi	干 / 支
+year.ganTenGod	十神
+year.zhiMainTenGod	十神
+year.ganRole	role
+year.zhiRole	role
+year.supportsUseful	bool
+year.harmsUseful	bool
+year.clashesUsefulPosition	bool
+year.clashesLuck	bool
+year.combinesLuck	bool
+year.luckRelation	ZHAN / CHONG / HE / HAO / NONE
+year.luckOutcome	GOOD / BAD / NEUTRAL
+year.tianKeDiChong	bool
+year.dayOffendsYear	bool
+year.rescued	bool
+year.zhengTaiSui	bool
+year.generatesLuck	bool
+year.fuYin	bool
+year.fanYin	bool

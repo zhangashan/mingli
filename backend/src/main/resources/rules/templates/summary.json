@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "pattern": "格局成败",
+    "wealth": "财运",
+    "career": "事业",
+    "year": "岁运",
+    "palace": "宫位",
+    "star": "星神",
+    "hour": "时干",
+    "climate": "调候",
+    "strength": "强弱",
+    "flow": "源流",
+    "purity": "清浊",
+    "relation": "刑冲会合",
+    "fortune": "吉凶",
+    "health": "健康倾向",
+    "personality": "性情"
+  },
+  "topicSections": {
+    "MARRIAGE": {
+      "palace": "夫妻宫（日支）",
+      "star": "配偶星"
+    },
+    "CHILDREN": {
+      "palace": "子孙宫（时支）",
+      "star": "子女星",
+      "hour": "时干"
+    },
+    "PARENTS": {
+      "palace": "父母宫（年月）",
+      "star": "父母星"
+    },
+    "SIBLINGS": {
+      "palace": "兄弟宫（月支）",
+      "star": "兄弟星"
+    }
+  },
+  "empty": "本专项暂无匹配的文档规则",
+  "summary": {
+    "OVERALL": "{topicName}共命中{count}条文档规则：{titles}。",
+    "YEAR": "{targetYear}年（{yearGanZhi}）共命中{count}条文档规则：{titles}。",
+    "DECADE": "{decadeGanZhi}大运（{decadeRange}）共命中{count}条文档规则：{titles}。",
+    "MARRIAGE": "{topicName}共命中{count}条文档规则：{titles}。",
+    "CHILDREN": "{topicName}共命中{count}条文档规则：{titles}。",
+    "CAREER": "{topicName}共命中{count}条文档规则：{titles}。",
+    "WEALTH": "{topicName}共命中{count}条文档规则：{titles}。",
+    "PARENTS": "{topicName}共命中{count}条文档规则：{titles}。",
+    "SIBLINGS": "{topicName}共命中{count}条文档规则：{titles}。",
+    "HEALTH": "{topicName}共命中{count}条文档规则：{titles}。",
+    "PERSONALITY": "{topicName}共命中{count}条文档规则：{titles}。",
+    "MIGRATION": "{topicName}共命中{count}条文档规则：{titles}。"
+  }
+}

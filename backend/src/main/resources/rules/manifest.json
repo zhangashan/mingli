@@ -1,0 +1,23 @@
+{
+  "ruleSetVersion": "2.0.0",
+  "schemaVersion": "1.0",
+  "sources": {
+    "原注滴天髓": "原注滴天髓.md",
+    "子平真诠评注": "子平真诠评注.md",
+    "滴天髓阐微": "滴天髓阐微.txt",
+    "渊海子平": "渊海子平.txt"
+  },
+  "files": [
+    "overall.json",
+    "career.json",
+    "wealth.json",
+    "marriage.json",
+    "children.json",
+    "annual.json",
+    "parents.json",
+    "siblings.json",
+    "health.json",
+    "personality.json",
+    "migration.json"
+  ]
+}

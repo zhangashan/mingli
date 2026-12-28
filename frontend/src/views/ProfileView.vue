@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import AccountPanel from '@/components/profile/AccountPanel.vue'
+import ProfileList from '@/components/profile/ProfileList.vue'
+import RecordList from '@/components/profile/RecordList.vue'
+import Icon from '@/components/ui/Icon.vue'
+import { useAuthStore } from '@/stores/auth'
+import { useUiStore } from '@/stores/ui'
+
+const TABS = [
+  { key: 'account', label: '个人资料' },
+  { key: 'profiles', label: '命盘档案' },
+  { key: 'history', label: '测算记录' },
+  { key: 'favorites', label: '收藏夹' },
+] as const
+const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
+const ui = useUiStore()
+const tab = computed(() => TABS.find((t) => t.key === route.query.tab)?.key ?? 'account')
+const go = (key: string) => router.replace({ path: '/profile', query: key === 'account' ? {} : { tab: key } })
+onMounted(() => {
+  if (auth.isLoggedIn && !auth.user) auth.fetchMe().catch(() => null)
+})
+</script>
+
+<template>
+  <div class="page">
+    <div class="page-head">
+      <div><h1>个人中心</h1><p>管理命盘档案、测算记录与收藏</p></div>
+      <div class="bottom-bar">
+        <button type="button" class="btn btn-primary grow" @click="ui.openProfileEditor()"><Icon name="plus" :size="18" />新建命盘</button>
+        <RouterLink to="/" class="btn grow"><Icon name="home" :size="18" />快速排盘</RouterLink>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="个人中心">
+      <button v-for="t in TABS" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" @click="go(t.key)">{{ t.label }}</button>
+    </div>
+    <AccountPanel v-if="tab === 'account'" />
+    <ProfileList v-else-if="tab === 'profiles'" />
+    <RecordList v-else :key="tab" :favorites-only="tab === 'favorites'" />
+  </div>
+</template>
+
+<style scoped>
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--muted); font-family: var(--serif); font-size: 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--cinnabar); border-bottom-color: var(--cinnabar); font-weight: 600; }
+@media (max-width: 860px) { .tabs button { flex: 1; padding: 0 6px; font-size: 15px; } }
+</style>

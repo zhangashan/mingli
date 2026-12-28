@@ -1,0 +1,501 @@
+[
+  {
+    "id": "YHZP-QY-NIANYUE-001",
+    "name": "年冲月令离祖成家",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "relations.yearClashesMonth",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [
+      "YHZP-QY-TIGANG-002"
+    ],
+    "priority": 60,
+    "then": {
+      "title": "年冲月令离祖",
+      "textTemplate": "年支与月支皆逢冲，年月之气不相安，有离祖成家之象，祖业根基易有变动，宜自立门户。",
+      "plainTextTemplate": "年支和月支都受到冲，年月之间的气不相安。古书说“年冲月令，离祖成家”，意思是祖上的根基容易有变动，往往要离开原来的家业，靠自己在别处立业成家。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "玄机赋",
+        "lineStart": 1179,
+        "lineEnd": 1179,
+        "quote": "年冲月令，离祖成家。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "幽微赋",
+        "lineStart": 1279,
+        "lineEnd": 1279,
+        "quote": "年月冲者，难为祖业。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "以 relations.yearClashesMonth 精确判断年支与月支是否直接相冲（年月两支之间存在 CHONG 关系），不再以年支、月支各自逢冲近似。命中时覆盖较宽泛的“冲破提纲”规则。"
+  },
+  {
+    "id": "YHZP-QY-TIGANG-002",
+    "name": "冲破提纲离于祖业",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.relation",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pillars.monthZhi.clashed",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "提纲受冲离祖",
+      "textTemplate": "月令提纲逢冲，提纲为祖业门户所系，有离于祖业之象，早年根基易有变动，宜向外自立。",
+      "plainTextTemplate": "出生月份的地支（月令提纲）受到冲。提纲与早年的家庭和祖业根基有关，它被冲破，古书认为有离开祖业的倾向，早年的根基容易变动，适合向外发展、自立。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "relation"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "幽微赋",
+        "lineStart": 1255,
+        "lineEnd": 1255,
+        "quote": "如遇冲破提纲，定主离于祖业"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文后半句“再见空亡，三番四废”涉及神煞空亡，未引用。"
+  },
+  {
+    "id": "YHZP-QY-CAIPO-003",
+    "name": "财星有破别立他乡",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "tenGods.正财.damaged",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.偏财.damaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财星有破他乡立业",
+      "textTemplate": "财星有破，祖上之风易耗，有别立他乡之象，宜在外地另谋生计、自立门户。",
+      "plainTextTemplate": "命局中的财星受到破坏，比如被合走、所在地支被冲，或被比劫克夺。古书说这会耗费祖上留下的家风产业，往往要到别的地方重新立业，适合在外地另谋发展。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "金玉赋",
+        "lineStart": 1428,
+        "lineEnd": 1428,
+        "quote": "财星有破，费祖风别立他乡。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-QY-YINSHANG-004",
+    "name": "印绶被伤抛离故里",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.star",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "path": "tenGods.正印.damaged",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.偏印.damaged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "印绶被伤离故里",
+      "textTemplate": "印绶被伤，祖业宗绪不易承守，有失宗业、抛离故里之象，宜外出自立。",
+      "plainTextTemplate": "命局中的印星受到损伤，比如被财星克破、被合走或所在地支被冲。印代表庇护和祖业，印受伤时祖上的产业不容易守住，古书说有失去祖业、离开故里的倾向。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "迁移"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "金玉赋",
+        "lineStart": 1429,
+        "lineEnd": 1429,
+        "quote": "印綬被伤，失宗业拋离故里。"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "论印綬",
+        "lineStart": 335,
+        "lineEnd": 335,
+        "quote": "若伤印，主破家离祖、出赘"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-QY-SHENWANG-005",
+    "name": "身旺无依迁祖",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.strength",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.食伤.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "身旺无依迁居",
+      "textTemplate": "日主身旺而财、官、食伤无所依倚，有迁祖离乡之象，宜离开原有环境，向外寻求发展。",
+      "plainTextTemplate": "日主本身偏旺，但财星、官杀、食伤都很弱或没有，缺少可以依靠和发挥的对象，这叫“身旺无依”。古书认为这种情况有迁移祖居、离开家乡的倾向，适合到外面寻找发展机会。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "strength"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "寸金搜髓论",
+        "lineStart": 873,
+        "lineEnd": 873,
+        "quote": "身旺无依更迁祖"
+      },
+      {
+        "book": "渊海子平",
+        "chapter": "寸金搜髓论",
+        "lineStart": 874,
+        "lineEnd": 874,
+        "quote": "身旺无倚，损财伤妻、或是外家冷落、或过房入舍。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "原文第873行后半句含极端断语，未引用。"
+  },
+  {
+    "id": "YHZP-QY-SHAXIAO-006",
+    "name": "七杀枭重走遍他乡",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.七煞.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "tenGods.偏印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "杀枭重多奔走",
+      "textTemplate": "七杀与枭印皆重，奔走四方之象较显，一生多在外奔波，宜以行动开拓出路。",
+      "plainTextTemplate": "命局中七杀和偏印（枭神）都比较重。古书说这种情况的人是“走遍他乡之客”，一生外出、奔波的时候比较多，适合主动到外面开拓出路。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "杂论口诀",
+        "lineStart": 789,
+        "lineEnd": 789,
+        "quote": "七杀梟重，走遍他乡之客。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "YHZP-QY-PIANYIN-007",
+    "name": "偏印劫刃出祖离家",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.star",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "tenGods.偏印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.劫财.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "偏印劫财离祖",
+      "textTemplate": "偏印与劫财并见，有出祖离家之象，早年宜自立，不宜专守祖业。",
+      "plainTextTemplate": "命局中偏印和劫财同时出现并起作用。古书说这种情况有“出祖离家”的倾向，早年适合自立，不宜只守着祖上的产业。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "star"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "相心赋",
+        "lineStart": 1137,
+        "lineEnd": 1137,
+        "quote": "偏印劫刃，出祖离家"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "“劫刃”以劫财透出近似；原文后半句论性情，与迁移无关，未引用。"
+  },
+  {
+    "id": "YHZP-QY-SHENGONG-008",
+    "name": "身宫冲破出他乡",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.palace",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pillars.dayZhi.clashed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.官煞.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "身宫冲破出乡",
+      "textTemplate": "日支身宫逢冲而无印官依倚，有离祖出他乡之象，居所与根基易有变动。",
+      "plainTextTemplate": "日支代表自身所坐的位置，称为身宫。日支受到冲，而印星、官杀又弱或没有，缺少依靠，古书说这种情况“不离祖必出他乡”，居住地和根基容易变动，多有外出发展的倾向。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "迁移"
+      ],
+      "section": "palace"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "金玉赋",
+        "lineStart": 1472,
+        "lineEnd": 1472,
+        "quote": "身宫冲破无依倚，不离祖必出他乡。"
+      }
+    ],
+    "status": "reviewed",
+    "notes": "身宫取日支；“无依倚”以印、官杀皆弱或不见近似。"
+  },
+  {
+    "id": "YHZP-QY-TUSHUI-009",
+    "name": "土凝水竭破祖离乡",
+    "topics": [
+      "MIGRATION"
+    ],
+    "category": "migration.elements",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "elements.EARTH.share",
+          "op": "gte",
+          "value": 40
+        },
+        {
+          "path": "elements.WATER.share",
+          "op": "lte",
+          "value": 5
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "土重水枯离乡",
+      "textTemplate": "土气凝重而水气枯竭，五行偏枯不流，有破祖离乡之象，宜外出另谋发展。",
+      "plainTextTemplate": "命局中土的力量很重，而水很少甚至没有，土多而水枯，五行偏于一端、不够流通。古书说这种情况有破祖离乡的倾向，适合到外面另外谋求发展。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "迁移"
+      ],
+      "section": "fortune"
+    },
+    "citations": [
+      {
+        "book": "渊海子平",
+        "chapter": "碧渊赋",
+        "lineStart": 1654,
+        "lineEnd": 1654,
+        "quote": "土凝水竭，破祖离乡之客。"
+      }
+    ],
+    "status": "reviewed"
+  }
+]

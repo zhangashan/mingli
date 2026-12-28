@@ -1,0 +1,198 @@
+{
+  "source": "子平真诠评注 第252–264行",
+  "months": {
+    "寅": {
+      "solarTerm": "立春",
+      "segments": [
+        {
+          "stem": "戊",
+          "days": 7
+        },
+        {
+          "stem": "丙",
+          "days": 7
+        },
+        {
+          "stem": "甲",
+          "days": 16
+        }
+      ]
+    },
+    "卯": {
+      "solarTerm": "惊蛰",
+      "segments": [
+        {
+          "stem": "甲",
+          "days": 10
+        },
+        {
+          "stem": "乙",
+          "days": 20
+        }
+      ]
+    },
+    "辰": {
+      "solarTerm": "清明",
+      "segments": [
+        {
+          "stem": "乙",
+          "days": 9
+        },
+        {
+          "stem": "癸",
+          "days": 3
+        },
+        {
+          "stem": "戊",
+          "days": 18
+        }
+      ]
+    },
+    "巳": {
+      "solarTerm": "立夏",
+      "segments": [
+        {
+          "stem": "戊",
+          "days": 5
+        },
+        {
+          "stem": "庚",
+          "days": 9
+        },
+        {
+          "stem": "丙",
+          "days": 16
+        }
+      ]
+    },
+    "午": {
+      "solarTerm": "芒种",
+      "segments": [
+        {
+          "stem": "丙",
+          "days": 10
+        },
+        {
+          "stem": "己",
+          "days": 9
+        },
+        {
+          "stem": "丁",
+          "days": 11
+        }
+      ]
+    },
+    "未": {
+      "solarTerm": "小暑",
+      "segments": [
+        {
+          "stem": "丁",
+          "days": 9
+        },
+        {
+          "stem": "乙",
+          "days": 3
+        },
+        {
+          "stem": "己",
+          "days": 18
+        }
+      ]
+    },
+    "申": {
+      "solarTerm": "立秋",
+      "segments": [
+        {
+          "stem": "戊",
+          "days": 10
+        },
+        {
+          "stem": "壬",
+          "days": 3
+        },
+        {
+          "stem": "庚",
+          "days": 17
+        }
+      ],
+      "note": "原文为“戊己土十日”，此处取戊"
+    },
+    "酉": {
+      "solarTerm": "白露",
+      "segments": [
+        {
+          "stem": "庚",
+          "days": 10
+        },
+        {
+          "stem": "辛",
+          "days": 20
+        }
+      ]
+    },
+    "戌": {
+      "solarTerm": "寒露",
+      "segments": [
+        {
+          "stem": "辛",
+          "days": 9
+        },
+        {
+          "stem": "丁",
+          "days": 3
+        },
+        {
+          "stem": "戊",
+          "days": 18
+        }
+      ]
+    },
+    "亥": {
+      "solarTerm": "立冬",
+      "segments": [
+        {
+          "stem": "戊",
+          "days": 7
+        },
+        {
+          "stem": "甲",
+          "days": 5
+        },
+        {
+          "stem": "壬",
+          "days": 18
+        }
+      ]
+    },
+    "子": {
+      "solarTerm": "大雪",
+      "segments": [
+        {
+          "stem": "壬",
+          "days": 10
+        },
+        {
+          "stem": "癸",
+          "days": 20
+        }
+      ]
+    },
+    "丑": {
+      "solarTerm": "小寒",
+      "segments": [
+        {
+          "stem": "癸",
+          "days": 9
+        },
+        {
+          "stem": "辛",
+          "days": 3
+        },
+        {
+          "stem": "己",
+          "days": 18
+        }
+      ]
+    }
+  }
+}

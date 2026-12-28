@@ -1,0 +1,219 @@
+package com.foresight.service;
+
+import com.foresight.config.JsonCodec;
+import com.foresight.domain.*;
+import com.foresight.dto.*;
+import com.foresight.engine.bazi.ChartEngine;
+import com.foresight.engine.rule.RuleEngine;
+import com.foresight.entity.BaziProfile;
+import com.foresight.entity.FortuneRecord;
+import com.foresight.exception.ApiException;
+import com.foresight.exception.ErrorCode;
+import com.foresight.repository.BaziProfileRepository;
+import com.foresight.repository.FortuneRecordRepository;
+import com.foresight.security.Caller;
+import com.foresight.security.Tokens;
+import jakarta.persistence.criteria.Predicate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeParseException;
+import java.util.*;
+
+@Service
+public class ReadingService {
+    private final FortuneRecordRepository repo;
+    private final BaziProfileRepository profileRepo;
+    private final ProfileService profiles;
+    private final ChartService charts;
+    private final RuleEngine rules;
+    private final JsonCodec json;
+
+    public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
+                          ChartService charts, RuleEngine rules, JsonCodec json) {
+        this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
+    }
+
+    private ChartService.Computed input(Caller c, Long profileId, BirthInput birth, ChartOptions options) {
+        if (birth != null) {
+            if (profileId != null) profiles.owned(c, profileId);
+            return charts.compute(birth, charts.options(c, options));
+        }
+        if (profileId == null) throw ApiException.invalid("birth", "请提供出生信息或档案");
+        BaziProfile p = profiles.owned(c, profileId);
+        ChartOptions o = options == null ? profiles.optionsOf(p) : charts.options(c, options);
+        return charts.compute(profiles.birthOf(p), o);
+    }
+
+    private static Integer year(Topic t, Integer y) {
+        if (t != Topic.YEAR) return null;
+        if (y == null) throw ApiException.invalid("targetYear", "流年运势需要提供目标年份");
+        ChartEngine.checkYear(y, "targetYear");
+        return y;
+    }
+
+    @Transactional
+    public Responses.ReadingResult create(Caller c, Requests.Reading req) {
+        Topic t = Topic.parse(req.topic());
+        Integer y = year(t, req.targetYear());
+        ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
+        Report report = rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null);
+        LocalDateTime now = Times.now();
+        Long id = shouldSave(c, req.save()) ? save(c, req.profileId(), in, report, now) : null;
+        return new Responses.ReadingResult(id, id != null, in.chart(), report, Times.format(now));
+    }
+
+    @Transactional
+    public Responses.BatchResult batch(Caller c, Requests.BatchReading req) {
+        if (req.topics() == null || req.topics().isEmpty()) throw ApiException.invalid("topics", "请选择专项");
+        if (req.topics().size() > Topic.values().length) throw ApiException.invalid("topics", "专项数量过多");
+        List<Topic> ts = req.topics().stream().map(Topic::parse).toList();
+        ts.forEach(t -> year(t, req.targetYear()));
+        ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
+        boolean save = shouldSave(c, req.save());
+        LocalDateTime now = Times.now();
+        List<Responses.BatchItem> out = new ArrayList<>();
+        for (Topic t : ts) {
+            Report r = rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()), t == Topic.DECADE ? req.decadeIndex() : null);
+            Long id = save ? save(c, req.profileId(), in, r, now) : null;
+            out.add(new Responses.BatchItem(id, id != null, r));
+        }
+        return new Responses.BatchResult(in.chart(), out);
+    }
+
+    private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
+
+    private Long save(Caller c, Long profileId, ChartService.Computed in, Report r, LocalDateTime now) {
+        FortuneRecord f = new FortuneRecord();
+        f.setUserId(c.userId());
+        f.setGuestSessionId(c.guestId());
+        f.setProfileId(profileId);
+        f.setTopic(r.topic());
+        f.setTargetYear(r.targetYear());
+        f.setChildrenSchool(r.childrenSchool());
+        f.setGender(in.birth().gender());
+        f.setInputJson(json.write(new Requests.Calculate(in.birth(), in.options())));
+        f.setPillarsText(in.chart().pillarsText());
+        f.setChartJson(json.write(in.chart()));
+        f.setReportJson(json.write(r));
+        String s = r.summary().text();
+        f.setSummaryText(s.length() > 500 ? s.substring(0, 500) : s);
+        f.setRuleSetVersion(r.ruleSetVersion());
+        f.setCreatedAt(now);
+        return repo.save(f).getId();
+    }
+
+    @Transactional(readOnly = true)
+    public PageResult<Responses.ReadingItem> list(Caller c, String topic, Long profileId, Boolean favorite, String from, String to, String keyword, Integer page, Integer size) {
+        c.requireOwner();
+        Topic t = topic == null || topic.isBlank() ? null : Topic.parse(topic);
+        LocalDateTime start = bound(from, "from", false), end = bound(to, "to", true);
+        var pr = Paging.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
+        Page<FortuneRecord> res = repo.findAll((root, q, cb) -> {
+            List<Predicate> ps = new ArrayList<>();
+            ps.add(c.isUser() ? cb.equal(root.get("userId"), c.userId()) : cb.equal(root.get("guestSessionId"), c.guestId()));
+            if (t != null) ps.add(cb.equal(root.get("topic"), t));
+            if (profileId != null) ps.add(cb.equal(root.get("profileId"), profileId));
+            if (favorite != null) ps.add(cb.equal(root.get("favorite"), favorite));
+            if (start != null) ps.add(cb.greaterThanOrEqualTo(root.get("createdAt"), start));
+            if (end != null) ps.add(cb.lessThanOrEqualTo(root.get("createdAt"), end));
+            if (keyword != null && !keyword.isBlank()) {
+                String kw = keyword.trim();
+                String k = "%" + kw.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+                var sub = q.subquery(Long.class);
+                var p = sub.from(BaziProfile.class);
+                sub.select(p.get("id")).where(
+                        c.isUser() ? cb.equal(p.get("userId"), c.userId()) : cb.equal(p.get("guestSessionId"), c.guestId()),
+                        cb.or(cb.like(p.get("name"), k, '!'), cb.like(p.get("remark"), k, '!')));
+                List<Predicate> any = new ArrayList<>();
+                any.add(root.get("profileId").in(sub));
+                any.add(cb.like(root.get("pillarsText"), k, '!'));
+                any.add(cb.like(root.get("summaryText"), k, '!'));
+                List<Topic> matched = Arrays.stream(Topic.values())
+                        .filter(x -> x.label.contains(kw) || x.name().equalsIgnoreCase(kw)).toList();
+                if (!matched.isEmpty()) any.add(root.get("topic").in(matched));
+                ps.add(cb.or(any.toArray(Predicate[]::new)));
+            }
+            return cb.and(ps.toArray(Predicate[]::new));
+        }, pr);
+        Set<Long> pids = new HashSet<>();
+        res.forEach(r -> { if (r.getProfileId() != null) pids.add(r.getProfileId()); });
+        Map<Long, String> names = new HashMap<>();
+        profileRepo.findAllById(pids).forEach(p -> names.put(p.getId(), p.getName()));
+        List<Responses.ReadingItem> list = res.getContent().stream().map(r -> new Responses.ReadingItem(r.getId(), r.getTopic(), r.getTopic().label,
+                r.getTargetYear(), r.getChildrenSchool(), r.getProfileId(), r.getProfileId() == null ? null : names.get(r.getProfileId()),
+                r.getPillarsText(), r.getSummaryText(), r.getFavorite(), Times.format(r.getCreatedAt()))).toList();
+        return new PageResult<>(list, pr.getPageNumber() + 1, pr.getPageSize(), res.getTotalElements());
+    }
+
+    private static LocalDateTime bound(String s, String field, boolean end) {
+        if (s == null || s.isBlank()) return null;
+        try {
+            if (s.length() == 10) {
+                LocalDate d = LocalDate.parse(s);
+                return end ? d.atTime(23, 59, 59) : d.atStartOfDay();
+            }
+            if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:\\d{2}$")) return OffsetDateTime.parse(s).withOffsetSameInstant(Times.BEIJING).toLocalDateTime();
+            return LocalDateTime.parse(s);
+        } catch (DateTimeParseException e) {
+            throw ApiException.invalid(field, field + " 日期格式错误");
+        }
+    }
+
+    private FortuneRecord owned(Caller c, Long id) {
+        c.requireOwner();
+        FortuneRecord r = repo.findById(id).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "记录不存在"));
+        c.checkOwner(r.getUserId(), r.getGuestSessionId());
+        return r;
+    }
+
+    @Transactional(readOnly = true)
+    public Responses.ReadingDetail get(Caller c, Long id) {
+        FortuneRecord r = owned(c, id);
+        Requests.Calculate in = json.read(r.getInputJson(), Requests.Calculate.class);
+        return new Responses.ReadingDetail(r.getId(), true, json.read(r.getChartJson(), Chart.class), json.read(r.getReportJson(), Report.class),
+                Times.format(r.getCreatedAt()), r.getFavorite(), r.getShareToken(), in.birth(), in.options(), r.getProfileId());
+    }
+
+    @Transactional
+    public void delete(Caller c, Long id) { repo.delete(owned(c, id)); }
+
+    @Transactional
+    public Responses.Favorite favorite(Caller c, Long id, boolean fav) {
+        c.requireUser();
+        FortuneRecord r = owned(c, id);
+        r.setFavorite(fav);
+        return new Responses.Favorite(fav);
+    }
+
+    @Transactional
+    public Responses.ShareLink share(Caller c, Long id, boolean showBirth) {
+        c.requireUser();
+        FortuneRecord r = owned(c, id);
+        if (r.getShareToken() == null) r.setShareToken(Tokens.next("s_"));
+        r.setShareShowBirth(showBirth);
+        return new Responses.ShareLink(r.getShareToken(), "/share/" + r.getShareToken());
+    }
+
+    @Transactional
+    public void unshare(Caller c, Long id) {
+        c.requireUser();
+        FortuneRecord r = owned(c, id);
+        r.setShareToken(null);
+        r.setShareShowBirth(false);
+    }
+
+    @Transactional(readOnly = true)
+    public Responses.Shared shared(String token) {
+        FortuneRecord r = repo.findByShareToken(token).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "分享链接不存在或已取消"));
+        Chart ch = json.read(r.getChartJson(), Chart.class);
+        Report rp = json.read(r.getReportJson(), Report.class);
+        if (r.getShareShowBirth()) return new Responses.Shared(ch, rp, true);
+        return new Responses.Shared(ch.withoutBirthDate(), rp.withoutBirthDate(), false);
+    }
+}

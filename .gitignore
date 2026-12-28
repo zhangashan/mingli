@@ -1,0 +1,29 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/target/
+
+# Runtime logs and pid files
+*.log
+*.pid
+
+# Archives
+*.tar.gz
+*.zip
+
+# Environment files (keep examples)
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Maven wrapper cache (keep wrapper config if present)
+**/.mvn/wrapper/maven-wrapper.jar

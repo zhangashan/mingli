@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "DTS-HZ-FU-001",
+    "name": "何知其人富：财旺身强",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.rich",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.财.rooted",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财气通门户",
+      "textTemplate": "财旺而身强，财有根气，属于“财气通门户”的情形，财运基础较好。",
+      "plainTextTemplate": "财星旺盛，你自身也强，财星在地支有根基，财气能够流通到自身。这样的组合说明财运的基础比较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 190,
+        "lineEnd": 190,
+        "quote": "何知其人富？财气通门户。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 191,
+        "lineEnd": 191,
+        "quote": "财旺身强，官星卫财"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-FU-004",
+    "name": "何知其人富：其他通门户情形",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.rich",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "groups.印.role",
+              "op": "eq",
+              "value": "UNFAVORABLE"
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "MODERATE",
+                "STRONG"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.印.role",
+              "op": "in",
+              "value": [
+                "USEFUL",
+                "FAVORABLE"
+              ]
+            },
+            {
+              "path": "groups.财.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "groups.官煞.present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "BALANCED",
+                "STRONG",
+                "VERY_STRONG"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.食伤.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "MODERATE",
+                "STRONG"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.财.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "tenGods.伤官.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "BALANCED",
+                "STRONG",
+                "VERY_STRONG"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财气流通",
+      "textTemplate": "财能坏忌印、生官护印或流通食伤之气，亦属“财气通门户”。",
+      "plainTextTemplate": "财星能够克制不利的印星、生助官星来保护印星，或者让食伤的气势流通起来，同样说明财气通畅，对财运有利。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 191,
+        "lineEnd": 191,
+        "quote": "忌印而财能坏印，喜印而财能生官，伤官重面财神流通"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 191,
+        "lineEnd": 191,
+        "quote": "财露而伤亦露者，此皆财气通门户，所以富也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1733,
+        "lineEnd": 1733,
+        "quote": "身旺财弱无官者，必要有食伤；身旺财旺无食伤者，必须有官有杀。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "DTS-HZ-PIN-005",
+    "name": "何知其人贫：财神不真",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.poor",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "any": [
+        {
+          "all": [
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.食伤.level",
+              "op": "in",
+              "value": [
+                "NONE",
+                "WEAK"
+              ]
+            },
+            {
+              "path": "groups.比劫.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "WEAK"
+              ]
+            },
+            {
+              "path": "groups.官煞.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "WEAK",
+                "VERY_WEAK"
+              ]
+            },
+            {
+              "path": "groups.食伤.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.印.level",
+              "op": "in",
+              "value": [
+                "NONE",
+                "WEAK"
+              ]
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "path": "strength.level",
+              "op": "in",
+              "value": [
+                "WEAK",
+                "VERY_WEAK"
+              ]
+            },
+            {
+              "path": "groups.财.level",
+              "op": "in",
+              "value": [
+                "STRONG",
+                "EXCESS"
+              ]
+            },
+            {
+              "path": "groups.比劫.level",
+              "op": "in",
+              "value": [
+                "NONE",
+                "WEAK"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财神不真",
+      "textTemplate": "财星或被劫、或泄气、或身弱难任，属财神不真，积蓄较难。",
+      "plainTextTemplate": "财星或者被比劫争夺，或者力量被泄耗，或者自身太弱难以承担，财星不能真正发挥作用，积蓄财富比较难。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 195,
+        "lineEnd": 195,
+        "quote": "何知其人贫?财贫神反不真。"
+      },
+      {
+        "book": "原注滴天髓",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 196,
+        "lineEnd": 196,
+        "quote": "财神不真者，不但泄气被劫也，伤轻财重伤气泄，财轻官重财气泄，伤重印轻身弱，财重却轻身弱，皆为财神不真也。"
+      },
+      {
+        "book": "滴天髓阐微",
+        "chapter": "六亲论·五、何知章",
+        "lineStart": 1769,
+        "lineEnd": 1769,
+        "quote": "财轻劫重，食伤不现，三不真也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-SHENRUO-002",
+    "name": "身弱不能任财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.weak",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "pattern.name",
+          "op": "ne",
+          "value": "外格"
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "身弱财多",
+      "textTemplate": "财多而身弱，身弱不能任财，财反为负担，宜见比劫帮身。",
+      "plainTextTemplate": "财星很多而自身偏弱，自身承担不起这么多财，财反而成了负担，适合见到比劫来帮助自身。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1767,
+        "lineEnd": 1767,
+        "quote": "财为我克，必须身强，万能克制。若身弱，虽有财不能任，则财反为祸矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-FUCAI-003",
+    "name": "天干之财无根为浮财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.floating",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "groups.财.floating",
+      "op": "eq",
+      "value": true
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "浮财",
+      "textTemplate": "天干透财而地支无根，为浮财，不足为用。",
+      "plainTextTemplate": "天干上透出财星，但地支里没有根基，属于浮在表面的财，难以真正为你所用。就像看得见却拿不到的钱，没有根基的财难以真正积累下来。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1769,
+        "lineEnd": 1769,
+        "quote": "若天干之财，地支无根，是为浮财，不足为用。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-006",
+    "name": "财喜根深不宜太露",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.exposure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.stemCount",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "path": "groups.官煞.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 40,
+    "then": {
+      "title": "财星太露",
+      "textTemplate": "财星多透而无官护卫，财不宜太露，宜防分夺。",
+      "plainTextTemplate": "财星多次透出在天干上，却没有官星来保护，财不宜过于显露，要防止被别人分走或争夺。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1768,
+        "lineEnd": 1768,
+        "quote": "财喜根深，不宜太露"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1768,
+        "lineEnd": 1768,
+        "quote": "太多则露矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-007",
+    "name": "财旺生官露亦不忌",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.exposure",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.stemCount",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "有官守财",
+      "textTemplate": "财星虽露，得官星守护，露亦不忌。",
+      "plainTextTemplate": "财星虽然显露在外，但有官星守护，所以即使显露也不用担心。官星就像守护财富的力量，有它在，财星就不容易被别人夺走。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1768,
+        "lineEnd": 1768,
+        "quote": "然而财旺生官，露亦不忌"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-008",
+    "name": "财旺生官",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财旺生官"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "tenGods.伤官.active",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "path": "tenGods.七煞.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "财旺生官",
+      "textTemplate": "身强财旺而生官，不透伤官、不混七煞，名利两全。",
+      "plainTextTemplate": "自身强、财星旺，财又能生出官星，而且没有伤官透出、没有七煞混杂，名声和财富可以两全。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1770,
+        "lineEnd": 1770,
+        "quote": "有财旺生官者，身强而不透伤官，不混七煞，贵格也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-009",
+    "name": "财用食生",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财用食生"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "BALANCED",
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "财用食生",
+      "textTemplate": "身强而财得食神相生，财源有根，宜以技能生财。",
+      "plainTextTemplate": "自身较强，财星又得到食神的生助，财源有根基，适合凭借技能来赚钱。食神代表技能和才华，靠本事挣来的收入来源比较稳定。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1772,
+        "lineEnd": 1772,
+        "quote": "有财用食生者，身强而不露官，略带一位比劫，益觉有情"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-010",
+    "name": "财用食生透官身弱",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "tenGods.正官.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "WEAK",
+            "VERY_WEAK"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "透官身弱",
+      "textTemplate": "财用食生而透官身弱，格局受损，求财宜量力。",
+      "plainTextTemplate": "财星靠食神生助，但又透出官星，而自身偏弱，格局因此受损，求财时宜量力而行。官星会消耗自身，自身本来就弱时，承担财富的能力更显不足。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1772,
+        "lineEnd": 1772,
+        "quote": "透官身弱，则格坏矣。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-011",
+    "name": "财格佩印",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财格佩印"
+        },
+        {
+          "path": "layout.caiYinSeparated",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财格佩印",
+      "textTemplate": "财格佩印帮身，财印隔离不相碍，往往富贵。",
+      "plainTextTemplate": "财格配有印星来帮助自身，财星和印星彼此隔开、互不妨碍，往往能得到财富和地位。自身有了印星的帮助，就能承担得起财富，是比较理想的组合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1774,
+        "lineEnd": 1774,
+        "quote": "有财格佩印者，盖孤财不贵，佩印帮身，即印取贵。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1775,
+        "lineEnd": 1775,
+        "quote": "然财印双清，隔离不相碍，往往富贵"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-012",
+    "name": "财印相碍",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "财"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.印.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "layout.caiYinSeparated",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "财印相碍",
+      "textTemplate": "财印并透而相碍，即有好处，小富而已。",
+      "plainTextTemplate": "财星和印星同时透出而且互相妨碍，即使有好处，也只是小富而已。财星会克制印星，两者互相牵制，财富上的好处因此受到限制。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1774,
+        "lineEnd": 1774,
+        "quote": "即有好处，小富而已。"
+      },
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十四、论财取运",
+        "lineStart": 1808,
+        "lineEnd": 1808,
+        "quote": "财印并透，以不碍为条件。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-013",
+    "name": "财用伤官化劫",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财带伤官"
+        },
+        {
+          "path": "groups.比劫.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "伤官化劫生财",
+      "textTemplate": "财不甚旺而比劫强，得伤官化劫生财。",
+      "plainTextTemplate": "财星不太旺而比劫较强，幸而有伤官把比劫的力量转化过来再生助财星，财运因此得以保全。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1778,
+        "lineEnd": 1778,
+        "quote": "有财用伤官者，财不甚旺而比强"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-014",
+    "name": "财带七煞有制",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财带七煞"
+        },
+        {
+          "any": [
+            {
+              "path": "tenGods.食神.active",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "path": "tenGods.七煞.combinedAway",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "制煞存财",
+      "textTemplate": "财带七煞而得制煞或合煞，财可保全。",
+      "plainTextTemplate": "财星带有七煞，但七煞被克制或被合住，财星可以得到保全。七煞原本会威胁财星，被制住或合住后，财富就不容易受损。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1780,
+        "lineEnd": 1780,
+        "quote": "有财带七煞者，或合煞存财，或制煞生财，皆贵格也"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-33-CAI-015",
+    "name": "财用煞印",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.pattern",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "财用煞印"
+        },
+        {
+          "path": "groups.财.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "财用煞印",
+      "textTemplate": "财带煞而得印化，财藏不杂印，格成富局。",
+      "plainTextTemplate": "财星带有七煞，得到印星来化解七煞，财星藏而不露、也不与印混杂，格局成立，是富裕的组合。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十三、论财",
+        "lineStart": 1782,
+        "lineEnd": 1782,
+        "quote": "有财用煞印者，党煞为忌，印以化之，格成富局"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-SHI-016",
+    "name": "食神生财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "食神生财"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.rooted",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "食神生财",
+      "textTemplate": "身强食旺而财透有根，食神生财，财源绵长。",
+      "plainTextTemplate": "自身强、食神旺，财星透出而且有根基，食神能源源不断地生助财星，财源比较长久。食神代表技能和产出，靠持续的产出带来的收入比较持久。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1945,
+        "lineEnd": 1945,
+        "quote": "故食神生财，美格也。财要有根，不必偏正叠出，如身强食旺而财透，大贵之格。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-37-CAI-SHI-017",
+    "name": "单用食神",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.subtype",
+      "op": "eq",
+      "value": "单用食神"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "单用食神",
+      "textTemplate": "单用食神而原局无财，有财运则富，无财运则贫。",
+      "plainTextTemplate": "只用食神，而原命局中没有财星，遇到财运时会富，没有财运时则较贫，财运受大运影响较大。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十七、论食神",
+        "lineStart": 1957,
+        "lineEnd": 1957,
+        "quote": "至若单用食神，作食神有气，有财运则富，无财运则贫。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-41-CAI-SG-018",
+    "name": "伤官生财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.output",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "伤官用财"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.财.rooted",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 55,
+    "then": {
+      "title": "伤官生财",
+      "textTemplate": "身强而伤官生财，财星有根，转凶为吉，宜以才智求财。",
+      "plainTextTemplate": "自身较强，伤官能生助财星，财星又有根基，原本不利的伤官转为有利，适合凭借才智来求财。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十一、论伤官",
+        "lineStart": 2117,
+        "lineEnd": 2117,
+        "quote": "伤官生财，则以伤官为生官之具，转凶为吉，故最利。只要身强而有根，便为贵格"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-019",
+    "name": "印多用财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.subtype",
+          "op": "eq",
+          "value": "印绶遇财"
+        },
+        {
+          "path": "strength.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "VERY_STRONG"
+          ]
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "印多用财",
+      "textTemplate": "印重身强，透财抑其太过，财为所用。",
+      "plainTextTemplate": "印星重、自身强，透出财星来抑制过多的印，财星因此能为你所用。印星过多时反而成为一种负担，财星能克制印星，正好起到平衡作用。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1865,
+        "lineEnd": 1865,
+        "quote": "有印多而用财者，印重身强，透财以抑太过，权而用之"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-35-YIN-020",
+    "name": "贪财破印",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.seal",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "印"
+        },
+        {
+          "path": "groups.印.level",
+          "op": "in",
+          "value": [
+            "NONE",
+            "WEAK"
+          ]
+        },
+        {
+          "path": "groups.财.level",
+          "op": "in",
+          "value": [
+            "STRONG",
+            "EXCESS"
+          ]
+        },
+        {
+          "path": "groups.比劫.active",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 60,
+    "then": {
+      "title": "贪财破印",
+      "textTemplate": "印轻财重又无比劫相救，为贪财破印，求财易损根基。",
+      "plainTextTemplate": "印星轻而财星重，又没有比劫来解救，属于贪求钱财而损害印星，求财时容易损伤自身的根基。",
+      "polarity": "NEGATIVE",
+      "level": null,
+      "score": -2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "三十五、论印绶",
+        "lineStart": 1865,
+        "lineEnd": 1865,
+        "quote": "若印轻财重，又无劫财以救，则为贪财破印，贫贱之局也。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-43-CAI-YR-021",
+    "name": "阳刃用财",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.blade",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "pattern.name",
+          "op": "eq",
+          "value": "阳刃"
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.食伤.active",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "groups.财.rooted",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "转刃生财",
+      "textTemplate": "阳刃用财而财根深，得食伤转刃生财，亦可就富。",
+      "plainTextTemplate": "阳刃格以财星为用，财星根基深厚，又有食伤把阳刃的力量转化过来生助财星，也可以因此致富。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十三、论阳刃",
+        "lineStart": 2207,
+        "lineEnd": 2207,
+        "quote": "然财根深而用伤食，以转刃生财，虽不比建禄月劫，可以取贵，亦可就富。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-45-JL-022",
+    "name": "禄劫用财带食伤",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.lu",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.subtype",
+      "op": "eq",
+      "value": "禄劫用财带伤食"
+    },
+    "overrides": [],
+    "priority": 50,
+    "then": {
+      "title": "转劫生财",
+      "textTemplate": "建禄月劫用财而带食伤，转劫生财，财运可成。",
+      "plainTextTemplate": "建禄或月劫格以财星为用，又带着食伤，能把比劫的力量转化过来生助财星，财运可以成就。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2244,
+        "lineEnd": 2244,
+        "quote": "禄劫用财，须带食伤，盖月令为劫而以财作用，二财相克，必以伤食化之，始可转劫生财"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-45-CAI-JL-023",
+    "name": "禄劫用财不透伤食",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.lu",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.subtype",
+      "op": "eq",
+      "value": "禄劫用财"
+    },
+    "overrides": [],
+    "priority": 45,
+    "then": {
+      "title": "用财缺食伤",
+      "textTemplate": "建禄月劫用财而不透食伤，难于发端；若财星清纯根多，亦可取富。",
+      "plainTextTemplate": "建禄或月劫格以财星为用，但没有透出食伤，财运难以起步；如果财星纯净、根基多，也可以致富。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "score": 0,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十五、论建禄月劫",
+        "lineStart": 2260,
+        "lineEnd": 2260,
+        "quote": "用财而不透伤食，便难于发端，然干头透一位而不杂，地支根多，亦可取富，但不贵耳。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-CAIJI-024",
+    "name": "财为喜忌",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.role",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "groups.财.role",
+      "op": "in",
+      "value": [
+        "USEFUL",
+        "FAVORABLE"
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "财为喜用",
+      "textTemplate": "财星在本局为喜用，求财较为顺遂。",
+      "plainTextTemplate": "财星在你的命局中属于有利的力量，求财相对比较顺遂。也就是说，与财富相关的机会对你整体是有帮助的，可以正常把握。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "财为喜神则为美，财为忌神则为凶。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-23-CAIJI-025",
+    "name": "财为忌神",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.role",
+    "ruleType": "heuristic",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "all": [
+        {
+          "path": "groups.财.role",
+          "op": "eq",
+          "value": "UNFAVORABLE"
+        },
+        {
+          "path": "groups.财.present",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "overrides": [],
+    "priority": 30,
+    "then": {
+      "title": "财为忌神",
+      "textTemplate": "财星在本局为忌神，理财宜稳健，不宜冒进。",
+      "plainTextTemplate": "财星在你的命局中属于不利的力量，理财宜稳健，不宜冒进。也就是说，过度追求财富可能带来负担或麻烦，财务上以稳妥为好。",
+      "polarity": "CAUTION",
+      "level": null,
+      "score": -1,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "二十四、论妻子",
+        "lineStart": 1520,
+        "lineEnd": 1520,
+        "quote": "财为喜神则为美，财为忌神则为凶。"
+      }
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ZPZQ-47-CONGCAI-026",
+    "name": "从财格之富",
+    "topics": [
+      "WEALTH"
+    ],
+    "category": "wealth.outer",
+    "ruleType": "composite",
+    "school": "ANY",
+    "gender": "ANY",
+    "requiresHourPillar": false,
+    "when": {
+      "path": "pattern.outer",
+      "op": "eq",
+      "value": "从财"
+    },
+    "overrides": [
+      "ZPZQ-33-CAI-SHENRUO-002",
+      "DTS-HZ-PIN-005"
+    ],
+    "priority": 70,
+    "then": {
+      "title": "从财而富",
+      "textTemplate": "弃命从财，财势专一，行食伤财运可致富。",
+      "plainTextTemplate": "自身放弃而顺从财星，财的气势专一，行食伤或财星的运时可以致富。这类命局顺着财富的气势发展，遇到有利的运势时更容易积累财富。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "score": 2,
+      "tags": [
+        "财运"
+      ],
+      "section": "wealth"
+    },
+    "citations": [
+      {
+        "book": "子平真诠评注",
+        "chapter": "四十七、论杂格",
+        "lineStart": 2355,
+        "lineEnd": 2355,
+        "quote": "运喜伤食财乡，不宜身旺。"
+      }
+    ],
+    "status": "reviewed"
+  }
+]
