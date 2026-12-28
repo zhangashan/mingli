@@ -148,12 +148,12 @@ class AdminApiTest {
         assertEquals("DISABLED", st.get("status").asText());
         JsonNode login = callFull(HttpMethod.POST, "/auth/login", Who.NONE, Map.of("username", u.username(), "password", "wrong-pass"), 401, 40102);
         assertNotNull(login);
-        callFull(HttpMethod.POST, "/auth/login", Who.NONE, Map.of("username", u.username(), "password", u.password()), 403, 40301);
-        JsonNode me = callFull(HttpMethod.GET, "/users/me", u.who(), null, 403, 40301);
+        callFull(HttpMethod.POST, "/auth/login", Who.NONE, Map.of("username", u.username(), "password", u.password()), 403, 40303);
+        JsonNode me = callFull(HttpMethod.GET, "/users/me", u.who(), null, 403, 40303);
         assertTrue(me.get("data").isNull());
-        callFull(HttpMethod.GET, "/readings", u.who(), null, 403, 40301);
-        callFull(HttpMethod.POST, "/readings", u.who(), Map.of("birth", SOLAR, "topic", "OVERALL"), 403, 40301);
-        callFull(HttpMethod.GET, "/admin/users", u.who(), null, 403, 40301);
+        callFull(HttpMethod.GET, "/readings", u.who(), null, 403, 40303);
+        callFull(HttpMethod.POST, "/readings", u.who(), Map.of("birth", SOLAR, "topic", "OVERALL"), 403, 40303);
+        callFull(HttpMethod.GET, "/admin/users", u.who(), null, 403, 40303);
 
         post("/admin/users/" + u.id() + "/status", adm, Map.of("status", "ACTIVE"));
         get("/users/me", u.who());
@@ -163,7 +163,7 @@ class AdminApiTest {
         callFull(HttpMethod.POST, "/admin/users/99999999/status", adm, Map.of("status", "DISABLED"), 404, 40401);
 
         long adminId = users.findByUsername("admin").orElseThrow().getId();
-        JsonNode self = callFull(HttpMethod.POST, "/admin/users/" + adminId + "/status", adm, Map.of("status", "DISABLED"), 400, 40001);
+        JsonNode self = callFull(HttpMethod.POST, "/admin/users/" + adminId + "/status", adm, Map.of("status", "DISABLED"), 403, 40301);
         assertTrue(self.get("message").asText().contains("不能禁用"));
         assertEquals("ACTIVE", users.findById(adminId).orElseThrow().getStatus());
     }
@@ -212,6 +212,11 @@ class AdminApiTest {
         assertTrue(pub2.get("maintenanceMode").asBoolean());
         assertEquals("维护中", pub2.get("maintenanceMessage").asText());
         assertEquals("今晚维护公告", pub2.get("announcementText").asText());
+        // 维护模式开启时非白名单接口返回 503 / 50301
+        callFull(HttpMethod.POST, "/auth/register", Who.NONE, reg(uname(), "secret123", phone(), device()), 503, 50301);
+
+        // 关闭维护模式后再验证注册开关返回 403 / 40302
+        ok(HttpMethod.PUT, "/admin/site-config", adm, Map.of("maintenanceMode", false));
         callFull(HttpMethod.POST, "/auth/register", Who.NONE, reg(uname(), "secret123", phone(), device()), 403, 40302);
 
         // 部分更新：只恢复注册开关，其余保持
@@ -281,7 +286,7 @@ class AdminApiTest {
         assertEquals(1, byName.get("total").asLong());
         JsonNode item = byName.get("items").get(0);
         assertEquals(id1, item.get("id").asLong());
-        assertEquals(p1, item.get("phone").asText());
+        assertEquals(p1.substring(0, 3) + "****" + p1.substring(p1.length() - 4), item.get("phone").asText());
         assertEquals("USER", item.get("role").asText());
         assertEquals("ACTIVE", item.get("status").asText());
         assertFalse(item.get("registerDeviceId").asText().isBlank());

@@ -394,7 +394,9 @@ class ApiIntegrationTest {
 
         call(HttpMethod.PUT, "/users/me/password", u, Map.of("oldPassword", "nope", "newPassword", "newpass1"), 400, 40001);
         put("/users/me/password", u, Map.of("oldPassword", "secret123", "newPassword", "newpass1"));
-        post("/auth/login", Who.NONE, Map.of("username", me.get("username").asText(), "password", "newpass1"));
+        call(HttpMethod.GET, "/users/me", u, null, 401, 40101);
+        JsonNode relogin = post("/auth/login", Who.NONE, Map.of("username", me.get("username").asText(), "password", "newpass1"));
+        u = new Who(relogin.get("accessToken").asText(), null);
 
         Who other = user();
         call(HttpMethod.GET, "/profiles/" + id1, other, null, 403, 40301);

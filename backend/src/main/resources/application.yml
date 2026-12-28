@@ -31,7 +31,7 @@ spring:
 
 foresight:
   jwt:
-    secret: ${JWT_SECRET:foresight-dev-only-secret-change-me-0123456789abcdef}
+    secret: ${JWT_SECRET:}
     ttl: ${JWT_TTL:7d}
   guest:
     ttl: ${GUEST_TTL:30d}
@@ -50,9 +50,26 @@ foresight:
     location: ${TIAO_HOU_LOCATION:classpath:rules/qiongtong/}
 
 app:
+  jwt:
+    admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
     init-username: ${ADMIN_INIT_USERNAME:admin}
-    init-password: ${ADMIN_INIT_PASSWORD:ForesightAdmin2026!}
+    init-password: ${ADMIN_INIT_PASSWORD:}
+  security:
+    rate-limit:
+      auth-per-minute: ${RATE_LIMIT_AUTH_PER_MIN:20}
+      guest-per-minute: ${RATE_LIMIT_GUEST_PER_MIN:20}
+      api-per-minute: ${RATE_LIMIT_API_PER_MIN:60}
+      login-max-failures: ${LOGIN_MAX_FAILURES:5}
+      login-lockout-minutes: ${LOGIN_LOCKOUT_MINUTES:15}
+      guest-sessions-per-ip-per-day: ${GUEST_SESSIONS_PER_IP_PER_DAY:20}
+      register-per-ip-per-day: ${REGISTER_PER_IP_PER_DAY:3}
+    trusted-proxies: ${TRUSTED_PROXIES:127.0.0.1,::1,0:0:0:0:0:0:0:1}
+    guest-cleanup-cron: ${GUEST_CLEANUP_CRON:0 0 3 * * ?}
+    captcha:
+      # CAPTCHA_ENABLED=true 前必须先接入真实的 CaptchaVerifier 实现，否则所有注册都会 fail-closed 失败。
+      enabled: ${CAPTCHA_ENABLED:false}
+      provider: ${CAPTCHA_PROVIDER:none}
 
 bazi:
   late-zi-changes-day: ${BAZI_LATE_ZI_CHANGES_DAY:false}

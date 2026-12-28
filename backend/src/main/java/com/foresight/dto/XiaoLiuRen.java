@@ -2,6 +2,8 @@ package com.foresight.dto;
 
 import com.foresight.domain.CalendarType;
 import com.foresight.domain.Gender;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 
 import java.util.List;
 import java.util.Map;
@@ -20,25 +22,25 @@ public final class XiaoLiuRen {
 
     public record DivineRequest(
             Mode mode,
-            String topic,
+            @Size(max = 64, message = "占项名称过长") String topic,
             Gender gender,
-            Moment moment,
-            Moment birth,
+            @Valid Moment moment,
+            @Valid Moment birth,
             Integer drawBranch,
-            String character,
+            @Size(max = 32, message = "测字内容过长") String character,
             Integer strokes,
-            String number,
-            String subject,
-            String taiji,
+            @Size(max = 32, message = "数字输入过长") String number,
+            @Size(max = 64, message = "主题过长") String subject,
+            @Size(max = 64, message = "太极点过长") String taiji,
             FateScope fateScope,
             Integer age,
             Integer yearBranch,
             Integer flowMonth,
             Integer pregnancyMonth,
-            String name,
-            List<Integer> nameStrokes,
-            String code,
-            String question) {}
+            @Size(max = 32, message = "姓名过长") String name,
+            @Size(max = 16, message = "姓名笔画数量过多") List<Integer> nameStrokes,
+            @Size(max = 32, message = "速断码过长") String code,
+            @Size(max = 200, message = "所问事项不能超过200个字符") String question) {}
 
     public record Cite(String book, String chapter, String source, int lineStart, int lineEnd, String quote, String note) {}
 

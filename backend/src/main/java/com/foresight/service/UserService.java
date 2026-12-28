@@ -7,6 +7,7 @@ import com.foresight.exception.ApiException;
 import com.foresight.exception.ErrorCode;
 import com.foresight.repository.BaziProfileRepository;
 import com.foresight.repository.UserRepository;
+import com.foresight.security.PasswordPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,14 +59,15 @@ public class UserService {
     @Transactional
     public void changePassword(Long id, Requests.ChangePassword req) {
         User u = load(id);
-        AuthService.checkPasswordBytes(req.newPassword(), "newPassword");
+        PasswordPolicy.validate(req.newPassword(), "newPassword");
         if (req.oldPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.oldPassword(), u.getPasswordHash()))
             throw ApiException.invalid("oldPassword", "原密码错误");
         u.setPasswordHash(encoder.encode(req.newPassword()));
+        u.bumpTokenVersion();
         u.setUpdatedAt(Times.now());
     }
 
-    static String maskPhone(String phone) {
+    public static String maskPhone(String phone) {
         if (phone == null || phone.isBlank()) return null;
         if (phone.length() < 8) return "****";
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 4);

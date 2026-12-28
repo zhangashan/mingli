@@ -1,6 +1,7 @@
 package com.foresight.dto;
 
 import com.foresight.domain.Relation;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.util.List;
 
@@ -9,35 +10,55 @@ public final class Requests {
 
     public record Register(
             @NotBlank(message = "请输入用户名") @Pattern(regexp = "^[A-Za-z0-9_]{4,32}$", message = "用户名须为4–32位字母、数字或下划线") String username,
-            @NotNull(message = "请输入密码") @Size(min = 6, max = 64, message = "密码长度须为6–64位") String password,
+            @NotNull(message = "请输入密码") @Size(min = 8, max = 64, message = "密码长度须为8–64位，且包含字母与数字") String password,
             @Size(max = 32, message = "昵称不能超过32个字符") String nickname,
             @NotBlank(message = "请填写手机号") @Pattern(regexp = "^1[3-9]\\d{9}$", message = "请输入有效的11位中国大陆手机号") String phone,
-            @NotBlank(message = "缺少设备标识") @Size(min = 16, max = 128, message = "设备标识长度须为16–128位") String deviceId) {
+            @NotBlank(message = "缺少设备标识") @Size(min = 16, max = 128, message = "设备标识长度须为16–128位") String deviceId,
+            @Size(max = 2048, message = "人机验证令牌过长") String captchaToken) {
         public Register {
             phone = phone == null ? null : phone.trim();
             deviceId = deviceId == null ? null : deviceId.trim();
+            captchaToken = captchaToken == null ? null : captchaToken.trim();
+        }
+        public Register(String username, String password, String nickname, String phone, String deviceId) {
+            this(username, password, nickname, phone, deviceId, null);
         }
     }
 
-    public record Login(@NotBlank(message = "请输入用户名") String username, @NotEmpty(message = "请输入密码") String password) {}
+    public record Login(@NotBlank(message = "请输入用户名") @Size(max = 64, message = "用户名过长") String username,
+                        @NotEmpty(message = "请输入密码") @Size(max = 128, message = "密码过长") String password) {}
 
     public record UpdateMe(@Size(min = 1, max = 32, message = "昵称长度须为1–32个字符") String nickname, ChartOptions preferences) {}
 
     public record ChangePassword(@NotEmpty(message = "请输入原密码") String oldPassword,
-                                 @NotNull(message = "请输入新密码") @Size(min = 6, max = 64, message = "密码长度须为6–64位") String newPassword) {}
+                                 @NotNull(message = "请输入新密码") @Size(min = 8, max = 64, message = "密码长度须为8–64位，且包含字母与数字") String newPassword) {}
 
-    public record Calculate(@NotNull(message = "请提供出生信息") BirthInput birth, ChartOptions options) {}
+    public record Calculate(@NotNull(message = "请提供出生信息") @Valid BirthInput birth, ChartOptions options) {}
 
     public record ProfileUpsert(
             @NotBlank(message = "请输入档案名称") @Size(max = 32, message = "档案名称不能超过32个字符") String name,
             Relation relation,
-            @NotNull(message = "请提供出生信息") BirthInput birth,
+            @NotNull(message = "请提供出生信息") @Valid BirthInput birth,
             ChartOptions options,
             @Size(max = 255, message = "备注不能超过255个字符") String remark) {}
 
-    public record Reading(Long profileId, BirthInput birth, ChartOptions options, String topic, Integer targetYear, Boolean save, Integer decadeIndex) {}
+    public record Reading(
+            Long profileId,
+            @Valid BirthInput birth,
+            ChartOptions options,
+            @NotBlank(message = "请提供专项 topic") @Size(max = 32, message = "专项名称过长") String topic,
+            Integer targetYear,
+            Boolean save,
+            Integer decadeIndex) {}
 
-    public record BatchReading(Long profileId, BirthInput birth, ChartOptions options, List<String> topics, Integer targetYear, Boolean save, Integer decadeIndex) {}
+    public record BatchReading(
+            Long profileId,
+            @Valid BirthInput birth,
+            ChartOptions options,
+            @NotEmpty(message = "请选择专项") @Size(max = 32, message = "专项数量过多") List<@NotBlank(message = "专项不能为空") @Size(max = 32, message = "专项名称过长") String> topics,
+            Integer targetYear,
+            Boolean save,
+            Integer decadeIndex) {}
 
     public record Favorite(@NotNull(message = "请提供 favorite") Boolean favorite) {}
 

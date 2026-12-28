@@ -3,12 +3,11 @@ package com.foresight.repository;
 import com.foresight.entity.FortuneRecord;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
-import jakarta.persistence.LockModeType;
-import org.springframework.data.repository.query.Param;
 import java.util.*;
 
 public interface FortuneRecordRepository extends JpaRepository<FortuneRecord, Long>, JpaSpecificationExecutor<FortuneRecord> {
     List<FortuneRecord> findByGuestSessionId(Long guestSessionId);
+    long deleteByGuestSessionIdIn(Collection<Long> guestSessionIds);
     Optional<FortuneRecord> findByShareToken(String shareToken);
     long countByShareTokenIsNotNull();
     org.springframework.data.domain.Page<FortuneRecord> findByShareTokenIsNotNull(org.springframework.data.domain.Pageable pageable);

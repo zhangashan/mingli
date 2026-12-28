@@ -76,7 +76,7 @@ public class ReadingService {
     public Responses.BatchResult batch(Caller c, Requests.BatchReading req) {
         if (req.topics() == null || req.topics().isEmpty()) throw ApiException.invalid("topics", "请选择专项");
         if (req.topics().size() > Topic.values().length) throw ApiException.invalid("topics", "专项数量过多");
-        List<Topic> ts = req.topics().stream().map(Topic::parse).toList();
+        List<Topic> ts = new ArrayList<>(new LinkedHashSet<>(req.topics().stream().map(Topic::parse).toList()));
         ts.forEach(t -> year(t, req.targetYear()));
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
         boolean save = shouldSave(c, req.save());
@@ -115,6 +115,9 @@ public class ReadingService {
     @Transactional(readOnly = true)
     public PageResult<Responses.ReadingItem> list(Caller c, String topic, Long profileId, Boolean favorite, String from, String to, String keyword, Integer page, Integer size) {
         c.requireOwner();
+        if (keyword != null && keyword.trim().length() > 64) throw ApiException.invalid("keyword", "搜索关键词不能超过64个字符");
+        if (from != null && from.length() > 40) throw ApiException.invalid("from", "起始时间参数过长");
+        if (to != null && to.length() > 40) throw ApiException.invalid("to", "结束时间参数过长");
         Topic t = topic == null || topic.isBlank() ? null : Topic.parse(topic);
         LocalDateTime start = bound(from, "from", false), end = bound(to, "to", true);
         var pr = Paging.of(page, size, Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));

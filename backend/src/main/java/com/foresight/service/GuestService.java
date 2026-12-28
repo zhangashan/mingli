@@ -8,6 +8,9 @@ import com.foresight.exception.ApiException;
 import com.foresight.exception.ErrorCode;
 import com.foresight.repository.*;
 import com.foresight.security.Tokens;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +20,10 @@ import java.util.List;
 
 @Service
 public class GuestService {
+    private static final Logger log = LoggerFactory.getLogger(GuestService.class);
+
+    public record CleanupResult(int deletedSessions, long deletedProfiles, long deletedRecords) {}
+
     private final GuestSessionRepository guests;
     private final BaziProfileRepository profiles;
     private final FortuneRecordRepository records;
@@ -77,6 +84,20 @@ public class GuestService {
         LocalDateTime now = Times.now();
         if (g == null || !active(g, now)) return null;
         return transfer(g, userId, now);
+    }
+
+    /** 定时清理已过期且未被认领的游客会话及其关联的档案与解读记录，绝不影响已认领或注册用户数据。 */
+    @Scheduled(cron = "${app.security.guest-cleanup-cron:0 0 3 * * ?}")
+    @Transactional
+    public CleanupResult cleanupExpiredUnclaimedSessions() {
+        List<Long> ids = guests.findExpiredUnclaimedIds(Times.now());
+        if (ids.isEmpty()) return new CleanupResult(0, 0, 0);
+        long deletedRecords = records.deleteByGuestSessionIdIn(ids);
+        long deletedProfiles = profiles.deleteByGuestSessionIdIn(ids);
+        guests.deleteAllByIdInBatch(ids);
+        log.info("Cleaned up expired unclaimed guest sessions: sessions={}, profiles={}, records={}",
+                ids.size(), deletedProfiles, deletedRecords);
+        return new CleanupResult(ids.size(), deletedProfiles, deletedRecords);
     }
 
     private Responses.Claim transfer(GuestSession g, Long userId, LocalDateTime now) {

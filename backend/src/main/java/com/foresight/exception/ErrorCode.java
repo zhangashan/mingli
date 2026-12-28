@@ -10,7 +10,7 @@ public enum ErrorCode {
     BAD_CREDENTIALS(401, 40102, "用户名或密码错误"),
     INVALID_GUEST(401, 40103, "游客令牌无效或已过期"),
     FORBIDDEN(403, 40301, "无权访问该资源"),
-    ACCOUNT_DISABLED(403, 40301, "账号已被禁用，请联系管理员"),
+    ACCOUNT_DISABLED(403, 40303, "账号已被禁用，请联系管理员"),
     ADMIN_REQUIRED(403, 40300, "需要管理员权限"),
     REGISTRATION_CLOSED(403, 40302, "注册已关闭"),
     NOT_FOUND(404, 40401, "资源不存在"),
@@ -20,7 +20,8 @@ public enum ErrorCode {
     UNSUPPORTED_TOPIC(422, 42201, "该专项暂不支持"),
     TOO_MANY_REQUESTS(429, 42901, "请求过于频繁"),
     INTERNAL(500, 50001, "服务器内部错误"),
-    RULE_LOAD(500, 50002, "规则库加载或校验失败");
+    RULE_LOAD(500, 50002, "规则库加载或校验失败"),
+    MAINTENANCE_MODE(503, 50301, "系统正在维护中，请稍后再试。");
 
     public final int http;
     public final int code;

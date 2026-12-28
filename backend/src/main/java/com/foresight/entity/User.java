@@ -2,9 +2,6 @@ package com.foresight.entity;
 
 import com.foresight.domain.*;
 import jakarta.persistence.*;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-import java.math.BigDecimal;
 import java.time.*;
 
 @Entity
@@ -28,6 +25,8 @@ public class User {
     private String role = "USER";
     @Column(length = 16, nullable = false)
     private String status = "ACTIVE";
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion = 0;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -38,11 +37,11 @@ public class User {
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String v) { this.passwordHash = v; }
     public String getNickname() { return nickname; }
+    public void setNickname(String v) { this.nickname = v; }
     public String getPhone() { return phone; }
     public void setPhone(String v) { this.phone = v; }
     public String getRegisterDeviceId() { return registerDeviceId; }
     public void setRegisterDeviceId(String v) { this.registerDeviceId = v; }
-    public void setNickname(String v) { this.nickname = v; }
     public boolean getPrefTrueSolar() { return prefTrueSolar; }
     public void setPrefTrueSolar(boolean v) { this.prefTrueSolar = v; }
     public String getPrefBirthplaceCode() { return prefBirthplaceCode; }
@@ -55,6 +54,9 @@ public class User {
     public void setRole(String v) { this.role = v; }
     public String getStatus() { return status == null ? "ACTIVE" : status; }
     public void setStatus(String v) { this.status = v; }
+    public int getTokenVersion() { return tokenVersion; }
+    public void setTokenVersion(int v) { this.tokenVersion = v; }
+    public void bumpTokenVersion() { this.tokenVersion++; }
     public boolean isDisabled() { return "DISABLED".equals(status); }
     public boolean isAdmin() { return "ADMIN".equals(role); }
     public LocalDateTime getCreatedAt() { return createdAt; }

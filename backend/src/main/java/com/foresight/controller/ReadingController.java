@@ -5,7 +5,6 @@ import com.foresight.security.*;
 import com.foresight.service.*;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -14,10 +13,10 @@ public class ReadingController {
     public ReadingController(ReadingService readings) { this.readings = readings; }
 
     @PostMapping("/readings")
-    public ApiResponse<Responses.ReadingResult> create(Caller c, @RequestBody Requests.Reading req) { return ApiResponse.ok(readings.create(c, req)); }
+    public ApiResponse<Responses.ReadingResult> create(Caller c, @Valid @RequestBody Requests.Reading req) { return ApiResponse.ok(readings.create(c, req)); }
 
     @PostMapping("/readings/batch")
-    public ApiResponse<Responses.BatchResult> batch(Caller c, @RequestBody Requests.BatchReading req) { return ApiResponse.ok(readings.batch(c, req)); }
+    public ApiResponse<Responses.BatchResult> batch(Caller c, @Valid @RequestBody Requests.BatchReading req) { return ApiResponse.ok(readings.batch(c, req)); }
 
     @GetMapping("/readings")
     public ApiResponse<PageResult<Responses.ReadingItem>> list(Caller c,

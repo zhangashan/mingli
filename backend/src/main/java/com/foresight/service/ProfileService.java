@@ -38,6 +38,7 @@ public class ProfileService {
     @Transactional(readOnly = true)
     public PageResult<Responses.Profile> list(Caller c, String keyword, Integer page, Integer size) {
         c.requireOwner();
+        if (keyword != null && keyword.trim().length() > 64) throw ApiException.invalid("keyword", "搜索关键词不能超过64个字符");
         var pr = Paging.of(page, size, Sort.by(Sort.Order.desc("isDefault"), Sort.Order.desc("updatedAt"), Sort.Order.desc("id")));
         Page<BaziProfile> res = repo.findAll((root, q, cb) -> {
             List<Predicate> ps = new ArrayList<>();

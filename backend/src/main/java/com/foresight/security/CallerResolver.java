@@ -1,5 +1,6 @@
 package com.foresight.security;
 
+import com.foresight.entity.User;
 import com.foresight.exception.ApiException;
 import com.foresight.exception.ErrorCode;
 import com.foresight.repository.UserRepository;
@@ -32,9 +33,24 @@ public class CallerResolver implements HandlerMethodArgumentResolver {
         String auth = r.getHeader("Authorization");
         if (auth != null && !auth.isBlank()) {
             if (!auth.startsWith("Bearer ")) throw new ApiException(ErrorCode.UNAUTHORIZED);
-            Long id = jwt.verify(auth.substring(7).trim());
-            if (!users.existsById(id)) throw new ApiException(ErrorCode.UNAUTHORIZED);
-            return new Caller(id, null);
+            Object attr = r.getAttribute(DisabledAccountInterceptor.ATTR_AUTH_USER);
+            if (attr instanceof User cached) {
+                return new Caller(cached.getId(), null);
+            }
+            JwtService.Verified verified = jwt.verifyClaims(auth.substring(7).trim());
+            User u = users.findById(verified.userId()).orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED));
+            if (verified.tokenVersion() != u.getTokenVersion()) {
+                SecurityAuditLogger.log("TOKEN_REVOKED", ClientIpResolver.resolve(r), u.getId(), u.getUsername(),
+                        r.getRequestURI(), "jwt_ver=" + verified.tokenVersion() + ",db_ver=" + u.getTokenVersion());
+                throw new ApiException(ErrorCode.UNAUTHORIZED);
+            }
+            if (u.isDisabled()) {
+                SecurityAuditLogger.log("ACCOUNT_DISABLED", ClientIpResolver.resolve(r), u.getId(), u.getUsername(),
+                        r.getRequestURI(), "account_disabled");
+                throw new ApiException(ErrorCode.ACCOUNT_DISABLED);
+            }
+            r.setAttribute(DisabledAccountInterceptor.ATTR_AUTH_USER, u);
+            return new Caller(u.getId(), null);
         }
         String guest = r.getHeader(GUEST_HEADER);
         if (guest != null && !guest.isBlank()) {

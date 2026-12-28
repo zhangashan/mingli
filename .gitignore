@@ -27,3 +27,12 @@ Thumbs.db
 
 # Maven wrapper cache (keep wrapper config if present)
 **/.mvn/wrapper/maven-wrapper.jar
+
+# Security-sensitive local files and backups
+admin-login.txt
+application-local*.yml
+application-prod*.yml
+!backend/src/main/resources/application-prod.yml
+*.pem
+*.key
+backend-backup-*

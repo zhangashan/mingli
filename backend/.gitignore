@@ -1,4 +1,13 @@
 target/
+*.log
 .idea/
 *.iml
-.mvn/wrapper/maven-wrapper.jar
+.DS_Store
+
+# Security-sensitive local files
+admin-login.txt
+application-local*.yml
+application-prod*.yml
+!src/main/resources/application-prod.yml
+*.pem
+*.key

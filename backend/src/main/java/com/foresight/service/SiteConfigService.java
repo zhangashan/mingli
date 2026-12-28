@@ -6,10 +6,9 @@ import com.foresight.repository.SiteConfigRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** 站点配置（公告、维护模式、注册开关），存于 site_configs 表。 */
+/** 站点级键值对配置（公告、维护模式、注册开关）。 */
 @Service
 public class SiteConfigService {
     public static final String ANNOUNCEMENT_ENABLED = "announcement_enabled";
@@ -18,14 +17,13 @@ public class SiteConfigService {
     public static final String MAINTENANCE_MESSAGE = "maintenance_message";
     public static final String REGISTRATION_ENABLED = "registration_enabled";
 
-    private static final Map<String, String> DEFAULTS = new LinkedHashMap<>();
-    static {
-        DEFAULTS.put(ANNOUNCEMENT_ENABLED, "false");
-        DEFAULTS.put(ANNOUNCEMENT_TEXT, "");
-        DEFAULTS.put(MAINTENANCE_MODE, "false");
-        DEFAULTS.put(MAINTENANCE_MESSAGE, "系统正在维护中，请稍后再试。");
-        DEFAULTS.put(REGISTRATION_ENABLED, "true");
-    }
+    private static final Map<String, String> DEFAULTS = Map.of(
+            ANNOUNCEMENT_ENABLED, "false",
+            ANNOUNCEMENT_TEXT, "",
+            MAINTENANCE_MODE, "false",
+            MAINTENANCE_MESSAGE, "系统正在维护中，请稍后再试。",
+            REGISTRATION_ENABLED, "true"
+    );
 
     private final SiteConfigRepository repo;
 
@@ -47,6 +45,12 @@ public class SiteConfigService {
 
     @Transactional(readOnly = true)
     public boolean registrationEnabled() { return flag(REGISTRATION_ENABLED); }
+
+    @Transactional(readOnly = true)
+    public boolean maintenanceMode() { return flag(MAINTENANCE_MODE); }
+
+    @Transactional(readOnly = true)
+    public String maintenanceMessage() { return get(MAINTENANCE_MESSAGE); }
 
     @Transactional(readOnly = true)
     public SiteConfigView view() {

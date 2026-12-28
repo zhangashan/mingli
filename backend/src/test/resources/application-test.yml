@@ -7,6 +7,25 @@ spring:
   jpa:
     properties:
       hibernate.dialect: org.hibernate.dialect.H2Dialect
+
 foresight:
   jwt:
-    secret: foresight-test-secret-0123456789abcdef0123456789
+    secret: test-only-high-entropy-jwt-secret-key-for-unit-tests-0123456789abcdef
+
+app:
+  jwt:
+    admin-ttl-hours: 4
+  admin:
+    init-username: admin
+    init-password: ForesightAdmin2026!
+  security:
+    rate-limit:
+      auth-per-minute: 1000
+      guest-per-minute: 1000
+      api-per-minute: 1000
+      login-max-failures: 5
+      login-lockout-minutes: 15
+      guest-sessions-per-ip-per-day: 1000
+      register-per-ip-per-day: 1000
+    captcha:
+      enabled: false
