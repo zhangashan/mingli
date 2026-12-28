@@ -13,7 +13,9 @@ const route = useRoute()
 const ui = useUiStore()
 const auth = useAuthStore()
 const mobile = useIsMobile()
-const title = computed(() => String(route.meta.title ?? '观象'))
+const title = computed(() => String(route.meta.title ?? '知微札记'))
+const isTiaoHou = computed(() => route.path === '/bazi' && String(route.query.topic ?? '').toUpperCase() === 'TIAO_HOU')
+const isBazi = computed(() => route.path === '/bazi' && !isTiaoHou.value)
 watch(() => route.fullPath, () => (ui.drawerOpen = false))
 watch(mobile, () => (ui.drawerOpen = false))
 </script>
@@ -31,16 +33,31 @@ watch(mobile, () => (ui.drawerOpen = false))
       <header class="topbar">
         <button v-if="mobile" type="button" class="icon-btn" aria-label="打开菜单" :aria-expanded="ui.drawerOpen" @click="ui.drawerOpen = true"><Icon name="menu" :size="22" /></button>
         <span class="crumb serif">{{ title }}</span>
+        <nav class="quicknav" aria-label="快捷导航">
+          <RouterLink to="/" exact-active-class="on">首页</RouterLink>
+          <RouterLink to="/bazi" :class="{ on: isBazi }">八字排盘</RouterLink>
+          <RouterLink :to="{ path: '/bazi', query: { topic: 'TIAO_HOU' } }" :class="{ on: isTiaoHou }">穷通调候</RouterLink>
+          <RouterLink to="/xiaoliuren" exact-active-class="on">小六壬</RouterLink>
+        </nav>
         <span class="spacer" />
         <ModeSwitch />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
-        <RouterLink v-else to="/profile" class="icon-btn" aria-label="个人中心"><Icon name="user" /></RouterLink>
+        <template v-else>
+          <RouterLink v-if="auth.user?.role === 'ADMIN'" to="/admin" class="btn admin-entry" exact-active-class="on">管理后台</RouterLink>
+          <RouterLink to="/profile" class="icon-btn" aria-label="个人中心"><Icon name="user" /></RouterLink>
+        </template>
       </header>
       <main id="main" tabindex="-1">
         <RouterView v-slot="{ Component }">
           <Transition name="rise" mode="out-in"><component :is="Component" /></Transition>
         </RouterView>
       </main>
+      <footer v-if="route.name !== 'landing'" class="site-foot muted small">
+        <span>知微札记 · zhiweizj.site</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>传统历法与古籍研习笔记</span>
+        <!-- ICP 备案号预留：下号后在此填写 -->
+      </footer>
     </div>
     <SpeedDial />
   </div>
@@ -55,7 +72,14 @@ main { outline: none; }
 .topbar { position: sticky; top: 0; z-index: 15; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 32px;
   background: rgba(246, 242, 233, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .crumb { font-size: 17px; letter-spacing: 0.12em; }
+.admin-entry { min-height: 34px; padding: 0 12px; font-size: 13px; border-color: rgba(184, 139, 74, 0.5); color: #8f6a33; }
+.admin-entry.on { background: var(--gold-bg); }
 .login { min-height: 34px; padding: 0 14px; }
+.quicknav { display: flex; gap: 4px; margin-left: 18px; }
+.quicknav a { font-family: var(--serif); font-size: 14px; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; color: var(--muted); border: 1px solid transparent; white-space: nowrap; transition: all 0.2s; }
+.quicknav a:hover { color: var(--cinnabar); }
+.quicknav a.on { color: var(--cinnabar); border-color: rgba(166, 52, 41, 0.35); background: var(--cinnabar-bg); }
+@media (max-width: 860px) { .quicknav { display: none; } }
 .drawer-mask { position: fixed; inset: 0; z-index: 80; background: rgba(22, 21, 19, 0.5); }
 .drawer-enter-active, .drawer-leave-active { transition: opacity 0.25s; }
 .drawer-enter-active :deep(.sidebar), .drawer-leave-active :deep(.sidebar) { transition: transform 0.32s var(--ease); }
@@ -64,5 +88,16 @@ main { outline: none; }
 @media (max-width: 860px) {
   .topbar { height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; gap: 4px; }
   .login { min-height: 44px; }
+  .admin-entry { min-height: 40px; padding: 0 10px; }
+}
+
+.site-foot {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px;
+  margin: 8px 24px 18px; padding: 10px 12px 12px;
+  border-top: 1px dashed var(--line); letter-spacing: 0.06em; text-align: center;
+}
+.site-foot .dot { opacity: 0.55; }
+@media (max-width: 860px) {
+  .site-foot { margin: 4px 14px calc(18px + env(safe-area-inset-bottom)); padding-bottom: 10px; font-size: 12px; }
 }
 </style>

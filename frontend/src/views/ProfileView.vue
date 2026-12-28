@@ -31,7 +31,7 @@ onMounted(() => {
       <div><h1>个人中心</h1><p>管理命盘档案、测算记录与收藏</p></div>
       <div class="bottom-bar">
         <button type="button" class="btn btn-primary grow" @click="ui.openProfileEditor()"><Icon name="plus" :size="18" />新建命盘</button>
-        <RouterLink to="/" class="btn grow"><Icon name="home" :size="18" />快速排盘</RouterLink>
+        <RouterLink to="/bazi" class="btn grow"><Icon name="chart" :size="18" />八字排盘</RouterLink>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="个人中心">

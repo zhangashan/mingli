@@ -48,6 +48,15 @@ async function loadProfiles() {
 }
 onMounted(loadProfiles)
 watch(() => ui.dataVersion, loadProfiles)
+watch(() => route.query.topic, (q) => {
+  topic.value = parseTopic(q) ?? 'OVERALL'
+})
+watch(() => route.query.profileId, (q) => {
+  const wanted = Number(q)
+  if (!wanted) return
+  const p = profiles.value.find((x) => x.id === wanted)
+  if (p) choose(p)
+})
 
 function choose(p: Profile | null) {
   selected.value = p
@@ -80,8 +89,8 @@ async function submit() {
       <Taiji class="hero-bg" :size="340" bagua />
       <div class="hero-text">
         <span class="seal solid">子平</span>
-        <h1>观象知命 · 溯源典籍</h1>
-        <p>以《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍为据，每一条结论皆附原文出处。</p>
+        <h1>干支历法排盘 · 溯源典籍</h1>
+        <p>以《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》为子平格局之据，并另立《穷通宝鉴》穷通调候独立取用，每一条结论皆附原文出处。</p>
       </div>
       <div class="hero-side serif" aria-hidden="true"><span>道</span><span>法</span><span>自</span><span>然</span></div>
     </section>
@@ -99,7 +108,7 @@ async function submit() {
           <div class="field">
             <label for="home-topic">推算专项</label>
             <select id="home-topic" v-model="topic" class="select">
-              <option v-for="t in meta.topics" :key="t.topic" :value="t.topic">{{ t.name }}</option>
+              <option v-for="t in meta.topics" :key="t.topic" :value="t.topic">{{ t.topic === 'TIAO_HOU' ? t.name + ' · 独立体系' : t.name }}</option>
             </select>
           </div>
           <p v-if="error" class="notice error" role="alert">{{ error }}</p>
@@ -132,7 +141,7 @@ async function submit() {
           <h2 class="card-title">专项推算</h2>
           <div class="topics">
             <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: topic === t.topic }" :aria-pressed="topic === t.topic" @click="topic = t.topic">
-              <span class="serif g">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}
+              <span class="serif g">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'" class="indep">独立体系</small>
             </button>
           </div>
         </section>
@@ -169,6 +178,7 @@ async function submit() {
 .topics button.on { border-color: var(--cinnabar); color: var(--cinnabar); }
 .g { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--gold); color: #8f6a33; border-radius: 3px; font-size: 13px; }
 .on .g { background: var(--cinnabar); border-color: var(--cinnabar); color: #fbeedd; }
+.indep { margin-left: auto; padding: 0 5px; border: 1px solid var(--jade); border-radius: 3px; color: var(--jade); font-size: 11px; line-height: 1.5; white-space: nowrap; }
 .u { text-decoration: underline; font-weight: 600; }
 @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) {

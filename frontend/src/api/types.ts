@@ -33,6 +33,7 @@ export type Topic =
   | 'HEALTH'
   | 'PERSONALITY'
   | 'MIGRATION'
+  | 'TIAO_HOU'
 export type Polarity = 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE' | 'CAUTION'
 export type Level = 'GOOD' | 'FAIR' | 'MIXED' | 'CAUTION'
 export type Relation = 'SELF' | 'FAMILY' | 'FRIEND' | 'OTHER'
@@ -162,6 +163,12 @@ export interface Conclusion {
   tags: string[]
   school: RuleSchool
   citations: Citation[]
+  /** 穷通调候扩展：古文断语（规范 3.3）。若后端把白话放在 text，则用此字段保留古文 */
+  classicalText?: string | null
+  /** 穷通调候规则类别 */
+  category?: string | null
+  /** 穷通调候规则等级：吉 / 平 / 慎 / 凶 */
+  grade?: string | null
 }
 
 export interface ReportSection {
@@ -197,6 +204,59 @@ export interface DecadeInfo {
   trend: DecadeTrend[]
 }
 
+
+export type TiaoHouMonthHalf = 'EARLY' | 'LATE'
+export type TiaoHouGrade = '吉' | '平' | '慎' | '凶'
+export type TiaoHouRole = 'PRIMARY' | 'SECONDARY' | 'TABOO'
+export type TiaoHouStatus = 'REVEALED' | 'HIDDEN' | 'ABSENT'
+export type TiaoHouEffectType = 'SUPPLEMENT' | 'BREAK' | 'ASSIST' | 'DISTURB'
+export type TiaoHouPosition = 'year' | 'month' | 'day' | 'hour'
+
+export interface TiaoHouStem {
+  stem: string
+  role: TiaoHouRole
+  /** 在所属角色数组中的次序，从 1 开始 */
+  order: number
+  status: TiaoHouStatus
+  rooted: boolean
+  positions: TiaoHouPosition[]
+}
+
+export interface TiaoHouEffect {
+  type: TiaoHouEffectType
+  stem?: string | null
+}
+
+export interface TiaoHouLuck {
+  index?: number
+  year?: number | null
+  ganZhi: string
+  startAge?: number | null
+  endAge?: number | null
+  startYear?: number | null
+  endYear?: number | null
+  score: number
+  grade: TiaoHouGrade
+  effects: TiaoHouEffect[]
+  ruleIds: string[]
+}
+
+export interface TiaoHouInfo {
+  mode: 'TIAO_HOU'
+  dayStem: string
+  monthBranch: string
+  monthName: string
+  monthHalf?: TiaoHouMonthHalf | null
+  climate: string
+  score: number
+  grade: TiaoHouGrade
+  corePrinciple: { classical: string; plain: string }
+  stems: TiaoHouStem[]
+  decades: TiaoHouLuck[]
+  /** 未传 targetYear 时为 null */
+  year?: TiaoHouLuck | null
+}
+
 export interface Report {
   topic: Topic
   topicName: string
@@ -209,6 +269,8 @@ export interface Report {
   yearInfo?: YearInfo | null
   /** 十年大运专项（DECADE）返回 */
   decadeInfo?: DecadeInfo | null
+  /** 穷通调候专项（TIAO_HOU）返回 */
+  tiaoHou?: TiaoHouInfo | null
 }
 
 export interface GuestSession {
@@ -242,10 +304,27 @@ export interface DefaultProfile {
   birthText: string
 }
 
+export type UserRole = 'USER' | 'ADMIN'
+export type UserStatus = 'ACTIVE' | 'DISABLED'
+
+export interface SitePublicConfig {
+  announcementEnabled: boolean
+  announcementText: string
+  maintenanceMode: boolean
+  maintenanceMessage: string
+  registrationEnabled: boolean
+}
+
 export interface UserMe extends UserBrief {
   createdAt: string
   preferences: ChartOptions
   defaultProfile: DefaultProfile | null
+  /** 脱敏后的手机号，如 138****1234；旧账号或 Mock 演示账号可能为空 */
+  phone?: string | null
+  /** 角色；旧后端未返回时视为普通用户 */
+  role?: UserRole
+  /** 账号状态；旧后端未返回时视为正常 */
+  status?: UserStatus
 }
 
 export interface Province {
@@ -374,3 +453,91 @@ export interface SharedReport {
   report: Report
   birthVisible: boolean
 }
+
+/* 小六壬 */
+export type XlrMode = 'TIME' | 'DRAW' | 'CHAR' | 'NUMBER' | 'FATE' | 'QUICK'
+export type XlrFateScope = 'NATAL' | 'DECADE' | 'YEAR' | 'MONTH' | 'CHILD'
+export type XlrSpecial = 'PREGNANCY' | 'AUSPICIOUS' | 'NAME' | 'CODE'
+
+export interface XlrMoment {
+  calendarType: 'SOLAR' | 'LUNAR'
+  solarDate?: string | null
+  lunarYear?: number | null
+  lunarMonth?: number | null
+  lunarDay?: number | null
+  lunarLeapMonth?: boolean
+  time?: string | null
+  hourBranch?: number | null
+}
+
+export interface XlrRequest {
+  mode: XlrMode
+  topic?: string | null
+  gender?: Gender | null
+  moment?: XlrMoment | null
+  birth?: XlrMoment | null
+  drawBranch?: number | null
+  character?: string | null
+  strokes?: number | null
+  number?: string | null
+  subject?: string | null
+  taiji?: string | null
+  fateScope?: XlrFateScope | null
+  age?: number | null
+  yearBranch?: number | null
+  flowMonth?: number | null
+  pregnancyMonth?: number | null
+  name?: string | null
+  nameStrokes?: number[] | null
+  code?: string | null
+  question?: string | null
+}
+
+export interface XlrCite extends Citation { source: string }
+export interface XlrConclusion { title: string; text: string; plainText: string; polarity: Polarity; tags: string[]; citations: XlrCite[] }
+export interface XlrSection { key: string; title: string; conclusions: XlrConclusion[] }
+export interface XlrFact { label: string; value: string }
+export interface XlrStep { order: number; label: string; input: string; count: number; palaceIndex: number; palace: string }
+export interface XlrPalace {
+  index: number; name: string; element: string; elementLabel: string; yinYang: string; fortune: string
+  direction: string; season: string; color: string; appearance: string; age: string; palm: string
+  palmCol: number; palmRow: number; numbers: number[]; wealthNumber: number; body: string; organs: string
+  keywords: string; meaning: XlrConclusion; character: XlrConclusion
+}
+export interface XlrBranch { index: number; name: string; zodiac: string; yinYang: string; element: string; god: string; hours: string }
+export interface XlrCell {
+  palaceIndex: number; palace: string; element: string; elementLabel: string; yinYang: string; fortune: string
+  branch: string; branchElement: string; zodiac: string; relative: string; god: string; star: string; starElement: string | null
+  starRelation: string; starRelationText: string; direction: string; fineDirection: string
+  dayPalace: boolean; hourPalace: boolean; self: boolean; yongShen: boolean
+  starRole: string | null; branchRole: string | null; palaceRole: string | null
+  readings: XlrConclusion[]
+}
+export interface XlrMomentInfo {
+  solarDate: string | null; lunarYear: number | null; lunarMonth: number; lunarDay: number; leap: boolean
+  lunarText: string; hourBranch: number; hourName: string; time: string | null
+}
+export interface XlrSummary {
+  title: string; polarity: Polarity; verdict: string; text: string; plainText: string
+  yongShen: string; yongShenPalace: string; facts: XlrFact[]
+}
+export interface XlrRelation { from: string; to: string; relation: string; text: string }
+export interface XlrResult {
+  mode: XlrMode; modeName: string; topic: string; topicName: string; gender: Gender | null; question: string | null
+  moment: XlrMomentInfo | null; birth: XlrMomentInfo | null; steps: XlrStep[]; reverse: boolean
+  dayPalace: number; hourPalace: number; selfPalace: number; yongShenPalace: number | null
+  cells: XlrCell[]; relations: XlrRelation[]; summary: XlrSummary; sections: XlrSection[]
+  methodCitations: XlrCite[]; notes: string[]; ruleVersion: string
+}
+export interface XlrModeInfo { id: XlrMode; name: string; description: string; rule: XlrConclusion }
+export interface XlrTopicInfo {
+  id: string; name: string; section: string; yongShen: string; needsGender: boolean; needsSubject: boolean
+  special: XlrSpecial | null; description: string
+}
+export interface XlrMeta {
+  book: string; version: string; chapters: string[]; modes: XlrModeInfo[]; topics: XlrTopicInfo[]
+  palaces: XlrPalace[]; branches: XlrBranch[]; relatives: string[]; gods: string[]; stars: string[]
+  quickItems: string[]; palaceCitations: XlrCite[]; principles: XlrConclusion[]
+  fateScopes: Record<XlrFateScope, string>; notes: string[]
+}
+export interface XlrStrokes { text: string; strokes: number[] }

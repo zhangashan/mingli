@@ -18,7 +18,7 @@ const CTX = scopedKey('readingContext')
 const INDEX = scopedKey('readingIndex')
 
 const keyOf = (topic: Topic, year: number | null, school: ChildrenSchool, decadeIndex?: number | null) =>
-  `${topic}|${topic === 'YEAR' ? year : ''}${topic === 'CHILDREN' ? '|' + school : ''}${topic === 'DECADE' ? '|' + (decadeIndex ?? '') : ''}`
+  `${topic}|${topic === 'YEAR' || topic === 'TIAO_HOU' ? year ?? '' : ''}${topic === 'CHILDREN' ? '|' + school : ''}${topic === 'DECADE' ? '|' + (decadeIndex ?? '') : ''}`
 
 /** Last resort when neither the detail response nor the local cache has the original input: rebuild from the chart. */
 function birthFromChart(chart: Chart): BirthInput {
@@ -66,17 +66,17 @@ export const useReadingStore = defineStore('reading', () => {
       records: {},
       lastRecordId: null,
     }
-    const detail = await create(ctx, topic, currentYear(), ctx.options.childrenSchool)
+    const detail = await create(ctx, topic, topic === 'YEAR' ? currentYear() : null, ctx.options.childrenSchool)
     context.value = ctx
     current.value = detail
     persist()
     return detail
   }
 
-  async function create(ctx: ReadingContext, topic: Topic, year: number, school: ChildrenSchool, save = true, decadeIndex?: number | null) {
+  async function create(ctx: ReadingContext, topic: Topic, year: number | null, school: ChildrenSchool, save = true, decadeIndex?: number | null) {
     const options = { ...ctx.options, childrenSchool: school }
     const payload: { profileId: number | null; birth: BirthInput; options: ChartOptions; topic: Topic; targetYear: number | null; decadeIndex?: number; save: boolean } =
-      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' ? year : null, save }
+      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save }
     if (topic === 'DECADE' && decadeIndex != null) payload.decadeIndex = decadeIndex
     let result: ReadingResult
     try {
@@ -146,7 +146,7 @@ export const useReadingStore = defineStore('reading', () => {
   async function show(topic: Topic, opts: { year?: number; school?: ChildrenSchool; decadeIndex?: number } = {}): Promise<ReadingDetail> {
     const ctx = context.value
     if (!ctx) throw new Error('no context')
-    const year = opts.year ?? currentYear()
+    const year = opts.year ?? (topic === 'TIAO_HOU' ? null : currentYear())
     const school = opts.school ?? ctx.options.childrenSchool
     const decadeIndex = topic === 'DECADE' ? opts.decadeIndex ?? null : null
     const key = keyOf(topic, year, school, decadeIndex)

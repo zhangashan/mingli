@@ -15,7 +15,7 @@ export const guestApi = {
 }
 
 export const authApi = {
-  register: (data: { username: string; password: string; nickname?: string }) =>
+  register: (data: { username: string; password: string; nickname?: string; phone: string; deviceId: string }) =>
     request<T.AuthResult>({ method: 'POST', url: '/auth/register', data }),
   login: (data: { username: string; password: string }) =>
     request<T.AuthResult>({ method: 'POST', url: '/auth/login', data }),
@@ -41,9 +41,15 @@ export const chartApi = {
     request<T.Chart>({ method: 'POST', url: '/charts/calculate', data, signal: config.signal, silent: config.silent }),
 }
 
+export const xiaoliurenApi = {
+  meta: () => request<T.XlrMeta>({ method: 'GET', url: '/xiaoliuren/meta', anonymous: true, silent: true }),
+  strokes: (text: string) => request<T.XlrStrokes>({ method: 'GET', url: '/xiaoliuren/strokes', params: { text }, anonymous: true, silent: true }),
+  divine: (data: T.XlrRequest) => request<T.XlrResult>({ method: 'POST', url: '/xiaoliuren/divine', data, anonymous: true, silent: true }),
+}
+
 export const profileApi = {
-  list: (params: { keyword?: string; page?: number; size?: number } = {}) =>
-    owned<T.Page<T.Profile>>({ method: 'GET', url: '/profiles', params }),
+  list: (params: { keyword?: string; page?: number; size?: number } = {}, config: { silent?: boolean } = {}) =>
+    owned<T.Page<T.Profile>>({ method: 'GET', url: '/profiles', params, silent: config.silent }),
   create: (data: T.ProfilePayload) => owned<T.Profile>({ method: 'POST', url: '/profiles', data }),
   get: (id: number) => owned<T.ProfileDetail>({ method: 'GET', url: `/profiles/${id}` }),
   update: (id: number, data: T.ProfilePayload) => owned<T.Profile>({ method: 'PUT', url: `/profiles/${id}`, data }),
@@ -54,7 +60,8 @@ export const profileApi = {
 export const readingApi = {
   create: (data: T.ReadingRequest) => owned<T.ReadingResult>({ method: 'POST', url: '/readings', data }),
   batch: (data: T.BatchReadingRequest) => owned<T.BatchReadingResult>({ method: 'POST', url: '/readings/batch', data }),
-  list: (params: T.ReadingQuery = {}) => owned<T.Page<T.ReadingListItem>>({ method: 'GET', url: '/readings', params }),
+  list: (params: T.ReadingQuery = {}, config: { silent?: boolean } = {}) =>
+    owned<T.Page<T.ReadingListItem>>({ method: 'GET', url: '/readings', params, silent: config.silent }),
   get: (id: number) => owned<T.ReadingDetail>({ method: 'GET', url: `/readings/${id}` }),
   remove: (id: number) => owned<null>({ method: 'DELETE', url: `/readings/${id}` }),
   favorite: (id: number, favorite: boolean) =>

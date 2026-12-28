@@ -114,6 +114,10 @@ async function goDecade(index: number) {
 }
 function goYear(y: number) {
   if (!Number.isInteger(y) || y < 1900 || y > 2100) return toast('年份需在 1900–2100 之间', 'error')
+  if (topic.value === 'TIAO_HOU') {
+    goTopic('TIAO_HOU', { year: String(y) })
+    return
+  }
   goTopic('YEAR', { year: String(y) })
 }
 const shishang = computed({
@@ -150,7 +154,7 @@ function saveProfile() {
 function recalc() {
   moreOpen.value = false
   const pid = store.context?.profileId
-  router.push({ path: '/', query: pid ? { profileId: String(pid) } : {} })
+  router.push({ path: '/bazi', query: pid ? { profileId: String(pid) } : {} })
 }
 </script>
 
@@ -160,12 +164,12 @@ function recalc() {
     <section v-else-if="needChart" class="card empty">
       <h2>{{ topicMeta.name }}</h2>
       <p>请先排一个命盘，再查看专项推算。</p>
-      <RouterLink :to="{ path: '/', query: { topic: topic.toLowerCase() } }" class="btn btn-primary">去排盘</RouterLink>
+      <RouterLink :to="{ path: '/bazi', query: { topic: topic.toLowerCase() } }" class="btn btn-primary">去排盘</RouterLink>
     </section>
     <section v-else-if="error" class="card empty">
       <h2>无法打开报告</h2>
       <p>{{ error }}</p>
-      <div class="row"><button type="button" class="btn" @click="load">重试</button><RouterLink to="/" class="btn btn-primary">返回排盘</RouterLink></div>
+      <div class="row"><button type="button" class="btn" @click="load">重试</button><RouterLink to="/bazi" class="btn btn-primary">返回排盘</RouterLink></div>
     </section>
 
     <template v-else-if="detail && report">
@@ -184,12 +188,12 @@ function recalc() {
       </div>
 
       <nav class="tabs" aria-label="专项切换">
-        <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: t.topic === topic }" :aria-current="t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}</button>
+        <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
       </nav>
 
       <div class="content" :class="{ busy: loading }" :aria-busy="loading">
-        <section v-if="topicMeta.requiresYear" class="card ctrl">
-          <span class="serif">流年年份</span>
+        <section v-if="topicMeta.requiresYear || topic === 'TIAO_HOU'" class="card ctrl">
+          <span class="serif">{{ topic === 'TIAO_HOU' ? '调候流年（可选）' : '流年年份' }}</span>
           <div class="row">
             <button type="button" class="btn" aria-label="上一年" @click="goYear(year - 1)">−</button>
             <input v-model.number="yearInput" class="input yr" type="number" min="1900" max="2100" aria-label="流年年份" @keydown.enter="goYear(yearInput)" />
@@ -234,6 +238,9 @@ function recalc() {
 .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
 .tabs button { flex: none; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-family: var(--serif); font-size: 14px; color: var(--muted); transition: all 0.2s; }
 .tabs button.on { background: var(--ink-2); border-color: var(--ink-2); color: var(--gold-l); }
+.tabs button.tiaohou { border-color: var(--jade); color: var(--jade); }
+.tabs button.tiaohou.on { background: var(--jade); border-color: var(--jade); color: #f4fbf8; }
+.tabs button small { font-size: 11px; }
 .content { display: flex; flex-direction: column; gap: 20px; transition: opacity 0.2s; }
 .content.busy { opacity: 0.5; pointer-events: none; }
 .ctrl { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; }

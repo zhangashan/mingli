@@ -4,8 +4,10 @@ import { JIAZI, TOPICS, defaultOptions, normalizeBirth, pillarsText } from '@/ut
 import { readStore, writeStore } from '@/utils/storage'
 import { BIRTHPLACES, RULE_VERSION, mockChart, mockReport } from './fixtures'
 import { CalendarError } from './calendar'
+import { mockXlrDivine, mockXlrMeta, mockXlrStrokes } from './xiaoliuren'
+import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
 
-interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null }
+interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null }
 interface Owned<X> { owner: string; value: X }
 interface MockRecord { owner: string; id: number; profileId: number | null; chart: T.Chart; report: T.Report; createdAt: string; favorite: boolean; shareToken: string | null; showBirth: boolean; birth?: T.BirthInput; options?: T.ChartOptions }
 interface Db {
@@ -27,7 +29,10 @@ const fail = (code: number, message: string, data: unknown = null): never => { t
 
 function load(): Db {
   const db = readStore<Db | null>(KEY, null)
-  if (db) return db
+  if (db) {
+    ensureAdminSeed(db as unknown as Parameters<typeof ensureAdminSeed>[0])
+    return db
+  }
   const fresh: Db = { seq: 100, users: [], guests: {}, profiles: [], records: [] }
   const demo: MockUser = { id: 1, username: 'demo', password: '123456', nickname: '演示用户', createdAt: now(), preferences: defaultOptions(), defaultProfile: null, defaultProfileId: null }
   fresh.users.push(demo)
@@ -36,6 +41,7 @@ function load(): Db {
   p.isDefault = true
   demo.defaultProfileId = p.id
   fresh.profiles.push({ owner: 'u:1', value: p })
+  ensureAdminSeed(fresh as unknown as Parameters<typeof ensureAdminSeed>[0])
   return fresh
 }
 
@@ -108,7 +114,8 @@ function me(db: Db, u: MockUser): T.UserMe {
   const p = found ? refresh(found) : found
   return {
     id: u.id, username: u.username, nickname: u.nickname, createdAt: u.createdAt, preferences: u.preferences,
-    defaultProfile: p ? { id: p.id, name: p.name, gender: p.gender, pillarsText: p.pillarsText, birthText: p.birthText } : null,
+    defaultProfile: p ? { id: p.id, name: p.name, gender: p.gender, pillarsText: p.pillarsText, birthText: p.birthText } : null, phone: u.phone ?? null,
+    role: u.role ?? 'USER', status: u.status ?? 'ACTIVE',
   }
 }
 
@@ -136,6 +143,9 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const m = (re: RegExp) => path.match(re)
   let r: RegExpMatchArray | null
 
+  const adminResult = handleAdmin(db as unknown as Parameters<typeof handleAdmin>[0], method, path, body ?? {}, q, user, fail)
+  if (adminResult !== undefined || path.startsWith('/admin/') || path === '/site/public-config') return adminResult
+
   if (path === '/guest/session') {
     const guestToken = token('g_')
     db.guests[guestToken] = { claimedBy: null, result: null }
@@ -145,13 +155,23 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/auth/register' || path === '/auth/login') {
     let u: MockUser
     if (path === '/auth/register') {
+      if (!mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]).registrationEnabled) fail(40301, '站点暂未开放注册')
       if (!/^[A-Za-z0-9_]{4,32}$/.test(body.username ?? '')) fail(40001, '用户名需为 4–32 位字母、数字或下划线')
       if ((body.password ?? '').length < 6 || body.password.length > 64) fail(40001, '密码需为 6–64 位')
+      const phone = String(body.phone ?? '').trim()
+      const deviceId = String(body.deviceId ?? '').trim()
+      if (!phone) fail(40001, '请填写手机号')
+      if (!/^1[3-9]\d{9}$/.test(phone)) fail(40001, '请输入有效的11位中国大陆手机号')
+      if (!deviceId) fail(40001, '缺少设备标识')
+      if (deviceId.length < 16 || deviceId.length > 128) fail(40001, '设备标识长度须为16–128位')
       if (db.users.some((x) => x.username === body.username)) fail(40901, '用户名已存在')
-      u = { id: ++db.seq, username: body.username, password: body.password, nickname: body.nickname || body.username, createdAt: now(), preferences: defaultOptions(), defaultProfile: null, defaultProfileId: null }
+      if (db.users.some((x) => x.phoneRaw === phone)) fail(40902, '该手机号已注册，请直接登录或更换手机号')
+      if (db.users.some((x) => x.registerDeviceId === deviceId)) fail(40903, '当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录')
+      u = { id: ++db.seq, username: body.username, password: body.password, nickname: body.nickname || body.username, phone: phone.slice(0, 3) + '****' + phone.slice(7), phoneRaw: phone, registerDeviceId: deviceId, createdAt: now(), preferences: defaultOptions(), defaultProfile: null, defaultProfileId: null }
       db.users.push(u)
     } else {
       u = db.users.find((x) => x.username === body.username && x.password === body.password) ?? fail(40102, '用户名或密码错误')
+      if (u.status === 'DISABLED') fail(40301, '该账号已被封禁，请联系管理员')
     }
     const claimed = guest ? claim(db, guest, u.id) : null
     return { accessToken: `mock.${u.id}.${token('')}`, expiresAt: now(7), user: { id: u.id, username: u.username, nickname: u.nickname }, claimed }
@@ -177,6 +197,9 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
     u.password = body.newPassword
     return null
   }
+  if (path === '/xiaoliuren/meta') return mockXlrMeta()
+  if (path === '/xiaoliuren/divine') return mockXlrDivine(body as T.XlrRequest)
+  if (path === '/xiaoliuren/strokes') return mockXlrStrokes(String(q.text ?? ''))
   if (path === '/meta/birthplaces') return BIRTHPLACES
   if (path === '/meta/topics') return TOPICS
   if (path === '/meta/rules/version') return { version: RULE_VERSION, ruleCount: 24, loadedAt: now() }
@@ -219,6 +242,10 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
     const options = checkOptions(body.options, profile?.options ?? user?.preferences ?? defaultOptions())
     let year: number | null = null
     if (topic === 'YEAR') {
+      year = Number(body.targetYear)
+      if (!(year >= 1900 && year <= 2100)) fail(40001, '流年年份需在 1900–2100 之间')
+    }
+    if (topic === 'TIAO_HOU' && body.targetYear != null && body.targetYear !== '') {
       year = Number(body.targetYear)
       if (!(year >= 1900 && year <= 2100)) fail(40001, '流年年份需在 1900–2100 之间')
     }

@@ -11,9 +11,11 @@ const ui = useUiStore()
 const open = ref(false)
 const root = ref<HTMLElement>()
 const actions: { label: string; icon: IconName; run: () => void }[] = [
-  { label: '快速排盘', icon: 'home', run: () => router.push('/') },
+  { label: '八字排盘', icon: 'chart', run: () => router.push('/bazi') },
+  { label: '穷通调候', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'TIAO_HOU' } }) },
+  { label: '小六壬', icon: 'palm', run: () => router.push('/xiaoliuren') },
   { label: '新建命盘', icon: 'plus', run: () => ui.openProfileEditor() },
-  { label: '历史记录', icon: 'history', run: () => router.push({ path: '/profile', query: { tab: 'history' } }) },
+  { label: '历史记录', icon: 'history', run: () => router.push('/history') },
 ]
 function pick(a: (typeof actions)[number]) {
   open.value = false

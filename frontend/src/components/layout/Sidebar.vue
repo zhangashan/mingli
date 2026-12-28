@@ -18,15 +18,20 @@ const ui = useUiStore()
 const meta = useMetaStore()
 const auth = useAuthStore()
 const reading = useReadingStore()
+const isAdmin = computed(() => auth.isLoggedIn && auth.user?.role === 'ADMIN')
 
 const collapsed = computed(() => !props.drawer && ui.collapsed)
-const active = computed(() => activeNav(route.path, route.query.tab))
+const active = computed(() => activeNav(route.path, route.query))
 const activeTopic = computed(() => (route.path.startsWith('/reading/') ? parseTopic(route.params.topic) : route.path.startsWith('/report/') ? reading.current?.report.topic : null))
 
 const items = computed<NavItem[]>(() => {
   const rank = (id: string) => {
     const i = ui.order.indexOf(id)
-    return i === -1 ? 100 + NAV_ITEMS.findIndex((n) => n.id === id) : i
+    if (i !== -1) return i
+    // 新入口插在默认顺序中前一项之后，避免被排到已保存菜单的末尾
+    const at = NAV_ITEMS.findIndex((n) => n.id === id)
+    const prev = at > 0 ? ui.order.indexOf(NAV_ITEMS[at - 1].id) : -1
+    return prev !== -1 ? prev + 0.5 : 100 + at
   }
   return [...NAV_ITEMS].sort((a, b) => rank(a.id) - rank(b.id))
 })
@@ -179,9 +184,9 @@ onBeforeUnmount(() => {
   <aside class="sidebar" :class="{ collapsed, drawer, resizing }" :style="drawer ? undefined : { width: (collapsed ? 72 : ui.width) + 'px' }" aria-label="主导航">
     <div class="wm-clip" aria-hidden="true"><Taiji class="watermark" :size="260" bagua /></div>
     <div class="brand">
-      <RouterLink to="/" class="logo" aria-label="观象首页" @click="emit('navigate')">
+      <RouterLink to="/" class="logo" aria-label="知微札记首页" @click="emit('navigate')">
         <span class="logo-mark"><Taiji :size="24" style="--taiji-bg: var(--cinnabar)" /></span>
-        <span class="brand-text"><b>观象</b><small>FORESIGHT</small></span>
+        <span class="brand-text"><b>知微札记</b><small>zhiweizj.site</small></span>
       </RouterLink>
       <button v-if="drawer" type="button" class="icon-btn close" aria-label="关闭菜单" @click="emit('navigate')"><Icon name="close" /></button>
     </div>
@@ -202,7 +207,7 @@ onBeforeUnmount(() => {
             @mouseenter="item.id === 'readings' && openFlyout()" @mouseleave="item.id === 'readings' && scheduleClose()"
             @keydown="onItemKey($event, item.id, i)" @click="go(item)">
             <Icon :name="item.icon" />
-            <span class="text">{{ item.label }}</span>
+            <span class="text">{{ item.label }}<span v-if="item.badge" class="indep">{{ item.badge }}</span></span>
             <Icon v-if="item.id === 'readings'" name="chevron" :size="16" class="arrow" :class="{ open: expanded }" />
             <Icon v-else-if="!drawer" name="grip" :size="14" class="grip" />
           </button>
@@ -211,7 +216,7 @@ onBeforeUnmount(() => {
               <li v-for="(t, j) in meta.topics" :key="t.topic" :style="{ '--i': j }">
                 <button type="button" class="subitem" :class="{ current: activeTopic === t.topic }" :data-active="subActive && activeTopic === t.topic"
                   :aria-current="activeTopic === t.topic ? 'page' : undefined" @keydown="onItemKey($event, '', -1)" @click="goTopic(t.topic)">
-                  <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}
+                  <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<span v-if="t.topic === 'TIAO_HOU'" class="indep">独立</span>
                 </button>
               </li>
             </ul>
@@ -221,6 +226,9 @@ onBeforeUnmount(() => {
     </nav>
 
     <div class="foot">
+      <RouterLink v-if="isAdmin" to="/admin" class="item admin-link" :class="{ current: route.path === '/admin' }" :aria-current="route.path === '/admin' ? 'page' : undefined" @click="emit('navigate')">
+        <Icon name="settings" /><span class="text">管理后台</span>
+      </RouterLink>
       <RouterLink :to="auth.isLoggedIn ? '/profile' : '/auth'" class="account" @click="emit('navigate')" :aria-label="auth.isLoggedIn ? '个人中心' : '登录'">
         <span class="avatar">{{ auth.isLoggedIn ? (auth.user?.nickname ?? '我').slice(0, 1) : '客' }}</span>
         <span class="text"><b>{{ auth.isLoggedIn ? auth.user?.nickname ?? '已登录' : '游客' }}</b><small>{{ auth.isLoggedIn ? '已登录' : '点击登录 / 注册' }}</small></span>
@@ -239,7 +247,7 @@ onBeforeUnmount(() => {
           @mouseenter="openFlyout()" @mouseleave="scheduleClose" @keydown.esc.stop="closeFlyout(true)">
           <div class="fly-title">专项推算</div>
           <button v-for="t in meta.topics" :key="t.topic" type="button" role="menuitem" class="subitem" :class="{ current: activeTopic === t.topic }" @click="goTopic(t.topic)">
-            <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}
+            <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<span v-if="t.topic === 'TIAO_HOU'" class="indep">独立</span>
           </button>
         </div>
       </Transition>
@@ -259,8 +267,8 @@ onBeforeUnmount(() => {
 .logo-mark { width: 40px; height: 40px; flex: none; display: grid; place-items: center; background: var(--cinnabar); color: #f6e9d2; border-radius: 6px;
   box-shadow: inset 0 0 0 2px var(--cinnabar), inset 0 0 0 3px rgba(246, 233, 210, 0.5); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; transition: opacity 0.2s; }
-.brand-text b { font-family: var(--serif); font-size: 20px; letter-spacing: 0.3em; }
-.brand-text small { font-size: 10px; letter-spacing: 0.28em; color: var(--gold); }
+.brand-text b { font-family: var(--serif); font-size: 18px; letter-spacing: 0.12em; }
+.brand-text small { font-size: 10px; letter-spacing: 0.06em; color: var(--gold); }
 .close { color: #cfc5b3; }
 .section-label { padding: 8px 24px 6px; font-size: 11px; letter-spacing: 0.2em; color: #7d7466; white-space: nowrap; overflow: hidden; transition: opacity 0.2s; }
 .nav { position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 12px; scrollbar-width: none; }
@@ -291,6 +299,7 @@ onBeforeUnmount(() => {
 .subitem:hover, .subitem.current { color: #f6e3bf; }
 .glyph { width: 22px; height: 22px; display: grid; place-items: center; font-family: var(--serif); font-size: 12px; border: 1px solid rgba(184, 139, 74, 0.35); border-radius: 3px; color: var(--gold); flex: none; }
 .subitem.current .glyph { background: var(--cinnabar); border-color: var(--cinnabar); color: #fbeedd; }
+.admin-link { margin-bottom: 6px; text-decoration: none; }
 .foot { padding: 10px 12px 14px; border-top: 1px solid #2a2622; position: relative; }
 .account { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 8px; overflow: hidden; white-space: nowrap; }
 .account:hover { background: rgba(255, 255, 255, 0.04); }
@@ -304,7 +313,7 @@ onBeforeUnmount(() => {
 .resizer::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: var(--gold); opacity: 0; transition: opacity 0.2s; }
 .resizer:hover::after, .resizer:focus-visible::after, .resizing .resizer::after { opacity: 0.8; }
 
-.collapsed .text, .collapsed .brand-text, .collapsed .arrow, .collapsed .grip, .collapsed .section-label { opacity: 0; transform: translateX(-8px); pointer-events: none; }
+.collapsed .text, .collapsed .brand-text, .collapsed .arrow, .collapsed .grip, .collapsed .section-label, .collapsed .indep { opacity: 0; transform: translateX(-8px); pointer-events: none; }
 .collapsed .item { padding: 0 14px; }
 .collapsed .watermark { opacity: 0; }
 
@@ -318,4 +327,6 @@ onBeforeUnmount(() => {
 .flyout .subitem:hover, .flyout .subitem.current { background: rgba(166, 52, 41, 0.3); }
 .fly-enter-active, .fly-leave-active { transition: opacity 0.18s, transform 0.22s var(--ease); }
 .fly-enter-from, .fly-leave-to { opacity: 0; transform: translateX(-8px); }
+.indep { margin-left: 6px; padding: 0 5px; border: 1px solid rgba(126, 184, 166, 0.7); border-radius: 3px; color: #b7d8cc; font-size: 11px; line-height: 1.5; letter-spacing: 0.08em; }
+.subitem.current .indep { border-color: rgba(251, 238, 221, 0.7); color: #fbeedd; }
 </style>

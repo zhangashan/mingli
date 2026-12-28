@@ -46,10 +46,22 @@ const books = [
     title: '《渊海子平》',
     author: '',
     role: '常规专项补充',
-    citations: 63,
+    citations: 75,
     scope: '仅纳入健康倾向（十干脏腑与五行病象，以“健康倾向/需留意”表述）、性情、父母、兄弟、妻妾、子息、女命与太岁岁运等常规专项。',
     note: '',
     excluded: '已排除神煞、小儿关煞、死期断语及机械定子女数。',
+  },
+  {
+    seal: '穷通',
+    tone: 'jade',
+    title: '《穷通宝鉴》（《栏江网》）',
+    author: '徐乐吾评注本',
+    role: '独立调候取用',
+    citations: 1166,
+    rules: 808,
+    scope: '按 10 天干 × 12 月令 = 120 组，直接以日干与月令气候取调候用神，区分具体天干的先后次序与透藏。共 808 条规则、1166 处原文引文。',
+    note: '独立于子平格局与扶抑体系，二者互补，不互相覆盖。',
+    excluded: '',
   },
 ]
 </script>
@@ -60,12 +72,12 @@ const books = [
     <section class="card stack">
       <h2 class="card-title">所据典籍</h2>
       <div class="overview" aria-label="规则库概览">
-        <div class="stat"><b class="serif">4</b><span>部典籍</span></div>
-        <div class="stat"><b class="serif">398</b><span>条规则</span></div>
-        <div class="stat"><b class="serif">625</b><span>处原文引文</span></div>
-        <div class="stat wide"><b class="serif">十二</b><span>子平八字专项全覆盖</span></div>
+        <div class="stat"><b class="serif">5</b><span>部典籍</span></div>
+        <div class="stat"><b class="serif">1,215</b><span>条规则</span></div>
+        <div class="stat"><b class="serif">1,803</b><span>处原文引文</span></div>
+        <div class="stat wide"><b class="serif">3</b><span>大推算体系</span></div>
       </div>
-      <p class="muted">规则库以四部典籍为据，共 398 条规则、625 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
+      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断），全站共 5 部典籍、1,215 条规则、1,803 处原文引文，涵盖子平八字、穷通调候与小六壬 3 大推算体系。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
       <ol class="books">
         <li v-for="(b, i) in books" :key="b.title" class="book">
           <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
@@ -73,9 +85,9 @@ const books = [
             <span class="seal" :class="b.tone">{{ b.seal }}</span>
             <b class="serif book-title">{{ b.title }}</b>
             <span v-if="b.author" class="author">{{ b.author }}</span>
-            <span class="count serif">{{ b.citations }}<small> 处引文</small></span>
+            <span class="count serif">{{ b.citations }}<small> 处引文</small><small v-if="b.rules"> · {{ b.rules }} 条规则</small></span>
           </header>
-          <p class="role"><span class="idx serif">{{ ['一', '二', '三', '四'][i] }}</span>{{ b.role }}</p>
+          <p class="role"><span class="idx serif">{{ ['一', '二', '三', '四', '五'][i] }}</span>{{ b.role }}</p>
           <p class="scope">{{ b.scope }}</p>
           <p v-if="b.note || b.excluded" class="limit">
             <span v-if="b.note">{{ b.note }}</span><span v-if="b.excluded" class="excluded">{{ b.excluded }}</span>
@@ -94,7 +106,7 @@ const books = [
       <p v-if="meta.rules" class="muted small">当前规则库 v{{ meta.rules.version }} · {{ meta.rules.ruleCount }} 条规则 · 加载于 {{ formatDateTime(meta.rules.loadedAt) }}</p>
     </section>
     <CloudDivider />
-    <section class="notice">免责声明：本站内容基于传统命理典籍整理，仅供文化研究与娱乐参考，不构成医疗、投资、婚育或其他任何决策建议。</section>
+    <section class="notice">免责声明：知微札记（zhiweizj.site）内容基于传统历法与古籍文献整理，仅供文化研究与研习参考，不构成医疗、投资、婚育或其他任何决策建议。</section>
   </div>
 </template>
 

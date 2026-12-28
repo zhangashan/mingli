@@ -32,11 +32,12 @@ export const TOPICS: TopicMeta[] = [
   { topic: 'HEALTH', name: '健康', requiresYear: false, supportsSchool: false },
   { topic: 'PERSONALITY', name: '性情', requiresYear: false, supportsSchool: false },
   { topic: 'MIGRATION', name: '迁移与外出', requiresYear: false, supportsSchool: false },
+  { topic: 'TIAO_HOU', name: '穷通调候', requiresYear: false, supportsSchool: false },
 ]
 
 export const TOPIC_GLYPH: Record<Topic, string> = {
   OVERALL: '总', YEAR: '岁', DECADE: '运', MARRIAGE: '姻', CHILDREN: '嗣', CAREER: '仕',
-  WEALTH: '财', PARENTS: '亲', SIBLINGS: '昆', HEALTH: '康', PERSONALITY: '性', MIGRATION: '迁',
+  WEALTH: '财', PARENTS: '亲', SIBLINGS: '昆', HEALTH: '康', PERSONALITY: '性', MIGRATION: '迁', TIAO_HOU: '候',
 }
 
 export function parseTopic(value: unknown): Topic | null {

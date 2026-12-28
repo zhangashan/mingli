@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { authApi, guestApi, userApi, type AuthResult, type ClaimResult, type UserMe } from '@/api'
 import { session } from '@/api/session'
+import { getOrCreateDeviceId } from '@/utils/device'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(session.accessToken)
@@ -33,9 +34,10 @@ export const useAuthStore = defineStore('auth', () => {
     return finishAuth(await authApi.login({ username, password }), hadGuest)
   }
 
-  async function register(username: string, password: string, nickname?: string) {
+  async function register(username: string, password: string, nickname: string | undefined, phone: string) {
     const hadGuest = !!session.guestToken
-    return finishAuth(await authApi.register({ username, password, nickname: nickname || undefined }), hadGuest)
+    const data = { username, password, nickname: nickname || undefined, phone, deviceId: getOrCreateDeviceId() }
+    return finishAuth(await authApi.register(data), hadGuest)
   }
 
   function clear() {

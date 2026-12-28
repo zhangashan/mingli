@@ -138,7 +138,7 @@ async function remove(r: ReadingListItem) {
       <Loader v-if="loading && !list.length" />
       <div v-else-if="!list.length" class="card empty">
         <p>{{ search || chips.length ? '没有符合条件的记录' : favoritesOnly ? '暂无收藏的报告' : '暂无测算记录' }}</p>
-        <RouterLink to="/" class="btn btn-primary">去排盘</RouterLink>
+        <RouterLink to="/bazi" class="btn btn-primary">去排盘</RouterLink>
       </div>
       <ul v-else class="cards">
         <li v-for="r in list" :key="r.id" class="card item">

@@ -136,6 +136,7 @@ async function logout() {
             </div>
           </div>
           <div class="row">
+            <RouterLink v-if="auth.user.role === 'ADMIN'" to="/admin" class="btn btn-ghost"><Icon name="settings" :size="17" />管理后台</RouterLink>
             <button type="button" class="btn btn-ghost" @click="pwOpen = true">修改密码</button>
             <button type="button" class="btn btn-ghost" @click="logout"><Icon name="logout" :size="17" />退出登录</button>
           </div>

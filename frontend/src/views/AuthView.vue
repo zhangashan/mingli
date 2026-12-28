@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { profileApi, readingApi, type AuthResult } from '@/api'
+import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
 import { session } from '@/api/session'
 import MorphButton from '@/components/ui/MorphButton.vue'
 import Taiji from '@/components/ui/Taiji.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useSiteConfigStore } from '@/stores/siteConfig'
 import { useUiStore } from '@/stores/ui'
 import { isMockMode } from '@/utils/storage'
 
@@ -13,10 +14,17 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
+const site = useSiteConfigStore()
+const registrationClosed = computed(() => site.loaded && !site.config.registrationEnabled)
 const mode = ref<'login' | 'register'>(route.query.mode === 'register' ? 'register' : 'login')
+watch(registrationClosed, (closed) => {
+  if (closed && mode.value === 'register') mode.value = 'login'
+})
 const username = ref('')
 const password = ref('')
 const nickname = ref('')
+const phone = ref('')
+const PHONE_RE = /^1[3-9]\d{9}$/
 const error = ref('')
 const result = ref<AuthResult | null>(null)
 const guest = ref<{ profiles: number; records: number } | null>(null)
@@ -25,6 +33,7 @@ const mock = isMockMode()
 const next = computed(() => (typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/profile'))
 
 onMounted(async () => {
+  site.load()
   if (auth.isLoggedIn) return router.replace(next.value)
   if (!session.guestToken) return
   try {
@@ -39,13 +48,27 @@ async function submit() {
   const u = username.value.trim()
   if (mode.value === 'register' && !/^[A-Za-z0-9_]{4,32}$/.test(u)) error.value = '用户名需为 4–32 位字母、数字或下划线'
   else if (!u) error.value = '请输入用户名'
+  else if (mode.value === 'register' && !phone.value.trim()) error.value = '请填写手机号'
+  else if (mode.value === 'register' && !PHONE_RE.test(phone.value.trim())) error.value = '请输入有效的 11 位中国大陆手机号'
+  else if (mode.value === 'register' && registrationClosed.value) error.value = '站点暂未开放注册'
   else if (password.value.length < 6 || password.value.length > 64) error.value = '密码需为 6–64 位'
   else error.value = ''
   if (error.value) return false
-  const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim())
-  ui.bump()
-  window.setTimeout(() => (result.value = res), 500)
-  return true
+  try {
+    const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim(), phone.value.trim())
+    ui.bump()
+    window.setTimeout(() => (result.value = res), 500)
+    return true
+  } catch (e) {
+    // 后端返回的错误（如手机号已注册、当前设备已注册过账号）同时显示在表单内
+    if (e instanceof ApiError) {
+      const detail = e.errors.map((x) => x.reason).filter((x) => x && x !== e.message).join('；')
+      error.value = detail ? e.message + '：' + detail : e.message
+    } else {
+      error.value = '请求失败，请稍后再试'
+    }
+    return false
+  }
 }
 function fillDemo() {
   username.value = 'demo'
@@ -77,14 +100,15 @@ function fillDemo() {
           <button type="button" class="btn btn-primary" @click="router.replace(next)">继续</button>
         </template>
         <form v-else class="stack" @submit.prevent="btn?.run()">
-          <h1>{{ mode === 'login' ? '登录观象' : '注册账号' }}</h1>
+          <h1>{{ mode === 'login' ? '登录知微札记' : '注册账号' }}</h1>
           <div class="notice">
             <span v-if="guest">当前为游客身份，已有 {{ guest.profiles }} 份档案、{{ guest.records }} 条测算记录。登录或注册后将自动归档到账号。</span>
             <span v-else>当前为游客身份。登录后可长期保存命盘档案，并使用收藏与分享。</span>
           </div>
+          <p v-if="registrationClosed" class="notice" role="status">站点暂未开放注册，已有账号可直接登录。</p>
           <div class="seg block" role="tablist">
             <button type="button" role="tab" :aria-selected="mode === 'login'" @click="mode = 'login'; error = ''">登录</button>
-            <button type="button" role="tab" :aria-selected="mode === 'register'" @click="mode = 'register'; error = ''">注册</button>
+            <button type="button" role="tab" :aria-selected="mode === 'register'" :disabled="registrationClosed" :title="registrationClosed ? '站点暂未开放注册' : undefined" @click="mode = 'register'; error = ''">注册</button>
           </div>
           <div class="field">
             <label for="au-user">用户名</label>
@@ -93,6 +117,11 @@ function fillDemo() {
           <div v-if="mode === 'register'" class="field">
             <label for="au-nick">昵称（可选）</label>
             <input id="au-nick" v-model="nickname" class="input" maxlength="32" placeholder="默认同用户名" />
+          </div>
+          <div v-if="mode === 'register'" class="field">
+            <label for="au-phone">手机号</label>
+            <input id="au-phone" v-model="phone" class="input" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="请输入11位手机号" aria-describedby="au-phone-hint" required />
+            <p id="au-phone-hint" class="hint">用于找回密码，请填写本人常用手机号</p>
           </div>
           <div class="field">
             <label for="au-pass">密码</label>
@@ -105,6 +134,7 @@ function fillDemo() {
           <button v-if="mock && mode === 'login'" type="button" class="demo" @click="fillDemo">Mock 演示账号：demo / 123456（点击填入）</button>
         </form>
       </div>
+      <p class="auth-foot muted small">知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>
     </main>
   </div>
 </template>
@@ -119,7 +149,9 @@ function fillDemo() {
 .box { width: min(400px, 100%); display: flex; flex-direction: column; gap: 16px; }
 .box > .seal { align-self: flex-start; }
 h1 { font-size: 28px; }
+.hint { margin: 0; font-size: 12px; color: var(--muted); }
 .demo { border: 0; background: none; color: var(--muted); font-size: 13px; min-height: 36px; }
+.auth-foot { margin-top: 28px; text-align: center; letter-spacing: 0.06em; }
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; }
   .art { display: none; }

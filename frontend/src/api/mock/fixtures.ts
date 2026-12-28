@@ -1,4 +1,5 @@
-import type { BirthInput, Chart, ChartOptions, Conclusion, Decade, DecadeTrend, Gender, HiddenStem, Level, Pillar, Province, Report, Topic } from '../types'
+import type { BirthInput, Chart, ChartOptions, Citation, Conclusion, Decade, DecadeTrend, Gender, HiddenStem, Level, Pillar, Province, Report, TiaoHouEffect, TiaoHouGrade, TiaoHouLuck, TiaoHouStem, Topic } from '../types'
+import matrix from './tiaohou-matrix.json'
 import { BRANCHES, JIAZI, STEMS, TOPICS } from '@/utils/bazi'
 import { computePillars, resolveBirth } from './calendar'
 import samples from './conclusions.json'
@@ -204,6 +205,171 @@ function fillDecade(report: Report, chart: Chart, decadeIndex: number | null) {
   report.notices = report.notices.filter((n) => n !== '本专项暂无匹配的文档规则')
 }
 
+
+interface MatrixRow {
+  dayStem: string
+  monthBranch: string
+  monthName: string
+  climate: string
+  primaryStems: string[]
+  secondaryStems: string[]
+  tabooStems: string[]
+  classical: string
+  plain: string
+  citation: Citation | null
+}
+
+const HIDDEN_OF: Record<string, string[]> = {
+  子: ['癸'], 丑: ['己', '癸', '辛'], 寅: ['甲', '丙', '戊'], 卯: ['乙'], 辰: ['戊', '乙', '癸'],
+  巳: ['丙', '庚', '戊'], 午: ['丁', '己'], 未: ['己', '丁', '乙'], 申: ['庚', '壬', '戊'],
+  酉: ['辛'], 戌: ['戊', '辛', '丁'], 亥: ['壬', '甲'],
+}
+const STEM_EL: Record<string, string> = { 甲: '木', 乙: '木', 丙: '火', 丁: '火', 戊: '土', 己: '土', 庚: '金', 辛: '金', 壬: '水', 癸: '水' }
+const KE: Record<string, string> = { 木: '土', 土: '水', 水: '火', 火: '金', 金: '木' }
+
+function gradeOf(score: number): TiaoHouGrade {
+  if (score >= 75) return '吉'
+  if (score >= 50) return '平'
+  if (score >= 30) return '慎'
+  return '凶'
+}
+function levelOfGrade(g: TiaoHouGrade): Level {
+  if (g === '吉') return 'GOOD'
+  if (g === '平') return 'FAIR'
+  if (g === '慎') return 'MIXED'
+  return 'CAUTION'
+}
+function polarityOfGrade(g: TiaoHouGrade): Conclusion['polarity'] {
+  if (g === '吉') return 'POSITIVE'
+  if (g === '平') return 'NEUTRAL'
+  if (g === '慎') return 'CAUTION'
+  return 'NEGATIVE'
+}
+
+function locate(chart: Chart, stem: string): { status: TiaoHouStem['status']; rooted: boolean; positions: TiaoHouStem['positions'] } {
+  const keys = ['year', 'month', 'day', 'hour'] as const
+  const revealed: TiaoHouStem['positions'] = []
+  const hidden: TiaoHouStem['positions'] = []
+  const hiddenAll: string[] = []
+  for (const k of keys) {
+    const p = chart.pillars[k]
+    if (!p) continue
+    if (k !== 'day' && p.gan === stem) revealed.push(k)
+    const hs = p.hiddenStems.map((h) => h.gan)
+    hiddenAll.push(...hs)
+    if (hs.includes(stem)) hidden.push(k)
+  }
+  const rooted = hiddenAll.some((h) => STEM_EL[h] === STEM_EL[stem])
+  if (revealed.length) return { status: 'REVEALED', rooted, positions: revealed }
+  if (hidden.length) return { status: 'HIDDEN', rooted, positions: hidden }
+  return { status: 'ABSENT', rooted: false, positions: [] }
+}
+
+function luckEffects(row: MatrixRow, stems: TiaoHouStem[], ganZhi: string): TiaoHouEffect[] {
+  const L = ganZhi[0]
+  const Z = HIDDEN_OF[ganZhi[1]]?.[0]
+  const effects: TiaoHouEffect[] = []
+  const primary = stems.filter((s) => s.role === 'PRIMARY')
+  const revealedPrimary = primary.filter((s) => s.status === 'REVEALED')
+  const missingReveal = primary.filter((s) => s.status !== 'REVEALED')
+  if (missingReveal.some((s) => s.stem === L)) effects.push({ type: 'SUPPLEMENT', stem: L })
+  else if (Z && primary.some((s) => s.stem === Z && s.status === 'ABSENT') && !missingReveal.some((s) => s.stem === L)) effects.push({ type: 'SUPPLEMENT', stem: Z })
+  const taboo = row.tabooStems.includes(L)
+  const breaks = taboo && revealedPrimary.some((s) => KE[STEM_EL[L]] === STEM_EL[s.stem])
+  if (breaks) effects.push({ type: 'BREAK', stem: L })
+  else if (row.secondaryStems.includes(L) && !stems.some((s) => s.stem === L && s.status === 'REVEALED')) effects.push({ type: 'ASSIST', stem: L })
+  else if (taboo) effects.push({ type: 'DISTURB', stem: L })
+  return effects
+}
+
+function luckScore(natal: number, effects: TiaoHouEffect[]) {
+  let n = natal
+  for (const e of effects) {
+    if (e.type === 'SUPPLEMENT') n += 8
+    if (e.type === 'ASSIST') n += 3
+    if (e.type === 'BREAK') n -= 10
+    if (e.type === 'DISTURB') n -= 4
+  }
+  return Math.max(0, Math.min(100, Math.round(n)))
+}
+
+function fillTiaoHou(report: Report, chart: Chart, targetYear: number | null) {
+  const dayStem = chart.dayMaster
+  const monthBranch = chart.pillars.month.zhi
+  const row = (matrix as MatrixRow[]).find((e) => e.dayStem === dayStem && e.monthBranch === monthBranch)
+  if (!row) return
+  const stems: TiaoHouStem[] = []
+  const push = (list: string[], role: TiaoHouStem['role']) => {
+    list.forEach((stem, i) => stems.push({ stem, role, order: i + 1, ...locate(chart, stem) }))
+  }
+  push(row.primaryStems, 'PRIMARY')
+  push(row.secondaryStems, 'SECONDARY')
+  push(row.tabooStems, 'TABOO')
+  let score = 50
+  row.primaryStems.forEach((stem, i) => {
+    const w = i === 0 ? 20 : 10
+    const st = stems.find((s) => s.stem === stem && s.role === 'PRIMARY')!
+    if (st.status === 'REVEALED') score += w
+    else if (st.status === 'HIDDEN') score += w / 2
+    else score -= w / 2
+  })
+  for (const s of stems) {
+    if (s.role === 'SECONDARY' && s.status === 'REVEALED') score += 4
+    if (s.role === 'TABOO' && s.status === 'REVEALED') score -= 8
+  }
+  score = Math.max(0, Math.min(100, Math.round(score)))
+  const grade = gradeOf(score)
+  const decades: TiaoHouLuck[] = chart.luck.decades.map((d) => {
+    const effects = luckEffects(row, stems, d.ganZhi)
+    const sc = luckScore(score, effects)
+    return { index: d.index, ganZhi: d.ganZhi, startAge: d.startAge, endAge: d.startAge != null ? d.startAge + 9 : null, startYear: d.startYear, endYear: d.endYear, score: sc, grade: gradeOf(sc), effects, ruleIds: [] }
+  })
+  let year: TiaoHouLuck | null = null
+  if (targetYear) {
+    const ganZhi = yearGanZhi(targetYear)
+    const effects = luckEffects(row, stems, ganZhi)
+    const sc = luckScore(score, effects)
+    year = { year: targetYear, ganZhi, score: sc, grade: gradeOf(sc), effects, ruleIds: [] }
+  }
+  const cite = row.citation ? [row.citation] : []
+  const conclusion: Conclusion = {
+    ruleId: `QT-MATRIX-${dayStem}-${monthBranch}`,
+    title: '调候总纲',
+    text: row.classical,
+    plainText: row.plain,
+    classicalText: row.classical,
+    polarity: polarityOfGrade(grade),
+    level: levelOfGrade(grade),
+    tags: ['穷通调候'],
+    school: 'ANY',
+    citations: cite,
+  }
+  report.ruleSetVersion = '1.0.0'
+  report.targetYear = targetYear
+  report.summary = { level: levelOfGrade(grade), text: `${dayStem}日生于${row.monthName}${monthBranch}月，${row.climate}。` }
+  report.sections = [
+    { key: 'principle', title: '调候总纲', conclusions: [conclusion] },
+    { key: 'natal', title: '原局调候', conclusions: [] },
+    { key: 'luck', title: '岁运配合', conclusions: [] },
+  ]
+  report.notices = ['穷通调候为传统文化参考，评分仅反映用神配合程度']
+  if (chart.threePillarsOnly) report.notices.unshift('时辰不详，调候仅按三柱计算')
+  report.tiaoHou = {
+    mode: 'TIAO_HOU',
+    dayStem,
+    monthBranch,
+    monthName: row.monthName,
+    monthHalf: null,
+    climate: row.climate,
+    score,
+    grade,
+    corePrinciple: { classical: row.classical, plain: row.plain },
+    stems,
+    decades,
+    year,
+  }
+}
+
 export function mockReport(topic: Topic, chart: Chart, options: ChartOptions, targetYear: number | null, decadeIndex: number | null = null): Report {
   const topicName = TOPICS.find((t) => t.topic === topic)!.name
   const notices: string[] = []
@@ -245,5 +411,6 @@ export function mockReport(topic: Topic, chart: Chart, options: ChartOptions, ta
     }
   }
   if (topic === 'DECADE') fillDecade(report, chart, decadeIndex)
+  if (topic === 'TIAO_HOU') fillTiaoHou(report, chart, targetYear)
   return report
 }

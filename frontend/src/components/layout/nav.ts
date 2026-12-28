@@ -1,4 +1,4 @@
-import type { RouteLocationRaw } from 'vue-router'
+import type { LocationQuery, RouteLocationRaw } from 'vue-router'
 import type { IconName } from '@/components/ui/icons'
 
 export interface NavItem {
@@ -6,22 +6,33 @@ export interface NavItem {
   label: string
   icon: IconName
   to: RouteLocationRaw
+  badge?: string
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: '快速排盘', icon: 'home', to: '/' },
-  { id: 'readings', label: '专项推算', icon: 'book', to: '/reading/overall' },
-  { id: 'profiles', label: '命盘档案', icon: 'folder', to: { path: '/profile', query: { tab: 'profiles' } } },
-  { id: 'history', label: '测算记录', icon: 'history', to: { path: '/profile', query: { tab: 'history' } } },
-  { id: 'favorites', label: '我的收藏', icon: 'star', to: { path: '/profile', query: { tab: 'favorites' } } },
-  { id: 'profile', label: '个人中心', icon: 'user', to: '/profile' },
-  { id: 'about', label: '典籍说明', icon: 'info', to: '/about' },
+  { id: 'landing', label: '首页', icon: 'home', to: '/' },
+  { id: 'bazi', label: '八字排盘', icon: 'chart', to: '/bazi' },
+  { id: 'tiaohou', label: '穷通调候', icon: 'book', to: { path: '/bazi', query: { topic: 'TIAO_HOU' } }, badge: '独立' },
+  { id: 'xiaoliuren', label: '小六壬', icon: 'palm', to: '/xiaoliuren' },
+  { id: 'readings', label: '专项推算', icon: 'folder', to: '/reading/overall' },
+  { id: 'history', label: '历史与收藏', icon: 'history', to: '/history' },
+  { id: 'profiles', label: '命盘档案', icon: 'user', to: { path: '/profile', query: { tab: 'profiles' } } },
+  { id: 'about', label: '典籍依据', icon: 'info', to: '/about' },
 ]
 
-export function activeNav(path: string, tab: unknown): string {
-  if (path === '/') return 'home'
+export function activeNav(path: string, query: LocationQuery): string {
+  if (path === '/') return 'landing'
+  if (path === '/bazi') {
+    return String(query.topic ?? '').toUpperCase() === 'TIAO_HOU' ? 'tiaohou' : 'bazi'
+  }
+  if (path === '/xiaoliuren') return 'xiaoliuren'
   if (path.startsWith('/report') || path.startsWith('/reading')) return 'readings'
-  if (path === '/profile') return tab === 'profiles' || tab === 'history' || tab === 'favorites' ? tab : 'profile'
+  if (path === '/history') return 'history'
+  if (path === '/profile') {
+    const tab = query.tab
+    if (tab === 'history' || tab === 'favorites') return 'history'
+    return 'profiles'
+  }
   if (path === '/about') return 'about'
   return ''
 }

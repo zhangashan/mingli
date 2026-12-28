@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
+import { session } from '@/api/session'
+import { useAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,11 +11,15 @@ const router = createRouter({
       path: '/',
       component: AppLayout,
       children: [
-        { path: '', name: 'home', component: () => import('@/views/HomeView.vue'), meta: { title: '快速排盘' } },
-        { path: 'report/:recordId', name: 'report', component: () => import('@/views/ReportView.vue'), meta: { title: '命盘报告' } },
-        { path: 'reading/:topic', name: 'reading', component: () => import('@/views/ReportView.vue'), meta: { title: '专项推算' } },
+        { path: '', name: 'landing', component: () => import('@/views/LandingView.vue'), meta: { title: '首页' } },
+        { path: 'bazi', name: 'bazi', component: () => import('@/views/HomeView.vue'), meta: { title: '干支历法排盘' } },
+        { path: 'report/:recordId', name: 'report', component: () => import('@/views/ReportView.vue'), meta: { title: '排盘报告' } },
+        { path: 'reading/:topic', name: 'reading', component: () => import('@/views/ReportView.vue'), meta: { title: '专题研读' } },
+        { path: 'xiaoliuren', name: 'xiaoliuren', component: () => import('@/views/XiaoLiuRenView.vue'), meta: { title: '小六壬' } },
+        { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
-        { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍说明' } },
+        { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },
+        { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: '管理后台', requiresAuth: true } },
       ],
     },
     { path: '/auth', name: 'auth', component: () => import('@/views/AuthView.vue'), meta: { title: '登录注册' } },
@@ -22,8 +28,20 @@ const router = createRouter({
   ],
 })
 
+// 仅 /admin 需要登录：未登录跳转登录页并带上回跳地址；角色校验在页面内完成（展示无权限提示）
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAuth) return true
+  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
+  const auth = useAuthStore()
+  if (!auth.user) await auth.fetchMe().catch(() => null)
+  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
+  return true
+})
+
 router.afterEach((to) => {
-  document.title = `${String(to.meta.title ?? '')} · 观象 Foresight`
+  document.title = to.name === 'landing'
+    ? '知微札记 · 传统历法与古籍研习笔记'
+    : `${String(to.meta.title ?? '')} · 知微札记`
 })
 
 export default router

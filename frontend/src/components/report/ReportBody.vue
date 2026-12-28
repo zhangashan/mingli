@@ -4,6 +4,7 @@ import type { DecadeTrend, Report } from '@/api'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { LEVEL_TEXT, POLARITY_TEXT, SCHOOL_TEXT, elClass } from '@/utils/bazi'
 import CitationCard from './CitationCard.vue'
+import TiaoHouBoard from './TiaoHouBoard.vue'
 
 const props = withDefaults(defineProps<{
   report: Report
@@ -32,6 +33,7 @@ const decadeMain = (r: Range) => yearsOf(r) || agesOf(r)
 const decadeSub = (r: Range) => (yearsOf(r) ? agesOf(r) : '')
 
 const decade = computed(() => props.report.decadeInfo ?? null)
+const visibleSections = computed(() => props.report.tiaoHou ? props.report.sections.filter((s) => s.conclusions.length) : props.report.sections)
 const decadeTrend = computed(() => decade.value?.trend ?? [])
 const CN_STEP = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
 const stepText = (i: number) => `第${CN_STEP[i] ?? i}步`
@@ -42,6 +44,20 @@ function pickDecade(item: DecadeTrend) {
 }
 
 const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plainText?.trim() || ''
+const classicalOf = (c: Report['sections'][number]['conclusions'][number]) => c.classicalText?.trim() || ''
+/** 规范 3.3 若把白话放在 text、古文放在 classicalText，则主文展示古文，白话落到解读区 */
+function mainText(c: Report['sections'][number]['conclusions'][number]) {
+  const classical = classicalOf(c)
+  if (classical && classical !== c.text.trim()) return classical
+  return c.text
+}
+function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
+  const plain = plainOf(c)
+  if (plain) return plain
+  const classical = classicalOf(c)
+  if (classical && classical !== c.text.trim()) return c.text.trim()
+  return ''
+}
 </script>
 
 <template>
@@ -51,6 +67,7 @@ const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plai
         <h2>{{ report.topicName }}</h2>
         <span v-if="report.summary.level" class="tag" :class="'lv-' + report.summary.level">{{ LEVEL_TEXT[report.summary.level] }}</span>
         <span v-if="report.topic === 'CHILDREN'" class="seal gold">{{ SCHOOL_TEXT[report.childrenSchool] }}</span>
+        <span v-if="report.topic === 'TIAO_HOU' || report.tiaoHou" class="seal jade">穷通调候 · 独立体系</span>
       </div>
       <div v-if="report.yearInfo" class="yinfo">
         <span><b class="serif">{{ report.yearInfo.year }}</b> 年</span>
@@ -67,6 +84,8 @@ const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plai
       <p class="sum">{{ report.summary.text }}</p>
       <p v-for="n in report.notices" :key="n" class="notice">{{ n }}</p>
     </section>
+
+    <TiaoHouBoard v-if="report.tiaoHou" :info="report.tiaoHou" />
 
     <section v-if="decade && decadeTrend.length" class="card dstrip" aria-label="十年大运切换">
       <div class="row dhead">
@@ -96,7 +115,7 @@ const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plai
       </div>
     </section>
 
-    <section v-for="s in report.sections" :key="s.key" class="sec">
+    <section v-for="s in visibleSections" :key="s.key" class="sec">
       <h3 class="sec-title"><span>{{ s.title }}</span></h3>
       <div v-for="c in s.conclusions" :key="c.ruleId" class="card concl" :class="'p-' + c.polarity">
         <div class="row ch">
@@ -107,10 +126,10 @@ const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plai
           <span class="spacer" />
           <span v-for="t in c.tags" :key="t" class="tag">{{ t }}</span>
         </div>
-        <p class="text">{{ c.text }}</p>
-        <div v-if="plainOf(c)" class="plain">
+        <p class="text">{{ mainText(c) }}</p>
+        <div v-if="vernacularOf(c)" class="plain">
           <span class="plain-label">白话解读</span>
-          <p class="plain-text">{{ plainOf(c) }}</p>
+          <p class="plain-text">{{ vernacularOf(c) }}</p>
         </div>
         <details open class="cites">
           <summary>典籍依据 · {{ c.citations.length }} 条</summary>
@@ -120,7 +139,7 @@ const plainOf = (c: Report['sections'][number]['conclusions'][number]) => c.plai
     </section>
 
     <CloudDivider />
-    <p class="muted small disclaim">依据《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成 · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
+    <p class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
   </article>
 </template>
 
