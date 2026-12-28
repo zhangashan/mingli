@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, defineAsyncComponent, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Icon from '@/components/ui/Icon.vue'
 import { useIsMobile } from '@/composables/useMedia'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
-import ModeSwitch from './ModeSwitch.vue'
 import Sidebar from './Sidebar.vue'
 import SpeedDial from './SpeedDial.vue'
+
+// 仅开发环境加载 Mock/后端切换入口；生产构建中该分支被静态消除，ModeSwitch 不会打包进产物
+const ModeSwitch = import.meta.env.DEV ? defineAsyncComponent(() => import('./ModeSwitch.vue')) : null
 
 const route = useRoute()
 const ui = useUiStore()
@@ -40,7 +42,7 @@ watch(mobile, () => (ui.drawerOpen = false))
           <RouterLink to="/xiaoliuren" exact-active-class="on">小六壬</RouterLink>
         </nav>
         <span class="spacer" />
-        <ModeSwitch />
+        <ModeSwitch v-if="ModeSwitch" />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
         <template v-else>
           <RouterLink v-if="auth.user?.role === 'ADMIN'" to="/admin" class="btn admin-entry" exact-active-class="on">管理后台</RouterLink>

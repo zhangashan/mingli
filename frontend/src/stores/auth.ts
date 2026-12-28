@@ -34,9 +34,9 @@ export const useAuthStore = defineStore('auth', () => {
     return finishAuth(await authApi.login({ username, password }), hadGuest)
   }
 
-  async function register(username: string, password: string, nickname: string | undefined, phone: string) {
+  async function register(username: string, password: string, nickname: string | undefined, phone: string, captchaToken?: string) {
     const hadGuest = !!session.guestToken
-    const data = { username, password, nickname: nickname || undefined, phone, deviceId: getOrCreateDeviceId() }
+    const data = { username, password, nickname: nickname || undefined, phone, deviceId: getOrCreateDeviceId(), captchaToken: captchaToken || undefined }
     return finishAuth(await authApi.register(data), hadGuest)
   }
 
@@ -48,8 +48,12 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
-    await authApi.logout().catch(() => null)
-    clear()
+    // 有本地登录态时先请求后端吊销令牌；接口报错或超时也照常清理本地登录态
+    try {
+      if (session.accessToken || token.value) await authApi.logout().catch(() => null)
+    } finally {
+      clear()
+    }
   }
 
   return { token, user, lastClaim, isLoggedIn, fetchMe, login, register, logout, clear }

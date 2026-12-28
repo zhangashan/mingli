@@ -50,7 +50,8 @@ function readCookie(): string | null {
 
 function writeCookie(id: string): void {
   try {
-    document.cookie = DEVICE_KEY + '=' + encodeURIComponent(id) + '; max-age=' + COOKIE_MAX_AGE + '; path=/; SameSite=Lax'
+    const secure = typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = DEVICE_KEY + '=' + encodeURIComponent(id) + '; max-age=' + COOKIE_MAX_AGE + '; path=/; SameSite=Lax' + secure
   } catch {
     /* ignore */
   }

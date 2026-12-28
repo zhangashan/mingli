@@ -10,6 +10,7 @@ import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { useReadingStore } from '@/stores/reading'
 import { useUiStore } from '@/stores/ui'
+import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 import { GENDER_TEXT, defaultOptions, formatDateTime, normalizeOptions, profilePillarsText, validateOptions } from '@/utils/bazi'
 import PillarsText from './PillarsText.vue'
 
@@ -83,8 +84,13 @@ async function viewDefault() {
   router.push(r.recordId ? `/report/${r.recordId}` : '/reading/overall')
 }
 async function changePw() {
-  if (!oldPw.value || newPw.value.length < 6 || newPw.value.length > 64) {
-    toast('请填写原密码，新密码需为 6–64 位', 'error')
+  if (!oldPw.value) {
+    toast('请填写原密码', 'error')
+    return false
+  }
+  const pwProblem = validatePassword(newPw.value, '新密码')
+  if (pwProblem) {
+    toast(pwProblem, 'error')
     return false
   }
   await userApi.password({ oldPassword: oldPw.value, newPassword: newPw.value })
@@ -162,7 +168,7 @@ async function logout() {
     <Modal :open="pwOpen" title="修改密码" :width="420" @close="pwOpen = false">
       <form class="stack" @submit.prevent>
         <div class="field"><label for="pw-old">原密码</label><input id="pw-old" v-model="oldPw" type="password" class="input" autocomplete="current-password" /></div>
-        <div class="field"><label for="pw-new">新密码</label><input id="pw-new" v-model="newPw" type="password" class="input" autocomplete="new-password" /></div>
+        <div class="field"><label for="pw-new">新密码</label><input id="pw-new" v-model="newPw" type="password" class="input" autocomplete="new-password" maxlength="64" :placeholder="PASSWORD_HINT" aria-describedby="pw-new-hint" /><p id="pw-new-hint" class="hint muted small">{{ PASSWORD_HINT }}</p></div>
       </form>
       <template #footer><MorphButton label="确认修改" :action="changePw" /></template>
     </Modal>

@@ -26,6 +26,8 @@ export function removeStore(key: string): void {
 const MODE_KEY = 'foresight.mode'
 
 export function isMockMode(): boolean {
+  // 生产环境始终使用真实后端，忽略 localStorage 中的 foresight.mode 与 VITE_USE_MOCK
+  if (!import.meta.env.DEV) return false
   const stored = readStore<'mock' | 'live' | null>(MODE_KEY, null)
   if (stored) return stored === 'mock'
   return (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false'

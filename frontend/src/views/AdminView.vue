@@ -16,6 +16,7 @@ import Modal from '@/components/ui/Modal.vue'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { useSiteConfigStore } from '@/stores/siteConfig'
+import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 
 type Tab = 'stats' | 'users' | 'content'
 const TABS: { id: Tab; label: string; glyph: string }[] = [
@@ -127,6 +128,15 @@ function goUserPage(p: number) {
   loadUsers()
 }
 const isSelf = (u: AdminUser) => !!auth.user && u.id === auth.user.id
+/** 管理员账号（含本人）不允许被重置密码或封禁/解封 */
+const isProtectedAdmin = (u: AdminUser) => u.role === 'ADMIN'
+const ADMIN_PROTECTED_TIP = '不可操作管理员账号'
+/** 展示手机号：后端已脱敏（如 138****1234）则原样展示；若返回完整 11 位手机号则前端再脱敏 */
+function displayPhone(phone: string | null | undefined): string {
+  if (!phone) return '—'
+  const v = phone.trim()
+  return /^1\d{10}$/.test(v) ? v.slice(0, 3) + '****' + v.slice(7) : v
+}
 
 /* 二次确认 */
 const confirm = ref<{ title: string; text: string; action: string; danger: boolean; run: () => Promise<void> } | null>(null)
@@ -160,7 +170,7 @@ function askUnbind(u: AdminUser) {
 }
 
 function askStatus(u: AdminUser) {
-  if (isSelf(u)) return
+  if (isSelf(u) || isProtectedAdmin(u)) return
   const disable = u.status !== 'DISABLED'
   confirm.value = {
     title: disable ? '封禁账号' : '解封账号',
@@ -185,6 +195,10 @@ const pwSaving = ref(false)
 const pwConfirming = ref(false)
 
 function openReset(u: AdminUser) {
+  if (isProtectedAdmin(u)) {
+    toast(ADMIN_PROTECTED_TIP, 'error')
+    return
+  }
   pwTarget.value = u
   pwForm.next = ''
   pwForm.again = ''
@@ -192,7 +206,8 @@ function openReset(u: AdminUser) {
   pwConfirming.value = false
 }
 function checkPassword(): boolean {
-  if (pwForm.next.length < 6 || pwForm.next.length > 64) pwError.value = '新密码需为 6–64 位'
+  const pwProblem = validatePassword(pwForm.next, '新密码')
+  if (pwProblem) pwError.value = pwProblem
   else if (pwForm.next !== pwForm.again) pwError.value = '两次输入的密码不一致'
   else pwError.value = ''
   return !pwError.value
@@ -423,18 +438,19 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
                   <td>{{ u.id }}</td>
                   <td>{{ u.username }}<span v-if="isSelf(u)" class="tag self">本人</span></td>
                   <td>{{ u.nickname }}</td>
-                  <td>{{ u.phone ?? '—' }}</td>
+                  <td>{{ displayPhone(u.phone) }}</td>
                   <td><span class="tag" :class="{ admin: u.role === 'ADMIN' }">{{ u.role === 'ADMIN' ? '管理员' : '用户' }}</span></td>
                   <td><span class="status" :class="u.status === 'DISABLED' ? 'off' : 'on'">{{ u.status === 'DISABLED' ? '已封禁' : '正常' }}</span></td>
                   <td>{{ u.deviceBound === null ? '—' : u.deviceBound ? '已绑定' : '未绑定' }}</td>
                   <td class="nowrap">{{ fmtTime(u.createdAt) }}</td>
                   <td>
                     <div class="ops">
-                      <button type="button" class="btn sm" @click="openReset(u)">重置密码</button>
+                      <button type="button" class="btn sm" :disabled="isProtectedAdmin(u)" :title="isProtectedAdmin(u) ? ADMIN_PROTECTED_TIP : undefined" @click="openReset(u)">重置密码</button>
                       <button type="button" class="btn sm" @click="askUnbind(u)">解绑设备</button>
-                      <button type="button" class="btn sm" :class="{ danger: u.status !== 'DISABLED' }" :disabled="isSelf(u)" :title="isSelf(u) ? '不能封禁当前登录的管理员账号' : undefined" @click="askStatus(u)">
+                      <button type="button" class="btn sm" :class="{ danger: u.status !== 'DISABLED' }" :disabled="isSelf(u) || isProtectedAdmin(u)" :title="isProtectedAdmin(u) ? ADMIN_PROTECTED_TIP : isSelf(u) ? '不能封禁当前登录的管理员账号' : undefined" @click="askStatus(u)">
                         {{ u.status === 'DISABLED' ? '解封' : '封禁' }}
                       </button>
+                      <span v-if="isProtectedAdmin(u)" class="muted small ops-tip">{{ ADMIN_PROTECTED_TIP }}</span>
                     </div>
                   </td>
                 </tr>
@@ -452,17 +468,18 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
               </div>
               <dl class="uc-meta">
                 <div><dt>ID</dt><dd>{{ u.id }}</dd></div>
-                <div><dt>手机号</dt><dd>{{ u.phone ?? '—' }}</dd></div>
+                <div><dt>手机号</dt><dd>{{ displayPhone(u.phone) }}</dd></div>
                 <div><dt>角色</dt><dd>{{ u.role === 'ADMIN' ? '管理员' : '用户' }}</dd></div>
                 <div><dt>设备</dt><dd>{{ u.deviceBound === null ? '—' : u.deviceBound ? '已绑定' : '未绑定' }}</dd></div>
                 <div><dt>注册</dt><dd>{{ fmtTime(u.createdAt) }}</dd></div>
               </dl>
               <div class="ops">
-                <button type="button" class="btn sm" @click="openReset(u)">重置密码</button>
+                <button type="button" class="btn sm" :disabled="isProtectedAdmin(u)" :title="isProtectedAdmin(u) ? ADMIN_PROTECTED_TIP : undefined" @click="openReset(u)">重置密码</button>
                 <button type="button" class="btn sm" @click="askUnbind(u)">解绑设备</button>
-                <button type="button" class="btn sm" :class="{ danger: u.status !== 'DISABLED' }" :disabled="isSelf(u)" @click="askStatus(u)">{{ u.status === 'DISABLED' ? '解封' : '封禁' }}</button>
+                <button type="button" class="btn sm" :class="{ danger: u.status !== 'DISABLED' }" :disabled="isSelf(u) || isProtectedAdmin(u)" :title="isProtectedAdmin(u) ? ADMIN_PROTECTED_TIP : undefined" @click="askStatus(u)">{{ u.status === 'DISABLED' ? '解封' : '封禁' }}</button>
               </div>
-              <p v-if="isSelf(u)" class="muted small">当前登录的管理员账号不能封禁自己</p>
+              <p v-if="isProtectedAdmin(u)" class="muted small">{{ ADMIN_PROTECTED_TIP }}</p>
+              <p v-else-if="isSelf(u)" class="muted small">当前登录的管理员账号不能封禁自己</p>
             </li>
           </ul>
         </template>
@@ -567,7 +584,8 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
         <p class="muted">为账号「{{ pwTarget?.nickname }}（{{ pwTarget?.username }}）」设置新密码。</p>
         <div class="field">
           <label for="adm-pw">新密码</label>
-          <input id="adm-pw" v-model="pwForm.next" class="input" type="password" autocomplete="new-password" maxlength="64" placeholder="6–64 位" :disabled="pwConfirming" />
+          <input id="adm-pw" v-model="pwForm.next" class="input" type="password" autocomplete="new-password" maxlength="64" :placeholder="PASSWORD_HINT" :disabled="pwConfirming" aria-describedby="adm-pw-hint" />
+          <p id="adm-pw-hint" class="muted small">{{ PASSWORD_HINT }}</p>
         </div>
         <div class="field">
           <label for="adm-pw2">确认新密码</label>
@@ -659,7 +677,8 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
 .nowrap { white-space: nowrap; }
 .summary { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .summary-m { margin: 0; color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ops { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.ops { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.ops-tip { flex-basis: 100%; text-align: right; }
 .btn.sm { min-height: 34px; padding: 0 10px; font-size: 13px; }
 .btn.danger { color: var(--cinnabar); border-color: rgba(166, 52, 41, 0.4); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }

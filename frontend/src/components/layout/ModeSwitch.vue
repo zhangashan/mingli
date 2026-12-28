@@ -4,6 +4,7 @@ import Modal from '@/components/ui/Modal.vue'
 import { isMockMode, switchMode } from '@/utils/storage'
 
 const mock = isMockMode()
+const isDev = import.meta.env.DEV
 const open = ref(false)
 function resetMock() {
   Object.keys(localStorage).filter((k) => k.startsWith('foresight.mock.')).forEach((k) => localStorage.removeItem(k))
@@ -12,6 +13,7 @@ function resetMock() {
 </script>
 
 <template>
+  <template v-if="isDev">
   <button type="button" class="mode" :class="{ live: !mock }" :aria-label="mock ? '当前为演示模式，点击切换' : '当前为真实后端，点击切换'" @click="open = true">
     <i />{{ mock ? 'Mock' : '后端' }}
   </button>
@@ -23,6 +25,7 @@ function resetMock() {
       <button v-if="mock" type="button" class="btn" @click="resetMock">清空 Mock 数据</button>
     </div>
   </Modal>
+  </template>
 </template>
 
 <style scoped>

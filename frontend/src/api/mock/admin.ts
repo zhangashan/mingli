@@ -1,4 +1,5 @@
 import type { SitePublicConfig, UserRole, UserStatus } from '../types'
+import { validatePassword } from '@/utils/password'
 
 export interface AdminMockUser {
   id: number
@@ -185,7 +186,8 @@ export function handleAdmin(
     const target = db.users.find((u) => u.id === Number(m[1])) ?? fail(40401, '用户不存在')
     if (m[2] === 'reset-password') {
       const pw = String(body.newPassword ?? '')
-      if (pw.length < 6 || pw.length > 64) fail(40001, '新密码需为 6–64 位')
+      const pwProblem = validatePassword(pw, '新密码')
+      if (pwProblem) fail(40001, pwProblem)
       target.password = pw
       return null
     }

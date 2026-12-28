@@ -1,6 +1,7 @@
 import { AxiosError, AxiosHeaders, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import type * as T from '../types'
 import { JIAZI, TOPICS, defaultOptions, normalizeBirth, pillarsText } from '@/utils/bazi'
+import { validatePassword } from '@/utils/password'
 import { readStore, writeStore } from '@/utils/storage'
 import { BIRTHPLACES, RULE_VERSION, mockChart, mockReport } from './fixtures'
 import { CalendarError } from './calendar'
@@ -136,6 +137,8 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const auth = String(headers.get('Authorization') ?? '')
   const guestHeader = String(headers.get('X-Guest-Token') ?? '')
   const user = auth ? db.users.find((u) => auth.startsWith(`Bearer mock.${u.id}.`)) ?? fail(40101, '登录已过期，请重新登录') : null
+  // 与后端 DisabledAccountInterceptor 一致：已封禁账号携带有效令牌访问任何接口都返回 403 / 40303
+  if (user && user.status === 'DISABLED' && !(method === 'POST' && path === '/auth/logout')) fail(40303, '账号已被禁用，请联系管理员')
   const guest = !user && guestHeader ? (db.guests[guestHeader] && db.guests[guestHeader].claimedBy === null ? guestHeader : fail(40103, '游客令牌无效或过期')) : null
   const owner = user ? `u:${user.id}` : guest
   const needUser = () => user ?? fail(40101, '请先登录')
@@ -157,7 +160,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
     if (path === '/auth/register') {
       if (!mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]).registrationEnabled) fail(40301, '站点暂未开放注册')
       if (!/^[A-Za-z0-9_]{4,32}$/.test(body.username ?? '')) fail(40001, '用户名需为 4–32 位字母、数字或下划线')
-      if ((body.password ?? '').length < 6 || body.password.length > 64) fail(40001, '密码需为 6–64 位')
+      if (validatePassword(String(body.password ?? ''))) fail(40001, validatePassword(String(body.password ?? '')))
       const phone = String(body.phone ?? '').trim()
       const deviceId = String(body.deviceId ?? '').trim()
       if (!phone) fail(40001, '请填写手机号')
@@ -171,12 +174,12 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
       db.users.push(u)
     } else {
       u = db.users.find((x) => x.username === body.username && x.password === body.password) ?? fail(40102, '用户名或密码错误')
-      if (u.status === 'DISABLED') fail(40301, '该账号已被封禁，请联系管理员')
+      if (u.status === 'DISABLED') fail(40303, '该账号已被封禁，请联系管理员')
     }
     const claimed = guest ? claim(db, guest, u.id) : null
     return { accessToken: `mock.${u.id}.${token('')}`, expiresAt: now(7), user: { id: u.id, username: u.username, nickname: u.nickname }, claimed }
   }
-  if (path === '/auth/logout') { needUser(); return null }
+  if (path === '/auth/logout') { if (!user) fail(40101, '请先登录'); return null }
   if (path === '/users/me') {
     const u = needUser()
     if (method === 'PUT') {
@@ -194,6 +197,8 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/users/me/password') {
     const u = needUser()
     if (u.password !== body.oldPassword) fail(40001, '原密码错误')
+    const pwProblem = validatePassword(String(body.newPassword ?? ''), '新密码')
+    if (pwProblem) fail(40001, pwProblem)
     u.password = body.newPassword
     return null
   }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
 import { session } from '@/api/session'
@@ -8,7 +8,12 @@ import Taiji from '@/components/ui/Taiji.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSiteConfigStore } from '@/stores/siteConfig'
 import { useUiStore } from '@/stores/ui'
+import { PASSWORD_HINT, validatePassword } from '@/utils/password'
+import { safeRedirect } from '@/utils/redirect'
 import { isMockMode } from '@/utils/storage'
+
+// 演示账号一键填入仅在开发环境加载，生产构建不包含该组件及其文案
+const DemoFill = import.meta.env.DEV ? defineAsyncComponent(() => import('@/components/auth/DemoFill.vue')) : null
 
 const route = useRoute()
 const router = useRouter()
@@ -30,7 +35,7 @@ const result = ref<AuthResult | null>(null)
 const guest = ref<{ profiles: number; records: number } | null>(null)
 const btn = ref<InstanceType<typeof MorphButton>>()
 const mock = isMockMode()
-const next = computed(() => (typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/profile'))
+const next = computed(() => safeRedirect(route.query.redirect, '/profile'))
 
 onMounted(async () => {
   site.load()
@@ -51,7 +56,8 @@ async function submit() {
   else if (mode.value === 'register' && !phone.value.trim()) error.value = '请填写手机号'
   else if (mode.value === 'register' && !PHONE_RE.test(phone.value.trim())) error.value = '请输入有效的 11 位中国大陆手机号'
   else if (mode.value === 'register' && registrationClosed.value) error.value = '站点暂未开放注册'
-  else if (password.value.length < 6 || password.value.length > 64) error.value = '密码需为 6–64 位'
+  else if (mode.value === 'login' && !password.value) error.value = '请输入密码'
+  else if (mode.value === 'register' && validatePassword(password.value)) error.value = validatePassword(password.value)
   else error.value = ''
   if (error.value) return false
   try {
@@ -70,9 +76,10 @@ async function submit() {
     return false
   }
 }
-function fillDemo() {
-  username.value = 'demo'
-  password.value = '123456'
+function fillDemo(account: { username: string; password: string }) {
+  if (!import.meta.env.DEV) return
+  username.value = account.username
+  password.value = account.password
 }
 </script>
 
@@ -125,13 +132,14 @@ function fillDemo() {
           </div>
           <div class="field">
             <label for="au-pass">密码</label>
-            <input id="au-pass" v-model="password" class="input" type="password" maxlength="64" :autocomplete="mode === 'login' ? 'current-password' : 'new-password'" placeholder="6–64 位" />
+            <input id="au-pass" v-model="password" class="input" type="password" maxlength="64" :autocomplete="mode === 'login' ? 'current-password' : 'new-password'" :placeholder="mode === 'login' ? '请输入密码' : PASSWORD_HINT" :aria-describedby="mode === 'register' ? 'au-pass-hint' : undefined" />
+            <p v-if="mode === 'register'" id="au-pass-hint" class="hint">{{ PASSWORD_HINT }}</p>
           </div>
           <p v-if="error" class="notice error" role="alert">{{ error }}</p>
           <MorphButton ref="btn" :label="mode === 'login' ? '登录' : '注册并登录'" :action="submit" block />
           <button type="submit" class="sr-only" tabindex="-1">提交</button>
           <RouterLink to="/" class="btn btn-ghost">先以游客身份体验</RouterLink>
-          <button v-if="mock && mode === 'login'" type="button" class="demo" @click="fillDemo">Mock 演示账号：demo / 123456（点击填入）</button>
+          <DemoFill v-if="DemoFill && mock && mode === 'login'" @fill="fillDemo" />
         </form>
       </div>
       <p class="auth-foot muted small">知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>

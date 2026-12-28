@@ -541,3 +541,13 @@ export interface XlrMeta {
   fateScopes: Record<XlrFateScope, string>; notes: string[]
 }
 export interface XlrStrokes { text: string; strokes: number[] }
+
+/** 注册请求体。captchaToken 为预留的人机校验字段，后端接入前可不传。 */
+export interface RegisterPayload {
+  username: string
+  password: string
+  nickname?: string
+  phone: string
+  deviceId: string
+  captchaToken?: string
+}

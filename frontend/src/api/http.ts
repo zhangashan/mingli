@@ -33,7 +33,8 @@ export const http = axios.create({
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
 })
 
-if (isMockMode()) {
+// Mock 仅在开发环境可用；生产构建中 import.meta.env.DEV 为 false，整个分支连同 ./mock 动态导入都会被移除
+if (import.meta.env.DEV && isMockMode()) {
   http.defaults.adapter = async (config) => {
     const { mockAdapter } = await import('./mock')
     return mockAdapter(config)
@@ -43,6 +44,36 @@ if (isMockMode()) {
 let onUnauthorized: () => void = () => {}
 export function setUnauthorizedHandler(handler: () => void): void {
   onUnauthorized = handler
+}
+
+let onAccountDisabled: () => void = () => {}
+/** 账号被封禁/停用时调用：清理登录态并跳转登录页。 */
+export function setAccountDisabledHandler(handler: () => void): void {
+  onAccountDisabled = handler
+}
+
+/**
+ * 判断是否为「账号已被禁用」错误：仅凭后端独立业务码 40303（或精确字符串码 ACCOUNT_DISABLED）判定。
+ * 不对 40301 做任何文案匹配——40301 也用于「无权访问该资源」「不能禁用或变更管理员账号状态」等普通无权限场景。
+ */
+export function isAccountDisabledError(code: unknown): boolean {
+  if (code === 40303) return true
+  return typeof code === 'string' && (code.trim() === '40303' || code.trim().toUpperCase() === 'ACCOUNT_DISABLED')
+}
+
+let disabling = false
+function handleAccountDisabled(): void {
+  session.accessToken = null
+  if (disabling) return
+  disabling = true
+  try {
+    onAccountDisabled()
+  } finally {
+    // 并发请求同时返回封禁时只处理一次，避免重复提示与重复跳转
+    setTimeout(() => {
+      disabling = false
+    }, 1500)
+  }
 }
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -81,8 +112,15 @@ const STATUS_TEXT: Record<number, string> = {
   429: '请求过于频繁，请稍后再试',
   500: '服务器内部错误',
   502: '无法连接后端服务',
-  503: '后端服务暂不可用',
+  503: '系统维护中，请稍后再试',
   504: '后端服务响应超时',
+}
+
+/** 429 / 503 使用友好兜底文案；后端返回了具体 message 时优先展示后端文案。 */
+function friendlyStatusMessage(status: number, message: unknown): string | null {
+  if (status !== 429 && status !== 503) return null
+  const text = typeof message === 'string' ? message.trim() : ''
+  return text || STATUS_TEXT[status]
 }
 
 function toApiError(error: unknown): ApiError {
@@ -91,7 +129,13 @@ function toApiError(error: unknown): ApiError {
     const status = error.response?.status ?? 0
     const body = error.response?.data as Partial<ApiEnvelope<{ errors?: FieldError[] } | null>> | undefined
     if (body && typeof body === 'object' && typeof body.code === 'number') {
-      return new ApiError(body.code, body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? [])
+      return new ApiError(body.code, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? [])
+    }
+    // 兼容字符串业务码：'40303' 归一为 40303，'ACCOUNT_DISABLED' 归一为封禁码 40303
+    if (body && typeof body === 'object' && typeof body.code === 'string') {
+      const raw = (body.code as string).trim()
+      const numeric = raw.toUpperCase() === 'ACCOUNT_DISABLED' ? 40303 : /^\d+$/.test(raw) ? Number(raw) : status
+      return new ApiError(numeric, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? [])
     }
     if (!status) {
       return new ApiError(-1, error.code === 'ECONNABORTED' ? '请求超时，请稍后再试' : '网络异常，无法连接后端服务')
@@ -110,7 +154,7 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     }
     if (body.code !== 0) {
       const data = body.data as { errors?: FieldError[] } | null
-      throw new ApiError(body.code, body.message || '请求失败', response.status, data?.errors ?? [])
+      throw new ApiError(body.code, friendlyStatusMessage(response.status, body.message) || body.message || '请求失败', response.status, data?.errors ?? [])
     }
     return body.data
   } catch (raw) {
@@ -120,11 +164,14 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
       if (!session.accessToken) await ensureGuestSession()
       return request<T>({ ...config, retried: true })
     }
-    if (err.code === 40101) {
+    const disabled = !config.anonymous && isAccountDisabledError(err.code)
+    if (disabled) {
+      handleAccountDisabled()
+    } else if (err.code === 40101) {
       session.accessToken = null
       onUnauthorized()
     }
-    if (!config.silent) {
+    if (!config.silent && !disabled) {
       const detail = err.errors.map((e) => e.reason).join('；')
       toast(detail ? `${err.message}：${detail}` : err.message, 'error')
     }

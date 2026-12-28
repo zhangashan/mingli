@@ -3,6 +3,7 @@ import type * as T from './types'
 
 export * from './types'
 export { ApiError, ensureGuestSession } from './http'
+export type { RegisterPayload } from './types'
 
 async function owned<R>(config: Parameters<typeof request>[0]): Promise<R> {
   await ensureGuestSession()
@@ -15,7 +16,7 @@ export const guestApi = {
 }
 
 export const authApi = {
-  register: (data: { username: string; password: string; nickname?: string; phone: string; deviceId: string }) =>
+  register: (data: T.RegisterPayload) =>
     request<T.AuthResult>({ method: 'POST', url: '/auth/register', data }),
   login: (data: { username: string; password: string }) =>
     request<T.AuthResult>({ method: 'POST', url: '/auth/login', data }),
