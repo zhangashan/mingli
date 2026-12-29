@@ -217,9 +217,9 @@ export const adminApi = {
   setStatus: (id: number, status: UserStatus) =>
     request<unknown>({ method: 'POST', url: '/admin/users/' + id + '/status', data: { status } }),
   getSiteConfig: async () => normalizeSiteConfig(await request<unknown>({ method: 'GET', url: '/admin/site-config' })),
-  saveSiteConfig: async (data: SitePublicConfig) => {
+  saveSiteConfig: async (data: Partial<SitePublicConfig>) => {
     const res = await request<unknown>({ method: 'PUT', url: '/admin/site-config', data })
-    return res && typeof res === 'object' ? normalizeSiteConfig(res) : { ...data }
+    return res && typeof res === 'object' ? normalizeSiteConfig(res) : normalizeSiteConfig(data)
   },
   shares: async (params: { page: number; size: number }) =>
     normalizePage(await request<unknown>({ method: 'GET', url: '/admin/shares', params }), normalizeShare, params.page),

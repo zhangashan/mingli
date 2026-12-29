@@ -198,3 +198,40 @@ proposal 补充：
 | 其他（`SELF_INVITE`、`SAME_DEVICE`、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`） | 沿用后端文案 | info |
 
 标签文字优先使用后端返回的 `statusText`。
+
+## 10. 网站公告（多条）（已上线，后端 7d24573 契约第 9 节）
+
+前缀 `/api/v1`，全部要求 ADMIN。分页从 0 开始，返回 `{ list, items, total, page, size }`，admin-web 读取 `list`。
+
+| 状态 | 方法 | 路径 | 请求 | 响应 |
+|---|---|---|---|---|
+| 已上线 | GET | `/admin/announcements` | query：`keyword?`（匹配标题和内容）、`type?`、`status?`、`page`、`size`；按置顶、更新时间倒序 | `{ list, items, total, page, size }` |
+| 已上线 | POST | `/admin/announcements` | `{ title, content, type?, pinned?, startAt?, endAt? }` | 新建的公告，状态为 DRAFT |
+| 已上线 | PUT | `/admin/announcements/{id}` | 同上；字段为 null 表示不修改，`startAt` / `endAt` 传空字符串表示清除；不改变状态 | 修改后的公告 |
+| 已上线 | POST | `/admin/announcements/{id}/publish` | — | DRAFT 或 OFFLINE → PUBLISHED；已发布时幂等 |
+| 已上线 | POST | `/admin/announcements/{id}/offline` | — | PUBLISHED → OFFLINE；已下线时幂等；DRAFT 返回 409 / 40906 |
+| 已上线 | DELETE | `/admin/announcements/{id}` | — | 只能删除 DRAFT；PUBLISHED 或 OFFLINE 返回 409 / 40905 |
+
+字段：
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 公告 ID |
+| `title` | 必填，最多 60 字 |
+| `content` | 纯文本，必填，最多 5000 字 |
+| `type` | `NORMAL` 普通 / `IMPORTANT` 重要 / `MAINTENANCE` 维护，默认 `NORMAL` |
+| `pinned` | 是否置顶，默认 false |
+| `status` | `DRAFT` 草稿 / `PUBLISHED` 已发布 / `OFFLINE` 已下线 |
+| `startAt`、`endAt` | 可空；同时填写时 `endAt` 必须晚于 `startAt`；响应为北京时间 ISO 格式（如 `2026-12-30T00:00:00+08:00`） |
+| `createdBy` | 创建的管理员 ID，迁移生成的旧公告为 null |
+| `createdAt`、`updatedAt`、`publishedAt` | 时间戳，北京时间 ISO 格式；未发布时 `publishedAt` 为 null |
+
+「字」按 Unicode 字符（code point）计数。内容中的换行统一为 `\n`；其他控制字符、零宽字符、BOM、双向控制符返回 400 / 40001。内容按纯文本保存和返回，后端不做 HTML 转义，前端必须按文本渲染，禁止 `v-html` / `innerHTML`。
+
+| HTTP | code | 说明 | admin-web 提示 |
+|---|---|---|---|
+| 400 | 40001 | 参数无效，包括内容含有不允许的控制字符或不可见字符、超出长度、时间顺序错误 | 非法字符时提示「内容含有非法字符（控制字符或不可见字符），请删除后重试」并附后端原因；其他情况显示后端原因 |
+| 409 | 40905 | 只能删除草稿状态的公告 | 「只能删除草稿状态的公告，已发布或已下线的公告请保留记录」 |
+| 409 | 40906 | 当前公告状态不允许该操作（草稿下线） | 「草稿尚未发布，不能下线」 |
+
+页面 `/announcements`：按钮按状态启用——发布仅 DRAFT / OFFLINE，下线仅 PUBLISHED，删除仅 DRAFT。`/content` 页去掉旧的单条公告开关和文案，改为跳转 `/announcements` 的提示；保存站点配置时不再提交 `announcementEnabled` / `announcementText`（后端对未传字段保持原值），维护模式和开放注册不变。旧字段在 `GET /site/public-config` 中继续返回，兼容一个版本。

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Refresh } from '@element-plus/icons-vue'
 import { adminApi, type AdminShare, type SitePublicConfig } from '@/api/admin'
 
+const router = useRouter()
 const SIZE = 20
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const fmtTime = (s: string | null | undefined) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
@@ -28,15 +30,10 @@ async function loadConfig() {
   }
 }
 async function saveConfig() {
-  if (cfg.announcementEnabled && !cfg.announcementText.trim()) {
-    ElMessage.error('开启全站公告时请填写公告文案')
-    return
-  }
   cfgSaving.value = true
   try {
     const saved = await adminApi.saveSiteConfig({
-      announcementEnabled: cfg.announcementEnabled,
-      announcementText: cfg.announcementText.trim(),
+      // 旧的单条公告已迁移到公告管理，这里不再提交 announcementEnabled / announcementText，后端对未传字段保持原值
       maintenanceMode: cfg.maintenanceMode,
       maintenanceMessage: cfg.maintenanceMessage.trim(),
       registrationEnabled: cfg.registrationEnabled,
@@ -110,12 +107,9 @@ onMounted(() => {
       <template #header><b>站点配置</b></template>
       <el-alert v-if="cfgError" :title="cfgError" type="error" show-icon :closable="false" class="mb" />
       <el-form label-width="120px" label-position="left" @submit.prevent="saveConfig">
-        <el-form-item label="全站公告">
-          <el-switch v-model="cfg.announcementEnabled" inline-prompt active-text="开" inactive-text="关" aria-label="全站公告开关" />
-          <span class="muted small ml">开启后在页面顶部展示可关闭的公告条</span>
-        </el-form-item>
-        <el-form-item label="公告文案">
-          <el-input v-model="cfg.announcementText" type="textarea" :rows="2" maxlength="500" show-word-limit placeholder="例如：本周六 02:00–04:00 系统升级，期间可能短暂无法访问。" />
+        <el-form-item label="网站公告">
+          <span class="muted">网站公告已升级为多条公告管理，请前往「公告管理」新增、发布或下线公告。</span>
+          <el-button type="primary" link class="ml" @click="router.push({ name: 'announcements' })">前往公告管理</el-button>
         </el-form-item>
         <el-form-item label="维护模式">
           <el-switch v-model="cfg.maintenanceMode" inline-prompt active-text="开" inactive-text="关" aria-label="维护模式开关" />
