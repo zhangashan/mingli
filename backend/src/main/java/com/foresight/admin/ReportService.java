@@ -39,7 +39,7 @@ public class ReportService {
     private static LocalDate parse(String s, String field) {
         if (s == null || s.isBlank()) return null;
         try { return LocalDate.parse(s.trim()); }
-        catch (DateTimeParseException e) { throw ApiException.invalid(field, field + " 须为 YYYY-MM-DD"); }
+        catch (java.time.DateTimeException e) { throw ApiException.invalid(field, field + " 须为 YYYY-MM-DD"); }
     }
 
     private static Double ratio(long a, long b) { return b == 0 ? null : Math.round(a * 10000.0 / b) / 10000.0; }

@@ -112,6 +112,11 @@ class QuotaInviteApiTest {
     Who toWho(Who g, Map<String, Object> m, JsonNode d) {
         return new Who(d.at("/user/id").asLong(), d.get("accessToken").asText(), g.device(), g.ip(), (String) m.get("phone"), (String) m.get("username"));
     }
+    /** 被邀请人完成首次测算，触发待发放邀请奖励结算。 */
+    void firstReading(Who w) throws Exception {
+        post("/readings", w, Map.of("birth", SOLAR, "topic", "OVERALL", "save", false));
+    }
+
     Who reg(String invite) throws Exception { return reg(guest(), invite); }
     Who reg(Who g, String invite) throws Exception {
         var m = regBody(g, invite);
@@ -261,8 +266,10 @@ class QuotaInviteApiTest {
         JsonNode d = post("/auth/register", g, m).data();
         assertTrue(d.get("inviteApplied").asBoolean());
         Who invitee = toWho(g, m, d);
+        assertEquals(99, left(inviter), "注册时只记为待发放");
+        firstReading(invitee);
         assertEquals(109, left(inviter));
-        assertEquals(99, left(invitee));
+        assertEquals(98, left(invitee), "首次测算扣 1 次");
         JsonNode mine = get("/quota/invites", inviter);
         assertEquals(1, mine.get("invitedCount").asInt());
         assertEquals(10, mine.get("rewardsEarned").asInt());
@@ -313,6 +320,7 @@ class QuotaInviteApiTest {
 
         // 被邀请设备解绑后再次注册
         Who first = reg(c);
+        firstReading(first);
         assertEquals(109, left(inviter));
         post("/admin/users/" + first.id() + "/unbind-device", a, null);
         Who again = new Who(0, null, first.device(), ip(), null, null);
@@ -407,6 +415,7 @@ class QuotaInviteApiTest {
         assertEquals(20, left(inviter));
         expect(call(HttpMethod.POST, "/xiaoliuren/divine", guest(), XLR, null), 403, 40305);
         Who invitee = reg(code(inviter));
+        firstReading(invitee);
         assertEquals(25, left(inviter));
 
         String adj = "/admin/users/" + inviter.id() + "/quota/adjust";

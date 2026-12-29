@@ -8,4 +8,8 @@ public interface BaziProfileRepository extends JpaRepository<BaziProfile, Long>,
     List<BaziProfile> findByGuestSessionId(Long guestSessionId);
     List<BaziProfile> findByUserIdAndIsDefaultTrue(Long userId);
     long deleteByGuestSessionIdIn(Collection<Long> guestSessionIds);
+
+    long countByUserId(Long userId);
+
+    long countByGuestSessionId(Long guestSessionId);
 }

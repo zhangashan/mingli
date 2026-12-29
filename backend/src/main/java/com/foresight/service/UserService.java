@@ -20,8 +20,10 @@ public class UserService {
     private final ChartService charts;
     private final MetaService meta;
     private final PasswordEncoder encoder;
+    private final com.foresight.security.SecurityRateLimiter limiter;
 
-    public UserService(UserRepository users, BaziProfileRepository profiles, ProfileService profileService, ChartService charts, MetaService meta, PasswordEncoder encoder) {
+    public UserService(UserRepository users, BaziProfileRepository profiles, ProfileService profileService, ChartService charts, MetaService meta, PasswordEncoder encoder, com.foresight.security.SecurityRateLimiter limiter) {
+        this.limiter = limiter;
         this.users = users; this.profiles = profiles; this.profileService = profileService; this.charts = charts; this.meta = meta; this.encoder = encoder;
     }
 
@@ -60,8 +62,12 @@ public class UserService {
     public void changePassword(Long id, Requests.ChangePassword req) {
         User u = load(id);
         PasswordPolicy.validate(req.newPassword(), "newPassword");
-        if (req.oldPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.oldPassword(), u.getPasswordHash()))
+        limiter.checkPasswordChangeLockout(u.getId());
+        if (req.oldPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.oldPassword(), u.getPasswordHash())) {
+            limiter.recordPasswordChangeFailure(u.getId());
             throw ApiException.invalid("oldPassword", "原密码错误");
+        }
+        limiter.clearPasswordChangeFailures(u.getId());
         u.setPasswordHash(encoder.encode(req.newPassword()));
         u.bumpTokenVersion();
         u.setUpdatedAt(Times.now());

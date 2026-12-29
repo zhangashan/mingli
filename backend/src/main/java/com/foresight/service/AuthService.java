@@ -82,7 +82,7 @@ public class AuthService {
         String invite = invites.onRegistered(u, inviter, clientIp);
         Responses.Auth a = issue(u, guestToken);
         return invite == null ? a : new Responses.Auth(a.accessToken(), a.expiresAt(), a.user(), a.claimed(),
-                com.foresight.quota.InviteService.REWARDED.equals(invite));
+                (com.foresight.quota.InviteService.REWARDED.equals(invite) || com.foresight.quota.InviteService.PENDING.equals(invite)));
     }
 
     /** 并发注册撞上唯一索引时，按冲突的索引给出对应的 409 提示。 */
@@ -93,8 +93,20 @@ public class AuthService {
             if (t.getCause() == t) break;
         }
         String msg = sb.toString().toLowerCase(java.util.Locale.ROOT);
-        if (msg.contains("uk_users_register_device_id") || msg.contains("register_device_id")) return new ApiException(ErrorCode.DEVICE_REGISTERED);
-        if (msg.contains("uk_users_phone") || msg.contains("phone")) return new ApiException(ErrorCode.PHONE_EXISTS);
+        // 只看 "for key '...'" 之后的索引名：INSERT 语句本身同时列出 phone 与 register_device_id 两列，按整条消息匹配会误判
+        int k = msg.lastIndexOf("for key");
+        String key = msg;
+        if (k >= 0) {
+            key = msg.substring(k);
+            int q1 = key.indexOf((char) 39);
+            int q2 = q1 >= 0 ? key.indexOf((char) 39, q1 + 1) : -1;
+            if (q2 > q1) key = key.substring(q1 + 1, q2);
+        }
+        if (key.contains("uk_users_username") || (k >= 0 && key.contains("username"))) return new ApiException(ErrorCode.USERNAME_EXISTS);
+        if (key.contains("uk_users_phone") || (k >= 0 && key.contains("phone"))) return new ApiException(ErrorCode.PHONE_EXISTS);
+        if (key.contains("uk_users_register_device_id") || (k >= 0 && key.contains("register_device_id"))) return new ApiException(ErrorCode.DEVICE_REGISTERED);
+        if (msg.contains("uk_users_phone")) return new ApiException(ErrorCode.PHONE_EXISTS);
+        if (msg.contains("uk_users_register_device_id")) return new ApiException(ErrorCode.DEVICE_REGISTERED);
         return new ApiException(ErrorCode.USERNAME_EXISTS);
     }
 
@@ -102,8 +114,15 @@ public class AuthService {
     public Responses.Auth login(Requests.Login req, String guestToken, String clientIp) {
         rateLimiter.checkLoginLockout(clientIp, req.username());
         User u = users.findByUsername(req.username()).orElse(null);
+        if (u == null) {
+            // 数据库排序规则可能把等价写法（全角、带重音、零宽字符）视为同一账号；按规范化用户名再查一次，确保按 userId 计数生效
+            String norm = SecurityRateLimiter.normalizeUsername(req.username());
+            if (!norm.isEmpty()) u = users.findByUsername(norm).orElse(null);
+        }
+        if (u != null) rateLimiter.checkLoginLockoutByUser(clientIp, u.getId(), req.username());
         if (u == null || req.password().getBytes(StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.password(), u.getPasswordHash())) {
             rateLimiter.recordLoginFailure(clientIp, req.username());
+            if (u != null) rateLimiter.recordLoginFailureByUser(clientIp, u.getId());
             SecurityAuditLogger.log("LOGIN_FAILED", clientIp, u == null ? null : u.getId(), req.username(), "/api/v1/auth/login", "bad_credentials");
             throw new ApiException(ErrorCode.BAD_CREDENTIALS);
         }
@@ -116,6 +135,7 @@ public class AuthService {
             throw new ApiException(ErrorCode.ACCOUNT_CANCELLED);
         }
         rateLimiter.clearLoginFailures(clientIp, req.username());
+        rateLimiter.clearLoginFailuresByUser(clientIp, u.getId());
         return issue(u, guestToken);
     }
 

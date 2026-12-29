@@ -187,8 +187,8 @@ public class ReadingService {
             }
             if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:\\d{2}$")) return OffsetDateTime.parse(s).withOffsetSameInstant(Times.BEIJING).toLocalDateTime();
             return LocalDateTime.parse(s);
-        } catch (DateTimeParseException e) {
-            throw ApiException.invalid(field, field + " 日期格式错误");
+        } catch (java.time.DateTimeException e) {
+            throw ApiException.invalid(field, field + " 日期格式错误或超出范围");
         }
     }
 

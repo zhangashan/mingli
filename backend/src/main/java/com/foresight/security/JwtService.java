@@ -56,7 +56,20 @@ public class JwtService {
         this.adminTtl = Duration.ofHours(clampedHours);
     }
 
-    static void validateSecret(String raw) {
+    /**
+     * 部署模板（.env.prod.example 等）里的占位串，例如尖括号包裹的说明文字，或含 placeholder / replace / example 等字样。
+     * 这类串长度可能超过 32 字节，必须单独拒绝。
+     */
+    static boolean isTemplatePlaceholder(String v) {
+        if (v.startsWith("<") || v.endsWith(">") || v.contains(String.valueOf((char)36) + "{")) return true;
+        String lower = v.toLowerCase(Locale.ROOT);
+        for (String w : new String[]{"placeholder", "replace", "example", "your-", "your_", "todo", "xxxx", "请替换", "占位", "填写"}) {
+            if (lower.contains(w)) return true;
+        }
+        return false;
+    }
+
+    public static void validateSecret(String raw) {
         // 配置绑定时若环境变量缺失，未解析的占位符 "${JWT_SECRET}" 可能被原样传入，同样视为未配置。
         if (raw == null || raw.isBlank() || raw.trim().startsWith("${")) {
             throw new IllegalStateException("JWT_SECRET 未配置或为空（JWT secret must be configured via JWT_SECRET environment variable）。" + SECRET_HINT);
@@ -66,6 +79,9 @@ public class JwtService {
                 || lower.contains("dev-only-secret")
                 || lower.contains("change-me")) {
             throw new IllegalStateException("JWT_SECRET 使用了已知的开发默认串或占位串，已被拒绝（JWT secret cannot use a known development/default placeholder）。" + SECRET_HINT);
+        }
+        if (isTemplatePlaceholder(raw.trim())) {
+            throw new IllegalStateException("JWT_SECRET 仍是部署模板中的占位符，已被拒绝（JWT secret is a template placeholder）。" + SECRET_HINT);
         }
         if (raw.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("JWT_SECRET 长度不足 32 字节（JWT secret must be at least 32 UTF-8 bytes）。" + SECRET_HINT);

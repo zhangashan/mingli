@@ -15,11 +15,14 @@ import java.util.Collection;
 public class ReadingEvents {
     private static final Logger log = LoggerFactory.getLogger(ReadingEvents.class);
     private final JdbcTemplate db;
+    private final com.foresight.quota.InviteService invites;
 
-    public ReadingEvents(JdbcTemplate db) { this.db = db; }
+    public ReadingEvents(JdbcTemplate db, com.foresight.quota.InviteService invites) { this.db = db; this.invites = invites; }
 
     public void record(Caller c, Collection<String> modules) {
         if (modules == null || modules.isEmpty()) return;
+        // 被邀请人首次成功测算后结算待发放的邀请奖励（幂等）
+        if (c != null && c.isUser()) invites.settleForInvitee(c.userId());
         try {
             String type;
             Long userId = null;

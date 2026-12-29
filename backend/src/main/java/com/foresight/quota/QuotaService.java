@@ -171,9 +171,24 @@ public class QuotaService {
         String reason = req.reason() == null ? "" : req.reason().trim();
         if (reason.isEmpty()) throw ApiException.invalid("reason", "请填写调整原因");
         if (reason.length() > 200) throw ApiException.invalid("reason", "调整原因不能超过200个字符");
+        if (adminId == userId) throw ApiException.invalid("userId", "不能调整自己账号的次数");
+        String requestId = req.requestId() == null ? null : req.requestId().trim();
+        if (requestId != null && (requestId.isEmpty() || !requestId.matches("[A-Za-z0-9_-]{8,64}")))
+            throw ApiException.invalid("requestId", "requestId 须为 8–64 位字母、数字、下划线或短横线");
         ensureAccount(userId);
         return tx.execute(s -> {
-            int after = credit(userId, req.delta(), "ADMIN_ADJUST", "admin:" + adminId, reason, adminId);
+            db.queryForObject("select remaining from user_quotas where user_id = ? for update", Integer.class, userId);
+            if (requestId != null) {
+                Integer dup = db.queryForObject("select count(*) from quota_ledger where reason = 'ADMIN_ADJUST' and operator_id = ? and ref = ?",
+                        Integer.class, adminId, "req:" + requestId);
+                if (dup != null && dup > 0) return balance(userId);
+            } else {
+                // 未提供 requestId 时，同一管理员对同一用户在 10 秒内提交完全相同的调整视为重复提交
+                Integer dup = db.queryForObject("select count(*) from quota_ledger where reason = 'ADMIN_ADJUST' and operator_id = ? and user_id = ? "
+                        + "and delta = ? and note = ? and created_at >= ?", Integer.class, adminId, userId, req.delta(), reason, Times.now().minusSeconds(10));
+                if (dup != null && dup > 0) return balance(userId);
+            }
+            int after = credit(userId, req.delta(), "ADMIN_ADJUST", requestId == null ? "admin:" + adminId : "req:" + requestId, reason, adminId);
             admin.audit(adminId, "ADJUST_QUOTA", "USER", String.valueOf(userId), ip,
                     "delta=" + req.delta() + ",after=" + after + ",reason=" + reason);
             return after;
@@ -201,6 +216,9 @@ public class QuotaService {
     private static String reasonText(String r) { return REASONS.getOrDefault(r, r); }
 
     /** 用户自己的流水；后台操作人及其内部备注不外露。 */
+    /** 用户侧流水不返回管理员调整与邀请奖励的 ref/note，避免暴露被邀请人的内部标识。 */
+    private static boolean hiddenRef(String reason) { return "ADMIN_ADJUST".equals(reason) || "INVITE_REWARD".equals(reason); }
+
     public PageResult<QuotaDtos.LedgerEntry> myLedger(long userId, Integer page, Integer size) {
         PageRequest pr = Paging.of(page, size, Sort.unsorted());
         if (pr.getOffset() > 1_000_000) throw ApiException.invalid("page", "page 过大");
@@ -210,8 +228,8 @@ public class QuotaService {
                 (rs, i) -> {
                     String reason = rs.getString("reason");
                     return new QuotaDtos.LedgerEntry(rs.getLong("id"), rs.getInt("delta"), rs.getInt("balance_after"), reason,
-                            reasonText(reason), "ADMIN_ADJUST".equals(reason) ? null : rs.getString("ref"),
-                            "ADMIN_ADJUST".equals(reason) ? null : rs.getString("note"), time(rs, "created_at"));
+                            reasonText(reason), hiddenRef(reason) ? null : rs.getString("ref"),
+                            hiddenRef(reason) ? null : rs.getString("note"), time(rs, "created_at"));
                 }, userId, pr.getPageSize(), pr.getOffset());
         return new PageResult<>(list, pr.getPageNumber() + 1, pr.getPageSize(), total);
     }
@@ -247,7 +265,7 @@ public class QuotaService {
     }
 
     /** IPv6 按 /64 归并，防止同一网段内轮换地址。 */
-    static String ipBucket(String ip) {
+    public static String ipBucket(String ip) {
         if (ip == null || ip.isBlank()) return "unknown";
         String s = ip.trim();
         if (s.indexOf(':') < 0 || !s.matches("^[0-9a-fA-F:.]{2,45}$")) return s;

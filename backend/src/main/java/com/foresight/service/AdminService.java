@@ -54,7 +54,7 @@ public class AdminService {
     static PageRequest pageOf(Integer page, Integer size, Sort sort) {
         int p = page == null ? 0 : page;
         int s = size == null ? 20 : size;
-        if (p < 0) throw ApiException.invalid("page", "page 须从0开始");
+        if (p < 0 || p > 100_000) throw ApiException.invalid("page", "page 须从0开始且不超过100000");
         if (s < 1) s = 1;
         if (s > 100) s = 100;
         return PageRequest.of(p, s, sort);

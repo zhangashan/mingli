@@ -142,7 +142,7 @@ public class GiftCodeService {
                 return OffsetDateTime.parse(t).withOffsetSameInstant(Times.BEIJING).toLocalDateTime().withNano(0);
             }
             return LocalDateTime.parse(s.replace(' ', 'T'), DateTimeFormatter.ISO_LOCAL_DATE_TIME).withNano(0);
-        } catch (DateTimeParseException e) {
+        } catch (java.time.DateTimeException e) {
             throw ApiException.invalid(field, field + " 时间格式错误");
         }
     }

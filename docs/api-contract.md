@@ -707,17 +707,30 @@ CREATE TABLE birthplaces (
 - **无效邀请码（含邀请人已被禁用）拒绝本次注册**（400 / 40006），用户修改或清空后可重新提交。这样可避免笔误导致邀请关系丢失。
 - 同手机号、同设备的重复注册沿用既有 409 拒绝。若注册本身成功但不满足奖励条件，账号照常创建，邀请关系记为未发放，不给奖励。原因：`SELF_INVITE`、`SAME_DEVICE`（与邀请人注册或登录使用过的设备相同）、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`。后台解绑设备不会清除设备历史。
 
+**邀请奖励改为延后发放（安全修复 M-01）**
+
+- 通过上述防刷校验的邀请，注册时记为 `PENDING`（待发放），此时不增加邀请人次数。注册响应 `inviteApplied` 对 `PENDING` 仍为 `true`，表示邀请关系已登记。
+- 被邀请人首次成功测算（八字、批量、三命、六爻、梅花、小六壬任一）后结算：
+  - 同一 IP（IPv6 按 /64 网段）当天使用同一邀请码注册的账号，按注册先后排序，第 4 个及之后记为 `IP_LIMIT`，不发放。
+  - 被邀请人已注销或被禁用记为 `INVITEE_INACTIVE`，不发放。
+  - 邀请人当天（北京时间）已发放次数达到 `quota_invite_daily_cap` 时记为 `DAILY_CAP`，仍属待发放；之后被邀请人再次成功测算时重新结算，可在之后的日期发放。
+  - 否则发放 `quota_invite_reward`，记为 `REWARDED`；邀请人余额达到上限时记为 `BALANCE_LIMIT`。
+- 结算使用条件更新（仅 `PENDING`/`DAILY_CAP` 可变为 `REWARDED`）并锁定邀请人账户行，重复或并发测算不会重复发放。
+- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
+- 用户侧 `GET /quota/invites` 仍只统计已发放的邀请。
+- 用户侧 `GET /quota/ledger` 中 `INVITE_REWARD` 记录的 `ref`、`note` 返回 `null`，不再暴露被邀请人标识。
+
 ### 6.4 后台接口
 
 均需 ADMIN。分页与其他后台接口一致，从 0 开始，返回 `{ items, total, page, size }`。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
-| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason }`，delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
+| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`，delta 必须是 JSON 整数（小数或字符串返回 400），不能调整自己的账号；`requestId` 为 8–64 位字母数字，同一管理员重复提交同一 `requestId` 不会重复入账；未提供时，10 秒内同一管理员对同一用户的相同调整视为重复提交。delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
 | GET | `/admin/users/{id}/invites?keyword=` | 该用户邀请的人，含注册时间与发放结果 |
 | GET | `/admin/invites?keyword=` | 全站邀请关系搜索 |
 
@@ -729,6 +742,7 @@ CREATE TABLE birthplaces (
 | `quota_guest_daily`（API `guestDailyQuota`） | 3 | 0–1000 | 游客每个设备每日次数，立即生效；0 表示游客不能测算 |
 | `quota_guest_ip_daily`（API `guestIpDailyQuota`） | 30 | 0–100000 | 游客每个出口 IP（IPv6 按 /64）每日次数，立即生效；0 表示游客不能测算 |
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
+| `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
 |---|---|---|---|
@@ -844,3 +858,13 @@ CREATE TABLE birthplaces (
 - `reading_events`：`module`、`subject_type`（USER / GUEST / ANON）、`user_id`、`subject_key`（SHA-256）、`created_at`。不保存出生信息。
 - `user_activity_days`：`(user_id, activity_date)`。
 - `site_configs` 新增 `module_enabled_<KEY>`（默认 true）；修改后另存 `module_updated_by_<KEY>`；二维码使用 `contact_qr_file`、`contact_qr_updated_at`。
+
+## 8. 安全修复（安全测试 ea90d2c）
+
+- 登录锁定：锁定键使用规范化用户名（NFKC、去掉零宽等格式字符与组合附加符号、去空白、转小写）加 IP；账号存在时再按 IP + userId 计数，任一计数达到上限即锁定。
+- 限流：按解码并规范化的路径匹配（百分号解码、去矩阵参数、合并斜杠、忽略大小写与结尾斜杠）。`/api/v1/**` 下除 `/api/v1/admin/**` 外的接口都计入限流，包括 `/profiles` 与携带续看凭证的测算写记录请求。限流 IP 对 IPv6 按 /64 归并。
+- `POST /profiles`：每个用户或游客最多保存 200 条档案（`app.profiles.max-per-owner`），超出返回 409 / 40904。
+- `PUT /users/me/password`：原密码连续错误 5 次后锁定 15 分钟，返回 429 / 42901。
+- 分页 `page` 超过 100000 返回 400 / 40001；超出范围的时间参数返回 400 / 40001。
+- 新增错误码 40904：命盘档案数量已达上限。
+- 新增迁移 `V9__invite_pending_rewards.sql`。

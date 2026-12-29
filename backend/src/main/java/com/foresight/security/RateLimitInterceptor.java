@@ -25,7 +25,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) throws Exception {
         if ("OPTIONS".equalsIgnoreCase(req.getMethod())) return true;
-        String path = req.getRequestURI();
+        String path = RequestPaths.normalized(req);
         SecurityRateLimiter.Group group = resolveGroup(path);
         if (group == null) return true;
         String ip = ClientIpResolver.resolve(req);
@@ -40,20 +40,17 @@ public class RateLimitInterceptor implements HandlerInterceptor {
         return false;
     }
 
-    private static SecurityRateLimiter.Group resolveGroup(String path) {
+    /**
+     * 按规范化路径（解码、合并斜杠、忽略大小写与结尾斜杠）分组。
+     * /api/v1/** 下未单独分组的接口一律按 API 组限流，避免新增接口漏配。
+     */
+    public static SecurityRateLimiter.Group resolveGroup(String path) {
         if (path == null) return null;
-        if (path.startsWith("/api/v1/auth/")) return SecurityRateLimiter.Group.AUTH;
-        if (path.startsWith("/api/v1/quota")) return SecurityRateLimiter.Group.API;
-        if (path.startsWith("/api/v1/guest/")) return SecurityRateLimiter.Group.GUEST;
-        if (path.startsWith("/api/v1/charts/")
-                || path.startsWith("/api/v1/bazi/")
-                || path.startsWith("/api/v1/readings")
-                || path.startsWith("/api/v1/share/")
-                || path.startsWith("/api/v1/xiaoliuren/")
-                || path.startsWith("/api/v1/meihua/")
-                || path.startsWith("/api/v1/liuyao/")) {
-            return SecurityRateLimiter.Group.API;
-        }
+        String p = RequestPaths.normalize(path);
+        if (p.startsWith("/api/v1/auth/")) return SecurityRateLimiter.Group.AUTH;
+        if (p.startsWith("/api/v1/guest/")) return SecurityRateLimiter.Group.GUEST;
+        if (p.startsWith("/api/v1/admin/") || p.equals("/api/v1/admin")) return null;
+        if (p.startsWith("/api/v1/")) return SecurityRateLimiter.Group.API;
         return null;
     }
 }
