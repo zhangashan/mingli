@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { DecadeTrend, Report } from '@/api'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { LEVEL_TEXT, POLARITY_TEXT, SCHOOL_TEXT, elClass } from '@/utils/bazi'
 import CitationCard from './CitationCard.vue'
@@ -33,6 +34,7 @@ const decadeMain = (r: Range) => yearsOf(r) || agesOf(r)
 /** 辅显：主显为年份时附带岁数区间 */
 const decadeSub = (r: Range) => (yearsOf(r) ? agesOf(r) : '')
 
+const extras = useSiteExtrasStore()
 const decade = computed(() => props.report.decadeInfo ?? null)
 const isSanmingSection = (key: string) => key === 'sanming_topics' || key === 'sanmingTopics'
 const visibleSections = computed(() => (props.report.tiaoHou ? props.report.sections.filter((s) => s.conclusions.length) : props.report.sections).filter((s) => !isSanmingSection(s.key)))
@@ -140,7 +142,7 @@ function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
       </div>
     </section>
 
-    <SanmingTopics :report="report" />
+    <SanmingTopics v-if="extras.isOn('SANMING')" :report="report" />
 
     <CloudDivider />
     <p class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠》（某知名大师评注）、《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>

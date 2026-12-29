@@ -32,5 +32,5 @@ function resetMock() {
 .mode { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); font-size: 12px; color: var(--muted); }
 .mode i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .mode.live i { background: var(--jade); }
-@media (max-width: 860px) { .mode { min-height: 44px; border-color: transparent; background: transparent; } }
+@media (max-width: 860px) { .mode { min-height: 44px; border-color: transparent; background: transparent; padding: 0 4px; gap: 4px; } }
 </style>

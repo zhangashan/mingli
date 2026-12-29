@@ -1,6 +1,7 @@
 import axios, { AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig } from 'axios'
 import { toast } from '@/composables/useToast'
 import { getOrCreateDeviceId } from '@/utils/device'
+import { MODULE_DISABLED_CODE, MODULE_DISABLED_TEXT, moduleOfApi, moduleOfMessage, moduleOfReadingBody, type ModuleKey } from '@/utils/modules'
 import { isMockMode } from '@/utils/storage'
 import { session } from './session'
 import type { ApiEnvelope, FieldError, GuestSession } from './types'
@@ -19,6 +20,8 @@ declare module 'axios' {
     onReadingPass?: (pass: string) => void
   }
 }
+
+export const PROFILE_LIMIT_CODE = 40904
 
 export class ApiError extends Error {
   constructor(
@@ -51,9 +54,10 @@ export function setUnauthorizedHandler(handler: () => void): void {
   onUnauthorized = handler
 }
 
-let onAccountDisabled: () => void = () => {}
+export const ACCOUNT_CANCELLED_CODE = 40307
+let onAccountDisabled: (cancelled?: boolean) => void = () => {}
 /** 账号被封禁/停用时调用：清理登录态并跳转登录页。 */
-export function setAccountDisabledHandler(handler: () => void): void {
+export function setAccountDisabledHandler(handler: (cancelled?: boolean) => void): void {
   onAccountDisabled = handler
 }
 
@@ -67,12 +71,12 @@ export function isAccountDisabledError(code: unknown): boolean {
 }
 
 let disabling = false
-function handleAccountDisabled(): void {
+function handleAccountDisabled(cancelled = false): void {
   session.accessToken = null
   if (disabling) return
   disabling = true
   try {
-    onAccountDisabled()
+    onAccountDisabled(cancelled)
   } finally {
     // 并发请求同时返回封禁时只处理一次，避免重复提示与重复跳转
     setTimeout(() => {
@@ -86,6 +90,18 @@ const QUOTA_ERRORS: Record<number, QuotaOwner> = { 40304: 'USER', 40305: 'GUEST'
 export function quotaExhaustedOwner(code: number): QuotaOwner | null {
   return QUOTA_ERRORS[code] ?? null
 }
+export interface ModuleDisabledEvent { module: ModuleKey | null; url: string; method: string; silent: boolean }
+let onModuleDisabled: ((e: ModuleDisabledEvent) => void) | null = null
+export function setModuleDisabledHandler(handler: (e: ModuleDisabledEvent) => void): void {
+  onModuleDisabled = handler
+}
+/** 40306 的 data 若带 module，优先采用后端给出的板块。 */
+const moduleHints = new WeakMap<ApiError, ModuleKey | null>()
+function withModuleHint(err: ApiError, data: unknown): ApiError {
+  if (err.code === MODULE_DISABLED_CODE) moduleHints.set(err, moduleOfApi('', data))
+  return err
+}
+
 interface QuotaHandlers {
   remaining: (left: number) => void
   exhausted: (owner: QuotaOwner) => void
@@ -151,13 +167,13 @@ function toApiError(error: unknown): ApiError {
     const status = error.response?.status ?? 0
     const body = error.response?.data as Partial<ApiEnvelope<{ errors?: FieldError[] } | null>> | undefined
     if (body && typeof body === 'object' && typeof body.code === 'number') {
-      return new ApiError(body.code, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? [])
+      return withModuleHint(new ApiError(body.code, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? []), body.data)
     }
     // 兼容字符串业务码：'40303' 归一为 40303，'ACCOUNT_DISABLED' 归一为封禁码 40303
     if (body && typeof body === 'object' && typeof body.code === 'string') {
       const raw = (body.code as string).trim()
-      const numeric = raw.toUpperCase() === 'ACCOUNT_DISABLED' ? 40303 : /^\d+$/.test(raw) ? Number(raw) : status
-      return new ApiError(numeric, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? [])
+      const numeric = raw.toUpperCase() === 'ACCOUNT_DISABLED' ? 40303 : raw.toUpperCase() === 'MODULE_DISABLED' ? MODULE_DISABLED_CODE : /^\d+$/.test(raw) ? Number(raw) : status
+      return withModuleHint(new ApiError(numeric, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? []), body.data)
     }
     if (!status) {
       return new ApiError(-1, error.code === 'ECONNABORTED' ? '请求超时，请稍后再试' : '网络异常，无法连接后端服务')
@@ -176,7 +192,7 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     }
     if (body.code !== 0) {
       const data = body.data as { errors?: FieldError[] } | null
-      throw new ApiError(body.code, friendlyStatusMessage(response.status, body.message) || body.message || '请求失败', response.status, data?.errors ?? [])
+      throw withModuleHint(new ApiError(body.code, friendlyStatusMessage(response.status, body.message) || body.message || '请求失败', response.status, data?.errors ?? []), data)
     }
     const left = response.headers?.['x-quota-remaining']
     if (left != null && Number.isFinite(Number(left))) quotaHandlers?.remaining(Number(left))
@@ -185,21 +201,35 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     return body.data
   } catch (raw) {
     const err = toApiError(raw)
+    if (err.code === MODULE_DISABLED_CODE) {
+      const url = config.url ?? ''
+      const module = moduleHints.get(err) ?? moduleOfMessage(err.message) ?? moduleOfApi(url, null) ?? moduleOfReadingBody(url, config.data)
+      err.message = MODULE_DISABLED_TEXT
+      err.errors = []
+      if (onModuleDisabled) onModuleDisabled({ module, url, method: (config.method ?? 'get').toUpperCase(), silent: !!config.silent })
+      else if (!config.silent) toast(MODULE_DISABLED_TEXT, 'error')
+      throw err
+    }
     if (err.code === 40103 && !config.retried && !config.anonymous) {
       session.guestToken = null
       if (!session.accessToken) await ensureGuestSession()
       return request<T>({ ...config, retried: true })
     }
-    const disabled = !config.anonymous && isAccountDisabledError(err.code)
+    const cancelled = err.code === ACCOUNT_CANCELLED_CODE
+    if (cancelled) err.message = '该账号已注销'
+    const disabled = !config.anonymous && (cancelled || isAccountDisabledError(err.code))
     if (disabled) {
-      handleAccountDisabled()
+      handleAccountDisabled(cancelled)
     } else if (err.code === 40101) {
       session.accessToken = null
       onUnauthorized()
     }
     const owner = quotaExhaustedOwner(err.code)
     if (owner) quotaHandlers?.exhausted(owner)
-    if (!config.silent && !disabled && !(owner && quotaHandlers)) {
+    // 档案超限由新建档案表单内联提示；上限可由后端配置，优先取后端文案中的数字
+    const profileLimit = err.code === PROFILE_LIMIT_CODE
+    if (profileLimit) err.message = '档案已达上限 ' + (/\d+/.exec(err.message)?.[0] ?? '200') + ' 条，请先删除不需要的档案'
+    if (!config.silent && !disabled && !profileLimit && !(owner && quotaHandlers)) {
       const detail = err.errors.map((e) => e.reason).join('；')
       toast(detail ? `${err.message}：${detail}` : err.message, 'error')
     }

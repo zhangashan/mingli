@@ -2,6 +2,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import { session } from '@/api/session'
 import { useAuthStore } from '@/stores/auth'
+import { useSiteConfigStore } from '@/stores/siteConfig'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
+import { MODULE_DISABLED_TEXT, modulesOfPath } from '@/utils/modules'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -19,9 +22,13 @@ const router = createRouter({
         { path: 'meihua', name: 'meihua', component: () => import('@/views/MeihuaView.vue'), meta: { title: '梅花易数' } },
         { path: 'liuyao', name: 'liuyao', component: () => import('@/views/LiuyaoView.vue'), meta: { title: '六爻' } },
         { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
+        { path: 'notices/:id?', name: 'notices', component: () => import('@/views/NoticesView.vue'), meta: { title: '公告中心' } },
         { path: 'invite', name: 'invite', component: () => import('@/views/InviteView.vue'), meta: { title: '我的邀请' } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
         { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },
+        { path: 'terms', name: 'terms', component: () => import('@/views/LegalView.vue'), meta: { title: '用户协议' } },
+        { path: 'privacy', name: 'privacy', component: () => import('@/views/LegalView.vue'), meta: { title: '隐私政策' } },
+        { path: 'disclaimer', name: 'disclaimer', component: () => import('@/views/LegalView.vue'), meta: { title: '免责声明' } },
         { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: '管理后台', requiresAuth: true } },
       ],
     },
@@ -33,7 +40,15 @@ const router = createRouter({
 })
 
 // 仅 /admin 需要登录：未登录跳转登录页并带上回跳地址；角色校验在页面内完成（展示无权限提示）
-router.beforeEach(async (to) => {
+router.beforeEach(async (to, from) => {
+  const extras = useSiteExtrasStore()
+  if (to.fullPath !== from.fullPath) extras.unblock()
+  const needed = modulesOfPath(to.path, String(to.query.topic ?? ''))
+  if (needed.length) {
+    // 板块守卫：等开关就绪（有超时，失败按全开），已关闭时保留原地址，由 AppLayout 显示空状态页
+    await useSiteConfigStore().load()
+    return true
+  }
   if (!to.meta.requiresAuth) return true
   if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
   const auth = useAuthStore()
@@ -43,6 +58,10 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((to) => {
+  if (!useSiteExtrasStore().canVisit(modulesOfPath(to.path, String(to.query.topic ?? '')))) {
+    document.title = `${MODULE_DISABLED_TEXT} · 知微札记`
+    return
+  }
   document.title = to.name === 'landing'
     ? '知微札记 · 传统历法与古籍研习笔记'
     : `${String(to.meta.title ?? '')} · 知微札记`

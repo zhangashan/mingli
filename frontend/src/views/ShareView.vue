@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import FooterLinks from '@/components/layout/FooterLinks.vue'
+import ResultDisclaimer from '@/components/legal/ResultDisclaimer.vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useRoute } from 'vue-router'
 import { readingApi, type SharedReport } from '@/api'
 import ChartBoard from '@/components/chart/ChartBoard.vue'
@@ -12,6 +15,7 @@ import Taiji from '@/components/ui/Taiji.vue'
 const route = useRoute()
 const data = ref<SharedReport | null>(null)
 const error = ref('')
+const extras = useSiteExtrasStore()
 onMounted(async () => {
   try {
     data.value = await readingApi.shared(String(route.params.shareCode))
@@ -27,10 +31,10 @@ onMounted(async () => {
       <RouterLink to="/" class="brand"><span class="mark"><Taiji :size="20" style="--taiji-bg: var(--cinnabar)" /></span><b class="serif">知微札记</b></RouterLink>
       <span class="muted-l">分享的排盘报告</span>
       <span class="spacer" />
-      <RouterLink to="/bazi" class="btn btn-primary desktop-only">我也去排盘</RouterLink>
+      <RouterLink v-if="extras.isOn('BAZI')" to="/bazi" class="btn btn-primary desktop-only">我也去排盘</RouterLink>
     </header>
     <main class="page">
-      <section v-if="error" class="card empty"><h2>分享不可用</h2><p>{{ error }}</p><RouterLink to="/bazi" class="btn btn-primary">我也去排盘</RouterLink></section>
+      <section v-if="error" class="card empty"><h2>分享不可用</h2><p>{{ error }}</p><RouterLink v-if="extras.isOn('BAZI')" to="/bazi" class="btn btn-primary">我也去排盘</RouterLink></section>
       <Loader v-else-if="!data" />
       <template v-else>
         <div class="page-head"><div><h1>{{ data.report.topicName }}</h1><p>{{ data.birthVisible ? '分享者公开了出生日期' : '本报告已脱敏，出生日期已隐藏' }}</p></div></div>
@@ -38,13 +42,14 @@ onMounted(async () => {
         <FeatureSummary v-if="data.report.topic === 'OVERALL'" :chart="data.chart" />
         <LuckTimeline v-if="data.report.topic === 'OVERALL' || data.report.yearInfo" :chart="data.chart" :trend="data.report.yearInfo?.trend" :active-year="data.report.yearInfo?.year" :hide-dates="!data.birthVisible" />
         <ReportBody :report="data.report" readonly />
-        <section class="cta">
+        <ResultDisclaimer />
+        <section v-if="extras.isOn('BAZI')" class="cta">
           <Taiji :size="40" style="--taiji-bg: var(--ink)" />
           <div class="spacer"><h2>想对照自己的干支历法排盘？</h2><p>支持公历、农历或四柱直输，对照典籍原文做研习笔记。</p></div>
           <div class="bottom-bar"><RouterLink to="/bazi" class="btn btn-primary grow">前往干支历法排盘</RouterLink></div>
         </section>
       </template>
-      <footer class="share-foot muted small">知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</footer>
+      <footer class="share-foot muted small">知微札记 · zhiweizj.site · 传统历法与古籍研习笔记<FooterLinks /></footer>
     </main>
   </div>
 </template>

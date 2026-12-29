@@ -2,6 +2,9 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, type ChildrenSchool, type ReadingDetail, type Topic, type YearInfo } from '@/api'
+import ResultDisclaimer from '@/components/legal/ResultDisclaimer.vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
+import { MODULE_DISABLED_TEXT, modulesOfPath } from '@/utils/modules'
 import ChartBoard from '@/components/chart/ChartBoard.vue'
 import FeatureSummary from '@/components/chart/FeatureSummary.vue'
 import LuckTimeline from '@/components/chart/LuckTimeline.vue'
@@ -26,6 +29,8 @@ const auth = useAuthStore()
 const meta = useMetaStore()
 const store = useReadingStore()
 const ui = useUiStore()
+const extras = useSiteExtrasStore()
+const topics = computed(() => extras.filterTopics(meta.topics))
 
 const detail = ref<ReadingDetail | null>(null)
 const loading = ref(true)
@@ -42,6 +47,8 @@ let seq = 0
 const report = computed(() => detail.value?.report)
 const topic = computed<Topic>(() => report.value?.topic ?? parseTopic(route.params.topic) ?? 'OVERALL')
 const topicMeta = computed(() => meta.topicOf(topic.value))
+/** 契约：历史记录仍可查看，但所属板块关闭后不能再生成新结果 */
+const frozen = computed(() => !!report.value && !extras.topicOn(report.value.topic))
 const year = computed(() => report.value?.targetYear ?? currentYear())
 const yearInput = ref(currentYear())
 
@@ -78,7 +85,7 @@ async function load() {
     if (id !== seq) return
     detail.value = d
     yearInput.value = d.report.targetYear ?? currentYear()
-    if (d.report.topic === 'OVERALL' && !overviewTrend.value.length) {
+    if (d.report.topic === 'OVERALL' && !overviewTrend.value.length && extras.isOn('BAZI')) {
       store.previewYear(currentYear()).then((r) => (overviewTrend.value = r?.yearInfo?.trend ?? [])).catch(() => undefined)
     }
   } catch (e) {
@@ -91,12 +98,13 @@ async function load() {
   }
 }
 watch(() => route.fullPath, () => {
-  if (route.name === 'report' || route.name === 'reading') load()
+  if ((route.name === 'report' || route.name === 'reading') && !extras.closedFor(route.fullPath, modulesOfPath(route.path))) load()
 }, { immediate: true })
 watch(() => store.context?.birth, () => (overviewTrend.value = []))
 watch(() => auth.isLoggedIn, (v) => v && store.refreshFavorites().catch(() => undefined), { immediate: true })
 
 function goTopic(t: Topic, query: Record<string, string> = {}) {
+  if (!extras.topicOn(t)) return toast(MODULE_DISABLED_TEXT)
   if (sanmingView.value && route.params.recordId) sanmingView.value = false
   router.push({ path: `/reading/${t.toLowerCase()}`, query })
 }
@@ -126,6 +134,7 @@ async function toggleSanming(value: boolean) {
 }
 /** 切换某一步十年大运：优先走 store.switchDecade，结果直接替换当前报告 */
 async function goDecade(index: number) {
+  if (frozen.value) return
   if (!Number.isInteger(index) || index < 1 || loading.value) return
   if (route.params.recordId) {
     const id = ++seq
@@ -143,6 +152,7 @@ async function goDecade(index: number) {
   goTopic('DECADE', { decade: String(index) })
 }
 function goYear(y: number) {
+  if (frozen.value) return toast(MODULE_DISABLED_TEXT)
   if (!Number.isInteger(y) || y < 1900 || y > 2100) return toast('年份需在 1900–2100 之间', 'error')
   if (topic.value === 'TIAO_HOU') {
     goTopic('TIAO_HOU', { year: String(y) })
@@ -184,7 +194,11 @@ function saveProfile() {
 function recalc() {
   moreOpen.value = false
   const pid = store.context?.profileId
-  router.push({ path: '/bazi', query: pid ? { profileId: String(pid) } : {} })
+  const query: Record<string, string> = pid ? { profileId: String(pid) } : {}
+  if (!extras.isOn('BAZI')) query.topic = frozen.value ? '' : topic.value
+  if (query.topic) return router.push({ path: '/bazi', query })
+  delete query.topic
+  router.push(extras.chartEntry(query) ?? '/')
 }
 </script>
 
@@ -199,7 +213,7 @@ function recalc() {
     <section v-else-if="error" class="card empty">
       <h2>无法打开报告</h2>
       <p>{{ error }}</p>
-      <div class="row"><button type="button" class="btn" @click="load">重试</button><RouterLink to="/bazi" class="btn btn-primary">返回排盘</RouterLink></div>
+      <div class="row"><button type="button" class="btn" @click="load">重试</button><RouterLink v-if="extras.chartEntry()" :to="extras.chartEntry()!" class="btn btn-primary">返回排盘</RouterLink></div>
     </section>
 
     <template v-else-if="detail && report">
@@ -212,26 +226,27 @@ function recalc() {
           <FavoriteButton class="grow" :active="detail.favorite" :count="store.favoriteCount" :disabled="!detail.recordId" @toggle="favorite" />
           <button type="button" class="btn btn-primary grow" :disabled="!detail.recordId" @click="share"><Icon name="share" :size="17" />分享</button>
           <button type="button" class="btn desktop-only" @click="saveProfile"><Icon name="save" :size="17" />存为档案</button>
-          <button type="button" class="btn desktop-only" @click="recalc"><Icon name="refresh" :size="17" />重新排盘</button>
+          <button v-if="extras.chartEntry()" type="button" class="btn desktop-only" @click="recalc"><Icon name="refresh" :size="17" />重新排盘</button>
           <button type="button" class="btn more-btn" aria-label="更多操作" @click="moreOpen = true"><Icon name="more" /></button>
         </div>
       </div>
 
-      <nav class="tabs" aria-label="专项切换">
-        <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: !sanmingView && t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="!sanmingView && t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
-        <button type="button" class="sanming" :class="{ on: sanmingView }" :aria-current="sanmingView ? 'page' : undefined" @click="sanmingView = true">《三命通会》<small> · 独立</small></button>
+      <nav v-if="topics.length || extras.isOn('SANMING')" class="tabs" aria-label="专项切换">
+        <button v-for="t in topics" :key="t.topic" type="button" :class="{ on: !sanmingView && t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="!sanmingView && t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
+        <button v-if="extras.isOn('SANMING')" type="button" class="sanming" :class="{ on: sanmingView }" :aria-current="sanmingView ? 'page' : undefined" @click="sanmingView = true">《三命通会》<small> · 独立</small></button>
       </nav>
 
-      <div v-if="sanmingView" class="content">
+      <div v-if="sanmingView && extras.isOn('SANMING')" class="content">
         <ChartBoard :chart="detail.chart" />
         <SanmingPanel in-reading :record-id="detail.recordId" :profile-id="store.context?.profileId ?? null" :birth="store.context?.birth ?? detail.birth ?? null" :options="store.context?.options ?? detail.options ?? null" :chart="detail.chart" />
       </div>
       <div v-else class="content" :class="{ busy: loading }" :aria-busy="loading">
-        <section v-if="topic !== 'TIAO_HOU'" class="card ctrl">
+        <p v-if="frozen" class="notice" role="status">{{ MODULE_DISABLED_TEXT }}，已保存的记录仍可查看，暂不能重新推算或切换。</p>
+        <section v-if="!frozen && topic !== 'TIAO_HOU' && extras.isOn('SANMING')" class="card ctrl">
           <div><div class="serif">附加《三命通会》专题增强</div><div class="muted small">在报告末尾附上《三命通会》与本专题相关的古法条文</div></div>
           <JellySwitch :model-value="includeSanming" label="附加《三命通会》专题增强" :disabled="loading" @update:model-value="toggleSanming" />
         </section>
-        <section v-if="topicMeta.requiresYear || topic === 'TIAO_HOU'" class="card ctrl">
+        <section v-if="!frozen && (topicMeta.requiresYear || topic === 'TIAO_HOU')" class="card ctrl">
           <span class="serif">{{ topic === 'TIAO_HOU' ? '调候流年（可选）' : '流年年份' }}</span>
           <div class="row">
             <button type="button" class="btn" aria-label="上一年" @click="goYear(year - 1)">−</button>
@@ -240,7 +255,7 @@ function recalc() {
             <button type="button" class="btn btn-ink" @click="goYear(yearInput)">查看</button>
           </div>
         </section>
-        <section v-if="topicMeta.supportsSchool" class="card ctrl">
+        <section v-if="!frozen && topicMeta.supportsSchool" class="card ctrl">
           <div><div class="serif">子女星流派</div><div class="muted small">{{ SCHOOL_FULL[report.childrenSchool] }}</div></div>
           <JellySwitch v-model="shishang" label="子女星流派：开启为食伤派，关闭为官煞派" on-text="食伤派" off-text="官煞派" />
         </section>
@@ -253,7 +268,7 @@ function recalc() {
         </template>
         <template v-else>
           <LuckTimeline v-if="report.yearInfo" :chart="detail.chart" :trend="report.yearInfo.trend" :active-year="report.yearInfo.year" @year="goYear" />
-          <ReportBody :report="report" :decade-busy="loading" @decade="goDecade" />
+          <ReportBody :report="report" :readonly="frozen" :decade-busy="loading" @decade="goDecade" />
           <details class="chart-fold">
             <summary>查看四柱命盘</summary>
             <ChartBoard :chart="detail.chart" />
@@ -261,11 +276,12 @@ function recalc() {
         </template>
       </div>
 
+      <ResultDisclaimer />
       <ShareDialog v-if="detail.recordId" :open="shareOpen" :record-id="detail.recordId" :share-token="detail.shareToken" @close="shareOpen = false" @change="detail.shareToken = $event" />
       <Modal :open="moreOpen" title="更多操作" variant="sheet" @close="moreOpen = false">
         <div class="stack">
           <button type="button" class="btn" @click="saveProfile"><Icon name="save" :size="18" />存为命盘档案</button>
-          <button type="button" class="btn" @click="recalc"><Icon name="refresh" :size="18" />重新排盘</button>
+          <button v-if="extras.chartEntry()" type="button" class="btn" @click="recalc"><Icon name="refresh" :size="18" />重新排盘</button>
           <RouterLink :to="{ path: '/profile', query: { tab: 'history' } }" class="btn"><Icon name="history" :size="18" />测算记录</RouterLink>
         </div>
       </Modal>

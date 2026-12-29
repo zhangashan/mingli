@@ -8,6 +8,7 @@ import Loader from '@/components/ui/Loader.vue'
 import Modal from '@/components/ui/Modal.vue'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useReadingStore } from '@/stores/reading'
 import { useUiStore } from '@/stores/ui'
 import { GENDER_TEXT, RELATION_TEXT, profilePillarsText } from '@/utils/bazi'
@@ -19,6 +20,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
 const reading = useReadingStore()
+const extras = useSiteExtrasStore()
 const CAL: Record<CalendarType, string> = { SOLAR: '公历', LUNAR: '农历', PILLARS: '八字直输' }
 
 const keyword = ref('')
@@ -139,7 +141,7 @@ function edit(p: Profile) {
         <p class="muted small">{{ p.birthText }}</p>
         <p v-if="p.remark" class="remark small">{{ p.remark }}</p>
         <div class="row ops">
-          <button type="button" class="btn btn-primary" :disabled="busy === p.id" @click="run(p)">{{ busy === p.id ? '推算中…' : '推算' }}</button>
+          <button v-if="extras.isOn('BAZI')" type="button" class="btn btn-primary" :disabled="busy === p.id" @click="run(p)">{{ busy === p.id ? '推算中…' : '推算' }}</button>
           <button type="button" class="btn" @click="edit(p)"><Icon name="edit" :size="16" />编辑</button>
           <span class="spacer" />
           <button type="button" class="icon-btn" :aria-label="p.name + ' 更多操作'" @click="more = p"><Icon name="more" /></button>

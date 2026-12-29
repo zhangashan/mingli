@@ -11,6 +11,14 @@ export function isStrongPassword(pwd: string): boolean {
   return pwd.length >= 8 && pwd.length <= 64 && passwordByteLength(pwd) <= PASSWORD_MAX_BYTES && /[A-Za-z]/.test(pwd) && /\d/.test(pwd)
 }
 
+/** 校验「已设置的密码」（注销等身份确认场景）：只检查非空与长度上限，不按新密码强度拦截，旧账号密码仍可使用。 */
+export function validateCurrentPassword(pwd: string): string {
+  if (!pwd) return '请输入密码'
+  if (pwd.length > 64) return '密码不能超过 64 位'
+  if (passwordByteLength(pwd) > PASSWORD_MAX_BYTES) return '密码长度不能超过 72 字节'
+  return ''
+}
+
 /** 返回错误提示；通过校验时返回空字符串。 */
 export function validatePassword(pwd: string, label = '密码'): string {
   if (pwd.length > 64) return `${label}不能超过 64 位`

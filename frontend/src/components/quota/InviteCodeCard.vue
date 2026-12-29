@@ -12,7 +12,7 @@ const link = computed(() => invites.inviteUrl || window.location.origin + invite
   <section class="card stack">
     <h2 class="card-title">专属邀请码</h2>
     <div v-if="invites.rewardPerInvite > 0" class="notice">
-      <span>邀请好友通过下方链接或填写您的邀请码注册，每成功邀请 1 人，您将获得 <b>{{ invites.rewardPerInvite }}</b> 次免费测算。</span>
+      <span>邀请好友通过下方链接或填写您的邀请码注册，好友完成首次测算后，每人可为您带来 <b>{{ invites.rewardPerInvite }}</b> 次免费测算。</span>
     </div>
     <div class="row">
       <strong class="invite-code serif">{{ invites.inviteCode }}</strong>
@@ -29,7 +29,7 @@ const link = computed(() => invites.inviteUrl || window.location.origin + invite
       <div><dt class="muted small">已成功邀请</dt><dd class="serif">{{ invites.invitedCount }} 人</dd></div>
       <div><dt class="muted small">累计获得奖励</dt><dd class="serif">{{ invites.rewardsEarned }} 次</dd></div>
     </dl>
-    <p class="muted small">同一设备或同一手机号重复注册、邀请自己注册，不发放奖励。</p>
+    <p class="muted small">同一设备或同一手机号重复注册、邀请自己注册，不发放奖励。每日可获得的邀请奖励次数有上限。</p>
   </section>
 </template>
 

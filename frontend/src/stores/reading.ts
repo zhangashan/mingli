@@ -4,7 +4,9 @@ import { ApiError, profileApi, readingApi, type BirthInput, type Chart, type Cha
 import { useQuotaStore } from './quota'
 import { session } from '@/api/session'
 import { currentYear, normalizeBirth, normalizeOptions } from '@/utils/bazi'
-import { isMockMode, readStore, scopedKey, writeStore } from '@/utils/storage'
+import { isMockMode, readStore, removeStore, scopedKey, writeStore } from '@/utils/storage'
+import { MODULE_DISABLED_CODE } from '@/utils/modules'
+import { useSiteExtrasStore } from './siteExtras'
 
 export interface ReadingContext {
   profileId: number | null
@@ -57,6 +59,9 @@ export const useReadingStore = defineStore('reading', () => {
   const context = ref<ReadingContext | null>(readStore<ReadingContext | null>(CTX, null))
   const current = ref<ReadingDetail | null>(null)
   const favoriteCount = ref(0)
+  const extras = useSiteExtrasStore()
+  /** 三命板块关闭时不请求专题增强，但不改写用户自己的偏好 */
+  const withSanming = (ctx: { includeSanming?: boolean } | null) => (ctx?.includeSanming ?? true) && extras.isOn('SANMING')
 
   function persist() {
     writeStore(CTX, context.value)
@@ -97,11 +102,18 @@ export const useReadingStore = defineStore('reading', () => {
     const passOpts = { readingPass: hasFreshPass(ctx) ? ctx.pass : null, onReadingPass: keepPass(ctx), silent }
     const options = { ...ctx.options, childrenSchool: school }
     const payload: { profileId: number | null; birth: BirthInput; options: ChartOptions; topic: Topic; targetYear: number | null; decadeIndex?: number; save: boolean; includeSanming: boolean } =
-      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save, includeSanming: ctx.includeSanming ?? true }
+      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save, includeSanming: withSanming(ctx) }
     if (topic === 'DECADE' && decadeIndex != null) payload.decadeIndex = decadeIndex
     let result: ReadingResult
     try {
-      result = await readingApi.create(payload, passOpts)
+      try {
+        result = await readingApi.create(payload, passOpts)
+      } catch (e) {
+        // 三命附加增强刚被关闭：页面不受影响，去掉增强重试
+        if (!(e instanceof ApiError && e.code === MODULE_DISABLED_CODE && payload.includeSanming && !extras.isOn('SANMING') && extras.topicOn(topic))) throw e
+        payload.includeSanming = false
+        result = await readingApi.create(payload, passOpts)
+      }
     } catch (e) {
       if (!(ctx.profileId && e instanceof ApiError && e.code === 40401)) throw e
       ctx.profileId = null
@@ -109,9 +121,9 @@ export const useReadingStore = defineStore('reading', () => {
     }
     if (result.recordId !== null) {
       const di = topic === 'DECADE' ? decadeIndex ?? result.report.decadeInfo?.index ?? null : null
-      ctx.records[keyOf(topic, year, school, di, ctx.includeSanming ?? true)] = result.recordId
+      ctx.records[keyOf(topic, year, school, di, withSanming(ctx))] = result.recordId
       // 未指定步序时后端默认当前大运，同时记下默认入口，便于再次进入
-      if (topic === 'DECADE' && decadeIndex == null) ctx.records[keyOf(topic, year, school, null, ctx.includeSanming ?? true)] = result.recordId
+      if (topic === 'DECADE' && decadeIndex == null) ctx.records[keyOf(topic, year, school, null, withSanming(ctx))] = result.recordId
       ctx.lastRecordId = result.recordId
     }
     return toDetail(result)
@@ -149,7 +161,7 @@ export const useReadingStore = defineStore('reading', () => {
           ...(detailOptions ?? saved?.options ?? { trueSolarTime: detail.chart.calendar.trueSolarTimeApplied, birthplace: detail.chart.calendar.birthplace }),
           childrenSchool,
         }),
-        records: { [keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, (ctx?.includeSanming ?? true))]: recordId },
+        records: { [keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, withSanming(ctx))]: recordId },
         lastRecordId: recordId,
       }
       context.value = ctx
@@ -160,7 +172,7 @@ export const useReadingStore = defineStore('reading', () => {
         ctx.profileId = detail.profileId ?? null
         ctx.profileName = ctx.profileId != null && saved?.profileId === ctx.profileId ? saved.profileName : null
       }
-      ctx.records[keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, ctx.includeSanming ?? true)] ??= recordId
+      ctx.records[keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, withSanming(ctx))] ??= recordId
     }
     ctx.lastRecordId = recordId
     if (pass) keepPass(ctx)(pass)
@@ -184,12 +196,13 @@ export const useReadingStore = defineStore('reading', () => {
     const year = opts.year ?? (topic === 'TIAO_HOU' ? null : currentYear())
     const school = opts.school ?? ctx.options.childrenSchool
     const decadeIndex = topic === 'DECADE' ? opts.decadeIndex ?? null : null
-    const key = keyOf(topic, year, school, decadeIndex, ctx.includeSanming ?? true)
+    const key = keyOf(topic, year, school, decadeIndex, withSanming(ctx))
     const existing = ctx.records[key]
     if (existing) {
       try {
         return await open(existing)
-      } catch {
+      } catch (e) {
+        if (e instanceof ApiError && e.code === MODULE_DISABLED_CODE) throw e
         delete ctx.records[key]
       }
     }
@@ -241,5 +254,12 @@ export const useReadingStore = defineStore('reading', () => {
     writeStore(CTX, null)
   }
 
-  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass }
+  /** 注销账号后清除本机缓存的出生信息 */
+  function purge() {
+    reset()
+    removeStore(CTX)
+    removeStore(INDEX)
+  }
+
+  return { purge, context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass }
 })

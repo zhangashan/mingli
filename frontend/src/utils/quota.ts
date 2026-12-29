@@ -31,3 +31,13 @@ export async function copyText(text: string, label: string) {
   area.remove()
   toast(ok ? label + '已复制' : '复制失败，请手动选择复制', ok ? 'success' : 'error')
 }
+
+export interface InviteState { kind: 'rewarded' | 'pending' | 'capped'; label: string; hint: string }
+
+const INVITE_STATES = new Map<string, InviteState>([
+  ['REWARDED', { kind: 'rewarded', label: '已发放', hint: '' }],
+  ['PENDING', { kind: 'pending', label: '待发放', hint: '好友完成首次测算后发放奖励' }],
+  ['DAILY_CAP', { kind: 'capped', label: '待发放（当日奖励已达上限）', hint: '顺延结算，次日或之后好友再次测算时发放' }],
+])
+/** 用户侧只展示契约约定的三种状态 */
+export const inviteState = (status: string): InviteState | undefined => INVITE_STATES.get(status)
