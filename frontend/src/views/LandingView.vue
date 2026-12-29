@@ -857,6 +857,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 .landing-foot { margin-top: 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-bottom: 8px; }
 .foot-brand { margin: 0; font-size: 15px; letter-spacing: 0.18em; color: var(--ink-2); }
 .foot-copy { margin: 0; letter-spacing: 0.04em; }
+.landing-foot .foot-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .landing-foot .notice { margin: 8px 0 0; max-width: 52em; }
 
 /* Responsive */

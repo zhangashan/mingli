@@ -22,7 +22,8 @@ public class MeihuaController {
     private final ReadingGate gate;
     private ModuleSwitchService modules;
     private ReadingEvents events;
-    public MeihuaController(MeihuaEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
+    private final com.foresight.retention.HistoryService history;
+    public MeihuaController(MeihuaEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
     @org.springframework.beans.factory.annotation.Autowired
     void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
 
@@ -33,6 +34,7 @@ public class MeihuaController {
         modules.require(ModuleSwitchService.Module.MEIHUA);
         var out = gate.divine(caller, hr, hs, "meihua", () -> engine.divine(req));
         events.record(caller, java.util.List.of("MEIHUA"));
+        history.recordMeihua(caller, req, out);
         return ApiResponse.ok(out);
     }
 }

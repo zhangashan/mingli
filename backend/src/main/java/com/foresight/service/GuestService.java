@@ -27,11 +27,12 @@ public class GuestService {
     private final GuestSessionRepository guests;
     private final BaziProfileRepository profiles;
     private final FortuneRecordRepository records;
+    private final org.springframework.jdbc.core.JdbcTemplate db;
     private final Duration ttl;
     private final java.util.Map<Long, Responses.Claim> claimed = new java.util.concurrent.ConcurrentHashMap<>();
 
-    public GuestService(GuestSessionRepository guests, BaziProfileRepository profiles, FortuneRecordRepository records, ForesightProperties props) {
-        this.guests = guests; this.profiles = profiles; this.records = records; this.ttl = props.guest().ttl();
+    public GuestService(GuestSessionRepository guests, BaziProfileRepository profiles, FortuneRecordRepository records, org.springframework.jdbc.core.JdbcTemplate db, ForesightProperties props) {
+        this.guests = guests; this.profiles = profiles; this.records = records; this.db = db; this.ttl = props.guest().ttl();
     }
 
     @Transactional
@@ -94,17 +95,26 @@ public class GuestService {
         if (ids.isEmpty()) return new CleanupResult(0, 0, 0);
         long deletedRecords = records.deleteByGuestSessionIdIn(ids);
         long deletedProfiles = profiles.deleteByGuestSessionIdIn(ids);
+        db.update("delete from user_notes where guest_session_id in (" + marks(ids) + ")", ids.toArray());
+        db.update("delete from user_favorites where guest_session_id in (" + marks(ids) + ")", ids.toArray());
+        db.update("delete from reading_history where guest_session_id in (" + marks(ids) + ")", ids.toArray());
         guests.deleteAllByIdInBatch(ids);
         log.info("Cleaned up expired unclaimed guest sessions: sessions={}, profiles={}, records={}",
                 ids.size(), deletedProfiles, deletedRecords);
         return new CleanupResult(ids.size(), deletedProfiles, deletedRecords);
     }
 
+    private static String marks(List<Long> ids) { return String.join(",", java.util.Collections.nCopies(ids.size(), "?")); }
+
     private Responses.Claim transfer(GuestSession g, Long userId, LocalDateTime now) {
         List<BaziProfile> ps = profiles.findByGuestSessionId(g.getId());
         for (BaziProfile p : ps) { p.setGuestSessionId(null); p.setUserId(userId); p.setUpdatedAt(now); }
         List<FortuneRecord> rs = records.findByGuestSessionId(g.getId());
         for (FortuneRecord r : rs) { r.setGuestSessionId(null); r.setUserId(userId); }
+        // 留存数据随游客归档转移到登录用户
+        for (String t : new String[]{"reading_history", "user_favorites", "user_notes"}) {
+            db.update("update " + t + " set user_id = ?, guest_session_id = null where guest_session_id = ?", userId, g.getId());
+        }
         g.setClaimedByUserId(userId);
         g.setClaimedAt(now);
         Responses.Claim result = new Responses.Claim(ps.size(), rs.size());

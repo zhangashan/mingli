@@ -21,6 +21,8 @@ public enum ErrorCode {
     QUOTA_SELF_ADJUST(403, 40309, "不能调整自己账号的次数"),
     GIFT_CODE_INVALID(400, 40007, "礼品码无效或不可用"),
     NOT_FOUND(404, 40401, "资源不存在"),
+    ALREADY_CHECKED_IN(409, 40907, "今天已经签到过了"),
+    CHECKIN_DISABLED(403, 40308, "签到功能暂未开放"),
     USERNAME_EXISTS(409, 40901, "用户名已存在"),
     PHONE_EXISTS(409, 40902, "该手机号已注册，请直接登录或更换手机号"),
     DEVICE_REGISTERED(409, 40903, "当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录"),
@@ -29,6 +31,7 @@ public enum ErrorCode {
     ANNOUNCEMENT_STATE(409, 40906, "当前公告状态不允许该操作"),
     UNSUPPORTED_TOPIC(422, 42201, "该专项暂不支持"),
     TOO_MANY_REQUESTS(429, 42901, "请求过于频繁"),
+    FEEDBACK_LIMIT(429, 42902, "今天已提交 5 条留言，请明天再试"),
     INTERNAL(500, 50001, "服务器内部错误"),
     RULE_LOAD(500, 50002, "规则库加载或校验失败"),
     MAINTENANCE_MODE(503, 50301, "系统正在维护中，请稍后再试。");

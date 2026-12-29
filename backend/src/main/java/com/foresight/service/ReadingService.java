@@ -34,9 +34,9 @@ public class ReadingService {
     private final ChartService charts;
     private final RuleEngine rules;
     private final JsonCodec json;
-    private final org.springframework.jdbc.core.JdbcTemplate db;
     private final com.foresight.quota.ReadingPass passes;
     private final SanmingEngine sanmingEngine;
+    private final org.springframework.jdbc.core.JdbcTemplate db;
 
     public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
                           ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine,
@@ -260,7 +260,11 @@ public class ReadingService {
     }
 
     @Transactional
-    public void delete(Caller c, Long id) { repo.delete(owned(c, id)); }
+    public void delete(Caller c, Long id) {
+        FortuneRecord r = owned(c, id);
+        db.update("update reading_history set record_id = null where record_id = ?", r.getId());
+        repo.delete(r);
+    }
 
     @Transactional
     public Responses.Favorite favorite(Caller c, Long id, boolean fav) {

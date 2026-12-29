@@ -5,6 +5,7 @@ import { useSiteExtrasStore } from '@/stores/siteExtras'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { LEVEL_TEXT, POLARITY_TEXT, SCHOOL_TEXT, elClass } from '@/utils/bazi'
 import CitationCard from './CitationCard.vue'
+import SaveFavoriteButton from '@/components/retention/SaveFavoriteButton.vue'
 import TiaoHouBoard from './TiaoHouBoard.vue'
 import SanmingTopics from './SanmingTopics.vue'
 
@@ -129,6 +130,7 @@ function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
           <span v-if="c.school !== 'ANY'" class="seal gold">{{ SCHOOL_TEXT[c.school] }}</span>
           <span class="spacer" />
           <span v-for="t in c.tags" :key="t" class="tag">{{ t }}</span>
+          <SaveFavoriteButton v-if="!readonly" kind="CONCLUSION" :title="c.title" :content="mainText(c)" :module="report.topic === 'TIAO_HOU' ? 'QIONGTONG' : 'BAZI'" :ref-key="c.ruleId" />
         </div>
         <p class="text">{{ mainText(c) }}</p>
         <div v-if="vernacularOf(c)" class="plain">

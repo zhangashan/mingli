@@ -22,7 +22,8 @@ public class LiuyaoController {
     private final ReadingGate gate;
     private ModuleSwitchService modules;
     private ReadingEvents events;
-    public LiuyaoController(LiuyaoEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
+    private final com.foresight.retention.HistoryService history;
+    public LiuyaoController(LiuyaoEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
     @org.springframework.beans.factory.annotation.Autowired
     void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
 
@@ -33,6 +34,7 @@ public class LiuyaoController {
         modules.require(ModuleSwitchService.Module.LIUYAO);
         var out = gate.divine(caller, hr, hs, "liuyao", () -> engine.divine(req));
         events.record(caller, java.util.List.of("LIUYAO"));
+        history.recordLiuyao(caller, req, out);
         return ApiResponse.ok(out);
     }
 }

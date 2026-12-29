@@ -43,7 +43,8 @@ public class QuotaService {
             "READING", "测算消耗",
             "INVITE_REWARD", "邀请奖励",
             "ADMIN_ADJUST", "后台调整",
-            "GIFT_CODE", "礼品码兑换");
+            "GIFT_CODE", "礼品码兑换",
+            "CHECKIN", "每日签到");
 
     public record Subject(String type, String hash) {}
 
@@ -153,6 +154,16 @@ public class QuotaService {
     /** 礼品码兑换入账，须在兑换事务内调用；超过余额上限时抛出异常使整个兑换回滚。 */
     public int grantGift(long userId, int amount, String ref) {
         return credit(userId, amount, "GIFT_CODE", ref, null, null);
+    }
+
+    /** 签到奖励入账（调用方事务内）；奖励为 0 或已达上限时不写流水，返回当前余额。 */
+    public int grantCheckin(long userId, int amount, String ref) {
+        if (amount > 0) {
+            int n = db.update("update user_quotas set remaining = remaining + ?, updated_at = ? where user_id = ? and remaining + ? <= ?",
+                    amount, Times.now(), userId, amount, MAX_BALANCE);
+            if (n > 0) ledger(userId, amount, lockedBalance(userId), "CHECKIN", ref, null, null);
+        }
+        return balance(userId);
     }
 
     /** 奖励入账；账户已达上限时不入账并返回 false，不阻断注册。 */

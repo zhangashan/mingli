@@ -10,6 +10,7 @@ const extras = useSiteExtrasStore()
 <template>
   <nav class="foot-links" aria-label="协议与联系方式">
     <RouterLink v-for="l in LEGAL_LINKS" :key="l.key" :to="l.to" :target="newTab ? '_blank' : undefined" :rel="newTab ? 'noopener' : undefined">{{ l.title }}</RouterLink>
+    <RouterLink to="/feedback" :target="newTab ? '_blank' : undefined" :rel="newTab ? 'noopener' : undefined" data-testid="footer-feedback-entry">留言反馈</RouterLink>
     <ContactButton v-if="extras.contactQrUrl" plain />
   </nav>
 </template>

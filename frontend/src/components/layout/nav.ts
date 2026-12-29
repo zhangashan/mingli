@@ -21,6 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'history', label: '历史与收藏', icon: 'history', to: '/history' },
   { id: 'profiles', label: '命盘档案', icon: 'user', to: { path: '/profile', query: { tab: 'profiles' } } },
   { id: 'invite', label: '我的邀请', icon: 'share', to: '/invite' },
+  { id: 'almanac', label: '干支历与节气', icon: 'info', to: '/almanac' },
   { id: 'about', label: '典籍依据', icon: 'info', to: '/about' },
 ]
 
@@ -41,6 +42,7 @@ export function activeNav(path: string, query: LocationQuery): string {
     return 'profiles'
   }
   if (path === '/about') return 'about'
+  if (path === '/almanac') return 'almanac'
   if (path === '/invite') return 'invite'
   return ''
 }

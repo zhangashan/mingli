@@ -957,3 +957,111 @@ CREATE TABLE birthplaces (
 - N-07：`UPLOAD_DIR` 改到 `app.upload.dir` 下，环境变量 `UPLOAD_DIR` 现在生效。
 - 不处理：N-04（产品决策）、M-04 剩余项（需升级 Spring Boot 4）。
 - ask-g6ofh7：管理员调整自己账号次数返回专用错误码 403 / 40309（`QUOTA_SELF_ADJUST`）；调次 `requestId` 统一为 8–64 位字母、数字、下划线或连字符。
+
+
+---
+
+## 7. 留存功能（测算历史、收藏、个人笔记、每日签到、干支历与节气）
+
+迁移：`V40__retention.sql`、`V41__retention_hepan.sql`（留存功能使用 V40–V49 区间）。
+
+身份只取自 JWT 或 `X-Guest-Token`，接口不接受用户 ID。除签到与后台配置外，登录用户与游客均可使用，且只能读写自己的数据：访问他人数据返回 403 / 40301，数据不存在返回 404 / 40401，未携带任何身份返回 401 / 40101。游客登录或注册后，其测算历史、收藏与笔记随游客归档转移到该用户。
+
+### 7.1 测算历史
+
+- 自动记录：`POST /readings`、`POST /readings/batch`（每个专项一条）、`POST /readings/sanming`、`POST /meihua/divine`、`POST /liuyao/divine`、`POST /xiaoliuren/divine` 成功后各记一条，保存输入摘要、结果摘要与结果快照；八字与穷通另保存 `recordId` 作为结果引用（原记录删除后 `recordId` 置为 null，历史仍可凭快照打开）。匿名调用不记录。记录失败不影响测算结果与扣次。
+- 每人最多保留最近 500 条，超出时淘汰最旧的记录，并删除挂在其上的笔记。
+- `module`：`BAZI` 八字 / `SANMING` 三命通会 / `QIONGTONG` 穷通调候 / `MEIHUA` 梅花易数 / `LIUYAO` 六爻 / `XIAOLIUREN` 小六壬 / `HEPAN` 合盘。
+- **`HEPAN` 待接通**：枚举、存储字段 `partyASummary` / `partyBSummary`（甲乙两方输入摘要）与前端展示已预留；合盘接口 `POST /readings/hepan` 在 feature/hepan 分支，自动记录需在合并后接入。合盘的 `X-Reading-Pass` 绑定甲乙两张盘，重新打开合盘历史时补发该双盘凭证也待合并后接通；当前打开 HEPAN 历史只返回快照，不返回凭证。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/history?module=&page=&size=` | 分页 `{ list, page, size, total }`，按时间倒序。列表项 `{ id, module, moduleName, topic, title, inputSummary, resultSummary, recordId, hasNote, partyASummary, partyBSummary, createdAt }` |
+| GET | `/history/{id}` | 重新打开：返回保存时的快照 `{ ...列表项, recordAvailable, input, result, readingPass, createdAt }`，不重新计算、不扣次数。八字、穷通、三命会按现有机制补发 `X-Reading-Pass`（响应头与 `readingPass` 字段），可继续切换专题而不重复扣次。结果按输出匿名化口径返回 |
+| DELETE | `/history/{id}` | 删除该条历史及其笔记 |
+
+### 7.2 收藏
+
+收藏某条结论或某段古籍原文，内容为快照文本。同一类型、相同内容重复收藏时返回已有收藏。每人最多 1000 条。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/favorites?kind=&page=&size=` | 分页列表，`kind` 为 `CONCLUSION` 结论 / `CLASSIC` 古籍原文 |
+| POST | `/favorites` | `{ kind, module?, title?, content, sourceLabel?, refKey?, historyId? }`，`content` 必填，最多 5000 字；`historyId` 须为本人历史。响应为收藏 `{ id, kind, module, title, content, sourceLabel, refKey, historyId, createdAt }` |
+| GET | `/favorites/{id}` | 收藏详情 |
+| DELETE | `/favorites/{id}` | 取消收藏 |
+
+### 7.3 个人笔记
+
+给一条测算历史（`HISTORY`）或一份命盘档案（`PROFILE`）写的私密笔记，仅本人可见。纯文本，最多 2000 字（按 Unicode 字符计），不支持 HTML：后端按原文保存并拒绝控制字符，前端只用文本插值展示。同一对象只保留一条笔记。删除历史或档案时一并删除其笔记。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/notes?targetType=&page=&size=` | 分页列表，列表项 `{ id, targetType, targetId, targetTitle, targetExists, content, createdAt, updatedAt }` |
+| GET | `/notes/target/{targetType}/{targetId}` | 该对象的笔记，没有时 `data` 为 null |
+| PUT | `/notes/target/{targetType}/{targetId}` | `{ content }`，新建或覆盖；内容为空白时删除笔记并返回 null |
+| GET | `/notes/{id}` | 笔记详情 |
+| PUT | `/notes/{id}` | `{ content }`，修改 |
+| DELETE | `/notes/{id}` | 删除 |
+
+### 7.4 每日签到
+
+仅登录用户，游客返回 401 / 40101。按北京时间自然日每天一次；签到记录与次数入账在同一事务内，`(user_id, checkin_date)` 唯一约束保证并发时也只成功一次。奖励写入 `quota_ledger`，`reason = CHECKIN`（`reasonText` 为“每日签到”）。连续签到天数：昨天签过则加 1，否则从 1 开始。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/checkin?month=YYYY-MM` | `{ enabled, reward, checkedInToday, streak, today, monthCheckins, monthDates, remaining }` |
+| POST | `/checkin` | `{ date, reward, streak, remaining }`。今日已签到返回 409 / 40907；签到关闭返回 403 / 40308 |
+
+### 7.5 干支历与节气
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/almanac?date=YYYY-MM-DD&time=HH:mm` | 公开。`date` 缺省为今天（北京时间）。返回 `{ date, weekday, lunarText, lunarYearGanzhi, lunarMonth, lunarDay, leapMonth, zodiac, year, month, day, currentTerm, nextTerm, previousTerm, yearTerms, monthDays, note }`，干支为 `{ ganZhi, gan, zhi }`，节气为 `{ name, time, jie }`。年柱以立春为界，月柱以节为界，日柱以 0 点为界；当天按当前时刻、其他日期按 12:00 判断所在节气，可用 `time` 指定。使用项目现有 6tail lunar 与 CalendarEngine。不包含神煞、宜忌、吉凶。日期超出 1900–2100 或格式错误返回 400 / 40001 |
+
+### 7.6 后台签到配置
+
+需 ADMIN，命名与校验方式参考 `/admin/quota-config`。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/admin/checkin-config` | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
+| PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 只接受整数（JSON 整数或整数字符串），范围 0–1000；小数（如 1.5、"1.5"、2.0）、超出范围（-1、1001）或非数字返回 400 / 40001。接口按原始 JSON 校验，不会把小数截断为整数。写审计 `UPDATE_CHECKIN_CONFIG` |
+
+新增错误码：409 / 40907 今天已经签到过了；403 / 40308 签到功能暂未开放。
+
+### 7.7 游客留存数据清理
+
+- 定时任务每天 03:15（北京时间）执行一次，可用 `app.retention.guest-cleanup-cron` 调整，`app.retention.guest-cleanup-enabled=false` 可关闭。
+- 游客 30 天没有活动时，删除该游客的测算历史、收藏与笔记。「活动」以现有游客会话字段 `guest_sessions.last_seen_at` 判定：游客每次带令牌发起非只读请求都会刷新它，与游客令牌 30 天有效期顺延的口径一致。
+- 若游客会话已被现有过期清理删除但仍残留游客数据，则按数据自身最近时间判断（笔记取 `updated_at`，历史与收藏取 `created_at`）。
+- 只删除仍归属游客（`user_id` 为空）的数据；已登录账号的数据不受影响，游客登录后已转移到账号的数据也不会被清理。
+- 不需要新的数据库迁移。
+
+## 8. 留言反馈（私信式，不公开展示）
+
+数据库迁移 `V50__feedback.sql`：表 `feedback`（id、user_id 游客为空、guest_device_id、ip、type、content、contact、status、admin_note、handled_by、handled_at、created_at），索引 `(user_id, id)`、`(status, created_at)`、`(guest_device_id, created_at)`、`(ip, created_at)`、`(created_at)`；另有锁表 `feedback_rate_lock`（单行 `global`），提交事务先对该行 `SELECT ... FOR UPDATE`，再统计当日条数并写入，保证并发提交不会超出每日上限。
+
+`content`、`contact` 列宽为 VARCHAR(2000)、VARCHAR(200)：业务上限仍是 1000 / 100 个码点，放宽列宽是为了容纳 emoji 等补充平面字符（每个码点占 2 个 UTF-16 单元）。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/feedback` | 登录用户和游客都可用。请求 `{ type, content, contact? }`。`type` 为 `SUGGESTION` / `BUG` / `OTHER`。`content` 纯文本，去掉首尾空白后按码点计 1–1000 字；`contact` 选填，最多 100 字。两者都拒绝控制字符（换行、回车、制表除外）、零宽字符、双向控制符及其他不可见格式字符（含 BOM、软连字符）。HTML 按纯文本保存。返回 `{ id, type, status: "NEW", createdAt }` |
+| GET | `/feedback/mine` | 仅登录用户。返回自己最近 200 条留言 `[{ id, type, content, contact, status, createdAt, handledAt }]`，按 id 倒序，不返回 `admin_note`、`handled_by`。游客或未登录返回 401 |
+| GET | `/admin/feedback` | 需 ADMIN。参数 `status`（NEW/HANDLED）、`type`、`keyword`（匹配内容、联系方式、用户名，最长 64 字符）、`from`、`to`（`YYYY-MM-DD` 或 ISO 日期时间，按北京时间，日期含当天）、`page`（从 0 开始）、`size`（默认 20，最大 100）。返回 `{ list, items, total, page, size }`，每项含 `submitter`：登录用户为用户名，游客为「游客」+ 脱敏设备号（前 3 位 + `***` + 后 3 位） |
+| GET | `/admin/feedback/{id}` | 需 ADMIN。单条详情，含 `adminNote`、`handledBy`、`handledByName`、`handledAt`、`ip`。不存在返回 404 / 40401 |
+| PUT | `/admin/feedback/{id}` | 需 ADMIN。请求 `{ status?, adminNote? }`。改为 `HANDLED` 时写入 `handled_by`、`handled_at`；改回 `NEW` 时清空二者；`adminNote` 传空串表示清空，最多 1000 字并做同样的字符过滤。每次修改写审计日志 `UPDATE_FEEDBACK`（只记录状态变化和备注是否变化，不记录留言或备注原文） |
+
+后台接口鉴权与现有后台接口一致：普通登录用户返回 403 / 40301 并记安全审计 `ADMIN_DENIED`；游客或未登录返回 401 / 40101。
+
+限流（北京时间自然日）：
+
+- 同一登录用户每天最多 5 条。
+- 同一设备（`X-Device-Id`，登录用户和游客都计入）每天最多 5 条。
+- 同一 IP 每天最多 5 条；IPv6 按 /64 网段归并，与现有次数限流口径一致。
+- 全站每天最多 2000 条，可用 `app.feedback.global-daily-limit` 调整。取值说明：单 IP 每天 5 条，2000 条约相当于 400 个不同 IP 各自用满，足以覆盖正常反馈量；同时限制了刷库和后台被垃圾留言淹没的规模。
+- 超出任一上限返回 429 / 42902。
+
+日志只记录留言 ID、类型和提交者类别（user/guest），不记录 `content` 和 `contact` 原文。
+
+新增错误码：429 / 42902 留言提交超出每日上限。校验失败沿用 400 / 40001。已全仓核对，42902 未被本分支及同事分支使用。

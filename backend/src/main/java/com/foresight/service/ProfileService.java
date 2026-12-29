@@ -31,18 +31,21 @@ public class ProfileService {
     private final ChartService charts;
     private final JsonCodec json;
     private final int maxPerOwner;
+    private final org.springframework.jdbc.core.JdbcTemplate db;
 
     static final int DEFAULT_MAX_PER_OWNER = 200;
 
     @org.springframework.beans.factory.annotation.Autowired
     public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json,
-                          @org.springframework.beans.factory.annotation.Value("${app.profiles.max-per-owner:200}") int maxPerOwner) {
+                          @org.springframework.beans.factory.annotation.Value("${app.profiles.max-per-owner:200}") int maxPerOwner,
+                          org.springframework.jdbc.core.JdbcTemplate db) {
+        this.db = db;
         this.repo = repo; this.users = users; this.charts = charts; this.json = json;
         this.maxPerOwner = maxPerOwner <= 0 ? DEFAULT_MAX_PER_OWNER : maxPerOwner;
     }
 
     public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json) {
-        this(repo, users, charts, json, DEFAULT_MAX_PER_OWNER);
+        this(repo, users, charts, json, DEFAULT_MAX_PER_OWNER, null);
     }
 
     @Transactional(readOnly = true)
@@ -92,6 +95,7 @@ public class ProfileService {
     public void delete(Caller c, Long id) {
         BaziProfile p = owned(c, id);
         if (p.getIsDefault() && c.isUser()) users.findById(c.userId()).ifPresent(u -> u.setDefaultProfileId(null));
+        if (db != null) db.update("delete from user_notes where target_type = 'PROFILE' and target_id = ?", p.getId());
         repo.delete(p);
     }
 

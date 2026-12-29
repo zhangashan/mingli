@@ -17,9 +17,11 @@ import org.springframework.web.bind.annotation.*;
 public class ReadingController {
     private final ReadingService readings;
     private final ReadingGate gate;
+    private final com.foresight.retention.HistoryService history;
     private final ModuleSwitchService modules;
     private final ReadingEvents events;
-    public ReadingController(ReadingService readings, ReadingGate gate, ModuleSwitchService modules, ReadingEvents events) {
+    public ReadingController(ReadingService readings, ReadingGate gate, ModuleSwitchService modules, ReadingEvents events, com.foresight.retention.HistoryService history) {
+        this.history = history;
         this.readings = readings; this.gate = gate; this.modules = modules; this.events = events;
     }
 
@@ -49,6 +51,7 @@ public class ReadingController {
         Responses.ReadingResult out = gate.bazi(c, hr, hs, () -> readings.create(c, req), Responses.ReadingResult::chart,
                 r -> r.recordId() == null ? "bazi" : "bazi:" + r.recordId());
         events.record(c, readingModules(java.util.List.of(req.topic()), req.includeSanming()));
+        history.recordReading(c, req, out);
         return ApiResponse.ok(out);
     }
 
@@ -61,6 +64,7 @@ public class ReadingController {
         if (!gate.enabled() || req.chartId() != null) out = readings.sanming(c, req);
         else out = gate.bazi(c, hr, hs, () -> readings.sanming(c, req), r -> readings.sanmingChart(c, req), r -> "sanming");
         events.record(c, java.util.List.of("SANMING"));
+        history.recordSanming(c, req, out);
         return ApiResponse.ok(out);
     }
 
@@ -76,6 +80,7 @@ public class ReadingController {
         if (Boolean.TRUE.equals(req.includeSanming())) modules.require(ModuleSwitchService.Module.SANMING);
         Responses.BatchResult out = gate.bazi(c, hr, hs, () -> readings.batch(c, req), Responses.BatchResult::chart, r -> "bazi:batch");
         events.record(c, readingModules(topics.isEmpty() ? java.util.List.of("") : topics, req.includeSanming()));
+        history.recordBatch(c, req, out);
         return ApiResponse.ok(out);
     }
 
