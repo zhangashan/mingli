@@ -1,19 +1,19 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import ElementPlus from 'element-plus'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import 'element-plus/dist/index.css'
+import { ElMessage } from 'element-plus'
+// 函数式组件的样式（模板组件样式由按需引入插件自动附带）
+import 'element-plus/es/components/message/style/css'
+import 'element-plus/es/components/message-box/style/css'
+import 'element-plus/es/components/loading/style/css'
 import App from './App.vue'
 import router from './router'
 import { setAccountDisabledHandler, setUnauthorizedHandler } from './api/http'
 import { useAuthStore } from './stores/auth'
-import { ElMessage } from 'element-plus'
 import './styles/main.css'
 
 const app = createApp(App)
 app.use(createPinia())
 app.use(router)
-app.use(ElementPlus, { locale: zhCn })
 
 function toLogin(extra: Record<string, string> = {}) {
   useAuthStore().clear()

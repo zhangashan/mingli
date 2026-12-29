@@ -158,7 +158,7 @@ onMounted(() => {
           <template #default="{ row }"><el-link type="primary" :href="shareUrl(row.shareToken)" target="_blank" rel="noopener">查看</el-link></template>
         </el-table-column>
         <el-table-column label="操作" width="90" fixed="right">
-          <template #default="{ row }"><el-button size="small" type="danger" plain @click="unshareTarget = row">下架</el-button></template>
+          <template #default="{ row }"><el-button size="small" type="danger" plain @click="unshareTarget = row as AdminShare">下架</el-button></template>
         </el-table-column>
       </el-table>
       <div v-if="shareTotal > 0" class="pager">

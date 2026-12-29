@@ -5,6 +5,7 @@ import { Search } from '@element-plus/icons-vue'
 import { adminApi, type AdminUser, type UserStatus } from '@/api/admin'
 import { useAuthStore } from '@/stores/auth'
 import { PASSWORD_HINT, validatePassword } from '@/utils/password'
+import UserDetailDrawer from '@/components/UserDetailDrawer.vue'
 
 const auth = useAuthStore()
 const SIZE = 20
@@ -163,6 +164,9 @@ async function submitReset() {
   }
 }
 
+/* 用户详情抽屉：次数、流水、邀请关系、注销标记 */
+const detailUser = ref<AdminUser | null>(null)
+
 onMounted(loadUsers)
 onBeforeUnmount(() => window.clearTimeout(debounce))
 </script>
@@ -193,7 +197,7 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
       <el-table v-loading="loading" :data="users" row-key="id" empty-text="没有符合条件的用户" stripe>
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="账号" min-width="130">
-          <template #default="{ row }">{{ row.username }}<el-tag v-if="isSelf(row)" size="small" class="ml">本人</el-tag></template>
+          <template #default="{ row }">{{ row.username }}<el-tag v-if="isSelf(row as AdminUser)" size="small" class="ml">本人</el-tag></template>
         </el-table-column>
         <el-table-column prop="nickname" label="昵称" min-width="110" />
         <el-table-column label="手机号" width="130">
@@ -211,14 +215,15 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
         <el-table-column label="注册时间" width="150">
           <template #default="{ row }">{{ fmtTime(row.createdAt) }}</template>
         </el-table-column>
-        <el-table-column label="操作" min-width="250" fixed="right">
+        <el-table-column label="操作" min-width="320" fixed="right">
           <template #default="{ row }">
-            <el-button size="small" :disabled="isProtectedAdmin(row)" :title="isProtectedAdmin(row) ? ADMIN_PROTECTED_TIP : undefined" @click="openReset(row)">重置密码</el-button>
-            <el-button size="small" @click="askUnbind(row)">解绑设备</el-button>
-            <el-button size="small" :type="row.status !== 'DISABLED' ? 'danger' : 'success'" plain :disabled="isSelf(row) || isProtectedAdmin(row)" :title="isProtectedAdmin(row) ? ADMIN_PROTECTED_TIP : isSelf(row) ? '不能封禁当前登录的管理员账号' : undefined" @click="askStatus(row)">
+            <el-button size="small" type="primary" plain @click="detailUser = row as AdminUser">详情</el-button>
+            <el-button size="small" :disabled="isProtectedAdmin(row as AdminUser)" :title="isProtectedAdmin(row as AdminUser) ? ADMIN_PROTECTED_TIP : undefined" @click="openReset(row as AdminUser)">重置密码</el-button>
+            <el-button size="small" @click="askUnbind(row as AdminUser)">解绑设备</el-button>
+            <el-button size="small" :type="row.status !== 'DISABLED' ? 'danger' : 'success'" plain :disabled="isSelf(row as AdminUser) || isProtectedAdmin(row as AdminUser)" :title="isProtectedAdmin(row as AdminUser) ? ADMIN_PROTECTED_TIP : isSelf(row as AdminUser) ? '不能封禁当前登录的管理员账号' : undefined" @click="askStatus(row as AdminUser)">
               {{ row.status === 'DISABLED' ? '解封' : '封禁' }}
             </el-button>
-            <div v-if="isProtectedAdmin(row)" class="muted small">{{ ADMIN_PROTECTED_TIP }}</div>
+            <div v-if="isProtectedAdmin(row as AdminUser)" class="muted small">{{ ADMIN_PROTECTED_TIP }}</div>
           </template>
         </el-table-column>
       </el-table>
@@ -226,6 +231,8 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
         <el-pagination v-model:current-page="currentPage" :page-size="SIZE" :total="userTotal" :disabled="loading" layout="total, prev, pager, next" background />
       </div>
     </el-card>
+
+    <UserDetailDrawer :user="detailUser" @close="detailUser = null" />
 
     <!-- 二次确认 -->
     <el-dialog :model-value="!!confirm" :title="confirm?.title ?? ''" width="440px" :close-on-click-modal="!confirming" @close="!confirming && (confirm = null)">

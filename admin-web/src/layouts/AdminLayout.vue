@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { menuRoutes } from '@/router'
 import { useAuthStore } from '@/stores/auth'
+import { ADMIN_MOCK_ENABLED, MOCK_LABEL } from '@/api/mockFlag'
 
 const route = useRoute()
 const router = useRouter()
@@ -27,6 +28,7 @@ async function logout() {
     <el-container>
       <el-header class="header">
         <span class="title">{{ route.meta.title }}</span>
+        <el-tag v-if="ADMIN_MOCK_ENABLED" type="warning" size="small" title="次数与邀请、站点次数配置、二维码、礼品码、报表等未就绪接口当前使用本地 mock 数据">{{ MOCK_LABEL }}</el-tag>
         <span class="spacer" />
         <el-tag type="warning" effect="plain">管理员 · {{ auth.user?.nickname || auth.user?.username }}</el-tag>
         <el-button link @click="logout">退出登录</el-button>

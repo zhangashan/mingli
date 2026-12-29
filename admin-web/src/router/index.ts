@@ -17,6 +17,9 @@ export const menuRoutes: RouteRecordRaw[] = [
   { path: 'stats', name: 'stats', component: () => import('@/views/StatsView.vue'), meta: { title: '流量看板' } },
   { path: 'users', name: 'users', component: () => import('@/views/UsersView.vue'), meta: { title: '用户与防刷' } },
   { path: 'quota', name: 'quota', component: () => import('@/views/QuotaInviteView.vue'), meta: { title: '次数与邀请' } },
+  { path: 'site-config', name: 'site-config', component: () => import('@/views/SiteConfigView.vue'), meta: { title: '站点配置' } },
+  { path: 'gift-codes', name: 'gift-codes', component: () => import('@/views/GiftCodesView.vue'), meta: { title: '礼品码管理' } },
+  { path: 'reports', name: 'reports', component: () => import('@/views/ReportsView.vue'), meta: { title: '数据报表' } },
   { path: 'content', name: 'content', component: () => import('@/views/ContentView.vue'), meta: { title: '公告与分享' } },
 ]
 
