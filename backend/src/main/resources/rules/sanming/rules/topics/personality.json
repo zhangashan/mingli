@@ -1,0 +1,797 @@
+[
+ {
+  "id": "SMTH-TP-XQ-01",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "木气旺相之性情",
+  "name": "木气旺相之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "WOOD"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "旺相主有博爱恻隐之心，慈祥恺悌之意；济物利人，恤孤念寡，直朴清高，行藏慷慨",
+  "plainTextTemplate": "木气旺相，多有博爱恻隐之心，性情慈祥和乐，乐于助人，质朴清高，行事慷慨。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "木气旺相之性情",
+   "textTemplate": "旺相主有博爱恻隐之心，慈祥恺悌之意；济物利人，恤孤念寡，直朴清高，行藏慷慨",
+   "plainTextTemplate": "木气旺相，多有博爱恻隐之心，性情慈祥和乐，乐于助人，质朴清高，行事慷慨。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1302,
+    "lineEnd": 1302,
+    "quote": "旺相主有博爱恻隐之心，慈祥恺悌之意；济物利人，恤孤念寡，直朴清高，行藏慷慨",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-02",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "火气旺相之性情",
+  "name": "火气旺相之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "FIRE"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "旺相主有辞让端谨之风，恭敬谦和之义；威仪凛烈，淳朴尊崇",
+  "plainTextTemplate": "火气旺相，多有谦让端谨的风度，恭敬谦和，又有威仪，淳朴而受人尊重。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "火气旺相之性情",
+   "textTemplate": "旺相主有辞让端谨之风，恭敬谦和之义；威仪凛烈，淳朴尊崇",
+   "plainTextTemplate": "火气旺相，多有谦让端谨的风度，恭敬谦和，又有威仪，淳朴而受人尊重。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1303,
+    "lineEnd": 1303,
+    "quote": "旺相主有辞让端谨之风，恭敬谦和之义；威仪凛烈，淳朴尊崇",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-03",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "土气旺相之性情",
+  "name": "土气旺相之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "EARTH"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "旺相主言行相顾，忠孝至诚，好敬神佛，不爽欺信",
+  "plainTextTemplate": "土气旺相，多言行一致，忠孝诚恳，守信不欺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "土气旺相之性情",
+   "textTemplate": "旺相主言行相顾，忠孝至诚，好敬神佛，不爽欺信",
+   "plainTextTemplate": "土气旺相，多言行一致，忠孝诚恳，守信不欺。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1304,
+    "lineEnd": 1304,
+    "quote": "旺相主言行相顾，忠孝至诚，好敬神佛，不爽欺信",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-04",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "金气旺相之性情",
+  "name": "金气旺相之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "METAL"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "旺相则英勇豪杰，仗义疏财，知廉耻",
+  "plainTextTemplate": "金气旺相，多英勇豪迈，仗义疏财，知廉耻。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "金气旺相之性情",
+   "textTemplate": "旺相则英勇豪杰，仗义疏财，知廉耻",
+   "plainTextTemplate": "金气旺相，多英勇豪迈，仗义疏财，知廉耻。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1305,
+    "lineEnd": 1305,
+    "quote": "旺相则英勇豪杰，仗义疏财，知廉耻",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-05",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "水气旺相之性情",
+  "name": "水气旺相之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "WATER"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "旺相则机关深远，足智多谋，学识过人",
+  "plainTextTemplate": "水气旺相，多思虑深远，足智多谋，学识过人。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "水气旺相之性情",
+   "textTemplate": "旺相则机关深远，足智多谋，学识过人",
+   "plainTextTemplate": "水气旺相，多思虑深远，足智多谋，学识过人。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1306,
+    "lineEnd": 1306,
+    "quote": "旺相则机关深远，足智多谋，学识过人",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-06",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "木气不足之性情",
+  "name": "木气不足之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "WOOD"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_WEAK"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "木归蹇地，太柔而治事无规",
+  "plainTextTemplate": "木气衰弱，性情偏柔，处理事务容易缺乏章法。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "木气不足之性情",
+   "textTemplate": "木归蹇地，太柔而治事无规",
+   "plainTextTemplate": "木气衰弱，性情偏柔，处理事务容易缺乏章法。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1308,
+    "lineEnd": 1308,
+    "quote": "木归蹇地，太柔而治事无规",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-07",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "火气不足之性情",
+  "name": "火气不足之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "FIRE"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_WEAK"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "火数未兴，小辨而太伤无决",
+  "plainTextTemplate": "火气不足，虽有小聪明，却容易优柔寡断。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "火气不足之性情",
+   "textTemplate": "火数未兴，小辨而太伤无决",
+   "plainTextTemplate": "火气不足，虽有小聪明，却容易优柔寡断。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1308,
+    "lineEnd": 1308,
+    "quote": "火数未兴，小辨而太伤无决",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-08",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "土气不足之性情",
+  "name": "土气不足之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "EARTH"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_WEAK"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "土力太微，蔽执寡用",
+  "plainTextTemplate": "土气太弱，容易固执闭塞，难以施展。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "土气不足之性情",
+   "textTemplate": "土力太微，蔽执寡用",
+   "plainTextTemplate": "土气太弱，容易固执闭塞，难以施展。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1308,
+    "lineEnd": 1308,
+    "quote": "土力太微，蔽执寡用",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-09",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "金气不足之性情",
+  "name": "金气不足之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "METAL"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_WEAK"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "金当浅薄，虽义而有始无终。",
+  "plainTextTemplate": "金气浅薄，虽重义气，做事却容易有始无终。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "金气不足之性情",
+   "textTemplate": "金当浅薄，虽义而有始无终。",
+   "plainTextTemplate": "金气浅薄，虽重义气，做事却容易有始无终。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1308,
+    "lineEnd": 1308,
+    "quote": "金当浅薄，虽义而有始无终。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-10",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "水气不足之性情",
+  "name": "水气不足之性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "WATER"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_WEAK"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "行事反复，情性不常",
+  "plainTextTemplate": "水气不足的人，行事容易反复，性情不太稳定。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "水气不足之性情",
+   "textTemplate": "行事反复，情性不常",
+   "plainTextTemplate": "水气不足的人，行事容易反复，性情不太稳定。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1306,
+    "lineEnd": 1306,
+    "quote": "行事反复，情性不常",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-11",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "火气太过",
+  "name": "火气太过",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "FIRE"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_STRONG"
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "太过则声焦面赤，摇膝好动。",
+  "plainTextTemplate": "火气太过，性情急躁，好动而难以安静。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "火气太过",
+   "textTemplate": "太过则声焦面赤，摇膝好动。",
+   "plainTextTemplate": "火气太过，性情急躁，好动而难以安静。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1303,
+    "lineEnd": 1303,
+    "quote": "太过则声焦面赤，摇膝好动。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-12",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "金气太过",
+  "name": "金气太过",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "METAL"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_STRONG"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "太过则好勇无谋",
+  "plainTextTemplate": "金气太过，容易好勇而缺少谋略。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "金气太过",
+   "textTemplate": "太过则好勇无谋",
+   "plainTextTemplate": "金气太过，容易好勇而缺少谋略。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1305,
+    "lineEnd": 1305,
+    "quote": "太过则好勇无谋",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-XQ-13",
+  "module": "topics",
+  "category": "topics.personality.element",
+  "title": "土气太过",
+  "name": "土气太过",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMasterElement",
+     "op": "eq",
+     "value": "EARTH"
+    },
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_STRONG"
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "太过则执一古朴",
+  "plainTextTemplate": "土气太过，容易固执一端、过于古板。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "土气太过",
+   "textTemplate": "太过则执一古朴",
+   "plainTextTemplate": "土气太过，容易固执一端、过于古板。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论性情相貌",
+    "lineStart": 1304,
+    "lineEnd": 1304,
+    "quote": "太过则执一古朴",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

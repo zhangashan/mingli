@@ -1,0 +1,823 @@
+[
+ {
+  "id": "SMTH-TP-ZC-01",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "正财得时身旺",
+  "name": "正财得时身旺",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "故财要得时乘旺，不偏正混乱，不重迭多见，自家日主有力，皆能发福。",
+  "plainTextTemplate": "财星得时而旺，日主自身有力，且无比劫争夺，能够发福。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "正财得时身旺",
+   "textTemplate": "故财要得时乘旺，不偏正混乱，不重迭多见，自家日主有力，皆能发福。",
+   "plainTextTemplate": "财星得时而旺，日主自身有力，且无比劫争夺，能够发福。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论正财",
+    "lineStart": 1057,
+    "lineEnd": 1057,
+    "quote": "故财要得时乘旺，不偏正混乱，不重迭多见，自家日主有力，皆能发福。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-02",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "财多身弱无印",
+  "name": "财多身弱无印",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    },
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+  "plainTextTemplate": "财多身弱而柱中无印星相助，难以受益。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财多身弱无印",
+   "textTemplate": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+   "plainTextTemplate": "财多身弱而柱中无印星相助，难以受益。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论正财",
+    "lineStart": 1057,
+    "lineEnd": 1057,
+    "quote": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-03",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "财少身强有比劫",
+  "name": "财少身强有比劫",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "WEAK"
+     ]
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+  "plainTextTemplate": "财少身强而柱中又有比劫，财星容易被争夺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财少身强有比劫",
+   "textTemplate": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+   "plainTextTemplate": "财少身强而柱中又有比劫，财星容易被争夺。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论正财",
+    "lineStart": 1057,
+    "lineEnd": 1057,
+    "quote": "若财多身弱，柱无印助，财少身强，柱有比劫，太过不及，皆不为福。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-04",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "身衰逢印助财",
+  "name": "身衰逢印助财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "若月令得财局，身衰逢印资助，当作富论",
+  "plainTextTemplate": "月令得财，日主虽弱而有印星资助，可按富论。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "身衰逢印助财",
+   "textTemplate": "若月令得财局，身衰逢印资助，当作富论",
+   "plainTextTemplate": "月令得财，日主虽弱而有印星资助，可按富论。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论正财",
+    "lineStart": 1058,
+    "lineEnd": 1058,
+    "quote": "若月令得财局，身衰逢印资助，当作富论",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-05",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "财格见官",
+  "name": "财格见官",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "凡财格，喜见官星显露，别无伤损，或更食生印助日主健旺，富贵双全。",
+  "plainTextTemplate": "财格而正官显露，日主健旺，富贵可两全。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财格见官",
+   "textTemplate": "凡财格，喜见官星显露，别无伤损，或更食生印助日主健旺，富贵双全。",
+   "plainTextTemplate": "财格而正官显露，日主健旺，富贵可两全。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论正财",
+    "lineStart": 1060,
+    "lineEnd": 1060,
+    "quote": "凡财格，喜见官星显露，别无伤损，或更食生印助日主健旺，富贵双全。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-06",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "年上正财",
+  "name": "年上正财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "PARENTS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.yearGan.mainTenGod",
+     "op": "eq",
+     "value": "正财"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "pillars.yearZhi.clashed",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "不犯刑冲分夺，日干乘旺，主受祖业丰厚。",
+  "plainTextTemplate": "年干为正财且日主旺盛，多能承受丰厚的祖业。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "年上正财",
+   "textTemplate": "不犯刑冲分夺，日干乘旺，主受祖业丰厚。",
+   "plainTextTemplate": "年干为正财且日主旺盛，多能承受丰厚的祖业。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "岁带正马",
+    "lineStart": 1089,
+    "lineEnd": 1089,
+    "quote": "不犯刑冲分夺，日干乘旺，主受祖业丰厚。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-07",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "时上正财",
+  "name": "时上正财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "any": [
+      {
+       "path": "pillars.hourGan.mainTenGod",
+       "op": "eq",
+       "value": "正财"
+      },
+      {
+       "path": "pillars.hourZhi.mainTenGod",
+       "op": "eq",
+       "value": "正财"
+      }
+     ]
+    },
+    {
+     "path": "pillars.hourZhi.clashed",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "pillars.hourZhi.punished",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如甲日带巳午时之例，无刑冲破劫，主招美妻，得外来财物，生子荣贵，财产丰厚，此非父母之财，乃身外之财，招来产业，宜俭不宜奢。",
+  "plainTextTemplate": "时柱有正财且无刑冲劫夺，易得贤良配偶与外来财物，子女有成、家业丰厚。这是自身招来的产业，宜节俭不宜奢侈。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "时上正财",
+   "textTemplate": "如甲日带巳午时之例，无刑冲破劫，主招美妻，得外来财物，生子荣贵，财产丰厚，此非父母之财，乃身外之财，招来产业，宜俭不宜奢。",
+   "plainTextTemplate": "时柱有正财且无刑冲劫夺，易得贤良配偶与外来财物，子女有成、家业丰厚。这是自身招来的产业，宜节俭不宜奢侈。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "时带正马",
+    "lineStart": 1091,
+    "lineEnd": 1091,
+    "quote": "如甲日带巳午时之例，无刑冲破劫，主招美妻，得外来财物，生子荣贵，财产丰厚，此非父母之财，乃身外之财，招来产业，宜俭不宜奢。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZC-08",
+  "module": "topics",
+  "category": "topics.wealth.zhengcai",
+  "title": "财旺生官",
+  "name": "财旺生官",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    },
+    {
+     "path": "groups.官煞.present",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "groups.食伤.transparent",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "富而且贵，定因财旺生官。盖财有生官之理，既取财为用，不要见官，若见官则为财官格矣。柱有伤食，虽财厚亦不能生官。",
+  "plainTextTemplate": "财星旺盛而柱中不见官星、也无食伤，财能暗生官星，可因富而致贵。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财旺生官",
+   "textTemplate": "富而且贵，定因财旺生官。盖财有生官之理，既取财为用，不要见官，若见官则为财官格矣。柱有伤食，虽财厚亦不能生官。",
+   "plainTextTemplate": "财星旺盛而柱中不见官星、也无食伤，财能暗生官星，可因富而致贵。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "财旺生官",
+    "lineStart": 1093,
+    "lineEnd": 1093,
+    "quote": "富而且贵，定因财旺生官。盖财有生官之理，既取财为用，不要见官，若见官则为财官格矣。柱有伤食，虽财厚亦不能生官。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PC-01",
+  "module": "topics",
+  "category": "topics.wealth.piancai",
+  "title": "偏财格性情",
+  "name": "偏财格性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "pattern.god",
+     "op": "eq",
+     "value": "偏财"
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "偏财格，主人慷慨，不甚吝财",
+  "plainTextTemplate": "偏财格的人多慷慨大方，不太吝惜钱财。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "偏财格性情",
+   "textTemplate": "偏财格，主人慷慨，不甚吝财",
+   "plainTextTemplate": "偏财格的人多慷慨大方，不太吝惜钱财。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论偏财",
+    "lineStart": 1097,
+    "lineEnd": 1097,
+    "quote": "偏财格，主人慷慨，不甚吝财",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PC-02",
+  "module": "topics",
+  "category": "topics.wealth.piancai",
+  "title": "时上偏财",
+  "name": "时上偏财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.hourGan.mainTenGod",
+     "op": "eq",
+     "value": "偏财"
+    },
+    {
+     "path": "tenGods.偏财.stemCount",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此与时上偏官格相似，只要一位，不宜多逢，天元透出为妙，支内所藏次之，柱有官印相助，日主健旺，便作好命看。",
+  "plainTextTemplate": "时干透出一位偏财，无比劫争夺且日主健旺，可视为好命。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "时上偏财",
+   "textTemplate": "此与时上偏官格相似，只要一位，不宜多逢，天元透出为妙，支内所藏次之，柱有官印相助，日主健旺，便作好命看。",
+   "plainTextTemplate": "时干透出一位偏财，无比劫争夺且日主健旺，可视为好命。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "时上偏财",
+    "lineStart": 1105,
+    "lineEnd": 1105,
+    "quote": "此与时上偏官格相似，只要一位，不宜多逢，天元透出为妙，支内所藏次之，柱有官印相助，日主健旺，便作好命看。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PC-03",
+  "module": "topics",
+  "category": "topics.wealth.piancai",
+  "title": "弃命从财",
+  "name": "弃命从财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pattern.outer",
+   "op": "eq",
+   "value": "从财"
+  },
+  "level": "FAIR",
+  "textTemplate": "日干无气满盘财，弃命相从是福胎",
+  "plainTextTemplate": "日干无气而满盘是财，顺从财势，反而是福气的根源。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "弃命从财",
+   "textTemplate": "日干无气满盘财，弃命相从是福胎",
+   "plainTextTemplate": "日干无气而满盘是财，顺从财势，反而是福气的根源。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "弃命从财",
+    "lineStart": 1107,
+    "lineEnd": 1107,
+    "quote": "日干无气满盘财，弃命相从是福胎",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PC-04",
+  "module": "topics",
+  "category": "topics.wealth.piancai",
+  "title": "财弱待旺乡",
+  "name": "财弱待旺乡",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "WEAK"
+     ]
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "如财弱必待历旺乡而荣，财盛无往不利，但恐身势无力，不能胜任。",
+  "plainTextTemplate": "财星较弱，需要等到行财旺之运才能荣发。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财弱待旺乡",
+   "textTemplate": "如财弱必待历旺乡而荣，财盛无往不利，但恐身势无力，不能胜任。",
+   "plainTextTemplate": "财星较弱，需要等到行财旺之运才能荣发。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论偏财",
+    "lineStart": 1097,
+    "lineEnd": 1097,
+    "quote": "如财弱必待历旺乡而荣，财盛无往不利，但恐身势无力，不能胜任。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

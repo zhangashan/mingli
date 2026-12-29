@@ -49,7 +49,12 @@ public final class Requests {
             @NotBlank(message = "请提供专项 topic") @Size(max = 32, message = "专项名称过长") String topic,
             Integer targetYear,
             Boolean save,
-            Integer decadeIndex) {}
+            Integer decadeIndex,
+            Boolean includeSanming) {
+        public Reading(Long profileId, BirthInput birth, ChartOptions options, String topic, Integer targetYear, Boolean save, Integer decadeIndex) {
+            this(profileId, birth, options, topic, targetYear, save, decadeIndex, null);
+        }
+    }
 
     public record BatchReading(
             Long profileId,
@@ -58,7 +63,23 @@ public final class Requests {
             @NotEmpty(message = "请选择专项") @Size(max = 32, message = "专项数量过多") List<@NotBlank(message = "专项不能为空") @Size(max = 32, message = "专项名称过长") String> topics,
             Integer targetYear,
             Boolean save,
-            Integer decadeIndex) {}
+            Integer decadeIndex,
+            Boolean includeSanming) {
+        public BatchReading(Long profileId, BirthInput birth, ChartOptions options, List<String> topics, Integer targetYear, Boolean save, Integer decadeIndex) {
+            this(profileId, birth, options, topics, targetYear, save, decadeIndex, null);
+        }
+    }
+
+    /**
+     * 《三命通会》独立推算。chartId 为已保存推算记录的 recordId（数字或数字字符串）；
+     * 未保存的命盘可改传 profileId 或 birth（与 POST /readings 一致），二者只能择一。
+     */
+    public record SanmingReading(
+            @Positive(message = "chartId 无效") Long chartId,
+            @Size(max = 8, message = "模块数量过多") List<@NotBlank(message = "模块不能为空") @Size(max = 32, message = "模块名称过长") String> modules,
+            Long profileId,
+            @Valid BirthInput birth,
+            ChartOptions options) {}
 
     public record Favorite(@NotNull(message = "请提供 favorite") Boolean favorite) {}
 

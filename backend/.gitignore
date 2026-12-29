@@ -11,3 +11,9 @@ application-prod*.yml
 !src/main/resources/application-prod.yml
 *.pem
 *.key
+
+# Real environment files (never commit); the placeholder template is tracked
+.env
+.env.*
+!.env.prod.example
+backend-backup-*

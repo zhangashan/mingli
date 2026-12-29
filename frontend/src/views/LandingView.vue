@@ -57,6 +57,17 @@ const SYSTEMS: SystemCard[] = [
     cta: '进入小六壬',
     to: '/xiaoliuren',
   },
+  {
+    seal: '三命',
+    tone: 'gold',
+    badge: '独立板块',
+    title: '《三命通会》古法参考',
+    subtitle: '六十甲子日时断 · 纳音五行 · 特殊外格',
+    desc: '明·万民英所辑，收录 1,815 条古籍规则。独立板块对照日时断三层条文、四柱纳音与年命生克，并以《三命通会》条文增强各八字专项的文献参照。',
+    highlights: ['日时断：条件分论 / 分论 / 总论', '四柱纳音与生克', '专题增强可开关'],
+    cta: '进入三命通会',
+    to: { path: '/bazi', query: { topic: 'SANMING' } },
+  },
 ]
 
 interface QuickTopic {
@@ -75,6 +86,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   { glyph: '仕', title: '事业功名', desc: '官杀格局、印绶相生与仕途', to: { path: '/bazi', query: { topic: 'CAREER' } } },
   { glyph: '财', title: '财运财富', desc: '财星得根、食伤生财与守财', to: { path: '/bazi', query: { topic: 'WEALTH' } } },
   { glyph: '迁', title: '迁移外出', desc: '驿马动象、远行发展与异地缘', to: { path: '/bazi', query: { topic: 'MIGRATION' } } },
+  { glyph: '三命', title: '三命通会参考', desc: '日时断、纳音五行与特殊外格古法条文', to: { path: '/bazi', query: { topic: 'SANMING' } } },
   { glyph: '掌', title: '小六壬速览', desc: '大安留连速喜，掌诀对照研习', to: '/xiaoliuren', accent: 'gold' },
 ]
 
@@ -128,8 +140,7 @@ const CLASSICS: ClassicBook[] = [
     tone: 'gold',
     title: '《三命通会》',
     author: '明 · 万民英 著',
-    summary: '日时断法、纳音气象与古法格局典籍规则已解析完成，即将接入推算引擎。',
-    upcoming: true,
+    summary: '已接入 1,815 条古籍规则：六十甲子日时断、纳音五行、特殊外格独立参考，并增强各八字专项的文献对照。',
   },
 ]
 
@@ -219,6 +230,9 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
             <Icon name="palm" :size="18" />
             <span>小六壬起课</span>
           </RouterLink>
+          <RouterLink :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
+            <span>《三命通会》</span>
+          </RouterLink>
         </div>
       </div>
       <div class="hero-side serif" aria-hidden="true">
@@ -230,7 +244,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     <section class="section" aria-labelledby="sec-systems">
       <header class="sec-head">
         <div>
-          <h2 id="sec-systems" class="sec-title">三大研习体系</h2>
+          <h2 id="sec-systems" class="sec-title">四大研习体系</h2>
           <p class="sec-sub">格局扶抑、月令调候与马前掌诀各有专书，互为参照</p>
         </div>
       </header>
@@ -279,7 +293,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
       <header class="sec-head">
         <div>
           <h2 id="sec-classics" class="sec-title">典籍依据与推演原则</h2>
-          <p class="sec-sub">已收录 5 部传统经典原著，每条推论均可回溯至原书篇章</p>
+          <p class="sec-sub">已收录 6 部传统经典原著，每条推论均可回溯至原书篇章</p>
         </div>
         <RouterLink to="/about" class="sec-link">查看完整典籍说明 <Icon name="chevron" :size="14" /></RouterLink>
       </header>
@@ -583,7 +597,8 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
   border-color: var(--gold);
   background: #fffdf8;
 }
-.topic-glyph {
+.topic-glyph { white-space: nowrap;
+
   width: 38px;
   height: 38px;
   flex: none;

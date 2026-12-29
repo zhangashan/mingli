@@ -1,0 +1,191 @@
+{
+ "description": "《三命通会》增强规则与子平（phase2）规则的同义对照，供 engine-spec §7.2 去重使用。未列出的规则仅在条件或标题完全相同时视为同义。",
+ "synonyms": {
+  "SMTH-TP-ZG-01": [
+   "ZPZQ-09-ZG-CHENG-001",
+   "ZPZQ-31-GUAN-007",
+   "ZPZQ-31-GUAN-009"
+  ],
+  "SMTH-TP-ZG-03": [
+   "ZPZQ-09-ZG-CHENG-001",
+   "ZPZQ-31-GUAN-009"
+  ],
+  "SMTH-TP-PG-01": [
+   "ZPZQ-09-SHA-BAI-026"
+  ],
+  "SMTH-TP-PG-02": [
+   "ZPZQ-09-SHA-CHENG-025",
+   "ZPZQ-39-SHA-011",
+   "ZPZQ-39-SHA-010"
+  ],
+  "SMTH-TP-PG-05": [
+   "ZPZQ-09-ZG-HUNSHA-008",
+   "ZPZQ-09-ZG-HESHA-009"
+  ],
+  "SMTH-TP-PG-06": [
+   "ZPZQ-47-CONGSHA-062"
+  ],
+  "SMTH-TP-YS-02": [
+   "ZPZQ-09-YIN-CHENG-016",
+   "ZPZQ-35-YIN-014"
+  ],
+  "SMTH-TP-YS-04": [
+   "ZPZQ-35-YIN-019"
+  ],
+  "SMTH-TP-SG-01": [
+   "ZPZQ-09-SG-CHENG-029",
+   "ZPZQ-41-SG-018"
+  ],
+  "SMTH-TP-SG-03": [
+   "ZPZQ-09-SG-CHENG-029",
+   "ZPZQ-41-CAI-SG-018"
+  ],
+  "SMTH-TP-SS-01": [
+   "ZPZQ-09-SHI-CHENG-021"
+  ],
+  "SMTH-TP-SS-02": [
+   "ZPZQ-09-SHI-BAI-022"
+  ],
+  "SMTH-TP-YR-01": [
+   "ZPZQ-09-YR-CHENG-037",
+   "DTS-DW-BING-028",
+   "ZPZQ-43-YR-021"
+  ],
+  "SMTH-TP-JL-01": [
+   "ZPZQ-09-JL-CHENG-040",
+   "ZPZQ-45-JL-022"
+  ],
+  "SMTH-TP-BJ-01": [
+   "ZPZQ-33-CAI-SHENRUO-002"
+  ],
+  "SMTH-TP-SY-01": [
+   "ZPZQ-39-SHA-012"
+  ],
+  "SMTH-TP-ZC-02": [
+   "ZPZQ-33-CAI-SHENRUO-002"
+  ],
+  "SMTH-TP-ZC-04": [
+   "ZPZQ-33-CAI-011"
+  ],
+  "SMTH-TP-ZC-05": [
+   "ZPZQ-33-CAI-008",
+   "DTS-DW-CAIGUAN-029"
+  ],
+  "SMTH-TP-PC-01": [
+   "YHZP-XX-045"
+  ],
+  "SMTH-TP-PC-03": [
+   "ZPZQ-47-CONGCAI-061",
+   "ZPZQ-47-CONGCAI-026"
+  ],
+  "SMTH-TP-LQ-03": [
+   "DTSCW-FQ-028"
+  ],
+  "SMTH-TP-LQ-04": [
+   "DTS-NM-FU-006"
+  ],
+  "SMTH-TP-LQ-07": [
+   "DTS-ZV-SS-CAI-016"
+  ],
+  "SMTH-TP-LQ-10": [
+   "DTS-NM-ZV-018",
+   "DTS-NM-ZV-007",
+   "ZPZQ-24-ZV-XING-002",
+   "DTS-ZV-SS-004"
+  ],
+  "SMTH-TP-LQ-11": [
+   "DTSCW-FM-012",
+   "DTSCW-FM-013"
+  ],
+  "SMTH-TP-LQ-13": [
+   "DTSCW-XD-010"
+  ],
+  "SMTH-TP-LQ-15": [
+   "DTSCW-FM-012",
+   "DTSCW-FM-013"
+  ],
+  "SMTH-TP-SY-L01": [
+   "ZPZQ-32-YUN-024",
+   "ZPZQ-32-YUNJI-024"
+  ],
+  "SMTH-TP-SY-L04": [
+   "ZPZQ-32-YUNJI-024",
+   "ZPZQ-32-YUN-024"
+  ],
+  "SMTH-TP-SY-L02": [
+   "ZPZQ-34-YUN-025",
+   "ZPZQ-34-YUNJI-025"
+  ],
+  "SMTH-TP-SY-L06": [
+   "ZPZQ-34-YUNJI-025",
+   "ZPZQ-34-YUN-025"
+  ],
+  "SMTH-TP-SY-L05": [
+   "ZPZQ-40-YUN-028",
+   "ZPZQ-40-YUNJI-028"
+  ],
+  "SMTH-TP-SY-L07": [
+   "ZPZQ-38-YUNJI-027",
+   "ZPZQ-38-YUN-027"
+  ],
+  "SMTH-TP-SY-Y01": [
+   "YHZP-TS-FAN-043"
+  ],
+  "SMTH-TP-SY-Y02": [
+   "YHZP-TS-JIU-044"
+  ],
+  "SMTH-TP-SY-Y03": [
+   "YHZP-ZTS-045",
+   "DTSCW-SY-TKDC-039",
+   "DTSCW-SY-TKDCW-040"
+  ],
+  "SMTH-TP-SY-Y04": [
+   "DTS-SY-HE-009",
+   "DTS-SY-HAO-011",
+   "DTS-SY-CHONGJI-006"
+  ],
+  "SMTH-TP-SY-Y05": [
+   "DTS-SY-ZHANX-008",
+   "DTS-SY-HEJ-010",
+   "DTS-SY-HAOJ-012"
+  ],
+  "SMTH-TP-SY-Y06": [
+   "YHZP-DY-FUYIN-049"
+  ],
+  "SMTH-TP-SY-Y07": [
+   "YHZP-DY-FUYIN-049",
+   "DTSCW-SY-TKDC-039",
+   "DTSCW-SY-TKDCW-040"
+  ],
+  "SMTH-TP-DM-01": [
+   "DTS-TS07-001"
+  ],
+  "SMTH-TP-DM-02": [
+   "DTS-TS07-002"
+  ],
+  "SMTH-TP-DM-03": [
+   "DTS-TS07-003"
+  ],
+  "SMTH-TP-DM-04": [
+   "DTS-TS07-004"
+  ],
+  "SMTH-TP-DM-05": [
+   "DTS-TS07-005"
+  ],
+  "SMTH-TP-DM-06": [
+   "DTS-TS07-006"
+  ],
+  "SMTH-TP-DM-07": [
+   "DTS-TS07-007"
+  ],
+  "SMTH-TP-DM-08": [
+   "DTS-TS07-008"
+  ],
+  "SMTH-TP-DM-09": [
+   "DTS-TS07-009"
+  ],
+  "SMTH-TP-DM-10": [
+   "DTS-TS07-010"
+  ]
+ }
+}

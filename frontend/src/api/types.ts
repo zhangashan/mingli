@@ -150,6 +150,10 @@ export interface Citation {
   lineEnd: number
   quote: string
   note: string | null
+  /** 《三命通会》引文扩展：源文件名 */
+  source?: string | null
+  /** 《三命通会》引文扩展：卷次，如「卷八」 */
+  volume?: string | null
 }
 
 export interface Conclusion {
@@ -169,6 +173,14 @@ export interface Conclusion {
   category?: string | null
   /** 穷通调候规则等级：吉 / 平 / 慎 / 凶 */
   grade?: string | null
+  /** 《三命通会》结论所属模块 */
+  module?: string | null
+  /** 《三命通会》专题增强中与子平结论口径相反的「另说」 */
+  alternative?: boolean | null
+  /** 另说所对应的子平结论 ruleId */
+  alternativeOf?: string | null
+  /** 专旺结论旁附加的外格名称 */
+  attachedPatterns?: string[] | null
 }
 
 export interface ReportSection {
@@ -271,6 +283,12 @@ export interface Report {
   decadeInfo?: DecadeInfo | null
   /** 穷通调候专项（TIAO_HOU）返回 */
   tiaoHou?: TiaoHouInfo | null
+  /** 《三命通会》专题增强摘要（后端字段名 sanming）：规则库版本、封顶 ±2 的评分贡献、并入子平结论的增强规则 */
+  sanming?: { ruleSetVersion: string; scoreDelta: number; merged: { ruleId: string; baseRuleId: string }[] } | null
+  /** 《三命通会》专题增强分区（请求 includeSanming=true 时返回；engine-spec §6.2） */
+  sanming_topics?: SanmingTopicsSection | SanmingConclusion[] | null
+  /** 兼容驼峰命名 */
+  sanmingTopics?: SanmingTopicsSection | SanmingConclusion[] | null
 }
 
 export interface GuestSession {
@@ -385,6 +403,8 @@ export interface ReadingRequest extends ReadingSource {
   /** 十年大运步序（1-based）；DECADE 专项不传时后端默认当前年份所在大运 */
   decadeIndex?: number | null
   save?: boolean
+  /** 附加《三命通会》专题增强；后端默认 false */
+  includeSanming?: boolean
 }
 
 export interface BatchReadingRequest extends ReadingSource {
@@ -392,6 +412,8 @@ export interface BatchReadingRequest extends ReadingSource {
   targetYear?: number | null
   decadeIndex?: number | null
   save?: boolean
+  /** 附加《三命通会》专题增强；后端默认 false */
+  includeSanming?: boolean
 }
 
 export interface ReadingResult {
@@ -550,4 +572,94 @@ export interface RegisterPayload {
   phone: string
   deviceId: string
   captchaToken?: string
+}
+
+/* 《三命通会》（engine-spec §6） */
+export type SanmingModuleKey = 'day_hour' | 'nayin' | 'special_patterns'
+export type SanmingLayerKey = 'stem_hour' | 'combo' | 'combo_cond'
+export type SanmingElement = 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'
+/** 月、日、时柱纳音相对年命纳音的关系 */
+export type SanmingNayinRelation = 'SAME' | 'GENERATES_YEAR' | 'GENERATED_BY_YEAR' | 'CONTROLS_YEAR' | 'CONTROLLED_BY_YEAR'
+
+/** 沿用现有 Conclusion 字段，并增加 module 与 category */
+export interface SanmingConclusion extends Conclusion {
+  module?: string | null
+}
+
+export interface SanmingRequest {
+  /**
+   * 已保存推算记录的 recordId（后端约定 chartId 即 recordId）。
+   * chartId 不能与 profileId / birth 同时提供；没有 recordId 时不传 chartId，改传 profileId 或 birth。
+   */
+  chartId?: number | string | null
+  profileId?: number | null
+  birth?: BirthInput | null
+  options?: ChartOptions
+  /** 不传或为空时返回全部三个模块 */
+  modules?: SanmingModuleKey[]
+}
+
+export interface SanmingDayHourLayer {
+  layer: SanmingLayerKey
+  title: string
+  conclusions: SanmingConclusion[]
+}
+
+export interface SanmingDayHourModule {
+  module: 'day_hour'
+  title: string
+  form: 'MODE'
+  /** 缺时柱时为 false */
+  available: boolean
+  /** 如 `甲辰-甲戌`；缺时柱时可能为 null */
+  key: string | null
+  layers: SanmingDayHourLayer[]
+}
+
+export interface SanmingNayinPillar {
+  position: PillarKey
+  ganZhi: string
+  nayin: string
+  element: SanmingElement | string
+  /** 年柱为 null */
+  relation: SanmingNayinRelation | null
+}
+
+export interface SanmingNayinModule {
+  module: 'nayin'
+  title: string
+  form: 'DIMENSION'
+  pillars: SanmingNayinPillar[]
+  conclusions: SanmingConclusion[]
+}
+
+export interface SanmingSpecialModule {
+  module: 'special_patterns'
+  title: string
+  form: 'DIMENSION'
+  conclusions: SanmingConclusion[]
+}
+
+export type SanmingModule = SanmingDayHourModule | SanmingNayinModule | SanmingSpecialModule
+
+export interface SanmingResult {
+  ruleSetVersion: string
+  modules: SanmingModule[]
+  notices: string[]
+}
+
+export interface SanmingVersion {
+  ruleSetVersion?: string
+  version?: string
+  ruleCount?: number
+  loadedAt?: string
+  modules?: { module: string; title: string; ruleCount: number }[]
+}
+
+/** 专题报告中的《三命通会》增强分区（规范未细化结构，兼容分区对象） */
+export interface SanmingTopicsSection {
+  key?: string
+  title?: string
+  conclusions: SanmingConclusion[]
+  notices?: string[]
 }

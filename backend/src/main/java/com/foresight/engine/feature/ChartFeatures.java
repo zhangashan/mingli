@@ -14,6 +14,18 @@ public class ChartFeatures {
     public void relations(List<RelationInfo> r) { relations = r; }
     public Map<String, Object> values() { return Collections.unmodifiableMap(values); }
 
+    /** 注入《三命通会》柱位、纳音与外格特征（sanming.*）。 */
+    public ChartFeatures withSanming(com.foresight.engine.bazi.BaziTables t, com.foresight.dto.Chart chart) {
+        SanmingFeatures.inject(this, t, chart);
+        return this;
+    }
+
+    /** 注入《三命通会》流年补充特征（sanming.year.*）。 */
+    public ChartFeatures withSanmingYear(com.foresight.engine.bazi.BaziTables t, String dayGz, String yearGz) {
+        SanmingFeatures.injectYear(this, t, dayGz, yearGz);
+        return this;
+    }
+
     public ChartFeatures copy() {
         ChartFeatures c = new ChartFeatures();
         c.values.putAll(values);

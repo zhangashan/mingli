@@ -12,13 +12,15 @@ export interface ReadingContext {
   /** record ids already created for this context, keyed by topic|year|school */
   records: Record<string, number>
   lastRecordId: number | null
+  /** 是否附加《三命通会》专题增强（旧缓存无此字段时视为开启） */
+  includeSanming?: boolean
 }
 
 const CTX = scopedKey('readingContext')
 const INDEX = scopedKey('readingIndex')
 
-const keyOf = (topic: Topic, year: number | null, school: ChildrenSchool, decadeIndex?: number | null) =>
-  `${topic}|${topic === 'YEAR' || topic === 'TIAO_HOU' ? year ?? '' : ''}${topic === 'CHILDREN' ? '|' + school : ''}${topic === 'DECADE' ? '|' + (decadeIndex ?? '') : ''}`
+const keyOf = (topic: Topic, year: number | null, school: ChildrenSchool, decadeIndex?: number | null, includeSanming = true) =>
+  `${includeSanming ? 'sm+' : 'sm-'}|${topic}|${topic === 'YEAR' || topic === 'TIAO_HOU' ? year ?? '' : ''}${topic === 'CHILDREN' ? '|' + school : ''}${topic === 'DECADE' ? '|' + (decadeIndex ?? '') : ''}`
 
 /** Last resort when neither the detail response nor the local cache has the original input: rebuild from the chart. */
 function birthFromChart(chart: Chart): BirthInput {
@@ -57,7 +59,7 @@ export const useReadingStore = defineStore('reading', () => {
     return { favorite: false, shareToken: null, ...r }
   }
 
-  async function start(input: { profileId?: number | null; profileName?: string | null; birth: BirthInput; options: ChartOptions }, topic: Topic = 'OVERALL') {
+  async function start(input: { profileId?: number | null; profileName?: string | null; birth: BirthInput; options: ChartOptions; includeSanming?: boolean }, topic: Topic = 'OVERALL') {
     const ctx: ReadingContext = {
       profileId: input.profileId ?? null,
       profileName: input.profileName ?? null,
@@ -65,6 +67,7 @@ export const useReadingStore = defineStore('reading', () => {
       options: normalizeOptions(input.options),
       records: {},
       lastRecordId: null,
+      includeSanming: input.includeSanming ?? true,
     }
     const detail = await create(ctx, topic, topic === 'YEAR' ? currentYear() : null, ctx.options.childrenSchool)
     context.value = ctx
@@ -75,8 +78,8 @@ export const useReadingStore = defineStore('reading', () => {
 
   async function create(ctx: ReadingContext, topic: Topic, year: number | null, school: ChildrenSchool, save = true, decadeIndex?: number | null) {
     const options = { ...ctx.options, childrenSchool: school }
-    const payload: { profileId: number | null; birth: BirthInput; options: ChartOptions; topic: Topic; targetYear: number | null; decadeIndex?: number; save: boolean } =
-      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save }
+    const payload: { profileId: number | null; birth: BirthInput; options: ChartOptions; topic: Topic; targetYear: number | null; decadeIndex?: number; save: boolean; includeSanming: boolean } =
+      { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save, includeSanming: ctx.includeSanming ?? true }
     if (topic === 'DECADE' && decadeIndex != null) payload.decadeIndex = decadeIndex
     let result: ReadingResult
     try {
@@ -88,9 +91,9 @@ export const useReadingStore = defineStore('reading', () => {
     }
     if (result.recordId !== null) {
       const di = topic === 'DECADE' ? decadeIndex ?? result.report.decadeInfo?.index ?? null : null
-      ctx.records[keyOf(topic, year, school, di)] = result.recordId
+      ctx.records[keyOf(topic, year, school, di, ctx.includeSanming ?? true)] = result.recordId
       // 未指定步序时后端默认当前大运，同时记下默认入口，便于再次进入
-      if (topic === 'DECADE' && decadeIndex == null) ctx.records[keyOf(topic, year, school)] = result.recordId
+      if (topic === 'DECADE' && decadeIndex == null) ctx.records[keyOf(topic, year, school, null, ctx.includeSanming ?? true)] = result.recordId
       ctx.lastRecordId = result.recordId
     }
     return toDetail(result)
@@ -115,7 +118,7 @@ export const useReadingStore = defineStore('reading', () => {
           ...(detailOptions ?? saved?.options ?? { trueSolarTime: detail.chart.calendar.trueSolarTimeApplied, birthplace: detail.chart.calendar.birthplace }),
           childrenSchool,
         }),
-        records: { [keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index)]: recordId },
+        records: { [keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, (ctx?.includeSanming ?? true))]: recordId },
         lastRecordId: recordId,
       }
       context.value = ctx
@@ -126,7 +129,7 @@ export const useReadingStore = defineStore('reading', () => {
         ctx.profileId = detail.profileId ?? null
         ctx.profileName = ctx.profileId != null && saved?.profileId === ctx.profileId ? saved.profileName : null
       }
-      ctx.records[keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index)] ??= recordId
+      ctx.records[keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, ctx.includeSanming ?? true)] ??= recordId
     }
     ctx.lastRecordId = recordId
     current.value = detail
@@ -149,7 +152,7 @@ export const useReadingStore = defineStore('reading', () => {
     const year = opts.year ?? (topic === 'TIAO_HOU' ? null : currentYear())
     const school = opts.school ?? ctx.options.childrenSchool
     const decadeIndex = topic === 'DECADE' ? opts.decadeIndex ?? null : null
-    const key = keyOf(topic, year, school, decadeIndex)
+    const key = keyOf(topic, year, school, decadeIndex, ctx.includeSanming ?? true)
     const existing = ctx.records[key]
     if (existing) {
       try {
@@ -186,6 +189,14 @@ export const useReadingStore = defineStore('reading', () => {
     favoriteCount.value = Math.max(0, favoriteCount.value + (favorite ? 1 : -1))
   }
 
+  /** 切换《三命通会》专题增强；之后的专题切换按新开关重新推算 */
+  function setIncludeSanming(value: boolean) {
+    const ctx = context.value
+    if (!ctx || (ctx.includeSanming ?? true) === value) return
+    ctx.includeSanming = value
+    persist()
+  }
+
   function reset() {
     context.value = null
     current.value = null
@@ -193,5 +204,5 @@ export const useReadingStore = defineStore('reading', () => {
     writeStore(CTX, null)
   }
 
-  return { context, current, favoriteCount, start, open, show, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset }
+  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset }
 })

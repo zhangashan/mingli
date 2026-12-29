@@ -1,0 +1,3708 @@
+[
+ {
+  "id": "SMTH-SP-NQLB",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "壬骑龙背",
+  "name": "壬骑龙背",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "壬辰"
+    },
+    {
+     "path": "sanming.count.辰",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.丁",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.己",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.戌",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "此格以壬日坐辰，壬以丁为财，己为官，壬用支辰暗冲戌中丁、戊，壬日得财官之贵，柱中须辰多方能冲起，再得一寅字合住财官为妙，不宜财官显露",
+  "plainTextTemplate": "壬辰日且柱中辰多，以辰暗冲戌中的财官，财官不显露，构成壬骑龙背格。若再有一寅合住财官更好。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "壬骑龙背",
+   "textTemplate": "此格以壬日坐辰，壬以丁为财，己为官，壬用支辰暗冲戌中丁、戊，壬日得财官之贵，柱中须辰多方能冲起，再得一寅字合住财官为妙，不宜财官显露",
+   "plainTextTemplate": "壬辰日且柱中辰多，以辰暗冲戌中的财官，财官不显露，构成壬骑龙背格。若再有一寅合住财官更好。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "壬骑龙背"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "壬骑龙背",
+    "lineStart": 823,
+    "lineEnd": 823,
+    "quote": "此格以壬日坐辰，壬以丁为财，己为官，壬用支辰暗冲戌中丁、戊，壬日得财官之贵，柱中须辰多方能冲起，再得一寅字合住财官为妙，不宜财官显露",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-ZYSL",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "子遥巳禄",
+  "name": "子遥巳禄",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.dayHour",
+     "op": "eq",
+     "value": "甲子-甲子"
+    },
+    {
+     "path": "sanming.count.庚",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.辛",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.酉",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "甲子日再遇子时，畏庚辛申酉丑午",
+  "plainTextTemplate": "甲子日又逢甲子时，柱中没有庚、辛、申、酉、丑、午，构成子遥巳禄格，以两子遥合巳中之气而引出官星。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "子遥巳禄",
+   "textTemplate": "甲子日再遇子时，畏庚辛申酉丑午",
+   "plainTextTemplate": "甲子日又逢甲子时，柱中没有庚、辛、申、酉、丑、午，构成子遥巳禄格，以两子遥合巳中之气而引出官星。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "子遥巳禄"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "子遥巳禄",
+    "lineStart": 825,
+    "lineEnd": 825,
+    "quote": "甲子日再遇子时，畏庚辛申酉丑午",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CYSL-X",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "丑遥巳禄（辛丑）",
+  "name": "丑遥巳禄（辛丑）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "辛丑"
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.未",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丙",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丁",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "此格只有辛丑、癸丑二日，辛以丙为官，癸以戊为官，丙戊禄在巳，惟丑能破巳，柱中多逢丑地，则丙戊之禄出，辛癸遥合得官星，忌见子绊未冲，巳字填实，不过虚名虚利而已",
+  "plainTextTemplate": "辛丑日且柱中丑多，以丑破出巳中丙火官星，没有子绊、未冲、巳字填实，也无丙丁午显露，构成丑遥巳禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "丑遥巳禄（辛丑）",
+   "textTemplate": "此格只有辛丑、癸丑二日，辛以丙为官，癸以戊为官，丙戊禄在巳，惟丑能破巳，柱中多逢丑地，则丙戊之禄出，辛癸遥合得官星，忌见子绊未冲，巳字填实，不过虚名虚利而已",
+   "plainTextTemplate": "辛丑日且柱中丑多，以丑破出巳中丙火官星，没有子绊、未冲、巳字填实，也无丙丁午显露，构成丑遥巳禄格。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "丑遥巳禄（辛丑）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "丑遥巳禄",
+    "lineStart": 827,
+    "lineEnd": 827,
+    "quote": "此格只有辛丑、癸丑二日，辛以丙为官，癸以戊为官，丙戊禄在巳，惟丑能破巳，柱中多逢丑地，则丙戊之禄出，辛癸遥合得官星，忌见子绊未冲，巳字填实，不过虚名虚利而已",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CYSL-G",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "丑遥巳禄（癸丑）",
+  "name": "丑遥巳禄（癸丑）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "癸丑"
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.未",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.戊",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.己",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "无丙丁巳午，辛日之纯粹，无戊己巳午，癸日之纯粹，再无冲绊，为人淳厚，富贵双全",
+  "plainTextTemplate": "癸丑日且柱中丑多，没有戊、己、巳、午，也无冲绊，构成纯粹的丑遥巳禄格，为人淳厚，富贵可期。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "丑遥巳禄（癸丑）",
+   "textTemplate": "无丙丁巳午，辛日之纯粹，无戊己巳午，癸日之纯粹，再无冲绊，为人淳厚，富贵双全",
+   "plainTextTemplate": "癸丑日且柱中丑多，没有戊、己、巳、午，也无冲绊，构成纯粹的丑遥巳禄格，为人淳厚，富贵可期。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "丑遥巳禄（癸丑）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "丑遥巳禄",
+    "lineStart": 827,
+    "lineEnd": 827,
+    "quote": "无丙丁巳午，辛日之纯粹，无戊己巳午，癸日之纯粹，再无冲绊，为人淳厚，富贵双全",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CHLM-J",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲合官星（甲日）",
+  "name": "冲合官星（甲日）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "eq",
+     "value": "甲"
+    },
+    {
+     "path": "sanming.count.卯",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.酉",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.辛",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如甲日生人，柱无酉辛丑，有卯多冲酉，巳酉合丑为甲日正官，喜壬癸生助，忌酉辛填实",
+  "plainTextTemplate": "甲日柱中没有酉、辛、丑，而有多个卯冲出酉中辛金作为正官，喜壬癸生助。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲合官星（甲日）",
+   "textTemplate": "如甲日生人，柱无酉辛丑，有卯多冲酉，巳酉合丑为甲日正官，喜壬癸生助，忌酉辛填实",
+   "plainTextTemplate": "甲日柱中没有酉、辛、丑，而有多个卯冲出酉中辛金作为正官，喜壬癸生助。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲合官星（甲日）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲合禄马",
+    "lineStart": 835,
+    "lineEnd": 835,
+    "quote": "如甲日生人，柱无酉辛丑，有卯多冲酉，巳酉合丑为甲日正官，喜壬癸生助，忌酉辛填实",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CHLM-Y",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲合官星（乙日）",
+  "name": "冲合官星（乙日）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "eq",
+     "value": "乙"
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.庚",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "乙日生人柱无申庚，却有寅冲申，子辰合拱或巳刑出，为乙正官，喜壬癸生助，忌申庚填实。",
+  "plainTextTemplate": "乙日柱中没有申、庚，而有寅冲出申中庚金作为正官，喜壬癸生助。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲合官星（乙日）",
+   "textTemplate": "乙日生人柱无申庚，却有寅冲申，子辰合拱或巳刑出，为乙正官，喜壬癸生助，忌申庚填实。",
+   "plainTextTemplate": "乙日柱中没有申、庚，而有寅冲出申中庚金作为正官，喜壬癸生助。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲合官星（乙日）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲合禄马",
+    "lineStart": 835,
+    "lineEnd": 835,
+    "quote": "乙日生人柱无申庚，却有寅冲申，子辰合拱或巳刑出，为乙正官，喜壬癸生助，忌申庚填实。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CHLM-W",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲合官星（戊日）",
+  "name": "冲合官星（戊日）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "eq",
+     "value": "戊"
+    },
+    {
+     "path": "sanming.count.酉",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.卯",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.乙",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "戊日生人柱无卯乙，却有酉冲卯，亥未合卯，戊得官星，喜壬癸财、丙丁印，忌见卯乙。",
+  "plainTextTemplate": "戊日柱中没有卯、乙，而有酉冲出卯中乙木作为官星，喜壬癸财星和丙丁印星。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲合官星（戊日）",
+   "textTemplate": "戊日生人柱无卯乙，却有酉冲卯，亥未合卯，戊得官星，喜壬癸财、丙丁印，忌见卯乙。",
+   "plainTextTemplate": "戊日柱中没有卯、乙，而有酉冲出卯中乙木作为官星，喜壬癸财星和丙丁印星。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲合官星（戊日）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲合禄马",
+    "lineStart": 835,
+    "lineEnd": 835,
+    "quote": "戊日生人柱无卯乙，却有酉冲卯，亥未合卯，戊得官星，喜壬癸财、丙丁印，忌见卯乙。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CHLM-JI",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲合官星（己日）",
+  "name": "冲合官星（己日）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "eq",
+     "value": "己"
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.甲",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "己日生人柱无寅甲，却有申冲寅，午戌合寅即暗有官星，喜财、印，忌见寅甲。",
+  "plainTextTemplate": "己日柱中没有寅、甲，而有申冲出寅中甲木作为官星，喜财星与印星。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲合官星（己日）",
+   "textTemplate": "己日生人柱无寅甲，却有申冲寅，午戌合寅即暗有官星，喜财、印，忌见寅甲。",
+   "plainTextTemplate": "己日柱中没有寅、甲，而有申冲出寅中甲木作为官星，喜财星与印星。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲合官星（己日）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲合禄马",
+    "lineStart": 835,
+    "lineEnd": 835,
+    "quote": "己日生人柱无寅甲，却有申冲寅，午戌合寅即暗有官星，喜财、印，忌见寅甲。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-PG",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "破官格",
+  "name": "破官格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "癸卯",
+      "癸酉",
+      "甲午"
+     ]
+    },
+    {
+     "path": "sanming.stemGroup.官煞",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGroup.财",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGroup.印",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "四柱元无财官印绶，却有破官之辰，如癸卯日破出午中己土为官，癸酉日破出辰中戊土为官，甲午日破出酉中辛金为官",
+  "plainTextTemplate": "癸卯、癸酉或甲午日，天干不见财、官、印，借日支破出官星，构成破官格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "破官格",
+   "textTemplate": "四柱元无财官印绶，却有破官之辰，如癸卯日破出午中己土为官，癸酉日破出辰中戊土为官，甲午日破出酉中辛金为官",
+   "plainTextTemplate": "癸卯、癸酉或甲午日，天干不见财、官、印，借日支破出官星，构成破官格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "破官格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "破官",
+    "lineStart": 837,
+    "lineEnd": 837,
+    "quote": "四柱元无财官印绶，却有破官之辰，如癸卯日破出午中己土为官，癸酉日破出辰中戊土为官，甲午日破出酉中辛金为官",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-FC",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "飞财格",
+  "name": "飞财格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.same.monthDayStem",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "sanming.same.dayHourBranch",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "日干同月干，日支同时支，冲出对宫之财是也。得此格当发财禄",
+  "plainTextTemplate": "日干与月干相同、日支与时支相同，冲出对宫的财星，构成飞财格，有利于求财。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "飞财格",
+   "textTemplate": "日干同月干，日支同时支，冲出对宫之财是也。得此格当发财禄",
+   "plainTextTemplate": "日干与月干相同、日支与时支相同，冲出对宫的财星，构成飞财格，有利于求财。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "飞财格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "飞财",
+    "lineStart": 841,
+    "lineEnd": 841,
+    "quote": "日干同月干，日支同时支，冲出对宫之财是也。得此格当发财禄",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-PC",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "破财格",
+  "name": "破财格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "乙卯",
+      "庚申",
+      "辛酉",
+      "丙午",
+      "丁未",
+      "壬子",
+      "癸丑"
+     ]
+    },
+    {
+     "path": "sanming.stemGroup.财",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGroup.官煞",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "合此格者，多能横发取不意之财。",
+  "plainTextTemplate": "乙卯、庚申、辛酉、丙午、丁未、壬子、癸丑等日主自强之日，天干不见财官，借日支破出财星，多能获得意外之财。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "破财格",
+   "textTemplate": "合此格者，多能横发取不意之财。",
+   "plainTextTemplate": "乙卯、庚申、辛酉、丙午、丁未、壬子、癸丑等日主自强之日，天干不见财官，借日支破出财星，多能获得意外之财。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "破财格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "破财",
+    "lineStart": 843,
+    "lineEnd": 843,
+    "quote": "合此格者，多能横发取不意之财。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-HWBS",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "虎午奔巳",
+  "name": "虎午奔巳",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "辛",
+      "癸"
+     ]
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格乃辛癸日见丑寅，取寅刑、丑合，刑合出巳中丙戊为辛癸官星，更得一酉字合贵为妙，有刑无合，禄不能住，柱见申巳，即不入格。",
+  "plainTextTemplate": "辛日或癸日，柱中有丑和寅，以寅刑、丑合引出巳中官星，且不见申、巳，构成虎午奔巳格。再有一酉合住更好。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "虎午奔巳",
+   "textTemplate": "此格乃辛癸日见丑寅，取寅刑、丑合，刑合出巳中丙戊为辛癸官星，更得一酉字合贵为妙，有刑无合，禄不能住，柱见申巳，即不入格。",
+   "plainTextTemplate": "辛日或癸日，柱中有丑和寅，以寅刑、丑合引出巳中官星，且不见申、巳，构成虎午奔巳格。再有一酉合住更好。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "虎午奔巳"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "虎午奔巳",
+    "lineStart": 849,
+    "lineEnd": 849,
+    "quote": "此格乃辛癸日见丑寅，取寅刑、丑合，刑合出巳中丙戊为辛癸官星，更得一酉字合贵为妙，有刑无合，禄不能住，柱见申巳，即不入格。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-YJZS",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "羊击猪蛇",
+  "name": "羊击猪蛇",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "辛未",
+      "癸未"
+     ]
+    },
+    {
+     "path": "sanming.count.未",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格乃辛未、癸未二日，以二三未字合起亥字，冲出巳中丙戊为辛癸之官",
+  "plainTextTemplate": "辛未或癸未日，柱中有两三个未，合起亥而冲出巳中官星，构成羊击猪蛇格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "羊击猪蛇",
+   "textTemplate": "此格乃辛未、癸未二日，以二三未字合起亥字，冲出巳中丙戊为辛癸之官",
+   "plainTextTemplate": "辛未或癸未日，柱中有两三个未，合起亥而冲出巳中官星，构成羊击猪蛇格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "羊击猪蛇"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "羊击猪蛇",
+    "lineStart": 851,
+    "lineEnd": 851,
+    "quote": "此格乃辛未、癸未二日，以二三未字合起亥字，冲出巳中丙戊为辛癸之官",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-LYCY",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "六阴朝阳",
+  "name": "六阴朝阳",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.stemHour",
+     "op": "eq",
+     "value": "辛-戊子"
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丙",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "申",
+      "辰",
+      "亥",
+      "卯",
+      "未",
+      "酉"
+     ]
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "此格只宜生申辰亥卯未酉月",
+  "plainTextTemplate": "辛日生在戊子时，柱中只有一个子，没有午冲、丑绊和丙巳填实，并生于申、辰、亥、卯、未、酉月，构成六阴朝阳格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "六阴朝阳",
+   "textTemplate": "此格只宜生申辰亥卯未酉月",
+   "plainTextTemplate": "辛日生在戊子时，柱中只有一个子，没有午冲、丑绊和丙巳填实，并生于申、辰、亥、卯、未、酉月，构成六阴朝阳格。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "六阴朝阳"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "六阴朝阳",
+    "lineStart": 853,
+    "lineEnd": 853,
+    "quote": "此格只宜生申辰亥卯未酉月",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-LYSG",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "六乙子时格",
+  "name": "六乙子时格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.stemHour",
+     "op": "eq",
+     "value": "乙-丙子"
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.庚",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.酉",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.辛",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "乙用庚金为官星，得丙子时，以子上丙火遥归巳中本禄，巳来合申，申来动子，是谓申子辰三合会贵，谓申中带将庚来，乙日得官星",
+  "plainTextTemplate": "乙日生在丙子时，柱中没有午冲、丑绊，也不见申庚酉辛显露，借丙子遥引官星成格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "六乙子时格",
+   "textTemplate": "乙用庚金为官星，得丙子时，以子上丙火遥归巳中本禄，巳来合申，申来动子，是谓申子辰三合会贵，谓申中带将庚来，乙日得官星",
+   "plainTextTemplate": "乙日生在丙子时，柱中没有午冲、丑绊，也不见申庚酉辛显露，借丙子遥引官星成格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "六乙子时格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "六乙鼠贵",
+    "lineStart": 861,
+    "lineEnd": 861,
+    "quote": "乙用庚金为官星，得丙子时，以子上丙火遥归巳中本禄，巳来合申，申来动子，是谓申子辰三合会贵，谓申中带将庚来，乙日得官星",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-RLGS",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "日禄归时",
+  "name": "日禄归时",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "any": [
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "甲-丙寅"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "丁-丙午"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "戊-丁巳"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "己-庚午"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "庚-甲申"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "壬-辛亥"
+      },
+      {
+       "path": "sanming.stemHour",
+       "op": "eq",
+       "value": "癸-壬子"
+      }
+     ]
+    },
+    {
+     "path": "sanming.stemGroup.官煞",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "日禄归时没官星，号青云得路。此格有七日：甲寅、丁午、戊巳、己午、庚申、壬亥、癸子，日主之禄归于时位",
+  "plainTextTemplate": "日主的禄位落在时支，天干不见官星，构成日禄归时格，古称青云得路。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "日禄归时",
+   "textTemplate": "日禄归时没官星，号青云得路。此格有七日：甲寅、丁午、戊巳、己午、庚申、壬亥、癸子，日主之禄归于时位",
+   "plainTextTemplate": "日主的禄位落在时支，天干不见官星，构成日禄归时格，古称青云得路。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "日禄归时"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "日禄归时",
+    "lineStart": 869,
+    "lineEnd": 869,
+    "quote": "日禄归时没官星，号青云得路。此格有七日：甲寅、丁午、戊巳、己午、庚申、壬亥、癸子，日主之禄归于时位",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-GL",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "拱禄格",
+  "name": "拱禄格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "path": "sanming.dayHour",
+         "op": "eq",
+         "value": "癸亥-癸丑"
+        },
+        {
+         "path": "sanming.dayHour",
+         "op": "eq",
+         "value": "癸丑-癸亥"
+        }
+       ]
+      },
+      {
+       "path": "sanming.count.子",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "any": [
+        {
+         "path": "sanming.dayHour",
+         "op": "eq",
+         "value": "丁巳-丁未"
+        },
+        {
+         "path": "sanming.dayHour",
+         "op": "eq",
+         "value": "己未-己巳"
+        }
+       ]
+      },
+      {
+       "path": "sanming.count.午",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "戊辰-戊午"
+      },
+      {
+       "path": "sanming.count.巳",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "拱禄有五日五时，癸亥、癸丑，癸丑、癸亥拱子禄：丁巳、丁未，己未、己巳拱午禄；戊辰、戊午拱巳禄。",
+  "plainTextTemplate": "日柱与时柱同干，两支暗夹日主的禄位，且该禄位没有填实，构成拱禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "拱禄格",
+   "textTemplate": "拱禄有五日五时，癸亥、癸丑，癸丑、癸亥拱子禄：丁巳、丁未，己未、己巳拱午禄；戊辰、戊午拱巳禄。",
+   "plainTextTemplate": "日柱与时柱同干，两支暗夹日主的禄位，且该禄位没有填实，构成拱禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "拱禄格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "拱禄拱贵",
+    "lineStart": 871,
+    "lineEnd": 871,
+    "quote": "拱禄有五日五时，癸亥、癸丑，癸丑、癸亥拱子禄：丁巳、丁未，己未、己巳拱午禄；戊辰、戊午拱巳禄。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-GG",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "拱官格",
+  "name": "拱官格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "甲申-甲戌"
+      },
+      {
+       "path": "sanming.count.酉",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "乙未-乙酉"
+      },
+      {
+       "path": "sanming.count.申",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "甲寅-甲子"
+      },
+      {
+       "path": "sanming.count.丑",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "戊申-戊午"
+      },
+      {
+       "path": "sanming.count.未",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.dayHour",
+       "op": "eq",
+       "value": "辛丑-辛卯"
+      },
+      {
+       "path": "sanming.count.寅",
+       "op": "eq",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "拱禄拱贵，填实则凶。拱，向也，夹也。",
+  "plainTextTemplate": "日柱与时柱同干，两支暗夹官星所在之位，且该位没有填实，构成拱官之格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "拱官格",
+   "textTemplate": "拱禄拱贵，填实则凶。拱，向也，夹也。",
+   "plainTextTemplate": "日柱与时柱同干，两支暗夹官星所在之位，且该位没有填实，构成拱官之格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "拱官格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "拱禄拱贵",
+    "lineStart": 871,
+    "lineEnd": 871,
+    "quote": "拱禄拱贵，填实则凶。拱，向也，夹也。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CL-G",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲禄格（庚寅）",
+  "name": "冲禄格（庚寅）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "庚寅"
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.丙",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格如庚禄申，柱中无申，得庚寅日，年月时再有寅字，并冲申为庚之禄。",
+  "plainTextTemplate": "庚寅日，柱中无申而另有寅，并冲出申作为庚金之禄，构成冲禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲禄格（庚寅）",
+   "textTemplate": "此格如庚禄申，柱中无申，得庚寅日，年月时再有寅字，并冲申为庚之禄。",
+   "plainTextTemplate": "庚寅日，柱中无申而另有寅，并冲出申作为庚金之禄，构成冲禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲禄格（庚寅）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲禄",
+    "lineStart": 879,
+    "lineEnd": 879,
+    "quote": "此格如庚禄申，柱中无申，得庚寅日，年月时再有寅字，并冲申为庚之禄。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CL-J",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "冲禄格（甲申）",
+  "name": "冲禄格（甲申）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "甲申"
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.庚",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "甲禄在寅，柱中无寅，却得甲申日，年月时再有申字，并冲寅为甲之禄。",
+  "plainTextTemplate": "甲申日，柱中无寅而另有申，并冲出寅作为甲木之禄，构成冲禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "冲禄格（甲申）",
+   "textTemplate": "甲禄在寅，柱中无寅，却得甲申日，年月时再有申字，并冲寅为甲之禄。",
+   "plainTextTemplate": "甲申日，柱中无寅而另有申，并冲出寅作为甲木之禄，构成冲禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "冲禄格（甲申）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "冲禄",
+    "lineStart": 879,
+    "lineEnd": 879,
+    "quote": "甲禄在寅，柱中无寅，却得甲申日，年月时再有申字，并冲寅为甲之禄。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-LRQG",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "六壬趋艮",
+  "name": "六壬趋艮",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.stemHour",
+     "op": "eq",
+     "value": "壬-壬寅"
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格乃六壬日见甲寅时，合出亥中壬禄，即暗禄格。经云：明禄不如暗禄是也。忌亥字填实",
+  "plainTextTemplate": "壬日生在寅时，以寅合出亥中壬禄，且亥字没有填实，构成六壬趋艮的暗禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "六壬趋艮",
+   "textTemplate": "此格乃六壬日见甲寅时，合出亥中壬禄，即暗禄格。经云：明禄不如暗禄是也。忌亥字填实",
+   "plainTextTemplate": "壬日生在寅时，以寅合出亥中壬禄，且亥字没有填实，构成六壬趋艮的暗禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "六壬趋艮"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "六壬趋艮",
+    "lineStart": 881,
+    "lineEnd": 881,
+    "quote": "此格乃六壬日见甲寅时，合出亥中壬禄，即暗禄格。经云：明禄不如暗禄是也。忌亥字填实",
+    "note": null
+   }
+  ],
+  "status": "reviewed",
+  "notes": "底本作“甲寅时”。壬日寅时依五鼠遁为壬寅，卷九亦有“壬寅日壬寅时，壬趋艮格”，故条件取壬寅时。"
+ },
+ {
+  "id": "SMTH-SP-LJQQ",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "六甲趋干",
+  "name": "六甲趋干",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.stemHour",
+     "op": "eq",
+     "value": "甲-乙亥"
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格乃六甲日见亥。亥，天门之位，北极之垣，甲木赖之长生。又亥能合出寅中本禄，与趋艮同。忌寅字填实，巳字刑冲。",
+  "plainTextTemplate": "甲日生在亥时，亥是甲木长生之地，又能合出寅中本禄，且不见寅字填实和巳字刑冲，构成六甲趋干格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "六甲趋干",
+   "textTemplate": "此格乃六甲日见亥。亥，天门之位，北极之垣，甲木赖之长生。又亥能合出寅中本禄，与趋艮同。忌寅字填实，巳字刑冲。",
+   "plainTextTemplate": "甲日生在亥时，亥是甲木长生之地，又能合出寅中本禄，且不见寅字填实和巳字刑冲，构成六甲趋干格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "六甲趋干"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "六甲趋干",
+    "lineStart": 883,
+    "lineEnd": 883,
+    "quote": "此格乃六甲日见亥。亥，天门之位，北极之垣，甲木赖之长生。又亥能合出寅中本禄，与趋艮同。忌寅字填实，巳字刑冲。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CGSM",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "财官双美",
+  "name": "财官双美",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "壬午",
+    "癸巳"
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "壬以丁火为财马，己土为官禄，俱禄于午；癸以丙火为正财，戊土为正官，俱禄于巳。",
+  "plainTextTemplate": "壬午日或癸巳日，日支同时藏有正财与正官，财官兼备，构成财官双美。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "财官双美",
+   "textTemplate": "壬以丁火为财马，己土为官禄，俱禄于午；癸以丙火为正财，戊土为正官，俱禄于巳。",
+   "plainTextTemplate": "壬午日或癸巳日，日支同时藏有正财与正官，财官兼备，构成财官双美。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "财官双美"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "财官双美",
+    "lineStart": 887,
+    "lineEnd": 887,
+    "quote": "壬以丁火为财马，己土为官禄，俱禄于午；癸以丙火为正财，戊土为正官，俱禄于巳。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-FDXQ",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "福德秀气",
+  "name": "福德秀气",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "乙巳",
+      "乙酉",
+      "乙丑",
+      "丁巳",
+      "丁酉",
+      "丁丑",
+      "己巳",
+      "己酉",
+      "己丑",
+      "癸巳",
+      "癸酉",
+      "癸丑",
+      "辛巳",
+      "辛酉",
+      "辛丑"
+     ]
+    },
+    {
+     "path": "sanming.branchFrame",
+     "op": "eq",
+     "value": "METAL"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格专以巳酉丑金局而看所得天干",
+  "plainTextTemplate": "阴干日主坐巳、酉、丑，地支又成巳酉丑金局，构成福德秀气格，需结合日干来看取用。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "福德秀气",
+   "textTemplate": "此格专以巳酉丑金局而看所得天干",
+   "plainTextTemplate": "阴干日主坐巳、酉、丑，地支又成巳酉丑金局，构成福德秀气格，需结合日干来看取用。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "福德秀气"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "福德秀气",
+    "lineStart": 918,
+    "lineEnd": 918,
+    "quote": "此格专以巳酉丑金局而看所得天干",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-LYHH",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "禄元互换",
+  "name": "禄元互换",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "path": "sanming.dayHour",
+     "op": "eq",
+     "value": "戊申-乙卯"
+    },
+    {
+     "path": "sanming.dayHour",
+     "op": "eq",
+     "value": "丁酉-壬寅"
+    },
+    {
+     "path": "sanming.dayHour",
+     "op": "eq",
+     "value": "丙子-癸巳"
+    },
+    {
+     "path": "sanming.dayHour",
+     "op": "eq",
+     "value": "庚子-丁亥"
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "戊申日见乙卯时，戊取卯中乙木为官，乙取申中庚金为官，互换成其贵禄，柱中喜壬癸为财，生助乙木官星，运临官旺乡，便是贵命",
+  "plainTextTemplate": "日柱与时柱互相以对方地支中的官星为用，构成禄元互换格，行官旺之运更有利。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "禄元互换",
+   "textTemplate": "戊申日见乙卯时，戊取卯中乙木为官，乙取申中庚金为官，互换成其贵禄，柱中喜壬癸为财，生助乙木官星，运临官旺乡，便是贵命",
+   "plainTextTemplate": "日柱与时柱互相以对方地支中的官星为用，构成禄元互换格，行官旺之运更有利。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "禄元互换"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "禄元互换",
+    "lineStart": 940,
+    "lineEnd": 940,
+    "quote": "戊申日见乙卯时，戊取卯中乙木为官，乙取申中庚金为官，互换成其贵禄，柱中喜壬癸为财，生助乙木官星，运临官旺乡，便是贵命",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-ZWSB",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "子午双包",
+  "name": "子午双包",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "sanming.count.子",
+       "op": "eq",
+       "value": 2
+      },
+      {
+       "path": "sanming.count.午",
+       "op": "eq",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.count.午",
+       "op": "eq",
+       "value": 2
+      },
+      {
+       "path": "sanming.count.子",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "sanming.count.子",
+       "op": "eq",
+       "value": 2
+      },
+      {
+       "path": "sanming.count.午",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "人命或两子两午，或两午包一子，或两子包一午，有水火既济之道，阳生阴生之机，遇者主贵。",
+  "plainTextTemplate": "地支中两子两午，或两午包一子、两子包一午，有水火既济之象，有利于发展。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "子午双包",
+   "textTemplate": "人命或两子两午，或两午包一子，或两子包一午，有水火既济之道，阳生阴生之机，遇者主贵。",
+   "plainTextTemplate": "地支中两子两午，或两午包一子、两子包一午，有水火既济之象，有利于发展。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "子午双包"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "子午双包",
+    "lineStart": 942,
+    "lineEnd": 942,
+    "quote": "人命或两子两午，或两午包一子，或两子包一午，有水火既济之道，阳生阴生之机，遇者主贵。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-QLFX",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "青龙伏形",
+  "name": "青龙伏形",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "甲申",
+      "甲戌",
+      "乙巳",
+      "乙酉",
+      "乙丑"
+     ]
+    },
+    {
+     "path": "sanming.stemGod.伤官",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如甲申、甲戌、乙巳、乙酉、乙丑，此五日生，坐下财官，俱要月令有托，官星得地，不见伤官之神，金木相停为合象。",
+  "plainTextTemplate": "甲申、甲戌、乙巳、乙酉、乙丑日，坐下有财官，天干不见伤官，构成青龙伏形，宜月令有托、金木相当。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "青龙伏形",
+   "textTemplate": "如甲申、甲戌、乙巳、乙酉、乙丑，此五日生，坐下财官，俱要月令有托，官星得地，不见伤官之神，金木相停为合象。",
+   "plainTextTemplate": "甲申、甲戌、乙巳、乙酉、乙丑日，坐下有财官，天干不见伤官，构成青龙伏形，宜月令有托、金木相当。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "青龙伏形"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "青龙伏形",
+    "lineStart": 944,
+    "lineEnd": 944,
+    "quote": "如甲申、甲戌、乙巳、乙酉、乙丑，此五日生，坐下财官，俱要月令有托，官星得地，不见伤官之神，金木相停为合象。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-BHCS",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "白虎持势",
+  "name": "白虎持势",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "庚午",
+    "庚寅",
+    "庚戌",
+    "辛巳",
+    "辛卯",
+    "辛未"
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如庚午、庚寅、庚戌、辛巳、辛卯、辛未，此六日生，坐下财官印贵，要日主有托受生气，或官旺得时有助，不见财官，用官必贵，用财必富",
+  "plainTextTemplate": "庚午、庚寅、庚戌、辛巳、辛卯、辛未日，坐下有财官印，构成白虎持势，宜日主有依托或官星得时。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "白虎持势",
+   "textTemplate": "如庚午、庚寅、庚戌、辛巳、辛卯、辛未，此六日生，坐下财官印贵，要日主有托受生气，或官旺得时有助，不见财官，用官必贵，用财必富",
+   "plainTextTemplate": "庚午、庚寅、庚戌、辛巳、辛卯、辛未日，坐下有财官印，构成白虎持势，宜日主有依托或官星得时。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "白虎持势"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "白虎持势",
+    "lineStart": 948,
+    "lineEnd": 948,
+    "quote": "如庚午、庚寅、庚戌、辛巳、辛卯、辛未，此六日生，坐下财官印贵，要日主有托受生气，或官旺得时有助，不见财官，用官必贵，用财必富",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-ZQCF",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "朱雀乘风",
+  "name": "朱雀乘风",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "丙子",
+    "丁亥",
+    "丙申",
+    "丙辰",
+    "丁酉",
+    "丁丑"
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "丙丁喜居金水之乡，身旺有托富贵。如丙子、丁亥，水火既济",
+  "plainTextTemplate": "丙丁火日主坐金水之支，构成朱雀乘风，宜日主旺盛而有依托。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "朱雀乘风",
+   "textTemplate": "丙丁喜居金水之乡，身旺有托富贵。如丙子、丁亥，水火既济",
+   "plainTextTemplate": "丙丁火日主坐金水之支，构成朱雀乘风，宜日主旺盛而有依托。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "朱雀乘风"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "朱雀乘风",
+    "lineStart": 952,
+    "lineEnd": 952,
+    "quote": "丙丁喜居金水之乡，身旺有托富贵。如丙子、丁亥，水火既济",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-XWDQ",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "玄武当权",
+  "name": "玄武当权",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "壬寅",
+      "壬午",
+      "壬戌",
+      "壬辰",
+      "癸巳",
+      "癸丑",
+      "癸未"
+     ]
+    },
+    {
+     "not": {
+      "path": "sanming.branchFrame",
+      "op": "eq",
+      "value": "WATER"
+     }
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如壬寅、壬午、壬戌、壬辰、癸巳、癸丑、癸未，俱坐下财官印，若身旺有依托，官星通月令生气，为贵",
+  "plainTextTemplate": "壬癸水日主坐下财官印，且地支不成水局，构成玄武当权，宜日主有依托、官星通月令。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "玄武当权",
+   "textTemplate": "如壬寅、壬午、壬戌、壬辰、癸巳、癸丑、癸未，俱坐下财官印，若身旺有依托，官星通月令生气，为贵",
+   "plainTextTemplate": "壬癸水日主坐下财官印，且地支不成水局，构成玄武当权，宜日主有依托、官星通月令。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "玄武当权"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "玄武当权",
+    "lineStart": 956,
+    "lineEnd": 956,
+    "quote": "如壬寅、壬午、壬戌、壬辰、癸巳、癸丑、癸未，俱坐下财官印，若身旺有依托，官星通月令生气，为贵",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-GCDW",
+  "module": "special_patterns",
+  "category": "special_patterns.day_pillar",
+  "title": "勾陈得位",
+  "name": "勾陈得位",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "戊寅",
+      "戊辰",
+      "戊子",
+      "戊申",
+      "己卯",
+      "己亥",
+      "己未"
+     ]
+    },
+    {
+     "path": "sanming.stemGod.伤官",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGod.劫财",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "皆坐下财官印，若身旺，官得时者贵，财得时者富，不见伤官劫财为妙",
+  "plainTextTemplate": "戊己土日主坐下财官印，天干不见伤官和劫财，构成勾陈得位。官得时利于名位，财得时利于财富。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "勾陈得位",
+   "textTemplate": "皆坐下财官印，若身旺，官得时者贵，财得时者富，不见伤官劫财为妙",
+   "plainTextTemplate": "戊己土日主坐下财官印，天干不见伤官和劫财，构成勾陈得位。官得时利于名位，财得时利于财富。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "勾陈得位"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "勾陈得位",
+    "lineStart": 962,
+    "lineEnd": 962,
+    "quote": "皆坐下财官印，若身旺，官得时者贵，财得时者富，不见伤官劫财为妙",
+    "note": null
+   }
+  ],
+  "status": "reviewed",
+  "notes": "底本作“乙卯”，依戊己日序校为己卯。"
+ },
+ {
+  "id": "SMTH-SP-QZ",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "曲直格",
+  "name": "曲直格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "乙"
+     ]
+    },
+    {
+     "path": "sanming.branchFrame",
+     "op": "eq",
+     "value": "WOOD"
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "gte",
+     "value": 1
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "甲乙日得亥卯未局，柱中须有亥字带印为入格",
+  "plainTextTemplate": "甲乙日主，地支成亥卯未木局并带亥水之印，入曲直格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "曲直格",
+   "textTemplate": "甲乙日得亥卯未局，柱中须有亥字带印为入格",
+   "plainTextTemplate": "甲乙日主，地支成亥卯未木局并带亥水之印，入曲直格。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "曲直格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "曲直",
+    "lineStart": 972,
+    "lineEnd": 972,
+    "quote": "甲乙日得亥卯未局，柱中须有亥字带印为入格",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-YS",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "炎上格",
+  "name": "炎上格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "丙",
+      "丁"
+     ]
+    },
+    {
+     "path": "sanming.branchFrame",
+     "op": "eq",
+     "value": "FIRE"
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "gte",
+     "value": 1
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "丙丁日遇寅午戌局，柱中须有寅字带印为入格",
+  "plainTextTemplate": "丙丁日主，地支成寅午戌火局并带寅木之印，入炎上格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "炎上格",
+   "textTemplate": "丙丁日遇寅午戌局，柱中须有寅字带印为入格",
+   "plainTextTemplate": "丙丁日主，地支成寅午戌火局并带寅木之印，入炎上格。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "特殊格局",
+    "炎上格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "炎上",
+    "lineStart": 978,
+    "lineEnd": 978,
+    "quote": "丙丁日遇寅午戌局，柱中须有寅字带印为入格",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-CG",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "从革格",
+  "name": "从革格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "eq",
+     "value": "辛"
+    },
+    {
+     "path": "sanming.branchFrame",
+     "op": "eq",
+     "value": "METAL"
+    },
+    {
+     "any": [
+      {
+       "path": "sanming.count.丙",
+       "op": "gte",
+       "value": 1
+      },
+      {
+       "path": "sanming.count.丁",
+       "op": "gte",
+       "value": 1
+      },
+      {
+       "path": "sanming.count.午",
+       "op": "gte",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "辛日见巳酉丑局，须带丙丁巳午一二位方成其器，但不可火多。",
+  "plainTextTemplate": "辛金日主而地支成巳酉丑金局，又带少量丙、丁、午等火气锻炼，构成从革格，火不宜过多。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "从革格",
+   "textTemplate": "辛日见巳酉丑局，须带丙丁巳午一二位方成其器，但不可火多。",
+   "plainTextTemplate": "辛金日主而地支成巳酉丑金局，又带少量丙、丁、午等火气锻炼，构成从革格，火不宜过多。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "从革格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "从革",
+    "lineStart": 982,
+    "lineEnd": 982,
+    "quote": "辛日见巳酉丑局，须带丙丁巳午一二位方成其器，但不可火多。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-RX",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "润下格",
+  "name": "润下格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "壬",
+      "癸"
+     ]
+    },
+    {
+     "path": "sanming.branchFrame",
+     "op": "eq",
+     "value": "WATER"
+    },
+    {
+     "path": "sanming.count.卯",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "壬癸日见申子辰全",
+  "plainTextTemplate": "壬癸日主，地支申子辰水局齐全，且不见卯、巳，构成润下格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "润下格",
+   "textTemplate": "壬癸日见申子辰全",
+   "plainTextTemplate": "壬癸日主，地支申子辰水局齐全，且不见卯、巳，构成润下格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "润下格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "润下",
+    "lineStart": 988,
+    "lineEnd": 988,
+    "quote": "壬癸日见申子辰全",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-JS",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "稼穑格",
+  "name": "稼穑格",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "戊",
+      "己"
+     ]
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "辰",
+      "戌",
+      "丑",
+      "未"
+     ]
+    },
+    {
+     "path": "sanming.branchElement.EARTH",
+     "op": "gte",
+     "value": 3
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "戊己忻逢四季，乃为稼穑之名。是戊己生逢季月，喜见木为官，止得一木为妙，木多则土虚",
+  "plainTextTemplate": "戊己日主生于辰戌丑未季月，地支土多，构成稼穑格。喜有一位木为官，木多则土虚。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "稼穑格",
+   "textTemplate": "戊己忻逢四季，乃为稼穑之名。是戊己生逢季月，喜见木为官，止得一木为妙，木多则土虚",
+   "plainTextTemplate": "戊己日主生于辰戌丑未季月，地支土多，构成稼穑格。喜有一位木为官，木多则土虚。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "稼穑格"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "稼穑",
+    "lineStart": 994,
+    "lineEnd": 994,
+    "quote": "戊己忻逢四季，乃为稼穑之名。是戊己生逢季月，喜见木为官，止得一木为妙，木多则土虚",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-JBSQ",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "金白水清",
+  "name": "金白水清",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "庚申",
+      "辛酉"
+     ]
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "AUTUMN"
+    },
+    {
+     "path": "sanming.pillar.hourZhi",
+     "op": "in",
+     "value": [
+      "亥",
+      "子"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此象乃庚申、辛酉日生秋月令，引到时上遇亥子水乡，以金则白，以水则清，无刑冲破害，主富厚。",
+  "plainTextTemplate": "庚申或辛酉日生于秋季，时支为亥或子，金白水清，主家境富厚。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "金白水清",
+   "textTemplate": "此象乃庚申、辛酉日生秋月令，引到时上遇亥子水乡，以金则白，以水则清，无刑冲破害，主富厚。",
+   "plainTextTemplate": "庚申或辛酉日生于秋季，时支为亥或子，金白水清，主家境富厚。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "金白水清"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "金白水清",
+    "lineStart": 1002,
+    "lineEnd": 1002,
+    "quote": "此象乃庚申、辛酉日生秋月令，引到时上遇亥子水乡，以金则白，以水则清，无刑冲破害，主富厚。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-MHJH",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "木火交辉",
+  "name": "木火交辉",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "甲戌",
+      "甲午",
+      "甲寅",
+      "丙午",
+      "丙寅",
+      "丙戌"
+     ]
+    },
+    {
+     "path": "month.season",
+     "op": "in",
+     "value": [
+      "SPRING",
+      "SUMMER"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hourStemElement",
+     "op": "in",
+     "value": [
+      "WOOD",
+      "FIRE"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此象乃甲戌、甲午、甲寅、丙午、丙寅、丙戌等日，生春月或夏月，柱无金水伤坏，时上有木火。",
+  "plainTextTemplate": "甲戌、甲午、甲寅、丙午、丙寅、丙戌等日生于春夏，时上有木火，构成木火交辉之象。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "木火交辉",
+   "textTemplate": "此象乃甲戌、甲午、甲寅、丙午、丙寅、丙戌等日，生春月或夏月，柱无金水伤坏，时上有木火。",
+   "plainTextTemplate": "甲戌、甲午、甲寅、丙午、丙寅、丙戌等日生于春夏，时上有木火，构成木火交辉之象。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "木火交辉"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "木火交辉",
+    "lineStart": 1006,
+    "lineEnd": 1006,
+    "quote": "此象乃甲戌、甲午、甲寅、丙午、丙寅、丙戌等日，生春月或夏月，柱无金水伤坏，时上有木火。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-HTJZ",
+  "module": "special_patterns",
+  "category": "special_patterns.element",
+  "title": "火土夹杂",
+  "name": "火土夹杂",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.charElement.FIRE",
+     "op": "gte",
+     "value": 3
+    },
+    {
+     "path": "sanming.charElement.EARTH",
+     "op": "gte",
+     "value": 3
+    },
+    {
+     "path": "sanming.charElement.METAL",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.charElement.WATER",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "火见土则暗，土宿火则晦，故火自火，土自土，两不相掩为妙",
+  "plainTextTemplate": "命局中火与土大量交错，火被土遮暗、土被火烘燥，宜使两者各得其所。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "火土夹杂",
+   "textTemplate": "火见土则暗，土宿火则晦，故火自火，土自土，两不相掩为妙",
+   "plainTextTemplate": "命局中火与土大量交错，火被土遮暗、土被火烘燥，宜使两者各得其所。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "特殊格局",
+    "火土夹杂"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "火土夹杂",
+    "lineStart": 1012,
+    "lineEnd": 1012,
+    "quote": "火见土则暗，土宿火则晦，故火自火，土自土，两不相掩为妙",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-SWCQ-S",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "四生纯全",
+  "name": "四生纯全",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四生"
+  },
+  "level": "FAIR",
+  "textTemplate": "寅申巳亥四生之局，用物身强，遇之发福。",
+  "plainTextTemplate": "四柱地支寅、申、巳、亥齐全，为四生之局，日主强健者遇之可发福。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "四生纯全",
+   "textTemplate": "寅申巳亥四生之局，用物身强，遇之发福。",
+   "plainTextTemplate": "四柱地支寅、申、巳、亥齐全，为四生之局，日主强健者遇之可发福。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "四生纯全"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "四位纯全",
+    "lineStart": 1016,
+    "lineEnd": 1016,
+    "quote": "寅申巳亥四生之局，用物身强，遇之发福。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-SWCQ-Z",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "四正纯全",
+  "name": "四正纯全",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四正"
+  },
+  "level": "FAIR",
+  "textTemplate": "文为一品邦砥柱，武则分茅挂印成功。",
+  "plainTextTemplate": "四柱地支子、午、卯、酉齐全，古书认为无论从文还是从武，都可能取得很高成就。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "四正纯全",
+   "textTemplate": "文为一品邦砥柱，武则分茅挂印成功。",
+   "plainTextTemplate": "四柱地支子、午、卯、酉齐全，古书认为无论从文还是从武，都可能取得很高成就。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "四正纯全"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "四位纯全",
+    "lineStart": 1016,
+    "lineEnd": 1016,
+    "quote": "文为一品邦砥柱，武则分茅挂印成功。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-SWCQ-K",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "四库纯全",
+  "name": "四库纯全",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四库"
+  },
+  "level": "FAIR",
+  "textTemplate": "四库全时为四贵，位班上列据权衡。",
+  "plainTextTemplate": "四柱地支辰、戌、丑、未齐全，为四库纯全，古书认为可居高位、掌握权衡。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "四库纯全",
+   "textTemplate": "四库全时为四贵，位班上列据权衡。",
+   "plainTextTemplate": "四柱地支辰、戌、丑、未齐全，为四库纯全，古书认为可居高位、掌握权衡。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "四库纯全"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "四位纯全",
+    "lineStart": 1016,
+    "lineEnd": 1016,
+    "quote": "四库全时为四贵，位班上列据权衡。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-TYYQ",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "天元一气",
+  "name": "天元一气",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.same.allStems",
+   "op": "eq",
+   "value": true
+  },
+  "level": "FAIR",
+  "textTemplate": "四干纯一不杂，为天元一气，不可以比肩论，须详其支神有无生化",
+  "plainTextTemplate": "四柱天干完全相同，为天元一气，不能简单按比肩论，还需看地支是否有生化。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "天元一气",
+   "textTemplate": "四干纯一不杂，为天元一气，不可以比肩论，须详其支神有无生化",
+   "plainTextTemplate": "四柱天干完全相同，为天元一气，不能简单按比肩论，还需看地支是否有生化。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "天元一气"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "一气生成",
+    "lineStart": 1022,
+    "lineEnd": 1022,
+    "quote": "四干纯一不杂，为天元一气，不可以比肩论，须详其支神有无生化",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-DYYQ",
+  "module": "special_patterns",
+  "category": "special_patterns.structure",
+  "title": "地支一气",
+  "name": "地支一气",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.same.allBranches",
+   "op": "eq",
+   "value": true
+  },
+  "level": "MIXED",
+  "textTemplate": "天元同者多贵，地支同者间有不贵，轻精重浊之分也。",
+  "plainTextTemplate": "四柱地支完全相同，气势专一。古书认为天干相同多有利，地支相同则未必都有利，需分辨轻重清浊。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "地支一气",
+   "textTemplate": "天元同者多贵，地支同者间有不贵，轻精重浊之分也。",
+   "plainTextTemplate": "四柱地支完全相同，气势专一。古书认为天干相同多有利，地支相同则未必都有利，需分辨轻重清浊。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "特殊格局",
+    "地支一气"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "一气生成",
+    "lineStart": 1034,
+    "lineEnd": 1034,
+    "quote": "天元同者多贵，地支同者间有不贵，轻精重浊之分也。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-FTLM-Z",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "飞天禄马（子）",
+  "name": "飞天禄马（子）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "庚子",
+      "壬子"
+     ]
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "亥",
+      "子"
+     ]
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.丑",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGroup.官煞",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "以格唯有四日：庚子、壬子、辛亥、癸亥，生十月、十一月冬水纯阴，柱无财官，方用。又须月时或年与日同支，方能并冲。",
+  "plainTextTemplate": "庚子或壬子日生于亥、子月，柱中子多而无丑绊、午填，天干不见官星，以众子冲出午中官星，构成飞天禄马格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "飞天禄马（子）",
+   "textTemplate": "以格唯有四日：庚子、壬子、辛亥、癸亥，生十月、十一月冬水纯阴，柱无财官，方用。又须月时或年与日同支，方能并冲。",
+   "plainTextTemplate": "庚子或壬子日生于亥、子月，柱中子多而无丑绊、午填，天干不见官星，以众子冲出午中官星，构成飞天禄马格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "飞天禄马（子）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "飞天禄马",
+    "lineStart": 1231,
+    "lineEnd": 1231,
+    "quote": "以格唯有四日：庚子、壬子、辛亥、癸亥，生十月、十一月冬水纯阴，柱无财官，方用。又须月时或年与日同支，方能并冲。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-FTLM-H",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "飞天禄马（亥）",
+  "name": "飞天禄马（亥）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "辛亥",
+      "癸亥"
+     ]
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "亥",
+      "子"
+     ]
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.寅",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.stemGroup.官煞",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "辛亥日，辛用丙火为官，癸亥日，癸用戊土为官，俱要四柱亥字多，冲出己中丙、戊，则辛、癸得官星",
+  "plainTextTemplate": "辛亥或癸亥日生于亥、子月，柱中亥多而无寅绊、巳填，天干不见官星，以众亥冲出巳中官星，构成飞天禄马格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "飞天禄马（亥）",
+   "textTemplate": "辛亥日，辛用丙火为官，癸亥日，癸用戊土为官，俱要四柱亥字多，冲出己中丙、戊，则辛、癸得官星",
+   "plainTextTemplate": "辛亥或癸亥日生于亥、子月，柱中亥多而无寅绊、巳填，天干不见官星，以众亥冲出巳中官星，构成飞天禄马格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "飞天禄马（亥）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "飞天禄马",
+    "lineStart": 1231,
+    "lineEnd": 1231,
+    "quote": "辛亥日，辛用丙火为官，癸亥日，癸用戊土为官，俱要四柱亥字多，冲出己中丙、戊，则辛、癸得官星",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-DCL-W",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "倒冲禄（丙午）",
+  "name": "倒冲禄（丙午）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "丙午"
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "巳",
+      "午"
+     ]
+    },
+    {
+     "path": "sanming.count.午",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.未",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.壬",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.癸",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "丙以癸水为官，要柱中午多有力，冲出子中癸水，则丙日得官星",
+  "plainTextTemplate": "丙午日生于夏季，柱中午多而有力，冲出子中癸水为官，且无未绊和官星显露，构成倒冲禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "倒冲禄（丙午）",
+   "textTemplate": "丙以癸水为官，要柱中午多有力，冲出子中癸水，则丙日得官星",
+   "plainTextTemplate": "丙午日生于夏季，柱中午多而有力，冲出子中癸水为官，且无未绊和官星显露，构成倒冲禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "倒冲禄（丙午）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "倒冲禄",
+    "lineStart": 1243,
+    "lineEnd": 1243,
+    "quote": "丙以癸水为官，要柱中午多有力，冲出子中癸水，则丙日得官星",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-DCL-S",
+  "module": "special_patterns",
+  "category": "special_patterns.remote",
+  "title": "倒冲禄（丁巳）",
+  "name": "倒冲禄（丁巳）",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "eq",
+     "value": "丁巳"
+    },
+    {
+     "path": "month.zhi",
+     "op": "in",
+     "value": [
+      "巳",
+      "午"
+     ]
+    },
+    {
+     "path": "sanming.count.巳",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "sanming.count.申",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.辰",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.亥",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.子",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.壬",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "sanming.count.癸",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "丁以壬水为官，要柱中巳多有力，冲出亥中壬水，则丁日得官星。",
+  "plainTextTemplate": "丁巳日生于夏季，柱中巳多而有力，冲出亥中壬水为官，且无申辰牵绊和官星显露，构成倒冲禄格。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "倒冲禄（丁巳）",
+   "textTemplate": "丁以壬水为官，要柱中巳多有力，冲出亥中壬水，则丁日得官星。",
+   "plainTextTemplate": "丁巳日生于夏季，柱中巳多而有力，冲出亥中壬水为官，且无申辰牵绊和官星显露，构成倒冲禄格。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "倒冲禄（丁巳）"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "倒冲禄",
+    "lineStart": 1243,
+    "lineEnd": 1243,
+    "quote": "丁以壬水为官，要柱中巳多有力，冲出亥中壬水，则丁日得官星。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-SSTK",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "食神同窠",
+  "name": "食神同窠",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.foodSameNest",
+   "op": "eq",
+   "value": true
+  },
+  "level": "FAIR",
+  "textTemplate": "谓甲食丙，甲子人见丙子之类，十三位即同，乃本家物也，得此者不贵即富",
+  "plainTextTemplate": "年柱与时柱地支相同，且时干是年干的食神，构成食神同窠，或有名位或有财富。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "食神同窠",
+   "textTemplate": "谓甲食丙，甲子人见丙子之类，十三位即同，乃本家物也，得此者不贵即富",
+   "plainTextTemplate": "年柱与时柱地支相同，且时干是年干的食神，构成食神同窠，或有名位或有财富。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "食神同窠"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "食神同窠",
+    "lineStart": 1257,
+    "lineEnd": 1257,
+    "quote": "谓甲食丙，甲子人见丙子之类，十三位即同，乃本家物也，得此者不贵即富",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-SP-ZLYZ",
+  "module": "special_patterns",
+  "category": "special_patterns.hour",
+  "title": "专禄要制",
+  "name": "专禄要制",
+  "integration": "INDEPENDENT",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.stemHour",
+     "op": "eq",
+     "value": "庚-辛巳"
+    },
+    {
+     "any": [
+      {
+       "path": "sanming.count.壬",
+       "op": "gte",
+       "value": 1
+      },
+      {
+       "path": "sanming.count.癸",
+       "op": "gte",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "此格六庚日见巳时，庚金长生之地，内有丙戊二禄，戊生庚，丙为庚煞，柱要壬癸制丙，当为武帅持权。",
+  "plainTextTemplate": "庚日生在巳时，巳中丙火为七煞，柱中有壬癸水制约，古书认为可掌武职之权。",
+  "overrides": [],
+  "priority": 70,
+  "then": {
+   "title": "专禄要制",
+   "textTemplate": "此格六庚日见巳时，庚金长生之地，内有丙戊二禄，戊生庚，丙为庚煞，柱要壬癸制丙，当为武帅持权。",
+   "plainTextTemplate": "庚日生在巳时，巳中丙火为七煞，柱中有壬癸水制约，古书认为可掌武职之权。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "特殊格局",
+    "专禄要制"
+   ],
+   "section": "sanming_special_patterns"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "专禄要制",
+    "lineStart": 810,
+    "lineEnd": 810,
+    "quote": "此格六庚日见巳时，庚金长生之地，内有丙戊二禄，戊生庚，丙为庚煞，柱要壬癸制丙，当为武帅持权。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

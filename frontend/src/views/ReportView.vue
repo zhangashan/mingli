@@ -7,6 +7,7 @@ import FeatureSummary from '@/components/chart/FeatureSummary.vue'
 import LuckTimeline from '@/components/chart/LuckTimeline.vue'
 import ReportBody from '@/components/report/ReportBody.vue'
 import ShareDialog from '@/components/report/ShareDialog.vue'
+import SanmingPanel from '@/components/report/SanmingPanel.vue'
 import FavoriteButton from '@/components/ui/FavoriteButton.vue'
 import Icon from '@/components/ui/Icon.vue'
 import JellySwitch from '@/components/ui/JellySwitch.vue'
@@ -33,6 +34,9 @@ const needChart = ref(false)
 const shareOpen = ref(false)
 const moreOpen = ref(false)
 const overviewTrend = ref<YearInfo['trend']>([])
+/** 报告页内查看独立「三命通会」参考板块 */
+const sanmingView = ref(false)
+const includeSanming = computed(() => store.context?.includeSanming ?? true)
 let seq = 0
 
 const report = computed(() => detail.value?.report)
@@ -42,6 +46,7 @@ const year = computed(() => report.value?.targetYear ?? currentYear())
 const yearInput = ref(currentYear())
 
 async function load() {
+  sanmingView.value = false
   const id = ++seq
   error.value = ''
   needChart.value = false
@@ -92,7 +97,32 @@ watch(() => store.context?.birth, () => (overviewTrend.value = []))
 watch(() => auth.isLoggedIn, (v) => v && store.refreshFavorites().catch(() => undefined), { immediate: true })
 
 function goTopic(t: Topic, query: Record<string, string> = {}) {
+  if (sanmingView.value && route.params.recordId) sanmingView.value = false
   router.push({ path: `/reading/${t.toLowerCase()}`, query })
+}
+/** 切换「附加《三命通会》专题增强」后按当前专题重新推算 */
+async function toggleSanming(value: boolean) {
+  if (loading.value) return
+  store.setIncludeSanming(value)
+  const id = ++seq
+  loading.value = true
+  try {
+    const t = topic.value
+    const d = await store.show(t, {
+      year: t === 'YEAR' || t === 'TIAO_HOU' ? report.value?.targetYear ?? undefined : undefined,
+      school: report.value?.childrenSchool,
+      decadeIndex: t === 'DECADE' ? report.value?.decadeInfo?.index : undefined,
+    })
+    if (id !== seq) return
+    detail.value = d
+    if (d.recordId && route.params.recordId && String(d.recordId) !== String(route.params.recordId)) {
+      router.replace(`/report/${d.recordId}`)
+    }
+  } catch (e) {
+    if (id === seq) toast(e instanceof Error ? e.message : '切换失败', 'error')
+  } finally {
+    if (id === seq) loading.value = false
+  }
 }
 /** 切换某一步十年大运：优先走 store.switchDecade，结果直接替换当前报告 */
 async function goDecade(index: number) {
@@ -188,10 +218,19 @@ function recalc() {
       </div>
 
       <nav class="tabs" aria-label="专项切换">
-        <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
+        <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: !sanmingView && t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="!sanmingView && t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
+        <button type="button" class="sanming" :class="{ on: sanmingView }" :aria-current="sanmingView ? 'page' : undefined" @click="sanmingView = true">《三命通会》<small> · 独立</small></button>
       </nav>
 
-      <div class="content" :class="{ busy: loading }" :aria-busy="loading">
+      <div v-if="sanmingView" class="content">
+        <ChartBoard :chart="detail.chart" />
+        <SanmingPanel :record-id="detail.recordId" :profile-id="store.context?.profileId ?? null" :birth="store.context?.birth ?? detail.birth ?? null" :options="store.context?.options ?? detail.options ?? null" :chart="detail.chart" />
+      </div>
+      <div v-else class="content" :class="{ busy: loading }" :aria-busy="loading">
+        <section v-if="topic !== 'TIAO_HOU'" class="card ctrl">
+          <div><div class="serif">附加《三命通会》专题增强</div><div class="muted small">在报告末尾附上《三命通会》与本专题相关的古法条文</div></div>
+          <JellySwitch :model-value="includeSanming" label="附加《三命通会》专题增强" :disabled="loading" @update:model-value="toggleSanming" />
+        </section>
         <section v-if="topicMeta.requiresYear || topic === 'TIAO_HOU'" class="card ctrl">
           <span class="serif">{{ topic === 'TIAO_HOU' ? '调候流年（可选）' : '流年年份' }}</span>
           <div class="row">
@@ -241,6 +280,8 @@ function recalc() {
 .tabs button.tiaohou { border-color: var(--jade); color: var(--jade); }
 .tabs button.tiaohou.on { background: var(--jade); border-color: var(--jade); color: #f4fbf8; }
 .tabs button small { font-size: 11px; }
+.tabs button.sanming { border-color: var(--gold); color: #8f6a33; }
+.tabs button.sanming.on { background: #8f6a33; border-color: #8f6a33; color: #fbf1e3; }
 .content { display: flex; flex-direction: column; gap: 20px; transition: opacity 0.2s; }
 .content.busy { opacity: 0.5; pointer-events: none; }
 .ctrl { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; }

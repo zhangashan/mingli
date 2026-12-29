@@ -1,0 +1,2021 @@
+[
+ {
+  "id": "SMTH-TP-ZG-01",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "正官得财印两扶",
+  "name": "正官得财印两扶",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.伤官.transparent",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "tenGods.七煞.transparent",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "又须日主健旺，得财印两扶，柱中不见伤煞，行运引至官乡，大富大贵命也。",
+  "plainTextTemplate": "正官格而日主健旺，有财星和印星扶助，天干不见伤官、七煞，行运到官星之地，富贵都很可观。",
+  "overrides": [],
+  "priority": 60,
+  "then": {
+   "title": "正官得财印两扶",
+   "textTemplate": "又须日主健旺，得财印两扶，柱中不见伤煞，行运引至官乡，大富大贵命也。",
+   "plainTextTemplate": "正官格而日主健旺，有财星和印星扶助，天干不见伤官、七煞，行运到官星之地，富贵都很可观。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论正官",
+    "lineStart": 752,
+    "lineEnd": 752,
+    "quote": "又须日主健旺，得财印两扶，柱中不见伤煞，行运引至官乡，大富大贵命也。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZG-02",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "正官只许一位",
+  "name": "正官只许一位",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "tenGods.正官.count",
+     "op": "gte",
+     "value": 3
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "故正官为六格之首，止许一位，多则不宜。",
+  "plainTextTemplate": "正官是六格之首，以一位为宜，过多则不合适。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "正官只许一位",
+   "textTemplate": "故正官为六格之首，止许一位，多则不宜。",
+   "plainTextTemplate": "正官是六格之首，以一位为宜，过多则不合适。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论正官",
+    "lineStart": 752,
+    "lineEnd": 752,
+    "quote": "故正官为六格之首，止许一位，多则不宜。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZG-03",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "无财有印之正官",
+  "name": "无财有印之正官",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "tenGods.正官.count",
+     "op": "lte",
+     "value": 2
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "官止一二，无财有印，身弱无妨",
+  "plainTextTemplate": "正官不多，虽无财星而有印星，日主偏弱也无妨。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "无财有印之正官",
+   "textTemplate": "官止一二，无财有印，身弱无妨",
+   "plainTextTemplate": "正官不多，虽无财星而有印星，日主偏弱也无妨。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论正官",
+    "lineStart": 753,
+    "lineEnd": 753,
+    "quote": "官止一二，无财有印，身弱无妨",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZG-04",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "财官满目身弱",
+  "name": "财官满目身弱",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "WEALTH",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "若财官满目，日主衰弱，不能负荷，徒劳无用",
+  "plainTextTemplate": "财星和官星都很旺，而日主衰弱，难以承担，容易劳而无功。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财官满目身弱",
+   "textTemplate": "若财官满目，日主衰弱，不能负荷，徒劳无用",
+   "plainTextTemplate": "财星和官星都很旺，而日主衰弱，难以承担，容易劳而无功。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论正官",
+    "lineStart": 753,
+    "lineEnd": 753,
+    "quote": "若财官满目，日主衰弱，不能负荷，徒劳无用",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZG-05",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "年上正官",
+  "name": "年上正官",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.yearGan.mainTenGod",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "凡年干遇官，福气最重，发达必早。",
+  "plainTextTemplate": "年干为正官且日主健旺，福气较重，往往较早发达。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "年上正官",
+   "textTemplate": "凡年干遇官，福气最重，发达必早。",
+   "plainTextTemplate": "年干为正官且日主健旺，福气较重，往往较早发达。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "岁德正官",
+    "lineStart": 766,
+    "lineEnd": 766,
+    "quote": "凡年干遇官，福气最重，发达必早。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZG-06",
+  "module": "topics",
+  "category": "topics.pattern.zhengguan",
+  "title": "时上正官",
+  "name": "时上正官",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER",
+   "CHILDREN"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "path": "pillars.hourGan.mainTenGod",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "pillars.hourZhi.mainTenGod",
+     "op": "eq",
+     "value": "正官"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "时上官星与月亦同，但力轻微，发福多在晚年，或生贤子，要有印助。",
+  "plainTextTemplate": "时柱有正官，作用与月令正官相似但力量较轻，福运多在晚年显现，或子女贤良，需要印星相助。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "时上正官",
+   "textTemplate": "时上官星与月亦同，但力轻微，发福多在晚年，或生贤子，要有印助。",
+   "plainTextTemplate": "时柱有正官，作用与月令正官相似但力量较轻，福运多在晚年显现，或子女贤良，需要印星相助。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "时上正官",
+    "lineStart": 768,
+    "lineEnd": 768,
+    "quote": "时上官星与月亦同，但力轻微，发福多在晚年，或生贤子，要有印助。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-01",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "身强煞弱有财",
+  "name": "身强煞弱有财",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "MODERATE"
+     ]
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "如身强煞弱，有财星则吉",
+  "plainTextTemplate": "日主强而七煞较弱，有财星来生助七煞，较为吉利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "身强煞弱有财",
+   "textTemplate": "如身强煞弱，有财星则吉",
+   "plainTextTemplate": "日主强而七煞较弱，有财星来生助七煞，较为吉利。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论偏官",
+    "lineStart": 782,
+    "lineEnd": 782,
+    "quote": "如身强煞弱，有财星则吉",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-02",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "食神制煞",
+  "name": "食神制煞",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "tenGods.食神.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "有食神透制，即经云一见制伏，却为贵本",
+  "plainTextTemplate": "七煞格而有食神透出加以制约，七煞反而成为成就的根本。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "食神制煞",
+   "textTemplate": "有食神透制，即经云一见制伏，却为贵本",
+   "plainTextTemplate": "七煞格而有食神透出加以制约，七煞反而成为成就的根本。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论偏官",
+    "lineStart": 782,
+    "lineEnd": 782,
+    "quote": "有食神透制，即经云一见制伏，却为贵本",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-03",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "时上一位贵",
+  "name": "时上一位贵",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.hourGan.mainTenGod",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "tenGods.七煞.stemCount",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "若乃时逢七煞，见之未必为凶，月制干强，其煞反为权印。",
+  "plainTextTemplate": "时干逢七煞且仅此一位，日主强健，七煞反而可化为权柄。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "时上一位贵",
+   "textTemplate": "若乃时逢七煞，见之未必为凶，月制干强，其煞反为权印。",
+   "plainTextTemplate": "时干逢七煞且仅此一位，日主强健，七煞反而可化为权柄。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "时上一位贵",
+    "lineStart": 787,
+    "lineEnd": 787,
+    "quote": "若乃时逢七煞，见之未必为凶，月制干强，其煞反为权印。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-04",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "年上七煞身旺",
+  "name": "年上七煞身旺",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.yearGan.mainTenGod",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "年逢贵气，不用制伏，喜日主健旺，羊刃相合，柱中带财，更行财运，发福清秀。",
+  "plainTextTemplate": "年干为七煞，日主健旺且柱中带财，再行财运，福运清秀。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "年上七煞身旺",
+   "textTemplate": "年逢贵气，不用制伏，喜日主健旺，羊刃相合，柱中带财，更行财运，发福清秀。",
+   "plainTextTemplate": "年干为七煞，日主健旺且柱中带财，再行财运，福运清秀。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "年上七煞",
+    "lineStart": 797,
+    "lineEnd": 797,
+    "quote": "年逢贵气，不用制伏，喜日主健旺，羊刃相合，柱中带财，更行财运，发福清秀。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-05",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "官煞混杂身旺有制",
+  "name": "官煞混杂身旺有制",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.官煞.mixed",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.食伤.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "身旺有制亦好，无制，成印局化煞亦可。",
+  "plainTextTemplate": "官煞混杂而日主旺盛，又有食伤制约，也是好的。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "官煞混杂身旺有制",
+   "textTemplate": "身旺有制亦好，无制，成印局化煞亦可。",
+   "plainTextTemplate": "官煞混杂而日主旺盛，又有食伤制约，也是好的。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "官煞混杂",
+    "lineStart": 805,
+    "lineEnd": 805,
+    "quote": "身旺有制亦好，无制，成印局化煞亦可。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-PG-06",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "弃命从煞",
+  "name": "弃命从煞",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pattern.outer",
+   "op": "eq",
+   "value": "从煞"
+  },
+  "level": "FAIR",
+  "textTemplate": "盖言从煞格，以煞神太重，身无所归，不得已从之，要行煞旺及财乡，四柱无一点比肩印绶方论",
+  "plainTextTemplate": "从煞格是七煞太重、日主无所依归而顺从七煞，宜行七煞旺地及财乡。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "弃命从煞",
+   "textTemplate": "盖言从煞格，以煞神太重，身无所归，不得已从之，要行煞旺及财乡，四柱无一点比肩印绶方论",
+   "plainTextTemplate": "从煞格是七煞太重、日主无所依归而顺从七煞，宜行七煞旺地及财乡。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "弃命从煞",
+    "lineStart": 813,
+    "lineEnd": 813,
+    "quote": "盖言从煞格，以煞神太重，身无所归，不得已从之，要行煞旺及财乡，四柱无一点比肩印绶方论",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YS-01",
+  "module": "topics",
+  "category": "topics.pattern.yinyu",
+  "title": "印绶性情",
+  "name": "印绶性情",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pattern.name",
+   "op": "eq",
+   "value": "印"
+  },
+  "level": "FAIR",
+  "textTemplate": "此格主聪明，多智慧，性慈惠，语善良",
+  "plainTextTemplate": "印绶格的人多聪明有智慧，性情慈惠，言语和善。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "印绶性情",
+   "textTemplate": "此格主聪明，多智慧，性慈惠，语善良",
+   "plainTextTemplate": "印绶格的人多聪明有智慧，性情慈惠，言语和善。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论印绶",
+    "lineStart": 1113,
+    "lineEnd": 1113,
+    "quote": "此格主聪明，多智慧，性慈惠，语善良",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YS-02",
+  "module": "topics",
+  "category": "topics.pattern.yinyu",
+  "title": "官印相生",
+  "name": "官印相生",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "印"
+    },
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "有官无印，即非真官，有印有官，方成厚福是也。",
+  "plainTextTemplate": "印绶格又有正官透出，官印相生，福气深厚。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "官印相生",
+   "textTemplate": "有官无印，即非真官，有印有官，方成厚福是也。",
+   "plainTextTemplate": "印绶格又有正官透出，官印相生，福气深厚。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论印绶",
+    "lineStart": 1113,
+    "lineEnd": 1113,
+    "quote": "有官无印，即非真官，有印有官，方成厚福是也。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YS-03",
+  "module": "topics",
+  "category": "topics.pattern.yinyu",
+  "title": "时逢生印",
+  "name": "时逢生印",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "pillars.hourZhi.group",
+   "op": "eq",
+   "value": "印"
+  },
+  "level": "FAIR",
+  "textTemplate": "取子中癸水为印，资助日主，其人足智多谋，安享食禄",
+  "plainTextTemplate": "时支为印星，资助日主，为人足智多谋，可安享俸禄。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "时逢生印",
+   "textTemplate": "取子中癸水为印，资助日主，其人足智多谋，安享食禄",
+   "plainTextTemplate": "时支为印星，资助日主，为人足智多谋，可安享俸禄。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "时逢生印",
+    "lineStart": 1135,
+    "lineEnd": 1135,
+    "quote": "取子中癸水为印，资助日主，其人足智多谋，安享食禄",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YS-04",
+  "module": "topics",
+  "category": "topics.pattern.yinyu",
+  "title": "弃印就财",
+  "name": "弃印就财",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.monthZhi.mainTenGod",
+     "op": "eq",
+     "value": "偏印"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "若偏印，月令年时见财无妨，为弃印就财，舍轻用重。",
+  "plainTextTemplate": "月令为偏印而日主旺盛，见财星透出无妨，称为弃印就财，舍轻而用重。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "弃印就财",
+   "textTemplate": "若偏印，月令年时见财无妨，为弃印就财，舍轻用重。",
+   "plainTextTemplate": "月令为偏印而日主旺盛，见财星透出无妨，称为弃印就财，舍轻而用重。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "弃印就财",
+    "lineStart": 1139,
+    "lineEnd": 1139,
+    "quote": "若偏印，月令年时见财无妨，为弃印就财，舍轻用重。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZQ-01",
+  "module": "topics",
+  "category": "topics.pattern.zaqi",
+  "title": "杂气透财",
+  "name": "杂气透财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.isZaQi",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+  "plainTextTemplate": "生于辰戌丑未杂气之月而财星透出，有利于求财。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "杂气透财",
+   "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+   "plainTextTemplate": "生于辰戌丑未杂气之月而财星透出，有利于求财。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论杂气",
+    "lineStart": 1148,
+    "lineEnd": 1148,
+    "quote": "大概透财者富，透官者贵，印绶享父祖见成之福",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZQ-02",
+  "module": "topics",
+  "category": "topics.pattern.zaqi",
+  "title": "杂气透官",
+  "name": "杂气透官",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.isZaQi",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+  "plainTextTemplate": "生于辰戌丑未杂气之月而正官透出，有利于事业名位。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "杂气透官",
+   "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+   "plainTextTemplate": "生于辰戌丑未杂气之月而正官透出，有利于事业名位。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论杂气",
+    "lineStart": 1148,
+    "lineEnd": 1148,
+    "quote": "大概透财者富，透官者贵，印绶享父祖见成之福",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-ZQ-03",
+  "module": "topics",
+  "category": "topics.pattern.zaqi",
+  "title": "杂气透印",
+  "name": "杂气透印",
+  "integration": "ENHANCE",
+  "topics": [
+   "PARENTS",
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.isZaQi",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.印.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+  "plainTextTemplate": "生于辰戌丑未杂气之月而印星透出，多能承享父祖现成的福荫。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "杂气透印",
+   "textTemplate": "大概透财者富，透官者贵，印绶享父祖见成之福",
+   "plainTextTemplate": "生于辰戌丑未杂气之月而印星透出，多能承享父祖现成的福荫。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论杂气",
+    "lineStart": 1148,
+    "lineEnd": 1148,
+    "quote": "大概透财者富，透官者贵，印绶享父祖见成之福",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SG-01",
+  "module": "topics",
+  "category": "topics.pattern.shangguan",
+  "title": "伤官伤尽",
+  "name": "伤官伤尽",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "伤官"
+    },
+    {
+     "path": "groups.官煞.present",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "any": [
+      {
+       "path": "groups.财.level",
+       "op": "in",
+       "value": [
+        "STRONG",
+        "EXCESS"
+       ]
+      },
+      {
+       "path": "groups.印.level",
+       "op": "in",
+       "value": [
+        "STRONG",
+        "EXCESS"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "又有月支伤官，时上伤官，四柱无官星，亦谓伤尽。更身旺、财旺或印旺，名标金榜",
+  "plainTextTemplate": "伤官格而四柱无官星，称为伤尽；再加身旺、财旺或印旺，学业事业有望名列前茅。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "伤官伤尽",
+   "textTemplate": "又有月支伤官，时上伤官，四柱无官星，亦谓伤尽。更身旺、财旺或印旺，名标金榜",
+   "plainTextTemplate": "伤官格而四柱无官星，称为伤尽；再加身旺、财旺或印旺，学业事业有望名列前茅。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论伤官",
+    "lineStart": 1171,
+    "lineEnd": 1171,
+    "quote": "又有月支伤官，时上伤官，四柱无官星，亦谓伤尽。更身旺、财旺或印旺，名标金榜",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SG-02",
+  "module": "topics",
+  "category": "topics.pattern.shangguan",
+  "title": "伤官无财",
+  "name": "伤官无财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "伤官"
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "伤官无财可倚，虽巧必贫",
+  "plainTextTemplate": "伤官格而没有财星可依，虽有巧思也难以致富。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "伤官无财",
+   "textTemplate": "伤官无财可倚，虽巧必贫",
+   "plainTextTemplate": "伤官格而没有财星可依，虽有巧思也难以致富。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论伤官",
+    "lineStart": 1172,
+    "lineEnd": 1172,
+    "quote": "伤官无财可倚，虽巧必贫",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SG-03",
+  "module": "topics",
+  "category": "topics.pattern.shangguan",
+  "title": "伤官生财",
+  "name": "伤官生财",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH",
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "伤官"
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "伤官虽凶，乃我所生，自家之物，伤尽则能生财，财旺则能生官，造化展转有情。",
+  "plainTextTemplate": "伤官是日主所生，能转而生财，财旺又能生官，气势辗转流通而有情。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "伤官生财",
+   "textTemplate": "伤官虽凶，乃我所生，自家之物，伤尽则能生财，财旺则能生官，造化展转有情。",
+   "plainTextTemplate": "伤官是日主所生，能转而生财，财旺又能生官，气势辗转流通而有情。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论伤官",
+    "lineStart": 1171,
+    "lineEnd": 1171,
+    "quote": "伤官虽凶，乃我所生，自家之物，伤尽则能生财，财旺则能生官，造化展转有情。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SS-01",
+  "module": "topics",
+  "category": "topics.pattern.shishen",
+  "title": "食神生旺",
+  "name": "食神生旺",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "食神"
+    },
+    {
+     "path": "tenGods.食神.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "MODERATE"
+     ]
+    },
+    {
+     "path": "tenGods.偏印.transparent",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "食神生旺，胜似财官",
+  "plainTextTemplate": "食神生旺且没有偏印夺食，其作用胜过财官。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "食神生旺",
+   "textTemplate": "食神生旺，胜似财官",
+   "plainTextTemplate": "食神生旺且没有偏印夺食，其作用胜过财官。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论食神",
+    "lineStart": 1206,
+    "lineEnd": 1206,
+    "quote": "食神生旺，胜似财官",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SS-02",
+  "module": "topics",
+  "category": "topics.pattern.shishen",
+  "title": "食神逢偏印",
+  "name": "食神逢偏印",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "食神"
+    },
+    {
+     "path": "tenGods.偏印.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "食神大忌偏印为倒食，主为人有始无终",
+  "plainTextTemplate": "食神格最忌偏印透出夺食，做事容易有始无终。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "食神逢偏印",
+   "textTemplate": "食神大忌偏印为倒食，主为人有始无终",
+   "plainTextTemplate": "食神格最忌偏印透出夺食，做事容易有始无终。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论食神",
+    "lineStart": 1206,
+    "lineEnd": 1206,
+    "quote": "食神大忌偏印为倒食，主为人有始无终",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SS-03",
+  "module": "topics",
+  "category": "topics.pattern.shishen",
+  "title": "食神过多",
+  "name": "食神过多",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "食神"
+    },
+    {
+     "path": "tenGods.食神.count",
+     "op": "gte",
+     "value": 3
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "食神只宜一位，不宜太多，恐窃本元之气。",
+  "plainTextTemplate": "食神以一位为宜，过多会泄耗日主元气。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "食神过多",
+   "textTemplate": "食神只宜一位，不宜太多，恐窃本元之气。",
+   "plainTextTemplate": "食神以一位为宜，过多会泄耗日主元气。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论食神",
+    "lineStart": 1207,
+    "lineEnd": 1207,
+    "quote": "食神只宜一位，不宜太多，恐窃本元之气。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YR-01",
+  "module": "topics",
+  "category": "topics.pattern.yangren",
+  "title": "煞刃相制",
+  "name": "煞刃相制",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "阳刃"
+    },
+    {
+     "path": "tenGods.七煞.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "煞无刃不显，刃无煞不威，煞刃俱全，常人无有，更身旺不见伤官为妙",
+  "plainTextTemplate": "阳刃格而七煞透出，两者相互制约，主有威权，身旺且不见伤官更好。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "煞刃相制",
+   "textTemplate": "煞无刃不显，刃无煞不威，煞刃俱全，常人无有，更身旺不见伤官为妙",
+   "plainTextTemplate": "阳刃格而七煞透出，两者相互制约，主有威权，身旺且不见伤官更好。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论阳刃",
+    "lineStart": 1272,
+    "lineEnd": 1272,
+    "quote": "煞无刃不显，刃无煞不威，煞刃俱全，常人无有，更身旺不见伤官为妙",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-YR-02",
+  "module": "topics",
+  "category": "topics.pattern.yangren",
+  "title": "阳刃喜印",
+  "name": "阳刃喜印",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "阳刃"
+    },
+    {
+     "path": "groups.印.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "喜偏官、印绶",
+  "plainTextTemplate": "阳刃格喜偏官和印绶，印绶透出较为有利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "阳刃喜印",
+   "textTemplate": "喜偏官、印绶",
+   "plainTextTemplate": "阳刃格喜偏官和印绶，印绶透出较为有利。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论阳刃",
+    "lineStart": 1271,
+    "lineEnd": 1271,
+    "quote": "喜偏官、印绶",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-JL-01",
+  "module": "topics",
+  "category": "topics.pattern.jianlu",
+  "title": "建禄见财官",
+  "name": "建禄见财官",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "建禄月劫"
+    },
+    {
+     "any": [
+      {
+       "path": "groups.财.transparent",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "path": "groups.官煞.transparent",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "月令建禄，不住祖屋；一见财官，自然发福。",
+  "plainTextTemplate": "月令建禄，往往不守祖业；见到财官透出，自然能够发福。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "建禄见财官",
+   "textTemplate": "月令建禄，不住祖屋；一见财官，自然发福。",
+   "plainTextTemplate": "月令建禄，往往不守祖业；见到财官透出，自然能够发福。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_pdf_clean.txt",
+    "book": "《三命通会》",
+    "volume": "卷十二",
+    "chapter": "四言独步",
+    "lineStart": 4026,
+    "lineEnd": 4026,
+    "quote": "月令建禄，不住祖屋；一见财官，自然发福。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-JL-02",
+  "module": "topics",
+  "category": "topics.pattern.jianlu",
+  "title": "建禄时带偏官偏财食神",
+  "name": "建禄时带偏官偏财食神",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "建禄月劫"
+    },
+    {
+     "path": "pillars.hourGan.mainTenGod",
+     "op": "in",
+     "value": [
+      "七煞",
+      "偏财",
+      "食神"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "颇宜时带偏官、偏财或食神，更看年时上露者取用",
+  "plainTextTemplate": "建禄格宜时上带偏官、偏财或食神，可据此取用。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "建禄时带偏官偏财食神",
+   "textTemplate": "颇宜时带偏官、偏财或食神，更看年时上露者取用",
+   "plainTextTemplate": "建禄格宜时上带偏官、偏财或食神，可据此取用。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论建禄",
+    "lineStart": 1295,
+    "lineEnd": 1295,
+    "quote": "颇宜时带偏官、偏财或食神，更看年时上露者取用",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-BJ-01",
+  "module": "topics",
+  "category": "topics.pattern.bijie",
+  "title": "财多身弱遇比劫",
+  "name": "财多身弱遇比劫",
+  "integration": "ENHANCE",
+  "topics": [
+   "WEALTH"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    },
+    {
+     "path": "groups.比劫.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "败财者比肩之曜，劫夺之神，财多身弱，遇之为奇",
+  "plainTextTemplate": "财多而日主弱时，遇到比劫帮身，反而是好事。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财多身弱遇比劫",
+   "textTemplate": "败财者比肩之曜，劫夺之神，财多身弱，遇之为奇",
+   "plainTextTemplate": "财多而日主弱时，遇到比劫帮身，反而是好事。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷六",
+    "chapter": "论阳刃",
+    "lineStart": 1275,
+    "lineEnd": 1275,
+    "quote": "败财者比肩之曜，劫夺之神，财多身弱，遇之为奇",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-01",
+  "module": "topics",
+  "category": "topics.pattern.pianguan",
+  "title": "煞印相生",
+  "name": "煞印相生",
+  "integration": "ENHANCE",
+  "topics": [
+   "CAREER",
+   "OVERALL"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "groups.印.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "煞不离印，印不离煞；煞印相生，功名显达。",
+  "plainTextTemplate": "七煞与印绶相生，功名较易显达。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "煞印相生",
+   "textTemplate": "煞不离印，印不离煞；煞印相生，功名显达。",
+   "plainTextTemplate": "七煞与印绶相生，功名较易显达。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_pdf_clean.txt",
+    "book": "《三命通会》",
+    "volume": "卷十二",
+    "chapter": "四言独步",
+    "lineStart": 4039,
+    "lineEnd": 4039,
+    "quote": "煞不离印，印不离煞；煞印相生，功名显达。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

@@ -15,6 +15,9 @@ public class ReadingController {
     @PostMapping("/readings")
     public ApiResponse<Responses.ReadingResult> create(Caller c, @Valid @RequestBody Requests.Reading req) { return ApiResponse.ok(readings.create(c, req)); }
 
+    @PostMapping("/readings/sanming")
+    public ApiResponse<Sanming> sanming(Caller c, @Valid @RequestBody Requests.SanmingReading req) { return ApiResponse.ok(readings.sanming(c, req)); }
+
     @PostMapping("/readings/batch")
     public ApiResponse<Responses.BatchResult> batch(Caller c, @Valid @RequestBody Requests.BatchReading req) { return ApiResponse.ok(readings.batch(c, req)); }
 

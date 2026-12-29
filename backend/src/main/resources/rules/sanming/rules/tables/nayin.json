@@ -1,0 +1,272 @@
+[
+ {
+  "name": "海中金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "甲子",
+   "乙丑"
+  ]
+ },
+ {
+  "name": "炉中火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "丙寅",
+   "丁卯"
+  ]
+ },
+ {
+  "name": "大林木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "戊辰",
+   "己巳"
+  ]
+ },
+ {
+  "name": "路旁土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "庚午",
+   "辛未"
+  ]
+ },
+ {
+  "name": "剑锋金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "壬申",
+   "癸酉"
+  ]
+ },
+ {
+  "name": "山头火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "甲戌",
+   "乙亥"
+  ]
+ },
+ {
+  "name": "涧下水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "丙子",
+   "丁丑"
+  ]
+ },
+ {
+  "name": "城头土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "戊寅",
+   "己卯"
+  ]
+ },
+ {
+  "name": "白蜡金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "庚辰",
+   "辛巳"
+  ]
+ },
+ {
+  "name": "杨柳木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "壬午",
+   "癸未"
+  ]
+ },
+ {
+  "name": "井泉水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "甲申",
+   "乙酉"
+  ]
+ },
+ {
+  "name": "屋上土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "丙戌",
+   "丁亥"
+  ]
+ },
+ {
+  "name": "霹雳火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "戊子",
+   "己丑"
+  ]
+ },
+ {
+  "name": "松柏木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "庚寅",
+   "辛卯"
+  ]
+ },
+ {
+  "name": "长流水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "壬辰",
+   "癸巳"
+  ]
+ },
+ {
+  "name": "沙中金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "甲午",
+   "乙未"
+  ]
+ },
+ {
+  "name": "山下火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "丙申",
+   "丁酉"
+  ]
+ },
+ {
+  "name": "平地木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "戊戌",
+   "己亥"
+  ]
+ },
+ {
+  "name": "壁上土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "庚子",
+   "辛丑"
+  ]
+ },
+ {
+  "name": "金箔金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "壬寅",
+   "癸卯"
+  ]
+ },
+ {
+  "name": "覆灯火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "甲辰",
+   "乙巳"
+  ]
+ },
+ {
+  "name": "天河水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "丙午",
+   "丁未"
+  ]
+ },
+ {
+  "name": "大驿土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "戊申",
+   "己酉"
+  ]
+ },
+ {
+  "name": "钗钏金",
+  "element": "METAL",
+  "elementName": "金",
+  "ganZhi": [
+   "庚戌",
+   "辛亥"
+  ]
+ },
+ {
+  "name": "桑柘木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "壬子",
+   "癸丑"
+  ]
+ },
+ {
+  "name": "大溪水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "甲寅",
+   "乙卯"
+  ]
+ },
+ {
+  "name": "沙中土",
+  "element": "EARTH",
+  "elementName": "土",
+  "ganZhi": [
+   "丙辰",
+   "丁巳"
+  ]
+ },
+ {
+  "name": "天上火",
+  "element": "FIRE",
+  "elementName": "火",
+  "ganZhi": [
+   "戊午",
+   "己未"
+  ]
+ },
+ {
+  "name": "石榴木",
+  "element": "WOOD",
+  "elementName": "木",
+  "ganZhi": [
+   "庚申",
+   "辛酉"
+  ]
+ },
+ {
+  "name": "大海水",
+  "element": "WATER",
+  "elementName": "水",
+  "ganZhi": [
+   "壬戌",
+   "癸亥"
+  ]
+ }
+]

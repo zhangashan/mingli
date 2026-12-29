@@ -114,9 +114,58 @@ public final class ConditionEvaluator {
             Map.entry("usefulGod", "用神"), Map.entry("xiangShen", "相神"), Map.entry("image", "形象"),
             Map.entry("palaces", "宫位"), Map.entry("kin", "六亲"), Map.entry("climateInfo", "调候"),
             Map.entry("strength", "强弱"), Map.entry("elements", "五行"), Map.entry("stems", "天干"),
-            Map.entry("harmful", "忌神"));
+            Map.entry("harmful", "忌神"), Map.entry("sanming", "三命通会"));
 
-    static String describe(JsonNode c, ChartFeatures f) {
+    private static final Map<String, String> ELEMENT_NAME = Map.of("WOOD", "木", "FIRE", "火", "EARTH", "土", "METAL", "金", "WATER", "水");
+    private static final Map<String, String> NAYIN_REL_NAME = Map.of("SAME", "与年命同类", "GENERATES_YEAR", "生年命",
+            "GENERATED_BY_YEAR", "为年命所生", "CONTROLS_YEAR", "克年命", "CONTROLLED_BY_YEAR", "为年命所克");
+    private static final Map<String, String> SANMING_FLAG = Map.ofEntries(
+            Map.entry("same.monthDayStem", "月干与日干相同"), Map.entry("same.dayHourBranch", "日支与时支相同"),
+            Map.entry("same.allStems", "四天干相同"), Map.entry("same.allBranches", "四地支相同"),
+            Map.entry("foodSameNest", "时支同于年支且时干为年干食神"),
+            Map.entry("year.fuYinDay", "流年伏吟日柱"), Map.entry("year.fanYinDay", "流年反吟日柱"));
+
+    private static String el(Object e) { return ELEMENT_NAME.getOrDefault(String.valueOf(e), String.valueOf(e)); }
+
+    /** 《三命通会》扩展特征的中文说明。 */
+    private static String describeSanming(String path, JsonNode c, Object v) {
+        String k = path.substring("sanming.".length());
+        String[] p = k.split("\\.");
+        String last = p[p.length - 1];
+        String flag = SANMING_FLAG.get(k);
+        if (v == null) return "三命通会" + (flag == null ? "" : flag) + "条件未成立";
+        if (flag != null) return Boolean.TRUE.equals(v) ? flag : flag + "不成立";
+        switch (p[0]) {
+            case "dayHour": {
+                String[] s = v.toString().split("-");
+                return s.length == 2 ? s[0] + "日" + s[1] + "时" : "日时组合" + v;
+            }
+            case "stemHour": {
+                String[] s = v.toString().split("-");
+                return s.length == 2 ? s[0] + "日" + s[1] + "时" : "日干时柱" + v;
+            }
+            case "pillar":
+                if (last.equals("hourStemElement")) return "时干属" + el(v);
+                if (last.endsWith("Zhi")) return POS_NAME.getOrDefault(last.substring(0, last.length() - 3), "") + "支为" + v;
+                return POS_NAME.getOrDefault(last, "") + "柱为" + v;
+            case "nayin":
+                if (p.length == 3 && p[1].equals("otherCount")) return "月日时柱纳音属" + el(last) + "者" + v + "处";
+                if (p.length == 3 && p[1].equals("relation")) return POS_NAME.getOrDefault(last, "") + "柱纳音" + NAYIN_REL_NAME.getOrDefault(v.toString(), v.toString());
+                if (last.endsWith("Element")) return POS_NAME.getOrDefault(last.substring(0, last.length() - 7), "") + "柱纳音属" + el(v);
+                return POS_NAME.getOrDefault(last, "") + "柱纳音" + v;
+            case "otherPillars":
+                return "月日时柱见" + c.path("value").asText(v.toString());
+            case "count": return "八字中" + last + "见" + v + "处";
+            case "stemGod", "stemGroup": return "天干见" + last + v + "处";
+            case "branchFrame": return "地支成" + el(v) + "局";
+            case "branchElement": return "地支属" + el(last) + "者" + v + "处";
+            case "charElement": return "八字中" + el(last) + "见" + v + "处";
+            case "pureBranches": return "地支" + v + "纯全";
+            default: return "三命通会条件成立";
+        }
+    }
+
+    public static String describe(JsonNode c, ChartFeatures f) {
         if (c.has("relation")) {
             JsonNode r = c.get("relation");
             String pos = r.path("position").asText("");
@@ -127,6 +176,10 @@ public final class ConditionEvaluator {
         if (!c.has("path")) return "相关条件成立";
         String[] p = c.get("path").asText().split("\\.");
         String last = p[p.length - 1];
+        if (p[0].equals("sanming") && p.length > 1) {
+            String path = c.get("path").asText();
+            return describeSanming(path, c, f.get(path));
+        }
         if (p[0].equals("luck")) return "大运";
         if (p[0].equals("year")) return "流年";
         if ((p[0].equals("tenGods") || p[0].equals("groups")) && p.length == 3) {

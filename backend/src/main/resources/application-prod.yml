@@ -1,10 +1,25 @@
-# 生产环境配置模板（不含任何敏感默认值，所有密钥与数据库凭据须通过环境变量注入）
+# 生产环境配置（不含任何敏感默认值，所有密钥与数据库凭据须通过环境变量注入）
+server:
+  # 生产默认仅监听本机回环地址，由同机 Nginx 反向代理对外提供服务，避免 8080 直接暴露到公网。
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+
 spring:
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # 表结构完全由 Flyway 管理，Hibernate 不自动改表。
+      # 注意：不能设为 validate——V1 中 birth_year / lunar_year / target_year 为 SMALLINT，而实体字段为 Integer，
+      # validate 会在启动时报 Schema-validation: wrong column type 导致启动失败。
+      ddl-auto: none
+  flyway:
+    # 首次连接空库 foresight 时自动依次执行 V1–V5 完成建表与基础数据写入，无需手动导入 SQL。
+    enabled: true
+    locations: classpath:db/migration
 
 foresight:
   jwt:
@@ -18,6 +33,7 @@ app:
     admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
     init-username: ${ADMIN_INIT_USERNAME:admin}
+    # 仅首次启动且库中尚无管理员时临时配置；初始化成功后请从环境文件删除并重启。
     init-password: ${ADMIN_INIT_PASSWORD:}
 
   security:

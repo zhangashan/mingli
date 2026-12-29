@@ -4,8 +4,10 @@ import com.foresight.domain.Times;
 import com.foresight.domain.Topic;
 import com.foresight.dto.Birthplace;
 import com.foresight.dto.Responses;
+import com.foresight.dto.Sanming;
 import com.foresight.entity.BirthplaceEntity;
 import com.foresight.engine.qiongtong.TiaoHouEngine;
+import com.foresight.engine.sanming.SanmingEngine;
 import com.foresight.engine.rule.RuleRepository;
 import com.foresight.exception.ApiException;
 import com.foresight.repository.BirthplaceRepository;
@@ -18,9 +20,12 @@ public class MetaService {
     private final BirthplaceRepository repo;
     private final RuleRepository rules;
     private final TiaoHouEngine tiaoHou;
+    private final SanmingEngine sanming;
     private volatile Map<String, BirthplaceEntity> cache;
 
-    public MetaService(BirthplaceRepository repo, RuleRepository rules, TiaoHouEngine tiaoHou) {
+    public MetaService(BirthplaceRepository repo, RuleRepository rules, TiaoHouEngine tiaoHou,
+                       SanmingEngine sanming) {
+        this.sanming = sanming;
         this.repo = repo; this.rules = rules; this.tiaoHou = tiaoHou;
     }
 
@@ -32,6 +37,12 @@ public class MetaService {
     public Responses.RuleVersion tiaoHouVersion() {
         var s = tiaoHou.ruleSet();
         return new Responses.RuleVersion(s.version(), s.rules().size(), Times.format(s.loadedAt()));
+    }
+
+    public Sanming.Version sanmingVersion() {
+        var s = sanming.ruleSet();
+        return new Sanming.Version(s.version(), s.rules().size(), Times.format(s.loadedAt()), s.citationCount(),
+                s.modules().stream().map(m -> new Sanming.ModuleCount(m.module(), m.title(), m.integration(), m.form(), m.ruleCount())).toList());
     }
 
     private Map<String, BirthplaceEntity> all() {

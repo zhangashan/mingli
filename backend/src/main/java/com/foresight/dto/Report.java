@@ -16,7 +16,15 @@ public record Report(
         List<String> notices,
         @JsonInclude(JsonInclude.Include.NON_NULL) YearInfo yearInfo,
         @JsonInclude(JsonInclude.Include.NON_NULL) DecadeInfo decadeInfo,
-        @JsonInclude(JsonInclude.Include.NON_NULL) TiaoHou tiaoHou) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) TiaoHou tiaoHou,
+        @JsonInclude(JsonInclude.Include.NON_NULL) Sanming.Enhancement sanming) {
+
+    /** 兼容旧调用：无 sanming。 */
+    public Report(Topic topic, String topicName, Integer targetYear, ChildrenSchool childrenSchool, String ruleSetVersion,
+                  Summary summary, List<Section> sections, List<String> notices, YearInfo yearInfo, DecadeInfo decadeInfo,
+                  TiaoHou tiaoHou) {
+        this(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yearInfo, decadeInfo, tiaoHou, null);
+    }
 
     /** 兼容旧调用：无 tiaoHou。 */
     public Report(Topic topic, String topicName, Integer targetYear, ChildrenSchool childrenSchool, String ruleSetVersion,
@@ -42,7 +50,7 @@ public record Report(
         }
         TiaoHou th = tiaoHou == null ? null : tiaoHou.withoutBirthDate();
         if (yi == yearInfo && di == decadeInfo && th == tiaoHou) return this;
-        return new Report(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yi, di, th);
+        return new Report(topic, topicName, targetYear, childrenSchool, ruleSetVersion, summary, sections, notices, yi, di, th, sanming);
     }
 
     public record Summary(String level, String text) {}
@@ -51,7 +59,22 @@ public record Report(
                              List<String> tags, String school, List<Citation> citations,
                              String plainText,
                              @JsonInclude(JsonInclude.Include.NON_NULL) String category,
-                             @JsonInclude(JsonInclude.Include.NON_NULL) String grade) {
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String grade,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String module,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) Boolean alternative,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String alternativeOf,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) List<String> attachedPatterns) {
+        /** module 标记《三命通会》结论；alternative=true 表示“另说”，alternativeOf 为对应的子平结论。 */
+        public Conclusion(String ruleId, String title, String text, String polarity, String level,
+                          List<String> tags, String school, List<Citation> citations, String plainText,
+                          String category, String grade) {
+            this(ruleId, title, text, polarity, level, tags, school, citations, plainText, category, grade, null, null, null, null);
+        }
+
+        public Conclusion withCitationsAndPatterns(List<Citation> cs, List<String> patterns) {
+            return new Conclusion(ruleId, title, text, polarity, level, tags, school, cs, plainText, category, grade,
+                    module, alternative, alternativeOf, patterns);
+        }
         /** 兼容旧调用：无 category / grade。 */
         public Conclusion(String ruleId, String title, String text, String polarity, String level,
                           List<String> tags, String school, List<Citation> citations, String plainText) {

@@ -13,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'landing', label: '首页', icon: 'home', to: '/' },
   { id: 'bazi', label: '八字排盘', icon: 'chart', to: '/bazi' },
   { id: 'tiaohou', label: '穷通调候', icon: 'book', to: { path: '/bazi', query: { topic: 'TIAO_HOU' } }, badge: '独立' },
+  { id: 'sanming', label: '三命通会', icon: 'book', to: { path: '/bazi', query: { topic: 'SANMING' } }, badge: '独立' },
   { id: 'xiaoliuren', label: '小六壬', icon: 'palm', to: '/xiaoliuren' },
   { id: 'readings', label: '专项推算', icon: 'folder', to: '/reading/overall' },
   { id: 'history', label: '历史与收藏', icon: 'history', to: '/history' },
@@ -23,7 +24,8 @@ export const NAV_ITEMS: NavItem[] = [
 export function activeNav(path: string, query: LocationQuery): string {
   if (path === '/') return 'landing'
   if (path === '/bazi') {
-    return String(query.topic ?? '').toUpperCase() === 'TIAO_HOU' ? 'tiaohou' : 'bazi'
+    const t = String(query.topic ?? '').toUpperCase()
+    return t === 'TIAO_HOU' ? 'tiaohou' : t === 'SANMING' ? 'sanming' : 'bazi'
   }
   if (path === '/xiaoliuren') return 'xiaoliuren'
   if (path.startsWith('/report') || path.startsWith('/reading')) return 'readings'

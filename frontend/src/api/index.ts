@@ -35,6 +35,7 @@ export const metaApi = {
   birthplaces: () => request<T.Province[]>({ method: 'GET', url: '/meta/birthplaces', anonymous: true }),
   topics: () => request<T.TopicMeta[]>({ method: 'GET', url: '/meta/topics', anonymous: true, silent: true }),
   rulesVersion: () => request<T.RulesVersion>({ method: 'GET', url: '/meta/rules/version', anonymous: true, silent: true }),
+  sanmingVersion: () => request<T.SanmingVersion>({ method: 'GET', url: '/meta/sanming/version', anonymous: true, silent: true }),
 }
 
 export const chartApi = {
@@ -61,6 +62,8 @@ export const profileApi = {
 export const readingApi = {
   create: (data: T.ReadingRequest) => owned<T.ReadingResult>({ method: 'POST', url: '/readings', data }),
   batch: (data: T.BatchReadingRequest) => owned<T.BatchReadingResult>({ method: 'POST', url: '/readings/batch', data }),
+  /** 《三命通会》独立参考：六十甲子日时断、纳音五行、特殊外格 */
+  sanming: (data: T.SanmingRequest) => owned<T.SanmingResult>({ method: 'POST', url: '/readings/sanming', data }),
   list: (params: T.ReadingQuery = {}, config: { silent?: boolean } = {}) =>
     owned<T.Page<T.ReadingListItem>>({ method: 'GET', url: '/readings', params, silent: config.silent }),
   get: (id: number) => owned<T.ReadingDetail>({ method: 'GET', url: `/readings/${id}` }),

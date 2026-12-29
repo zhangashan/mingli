@@ -25,6 +25,9 @@ public class MetaController {
     @GetMapping("/tiao-hou/matrix")
     public ApiResponse<List<Responses.TiaoHouCell>> tiaoHouMatrix() { return ApiResponse.ok(meta.tiaoHouMatrix()); }
 
+    @GetMapping("/sanming/version")
+    public ApiResponse<Sanming.Version> sanmingVersion() { return ApiResponse.ok(meta.sanmingVersion()); }
+
     @GetMapping("/tiao-hou/version")
     public ApiResponse<Responses.RuleVersion> tiaoHouVersion() { return ApiResponse.ok(meta.tiaoHouVersion()); }
 }

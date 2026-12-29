@@ -1,0 +1,918 @@
+[
+ {
+  "id": "SMTH-TP-LQ-01",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "财源得地",
+  "name": "财源得地",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "MODERATE"
+     ]
+    },
+    {
+     "path": "kin.spouse.state",
+     "op": "eq",
+     "value": "GOOD"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "财源得地，因妻致富成家，其妻抑且有为",
+  "plainTextTemplate": "财星得地，男命多可借助配偶之力成家致富，配偶也有所作为。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财源得地",
+   "textTemplate": "财源得地，因妻致富成家，其妻抑且有为",
+   "plainTextTemplate": "财星得地，男命多可借助配偶之力成家致富，配偶也有所作为。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "财源得地，因妻致富成家，其妻抑且有为",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-02",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "比劫重婚迟",
+  "name": "比劫重婚迟",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.比劫.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "比劫重婚必迟，官星生儿必早。",
+  "plainTextTemplate": "比劫较重，婚姻往往来得较晚。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "比劫重婚迟",
+   "textTemplate": "比劫重婚必迟，官星生儿必早。",
+   "plainTextTemplate": "比劫较重，婚姻往往来得较晚。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "比劫重婚必迟，官星生儿必早。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-03",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "财多身弱",
+  "name": "财多身弱",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "男命财多身弱，妻语惬心。",
+  "plainTextTemplate": "男命财多而身弱，往往较听从配偶的意见。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财多身弱",
+   "textTemplate": "男命财多身弱，妻语惬心。",
+   "plainTextTemplate": "男命财多而身弱，往往较听从配偶的意见。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1399,
+    "lineEnd": 1399,
+    "quote": "男命财多身弱，妻语惬心。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-04",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "女命夫星清纯",
+  "name": "女命夫星清纯",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.七煞.transparent",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "GOOD",
+  "textTemplate": "要夫星得时，柱有财生官，有印助身，无一点混浊之气，方为清贵。",
+  "plainTextTemplate": "女命正官为夫星而不混七煞，柱中有财生官、有印助身，格局清纯可贵。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "女命夫星清纯",
+   "textTemplate": "要夫星得时，柱有财生官，有印助身，无一点混浊之气，方为清贵。",
+   "plainTextTemplate": "女命正官为夫星而不混七煞，柱中有财生官、有印助身，格局清纯可贵。",
+   "polarity": "POSITIVE",
+   "level": "GOOD",
+   "score": 2,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论女命·清",
+    "lineStart": 1350,
+    "lineEnd": 1350,
+    "quote": "要夫星得时，柱有财生官，有印助身，无一点混浊之气，方为清贵。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-05",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "女命安静守分",
+  "name": "女命安静守分",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "MODERATE",
+      "STRONG"
+     ]
+    },
+    {
+     "path": "rel.chongCount",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "安静守分，乃夫星有气，日干自旺，相停无克，不值刑冲，财食得所者是也",
+  "plainTextTemplate": "女命夫星有气、日主自旺，两者相当而无冲，财食得所，主安稳守分、夫妻和睦。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "女命安静守分",
+   "textTemplate": "安静守分，乃夫星有气，日干自旺，相停无克，不值刑冲，财食得所者是也",
+   "plainTextTemplate": "女命夫星有气、日主自旺，两者相当而无冲，财食得所，主安稳守分、夫妻和睦。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论女命·安静守分",
+    "lineStart": 1369,
+    "lineEnd": 1369,
+    "quote": "安静守分，乃夫星有气，日干自旺，相停无克，不值刑冲，财食得所者是也",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-06",
+  "module": "topics",
+  "category": "topics.kinship.marriage",
+  "title": "女命印旺官轻",
+  "name": "女命印旺官轻",
+  "integration": "ENHANCE",
+  "topics": [
+   "MARRIAGE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.印.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "WEAK"
+     ]
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "女命印旺官轻，夫权在手",
+  "plainTextTemplate": "女命印星旺而官星轻，在家庭中往往较有主导权。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "女命印旺官轻",
+   "textTemplate": "女命印旺官轻，夫权在手",
+   "plainTextTemplate": "女命印星旺而官星轻，在家庭中往往较有主导权。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1399,
+    "lineEnd": 1399,
+    "quote": "女命印旺官轻，夫权在手",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-07",
+  "module": "topics",
+  "category": "topics.kinship.children",
+  "title": "伤官见财有子",
+  "name": "伤官见财有子",
+  "integration": "ENHANCE",
+  "topics": [
+   "CHILDREN"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.伤官.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "伤官见财而有子，七煞有制乃多儿。",
+  "plainTextTemplate": "伤官透出而见财星，子女缘分较好。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "伤官见财有子",
+   "textTemplate": "伤官见财而有子，七煞有制乃多儿。",
+   "plainTextTemplate": "伤官透出而见财星，子女缘分较好。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1399,
+    "lineEnd": 1399,
+    "quote": "伤官见财而有子，七煞有制乃多儿。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-08",
+  "module": "topics",
+  "category": "topics.kinship.children",
+  "title": "七煞有制多儿",
+  "name": "七煞有制多儿",
+  "integration": "ENHANCE",
+  "topics": [
+   "CHILDREN"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.七煞.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.食神.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "伤官见财而有子，七煞有制乃多儿。",
+  "plainTextTemplate": "七煞有食神制约，子女缘分较旺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "七煞有制多儿",
+   "textTemplate": "伤官见财而有子，七煞有制乃多儿。",
+   "plainTextTemplate": "七煞有食神制约，子女缘分较旺。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1399,
+    "lineEnd": 1399,
+    "quote": "伤官见财而有子，七煞有制乃多儿。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-09",
+  "module": "topics",
+  "category": "topics.kinship.children",
+  "title": "女命子星生旺",
+  "name": "女命子星生旺",
+  "integration": "ENHANCE",
+  "topics": [
+   "CHILDREN"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "kin.childStage",
+   "op": "eq",
+   "value": "WANG"
+  },
+  "level": "FAIR",
+  "textTemplate": "女命如子居生旺之地，主多子",
+  "plainTextTemplate": "女命子女星处于生旺之地，子女缘分较旺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "女命子星生旺",
+   "textTemplate": "女命如子居生旺之地，主多子",
+   "plainTextTemplate": "女命子女星处于生旺之地，子女缘分较旺。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1398,
+    "lineEnd": 1398,
+    "quote": "女命如子居生旺之地，主多子",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-10",
+  "module": "topics",
+  "category": "topics.kinship.children",
+  "title": "子女星得地",
+  "name": "子女星得地",
+  "integration": "ENHANCE",
+  "topics": [
+   "CHILDREN"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "kin.child.state",
+   "op": "eq",
+   "value": "GOOD"
+  },
+  "level": "FAIR",
+  "textTemplate": "有物以相生，主子息荣华聪明，多得送老",
+  "plainTextTemplate": "子女星得生助，子女多聪明有成，晚年可得奉养。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "子女星得地",
+   "textTemplate": "有物以相生，主子息荣华聪明，多得送老",
+   "plainTextTemplate": "子女星得生助，子女多聪明有成，晚年可得奉养。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1398,
+    "lineEnd": 1398,
+    "quote": "有物以相生，主子息荣华聪明，多得送老",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-11",
+  "module": "topics",
+  "category": "topics.kinship.parents",
+  "title": "年月印绶相生",
+  "name": "年月印绶相生",
+  "integration": "ENHANCE",
+  "topics": [
+   "PARENTS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.yearGan.group",
+     "op": "eq",
+     "value": "印"
+    },
+    {
+     "path": "pillars.monthGan.group",
+     "op": "eq",
+     "value": "印"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "年月印绶相生，受现成之基业",
+  "plainTextTemplate": "年月天干都是印绶，多能承受现成的家业。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "年月印绶相生",
+   "textTemplate": "年月印绶相生，受现成之基业",
+   "plainTextTemplate": "年月天干都是印绶，多能承受现成的家业。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "年月印绶相生，受现成之基业",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-12",
+  "module": "topics",
+  "category": "topics.kinship.parents",
+  "title": "年上官星",
+  "name": "年上官星",
+  "integration": "ENHANCE",
+  "topics": [
+   "PARENTS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pillars.yearGan.mainTenGod",
+   "op": "eq",
+   "value": "正官"
+  },
+  "level": "FAIR",
+  "textTemplate": "年上官星，父祖为官；月上官星，兄弟必贵。",
+  "plainTextTemplate": "年干为正官，父祖一辈多有官职或社会地位。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "年上官星",
+   "textTemplate": "年上官星，父祖为官；月上官星，兄弟必贵。",
+   "plainTextTemplate": "年干为正官，父祖一辈多有官职或社会地位。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "年上官星，父祖为官；月上官星，兄弟必贵。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-13",
+  "module": "topics",
+  "category": "topics.kinship.siblings",
+  "title": "月上官星",
+  "name": "月上官星",
+  "integration": "ENHANCE",
+  "topics": [
+   "SIBLINGS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pillars.monthGan.mainTenGod",
+   "op": "eq",
+   "value": "正官"
+  },
+  "level": "FAIR",
+  "textTemplate": "年上官星，父祖为官；月上官星，兄弟必贵。",
+  "plainTextTemplate": "月干为正官，兄弟姐妹多有成就。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "月上官星",
+   "textTemplate": "年上官星，父祖为官；月上官星，兄弟必贵。",
+   "plainTextTemplate": "月干为正官，兄弟姐妹多有成就。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "年上官星，父祖为官；月上官星，兄弟必贵。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-15",
+  "module": "topics",
+  "category": "topics.kinship.parents",
+  "title": "岁月财官旺相",
+  "name": "岁月财官旺相",
+  "integration": "ENHANCE",
+  "topics": [
+   "PARENTS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pillars.yearGan.group",
+     "op": "in",
+     "value": [
+      "财",
+      "官煞"
+     ]
+    },
+    {
+     "path": "pillars.monthGan.group",
+     "op": "in",
+     "value": [
+      "财",
+      "官煞"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "MODERATE",
+      "STRONG"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "MODERATE",
+      "STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "岁月财官旺相，公父显荣",
+  "plainTextTemplate": "年月财官旺相，祖辈父辈较为显荣。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "岁月财官旺相",
+   "textTemplate": "岁月财官旺相，公父显荣",
+   "plainTextTemplate": "年月财官旺相，祖辈父辈较为显荣。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1399,
+    "lineEnd": 1399,
+    "quote": "岁月财官旺相，公父显荣",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-LQ-16",
+  "module": "topics",
+  "category": "topics.kinship.social",
+  "title": "三合六合相和",
+  "name": "三合六合相和",
+  "integration": "ENHANCE",
+  "topics": [
+   "PERSONALITY",
+   "SIBLINGS"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "rel.combineCount",
+   "op": "gte",
+   "value": 2
+  },
+  "level": "FAIR",
+  "textTemplate": "三合六合相和，友善五湖四海。",
+  "plainTextTemplate": "命局中三合六合较多，人缘广，能与各方人士友善相处。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "三合六合相和",
+   "textTemplate": "三合六合相和，友善五湖四海。",
+   "plainTextTemplate": "命局中三合六合较多，人缘广，能与各方人士友善相处。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷七",
+    "chapter": "论六亲",
+    "lineStart": 1400,
+    "lineEnd": 1400,
+    "quote": "三合六合相和，友善五湖四海。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

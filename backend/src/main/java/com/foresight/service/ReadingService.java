@@ -5,6 +5,7 @@ import com.foresight.domain.*;
 import com.foresight.dto.*;
 import com.foresight.engine.bazi.ChartEngine;
 import com.foresight.engine.rule.RuleEngine;
+import com.foresight.engine.sanming.SanmingEngine;
 import com.foresight.entity.BaziProfile;
 import com.foresight.entity.FortuneRecord;
 import com.foresight.exception.ApiException;
@@ -33,9 +34,11 @@ public class ReadingService {
     private final ChartService charts;
     private final RuleEngine rules;
     private final JsonCodec json;
+    private final SanmingEngine sanmingEngine;
 
     public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
-                          ChartService charts, RuleEngine rules, JsonCodec json) {
+                          ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine) {
+        this.sanmingEngine = sanmingEngine;
         this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
     }
 
@@ -66,7 +69,8 @@ public class ReadingService {
         Topic t = Topic.parse(req.topic());
         Integer y = year(t, req.targetYear());
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
-        Report report = rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null);
+        Report report = rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null,
+                Boolean.TRUE.equals(req.includeSanming()));
         LocalDateTime now = Times.now();
         Long id = shouldSave(c, req.save()) ? save(c, req.profileId(), in, report, now) : null;
         return new Responses.ReadingResult(id, id != null, in.chart(), report, Times.format(now));
@@ -83,11 +87,27 @@ public class ReadingService {
         LocalDateTime now = Times.now();
         List<Responses.BatchItem> out = new ArrayList<>();
         for (Topic t : ts) {
-            Report r = rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()), t == Topic.DECADE ? req.decadeIndex() : null);
+            Report r = rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()), t == Topic.DECADE ? req.decadeIndex() : null,
+                    Boolean.TRUE.equals(req.includeSanming()));
             Long id = save ? save(c, req.profileId(), in, r, now) : null;
             out.add(new Responses.BatchItem(id, id != null, r));
         }
         return new Responses.BatchResult(in.chart(), out);
+    }
+
+    /** 《三命通会》独立推算，只读不落库。 */
+    @Transactional(readOnly = true)
+    public Sanming sanming(Caller c, Requests.SanmingReading req) {
+        List<String> modules = SanmingEngine.normalizeModules(req.modules());
+        Chart chart;
+        if (req.chartId() != null) {
+            if (req.profileId() != null || req.birth() != null) throw ApiException.invalid("chartId", "chartId 不能与 profileId 或 birth 同时提供");
+            chart = json.read(owned(c, req.chartId()).getChartJson(), Chart.class);
+        } else {
+            if (req.profileId() == null && req.birth() == null) throw ApiException.invalid("chartId", "请提供命盘记录 chartId");
+            chart = input(c, req.profileId(), req.birth(), req.options()).chart();
+        }
+        return sanmingEngine.evaluate(chart, modules);
     }
 
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }

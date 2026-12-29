@@ -1,0 +1,89 @@
+{
+  "ruleSetVersion": "sanming-1.0.0",
+  "schemaVersion": "sanming-1.0",
+  "compatibleWith": "phase2 rule schema 1.0",
+  "book": "《三命通会》",
+  "sourceDir": "../sources",
+  "sources": {
+    "sanming_wan_utf8.txt": {
+      "role": "primary",
+      "origin": "《三命通会》-明-万民英.txt",
+      "volumes": "卷一至卷九"
+    },
+    "sanming_pdf_clean.txt": {
+      "role": "supplementary",
+      "origin": "《三命通会》-万民英.pdf",
+      "volumes": "卷一至卷十二，仅引用卷十至卷十二"
+    }
+  },
+  "levels": [
+    "GOOD",
+    "FAIR",
+    "MIXED",
+    "CAUTION"
+  ],
+  "files": [
+    "day_hour_60.json",
+    "nayin.json",
+    "special_patterns.json",
+    "topics/month_stem.json",
+    "topics/day_master.json",
+    "topics/pattern.json",
+    "topics/wealth.json",
+    "topics/kinship.json",
+    "topics/personality.json",
+    "topics/luck.json"
+  ],
+  "modules": [
+    {
+      "module": "day_hour",
+      "title": "六十甲子日时断",
+      "integration": "INDEPENDENT",
+      "productForm": "MODE",
+      "files": [
+        "day_hour_60.json"
+      ],
+      "ruleCount": 1403
+    },
+    {
+      "module": "nayin",
+      "title": "纳音五行",
+      "integration": "INDEPENDENT",
+      "productForm": "DIMENSION",
+      "files": [
+        "nayin.json"
+      ],
+      "ruleCount": 198
+    },
+    {
+      "module": "special_patterns",
+      "title": "特殊外格",
+      "integration": "INDEPENDENT",
+      "productForm": "DIMENSION",
+      "files": [
+        "special_patterns.json"
+      ],
+      "ruleCount": 50
+    },
+    {
+      "module": "topics",
+      "title": "子平专题增强",
+      "integration": "ENHANCE",
+      "productForm": "MERGE",
+      "files": [
+        "topics/month_stem.json",
+        "topics/day_master.json",
+        "topics/pattern.json",
+        "topics/wealth.json",
+        "topics/kinship.json",
+        "topics/personality.json",
+        "topics/luck.json"
+      ],
+      "ruleCount": 164
+    }
+  ],
+  "tables": {
+    "nayin": "tables/nayin.json"
+  },
+  "totalRules": 1815
+}

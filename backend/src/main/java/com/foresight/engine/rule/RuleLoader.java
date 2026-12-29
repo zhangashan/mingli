@@ -27,7 +27,10 @@ public class RuleLoader {
     private static final Set<String> STATUS = Set.of("draft", "reviewed", "verified");
     private static final Set<String> POLARITY = Set.of("POSITIVE", "NEUTRAL", "NEGATIVE", "CAUTION");
     private static final Set<String> LEVELS = Set.of("GOOD", "FAIR", "MIXED", "CAUTION");
-    public static final Set<String> BOOKS = Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平");
+    public static final Set<String> PHASE2_BOOKS = Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平");
+    public static final String SANMING_BOOK = "《三命通会》";
+    public static final Set<String> BOOKS = Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平", SANMING_BOOK);
+    private static final Set<String> INTEGRATIONS = Set.of(Rule.ENHANCE, Rule.INDEPENDENT);
 
     public record RuleSet(String version, List<Rule> rules, JsonNode templates, LocalDateTime loadedAt) {}
 
@@ -35,15 +38,34 @@ public class RuleLoader {
     private final String base;
     private final boolean loadDraft;
     private final boolean verifySources;
+    /** 引文源文件目录。 */
+    private final String sourceBase;
 
     public RuleLoader(String base, boolean loadDraft, boolean verifySources) {
-        this.base = base.endsWith("/") ? base : base + "/";
+        this(base, dir(base) + "sources/", loadDraft, verifySources);
+    }
+
+    /** sourceBase 为独立的引文源文件目录，例如 classpath:rules/sanming/sources/。 */
+    public RuleLoader(String base, String sourceBase, boolean loadDraft, boolean verifySources) {
+        this.base = dir(base);
+        this.sourceBase = dir(sourceBase);
         this.loadDraft = loadDraft;
         this.verifySources = verifySources;
     }
 
+    private static String dir(String s) { return s.endsWith("/") ? s : s + "/"; }
+
+    public JsonNode tree(String rel) {
+        try { return om.readTree(bytes(rel)); }
+        catch (IOException e) { throw fail("规则库解析失败 " + rel + ": " + e.getMessage()); }
+    }
+
     private byte[] bytes(String rel) {
-        Resource r = new DefaultResourceLoader().getResource(base + rel);
+        return bytes(base, rel);
+    }
+
+    private static byte[] bytes(String root, String rel) {
+        Resource r = new DefaultResourceLoader().getResource(root + rel);
         if (!r.exists()) throw fail("规则文件不存在: " + rel);
         try (InputStream in = r.getInputStream()) { return in.readAllBytes(); }
         catch (IOException e) { throw fail("无法读取 " + rel + ": " + e.getMessage()); }
@@ -63,7 +85,9 @@ public class RuleLoader {
             Map<String, List<String>> sources = new HashMap<>();
             if (verifySources) {
                 manifest.path("sources").fields().forEachRemaining(e -> {
-                    String text = new String(bytes("sources/" + e.getValue().asText()), StandardCharsets.UTF_8);
+                    // phase2：{书名: 文件名}；《三命通会》：{文件名: {role, origin, volumes}}
+                    String file = e.getValue().isObject() ? e.getKey() : e.getValue().asText();
+                    String text = new String(bytes(sourceBase, file), StandardCharsets.UTF_8);
                     sources.put(e.getKey(), Arrays.asList(text.split("\\r?\\n", -1)));
                 });
             }
@@ -102,8 +126,9 @@ public class RuleLoader {
             if (!BOOKS.contains(c.book())) throw fail("规则 " + id + " 的书名无效: " + c.book());
             if (c.lineStart() < 1 || c.lineEnd() < c.lineStart()) throw fail("规则 " + id + " 的行号无效");
             if (verifySources) {
-                List<String> src = sources.get(c.book());
-                if (src == null) throw fail("规则 " + id + " 找不到原文 " + c.book());
+                String key = blank(c.source()) ? c.book() : c.source();
+                List<String> src = sources.get(key);
+                if (src == null) throw fail("规则 " + id + " 找不到原文 " + key);
                 if (c.lineEnd() > src.size()) throw fail("规则 " + id + " 的行号超出原文");
                 String text = String.join("\n", src.subList(c.lineStart() - 1, c.lineEnd()));
                 if (!text.contains(c.quote())) throw fail("规则 " + id + " 的 quote 与原文第 " + c.lineStart() + " 行不一致");
@@ -114,6 +139,7 @@ public class RuleLoader {
         for (String t : r.topics()) {
             if (Arrays.stream(Topic.values()).noneMatch(x -> x.name().equals(t))) throw fail("规则 " + id + " 的 topic 无效: " + t);
         }
+        if (r.integration() != null && !INTEGRATIONS.contains(r.integration())) throw fail("规则 " + id + " 的 integration 无效: " + r.integration());
         if (!TYPES.contains(r.ruleType())) throw fail("规则 " + id + " 的 ruleType 无效");
         if (!SCHOOLS.contains(r.school())) throw fail("规则 " + id + " 的 school 无效");
         if (!GENDERS.contains(r.gender())) throw fail("规则 " + id + " 的 gender 无效");

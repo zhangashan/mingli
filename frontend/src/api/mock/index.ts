@@ -7,6 +7,7 @@ import { BIRTHPLACES, RULE_VERSION, mockChart, mockReport } from './fixtures'
 import { CalendarError } from './calendar'
 import { mockXlrDivine, mockXlrMeta, mockXlrStrokes } from './xiaoliuren'
 import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
+import { SANMING_VERSION, mockSanming, mockSanmingTopics } from './sanming'
 
 interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null }
 interface Owned<X> { owner: string; value: X }
@@ -262,6 +263,13 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
     const chart = mockChart(birth, options)
     if (decadeIndex != null && decadeIndex > chart.luck.decades.length) fail(40001, '大运步序超出范围')
     const report = mockReport(topic, chart, options, year, decadeIndex)
+    // 《三命通会》专题增强：includeSanming 默认 false（engine-spec §6.2）
+    if (body.includeSanming === true && topic !== 'TIAO_HOU') {
+      // 与后端一致：增强条文作为 sections 中 key 为 sanming_topics 的分区返回
+      const sm = mockSanmingTopics(topic, chart, report)
+      if (sm.length) report.sections = [...report.sections, { key: 'sanming_topics', title: '《三命通会》补充', conclusions: sm }]
+      report.sanming = { ruleSetVersion: SANMING_VERSION, scoreDelta: 0, merged: [] }
+    }
     const createdAt = now()
     if (owner && body.save !== false) {
       const rec: MockRecord = { owner, id: ++db.seq, profileId: profile?.id ?? null, birth, options, chart, report, createdAt, favorite: false, shareToken: null, showBirth: false }
@@ -269,6 +277,31 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
       return { recordId: rec.id, saved: true, chart, report, createdAt }
     }
     return { recordId: null, saved: false, chart, report, createdAt }
+  }
+  if (path === '/meta/sanming/version') return { ruleSetVersion: SANMING_VERSION, version: SANMING_VERSION, ruleCount: 1815, loadedAt: now() }
+  if (path === '/readings/sanming' && method === 'POST') {
+    const o = needOwner()
+    let chart: T.Chart | null = null
+    if (body.chartId != null && body.chartId !== '') {
+      // 与后端一致：chartId 为已保存推算记录的 recordId，且不能与 profileId / birth 同时提供
+      if (body.profileId != null || body.birth != null) fail(40001, '参数校验失败', { errors: [{ field: 'chartId', reason: 'chartId 不能与 profileId 或 birth 同时提供' }] })
+      if (!/^\d+$/.test(String(body.chartId))) fail(40001, '参数校验失败', { errors: [{ field: 'chartId', reason: 'chartId 无效' }] })
+      const found = db.records.find((x) => x.id === Number(body.chartId)) ?? fail(40401, '记录不存在')
+      if (found.owner !== o) fail(40301, '无权访问该记录')
+      chart = found.chart
+    } else {
+      if (body.profileId == null && body.birth == null) fail(40001, '参数校验失败', { errors: [{ field: 'chartId', reason: '请提供命盘记录 chartId' }] })
+      if (body.profileId != null) {
+        const p = findProfile(Number(body.profileId)).value
+        chart = mockChart(p.birth, p.options)
+      } else {
+        chart = mockChart(checkBirth(body.birth), checkOptions(body.options, user?.preferences ?? defaultOptions()))
+      }
+    }
+    if (body.modules != null && (!Array.isArray(body.modules) || body.modules.some((m: unknown) => !['day_hour', 'nayin', 'special_patterns'].includes(String(m))))) {
+      fail(40001, '参数校验失败', { errors: [{ field: 'modules', reason: '模块须为 day_hour / nayin / special_patterns' }] })
+    }
+    return mockSanming(chart!, body.modules)
   }
   if (path === '/readings' && method === 'POST') return reading(body.topic)
   if (path === '/readings/batch') {

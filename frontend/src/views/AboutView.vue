@@ -63,7 +63,20 @@ const books = [
     note: '独立于子平格局与扶抑体系，二者互补，不互相覆盖。',
     excluded: '',
   },
+  {
+    seal: '三命',
+    tone: 'gold',
+    title: '《三命通会》',
+    author: '明·万民英 辑',
+    role: '古法文献参考与专题增强',
+    citations: 1815,
+    rules: 1815,
+    scope: '共 1,815 条规则：六十甲子日时断 1,403 条、纳音五行 198 条、特殊外格 50 条，作为独立板块对照；另有 164 条专题条文，可在八字专项报告中作为《三命通会》专题增强附于报告末尾。每条均附卷次、篇目、行号与原文摘录。',
+    note: '古法文献参考，与子平正格结论可能存在口径差异，不参与子平评分的独立板块部分仅供对照研习。',
+    excluded: '',
+  },
 ]
+const CN_IDX = ['一', '二', '三', '四', '五', '六', '七']
 </script>
 
 <template>
@@ -72,12 +85,12 @@ const books = [
     <section class="card stack">
       <h2 class="card-title">所据典籍</h2>
       <div class="overview" aria-label="规则库概览">
-        <div class="stat"><b class="serif">5</b><span>部典籍</span></div>
-        <div class="stat"><b class="serif">1,215</b><span>条规则</span></div>
-        <div class="stat"><b class="serif">1,803</b><span>处原文引文</span></div>
+        <div class="stat"><b class="serif">6</b><span>部典籍</span></div>
+        <div class="stat"><b class="serif">3,030</b><span>条规则</span></div>
+        <div class="stat"><b class="serif">3,618</b><span>处原文引文</span></div>
         <div class="stat wide"><b class="serif">3</b><span>大推算体系</span></div>
       </div>
-      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断），全站共 5 部典籍、1,215 条规则、1,803 处原文引文，涵盖子平八字、穷通调候与小六壬 3 大推算体系。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
+      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。全站共 6 部典籍、3,030 条规则、3,618 处原文引文。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
       <ol class="books">
         <li v-for="(b, i) in books" :key="b.title" class="book">
           <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
@@ -87,7 +100,7 @@ const books = [
             <span v-if="b.author" class="author">{{ b.author }}</span>
             <span class="count serif">{{ b.citations }}<small> 处引文</small><small v-if="b.rules"> · {{ b.rules }} 条规则</small></span>
           </header>
-          <p class="role"><span class="idx serif">{{ ['一', '二', '三', '四', '五'][i] }}</span>{{ b.role }}</p>
+          <p class="role"><span class="idx serif">{{ CN_IDX[i] }}</span>{{ b.role }}</p>
           <p class="scope">{{ b.scope }}</p>
           <p v-if="b.note || b.excluded" class="limit">
             <span v-if="b.note">{{ b.note }}</span><span v-if="b.excluded" class="excluded">{{ b.excluded }}</span>

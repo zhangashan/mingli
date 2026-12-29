@@ -1,0 +1,522 @@
+[
+ {
+  "id": "SMTH-TP-DM-01",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "甲日主本性",
+  "name": "甲日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "甲"
+  },
+  "level": "MIXED",
+  "textTemplate": "甲木属阳，乃栋梁之材。喜生秋冬，遇申子月为吉。柱见庚辛，譬斧凿之论，主名利。",
+  "plainTextTemplate": "甲木属阳，如同栋梁之材。喜生于秋冬，遇申、子月为吉。柱中见庚辛金，如同斧凿雕琢，有利于名利。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "甲日主本性",
+   "textTemplate": "甲木属阳，乃栋梁之材。喜生秋冬，遇申子月为吉。柱见庚辛，譬斧凿之论，主名利。",
+   "plainTextTemplate": "甲木属阳，如同栋梁之材。喜生于秋冬，遇申、子月为吉。柱中见庚辛金，如同斧凿雕琢，有利于名利。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·甲乙",
+    "lineStart": 590,
+    "lineEnd": 590,
+    "quote": "甲木属阳，乃栋梁之材。喜生秋冬，遇申子月为吉。柱见庚辛，譬斧凿之论，主名利。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-02",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "乙日主本性",
+  "name": "乙日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "乙"
+  },
+  "level": "MIXED",
+  "textTemplate": "乙木属阴，为生气之木，遇春生而花叶茂盛，亦喜生于小春之令。",
+  "plainTextTemplate": "乙木属阴，是富有生气之木。生于春季则花叶茂盛，也喜生于十月小春。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "乙日主本性",
+   "textTemplate": "乙木属阴，为生气之木，遇春生而花叶茂盛，亦喜生于小春之令。",
+   "plainTextTemplate": "乙木属阴，是富有生气之木。生于春季则花叶茂盛，也喜生于十月小春。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·甲乙",
+    "lineStart": 591,
+    "lineEnd": 591,
+    "quote": "乙木属阴，为生气之木，遇春生而花叶茂盛，亦喜生于小春之令。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-03",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "丙日主本性",
+  "name": "丙日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "丙"
+  },
+  "level": "MIXED",
+  "textTemplate": "乃太阳之正气，能生万物。喜生春夏月间，自然成就精神百倍。",
+  "plainTextTemplate": "丙火是太阳的正气，能生养万物。喜生于春夏，自然有所成就、精神充沛。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "丙日主本性",
+   "textTemplate": "乃太阳之正气，能生万物。喜生春夏月间，自然成就精神百倍。",
+   "plainTextTemplate": "丙火是太阳的正气，能生养万物。喜生于春夏，自然有所成就、精神充沛。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·丙丁",
+    "lineStart": 597,
+    "lineEnd": 597,
+    "quote": "乃太阳之正气，能生万物。喜生春夏月间，自然成就精神百倍。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-04",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "丁日主本性",
+  "name": "丁日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "丁"
+  },
+  "level": "MIXED",
+  "textTemplate": "丁火属阴，为凡火，可制万物。金银铜铁，不得丁制，不能成器",
+  "plainTextTemplate": "丁火属阴，是人间之火，能够锻炼万物。金银铜铁不经丁火锻炼便不能成器。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "丁日主本性",
+   "textTemplate": "丁火属阴，为凡火，可制万物。金银铜铁，不得丁制，不能成器",
+   "plainTextTemplate": "丁火属阴，是人间之火，能够锻炼万物。金银铜铁不经丁火锻炼便不能成器。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·丙丁",
+    "lineStart": 598,
+    "lineEnd": 598,
+    "quote": "丁火属阴，为凡火，可制万物。金银铜铁，不得丁制，不能成器",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-05",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "戊日主本性",
+  "name": "戊日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "戊"
+  },
+  "level": "MIXED",
+  "textTemplate": "乃堤岸城墙之土，止能拒水，不能种养万物。凡城堤不有刑冲破害，人民得安",
+  "plainTextTemplate": "戊土如同堤岸城墙之土，能抵御水势而不宜种植。城堤没有刑冲破害，则安稳可依。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "戊日主本性",
+   "textTemplate": "乃堤岸城墙之土，止能拒水，不能种养万物。凡城堤不有刑冲破害，人民得安",
+   "plainTextTemplate": "戊土如同堤岸城墙之土，能抵御水势而不宜种植。城堤没有刑冲破害，则安稳可依。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·戊己",
+    "lineStart": 604,
+    "lineEnd": 604,
+    "quote": "乃堤岸城墙之土，止能拒水，不能种养万物。凡城堤不有刑冲破害，人民得安",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-06",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "己日主本性",
+  "name": "己日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "己"
+  },
+  "level": "MIXED",
+  "textTemplate": "己土属阴，为田地山园之土，可以种养万物，要刑冲破害，即耕凿之论。喜生春夏辰巳之乡，乃官印之地。",
+  "plainTextTemplate": "己土属阴，如同田园之土，可以种植万物，需要刑冲破害如同耕耘。喜生于春夏及辰巳之地，那是官印之所。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "己日主本性",
+   "textTemplate": "己土属阴，为田地山园之土，可以种养万物，要刑冲破害，即耕凿之论。喜生春夏辰巳之乡，乃官印之地。",
+   "plainTextTemplate": "己土属阴，如同田园之土，可以种植万物，需要刑冲破害如同耕耘。喜生于春夏及辰巳之地，那是官印之所。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·戊己",
+    "lineStart": 605,
+    "lineEnd": 605,
+    "quote": "己土属阴，为田地山园之土，可以种养万物，要刑冲破害，即耕凿之论。喜生春夏辰巳之乡，乃官印之地。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-07",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "庚日主本性",
+  "name": "庚日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "庚"
+  },
+  "level": "MIXED",
+  "textTemplate": "庚金属阳，乃金银铜铁之类，禀太阳而成。要见丁火制之，方能成器。",
+  "plainTextTemplate": "庚金属阳，如同金银铜铁，需要丁火锻炼才能成器。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "庚日主本性",
+   "textTemplate": "庚金属阳，乃金银铜铁之类，禀太阳而成。要见丁火制之，方能成器。",
+   "plainTextTemplate": "庚金属阳，如同金银铜铁，需要丁火锻炼才能成器。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·庚辛",
+    "lineStart": 611,
+    "lineEnd": 611,
+    "quote": "庚金属阳，乃金银铜铁之类，禀太阳而成。要见丁火制之，方能成器。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-08",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "辛日主本性",
+  "name": "辛日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "辛"
+  },
+  "level": "MIXED",
+  "textTemplate": "辛金属阴，乃水银朱砂赤碧珍珠之类，秉日精月华秀气结成。最要金清水秀、土气丰厚地方，并西北方运。",
+  "plainTextTemplate": "辛金属阴，如同珍珠一类的精美之物，禀秀气而成。最宜金清水秀、土气丰厚之地，以及西北方之运。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "辛日主本性",
+   "textTemplate": "辛金属阴，乃水银朱砂赤碧珍珠之类，秉日精月华秀气结成。最要金清水秀、土气丰厚地方，并西北方运。",
+   "plainTextTemplate": "辛金属阴，如同珍珠一类的精美之物，禀秀气而成。最宜金清水秀、土气丰厚之地，以及西北方之运。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·庚辛",
+    "lineStart": 612,
+    "lineEnd": 612,
+    "quote": "辛金属阴，乃水银朱砂赤碧珍珠之类，秉日精月华秀气结成。最要金清水秀、土气丰厚地方，并西北方运。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-09",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "壬日主本性",
+  "name": "壬日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "壬"
+  },
+  "level": "MIXED",
+  "textTemplate": "壬水属阳，乃甘泽长流之水，能滋生草木，长养万物。独喜春夏生人，秋冬值令，则无生意。",
+  "plainTextTemplate": "壬水属阳，如同甘霖长流之水，能滋养草木万物。喜生于春夏；秋冬当令则生机不足。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "壬日主本性",
+   "textTemplate": "壬水属阳，乃甘泽长流之水，能滋生草木，长养万物。独喜春夏生人，秋冬值令，则无生意。",
+   "plainTextTemplate": "壬水属阳，如同甘霖长流之水，能滋养草木万物。喜生于春夏；秋冬当令则生机不足。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·壬癸",
+    "lineStart": 617,
+    "lineEnd": 617,
+    "quote": "壬水属阳，乃甘泽长流之水，能滋生草木，长养万物。独喜春夏生人，秋冬值令，则无生意。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-DM-10",
+  "module": "topics",
+  "category": "topics.day_master",
+  "title": "癸日主本性",
+  "name": "癸日主本性",
+  "integration": "ENHANCE",
+  "topics": [
+   "OVERALL",
+   "PERSONALITY"
+  ],
+  "ruleType": "lookup",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "dayMaster",
+   "op": "eq",
+   "value": "癸"
+  },
+  "level": "MIXED",
+  "textTemplate": "一云雨露润泽之水，滋助万物。喜春秋间，运行巳午戌地，发福非常。",
+  "plainTextTemplate": "癸水一说为雨露润泽之水，能滋助万物。喜生于春秋，行巳、午、戌之运，福运很盛。",
+  "overrides": [],
+  "priority": 25,
+  "then": {
+   "title": "癸日主本性",
+   "textTemplate": "一云雨露润泽之水，滋助万物。喜春秋间，运行巳午戌地，发福非常。",
+   "plainTextTemplate": "癸水一说为雨露润泽之水，能滋助万物。喜生于春秋，行巳、午、戌之运，福运很盛。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷四",
+    "chapter": "论十干坐支兼得月时及行运吉凶·壬癸",
+    "lineStart": 618,
+    "lineEnd": 618,
+    "quote": "一云雨露润泽之水，滋助万物。喜春秋间，运行巳午戌地，发福非常。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

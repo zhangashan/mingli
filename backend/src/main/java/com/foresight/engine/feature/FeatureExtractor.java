@@ -55,7 +55,7 @@ public class FeatureExtractor {
     }
 
     public ChartFeatures extract(Chart c) {
-        return model(c).f;
+        return model(c).f.withSanming(t, c);
     }
 
     private ChartModel model(Chart c) {
@@ -301,6 +301,7 @@ public class FeatureExtractor {
         String yg = ygz.substring(0, 1), yz = ygz.substring(1);
         String ygt = m.godOf(yg), yzt = m.godOf(t.mainStem(yz));
         String ygr = m.role(ygt), yzr = m.role(yzt);
+        f.withSanmingYear(t, c.pillars().day().ganZhi(), ygz);
         f.put("year.gan", yg);
         f.put("year.zhi", yz);
         f.put("year.ganTenGod", ygt);

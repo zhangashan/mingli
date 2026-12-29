@@ -1,0 +1,887 @@
+[
+ {
+  "id": "SMTH-TP-SY-L01",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "原有官行官运",
+  "name": "原有官行官运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "正官"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "原有官，行官运发官；原有财，行财运发财",
+  "plainTextTemplate": "原局有正官，行到官运时事业容易发达。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "原有官行官运",
+   "textTemplate": "原有官，行官运发官；原有财，行财运发财",
+   "plainTextTemplate": "原局有正官，行到官运时事业容易发达。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "原有官，行官运发官；原有财，行财运发财",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L02",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "原有财行财运",
+  "name": "原有财行财运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "in",
+     "value": [
+      "正财",
+      "偏财"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "原有官，行官运发官；原有财，行财运发财",
+  "plainTextTemplate": "原局有财星，行到财运时容易发财。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "原有财行财运",
+   "textTemplate": "原有官，行官运发官；原有财，行财运发财",
+   "plainTextTemplate": "原局有财星，行到财运时容易发财。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "原有官，行官运发官；原有财，行财运发财",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L03",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "身弱行旺乡",
+  "name": "身弱行旺乡",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "in",
+     "value": [
+      "比肩",
+      "劫财",
+      "正印",
+      "偏印"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "弱欲运引进旺乡",
+  "plainTextTemplate": "日主偏弱，喜行运引入帮扶日主的旺乡。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "身弱行旺乡",
+   "textTemplate": "弱欲运引进旺乡",
+   "plainTextTemplate": "日主偏弱，喜行运引入帮扶日主的旺乡。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "弱欲运引进旺乡",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L04",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "正官行伤官运",
+  "name": "正官行伤官运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "正官"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "伤官"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "行伤官运即是背禄",
+  "plainTextTemplate": "正官格行伤官运，官星受损，事业容易受阻。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "正官行伤官运",
+   "textTemplate": "行伤官运即是背禄",
+   "plainTextTemplate": "正官格行伤官运，官星受损，事业容易受阻。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷五",
+    "chapter": "论正官",
+    "lineStart": 757,
+    "lineEnd": 757,
+    "quote": "行伤官运即是背禄",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L05",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "七煞行制伏运",
+  "name": "七煞行制伏运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "七煞"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "食神"
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "煞欲运制，不欲运助。",
+  "plainTextTemplate": "七煞喜行运来制约，不喜行运再来助长。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "七煞行制伏运",
+   "textTemplate": "煞欲运制，不欲运助。",
+   "plainTextTemplate": "七煞喜行运来制约，不喜行运再来助长。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "煞欲运制，不欲运助。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L06",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "财格行劫运",
+  "name": "财格行劫运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "财"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "劫财"
+    },
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "财欲运扶，不欲运劫",
+  "plainTextTemplate": "财星喜行运扶助，不喜行运劫夺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "财格行劫运",
+   "textTemplate": "财欲运扶，不欲运劫",
+   "plainTextTemplate": "财星喜行运扶助，不喜行运劫夺。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "财欲运扶，不欲运劫",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L07",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "食神行偏印运",
+  "name": "食神行偏印运",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "pattern.name",
+     "op": "eq",
+     "value": "食神"
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "偏印"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "食欲运生，不欲运枭绝。",
+  "plainTextTemplate": "食神喜行运生扶，不喜行到偏印夺食之运。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "食神行偏印运",
+   "textTemplate": "食欲运生，不欲运枭绝。",
+   "plainTextTemplate": "食神喜行运生扶，不喜行到偏印夺食之运。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论大运",
+    "lineStart": 296,
+    "lineEnd": 296,
+    "quote": "食欲运生，不欲运枭绝。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-L08",
+  "module": "topics",
+  "category": "topics.luck.decade",
+  "title": "支无财运干是财",
+  "name": "支无财运干是财",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR",
+   "DECADE"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.财.present",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "luck.ganTenGod",
+     "op": "in",
+     "value": [
+      "正财",
+      "偏财"
+     ]
+    }
+   ]
+  },
+  "level": "FAIR",
+  "textTemplate": "支无财而运干是财，亦可发财",
+  "plainTextTemplate": "原局无财而大运天干是财星，也有机会发财。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "支无财运干是财",
+   "textTemplate": "支无财而运干是财，亦可发财",
+   "plainTextTemplate": "原局无财而大运天干是财星，也有机会发财。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "总论岁运",
+    "lineStart": 307,
+    "lineEnd": 307,
+    "quote": "支无财而运干是财，亦可发财",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y01",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "日犯岁君",
+  "name": "日犯岁君",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "year.dayOffendsYear",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "year.rescued",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "textTemplate": "日犯岁君，如甲日克戊年为偏财，譬臣其君，子其父，深为不利",
+  "plainTextTemplate": "流年天干被日干所克，称为日犯岁君，若无解救，这一年多有不利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "日犯岁君",
+   "textTemplate": "日犯岁君，如甲日克戊年为偏财，譬臣其君，子其父，深为不利",
+   "plainTextTemplate": "流年天干被日干所克，称为日犯岁君，若无解救，这一年多有不利。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论太岁",
+    "lineStart": 302,
+    "lineEnd": 302,
+    "quote": "日犯岁君，如甲日克戊年为偏财，譬臣其君，子其父，深为不利",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y02",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "日犯岁君有救",
+  "name": "日犯岁君有救",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "year.dayOffendsYear",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "year.rescued",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "level": "MIXED",
+  "textTemplate": "若五行有救，四柱有情，如甲日克戊年，四柱原有庚申金，或大运中，亦有将甲木制伏纯粹。不能克戊土为有救",
+  "plainTextTemplate": "虽有日犯岁君，但四柱或大运中有解救，不利影响可以化解。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "日犯岁君有救",
+   "textTemplate": "若五行有救，四柱有情，如甲日克戊年，四柱原有庚申金，或大运中，亦有将甲木制伏纯粹。不能克戊土为有救",
+   "plainTextTemplate": "虽有日犯岁君，但四柱或大运中有解救，不利影响可以化解。",
+   "polarity": "NEUTRAL",
+   "level": "MIXED",
+   "score": 0,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论太岁",
+    "lineStart": 302,
+    "lineEnd": 302,
+    "quote": "若五行有救，四柱有情，如甲日克戊年，四柱原有庚申金，或大运中，亦有将甲木制伏纯粹。不能克戊土为有救",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y03",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "征太岁",
+  "name": "征太岁",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "year.zhengTaiSui",
+   "op": "eq",
+   "value": true
+  },
+  "level": "CAUTION",
+  "textTemplate": "日干支冲克太岁曰征，运干支伤冲太岁亦曰征，太岁干支冲日干支亦曰征，其年则凶",
+  "plainTextTemplate": "日柱或大运与流年太岁相互冲克，称为征太岁，这一年多有阻碍。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "征太岁",
+   "textTemplate": "日干支冲克太岁曰征，运干支伤冲太岁亦曰征，太岁干支冲日干支亦曰征，其年则凶",
+   "plainTextTemplate": "日柱或大运与流年太岁相互冲克，称为征太岁，这一年多有阻碍。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论太岁",
+    "lineStart": 303,
+    "lineEnd": 303,
+    "quote": "日干支冲克太岁曰征，运干支伤冲太岁亦曰征，太岁干支冲日干支亦曰征，其年则凶",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y04",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "岁运相和",
+  "name": "岁运相和",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "year.luckOutcome",
+   "op": "eq",
+   "value": "GOOD"
+  },
+  "level": "FAIR",
+  "textTemplate": "盖太岁如君也，大运如臣也。如君臣和悦，其年则吉",
+  "plainTextTemplate": "流年如君、大运如臣，两者和顺，这一年较为吉利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "岁运相和",
+   "textTemplate": "盖太岁如君也，大运如臣也。如君臣和悦，其年则吉",
+   "plainTextTemplate": "流年如君、大运如臣，两者和顺，这一年较为吉利。",
+   "polarity": "POSITIVE",
+   "level": "FAIR",
+   "score": 1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论太岁",
+    "lineStart": 302,
+    "lineEnd": 302,
+    "quote": "盖太岁如君也，大运如臣也。如君臣和悦，其年则吉",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y05",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "岁运刑战",
+  "name": "岁运刑战",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "year.luckOutcome",
+   "op": "eq",
+   "value": "BAD"
+  },
+  "level": "CAUTION",
+  "textTemplate": "若值刑战，其年则凶。",
+  "plainTextTemplate": "流年与大运相刑相战，这一年多有不顺。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "岁运刑战",
+   "textTemplate": "若值刑战，其年则凶。",
+   "plainTextTemplate": "流年与大运相刑相战，这一年多有不顺。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "论太岁",
+    "lineStart": 302,
+    "lineEnd": 302,
+    "quote": "若值刑战，其年则凶。",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y06",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "岁运伏吟",
+  "name": "岁运伏吟",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.year.fuYinDay",
+   "op": "eq",
+   "value": true
+  },
+  "level": "CAUTION",
+  "textTemplate": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+  "plainTextTemplate": "岁运与日柱相同称为伏吟，对六亲关系不太有利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "岁运伏吟",
+   "textTemplate": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+   "plainTextTemplate": "岁运与日柱相同称为伏吟，对六亲关系不太有利。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "总论岁运",
+    "lineStart": 307,
+    "lineEnd": 307,
+    "quote": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "SMTH-TP-SY-Y07",
+  "module": "topics",
+  "category": "topics.luck.year",
+  "title": "岁运返吟",
+  "name": "岁运返吟",
+  "integration": "ENHANCE",
+  "topics": [
+   "YEAR"
+  ],
+  "ruleType": "composite",
+  "school": "ANY",
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.year.fanYinDay",
+   "op": "eq",
+   "value": true
+  },
+  "level": "CAUTION",
+  "textTemplate": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+  "plainTextTemplate": "岁运与日柱相对冲称为返吟，对六亲关系不太有利。",
+  "overrides": [],
+  "priority": 45,
+  "then": {
+   "title": "岁运返吟",
+   "textTemplate": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+   "plainTextTemplate": "岁运与日柱相对冲称为返吟，对六亲关系不太有利。",
+   "polarity": "CAUTION",
+   "level": "CAUTION",
+   "score": -1,
+   "tags": [
+    "三命通会",
+    "专题增强"
+   ],
+   "section": "sanming_topics"
+  },
+  "citations": [
+   {
+    "source": "sanming_wan_utf8.txt",
+    "book": "《三命通会》",
+    "volume": "卷二",
+    "chapter": "总论岁运",
+    "lineStart": 307,
+    "lineEnd": 307,
+    "quote": "若岁运与日相对，谓之返吟，岁运压日，谓之伏吟，二者不利六亲",
+    "note": null
+   }
+  ],
+  "status": "reviewed"
+ }
+]

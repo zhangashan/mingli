@@ -13,6 +13,7 @@ const root = ref<HTMLElement>()
 const actions: { label: string; icon: IconName; run: () => void }[] = [
   { label: '八字排盘', icon: 'chart', run: () => router.push('/bazi') },
   { label: '穷通调候', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'TIAO_HOU' } }) },
+  { label: '三命通会', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'SANMING' } }) },
   { label: '小六壬', icon: 'palm', run: () => router.push('/xiaoliuren') },
   { label: '新建命盘', icon: 'plus', run: () => ui.openProfileEditor() },
   { label: '历史记录', icon: 'history', run: () => router.push('/history') },

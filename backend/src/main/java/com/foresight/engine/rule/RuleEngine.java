@@ -5,10 +5,12 @@ import com.foresight.config.ForesightProperties;
 import com.foresight.domain.*;
 import com.foresight.dto.Chart;
 import com.foresight.dto.Report;
+import com.foresight.dto.Sanming;
 import com.foresight.engine.bazi.BaziTables;
 import com.foresight.engine.feature.ChartFeatures;
 import com.foresight.engine.feature.FeatureExtractor;
 import com.foresight.engine.qiongtong.TiaoHouEngine;
+import com.foresight.engine.sanming.SanmingEngine;
 import com.foresight.exception.ApiException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -33,10 +35,12 @@ public class RuleEngine {
     private final ForesightProperties.Level levels;
     private final int trendSpan;
     private final TiaoHouEngine tiaoHou;
+    private final SanmingEngine sanming;
 
     @Autowired
-    public RuleEngine(RuleRepository repo, FeatureExtractor extractor, ForesightProperties props, TiaoHouEngine tiaoHou) {
-        this(repo.get(), extractor, props.rules().level(), props.rules().trendSpan(), tiaoHou);
+    public RuleEngine(RuleRepository repo, FeatureExtractor extractor, ForesightProperties props, TiaoHouEngine tiaoHou,
+                      SanmingEngine sanming) {
+        this(repo.get(), extractor, props.rules().level(), props.rules().trendSpan(), tiaoHou, sanming);
     }
 
     public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan) {
@@ -45,6 +49,12 @@ public class RuleEngine {
 
     public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan,
                       TiaoHouEngine tiaoHou) {
+        this(set, extractor, levels, trendSpan, tiaoHou, null);
+    }
+
+    public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan,
+                      TiaoHouEngine tiaoHou, SanmingEngine sanming) {
+        this.sanming = sanming;
         this.set = set;
         this.extractor = extractor;
         this.levels = levels;
@@ -72,8 +82,10 @@ public class RuleEngine {
         return hits.stream().filter(m -> !removed.contains(m.rule().id())).toList();
     }
 
-    public String level(List<Match> hits) {
-        int sum = 0;
+    public String level(List<Match> hits) { return level(hits, 0); }
+
+    private String level(List<Match> hits, int extra) {
+        int sum = extra;
         for (Match m : hits) {
             int s = m.rule().then().score();
             if (m.rule().ruleType().equals("heuristic")) s = Math.max(-1, Math.min(1, s));
@@ -90,16 +102,24 @@ public class RuleEngine {
     }
 
     public Report report(Chart chart, Topic topic, ChildrenSchool school, Integer targetYear, Integer decadeIndex) {
+        return report(chart, topic, school, targetYear, decadeIndex, false);
+    }
+
+    /** includeSanming=true 时并入《三命通会》增强规则；TIAO_HOU 为独立体系，不受影响。 */
+    public Report report(Chart chart, Topic topic, ChildrenSchool school, Integer targetYear, Integer decadeIndex,
+                         boolean includeSanming) {
+        SanmingEngine sm = includeSanming ? sanming : null;
+        if (includeSanming && sm == null && topic != Topic.TIAO_HOU) throw new IllegalStateException("未配置《三命通会》引擎");
         if (topic == Topic.TIAO_HOU) return (tiaoHou != null ? tiaoHou : TiaoHouEngine.standalone()).report(chart, school, targetYear);
         ChartFeatures base = extractor.extract(chart);
         extractor.applyChildrenSchool(chart, base, school);
         if (topic == Topic.DECADE) {
             Chart.Decade dec = selectDecade(chart, decadeIndex);
             ChartFeatures f = dec == null ? base : extractor.withDecade(chart, base, dec);
-            return render(chart, topic, school, targetYear, f, base, dec);
+            return render(chart, topic, school, targetYear, f, base, dec, sm);
         }
         ChartFeatures f = topic == Topic.YEAR ? extractor.withYear(chart, base, targetYear) : base;
-        return render(chart, topic, school, targetYear, f, base);
+        return render(chart, topic, school, targetYear, f, base, null, sm);
     }
 
     static List<Chart.Decade> decades(Chart chart) {
@@ -123,38 +143,61 @@ public class RuleEngine {
     }
 
     public Report render(Chart chart, Topic topic, ChildrenSchool school, Integer targetYear, ChartFeatures f, ChartFeatures base) {
-        return render(chart, topic, school, targetYear, f, base, null);
+        return render(chart, topic, school, targetYear, f, base, null, null);
+    }
+
+    private static SanmingEngine.Merge merge(SanmingEngine sm, Chart chart, Topic topic, ChildrenSchool school, ChartFeatures f, List<Match> hits) {
+        return sm.merge(topic, chart.gender(), school, f, hits.stream().map(Match::rule).toList());
+    }
+
+    private String trendLevel(SanmingEngine sm, Chart chart, Topic topic, ChildrenSchool school, ChartFeatures f) {
+        List<Match> h = match(topic, chart.gender(), school, f);
+        return trendLevel(h, sm == null ? null : merge(sm, chart, topic, school, f, h));
+    }
+
+    private String trendLevel(List<Match> h, SanmingEngine.Merge m) {
+        if (m == null) return h.isEmpty() ? null : level(h);
+        return h.isEmpty() && m.titles().isEmpty() ? null : level(h, m.scoreDelta());
     }
 
     private Report render(Chart chart, Topic topic, ChildrenSchool school, Integer targetYear, ChartFeatures f, ChartFeatures base,
-                          Chart.Decade decade) {
+                          Chart.Decade decade, SanmingEngine sm) {
         List<String> notices = new ArrayList<>();
-        if (chart.threePillarsOnly() && set.rules().stream().anyMatch(r -> r.needsHour() && applies(r, topic, chart.gender(), school)))
+        if (chart.threePillarsOnly() && (set.rules().stream().anyMatch(r -> r.needsHour() && applies(r, topic, chart.gender(), school))
+                || (sm != null && sm.needsHour(topic, chart.gender()))))
             notices.add(NO_HOUR);
         if (topic == Topic.CHILDREN && chart.gender() == Gender.FEMALE) notices.add(FEMALE_CHILDREN);
 
         List<Match> hits = match(topic, chart.gender(), school, f);
+        SanmingEngine.Merge smm = sm == null ? null : merge(sm, chart, topic, school, f, hits);
+        List<String> extraTitles = smm == null ? List.of() : smm.titles();
         Map<String, List<Report.Conclusion>> grouped = new LinkedHashMap<>();
         for (Match m : hits) {
             Rule r = m.rule();
             Rule.Then th = r.then();
-            grouped.computeIfAbsent(th.section(), k -> new ArrayList<>()).add(new Report.Conclusion(
+            Report.Conclusion concl = new Report.Conclusion(
                     r.id(), fill(th.title(), f, m.evidence()), fill(th.textTemplate(), f, m.evidence()), th.polarity(), th.level(),
                     th.tags() == null ? List.of() : th.tags(), r.school(), r.citations(),
-                    plainText(th.plainTextTemplate(), f, m.evidence())));
+                    plainText(th.plainTextTemplate(), f, m.evidence()));
+            grouped.computeIfAbsent(th.section(), k -> new ArrayList<>()).add(smm == null ? concl : sm.decorate(concl, smm));
         }
         List<Report.Section> sections = grouped.entrySet().stream()
                 .map(e -> new Report.Section(e.getKey(), sectionTitle(topic, e.getKey()), e.getValue())).toList();
+        if (smm != null && !smm.conclusions().isEmpty()) {
+            sections = new ArrayList<>(sections);
+            sections.add(new Report.Section(SanmingEngine.SECTION, SanmingEngine.SECTION_TITLE, smm.conclusions()));
+        }
 
         Report.Summary summary;
-        if (hits.isEmpty()) {
+        if (hits.isEmpty() && extraTitles.isEmpty()) {
             String empty = set.templates().path("empty").asText(NO_MATCH);
             notices.add(empty);
             summary = new Report.Summary(null, empty);
         } else {
             String tpl = set.templates().path("summary").path(topic.name()).asText("{topicName}：{titles}");
             String titles = hits.stream().map(m -> fill(m.rule().then().title(), f, m.evidence())).collect(Collectors.joining("、"));
-            String text = tpl.replace("{topicName}", topic.label).replace("{count}", String.valueOf(hits.size()))
+            if (!extraTitles.isEmpty()) titles = (hits.isEmpty() ? "" : titles + "、") + String.join("、", extraTitles);
+            String text = tpl.replace("{topicName}", topic.label).replace("{count}", String.valueOf(hits.size() + extraTitles.size()))
                     .replace("{titles}", titles)
                     .replace("{targetYear}", targetYear == null ? "" : targetYear.toString())
                     .replace("{yearGanZhi}", targetYear == null ? "" : BaziTables.ganZhi(BaziTables.yearIndex(targetYear)));
@@ -164,7 +207,7 @@ public class RuleEngine {
                 text = range.isEmpty() ? text.replace("（{decadeRange}）", "").replace("({decadeRange})", "") : text.replace("{decadeRange}", range);
                 text = text.replace("{decadeGanZhi}", decade == null ? "" : decade.ganZhi());
             }
-            summary = new Report.Summary(topic == Topic.YEAR || topic == Topic.DECADE ? level(hits) : null, text);
+            summary = new Report.Summary(topic == Topic.YEAR || topic == Topic.DECADE ? trendLevel(hits, smm) : null, text);
         }
 
         Report.YearInfo yi = null;
@@ -173,8 +216,9 @@ public class RuleEngine {
             if (d == null) notices.add(chart.luck().startDateTime() == null ? "未提供出生年份，无法对应所在大运" : "该年份不在已排出的大运区间内");
             List<Report.Trend> trend = new ArrayList<>();
             for (int y = targetYear - trendSpan; y <= targetYear + trendSpan; y++) {
-                List<Match> h = y == targetYear ? hits : match(topic, chart.gender(), school, extractor.withYear(chart, base, y));
-                trend.add(new Report.Trend(y, BaziTables.ganZhi(BaziTables.yearIndex(y)), h.isEmpty() ? null : level(h)));
+                String lv = y == targetYear ? trendLevel(hits, smm)
+                        : trendLevel(sm, chart, topic, school, extractor.withYear(chart, base, y));
+                trend.add(new Report.Trend(y, BaziTables.ganZhi(BaziTables.yearIndex(y)), lv));
             }
             yi = new Report.YearInfo(targetYear, BaziTables.ganZhi(BaziTables.yearIndex(targetYear)),
                     d == null ? null : new Report.YearDecade(d.ganZhi(), d.startYear(), d.endYear()), trend);
@@ -183,16 +227,17 @@ public class RuleEngine {
         if (topic == Topic.DECADE && decade != null) {
             List<Report.DecadeTrend> trend = new ArrayList<>();
             for (Chart.Decade d : decades(chart)) {
-                List<Match> h = d.index() == decade.index() ? hits
-                        : match(topic, chart.gender(), school, extractor.withDecade(chart, base, d));
+                String lv = d.index() == decade.index() ? trendLevel(hits, smm)
+                        : trendLevel(sm, chart, topic, school, extractor.withDecade(chart, base, d));
                 trend.add(new Report.DecadeTrend(d.index(), d.ganZhi(), d.startAge(), endAge(d), d.startYear(), d.endYear(),
-                        h.isEmpty() ? null : level(h)));
+                        lv));
             }
             di = new Report.DecadeInfo(decade.index(), decade.ganZhi(), decade.startAge(), endAge(decade),
                     decade.startYear(), decade.endYear(), trend);
         }
         return new Report(topic, topic.label, topic == Topic.YEAR ? targetYear : null, school, set.version(),
-                summary, sections, notices, yi, di);
+                summary, sections, notices, yi, di, null,
+                smm == null ? null : new Sanming.Enhancement(sm.ruleSet().version(), smm.scoreDelta(), smm.merged()));
     }
 
     /** 每步大运管十年。 */

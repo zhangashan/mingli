@@ -50,7 +50,9 @@ class RuleEngineTest {
         }
         assertEquals(761, citations);
         assertEquals(Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平"), books);
-        assertEquals(RuleLoader.BOOKS, books);
+        assertEquals(RuleLoader.PHASE2_BOOKS, books);
+        assertTrue(RuleLoader.BOOKS.containsAll(books) && RuleLoader.BOOKS.contains("《三命通会》"));
+        assertEquals(books.size() + 1, RuleLoader.BOOKS.size());
         for (Topic t : Topic.values()) {
             if (t == Topic.TIAO_HOU) continue; // 独立的穷通调候规则库
             assertTrue(SET.rules().stream().anyMatch(r -> r.topics().contains(t.name())), t.name());

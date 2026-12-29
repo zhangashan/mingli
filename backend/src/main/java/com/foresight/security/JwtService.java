@@ -23,6 +23,13 @@ import java.util.Set;
 @Component
 public class JwtService {
     public static final String CLAIM_VER = "ver";
+
+    /** 启动校验失败时的统一排查提示（绝不包含密钥本身）。 */
+    static final String SECRET_HINT =
+            "请在环境文件（生产环境为仅 root 可读的 EnvironmentFile，如 /etc/foresight/foresight.env）中配置 JWT_SECRET："
+            + "长度至少 32 字节（UTF-8），建议使用 64 字节随机高熵字符串，例如执行 openssl rand -base64 48 生成；"
+            + "配置后重启服务。日志不会输出密钥内容。";
+
     private static final Set<String> KNOWN_INSECURE_SECRETS = Set.of(
             "foresight-dev-only-secret-change-me-0123456789abcdef",
             "change-me",
@@ -50,17 +57,18 @@ public class JwtService {
     }
 
     static void validateSecret(String raw) {
-        if (raw == null || raw.isBlank()) {
-            throw new IllegalStateException("JWT secret must be configured via JWT_SECRET environment variable");
+        // 配置绑定时若环境变量缺失，未解析的占位符 "${JWT_SECRET}" 可能被原样传入，同样视为未配置。
+        if (raw == null || raw.isBlank() || raw.trim().startsWith("${")) {
+            throw new IllegalStateException("JWT_SECRET 未配置或为空（JWT secret must be configured via JWT_SECRET environment variable）。" + SECRET_HINT);
         }
         String lower = raw.trim().toLowerCase(Locale.ROOT);
         if (KNOWN_INSECURE_SECRETS.contains(lower)
                 || lower.contains("dev-only-secret")
                 || lower.contains("change-me")) {
-            throw new IllegalStateException("JWT secret cannot use a known development/default placeholder");
+            throw new IllegalStateException("JWT_SECRET 使用了已知的开发默认串或占位串，已被拒绝（JWT secret cannot use a known development/default placeholder）。" + SECRET_HINT);
         }
         if (raw.getBytes(StandardCharsets.UTF_8).length < 32) {
-            throw new IllegalStateException("JWT secret must be at least 32 UTF-8 bytes");
+            throw new IllegalStateException("JWT_SECRET 长度不足 32 字节（JWT secret must be at least 32 UTF-8 bytes）。" + SECRET_HINT);
         }
     }
 
