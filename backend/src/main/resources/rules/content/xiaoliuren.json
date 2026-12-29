@@ -197,7 +197,8 @@
  {
   "id": "SUP-XL-011",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "anchor": 438,
   "title": "速喜问病·补充旧说",
@@ -216,7 +217,8 @@
  {
   "id": "SUP-XL-012",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "anchor": 449,
   "title": "赤口问病·补充旧说",
@@ -235,7 +237,8 @@
  {
   "id": "SUP-XL-013",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "anchor": 471,
   "title": "空亡问病·补充旧说",
