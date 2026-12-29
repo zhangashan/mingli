@@ -15,6 +15,7 @@ import FooterLinks from './FooterLinks.vue'
 import ModuleClosed from './ModuleClosed.vue'
 import Sidebar from './Sidebar.vue'
 import SpeedDial from './SpeedDial.vue'
+import StudyLinks from './StudyLinks.vue'
 
 // 仅开发环境加载 Mock/后端切换入口；生产构建中该分支被静态消除，ModeSwitch 不会打包进产物
 const ModeSwitch = import.meta.env.DEV ? defineAsyncComponent(() => import('./ModeSwitch.vue')) : null
@@ -75,6 +76,7 @@ watch(mobile, () => (ui.drawerOpen = false))
         </RouterView>
       </main>
       <footer v-if="route.name !== 'landing'" class="site-foot muted small">
+        <StudyLinks />
         <span>知微札记 · zhiweizj.site</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>传统历法与古籍研习笔记</span>

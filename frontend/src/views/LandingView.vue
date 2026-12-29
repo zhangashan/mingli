@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
+import StudyLinks from '@/components/layout/StudyLinks.vue'
 import { profileApi, readingApi, type Profile, type ReadingListItem } from '@/api'
 import FooterLinks from '@/components/layout/FooterLinks.vue'
 import { useSiteExtrasStore } from '@/stores/siteExtras'
@@ -269,7 +270,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
         </div>
         <h1 class="hero-title">知微札记</h1>
         <p class="hero-desc">
-          面向<strong>传统干支历法排盘</strong>与<strong>古典文献条文研习</strong>：文言原文与白话笔记双显，逐条标注古籍书名、篇章与原文摘录，坚持出处可核、不作无据发挥。
+          面向<strong>传统干支历法排盘</strong>与<strong>古典文献条文研习</strong>：文言原文与白话笔记双显，逐条标注古籍书名、篇章与原文摘录，坚持出处可核、不作无据发挥。<a href="/gua/" class="hero-study">六十四卦与术语 ›</a>
         </p>
         <div class="hero-actions">
           <span v-if="extras.isOn('BAZI')" class="mag-wrap" @pointermove="onMagMove" @pointerleave="onMagLeave">
@@ -477,6 +478,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     </section>
 
     <footer class="landing-foot">
+      <StudyLinks />
       <p class="foot-brand serif">知微札记 · zhiweizj.site</p>
       <p class="foot-copy muted small">© 2026 知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>
       <FooterLinks />
@@ -520,6 +522,8 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 .hero-title { font-size: 36px; line-height: 1.2; letter-spacing: 0.14em; color: #f6ead0; }
 .hero-desc { font-size: 15px; line-height: 1.85; color: #c8bca6; }
 .hero-desc strong { color: #f4e6c6; font-weight: 600; }
+.hero-study { color: var(--gold-l); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.hero-study:hover { color: #f4e6c6; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
 .mag-wrap { display: inline-flex; }
 
