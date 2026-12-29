@@ -354,6 +354,24 @@ class RetentionApiTest {
     // ---------- 干支历 ----------
 
     @Test
+    void almanacNoteIsUserFacingAndTimeParamStillWorks() throws Exception {
+        String note = get("/almanac?date=2027-01-05", null).get("note").asText();
+        assertFalse(note.contains("time"), note);
+        assertFalse(note.contains("参数"), note);
+        assertTrue(note.contains("查询今天时按当前北京时间判断"), note);
+        assertTrue(note.contains("当天中午 12 点"), note);
+        assertTrue(note.contains("日柱以当日 0 点为界"), note);
+        // 后端 time 参数保留：2027-01-05 小寒交节前仍属上一个月柱，交节后进入下一个月柱
+        JsonNode day = get("/almanac?date=2027-01-05", null);
+        String termTime = day.at("/yearTerms").findValuesAsText("time").stream()
+                .filter(t -> t.startsWith("2027-01-05")).findFirst().orElseThrow();
+        java.time.LocalTime tt = java.time.LocalTime.parse(termTime.substring(11, 16));
+        String before = get("/almanac?date=2027-01-05&time=" + tt.minusMinutes(1), null).at("/month/ganZhi").asText();
+        String after = get("/almanac?date=2027-01-05&time=" + tt.plusMinutes(1), null).at("/month/ganZhi").asText();
+        assertNotEquals(before, after, "交节前后月柱应不同：" + termTime);
+        assertEquals("小寒", get("/almanac?date=2027-01-05&time=" + tt.plusMinutes(1), null).at("/currentTerm/name").asText());
+    }
+
     void almanacByDate() throws Exception {
         JsonNode d = get("/almanac?date=2026-12-29", null);
         assertEquals("2026-12-29", d.get("date").asText());
