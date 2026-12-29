@@ -460,4 +460,23 @@ class RetentionApiTest {
         assertEquals(1, get("/history", u).get("total").asInt());
         assertEquals(1, get("/favorites", u).get("total").asInt());
     }
+
+    @Test
+    void checkinRewardMustBeIntegerInRange() throws Exception {
+        Who adm = admin();
+        for (Object bad : new Object[]{1.5, "1.5", -1, 1001, "abc", true}) {
+            Res r = call(HttpMethod.PUT, "/admin/checkin-config", adm, Map.of("checkinReward", bad));
+            assertEquals(400, r.status(), bad + " -> " + r.body());
+            assertEquals(40001, r.code(), bad + " -> " + r.body());
+        }
+        assertEquals(0, call(HttpMethod.PUT, "/admin/checkin-config", adm, Map.of("checkinReward", 0)).data().get("checkinReward").asInt());
+        Res hi = call(HttpMethod.PUT, "/admin/checkin-config", adm, Map.of("checkinReward", 1000));
+        assertEquals(200, hi.status());
+        assertEquals(1000, hi.data().get("checkinReward").asInt());
+        Res str = call(HttpMethod.PUT, "/admin/checkin-config", adm, Map.of("checkinReward", "5"));
+        assertEquals(200, str.status(), str.body().toString());
+        assertEquals(5, str.data().get("checkinReward").asInt());
+        assertEquals(5, call(HttpMethod.GET, "/admin/checkin-config", adm, null).data().get("checkinReward").asInt(), "非法值不应改写配置");
+        ok(HttpMethod.PUT, "/admin/checkin-config", adm, Map.of("checkinReward", 1));
+    }
 }

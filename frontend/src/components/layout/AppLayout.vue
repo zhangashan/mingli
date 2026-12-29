@@ -113,5 +113,7 @@ main { outline: none; }
 .site-foot .dot { opacity: 0.55; }
 @media (max-width: 860px) {
   .site-foot { margin: 4px 14px calc(18px + env(safe-area-inset-bottom)); padding-bottom: 10px; font-size: 12px; }
+  /* 页面内有固定底部操作栏时，页脚位于内容区之后，需要额外留出栏高，否则滚到底页脚会被栏盖住 */
+  body:has(.bottom-bar) .site-foot { margin-bottom: calc(var(--bottom-bar-space) + 18px); }
 }
 </style>

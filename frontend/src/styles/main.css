@@ -134,6 +134,14 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .cloud-divider::after { transform: scaleX(-1); }
 
 .mobile-only { display: none !important; }
+/* 手机端固定底部操作栏的尺寸：栏本身与页面底部留白共用这些变量，避免两处写死不一致 */
+:root {
+  --bottom-bar-pad-y: 10px;
+  --bottom-bar-border: 1px;
+  --bottom-bar-btn-h: 44px;
+  --bottom-bar-h: calc(var(--bottom-bar-pad-y) * 2 + var(--bottom-bar-btn-h) + var(--bottom-bar-border));
+  --bottom-bar-space: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom));
+}
 .bottom-bar { display: flex; gap: 10px; align-items: center; }
 
 .fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
@@ -155,8 +163,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   .mobile-only { display: revert !important; }
   .bottom-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(252, 251, 247, 0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    padding: var(--bottom-bar-pad-y) 14px calc(var(--bottom-bar-pad-y) + env(safe-area-inset-bottom));
+    background: rgba(252, 251, 247, 0.96); backdrop-filter: blur(10px); border-top: var(--bottom-bar-border) solid var(--line);
   }
   .bottom-bar > .grow { flex: 1; min-width: 0; }
   .btn:hover:not(:disabled) { border-color: var(--line-2); background: var(--card); }
@@ -167,4 +175,9 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 860px) {
+  /* 带固定底部操作栏的页面：内容区底部留白至少为「栏高 + 安全区」，滚到底时最后的内容完整露在栏上方 */
+  .page:has(.bottom-bar) { padding-bottom: max(150px, calc(var(--bottom-bar-space) + 16px)); }
 }

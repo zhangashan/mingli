@@ -806,7 +806,7 @@ CREATE TABLE birthplaces (
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/admin/checkin-config` | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
-| PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 范围 0–1000。写审计 `UPDATE_CHECKIN_CONFIG` |
+| PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 只接受整数（JSON 整数或整数字符串），范围 0–1000；小数（如 1.5、"1.5"、2.0）、超出范围（-1、1001）或非数字返回 400 / 40001。接口按原始 JSON 校验，不会把小数截断为整数。写审计 `UPDATE_CHECKIN_CONFIG` |
 
 新增错误码：409 / 40907 今天已经签到过了；403 / 40308 签到功能暂未开放。
 
