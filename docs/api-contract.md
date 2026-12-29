@@ -868,3 +868,75 @@ CREATE TABLE birthplaces (
 - 分页 `page` 超过 100000 返回 400 / 40001；超出范围的时间参数返回 400 / 40001。
 - 新增错误码 40904：命盘档案数量已达上限。
 - 新增迁移 `V9__invite_pending_rewards.sql`。
+
+## 9. 网站公告（多条）
+
+旧的单条公告存放在 `site_configs` 表的 `announcement_enabled`、`announcement_text` 两个键中（迁移 `V4__admin_and_site_config.sql` 写入）。本次新增 `announcements` 表保存多条公告，旧键保留不删。
+
+### 9.1 字段
+
+| 字段 | 说明 |
+|---|---|
+| id | 公告 ID |
+| title | 必填，最多 60 字 |
+| content | 纯文本，必填，最多 5000 字 |
+| type | `NORMAL`、`IMPORTANT`、`MAINTENANCE`，默认 `NORMAL` |
+| pinned | 是否置顶，默认 false |
+| status | `DRAFT`、`PUBLISHED`、`OFFLINE` |
+| startAt、endAt | 可空；同时填写时 endAt 必须晚于 startAt |
+| createdBy | 创建的管理员 ID；迁移生成的旧公告为 null |
+| createdAt、updatedAt、publishedAt | 时间，北京时间 ISO 格式 |
+
+「字」按 Unicode 字符（code point）计数，emoji 等补充平面字符算 1 字。
+
+内容处理：换行统一为 `\n`，去掉首尾空白；标题中的换行和制表符替换为空格。其他控制字符、零宽字符、BOM、双向控制符返回 400 / 40001。内容按纯文本原样保存和返回，后端不做 HTML 转义。**前端必须按文本渲染（例如 `{{ }}` 插值），不得使用 `v-html` 或 `innerHTML`**，否则公告中的 HTML 会被当作代码执行。
+
+### 9.2 管理端接口
+
+全部要求 ADMIN。分页从 0 开始，返回 `{ list, items, total, page, size }`。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/admin/announcements?status=&type=&keyword=&page=&size=` | 列表；keyword 匹配标题和内容；按置顶、更新时间倒序 |
+| POST | `/admin/announcements` | 新增 `{ title, content, type?, pinned?, startAt?, endAt? }`，状态为 DRAFT |
+| PUT | `/admin/announcements/{id}` | 修改，字段为 null 表示不修改；startAt / endAt 传空字符串表示清除；不改变状态 |
+| POST | `/admin/announcements/{id}/publish` | 发布 |
+| POST | `/admin/announcements/{id}/offline` | 下线 |
+| DELETE | `/admin/announcements/{id}` | 只能删除草稿 |
+
+时间参数支持 `YYYY-MM-DD`、`YYYY-MM-DDTHH:mm:ss` 和带时区的 ISO 时间。
+
+状态流转：
+
+- 新增为 DRAFT。
+- 发布：DRAFT 或 OFFLINE → PUBLISHED，`published_at` 设为当前时间。已下线的公告可以重新发布，重新发布会刷新 `published_at`，排序随之靠前。已是 PUBLISHED 时重复发布为幂等操作，不改变 `published_at`。
+- 下线：PUBLISHED → OFFLINE。已是 OFFLINE 时幂等返回。DRAFT 不能下线，返回 409 / 40906。
+- 修改不改变状态：已发布的公告修改后仍为已发布，已下线的修改后仍为已下线。
+- 删除：只有 DRAFT 可以删除；PUBLISHED 或 OFFLINE 返回 409 / 40905，需先下线并保留记录。
+- 新增、修改、发布、下线、删除都写入 `admin_audit_logs`，action 分别为 `CREATE_ANNOUNCEMENT`、`UPDATE_ANNOUNCEMENT`、`PUBLISH_ANNOUNCEMENT`、`OFFLINE_ANNOUNCEMENT`、`DELETE_ANNOUNCEMENT`。幂等的重复发布、重复下线不重复记录。
+
+### 9.3 公开接口
+
+无需登录，分页从 1 开始，返回 `{ list, page, size, total }`，受 API 组限流（含百分号编码、双斜杠、大小写、结尾斜杠等路径变体），维护模式下返回 503 / 50301。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/announcements?page=&size=` | 生效中的公告：状态为 PUBLISHED，且当前时间不早于 startAt（为空不限）、不晚于 endAt（为空不限）。先置顶，再按 publishedAt 倒序，再按 id 倒序 |
+| GET | `/announcements/{id}` | 只能读取生效中的公告；草稿、已下线、未开始、已过期或不存在都返回 404 / 40401 |
+
+公开返回字段：`id, title, content, type, pinned, startAt, endAt, publishedAt`。
+
+### 9.4 public-config 兼容
+
+`GET /site/public-config` 中旧字段 `announcementEnabled`、`announcementText` 继续返回 `site_configs` 中的旧值，兼容一个版本，之后移除。旧的后台站点配置接口仍可修改这两个值，但修改不会同步到 `announcements` 表。新增字段 `announcements`：`{ activeCount, latest }`，latest 为按公开列表顺序排列的最新 3 条生效公告摘要（`id, title, type, pinned, publishedAt`）。
+
+### 9.5 错误码
+
+| HTTP | code | 说明 |
+|---|---|---|
+| 409 | 40905 | 只能删除草稿状态的公告 |
+| 409 | 40906 | 当前公告状态不允许该操作（草稿下线） |
+
+### 9.6 迁移
+
+`V10__announcements.sql` 创建 `announcements` 表及索引 `idx_announcements_public (status, pinned, published_at)`、`idx_announcements_status_type (status, type)`、`idx_announcements_window (start_at, end_at)`。旧 `announcement_text` 去掉首尾空白后不为空时，迁成一条标题为「网站公告」的 NORMAL 公告；旧 `announcement_enabled` 为 true 时状态为 PUBLISHED 并写入 published_at，否则为 OFFLINE。已在 H2 MySQL 模式验证；SQL 只使用 MySQL 8 与 H2 都支持的语法。

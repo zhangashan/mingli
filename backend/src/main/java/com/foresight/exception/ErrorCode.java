@@ -24,6 +24,8 @@ public enum ErrorCode {
     PHONE_EXISTS(409, 40902, "该手机号已注册，请直接登录或更换手机号"),
     DEVICE_REGISTERED(409, 40903, "当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录"),
     PROFILE_LIMIT(409, 40904, "命盘档案数量已达上限"),
+    ANNOUNCEMENT_NOT_DRAFT(409, 40905, "只能删除草稿状态的公告，已发布的公告请先下线"),
+    ANNOUNCEMENT_STATE(409, 40906, "当前公告状态不允许该操作"),
     UNSUPPORTED_TOPIC(422, 42201, "该专项暂不支持"),
     TOO_MANY_REQUESTS(429, 42901, "请求过于频繁"),
     INTERNAL(500, 50001, "服务器内部错误"),
