@@ -22,6 +22,7 @@
     <jackson-bom.version>2.21.10</jackson-bom.version>
     <log4j2.version>2.25.6</log4j2.version>
     <mysql.version>26.7.0</mysql.version>
+    <openhtmltopdf.version>1.1.100</openhtmltopdf.version>
   </properties>
   <dependencies>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
@@ -35,6 +36,8 @@
     <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-impl</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
     <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-jackson</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
     <dependency><groupId>cn.6tail</groupId><artifactId>lunar</artifactId><version>1.7.7</version></dependency>
+    <!-- PDF 导出：OpenHTMLToPDF（LGPL-2.1-or-later），底层 Apache PDFBox（Apache-2.0），均可商用 -->
+    <dependency><groupId>io.github.openhtmltopdf</groupId><artifactId>openhtmltopdf-pdfbox</artifactId><version>${openhtmltopdf.version}</version></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.twelvemonkeys.imageio</groupId><artifactId>imageio-webp</artifactId><version>3.12.0</version></dependency>
     <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>test</scope></dependency>

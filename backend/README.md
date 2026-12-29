@@ -43,3 +43,31 @@ CREATE DATABASE IF NOT EXISTS foresight DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 ## 规则库与特征引擎
 
 `src/main/resources/rules/` 为第二阶段规则库（2.0.0，407 条规则、637 条引文，四部典籍）。特征引擎 v2 见 `com.foresight.engine.feature`，规格为 `docs/phase2/feature-engine-v2-spec.md`。
+
+## 八字深度报告 PDF 导出
+
+接口与计费见 `docs/api-contract.md` 第 7 节。代码在 `com.foresight.report`，样式在 `src/main/resources/report/deep-report.css`，迁移为 `V20__report_pdf.sql`。
+
+### 依赖与许可证
+
+| 组件 | 许可证 | 说明 |
+|---|---|---|
+| OpenHTMLToPDF `io.github.openhtmltopdf:openhtmltopdf-pdfbox` 1.1.100 | LGPL-2.1-or-later | 以未修改的独立 jar 动态依赖，可商用 |
+| Apache PDFBox 3.0.8 | Apache-2.0 | OpenHTMLToPDF 的底层 |
+| Noto Serif SC（思源宋体的同源版本） | SIL OFL 1.1 | 许可证全文 `src/main/resources/fonts/OFL.txt` |
+
+### 字体
+
+`src/main/resources/fonts/ZhiweiSerifSC-Regular.ttf`：3,187,260 字节（约 3.0 MiB，jar 内压缩后约 1.8 MiB），7,912 个字符，由 25 MB 的可变字体固定为 400 字重后用 fonttools 子集化。覆盖 GB2312 全部字符，以及八字规则库、出生地和后端源码用字。生成 PDF 时再按实际用字嵌入子集，单份 PDF 约 200–300 KB。
+
+子集外的生僻字（可能出现在姓名中）显示为「□」。规则库新增用字后运行 `python3 tools/build_report_font.py NotoSerifSC.ttf` 重新生成，`ReportUnitTest` 会检查覆盖。
+
+### 板块开关 BAZI 接入点
+
+`com.foresight.report.BaziModuleHook.require()` 是预留调用点，`DeepReportService` 的预览、报价、导出三个入口都会在计算和扣次前调用它。目前为空实现。与板块开关分支合并后，在该类注入开关服务，把方法体换成 `modules.require("BAZI")`（常量 `BaziModuleHook.MODULE`）。
+
+### 运维
+
+- 限流与超时参数见 `application.yml` 的 `app.report-pdf`，计数在单实例内存中。Nginx `proxy_read_timeout` 应大于 `REPORT_PDF_TIMEOUT`。
+- 免扣记录存 MySQL，每天 03:45 清理过期行。
+- 迁移号为 V20。若并行分支的 V8–V19 晚于本迁移上线，Flyway 会因乱序拒绝启动，需先合并这些迁移再发布，或临时开启 `spring.flyway.out-of-order`。

@@ -62,6 +62,16 @@ app:
     pass-ttl: ${QUOTA_PASS_TTL:24h}
     # 邀请链接前缀；留空时前端使用当前访问域名
     invite-base-url: ${INVITE_BASE_URL:}
+  report-pdf:
+    # 每份消耗次数 report_pdf_cost 存在 site_configs，由后台修改。
+    free-window: 24h
+    timeout: ${REPORT_PDF_TIMEOUT:30s}
+    user-concurrency: ${REPORT_PDF_USER_CONCURRENCY:1}
+    global-concurrency: ${REPORT_PDF_GLOBAL_CONCURRENCY:2}
+    user-per-minute: ${REPORT_PDF_USER_PER_MIN:10}
+    guest-ip-per-minute: ${REPORT_PDF_GUEST_IP_PER_MIN:30}
+    global-per-minute: ${REPORT_PDF_GLOBAL_PER_MIN:120}
+    quote-per-minute: ${REPORT_PDF_QUOTE_PER_MIN:30}
   jwt:
     admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
@@ -102,6 +112,7 @@ bazi:
 
 logging:
   level:
+    org.apache.pdfbox.pdmodel.font.PDType1Font: ERROR
     # 唯一键冲突时 Hibernate 会以 ERROR 输出含手机号等字段值的 SQL 异常，关闭该类输出
     org.hibernate.orm.jdbc.error: "off"
     # Hibernate 6 实际输出 SQL 异常的 logger

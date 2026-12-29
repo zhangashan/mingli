@@ -117,6 +117,101 @@ public class ReadingGate {
         return done.out();
     }
 
+    // ---------- 八字深度报告 ----------
+
+    /** 同一报告免重复扣次的凭证存储，由报告模块实现。 */
+    public interface ReportGrants {
+        /** 有效期内返回到期时间，否则 null。 */
+        java.time.LocalDateTime activeUntil(String ownerHash, String fingerprint);
+        /** 在计费事务内写入，返回到期时间。 */
+        java.time.LocalDateTime grant(String ownerHash, String fingerprint, int cost);
+    }
+
+    public record ReportQuote(boolean enabled, int cost, int remaining, java.time.LocalDateTime freeUntil) {}
+
+    /** 调用者标识的摘要，与续看凭证的归属口径一致（用户 / 游客设备 / 游客 IP）。 */
+    public String ownerKey(Caller c, HttpServletRequest req) {
+        return InviteCodes.sha256("report:" + (c.isUser() ? "u:" + c.userId() : guestOwner(ClientIpResolver.resolve(req), device(req))));
+    }
+
+    /** 游客的出口 IP 摘要，用于防止轮换设备标识绕过限流；登录用户返回 null。 */
+    public String guestIpKey(Caller c, HttpServletRequest req) {
+        return c.isUser() ? null : InviteCodes.sha256("report-ip:" + QuotaService.ipBucket(ClientIpResolver.resolve(req)));
+    }
+
+    /** 报告指纹：沿用续看凭证的命盘指纹，再拼接报告选项。 */
+    public static String reportFingerprint(Chart chart, String options) {
+        return InviteCodes.sha256("deep-report:v1|" + ReadingPass.fingerprint(chart) + "|" + options);
+    }
+
+    /**
+     * 深度报告预览等同于在同一结果内查看多个专题：沿用 bazi() 的续看凭证规则。
+     * 计算在事务之外完成，避免长时间占用数据库连接。
+     */
+    public <T> T preview(Caller c, HttpServletRequest req, HttpServletResponse res, Chart chart, Supplier<T> work) {
+        if (!enabled) return work.get();
+        Payer p = payer(c, req);
+        String pass = req.getHeader(PASS_HEADER);
+        String fp = ReadingPass.fingerprint(chart);
+        if (passes.valid(pass, p.owner(), fp)) {
+            T out = work.get();
+            res.setHeader(PASS_HEADER, pass);
+            return out;
+        }
+        requireAvailable(p);
+        T out = work.get();
+        res.setHeader(REMAINING_HEADER, String.valueOf(charge(p, "bazi:deep-report")));
+        res.setHeader(PASS_HEADER, passes.issue(p.owner(), fp));
+        return out;
+    }
+
+    public ReportQuote quote(Caller c, HttpServletRequest req, String fingerprint, ReportGrants grants) {
+        int cost = config.get().reportPdfCost();
+        if (!enabled) return new ReportQuote(false, 0, 0, null);
+        Payer p = payer(c, req);
+        return new ReportQuote(true, cost, remaining(p), grants.activeUntil(InviteCodes.sha256("report:" + p.owner()), fingerprint));
+    }
+
+    /**
+     * 生成 PDF：每份按 report_pdf_cost 扣次，同一报告在凭证有效期内免扣。
+     * X-Reading-Pass 只免普通续看，不免 PDF 费用；付费成功后签发（或沿用）该命盘的续看凭证。
+     * 生成成功后才在同一事务内扣次并写入免扣凭证。
+     */
+    public <T> T reportPdf(Caller c, HttpServletRequest req, HttpServletResponse res, Chart chart, String fingerprint,
+                           ReportGrants grants, Supplier<T> work) {
+        if (!enabled) {
+            T out = work.get();
+            res.setHeader("X-Report-Charged", "0");
+            return out;
+        }
+        Payer p = payer(c, req);
+        String owner = InviteCodes.sha256("report:" + p.owner());
+        int cost = config.get().reportPdfCost();
+        if (cost > 0 && grants.activeUntil(owner, fingerprint) == null && remaining(p) < cost)
+            throw new ApiException(p.user() ? ErrorCode.QUOTA_EXHAUSTED : ErrorCode.GUEST_QUOTA_EXHAUSTED);
+        if (!p.user()) quota.ensureGuestRows(p.subjects());
+        T out = work.get();
+        record Paid(Integer left, int charged, java.time.LocalDateTime until) {}
+        Paid paid = tx.execute(s -> {
+            if (p.user()) quota.lockAccount(p.userId()); else quota.lockGuest(p.subjects());
+            java.time.LocalDateTime until = grants.activeUntil(owner, fingerprint);
+            if (until != null) return new Paid(null, 0, until);
+            if (cost == 0) return new Paid(null, 0, null);
+            Integer left = p.user()
+                    ? quota.deduct(p.userId(), cost, "report_pdf:" + fingerprint.substring(0, 16), "导出八字深度报告 PDF")
+                    : quota.deductGuest(p.subjects(), p.limits(), cost);
+            return new Paid(left, cost, grants.grant(owner, fingerprint, cost));
+        });
+        if (paid.left() != null) res.setHeader(REMAINING_HEADER, String.valueOf(paid.left()));
+        res.setHeader("X-Report-Charged", String.valueOf(paid.charged()));
+        if (paid.until() != null) res.setHeader("X-Report-Free-Until", com.foresight.domain.Times.format(paid.until()));
+        String fp = ReadingPass.fingerprint(chart);
+        String pass = req.getHeader(PASS_HEADER);
+        if (passes.valid(pass, p.owner(), fp)) res.setHeader(PASS_HEADER, pass);
+        else if (paid.until() != null) res.setHeader(PASS_HEADER, passes.issue(p.owner(), fp));
+        return out;
+    }
+
     /** 打开本人已保存的记录时补发凭证，便于从历史记录继续切换专题。 */
     public void grantFor(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<Chart> chart) {
         if (!enabled) return;

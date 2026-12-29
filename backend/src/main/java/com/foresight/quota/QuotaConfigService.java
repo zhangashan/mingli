@@ -15,10 +15,11 @@ public class QuotaConfigService {
     public static final String GUEST_DAILY = "quota_guest_daily";
     public static final String GUEST_IP_DAILY = "quota_guest_ip_daily";
     public static final String INVITE_REWARD = "quota_invite_reward";
+    public static final String REPORT_PDF_COST = "report_pdf_cost";
     public static final String INVITE_DAILY_CAP = "quota_invite_daily_cap";
     public static final String INVITE_PENDING_CAP = "quota_invite_pending_cap";
-    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 30, 10, 5, 30);
-    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_GUEST_IP = 100_000, MAX_REWARD = 10_000, MAX_DAILY_CAP = 1_000, MAX_PENDING_CAP = 10_000;
+    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 30, 10, 5, 30, 1);
+    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_GUEST_IP = 100_000, MAX_REWARD = 10_000, MAX_DAILY_CAP = 1_000, MAX_PENDING_CAP = 10_000, MAX_REPORT_PDF_COST = 1_000;
 
     private final SiteConfigRepository repo;
     private final AdminService admin;
@@ -27,8 +28,8 @@ public class QuotaConfigService {
 
     @Transactional(readOnly = true)
     public QuotaDtos.Config get() {
-        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), gi = DEFAULTS.guestIpDailyQuota(), r = DEFAULTS.inviteReward(), dc = DEFAULTS.inviteDailyCap(), pc = DEFAULTS.invitePendingCap();
-        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, GUEST_IP_DAILY, INVITE_REWARD, INVITE_DAILY_CAP, INVITE_PENDING_CAP))) {
+        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), gi = DEFAULTS.guestIpDailyQuota(), r = DEFAULTS.inviteReward(), dc = DEFAULTS.inviteDailyCap(), pc = DEFAULTS.invitePendingCap(), pdf = DEFAULTS.reportPdfCost();
+        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, GUEST_IP_DAILY, INVITE_REWARD, INVITE_DAILY_CAP, INVITE_PENDING_CAP, REPORT_PDF_COST))) {
             switch (c.getKey()) {
                 case INITIAL -> a = parse(c.getValue(), a, MAX_INITIAL);
                 case GUEST_DAILY -> g = parse(c.getValue(), g, MAX_GUEST);
@@ -36,10 +37,11 @@ public class QuotaConfigService {
                 case INVITE_REWARD -> r = parse(c.getValue(), r, MAX_REWARD);
                 case INVITE_DAILY_CAP -> dc = parse(c.getValue(), dc, MAX_DAILY_CAP);
                 case INVITE_PENDING_CAP -> pc = parse(c.getValue(), pc, MAX_PENDING_CAP);
+                case REPORT_PDF_COST -> pdf = parse(c.getValue(), pdf, MAX_REPORT_PDF_COST);
                 default -> {}
             }
         }
-        return new QuotaDtos.Config(a, g, gi, r, dc, pc);
+        return new QuotaDtos.Config(a, g, gi, r, dc, pc, pdf);
     }
 
     @Transactional(readOnly = true)
@@ -55,6 +57,7 @@ public class QuotaConfigService {
         check("inviteReward", u.inviteReward(), MAX_REWARD);
         check("inviteDailyCap", u.inviteDailyCap(), MAX_DAILY_CAP);
         check("invitePendingCap", u.invitePendingCap(), MAX_PENDING_CAP);
+        check("reportPdfCost", u.reportPdfCost(), MAX_REPORT_PDF_COST);
         QuotaDtos.Config before = get();
         put(INITIAL, u.initialQuota());
         put(GUEST_DAILY, u.guestDailyQuota());
@@ -62,6 +65,7 @@ public class QuotaConfigService {
         put(INVITE_REWARD, u.inviteReward());
         put(INVITE_DAILY_CAP, u.inviteDailyCap());
         put(INVITE_PENDING_CAP, u.invitePendingCap());
+        put(REPORT_PDF_COST, u.reportPdfCost());
         repo.flush();
         QuotaDtos.Config after = get();
         admin.audit(adminId, "UPDATE_QUOTA_CONFIG", "SITE_CONFIG", "quota", ip, "before=" + before + ",after=" + after);

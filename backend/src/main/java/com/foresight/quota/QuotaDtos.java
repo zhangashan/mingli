@@ -6,9 +6,9 @@ public final class QuotaDtos {
     private QuotaDtos() {}
 
     /** guestDailyQuota 为每个游客设备的每日次数；guestIpDailyQuota 为每个出口 IP（IPv6 按 /64）的每日次数。 */
-    public record Config(int initialQuota, int guestDailyQuota, int guestIpDailyQuota, int inviteReward, int inviteDailyCap, int invitePendingCap) {}
+    public record Config(int initialQuota, int guestDailyQuota, int guestIpDailyQuota, int inviteReward, int inviteDailyCap, int invitePendingCap, int reportPdfCost) {}
     /** 字段为 null 表示不修改。 */
-    public record ConfigUpdate(Integer initialQuota, Integer guestDailyQuota, Integer guestIpDailyQuota, Integer inviteReward, Integer inviteDailyCap, Integer invitePendingCap) {}
+    public record ConfigUpdate(Integer initialQuota, Integer guestDailyQuota, Integer guestIpDailyQuota, Integer inviteReward, Integer inviteDailyCap, Integer invitePendingCap, Integer reportPdfCost) {}
 
     /** kind = USER / GUEST；guestDailyLimit 与 resetAt 仅游客有值。 */
     public record Status(String kind, boolean enabled, int remaining, Integer guestDailyLimit, String resetAt,

@@ -15,6 +15,8 @@ const props = withDefaults(defineProps<{
   readonly?: boolean
   /** 正在切换大运 */
   decadeBusy?: boolean
+  /** 深度报告中嵌入：标题改用分章名，不重复页脚 */
+  embeddedTitle?: string
 }>(), { readonly: false, decadeBusy: false })
 
 const emit = defineEmits<{ decade: [index: number] }>()
@@ -69,7 +71,7 @@ function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
   <article class="report">
     <section class="card summary">
       <div class="row">
-        <h2>{{ report.topicName }}</h2>
+        <h2>{{ embeddedTitle || report.topicName }}</h2>
         <span v-if="report.summary.level" class="tag" :class="'lv-' + report.summary.level">{{ LEVEL_TEXT[report.summary.level] }}</span>
         <span v-if="report.topic === 'CHILDREN'" class="seal gold">{{ SCHOOL_TEXT[report.childrenSchool] }}</span>
         <span v-if="report.topic === 'TIAO_HOU' || report.tiaoHou" class="seal jade">穷通调候 · 独立体系</span>
@@ -146,8 +148,8 @@ function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
 
     <SanmingTopics v-if="extras.isOn('SANMING')" :report="report" />
 
-    <CloudDivider />
-    <p class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠》（某知名大师评注）、《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
+    <CloudDivider v-if="!embeddedTitle" />
+    <p v-if="!embeddedTitle" class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠》（某知名大师评注）、《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
   </article>
 </template>
 

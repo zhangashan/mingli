@@ -17,6 +17,12 @@ app:
     # 既有用例会大量匿名推算，默认不扣次；QuotaInviteApiTest 中打开。
     enabled: false
     invite-base-url: https://zhiweizj.site
+  report-pdf:
+    timeout: 60s
+    user-per-minute: 1000
+    guest-ip-per-minute: 1000
+    global-per-minute: 10000
+    quote-per-minute: 1000
   jwt:
     admin-ttl-hours: 4
   admin:

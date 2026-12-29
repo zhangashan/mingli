@@ -52,6 +52,7 @@
 | 429 | 42901 | 请求过于频繁 |
 | 500 | 50001 | 服务器内部错误 |
 | 500 | 50002 | 规则库加载或校验失败 |
+| 504 | 50401 | 深度报告生成超时（不扣次） |
 
 ### 1.3 鉴权
 
@@ -308,6 +309,9 @@
 | 分享 | `POST /readings/{id}/share` | JWT | 生成分享链接 |
 | 分享 | `DELETE /readings/{id}/share` | JWT | 取消分享 |
 | 分享 | `GET /share/{shareToken}` | 无 | 查看分享报告 |
+| 深度报告 | `POST /readings/deep-report/preview` | 可选 | 预览八字深度报告（第 7 节） |
+| 深度报告 | `POST /readings/deep-report/quote` | 可选 | 查询导出费用与免扣状态 |
+| 深度报告 | `POST /readings/deep-report/pdf` | 可选 | 生成并下载 PDF |
 
 ### 3.1 游客
 
@@ -727,6 +731,8 @@ CREATE TABLE birthplaces (
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap }` |
+
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, reportPdfCost }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
@@ -744,6 +750,8 @@ CREATE TABLE birthplaces (
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
 | `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
 | `quota_invite_pending_cap`（API `invitePendingCap`） | 30 | 0–10000 | 每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，达到后新邀请记为 `PENDING_LIMIT`，不再发放 |
+
+| `report_pdf_cost`（API `reportPdfCost`） | 1 | 0–1000 | 每生成一份八字深度报告 PDF 消耗的次数，立即生效；0 表示免费 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
 |---|---|---|---|
@@ -1065,3 +1073,88 @@ CREATE TABLE birthplaces (
 日志只记录留言 ID、类型和提交者类别（user/guest），不记录 `content` 和 `contact` 原文。
 
 新增错误码：429 / 42902 留言提交超出每日上限。校验失败沿用 400 / 40001。已全仓核对，42902 未被本分支及同事分支使用。
+
+
+## 7. 八字深度报告与 PDF 导出
+
+把同一命盘的多个专题合成一份长报告。内容全部来自现有规则引擎，经 2.7 匿名化和 2.8 现代引文隐藏后输出，PDF 同样如此。不保存历史记录。
+
+### 7.1 请求
+
+三个接口使用相同的请求体：
+
+```json
+{ "profileId": null, "birth": { }, "options": { }, "name": "林知远", "hideName": false, "targetYear": 2027, "decadeIndex": 4, "includeSanming": true }
+```
+
+| 字段 | 说明 |
+|---|---|
+| profileId / birth / options | 与 `POST /readings` 相同。`options.childrenSchool` 被忽略，子女章固定同时给出两派 |
+| name | 可选，最多 32 字。为空时取档案名称；都没有则不显示。不会使用账号、昵称或手机号 |
+| hideName | 默认 false。为 true 时报告中不出现姓名 |
+| targetYear | 流年与调候流年，1900–2100，默认北京时间当前年 |
+| decadeIndex | 大运步序（1 起），默认取 `targetYear` 所在大运，找不到时取第 1 步 |
+| includeSanming | 是否并入《三命通会》专题增强，默认 false（前端沿用报告页的开关） |
+
+### 7.2 接口
+
+**`POST /readings/deep-report/preview`** 响应 `data`：
+
+```json
+{
+  "title": "八字深度报告", "profileName": "林知远", "nameHidden": false,
+  "targetYear": 2027, "decadeIndex": 4, "includeSanming": true, "ruleSetVersion": "2.1.0",
+  "chart": { },
+  "chapters": [ { "key": "children", "title": "子女", "parts": [ { "title": "《子平真诠》官煞派", "report": { } }, { "title": "《滴天髓》食伤派", "report": { } } ] } ],
+  "disclaimer": "免责声明：……"
+}
+```
+
+章节依次为 `overview` 总览、`pattern` 格局、`tiaohou` 穷通调候、`luck` 十年大运与流年（DECADE + YEAR）、`marriage`、`children`（官煞派 + 食伤派）、`career`、`wealth`、`migration`。`report` 即 2.6 的 `Report`。格局章取 `OVERALL` 中 key 为 `pattern` 的分节，总览章保留其余分节和原摘要。隐藏姓名或无姓名时 `profileName` 为 null。
+
+**`POST /readings/deep-report/quote`**：`{ enabled, cost, remaining, freeUntil, freeHours }`。不扣次。`freeUntil` 非空表示处于免重复扣次期。
+
+**`POST /readings/deep-report/pdf`**：成功时是 1.1 包装约定的例外，直接返回 `application/pdf`，`Content-Disposition: attachment; filename="zhiwei-bazi-report-YYYYMMDD.pdf"`。失败时仍返回统一 JSON。
+
+| 响应头 | 说明 |
+|---|---|
+| `X-Report-Charged` | 本次扣除的次数，免扣时为 0 |
+| `X-Report-Free-Until` | 该报告免重复扣次的截止时间 |
+| `X-Quota-Remaining` | 扣次后的余额，未扣次时不返回 |
+| `X-Reading-Pass` | 该命盘的续看凭证 |
+
+### 7.3 计费
+
+- 预览：与 `POST /readings` 相同，携带同一命盘的有效 `X-Reading-Pass` 免扣，否则扣 1 次并签发凭证。
+- 导出：每份扣 `report_pdf_cost` 次。**`X-Reading-Pass` 不免除导出费用**；付费导出（含免扣期内重复下载）后，响应会沿用或签发该命盘的续看凭证。
+- 同一份报告自扣次起 24 小时内重复下载不扣次，余额为 0 也可下载，重复下载不顺延期限。
+- 「同一份报告」= 同一调用者（口径同续看凭证：用户 / 游客设备 / 无设备标识时的游客 IP）+ 同一报告指纹。指纹由续看凭证的命盘指纹、出生地、`targetYear`、实际采用的 `decadeIndex`、`includeSanming`、`hideName` 和实际显示的姓名计算。
+- 生成成功后才扣次，扣次与写入免扣记录在同一事务。参数错误、限流、超时、生成失败都不扣。
+- 余额小于 `cost`：登录用户 403 / 40304，游客 403 / 40305。流水 `reason` 为 `READING`，`ref` 为 `report_pdf:<指纹前 16 位>`。
+- `cost = 0` 或 `QUOTA_ENABLED=false` 时免费，且不产生免扣记录。
+
+### 7.4 隐私、限流与错误
+
+- PDF 含封面、目录、页码，每页页脚有免责提示。出生日期、出生地、起运信息只出现在命盘页。
+- 姓名、出生地及 PDF 全部文字中的 11 位手机号替换为「（号码已隐藏）」。文件名和 PDF 元数据不含姓名。
+- 服务端不保存 PDF，表 `report_pdf_grants`（迁移 `V20__report_pdf.sql`）只存摘要。
+
+| HTTP / code | 场景 |
+|---|---|
+| 400 / 40001–40005 | 参数或出生信息无效 |
+| 403 / 40301、404 / 40401 | 档案不属于本人或不存在 |
+| 403 / 40304、40305 | 次数不足 |
+| 429 / 42901 | 超过并发或频率限制 |
+| 504 / 50401 | 生成超时 |
+
+预览与导出共用以下限制（单实例内存计数），另受 `/readings` 组的每 IP 限流约束：
+
+| 环境变量 | 默认 | 说明 |
+|---|---|---|
+| `REPORT_PDF_USER_CONCURRENCY` | 1 | 每调用者同时生成数 |
+| `REPORT_PDF_GLOBAL_CONCURRENCY` | 2 | 全局同时生成数，超出直接拒绝，不排队 |
+| `REPORT_PDF_USER_PER_MIN` | 10 | 每调用者每分钟次数 |
+| `REPORT_PDF_GUEST_IP_PER_MIN` | 30 | 游客每 IP 每分钟次数 |
+| `REPORT_PDF_GLOBAL_PER_MIN` | 120 | 全局每分钟次数 |
+| `REPORT_PDF_QUOTE_PER_MIN` | 30 | 每调用者每分钟查询费用次数 |
+| `REPORT_PDF_TIMEOUT` | 30s | 生成超时 |

@@ -139,6 +139,29 @@ public class QuotaService {
         });
     }
 
+    /** 原子扣减 amount 次（amount ≥ 1），余额不足时不扣。 */
+    public int deduct(long userId, int amount, String ref, String note) {
+        if (amount < 1) throw new IllegalArgumentException("amount");
+        return tx.execute(s -> {
+            int n = db.update("update user_quotas set remaining = remaining - ?, updated_at = ? where user_id = ? and remaining >= ?",
+                    amount, Times.now(), userId, amount);
+            if (n == 0) throw new ApiException(ErrorCode.QUOTA_EXHAUSTED);
+            int after = lockedBalance(userId);
+            ledger(userId, -amount, after, "READING", ref, note, null);
+            return after;
+        });
+    }
+
+    /** 在调用方事务内锁住该用户的次数账户，串行化同一用户的计费判断。 */
+    public void lockAccount(long userId) { lockedBalance(userId); }
+
+    /** 在调用方事务内锁住游客计数行。 */
+    public void lockGuest(List<Subject> subjects) {
+        LocalDate d = today();
+        for (Subject s : subjects) db.queryForList("select used_count from guest_quota_usage "
+                + "where usage_date = ? and subject_type = ? and subject_hash = ? for update", Integer.class, d, s.type(), s.hash());
+    }
+
     int credit(long userId, int delta, String reason, String ref, String note, Long operator) {
         return tx.execute(s -> {
             int n = db.update("update user_quotas set remaining = remaining + ?, updated_at = ? "
@@ -318,22 +341,25 @@ public class QuotaService {
                 + "on duplicate key update used_count = used_count", d, s.type(), s.hash());
     }
 
-    public int deductGuest(List<Subject> subjects, GuestLimits limits) {
+    public int deductGuest(List<Subject> subjects, GuestLimits limits) { return deductGuest(subjects, limits, 1); }
+
+    public int deductGuest(List<Subject> subjects, GuestLimits limits, int amount) {
+        if (amount < 1) throw new IllegalArgumentException("amount");
         return tx.execute(st -> {
             LocalDate d = today();
             int left = Integer.MAX_VALUE;
             for (Subject s : subjects) {
                 int limit = limits.of(s);
-                String sql = "update guest_quota_usage set used_count = used_count + 1 "
-                        + "where usage_date = ? and subject_type = ? and subject_hash = ? and used_count < ?";
-                int n = db.update(sql, d, s.type(), s.hash(), limit);
+                String sql = "update guest_quota_usage set used_count = used_count + ? "
+                        + "where usage_date = ? and subject_type = ? and subject_hash = ? and used_count + ? <= ?";
+                int n = db.update(sql, amount, d, s.type(), s.hash(), amount, limit);
                 if (n == 0) {
                     // 极少数情况下恰逢跨日，计数行尚未建立
                     Integer has = db.queryForObject("select count(*) from guest_quota_usage where usage_date = ? and subject_type = ? and subject_hash = ?",
                             Integer.class, d, s.type(), s.hash());
-                    if ((has == null || has == 0) && limit > 0) {
+                    if ((has == null || has == 0) && limit >= amount) {
                         insertGuestRow(d, s);
-                        n = db.update(sql, d, s.type(), s.hash(), limit);
+                        n = db.update(sql, amount, d, s.type(), s.hash(), amount, limit);
                     }
                     if (n == 0) throw new ApiException(ErrorCode.GUEST_QUOTA_EXHAUSTED);
                 }
