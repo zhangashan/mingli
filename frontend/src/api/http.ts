@@ -167,9 +167,32 @@ function toApiError(error: unknown): ApiError {
   return new ApiError(-1, '请求失败')
 }
 
-export async function request<T>(config: AxiosRequestConfig): Promise<T> {
+/** 文件下载：成功时把二进制响应包装成统一结构，失败时还原 JSON 错误，复用同一套处理。 */
+async function send<T>(config: AxiosRequestConfig, file?: (blob: Blob, headers: Record<string, unknown>) => T) {
+  if (!file) return http.request<ApiEnvelope<T>>(config)
+  const parse = async (blob: Blob) => {
+    try { return JSON.parse(await blob.text()) } catch { return null }
+  }
   try {
-    const response = await http.request<ApiEnvelope<T>>(config)
+    const response = await http.request<Blob>({ ...config, responseType: 'blob' })
+    const blob = response.data
+    const data = blob.type.startsWith('application/pdf')
+      ? { code: 0, message: 'ok', data: file(blob, response.headers as Record<string, unknown>) }
+      : await parse(blob)
+    return { ...response, data: data as ApiEnvelope<T> }
+  } catch (e) {
+    if (e instanceof AxiosError && e.response?.data instanceof Blob) e.response.data = await parse(e.response.data)
+    throw e
+  }
+}
+
+export function download<T>(config: AxiosRequestConfig, file: (blob: Blob, headers: Record<string, unknown>) => T): Promise<T> {
+  return request<T>(config, file)
+}
+
+export async function request<T>(config: AxiosRequestConfig, file?: (blob: Blob, headers: Record<string, unknown>) => T): Promise<T> {
+  try {
+    const response = await send<T>(config, file)
     const body = response.data
     if (!body || typeof body !== 'object' || typeof body.code !== 'number') {
       throw new ApiError(-1, '接口返回格式异常，请检查后端服务', response.status)
@@ -188,7 +211,7 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     if (err.code === 40103 && !config.retried && !config.anonymous) {
       session.guestToken = null
       if (!session.accessToken) await ensureGuestSession()
-      return request<T>({ ...config, retried: true })
+      return request<T>({ ...config, retried: true }, file)
     }
     const disabled = !config.anonymous && isAccountDisabledError(err.code)
     if (disabled) {

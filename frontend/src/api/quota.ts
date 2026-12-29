@@ -10,7 +10,7 @@ export interface QuotaStatus {
   initialQuota: number
   inviteReward: number
 }
-export interface QuotaConfig { initialQuota: number; guestDailyQuota: number; guestIpDailyQuota: number; inviteReward: number }
+export interface QuotaConfig { initialQuota: number; guestDailyQuota: number; guestIpDailyQuota: number; inviteReward: number; reportPdfCost: number }
 export interface LedgerEntry {
   id: number
   delta: number

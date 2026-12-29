@@ -181,6 +181,12 @@ function saveProfile() {
   const c = store.context
   if (c) ui.openProfileEditor({ birth: c.birth, options: c.options })
 }
+function openDeepReport() {
+  const query: Record<string, string> = {}
+  if (report.value?.targetYear) query.year = String(report.value.targetYear)
+  if (report.value?.decadeInfo) query.decade = String(report.value.decadeInfo.index)
+  router.push({ path: '/deep-report', query })
+}
 function recalc() {
   moreOpen.value = false
   const pid = store.context?.profileId
@@ -218,6 +224,7 @@ function recalc() {
       </div>
 
       <nav class="tabs" aria-label="专项切换">
+        <button type="button" class="deep" @click="openDeepReport"><Icon name="book" :size="15" />深度报告 · 导出 PDF</button>
         <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: !sanmingView && t.topic === topic, tiaohou: t.topic === 'TIAO_HOU' }" :aria-current="!sanmingView && t.topic === topic ? 'page' : undefined" @click="goTopic(t.topic)">{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'"> · 独立</small></button>
         <button type="button" class="sanming" :class="{ on: sanmingView }" :aria-current="sanmingView ? 'page' : undefined" @click="sanmingView = true">《三命通会》<small> · 独立</small></button>
       </nav>
@@ -279,6 +286,7 @@ function recalc() {
 .tabs button.on { background: var(--ink-2); border-color: var(--ink-2); color: var(--gold-l); }
 .tabs button.tiaohou { border-color: var(--jade); color: var(--jade); }
 .tabs button.tiaohou.on { background: var(--jade); border-color: var(--jade); color: #f4fbf8; }
+.tabs button.deep { display: inline-flex; align-items: center; gap: 6px; border-color: var(--cinnabar); color: var(--cinnabar); background: var(--cinnabar-bg); }
 .tabs button small { font-size: 11px; }
 .tabs button.sanming { border-color: var(--gold); color: #8f6a33; }
 .tabs button.sanming.on { background: #8f6a33; border-color: #8f6a33; color: #fbf1e3; }

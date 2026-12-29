@@ -33,7 +33,7 @@ export function activeNav(path: string, query: LocationQuery): string {
   if (path === '/xiaoliuren') return 'xiaoliuren'
   if (path === '/meihua') return 'meihua'
   if (path === '/liuyao') return 'liuyao'
-  if (path.startsWith('/report') || path.startsWith('/reading')) return 'readings'
+  if (path.startsWith('/report') || path.startsWith('/reading') || path.startsWith('/deep-report')) return 'readings'
   if (path === '/history') return 'history'
   if (path === '/profile') {
     const tab = query.tab

@@ -10,8 +10,9 @@ const FIELDS: { key: keyof QuotaConfig; label: string; hint: string; max: number
   { key: 'guestDailyQuota', label: '游客每设备每日次数', hint: '按设备标识计数，立即生效，填 0 则游客不能测算', max: 1000 },
   { key: 'guestIpDailyQuota', label: '游客每 IP 每日次数', hint: '同一出口 IP（运营商、办公网）下所有游客合计，立即生效，填 0 则游客不能测算', max: 100000 },
   { key: 'inviteReward', label: '每邀请 1 人奖励次数', hint: '之后的邀请按新值发放', max: 10000 },
+  { key: 'reportPdfCost', label: '每份 PDF 深度报告消耗次数', hint: '立即生效，同一份报告 24 小时内重复下载不重复扣，填 0 则免费', max: 1000 },
 ]
-const form = reactive<Record<keyof QuotaConfig, number | string>>({ initialQuota: 0, guestDailyQuota: 0, guestIpDailyQuota: 0, inviteReward: 0 })
+const form = reactive<Record<keyof QuotaConfig, number | string>>({ initialQuota: 0, guestDailyQuota: 0, guestIpDailyQuota: 0, inviteReward: 0, reportPdfCost: 1 })
 const loaded = shallowRef(false)
 const failed = shallowRef(false)
 const saving = shallowRef(false)

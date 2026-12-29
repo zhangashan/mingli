@@ -129,6 +129,18 @@ export const useReadingStore = defineStore('reading', () => {
     return context.value && hasFreshPass(context.value) ? context.value.pass ?? null : null
   }
 
+  /** 深度报告沿用同一命盘的续看凭证 */
+  async function passOptions() {
+    const ctx = context.value
+    if (!ctx) return {}
+    await refreshPass(ctx)
+    const keep = keepPass(ctx)
+    return {
+      readingPass: hasFreshPass(ctx) ? ctx.pass : null,
+      onReadingPass: (p: string) => { keep(p); persist() },
+    }
+  }
+
   async function open(recordId: number): Promise<ReadingDetail> {
     let pass: string | null = null
     const detail = await readingApi.get(recordId, { onReadingPass: (p) => (pass = p) })
@@ -241,5 +253,5 @@ export const useReadingStore = defineStore('reading', () => {
     writeStore(CTX, null)
   }
 
-  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass }
+  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass, passOptions }
 })
