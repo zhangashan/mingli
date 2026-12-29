@@ -63,8 +63,9 @@ public class AnnouncementController {
 
     @GetMapping("/api/v1/announcements")
     public ApiResponse<PageResult<AnnouncementService.PublicAnnouncement>> publicList(
-            @RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(svc.publicList(page, size));
+            @RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size,
+            @RequestParam(required = false) String type) {
+        return ApiResponse.ok(svc.publicList(page, size, type));
     }
 
     @GetMapping("/api/v1/announcements/{id}")

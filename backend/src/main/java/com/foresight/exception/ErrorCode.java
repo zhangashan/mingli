@@ -18,6 +18,7 @@ public enum ErrorCode {
     GUEST_QUOTA_EXHAUSTED(403, 40305, "今日游客免费测算次数已用完，注册或登录后可继续使用"),
     MODULE_DISABLED(403, 40306, "该功能暂未开放"),
     ACCOUNT_CANCELLED(403, 40307, "账号已注销，无法继续使用"),
+    QUOTA_SELF_ADJUST(403, 40309, "不能调整自己账号的次数"),
     GIFT_CODE_INVALID(400, 40007, "礼品码无效或不可用"),
     NOT_FOUND(404, 40401, "资源不存在"),
     USERNAME_EXISTS(409, 40901, "用户名已存在"),

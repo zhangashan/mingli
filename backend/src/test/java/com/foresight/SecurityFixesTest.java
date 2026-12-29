@@ -399,7 +399,9 @@ class SecurityFixesTest {
         String admin = adminToken();
         long adminId = db.queryForObject("select id from users where username='admin'", Long.class);
         Who u = register(uname(), null, ip());
-        assertEquals(400, req("POST", "/admin/users/" + adminId + "/quota/adjust", admin, ip(), Map.of("delta", 5, "reason", "self")).status());
+        Resp selfAdj = req("POST", "/admin/users/" + adminId + "/quota/adjust", admin, ip(), Map.of("delta", 5, "reason", "self"));
+        assertEquals(403, selfAdj.status());
+        assertEquals(40309, selfAdj.code());
         Resp frac = raw("POST", "/api/v1/admin/users/" + u.id() + "/quota/adjust", admin, null, ip(), null, null);
         assertNotEquals(200, frac.status());
         byte[] body = "{\"delta\":1.9,\"reason\":\"frac\"}".getBytes(StandardCharsets.UTF_8);

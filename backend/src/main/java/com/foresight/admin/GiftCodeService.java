@@ -32,7 +32,7 @@ public class GiftCodeService {
     static final int GENERATED_LENGTH = 16;
     static final int MAX_QUANTITY = 500;
     static final int MAX_GRANT = 100_000;
-    private static final Pattern CUSTOM = Pattern.compile("^[A-Z0-9_-]{4,32}$");
+    private static final Pattern CUSTOM = Pattern.compile("^[A-Z0-9_-]{8,32}$");
     private static final SecureRandom RND = new SecureRandom();
 
     private final JdbcTemplate db;
@@ -47,8 +47,12 @@ public class GiftCodeService {
     public record GiftCodeView(long id, String code, String type, int grantQuota, Integer maxRedemptions, int redeemedCount,
                                String validFrom, String validTo, String status, String remark, String createdBy, String createdAt) {}
 
-    public record CreateRequest(String type, String code, Integer grantQuota, Integer maxRedemptions, String validFrom,
-                                String validTo, String remark, Integer quantity) {}
+    /** 数值字段只接受 JSON 整数，小数或字符串返回 400。 */
+    public record CreateRequest(String type, String code,
+                                @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = com.foresight.quota.QuotaDtos.StrictIntDeserializer.class) Integer grantQuota,
+                                @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = com.foresight.quota.QuotaDtos.StrictIntDeserializer.class) Integer maxRedemptions,
+                                String validFrom, String validTo, String remark,
+                                @com.fasterxml.jackson.databind.annotation.JsonDeserialize(using = com.foresight.quota.QuotaDtos.StrictIntDeserializer.class) Integer quantity) {}
 
     public record RedemptionView(long id, long giftCodeId, String code, long userId, String username, String nickname,
                                  int grantQuota, String redeemedAt) {}
@@ -133,15 +137,15 @@ public class GiftCodeService {
         String s = raw.trim();
         try {
             if (s.length() == 10) {
-                LocalDate d = LocalDate.parse(s);
+                LocalDate d = com.foresight.service.DateBounds.check(LocalDate.parse(s), field);
                 return field.equals("validTo") ? d.atTime(23, 59, 59) : d.atStartOfDay();
             }
             if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:?\\d{2}$")) {
                 String t = s;
                 if (t.matches(".*[+-]\\d{4}$")) t = t.substring(0, t.length() - 2) + ":" + t.substring(t.length() - 2);
-                return OffsetDateTime.parse(t).withOffsetSameInstant(Times.BEIJING).toLocalDateTime().withNano(0);
+                return com.foresight.service.DateBounds.check(OffsetDateTime.parse(t).withOffsetSameInstant(Times.BEIJING).toLocalDateTime().withNano(0), field);
             }
-            return LocalDateTime.parse(s.replace(' ', 'T'), DateTimeFormatter.ISO_LOCAL_DATE_TIME).withNano(0);
+            return com.foresight.service.DateBounds.check(LocalDateTime.parse(s.replace(' ', 'T'), DateTimeFormatter.ISO_LOCAL_DATE_TIME).withNano(0), field);
         } catch (java.time.DateTimeException e) {
             throw ApiException.invalid(field, field + " 时间格式错误");
         }
@@ -171,7 +175,7 @@ public class GiftCodeService {
             quantity = req.quantity() == null ? 1 : req.quantity();
             if (quantity < 1 || quantity > MAX_QUANTITY) throw ApiException.invalid("quantity", "生成数量须为 1–" + MAX_QUANTITY);
         } else if (!CUSTOM.matcher(custom).matches()) {
-            throw ApiException.invalid("code", "自定义码须为 4–32 位字母、数字、下划线或短横线");
+            throw ApiException.invalid("code", "自定义码须为 8–32 位字母、数字、下划线或短横线");
         }
         final Integer fmax = max;
         final int fq = quantity;
@@ -247,6 +251,10 @@ public class GiftCodeService {
             Row g = found.get(0);
             LocalDateTime now = Times.now();
             if (!"ACTIVE".equals(effectiveStatus(g.status(), g.to(), g.max(), g.used(), now))) throw invalidCode();
+            // 管理员不能兑换自己创建的礼品码
+            Integer own = db.queryForObject("select count(*) from gift_codes g join users u on u.id = g.created_by "
+                    + "where g.id = ? and g.created_by = ? and u.role = 'ADMIN'", Integer.class, g.id(), userId);
+            if (own != null && own > 0) throw invalidCode();
             if (g.from() != null && now.isBefore(g.from())) throw invalidCode();
             try {
                 db.update("insert into gift_code_redemptions (gift_code_id, user_id, grant_quota, redeemed_at) values (?,?,?,?)",

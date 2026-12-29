@@ -696,7 +696,7 @@ CREATE TABLE birthplaces (
 
 - `GET /quota`：`{ kind: "USER"|"GUEST", enabled, remaining, guestDailyLimit, resetAt, initialQuota, inviteReward }`。
 - `GET /quota/ledger?page=1&size=20`（需登录）：分页 `{ id, delta, balanceAfter, reason, reasonText, ref, note, createdAt }`。reason 为 `INITIAL_GRANT` / `READING` / `INVITE_REWARD` / `ADMIN_ADJUST`。后台调整的备注与操作人只对管理员可见。
-- `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。只统计成功发放的邀请，用户名脱敏，最多返回最近 100 条。
+- `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。返回已发放（`REWARDED`）、待发放（`PENDING`）和当日上限顺延（`DAILY_CAP`）的邀请，每条带 `status` 字段；不返回其他不发放状态。用户名脱敏，不返回被邀请人 ID，最多返回最近 100 条。`invitedCount`、`rewardsEarned` 仍只统计已发放的邀请。
 - `GET /invites/check?code=`（公开）：`{ valid }`，不透露邀请人信息。超限返回 429 / 42901。
 - `POST /auth/register` 新增可选 `inviteCode`。响应 `inviteApplied`：`null` 未填写，`true` 邀请生效，`false` 已注册但不满足奖励条件。
 
@@ -716,8 +716,8 @@ CREATE TABLE birthplaces (
   - 邀请人当天（北京时间）已发放次数达到 `quota_invite_daily_cap` 时记为 `DAILY_CAP`，仍属待发放；之后被邀请人再次成功测算时重新结算，可在之后的日期发放。
   - 否则发放 `quota_invite_reward`，记为 `REWARDED`；邀请人余额达到上限时记为 `BALANCE_LIMIT`。
 - 结算使用条件更新（仅 `PENDING`/`DAILY_CAP` 可变为 `REWARDED`）并锁定邀请人账户行，重复或并发测算不会重复发放。
-- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
-- 用户侧 `GET /quota/invites` 仍只统计已发放的邀请。
+- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；`INVITER_INACTIVE` 不发放：邀请人账号已注销或被禁用；`PENDING_LIMIT` 不发放：邀请人待发放的邀请奖励已达累计上限；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
+- 用户侧 `GET /quota/invites` 的 `invitedCount`、`rewardsEarned` 仍只统计已发放的邀请；`invitees` 列表同时返回 `PENDING`、`DAILY_CAP` 记录并带 `status`。
 - 用户侧 `GET /quota/ledger` 中 `INVITE_REWARD` 记录的 `ref`、`note` 返回 `null`，不再暴露被邀请人标识。
 
 ### 6.4 后台接口
@@ -726,11 +726,11 @@ CREATE TABLE birthplaces (
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
-| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`，delta 必须是 JSON 整数（小数或字符串返回 400），不能调整自己的账号；`requestId` 为 8–64 位字母数字，同一管理员重复提交同一 `requestId` 不会重复入账；未提供时，10 秒内同一管理员对同一用户的相同调整视为重复提交。delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
+| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`，delta 必须是 JSON 整数（小数或字符串返回 400），不能调整自己的账号，此时返回 403 / 40309；`requestId` 为 8–64 位，可包含字母、数字、下划线和连字符（首尾空白会去掉，不符合时返回 400 / 40001），同一管理员重复提交同一 `requestId` 不会重复入账；未提供时，10 秒内同一管理员对同一用户的相同调整视为重复提交。delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
 | GET | `/admin/users/{id}/invites?keyword=` | 该用户邀请的人，含注册时间与发放结果 |
 | GET | `/admin/invites?keyword=` | 全站邀请关系搜索 |
 
@@ -743,6 +743,7 @@ CREATE TABLE birthplaces (
 | `quota_guest_ip_daily`（API `guestIpDailyQuota`） | 30 | 0–100000 | 游客每个出口 IP（IPv6 按 /64）每日次数，立即生效；0 表示游客不能测算 |
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
 | `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
+| `quota_invite_pending_cap`（API `invitePendingCap`） | 30 | 0–10000 | 每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，达到后新邀请记为 `PENDING_LIMIT`，不再发放 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
 |---|---|---|---|
@@ -765,6 +766,7 @@ CREATE TABLE birthplaces (
 | 400 | 40007 | `GIFT_CODE_INVALID` | 礼品码无效或不可用。不存在、未生效、已过期、已停用、已用完、本人已兑换过，均返回同一提示，避免泄露礼品码是否存在 |
 | 403 | 40306 | `MODULE_DISABLED` | 该板块已关闭，暂未开放 |
 | 403 | 40307 | `ACCOUNT_CANCELLED` | 账号已注销。已注销账号登录时返回；若注销后旧 token 仍与库中版本一致也返回此码，通常旧 token 因 `token_version` 递增而先返回 401 / 40101 |
+| 403 | 40309 | `QUOTA_SELF_ADJUST` | 管理员通过 `POST /admin/users/{id}/quota/adjust` 调整自己账号的次数 |
 
 ### 7.2 礼品码
 
@@ -778,7 +780,7 @@ CREATE TABLE birthplaces (
 
 - `GiftCode = { id, code, type, grantQuota, maxRedemptions, redeemedCount, validFrom, validTo, status, remark, createdBy, createdAt }`。`createdBy` 为管理员用户名。
 - 类型：UNIVERSAL 通用码，每人一次，`maxRedemptions` 可为 null（不限总量）或正整数；SINGLE 一次性码，`maxRedemptions` 固定为 1；MULTI 多次码，必须填写 1–1000000 的总次数，每人一次。
-- 自动生成的码为 16 位 SecureRandom 字符（去掉易混字符）；自定义码为 4–32 位字母、数字、下划线或短横线，统一转大写保存，兑换时不区分大小写。`quantity` 为 1–500，填写自定义码时只生成 1 个。`grantQuota` 为 1–100000。
+- 自动生成的码为 16 位 SecureRandom 字符（去掉易混字符）；自定义码为 8–32 位字母、数字、下划线或短横线，统一转大写保存，兑换时不区分大小写。`quantity` 为 1–500，填写自定义码时只生成 1 个。`grantQuota` 为 1–100000。
 - 有效期接受 `YYYY-MM-DDTHH:mm:ssZ`（如 `+0800`、`+08:00`、`Z`）、不带时区的本地时间（按北京时间）或 `YYYY-MM-DD`（开始取 00:00:00，结束取 23:59:59）。
 - 状态：DISABLED 优先；其次 validTo 已过为 EXPIRED；再次已兑次数达到上限为 EXHAUSTED；否则 ACTIVE。
 - 兑换在一个事务中完成：插入兑换记录（唯一约束 `(gift_code_id, user_id)` 防止同一用户重复兑换）→ 条件更新 `UPDATE gift_codes SET redeemed_count = redeemed_count + 1 WHERE ... status = 'ACTIVE' AND (max_redemptions IS NULL OR redeemed_count < max_redemptions) AND 在有效期内` → 给用户加次数并写 `quota_ledger`（reason = `GIFT_CODE`）。任一步失败整体回滚。
@@ -921,14 +923,14 @@ CREATE TABLE birthplaces (
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/announcements?page=&size=` | 生效中的公告：状态为 PUBLISHED，且当前时间不早于 startAt（为空不限）、不晚于 endAt（为空不限）。先置顶，再按 publishedAt 倒序，再按 id 倒序 |
+| GET | `/announcements?page=&size=&type=` | 生效中的公告：状态为 PUBLISHED，且当前时间不早于 startAt（为空不限）、不晚于 endAt（为空不限）。先置顶，再按 publishedAt 倒序，再按 id 倒序。可选 `type` 筛选：`NORMAL`、`IMPORTANT`、`MAINTENANCE`（不区分大小写，空值表示不筛选），其他值返回 400 / 40001 |
 | GET | `/announcements/{id}` | 只能读取生效中的公告；草稿、已下线、未开始、已过期或不存在都返回 404 / 40401 |
 
 公开返回字段：`id, title, content, type, pinned, startAt, endAt, publishedAt`。
 
 ### 9.4 public-config 兼容
 
-`GET /site/public-config` 中旧字段 `announcementEnabled`、`announcementText` 继续返回 `site_configs` 中的旧值，兼容一个版本，之后移除。旧的后台站点配置接口仍可修改这两个值，但修改不会同步到 `announcements` 表。新增字段 `announcements`：`{ activeCount, latest }`，latest 为按公开列表顺序排列的最新 3 条生效公告摘要（`id, title, type, pinned, publishedAt`）。
+`GET /site/public-config` 中旧字段 `announcementEnabled`、`announcementText` 继续返回 `site_configs` 中的旧值，兼容一个版本，之后移除。旧的后台站点配置接口仍可修改这两个值，但修改不会同步到 `announcements` 表。新增字段 `announcements`：`{ activeCount, latest }`，latest 为按公开列表顺序排列的最新 3 条生效公告摘要（`id, title, type, pinned, publishedAt`）。另含 `latestPublishedAt`：所有生效公告中最新的 `publishedAt`，没有生效公告时为 null；`recentIds`：生效公告按 `publishedAt` 倒序（不考虑置顶）的最近 20 条 id；`latestImportantId`：当前生效的 IMPORTANT 公告中 `publishedAt` 最新那条的 id（不考虑置顶），没有时为 null。前端可用 `latestPublishedAt` / `recentIds` 判断新公告红点，用 `latestImportantId` 判断重要公告提醒。
 
 ### 9.5 错误码
 
@@ -940,3 +942,18 @@ CREATE TABLE birthplaces (
 ### 9.6 迁移
 
 `V10__announcements.sql` 创建 `announcements` 表及索引 `idx_announcements_public (status, pinned, published_at)`、`idx_announcements_status_type (status, type)`、`idx_announcements_window (start_at, end_at)`。旧 `announcement_text` 去掉首尾空白后不为空时，迁成一条标题为「网站公告」的 NORMAL 公告；旧 `announcement_enabled` 为 true 时状态为 PUBLISHED 并写入 published_at，否则为 OFFLINE。已在 H2 MySQL 模式验证；SQL 只使用 MySQL 8 与 H2 都支持的语法。
+
+## 10. 安全复测修复（安全复测 f33d717）
+
+- N-01：邀请奖励结算在事务外查出邀请人，结算事务的第一条语句即锁定邀请人账户行，并发结算不再突破每日上限。
+- M-01：新增累计待发上限 `quota_invite_pending_cap`（API `invitePendingCap`，默认 30），迁移 `V11__invite_pending_cap.sql`。达到上限后新邀请记为 `PENDING_LIMIT`；顺延结算时若累计待发超过上限，也记为 `PENDING_LIMIT`。本轮不接入人机校验。
+- M-03：携带同一命盘有效续看凭证的免扣查看，若本人已有同一命盘、同一专题、同一目标年份的记录，返回已有记录，不再新增。
+- L-06：日志（含异常栈）中的中国大陆手机号统一脱敏为前 3 位 + `****` + 后 4 位（`logback-spring.xml`）；关闭 Hibernate 6 实际使用的 `org.hibernate.engine.jdbc.spi.SqlExceptionHelper` 输出。
+- L-07 / N-08：所有日期时间参数解析后校验年份在 1900–2100 之间，超出范围或解析失败返回 400 / 40001，不再返回 500；全局捕获 `DateTimeException` 返回 400。
+- N-02：`POST /users/me/cancel` 的密码校验与修改密码共用按用户计数的失败锁定，锁定期间返回 429；管理员账号在校验密码前直接返回 400。
+- N-03：分享记录的所有者已注销、被禁用或不存在时，`GET /share/{shareToken}` 返回 404；已注销邀请人的邀请码校验为无效，结算时记为 `INVITER_INACTIVE`。
+- N-05：管理员不能兑换自己创建的礼品码；创建礼品码的 `grantQuota`、`maxRedemptions`、`quantity` 只接受 JSON 整数，小数或字符串返回 400。
+- N-06：自定义礼品码最少 8 位（仍为明文存储）。
+- N-07：`UPLOAD_DIR` 改到 `app.upload.dir` 下，环境变量 `UPLOAD_DIR` 现在生效。
+- 不处理：N-04（产品决策）、M-04 剩余项（需升级 Spring Boot 4）。
+- ask-g6ofh7：管理员调整自己账号次数返回专用错误码 403 / 40309（`QUOTA_SELF_ADJUST`）；调次 `requestId` 统一为 8–64 位字母、数字、下划线或连字符。

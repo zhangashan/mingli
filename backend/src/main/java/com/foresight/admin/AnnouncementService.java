@@ -52,7 +52,13 @@ public class AnnouncementService {
 
     public record SummaryItem(long id, String title, String type, boolean pinned, String publishedAt) {}
 
-    public record Summary(long activeCount, List<SummaryItem> latest) {}
+    /**
+     * latestPublishedAt：所有生效公告中最新的 published_at（无生效公告时为 null）；
+     * recentIds：生效公告按 published_at 倒序（不考虑置顶）的最近 20 条 id，供前端判断红点；
+     * latestImportantId：当前生效的 IMPORTANT 公告中 published_at 最新那条的 id（不考虑置顶），没有时为 null。
+     */
+    public record Summary(long activeCount, List<SummaryItem> latest, String latestPublishedAt, List<Long> recentIds,
+                          Long latestImportantId) {}
 
     private static final String COLS = "id, title, content, type, pinned, status, start_at, end_at, created_by, created_at, updated_at, published_at";
     private static final String ACTIVE = " status = 'PUBLISHED' and (start_at is null or start_at <= ?) and (end_at is null or end_at >= ?) ";
@@ -163,13 +169,24 @@ public class AnnouncementService {
 
     @Transactional(readOnly = true)
     public PageResult<PublicAnnouncement> publicList(Integer page, Integer size) {
+        return publicList(page, size, null);
+    }
+
+    @Transactional(readOnly = true)
+    public PageResult<PublicAnnouncement> publicList(Integer page, Integer size, String type) {
+        String t = type == null || type.isBlank() ? null : type.trim().toUpperCase(java.util.Locale.ROOT);
+        if (t != null && !TYPES.contains(t)) throw ApiException.invalid("type", "type 须为 NORMAL、IMPORTANT 或 MAINTENANCE");
         int p = page == null ? 1 : page, s = size == null ? 20 : size;
         if (p < 1 || p > 100_000) throw ApiException.invalid("page", "page 须从1开始且不超过100000");
         if (s < 1 || s > 100) throw ApiException.invalid("size", "size 须在1–100之间");
         LocalDateTime now = Times.now();
-        long total = db.queryForObject("select count(*) from announcements where" + ACTIVE, Long.class, now, now);
-        List<PublicAnnouncement> list = db.query("select " + COLS + " from announcements where" + ACTIVE
-                + " order by pinned desc, published_at desc, id desc limit ? offset ?", (rs, i) -> pub(rs), now, now, s, (long) (p - 1) * s);
+        String filter = ACTIVE + (t == null ? "" : " and type = ? ");
+        Object[] base = t == null ? new Object[]{now, now} : new Object[]{now, now, t};
+        long total = db.queryForObject("select count(*) from announcements where" + filter, Long.class, base);
+        Object[] args = java.util.Arrays.copyOf(base, base.length + 2);
+        args[base.length] = s; args[base.length + 1] = (long) (p - 1) * s;
+        List<PublicAnnouncement> list = db.query("select " + COLS + " from announcements where" + filter
+                + " order by pinned desc, published_at desc, id desc limit ? offset ?", (rs, i) -> pub(rs), args);
         return new PageResult<>(list, p, s, total);
     }
 
@@ -188,7 +205,13 @@ public class AnnouncementService {
                 + " order by pinned desc, published_at desc, id desc limit " + PUBLIC_SUMMARY_SIZE,
                 (rs, i) -> new SummaryItem(rs.getLong("id"), rs.getString("title"), rs.getString("type"), rs.getBoolean("pinned"),
                         fmt(rs, "published_at")), now, now);
-        return new Summary(total, latest);
+        List<String> newest = db.query("select published_at from announcements where" + ACTIVE
+                + " order by published_at desc, id desc limit 1", (rs, i) -> fmt(rs, "published_at"), now, now);
+        List<Long> recentIds = db.queryForList("select id from announcements where" + ACTIVE
+                + " order by published_at desc, id desc limit 20", Long.class, now, now);
+        List<Long> important = db.queryForList("select id from announcements where" + ACTIVE
+                + " and type = 'IMPORTANT' order by published_at desc, id desc limit 1", Long.class, now, now);
+        return new Summary(total, latest, newest.isEmpty() ? null : newest.get(0), recentIds, important.isEmpty() ? null : important.get(0));
     }
 
     // ---------------- 校验 ----------------
@@ -247,7 +270,7 @@ public class AnnouncementService {
             if (s.length() == 10) t = LocalDate.parse(s).atStartOfDay();
             else if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:\\d{2}$")) t = OffsetDateTime.parse(s).withOffsetSameInstant(Times.BEIJING).toLocalDateTime();
             else t = LocalDateTime.parse(s.replace(' ', 'T'));
-            if (t.getYear() < 1900 || t.getYear() > 9999) throw ApiException.invalid(field, field + " 超出允许范围");
+            com.foresight.service.DateBounds.check(t, field);
             return t.withNano(0);
         } catch (java.time.DateTimeException e) {
             throw ApiException.invalid(field, field + " 时间格式错误");

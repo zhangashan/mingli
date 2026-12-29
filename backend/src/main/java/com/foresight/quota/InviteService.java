@@ -25,6 +25,8 @@ public class InviteService {
             Map.entry("DAILY_CAP", "待发放：邀请人当日奖励次数已达上限，次日再结算"),
             Map.entry("IP_LIMIT", "不发放：同一网络当天使用该邀请码注册的账号过多"),
             Map.entry("INVITEE_INACTIVE", "不发放：被邀请人账号已注销或被禁用"),
+            Map.entry("INVITER_INACTIVE", "不发放：邀请人账号已注销或被禁用"),
+            Map.entry("PENDING_LIMIT", "不发放：邀请人待发放的邀请奖励已达累计上限"),
             Map.entry("SELF_INVITE", "未发放：自己邀请自己"),
             Map.entry("SAME_DEVICE", "未发放：与邀请人同一设备"),
             Map.entry("DUPLICATE_DEVICE", "未发放：该设备已注册或已领过奖励"),
@@ -48,7 +50,7 @@ public class InviteService {
         String code = InviteCodes.normalize(raw);
         if (code == null) return null;
         List<Long> ids = db.queryForList("select q.user_id from user_quotas q join users u on u.id = q.user_id "
-                + "where q.invite_code = ? and u.status = 'ACTIVE'", Long.class, code);
+                + "where q.invite_code = ? and u.status = 'ACTIVE' and u.cancelled = false", Long.class, code);
         return ids.isEmpty() ? null : new Inviter(ids.get(0), code);
     }
 
@@ -68,7 +70,11 @@ public class InviteService {
             // 锁住邀请人账户，串行化同一邀请人名下的奖励判定
             db.queryForObject("select remaining from user_quotas where user_id = ? for update", Integer.class, inviter.userId());
             status = check(inviter.userId(), invitee);
-            if (REWARDED.equals(status)) status = PENDING;
+            if (REWARDED.equals(status)) {
+                Integer deferred = db.queryForObject("select count(*) from invitations where inviter_id = ? and status in ('PENDING','DAILY_CAP')",
+                        Integer.class, inviter.userId());
+                status = deferred != null && deferred >= config.invitePendingCap() ? "PENDING_LIMIT" : PENDING;
+            }
             db.update("insert into invitations (inviter_id, invitee_id, invite_code, status, reward, created_at, register_ip_bucket) values (?,?,?,?,?,?,?)",
                     inviter.userId(), invitee.getId(), inviter.code(), status, 0, Times.now(), QuotaService.ipBucket(ip));
             if (PENDING.equals(status)) {
@@ -91,7 +97,12 @@ public class InviteService {
      */
     public void settleForInvitee(long inviteeId) {
         try {
-            settleTx.executeWithoutResult(st -> settle(inviteeId));
+            // 在结算事务之外查出邀请人：结算事务内的第一条语句必须是对邀请人账户行加锁，
+            // 否则普通查询会先建立 REPEATABLE READ 快照，之后的统计看不到其他事务刚提交的奖励（N-01）。
+            List<Long> inviterIds = db.queryForList("select inviter_id from invitations where invitee_id = ?", Long.class, inviteeId);
+            if (inviterIds.isEmpty()) return;
+            long lockedInviter = inviterIds.get(0);
+            settleTx.executeWithoutResult(st -> settle(inviteeId, lockedInviter));
         } catch (RuntimeException e) {
             org.slf4j.LoggerFactory.getLogger(InviteService.class).warn("settle invite reward failed: {}", e.toString());
         }
@@ -105,7 +116,8 @@ public class InviteService {
         this.settleTx.setPropagationBehavior(org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    void settle(long inviteeId) {
+    void settle(long inviteeId, long lockedInviter) {
+        db.queryForObject("select remaining from user_quotas where user_id = ? for update", Integer.class, lockedInviter);
         List<Map<String, Object>> rows = db.queryForList("select id, inviter_id, invite_code, status, register_ip_bucket, created_at from invitations where invitee_id = ?", inviteeId);
         if (rows.isEmpty()) return;
         Map<String, Object> row = rows.get(0);
@@ -113,14 +125,19 @@ public class InviteService {
         if (!PENDING.equals(status) && !"DAILY_CAP".equals(status)) return;
         long id = ((Number) row.get("id")).longValue();
         long inviterId = ((Number) row.get("inviter_id")).longValue();
-        // 与注册判定共用邀请人账户行锁，串行化同一邀请人的每日上限判断
-        db.queryForObject("select remaining from user_quotas where user_id = ? for update", Integer.class, inviterId);
+        if (inviterId != lockedInviter) return;
 
         String deny = null;
         Map<String, Object> iu = db.queryForMap("select status, cancelled from users where id = ?", inviteeId);
         Object cancelled = iu.get("cancelled");
         boolean isCancelled = Boolean.TRUE.equals(cancelled) || (cancelled instanceof Number n && n.intValue() != 0);
         if (!"ACTIVE".equals(iu.get("status")) || isCancelled) deny = "INVITEE_INACTIVE";
+        if (deny == null) {
+            Map<String, Object> ir = db.queryForMap("select status, cancelled from users where id = ?", inviterId);
+            Object ic = ir.get("cancelled");
+            boolean inviterCancelled = Boolean.TRUE.equals(ic) || (ic instanceof Number n && n.intValue() != 0);
+            if (!"ACTIVE".equals(ir.get("status")) || inviterCancelled) deny = "INVITER_INACTIVE";
+        }
         if (deny == null && overIpLimit(id, (String) row.get("invite_code"), (String) row.get("register_ip_bucket"), row.get("created_at"))) deny = "IP_LIMIT";
         if (deny != null) {
             db.update("update invitations set status = ?, reward = 0, settled_at = ? where id = ? and status in ('PENDING','DAILY_CAP')", deny, Times.now(), id);
@@ -132,6 +149,14 @@ public class InviteService {
         Integer granted = db.queryForObject("select count(*) from invitations where inviter_id = ? and status = 'REWARDED' and settled_at >= ? and settled_at < ?",
                 Integer.class, inviterId, today.atStartOfDay(), today.plusDays(1).atStartOfDay());
         if (granted != null && granted >= cap) {
+            // 顺延的待发奖励（PENDING + DAILY_CAP）累计超过上限时不再顺延，直接记为不发放
+            Integer deferred = db.queryForObject("select count(*) from invitations where inviter_id = ? and status in ('PENDING','DAILY_CAP')",
+                    Integer.class, inviterId);
+            if (deferred != null && deferred > config.invitePendingCap()) {
+                db.update("update invitations set status = 'PENDING_LIMIT', reward = 0, settled_at = ? where id = ? and status in ('PENDING','DAILY_CAP')", Times.now(), id);
+                SecurityAuditLogger.log("INVITE_REWARD_DENIED", null, inviteeId, null, "invite:settle", "inviter=" + inviterId + ",reason=PENDING_LIMIT");
+                return;
+            }
             db.update("update invitations set status = 'DAILY_CAP' where id = ? and status in ('PENDING','DAILY_CAP')", id);
             return;
         }
@@ -201,9 +226,9 @@ public class InviteService {
         Map<String, Object> agg = db.queryForMap("select count(*) as c, coalesce(sum(reward), 0) as r from invitations where inviter_id = ? and status = ?",
                 userId, REWARDED);
         List<QuotaDtos.Invitee> list = db.query("select u.username, i.status, i.reward, i.created_at from invitations i "
-                + "join users u on u.id = i.invitee_id where i.inviter_id = ? and i.status = ? order by i.id desc limit 100",
+                + "join users u on u.id = i.invitee_id where i.inviter_id = ? and i.status in (?, ?, 'DAILY_CAP') order by i.id desc limit 100",
                 (rs, n) -> new QuotaDtos.Invitee(mask(rs.getString("username")), rs.getString("status"), rs.getInt("reward"),
-                        QuotaService.time(rs, "created_at")), userId, REWARDED);
+                        QuotaService.time(rs, "created_at")), userId, REWARDED, PENDING);
         return new QuotaDtos.MyInvites(code, baseUrl.isEmpty() ? null : baseUrl + path, path, config.get().inviteReward(),
                 ((Number) agg.get("c")).longValue(), ((Number) agg.get("r")).longValue(), list);
     }

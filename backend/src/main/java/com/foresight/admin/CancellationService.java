@@ -18,9 +18,10 @@ public class CancellationService {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final AdminService admin;
+    private final com.foresight.security.SecurityRateLimiter limiter;
 
-    public CancellationService(UserRepository users, PasswordEncoder encoder, AdminService admin) {
-        this.users = users; this.encoder = encoder; this.admin = admin;
+    public CancellationService(UserRepository users, PasswordEncoder encoder, AdminService admin, com.foresight.security.SecurityRateLimiter limiter) {
+        this.users = users; this.encoder = encoder; this.admin = admin; this.limiter = limiter;
     }
 
     public record CancelRequest(String password, String reason) {}
@@ -55,9 +56,15 @@ public class CancellationService {
     public void cancelSelf(long userId, CancelRequest req) {
         User u = users.findById(userId).orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED));
         if (req == null || req.password() == null || req.password().isEmpty()) throw ApiException.invalid("password", "请输入密码");
-        if (req.password().getBytes(StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.password(), u.getPasswordHash()))
-            throw new ApiException(ErrorCode.BAD_CREDENTIALS, "密码错误");
+        // 管理员在校验密码前直接拒绝，避免把注销接口当作无副作用的密码校验
         if (u.isAdmin()) throw ApiException.invalid("account", "管理员账号不能自助注销");
+        // 与修改密码共用按用户计数的失败锁定
+        limiter.checkPasswordChangeLockout(u.getId());
+        if (req.password().getBytes(StandardCharsets.UTF_8).length > 72 || !encoder.matches(req.password(), u.getPasswordHash())) {
+            limiter.recordPasswordChangeFailure(u.getId());
+            throw new ApiException(ErrorCode.BAD_CREDENTIALS, "密码错误");
+        }
+        limiter.clearPasswordChangeFailures(u.getId());
         if (u.isCancelled()) return;
         mark(u, reason(req.reason(), false), u.getUsername());
     }

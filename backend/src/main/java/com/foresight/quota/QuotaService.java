@@ -171,7 +171,7 @@ public class QuotaService {
         String reason = req.reason() == null ? "" : req.reason().trim();
         if (reason.isEmpty()) throw ApiException.invalid("reason", "请填写调整原因");
         if (reason.length() > 200) throw ApiException.invalid("reason", "调整原因不能超过200个字符");
-        if (adminId == userId) throw ApiException.invalid("userId", "不能调整自己账号的次数");
+        if (adminId == userId) throw new ApiException(ErrorCode.QUOTA_SELF_ADJUST, "不能调整自己账号的次数");
         String requestId = req.requestId() == null ? null : req.requestId().trim();
         if (requestId != null && (requestId.isEmpty() || !requestId.matches("[A-Za-z0-9_-]{8,64}")))
             throw ApiException.invalid("requestId", "requestId 须为 8–64 位字母、数字、下划线或短横线");

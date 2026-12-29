@@ -302,4 +302,65 @@ class AnnouncementApiTest {
         db.execute("drop table if exists mig_announcements");
         db.execute("drop table if exists mig_site_configs");
     }
+    
+    long publishedType(String title, String type, boolean pinned) throws Exception {
+        long id = create(title, "内容 " + title, type, pinned);
+        ok(call(HttpMethod.POST, "/admin/announcements/" + id + "/publish", adminJwt, null));
+        return id;
+    }
+
+    @Test
+    void publicConfigSummaryHasLatestPublishedAtRecentIdsAndLatestImportantId() throws Exception {
+        JsonNode empty = ok(call(HttpMethod.GET, "/site/public-config", null, null)).data().path("announcements");
+        assertTrue(empty.has("latestPublishedAt") && empty.path("latestPublishedAt").isNull(), empty.toString());
+        assertEquals(0, empty.path("recentIds").size());
+        assertTrue(empty.has("latestImportantId") && empty.path("latestImportantId").isNull(), empty.toString());
+
+        List<Long> pinned = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            long id = publishedType("置顶" + i, "NORMAL", true);
+            db.update("update announcements set published_at = ? where id = ?", com.foresight.domain.Times.now().minusDays(10 + i), id);
+            pinned.add(id);
+        }
+        List<Long> normals = new ArrayList<>();
+        for (int i = 0; i < 22; i++) {
+            long id = publishedType("普通" + i, i == 5 ? "IMPORTANT" : "NORMAL", false);
+            db.update("update announcements set published_at = ? where id = ?", com.foresight.domain.Times.now().minusHours(30 - i), id);
+            normals.add(id);
+        }
+        long oldImportantPinned = publishedType("旧重要置顶", "IMPORTANT", true);
+        db.update("update announcements set published_at = ? where id = ?", com.foresight.domain.Times.now().minusDays(20), oldImportantPinned);
+        long offlineImportant = publishedType("下线重要", "IMPORTANT", false);
+        ok(call(HttpMethod.POST, "/admin/announcements/" + offlineImportant + "/offline", adminJwt, null));
+
+        JsonNode s = ok(call(HttpMethod.GET, "/site/public-config", null, null)).data().path("announcements");
+        long newest = normals.get(21);
+        String expected = db.queryForObject("select published_at from announcements where id = ?", java.time.LocalDateTime.class, newest)
+                .atOffset(java.time.ZoneOffset.ofHours(8)).format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+        assertEquals(expected, s.path("latestPublishedAt").asText(), s.toString());
+        List<Long> recent = new ArrayList<>();
+        s.path("recentIds").forEach(n -> recent.add(n.asLong()));
+        List<Long> want = new ArrayList<>();
+        for (int i = 21; i >= 2; i--) want.add(normals.get(i));
+        assertEquals(want, recent, "recentIds 按 published_at 倒序、不考虑置顶、最多 20 条");
+        assertEquals(normals.get(5).longValue(), s.path("latestImportantId").asLong(), "latestImportantId 取最新发布的生效 IMPORTANT，不考虑置顶");
+        assertEquals(pinned.get(0).longValue(), s.at("/latest/0/id").asLong());
+    }
+
+    @Test
+    void publicListFiltersByType() throws Exception {
+        long n = publishedType("普通", "NORMAL", false);
+        long imp = publishedType("重要", "IMPORTANT", false);
+        long m = publishedType("维护", "MAINTENANCE", false);
+        for (var e : Map.of("NORMAL", n, "IMPORTANT", imp, "MAINTENANCE", m).entrySet()) {
+            JsonNode d = ok(call(HttpMethod.GET, "/announcements?type=" + e.getKey(), null, null)).data();
+            assertEquals(1, d.path("total").asInt(), d.toString());
+            assertEquals(e.getValue().longValue(), d.at("/list/0/id").asLong());
+        }
+        assertEquals(3, ok(call(HttpMethod.GET, "/announcements", null, null)).data().path("total").asInt());
+        assertEquals(3, ok(call(HttpMethod.GET, "/announcements?type=", null, null)).data().path("total").asInt());
+        Res bad = call(HttpMethod.GET, "/announcements?type=URGENT", null, null);
+        assertEquals(400, bad.status());
+        assertEquals(40001, bad.code());
+    }
 }

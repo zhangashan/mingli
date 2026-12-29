@@ -38,7 +38,7 @@ public class ReportService {
 
     private static LocalDate parse(String s, String field) {
         if (s == null || s.isBlank()) return null;
-        try { return LocalDate.parse(s.trim()); }
+        try { return com.foresight.service.DateBounds.check(LocalDate.parse(s.trim()), field); }
         catch (java.time.DateTimeException e) { throw ApiException.invalid(field, field + " 须为 YYYY-MM-DD"); }
     }
 

@@ -66,6 +66,12 @@ public class GlobalExceptionHandler {
         return validation(List.of(new FieldError("body", "请求体格式错误")));
     }
 
+    /** 日期时间解析或运算越界统一返回 400，避免落到 500。 */
+    @ExceptionHandler(java.time.DateTimeException.class)
+    public ResponseEntity<ApiResponse<Object>> dateTime(java.time.DateTimeException ex) {
+        return validation(List.of(new FieldError("date", "日期或时间格式错误或超出范围")));
+    }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Object>> mismatch(MethodArgumentTypeMismatchException ex) {
         return validation(List.of(new FieldError(ex.getName(), ex.getName() + " 格式错误")));
