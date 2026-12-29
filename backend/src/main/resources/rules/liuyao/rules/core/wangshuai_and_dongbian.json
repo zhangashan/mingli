@@ -1,0 +1,3123 @@
+{
+ "meta": {
+  "title": "知微札记·六爻旺衰与动变基础规则",
+  "version": "1.0.0",
+  "tone": "「知微札记」传统历法与古籍研习笔记，所述为传统术数的内部推演规则，仅供文化研习。",
+  "sourceRoot": "sourceFile 相对 docs/liuyao/extracted/；sourceQuote 为原文逐字摘录。",
+  "count": 174,
+  "categories": {
+   "yuejian_richen": "月建日辰旺衰",
+   "xunkong": "旬空与出空",
+   "yuepo_ripo_andong": "月破、日破与暗动",
+   "dongbian_shengke": "动爻变爻生克",
+   "jintuishen": "化进神与化退神",
+   "sanhe": "三合局",
+   "liuhe_liuchong": "六合与六冲",
+   "fanyin_fuyin": "反吟与伏吟",
+   "rumu_chumu": "入墓与出墓",
+   "core_methodology": "断卦步骤与思维纠偏"
+  },
+  "levels": {"GOOD":"对所问之事偏有利","FAIR":"中性定义、方法或一般参考","MIXED":"利弊并存或有待条件转化","CAUTION":"存在阻力，宜审慎"},
+  "whenSchema": {
+   "scope": "yao 逐爻求值；gua 整卦求值",
+   "match": "all 表示全部满足",
+   "ops": ["eq","ne","in","contains","gte"],
+   "timing": "可选，候选应期类型"
+  },
+  "conflictPolicy": "各家文献说法不一处并存收录，并在文中注明“一说”等。后端可按需择一。tables 中的完整进退组合为通行口径汇总，单条引文常只涉及其中一例。",
+  "supplementarySources": [
+   "第一批/周易六爻预测与股票.txt",
+   "第一批/六爻三大技法真正完整稿件..txt",
+   "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+   "六爻五行所属行业/王虎应--六爻指迷.txt",
+   "六爻五行所属行业/六爻妙断必杀技.txt",
+   "第一批/六爻的技法与运用——王虎应.txt",
+   "第一批/六爻择吉法..txt"
+  ],
+  "supplementaryNote": "指定文献缺少直接原文的少数条目，取引文自同一文献库的其他篇目。",
+  "tables": {
+   "jinshen": {"寅":"卯","巳":"午","申":"酉","亥":"子","丑":"辰","辰":"未","未":"戌","戌":"丑"},
+   "sanhe": [
+    {"branches":["申","子","辰"],"element":"水"},
+    {"branches":["亥","卯","未"],"element":"木"},
+    {"branches":["寅","午","戌"],"element":"火"},
+    {"branches":["巳","酉","丑"],"element":"金"}
+   ]
+  }
+ },
+ "fields": {
+  "step": "当前分析阶段。方法类规则在进入该阶段时适用。",
+  "role": "该爻相对所问之事的角色：用神、原神、忌神、仇神；世爻、应爻按爻位判定，可与前者并存。",
+  "strength": "综合旺衰：旺 / 中和 / 衰。建议：月建生扶 +1、月克或月破 −1；日辰生扶 +1、日克 −1；合计>0 为旺，=0 为中和，<0 为衰。",
+  "monthState": "月令旺相休囚死。",
+  "monthRelation": "月建对该爻的五行关系，取值同 dayRelation。",
+  "monthControls": "月建克该爻。",
+  "monthSupports": "月建生扶该爻。",
+  "isLinMonth": "临月建。",
+  "isLinDay": "临日辰。",
+  "dayRelation": "日辰对该爻的五行关系。",
+  "dayControls": "日辰克该爻。",
+  "isDayHe": "与日辰六合。",
+  "isDayChong": "与日辰六冲。",
+  "monthDaySupport": "both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）。",
+  "monthSupportWithChangsheng": "月建相生且月支为该爻长生之地。",
+  "hasSupport": "得日辰生、动爻生或回头生。",
+  "nonEmpty": "旺相、发动、得日生扶等不为真空的条件集合。",
+  "isXunkong": "旬空。",
+  "isYuepo": "月破。",
+  "isAndong": "暗动。",
+  "isRipo": "日破。",
+  "isBroken": "月破或日破。",
+  "isMoving": "明动。",
+  "movingCount": "全卦明动爻数。",
+  "horizon": "所问时间跨度。",
+  "topic": "问题类型：合作、解忧等。",
+  "relations": "本位动变标签集合。",
+  "hasHuitou": "含回头生或回头克。",
+  "isJinTui": "含化进神或化退神。",
+  "changedRestrained": "变爻受日月克制或被合住。",
+  "changedKongOrPo": "变爻旬空或月破。",
+  "canControlMoving": "该静爻五行可克某动爻。",
+  "movingControlsMe": "受有效动爻之克。",
+  "movingGeneratesMe": "得有效动爻之生。",
+  "actsAsTongguan": "该爻受忌神之生而生用神。",
+  "hasTongguan": "卦中存在通关链条。",
+  "hasSanhe": "检出三合候选。",
+  "sanheStatus": "三合状态。",
+  "sanheFormed": "三合成局（虚一待用除外）。",
+  "sanheHasKong": "局中有旬空之支。",
+  "sanheStaticOne": "两动一静。",
+  "sanheToYong": "合局五行对用神的关系。",
+  "sanheSuppressed": "合局处休囚且本气支受日月与卦爻同克。",
+  "sanheClashed": "局中一支受冲。",
+  "sanheHasDuplicate": "局中某支重复。",
+  "hasLiuhe": "涉及六合。",
+  "isLiuHe": "本卦为六合卦。",
+  "isLiuChong": "本卦为六冲卦。",
+  "chongheTransition": "本变卦冲合转换。",
+  "isBound": "被动爻、本位变爻或日月合住。",
+  "bondType": "合中带生为生合。",
+  "bondClashed": "已合之爻又受冲。",
+  "isClashed": "受日月或动爻之冲。",
+  "chongZhongFengHe": "六冲卦或世应相冲，而用神或世爻得合。",
+  "shiyingRelation": "世应关系。",
+  "hasYin": "有反吟或伏吟。",
+  "hasGuaFanyin": "有卦反吟。",
+  "hasGuaFuyin": "有卦伏吟。",
+  "yongInFuyin": "世爻或用神位于伏吟部分。",
+  "inTomb": "存在入墓标记。",
+  "tombTypes": "日墓、动墓、化墓集合。",
+  "isMonthTomb": "月支为该爻墓库。",
+  "isTombBranch": "爻支为辰戌丑未。",
+  "isOverStrong": "用神多现或过旺。",
+  "element": "爻五行。",
+  "facesJue": "逢绝地。",
+  "isFushen": "该爻为伏神。",
+  "feifuRelation": "飞伏关系。",
+  "monthRescues": "月建与受日冲之爻相合或相同（异说口径）。",
+  "duplicateCount": "同类六亲现数。",
+  "duplicatesSimilar": "两现条件相近。"
+ },
+ "rules": [
+  {
+   "id": "LY_CORE_WS_001",
+   "category": "yuejian_richen",
+   "title": "月建为万卦之提纲",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "月建为万卦之提纲（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "月建为万卦之提纲，统摄一月之内卦爻的旺衰。",
+   "plainText": "看卦先看起卦所在的月份。月份像大的季节环境，决定每一爻当下的基本状态。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "原文：月建乃万卦之提纲"
+  },
+  {
+   "id": "LY_CORE_WS_002",
+   "category": "yuejian_richen",
+   "title": "日辰为六爻之主宰",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "日辰为六爻之主宰（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "日辰为六爻之主宰，能生克冲合诸爻，兼可扶助与提拔。",
+   "plainText": "起卦当天的地支直接影响卦中各爻，可以给某一爻加力，也可以给它减力。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "原文：日建为六爻之主宰"
+  },
+  {
+   "id": "LY_CORE_WS_003",
+   "category": "yuejian_richen",
+   "title": "月建司一月之权",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"horizon","op":"in","value":["近期","远期"]}],
+    "summary": "月建司一月之权（适用：所问时间跨度＝近期/远期）"
+   },
+   "level": "FAIR",
+   "text": "月建之权主于一月之内；日辰不论远近，始终有权。",
+   "plainText": "月建的影响主要在当月，日辰的影响则被视为贯穿事情始终。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "而日建不论久远到底有权。"
+  },
+  {
+   "id": "LY_CORE_WS_004",
+   "category": "yuejian_richen",
+   "title": "月令定五行旺相休囚",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "月令定五行旺相休囚（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "月令为判定卦爻五行旺相休囚之依据，当令者旺，令生者相，余者休囚。",
+   "plainText": "同一季节里，不同五行的强弱不同：当季的最强，被当季生助的次之，其余偏弱。",
+   "sourceFile": "第一批/周易六爻预测与股票.txt",
+   "sourceQuote": "月令是一卦的主宰，它直接影响着卦爻五行的旺相休囚死。"
+  },
+  {
+   "id": "LY_CORE_WS_005",
+   "category": "yuejian_richen",
+   "title": "以生为旺、克泄为休囚",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "以生为旺、克泄为休囚（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "实用中常以得日月生扶为旺相，受克或泄气为休囚。",
+   "plainText": "简化来看，得到日月帮助的爻算有力，被日月消耗或压制的爻算偏弱。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "以生为旺相，以克泄为休囚而论。"
+  },
+  {
+   "id": "LY_CORE_WS_006",
+   "category": "yuejian_richen",
+   "title": "用神临月建为旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"isLinMonth","op":"eq","value":true}],
+    "summary": "用神临月建为旺（适用：该爻相对所问之事的角色＝用神；临月建）"
+   },
+   "level": "GOOD",
+   "text": "用爻得月令之气属旺，临月建者尤为得令。",
+   "plainText": "代表所问之事的那一爻和当月地支相同，说明这件事眼下正当时，底气较足。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻得月令、日生或动爻助属旺。"
+  },
+  {
+   "id": "LY_CORE_WS_007",
+   "category": "yuejian_richen",
+   "title": "月不克而临日辰为旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"monthControls","op":"eq","value":false},
+     {"field":"isLinDay","op":"eq","value":true}
+    ],
+    "summary": "月不克而临日辰为旺（适用：该爻相对所问之事的角色＝用神；月建克该爻（否）；临日辰）"
+   },
+   "level": "GOOD",
+   "text": "用神不受月克而临日辰，就日月论之为旺。",
+   "plainText": "月份没有压制它，当天又和它同气，这一爻的状态算是不错。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "用神世爻月不克、临日，从日月的角度来说为旺"
+  },
+  {
+   "id": "LY_CORE_WS_008",
+   "category": "yuejian_richen",
+   "title": "用神得日月生扶",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"monthDaySupport","op":"in","value":["both"]}],
+    "summary": "用神得日月生扶（适用：该爻相对所问之事的角色＝用神；both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）＝both）"
+   },
+   "level": "GOOD",
+   "text": "用神得月令之气，又得日辰生助，属旺。",
+   "plainText": "月份和日子都在帮这件事，传统上认为基础条件比较有利。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "（1）用爻得月令、日生或动爻助属旺。"
+  },
+  {
+   "id": "LY_CORE_WS_009",
+   "category": "yuejian_richen",
+   "title": "用神失令又受日克",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"monthState","op":"in","value":["休","囚","死"]},
+     {"field":"dayRelation","op":"eq","value":"克"}
+    ],
+    "summary": "用神失令又受日克（适用：该爻相对所问之事的角色＝用神；月令旺相休囚死＝休/囚/死；日辰对该爻的五行关系＝克）"
+   },
+   "level": "CAUTION",
+   "text": "用神失月令，又受日辰之克，属衰。",
+   "plainText": "外部环境不太给力，推进时宜多做准备、放慢节奏。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻失月令受日克或动爻克属衰。"
+  },
+  {
+   "id": "LY_CORE_WS_010",
+   "category": "yuejian_richen",
+   "title": "月旺日克或月克日生属中和",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"monthDaySupport","op":"eq","value":"split"}],
+    "summary": "月旺日克或月克日生属中和（适用：该爻相对所问之事的角色＝用神；both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）＝split）"
+   },
+   "level": "MIXED",
+   "text": "月旺而日克，或月克而日生，力量相抵，属中和。",
+   "plainText": "一边帮、一边阻，整体大致平衡，接下来要结合卦里的动爻一起看。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻月旺日克或月克日生属中和。"
+  },
+  {
+   "id": "LY_CORE_WS_011",
+   "category": "yuejian_richen",
+   "title": "日月同功同权，生克相抵则观卦中",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"monthDaySupport","op":"eq","value":"split"}],
+    "summary": "日月同功同权，生克相抵则观卦中（适用：both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）＝split）"
+   },
+   "level": "FAIR",
+   "text": "日月同功同权。月生而日克、月克而日生者，相抵之后以卦中旺衰论之。",
+   "plainText": "这是另一家的处理办法：日月作用相互抵消时，转而主要看卦内各爻的关系。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "若月生日克，可抛开日、月不看，而专以卦中旺衰而论。"
+  },
+  {
+   "id": "LY_CORE_WS_012",
+   "category": "yuejian_richen",
+   "title": "月休囚而得日生仍以旺论",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"monthState","op":"in","value":["休","囚","死"]},
+     {"field":"monthControls","op":"eq","value":false},
+     {"field":"dayRelation","op":"eq","value":"生"}
+    ],
+    "summary": "月休囚而得日生仍以旺论（适用：月令旺相休囚死＝休/囚/死；月建克该爻（否）；日辰对该爻的五行关系＝生）"
+   },
+   "level": "GOOD",
+   "text": "爻在月令仅属休囚而未受克，又得日辰相生，仍可作旺论。",
+   "plainText": "月份虽不帮忙但也没有打压，当天又来助力，整体仍可视为有力。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "世爻为土时，只论世爻在月建休囚，得日建之生，世爻土仍以旺论。"
+  },
+  {
+   "id": "LY_CORE_WS_013",
+   "category": "yuejian_richen",
+   "title": "月建与日辰互不生克",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "月建与日辰互不生克（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "月建与日辰各自作用于卦爻，二者之间不直接发生生克。",
+   "plainText": "月份和日子各自影响卦爻，不用再去算月份和日子之间谁克谁。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "月建与日建之间并不直接发生生克关系"
+  },
+  {
+   "id": "LY_CORE_WS_014",
+   "category": "yuejian_richen",
+   "title": "远事重月、近事重日",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "远事重月、近事重日（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "衡量日月之力，远事偏重年月，近事偏重日时。",
+   "plainText": "该作者认为，问长远的事多参考月份，问眼前的事多参考当天。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "远事重年月，近事重日时。"
+  },
+  {
+   "id": "LY_CORE_WS_015",
+   "category": "yuejian_richen",
+   "title": "得长生兼相生更旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"monthSupportWithChangsheng","op":"eq","value":true}],
+    "summary": "得长生兼相生更旺（适用：该爻相对所问之事的角色＝用神；月建相生且月支为该爻长生之地）"
+   },
+   "level": "GOOD",
+   "text": "爻得月建相生且兼长生，其旺胜于单纯相生。",
+   "plainText": "既得到生助，又恰好处在长生的位置，通常比一般的生助更有力一些。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "卦中有午火被月生且为长生，这要比单独的生要旺一些"
+  },
+  {
+   "id": "LY_CORE_WS_016",
+   "category": "yuejian_richen",
+   "title": "旺衰须日月与动爻综合研判",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"movingCount","op":"gte","value":1}],
+    "summary": "旺衰须日月与动爻综合研判（适用：全卦明动爻数＝1）"
+   },
+   "level": "FAIR",
+   "text": "一爻之旺衰有用与否，须合日月与动爻的共同作用综合研判。",
+   "plainText": "卦里有动爻时，不能只看日期，还要把动爻的影响一起算进去。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "是要根据日月建及动爻对其共同的作用力关系来做出综合研判的。"
+  },
+  {
+   "id": "LY_CORE_WS_017",
+   "category": "yuejian_richen",
+   "title": "静卦旺衰直依日月",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"movingCount","op":"eq","value":0}],
+    "summary": "静卦旺衰直依日月（适用：全卦明动爻数＝0）"
+   },
+   "level": "FAIR",
+   "text": "静卦中诸爻旺衰，可直接依据日月的作用研判。",
+   "plainText": "没有动爻的卦，主要看月份和日子对各爻的作用即可。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "静卦之内爻的旺与衰，有用与无用，可直接根据日月建对其的作用力来做出研判。"
+  },
+  {
+   "id": "LY_CORE_WS_018",
+   "category": "yuejian_richen",
+   "title": "同类比扶称旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"monthRelation","op":"eq","value":"比和"}],
+    "summary": "同类比扶称旺（适用：该爻相对所问之事的角色＝用神；月建对该爻的五行关系，取值同 dayRelation＝比和）"
+   },
+   "level": "GOOD",
+   "text": "爻得月令同类比扶，力量得助。",
+   "plainText": "同一五行互相帮衬，就像有同伴在身边，力量会更稳一些。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "卦中兄弟一爻独发，月比扶，化回头生，为旺"
+  },
+  {
+   "id": "LY_CORE_WS_019",
+   "category": "yuejian_richen",
+   "title": "用神休囚待生旺之期",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"strength","op":"eq","value":"衰"}],
+    "summary": "用神休囚待生旺之期（适用：该爻相对所问之事的角色＝用神；综合旺衰＝衰）",
+    "timing": ["生旺"]
+   },
+   "level": "MIXED",
+   "text": "用神休囚，应期多取生旺之时。",
+   "plainText": "眼下条件不足时，传统上把转机放在有利于它的时间段。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "用神休囚以生旺之期断之，无气以旺相之期断之；"
+  },
+  {
+   "id": "LY_CORE_XK_001",
+   "category": "xunkong",
+   "title": "旺空出空有用",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "旺空出空有用（适用：该爻相对所问之事的角色＝用神；旬空；综合旺衰＝旺）",
+    "timing": ["出空"]
+   },
+   "level": "GOOD",
+   "text": "旺相之爻逢空，出空之后有用。",
+   "plainText": "本身有实力，只是时机未到。传统上认为过了这一旬，事情有望落实。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "旺空出空有用"
+  },
+  {
+   "id": "LY_CORE_XK_002",
+   "category": "xunkong",
+   "title": "旺不为空、动不为空",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"nonEmpty","op":"contains","value":"旺相"}
+    ],
+    "summary": "旺不为空、动不为空（适用：该爻相对所问之事的角色＝用神；旬空；旺相、发动、得日生扶等不为真空的条件集合＝旺相）"
+   },
+   "level": "FAIR",
+   "text": "野鹤老人论空：旺不为空，动不为空，得日辰生扶、动而化空、伏而旺相者，皆不为真空。",
+   "plainText": "有力、在动或得到当天帮助的空爻，只是暂时落空，并不等于没有。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "旺不为空，动不为空，有日建生扶者不为空"
+  },
+  {
+   "id": "LY_CORE_XK_003",
+   "category": "xunkong",
+   "title": "动而为假空",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"isMoving","op":"eq","value":true}
+    ],
+    "summary": "动而为假空（适用：该爻相对所问之事的角色＝用神；旬空；明动）",
+    "timing": ["出空","逢冲","逢值"]
+   },
+   "level": "FAIR",
+   "text": "旬空逢动，古称动空、假空，虽暂空而终有其用。",
+   "plainText": "正在发动的空爻，只是眼下还没显现，后续仍会起作用。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "假空、动空、冲空、填空不为空"
+  },
+  {
+   "id": "LY_CORE_XK_004",
+   "category": "xunkong",
+   "title": "衰空无气为真空",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"衰"},
+     {"field":"isMoving","op":"eq","value":false},
+     {"field":"hasSupport","op":"eq","value":false}
+    ],
+    "summary": "衰空无气为真空（适用：该爻相对所问之事的角色＝用神；旬空；综合旺衰＝衰；明动（否）；得日辰生、动爻生或回头生（否））"
+   },
+   "level": "CAUTION",
+   "text": "衰弱无气之爻逢空，称为真空，作用甚微。",
+   "plainText": "既缺少支撑又落了空，传统上视为这件事目前缺少实际着力点，宜另作打算。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "衰空无气为“真空”（作用弱或无）。"
+  },
+  {
+   "id": "LY_CORE_XK_005",
+   "category": "xunkong",
+   "title": "日月俱克又空为真空",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"monthControls","op":"eq","value":true},
+     {"field":"dayRelation","op":"eq","value":"克"}
+    ],
+    "summary": "日月俱克又空为真空（适用：该爻相对所问之事的角色＝用神；旬空；月建克该爻；日辰对该爻的五行关系＝克）"
+   },
+   "level": "CAUTION",
+   "text": "爻在日月皆受克而又旬空，是为真空，多作无用之爻。",
+   "plainText": "月份和日子都在压制，又逢旬空，这一因素在卦中的作用很有限。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "初爻父母未土之变爻子孙子水在月建日建均被克，又旬空，乃是真空，基本为无用之爻；"
+  },
+  {
+   "id": "LY_CORE_XK_006",
+   "category": "xunkong",
+   "title": "衰空得生则有气待旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"monthSupports","op":"eq","value":false},
+     {"field":"hasSupport","op":"eq","value":true}
+    ],
+    "summary": "衰空得生则有气待旺（适用：该爻相对所问之事的角色＝用神；旬空；月建生扶该爻（否）；得日辰生、动爻生或回头生）",
+    "timing": ["生旺","出空"]
+   },
+   "level": "MIXED",
+   "text": "衰空之爻若得动爻相生或化回头生，便为有气，待旺可用。",
+   "plainText": "虽然时令不利，但卦中有助力，可以耐心等待条件转好。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "但若有动爻生或化回头生，便为有气待旺有用。"
+  },
+  {
+   "id": "LY_CORE_XK_007",
+   "category": "xunkong",
+   "title": "旺相旬空逢冲则实",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"monthState","op":"in","value":["旺","相"]},
+     {"field":"isAndong","op":"eq","value":true}
+    ],
+    "summary": "旺相旬空逢冲则实（适用：该爻相对所问之事的角色＝用神；旬空；月令旺相休囚死＝旺/相；暗动）",
+    "timing": ["当日"]
+   },
+   "level": "GOOD",
+   "text": "旺相旬空之爻逢日冲，为冲空则实。",
+   "plainText": "有底气的空爻被当天一冲，就像被提前唤醒，事情可能较快落实。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "旺相旬空之爻逢冲则实"
+  },
+  {
+   "id": "LY_CORE_XK_008",
+   "category": "xunkong",
+   "title": "衰弱旬空逢冲为又空又破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"isRipo","op":"eq","value":true}
+    ],
+    "summary": "衰弱旬空逢冲为又空又破（适用：该爻相对所问之事的角色＝用神；旬空；日破）"
+   },
+   "level": "CAUTION",
+   "text": "衰弱休囚的空爻再逢日冲，为又空又破。",
+   "plainText": "本来偏弱又落空，再受冲击，进展容易受阻，宜稳妥行事。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "旬空衰弱休囚之爻逢冲为又空又破。"
+  },
+  {
+   "id": "LY_CORE_XK_009",
+   "category": "xunkong",
+   "title": "冲空须具暗动条件",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isXunkong","op":"eq","value":true},{"field":"isDayChong","op":"eq","value":true}],
+    "summary": "冲空须具暗动条件（适用：旬空；与日辰六冲）"
+   },
+   "level": "FAIR",
+   "text": "冲空成实须具备暗动的条件，其实质仍是动不为空。",
+   "plainText": "不是所有被冲的空爻都会变实，要先确认它本身够不够有力。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "被冲之空爻，必须构成暗动的条件就不为空。"
+  },
+  {
+   "id": "LY_CORE_XK_010",
+   "category": "xunkong",
+   "title": "动化空不为空",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"化空"}],
+    "summary": "动化空不为空（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化空）",
+    "timing": ["出空","逢值"]
+   },
+   "level": "FAIR",
+   "text": "爻动而化空，不为真空。",
+   "plainText": "变化后的结果暂时落空，通常只表示还需要等一段时间。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "动化空，不为空。"
+  },
+  {
+   "id": "LY_CORE_XK_011",
+   "category": "xunkong",
+   "title": "用神旬空发动出旬值日应",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"isMoving","op":"eq","value":true}
+    ],
+    "summary": "用神旬空发动出旬值日应（适用：该爻相对所问之事的角色＝用神；旬空；明动）",
+    "timing": ["出旬","逢值"]
+   },
+   "level": "FAIR",
+   "text": "用神旬空而发动，多以出旬值日为成事之期。",
+   "plainText": "正在推动但尚未落实的事，传统上看出空以后与该爻地支相同的日子。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "如果用神旬空发动，则出旬值日成事。"
+  },
+  {
+   "id": "LY_CORE_XK_012",
+   "category": "xunkong",
+   "title": "出空应期诸法",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"in","value":["用神","原神"]},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"strength","op":"in","value":["旺","中和"]}
+    ],
+    "summary": "出空应期诸法（适用：该爻相对所问之事的角色＝用神/原神；旬空；综合旺衰＝旺/中和）",
+    "timing": ["出空","逢冲","填实"]
+   },
+   "level": "GOOD",
+   "text": "用神或原神旬空而有气，出空、逢冲或月建填实之时为应期。",
+   "plainText": "推算落空之事何时落实，常参考出空、被冲起或地支重现的时间。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），旬空待出空（或旬空爻逢冲）或者月建填实，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_XK_013",
+   "category": "xunkong",
+   "title": "忌神出空宜留意",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"in","value":["忌神","仇神"]},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"strength","op":"in","value":["旺","中和"]}
+    ],
+    "summary": "忌神出空宜留意（适用：该爻相对所问之事的角色＝忌神/仇神；旬空；综合旺衰＝旺/中和）",
+    "timing": ["出空","逢冲","填实"]
+   },
+   "level": "CAUTION",
+   "text": "忌神旬空而有气，至出空之时作用显现。",
+   "plainText": "暂时没有显露的阻力，到了对应的时间段可能浮现，可以提前留意。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "忌神（或仇神），旬空待出空（或旬空爻逢冲）或者月建填实"
+  },
+  {
+   "id": "LY_CORE_XK_014",
+   "category": "xunkong",
+   "title": "空而逢合待冲开",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"isBound","op":"eq","value":true}
+    ],
+    "summary": "空而逢合待冲开（适用：该爻相对所问之事的角色＝用神；旬空；被动爻、本位变爻或日月合住）",
+    "timing": ["逢冲"]
+   },
+   "level": "MIXED",
+   "text": "用神空而逢合，须待冲开之期。",
+   "plainText": "既没落实又被牵绊，要等牵绊解除之后才比较明朗。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "用神空而逢合，必须冲开之期"
+  },
+  {
+   "id": "LY_CORE_XK_015",
+   "category": "xunkong",
+   "title": "空而入墓待冲墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"inTomb","op":"eq","value":true}
+    ],
+    "summary": "空而入墓待冲墓（适用：该爻相对所问之事的角色＝用神；旬空；存在入墓标记）",
+    "timing": ["冲墓"]
+   },
+   "level": "MIXED",
+   "text": "用神空而入墓，待冲墓之期。",
+   "plainText": "事情暂时被搁置收藏，要等一个打开局面的时机。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "用神空而入墓，必待冲墓之期"
+  },
+  {
+   "id": "LY_CORE_XK_016",
+   "category": "xunkong",
+   "title": "合局逢空待出空",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheHasKong","op":"eq","value":true}],
+    "summary": "合局逢空待出空（适用：局中有旬空之支）",
+    "timing": ["出空"]
+   },
+   "level": "MIXED",
+   "text": "三合局中一爻逢空，待出空之期成局。",
+   "plainText": "合作的几个条件里有一项暂缺，等它到位后才算完整。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三合局者，一爻静而逢空，或动而化空，待出空之期"
+  },
+  {
+   "id": "LY_CORE_XK_017",
+   "category": "xunkong",
+   "title": "伏神旺空待填实",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"isFushen","op":"eq","value":true},
+     {"field":"isXunkong","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "伏神旺空待填实（适用：该爻为伏神；旬空；综合旺衰＝旺）",
+    "timing": ["填实","冲飞神"]
+   },
+   "level": "MIXED",
+   "text": "旺相的伏神逢空，待填实或冲飞之时得用。",
+   "plainText": "藏在幕后的有利因素，需要一个契机才会显现。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻伏空。旺则填实或冲飞得用"
+  },
+  {
+   "id": "LY_CORE_XK_018",
+   "category": "xunkong",
+   "title": "应爻逢空示对方未定",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"应爻"},{"field":"isXunkong","op":"eq","value":true}],
+    "summary": "应爻逢空示对方未定（适用：该爻相对所问之事的角色＝应爻；旬空）"
+   },
+   "level": "MIXED",
+   "text": "以应为对方，应爻逢空，示对方心意或实情未定。",
+   "plainText": "对方的态度可能还不明确，建议多沟通、核实信息。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "测合作以应为用，应空则对方不实。"
+  },
+  {
+   "id": "LY_CORE_XK_019",
+   "category": "xunkong",
+   "title": "旬空应期先辨旺衰",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isXunkong","op":"eq","value":true},{"field":"step","op":"eq","value":"应期"}],
+    "summary": "旬空应期先辨旺衰（适用：旬空；当前分析阶段＝应期）"
+   },
+   "level": "FAIR",
+   "text": "推出空应期之前，须先辨该爻旺衰，不可一概以出空论。",
+   "plainText": "不能一见旬空就断定出空就成，先要看这一爻本身是否有力。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "这你得先看用神是不是旺，而不能只看旬空"
+  },
+  {
+   "id": "LY_CORE_PA_001",
+   "category": "yuepo_ripo_andong",
+   "title": "月冲为月破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isYuepo","op":"eq","value":true}],
+    "summary": "月冲为月破（适用：月破）"
+   },
+   "level": "FAIR",
+   "text": "卦爻地支与月建相冲，称为月破。",
+   "plainText": "爻的地支和当月地支正好相对，就叫月破，表示它在这个月里受到冲击。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "月冲卦中之爻为月破。"
+  },
+  {
+   "id": "LY_CORE_PA_002",
+   "category": "yuepo_ripo_andong",
+   "title": "辨真破与非真破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isYuepo","op":"eq","value":true}],
+    "summary": "辨真破与非真破（适用：月破）"
+   },
+   "level": "FAIR",
+   "text": "论月破，须区分真破与不为真破。",
+   "plainText": "同是月破也有轻重，要看有没有别的力量来补救。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "须搞清楚什么是月破，真破和不为真破有什么区别。"
+  },
+  {
+   "id": "LY_CORE_PA_003",
+   "category": "yuepo_ripo_andong",
+   "title": "月破又受日克为真破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"dayRelation","op":"eq","value":"克"}
+    ],
+    "summary": "月破又受日克为真破（适用：该爻相对所问之事的角色＝用神；月破；日辰对该爻的五行关系＝克）"
+   },
+   "level": "CAUTION",
+   "text": "用神月破而日辰又克，根基受损，属真破。",
+   "plainText": "月份冲击、当天又压制，说明眼下基础偏弱，不宜勉强推进。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "5爻官鬼戌土月破日克，衰，基本可以定其为无用之爻了"
+  },
+  {
+   "id": "LY_CORE_PA_004",
+   "category": "yuepo_ripo_andong",
+   "title": "月破得生有用（假破）",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"hasSupport","op":"eq","value":true}
+    ],
+    "summary": "月破得生有用（假破）（适用：该爻相对所问之事的角色＝用神；月破；得日辰生、动爻生或回头生）"
+   },
+   "level": "MIXED",
+   "text": "月破之爻得日辰或动爻相生，仍可有用。",
+   "plainText": "虽然受到月份冲击，但另有援助，事情还有回旋余地。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻逢月冲为破衰之极。逢日生、动爻生有用。"
+  },
+  {
+   "id": "LY_CORE_PA_005",
+   "category": "yuepo_ripo_andong",
+   "title": "月破而动仍有短期之力",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"isMoving","op":"eq","value":true}
+    ],
+    "summary": "月破而动仍有短期之力（适用：该爻相对所问之事的角色＝用神；月破；明动）"
+   },
+   "level": "MIXED",
+   "text": "月破之爻发动，近事之中仍有短期作用。",
+   "plainText": "弱中带动，在近期的事上仍可能有一时的推动，但持续性有限。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "妻财爻亥水虽为月破，但动起来依然是有力气，只是有力气是短期的短时间的"
+  },
+  {
+   "id": "LY_CORE_PA_006",
+   "category": "yuepo_ripo_andong",
+   "title": "临月破而值日辰为破而不破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"isLinDay","op":"eq","value":true}
+    ],
+    "summary": "临月破而值日辰为破而不破（适用：该爻相对所问之事的角色＝用神；月破；临日辰）"
+   },
+   "level": "MIXED",
+   "text": "爻临月破而恰值日辰，为破而不破，当日可作有力。",
+   "plainText": "月破的爻正好碰上和自己相同的日子，当天可以得到补足。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "临月破，但临日建为破而不破"
+  },
+  {
+   "id": "LY_CORE_PA_007",
+   "category": "yuepo_ripo_andong",
+   "title": "逢日合解月破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"isDayHe","op":"eq","value":true}
+    ],
+    "summary": "逢日合解月破（适用：该爻相对所问之事的角色＝用神；月破；与日辰六合）"
+   },
+   "level": "MIXED",
+   "text": "月冲为破，逢日辰相合，为破而不破。",
+   "plainText": "当天的地支来相合，可以缓和月破带来的冲击。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "月冲为破，逢日合为破而不破。"
+  },
+  {
+   "id": "LY_CORE_PA_008",
+   "category": "yuepo_ripo_andong",
+   "title": "出月不破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isYuepo","op":"eq","value":true},
+     {"field":"dayControls","op":"eq","value":false}
+    ],
+    "summary": "出月不破（适用：该爻相对所问之事的角色＝用神；月破；日辰克该爻（否））",
+    "timing": ["出月","填实"]
+   },
+   "level": "MIXED",
+   "text": "诸书论月破，多以出月填实为期，意谓月破之限及于当月。",
+   "plainText": "月破的限制主要在当月。进入下一个月后，这个限制就解除了。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "其它书上对月破之爻都论为“出月填实"
+  },
+  {
+   "id": "LY_CORE_PA_009",
+   "category": "yuepo_ripo_andong",
+   "title": "实破之日与逢合之日不破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"isYuepo","op":"eq","value":true}],
+    "summary": "实破之日与逢合之日不破（适用：该爻相对所问之事的角色＝用神；月破）",
+    "timing": ["逢值","逢合"]
+   },
+   "level": "MIXED",
+   "text": "月破之爻遇实破（逢值）或逢合之日，暂不以破论。",
+   "plainText": "即使还在同一个月里，碰上与它相同或相合的日子，也可以暂时缓和。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "月破，实破的日子不为破，逢合之日也不为破。"
+  },
+  {
+   "id": "LY_CORE_PA_010",
+   "category": "yuepo_ripo_andong",
+   "title": "破爻应期取补破逢合",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"isBroken","op":"eq","value":true}],
+    "summary": "破爻应期取补破逢合（适用：该爻相对所问之事的角色＝用神/原神；月破或日破）",
+    "timing": ["逢值","逢合"]
+   },
+   "level": "MIXED",
+   "text": "用神或原神逢月破、日破，以补破或逢合之时为应期。",
+   "plainText": "有所欠缺的有利因素，传统上等待它得到补足的时间。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），月破或者日破，待补破（逢值）或逢合之时，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_PA_011",
+   "category": "yuepo_ripo_andong",
+   "title": "旺相静爻逢日冲为暗动",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isAndong","op":"eq","value":true}],
+    "summary": "旺相静爻逢日冲为暗动（适用：暗动）"
+   },
+   "level": "FAIR",
+   "text": "旺相之静爻得日辰冲之，为暗动，亦称冲起。",
+   "plainText": "有力量的静爻被当天一冲，就像被悄悄激活了。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "旺相之静爻，得日辰冲之为暗动、为冲起。"
+  },
+  {
+   "id": "LY_CORE_PA_012",
+   "category": "yuepo_ripo_andong",
+   "title": "暗动与动爻同层",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isAndong","op":"eq","value":true}],
+    "summary": "暗动与动爻同层（适用：暗动）"
+   },
+   "level": "FAIR",
+   "text": "暗动之爻与明动之爻属同一层次，可对他爻发生作用。",
+   "plainText": "暗动的爻虽然表面安静，作用上可以参照动爻来看。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "暗动之爻与动爻属于同一个层次之爻"
+  },
+  {
+   "id": "LY_CORE_PA_013",
+   "category": "yuepo_ripo_andong",
+   "title": "暗动应事较快",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"isAndong","op":"eq","value":true}],
+    "summary": "暗动应事较快（适用：该爻相对所问之事的角色＝用神；暗动）",
+    "timing": ["近期"]
+   },
+   "level": "GOOD",
+   "text": "用爻得月令而逢日冲为暗动，应事较速。",
+   "plainText": "状态良好又被触动，相关进展往往来得比较快。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "用爻得月令逢日冲为暗动，应事快。"
+  },
+  {
+   "id": "LY_CORE_PA_014",
+   "category": "yuepo_ripo_andong",
+   "title": "暗动多主眼前之事",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isAndong","op":"eq","value":true}],
+    "summary": "暗动多主眼前之事（适用：暗动）"
+   },
+   "level": "FAIR",
+   "text": "暗动一般表示短期行为与眼前之事。",
+   "plainText": "暗动更多反映当下、短期的动态。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "暗动一般表示短期行为和眼前之事"
+  },
+  {
+   "id": "LY_CORE_PA_015",
+   "category": "yuepo_ripo_andong",
+   "title": "暗动通关",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isAndong","op":"eq","value":true},{"field":"actsAsTongguan","op":"eq","value":true}],
+    "summary": "暗动通关（适用：暗动；该爻受忌神之生而生用神）"
+   },
+   "level": "GOOD",
+   "text": "暗动之爻居中通关，可使诸爻连环相生而归于用神。",
+   "plainText": "一个被激活的中间因素起到桥梁作用，能把原本的阻力转化为助力。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "幸世爻子孙申金暗动通关，所以仇神、忌神与世爻之间连环相生，最后指向用神妻财爻子水"
+  },
+  {
+   "id": "LY_CORE_PA_016",
+   "category": "yuepo_ripo_andong",
+   "title": "休囚静爻逢日冲为日破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isRipo","op":"eq","value":true}],
+    "summary": "休囚静爻逢日冲为日破（适用：日破）"
+   },
+   "level": "FAIR",
+   "text": "休囚之静爻逢日辰冲之，为日破，其力难用。",
+   "plainText": "本身偏弱的静爻再被当天冲击，作用会进一步减弱。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "休囚之静爻逢日辰冲之为日破，日破之爻则无用。"
+  },
+  {
+   "id": "LY_CORE_PA_017",
+   "category": "yuepo_ripo_andong",
+   "title": "月克日冲为日破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"monthControls","op":"eq","value":true},
+     {"field":"isRipo","op":"eq","value":true}
+    ],
+    "summary": "月克日冲为日破（适用：该爻相对所问之事的角色＝用神；月建克该爻；日破）"
+   },
+   "level": "CAUTION",
+   "text": "月克而日冲，为日破。",
+   "plainText": "缺少外界支撑又逢冲击，短期内不宜寄予过高期望。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "月克日冲为日破"
+  },
+  {
+   "id": "LY_CORE_PA_018",
+   "category": "yuepo_ripo_andong",
+   "title": "日破无救为真破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isRipo","op":"eq","value":true},
+     {"field":"hasSupport","op":"eq","value":false}
+    ],
+    "summary": "日破无救为真破（适用：该爻相对所问之事的角色＝用神；日破；得日辰生、动爻生或回头生（否））"
+   },
+   "level": "CAUTION",
+   "text": "日破而卦中无解救之爻，是为真破。",
+   "plainText": "冲击之下又找不到支撑，建议先停下审视条件。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "而卦中又没有解救之爻，那就是真破了，真破就是无用之爻了。"
+  },
+  {
+   "id": "LY_CORE_PA_019",
+   "category": "yuepo_ripo_andong",
+   "title": "月建填合日破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"isDayChong","op":"eq","value":true},
+     {"field":"isMoving","op":"eq","value":false},
+     {"field":"monthRescues","op":"eq","value":true}
+    ],
+    "summary": "月建填合日破（适用：与日辰六冲；明动（否）；月建与受日冲之爻相合或相同（异说口径））"
+   },
+   "level": "MIXED",
+   "text": "文献另有一说：日辰能合、填月破之爻，月建亦能合、填日冲之爻。",
+   "plainText": "被日子冲击时，如果月份能相合或补足，程度会有所缓和。这与纯月令判日破的口径不同，属异说参考。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "同样，月建也能合能填实那日破之爻。"
+  },
+  {
+   "id": "LY_CORE_DB_001",
+   "category": "dongbian_shengke",
+   "title": "动为始、变为终",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "动为始、变为终（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "动爻为事之始，变爻为事之终。",
+   "plainText": "动的那一爻看事情的开端，变出的一爻看后续走向。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "当动爻为事之始，变爻为事之终"
+  },
+  {
+   "id": "LY_CORE_DB_002",
+   "category": "dongbian_shengke",
+   "title": "用神化回头生",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"回头生"}],
+    "summary": "用神化回头生（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝回头生）"
+   },
+   "level": "GOOD",
+   "text": "动而化回头生，以生论；用神得之则力量增益。",
+   "plainText": "变化之后反过来得到支持，事情的后劲较足。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "动化回头生，动化回头克，以生克论。"
+  },
+  {
+   "id": "LY_CORE_DB_003",
+   "category": "dongbian_shengke",
+   "title": "用神化回头克",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"回头克"}],
+    "summary": "用神化回头克（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝回头克）"
+   },
+   "level": "CAUTION",
+   "text": "用神自化回头克，为力量转弱之征。",
+   "plainText": "事情在发展中遇到来自后续环节的阻力，宜重新检查计划。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "因为兄弟爻卯木自化回头克，这是爻衰败的特征"
+  },
+  {
+   "id": "LY_CORE_DB_004",
+   "category": "dongbian_shengke",
+   "title": "忌神化回头克",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"忌神"},{"field":"relations","op":"contains","value":"回头克"}],
+    "summary": "忌神化回头克（适用：该爻相对所问之事的角色＝忌神；本位动变标签集合＝回头克）"
+   },
+   "level": "GOOD",
+   "text": "忌神受克则有利于用神，故忌神化回头克多从其利。",
+   "plainText": "形成阻力的因素自己受到牵制，对所问之事反而有利。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "如忌神受克就好，用神受克就不好。"
+  },
+  {
+   "id": "LY_CORE_DB_005",
+   "category": "dongbian_shengke",
+   "title": "回头生克视变爻旺衰",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"hasHuitou","op":"eq","value":true}],
+    "summary": "回头生克视变爻旺衰（适用：含回头生或回头克）"
+   },
+   "level": "MIXED",
+   "text": "回头生克能否成立、力量大小，取决于日月对变爻的影响。",
+   "plainText": "变爻自身有力，返回来的影响才明显；变爻无力，影响就小。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "至于能回头生克，视变爻在日、月所处的状态而定。"
+  },
+  {
+   "id": "LY_CORE_DB_006",
+   "category": "dongbian_shengke",
+   "title": "回头克之爻受制则难克",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"relations","op":"contains","value":"回头克"},{"field":"changedRestrained","op":"eq","value":true}],
+    "summary": "回头克之爻受制则难克（适用：本位动变标签集合＝回头克；变爻受日月克制或被合住）",
+    "timing": ["制杀"]
+   },
+   "level": "MIXED",
+   "text": "变爻虽回头克，若受日辰或他力所制，其克难行。",
+   "plainText": "阻碍力量本身被牵制住了，它的影响也就打了折扣。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "回头克，但有日建制之"
+  },
+  {
+   "id": "LY_CORE_DB_007",
+   "category": "dongbian_shengke",
+   "title": "动化比和",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"relations","op":"contains","value":"化比和"}],
+    "summary": "动化比和（适用：本位动变标签集合＝化比和）"
+   },
+   "level": "FAIR",
+   "text": "爻动而化出同一五行之爻，为比和，多主同类相扶，并须再辨进退。",
+   "plainText": "变出来的仍是同一类，整体性质不变，还要再看是前进还是后退。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "兄化兄为旺相"
+  },
+  {
+   "id": "LY_CORE_DB_008",
+   "category": "dongbian_shengke",
+   "title": "动爻不生克变爻",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "动爻不生克变爻（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "动爻不施加生克于变爻，化耗者不以克变爻论。",
+   "plainText": "影响是单向的：变爻可以作用于动爻，动爻一般不去克自己变出的爻。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "第一是动爻不生克变爻"
+  },
+  {
+   "id": "LY_CORE_DB_009",
+   "category": "dongbian_shengke",
+   "title": "变爻只作用本位动爻",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "变爻只作用本位动爻（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "主流口径下，变爻只生克本位动出它的那个爻。",
+   "plainText": "一般只看同一位置上的变化关系。也有流派认为变爻必要时可作用于其他爻。",
+   "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+   "sourceQuote": "变爻只生克主卦中与变爻同爻位的那个动爻"
+  },
+  {
+   "id": "LY_CORE_DB_010",
+   "category": "dongbian_shengke",
+   "title": "动爻可生克静爻",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "动爻可生克静爻（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "动爻具有主动性，可以作用于不动之爻。",
+   "plainText": "动爻是主动的一方，可以影响其他静爻。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "但可克不动的爻"
+  },
+  {
+   "id": "LY_CORE_DB_011",
+   "category": "dongbian_shengke",
+   "title": "静爻不能反克动爻",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"isMoving","op":"eq","value":false},
+     {"field":"isAndong","op":"eq","value":false},
+     {"field":"canControlMoving","op":"eq","value":true}
+    ],
+    "summary": "静爻不能反克动爻（适用：明动（否）；暗动（否）；该静爻五行可克某动爻）"
+   },
+   "level": "FAIR",
+   "text": "静爻无权克动爻，故动爻不受静爻反克。",
+   "plainText": "没有发动的爻力量有限，一般不能反过来牵制动爻。",
+   "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+   "sourceQuote": "子孙爻出现也属于静爻，它无权克动爻。"
+  },
+  {
+   "id": "LY_CORE_DB_012",
+   "category": "dongbian_shengke",
+   "title": "动爻克用神",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"movingControlsMe","op":"eq","value":true}],
+    "summary": "动爻克用神（适用：该爻相对所问之事的角色＝用神；受有效动爻之克）"
+   },
+   "level": "CAUTION",
+   "text": "克用神之动爻为忌神，用神受其制约。",
+   "plainText": "有正在发生的因素形成阻力，处理时要多留余地。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "动爻克用神为忌神有用"
+  },
+  {
+   "id": "LY_CORE_DB_013",
+   "category": "dongbian_shengke",
+   "title": "动爻生世",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"世爻"},{"field":"movingGeneratesMe","op":"eq","value":true}],
+    "summary": "动爻生世（适用：该爻相对所问之事的角色＝世爻；得有效动爻之生）"
+   },
+   "level": "GOOD",
+   "text": "有动爻相生世爻，可得该爻所代表之人事物的助益。",
+   "plainText": "有外部力量主动来帮你，可以留意这一爻所对应的人或资源。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "若动爻生世，会得到此爻代表的人事物方面的利益或好处。"
+  },
+  {
+   "id": "LY_CORE_DB_014",
+   "category": "dongbian_shengke",
+   "title": "动爻之间生先克后",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"movingCount","op":"gte","value":2}],
+    "summary": "动爻之间生先克后（适用：全卦明动爻数＝2）"
+   },
+   "level": "FAIR",
+   "text": "多个动爻之间优先相互作用，生在先、克在后。",
+   "plainText": "几个动爻同时出现时，先看它们之间能否连成相生的链条。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "动爻之间会优先产生作用关系，顺序是：‘生在先克在后’"
+  },
+  {
+   "id": "LY_CORE_DB_015",
+   "category": "dongbian_shengke",
+   "title": "通关则循环有情",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasTongguan","op":"eq","value":true}],
+    "summary": "通关则循环有情（适用：卦中存在通关链条）"
+   },
+   "level": "GOOD",
+   "text": "生克并见而有通关之爻，以生克循环有情论。",
+   "plainText": "中间有人调和，原本对立的力量可以顺畅衔接。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "只要有通关之爻，就以生克循环有情论。"
+  },
+  {
+   "id": "LY_CORE_DB_016",
+   "category": "dongbian_shengke",
+   "title": "动爻指向先用神后世爻",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "动爻指向先用神后世爻（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "动爻作用的指向，一般先看用神，次看世爻。",
+   "plainText": "分析动爻时，先看它和所问之事有没有关系，再看和自己有没有关系。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "自占卦，动爻一般最先作用的应当是用神"
+  },
+  {
+   "id": "LY_CORE_DB_017",
+   "category": "dongbian_shengke",
+   "title": "动化破",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"化破"}],
+    "summary": "动化破（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化破）",
+    "timing": ["逢值","出月"]
+   },
+   "level": "CAUTION",
+   "text": "动而化破，变爻当月受冲，多待补破或逢值之时。",
+   "plainText": "后续环节暂时受限，往往要等条件补足再推进。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "化破是补破或逢值为应期"
+  },
+  {
+   "id": "LY_CORE_DB_018",
+   "category": "dongbian_shengke",
+   "title": "动化绝为化休",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"化绝"}],
+    "summary": "动化绝为化休（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化绝）"
+   },
+   "level": "CAUTION",
+   "text": "动而化绝，作化休、衰弱之意看。",
+   "plainText": "变化后的势头有所减弱。若同时存在生克，仍以生克为先。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "动化绝为化休，为衰弱之意。"
+  },
+  {
+   "id": "LY_CORE_DB_019",
+   "category": "dongbian_shengke",
+   "title": "动爻有用与否重在变爻向背",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMoving","op":"eq","value":true}],
+    "summary": "动爻有用与否重在变爻向背（适用：明动）"
+   },
+   "level": "FAIR",
+   "text": "判断动爻是否有用，关键看本位变爻及他动爻对其向背。",
+   "plainText": "不能只因日期不利就否定一个动爻，还要看变化的结果和其他动爻是否支持它。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "最关键的是要看这个动爻的本位变爻对其的向背，和卦中其他动爻对其的向背。"
+  },
+  {
+   "id": "LY_CORE_JT_001",
+   "category": "jintuishen",
+   "title": "进神之义",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"relations","op":"contains","value":"化进神"}],
+    "summary": "进神之义（适用：本位动变标签集合＝化进神）"
+   },
+   "level": "FAIR",
+   "text": "爻动而化出同类且顺前一位之支，为化进神，组合有寅化卯、巳化午、申化酉、亥化子、丑化辰、辰化未、未化戌，或补戌化丑。进神为趋旺之标志。",
+   "plainText": "同一类五行向前走一步，叫化进神，表示这件事有向前发展的趋势。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "化进神是爻趋于旺象的一种标志"
+  },
+  {
+   "id": "LY_CORE_JT_002",
+   "category": "jintuishen",
+   "title": "退神之义",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"relations","op":"contains","value":"化退神"}],
+    "summary": "退神之义（适用：本位动变标签集合＝化退神）"
+   },
+   "level": "FAIR",
+   "text": "进神组合反向而行即化退神，如卯化寅、午化巳、酉化申、子化亥、辰化丑、未化辰、戌化未、丑化戌，多示退缩减力。",
+   "plainText": "同一类五行向后退一步，叫化退神，表示这件事的力度可能逐渐减弱。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "表示化者退缩、力量减少。"
+  },
+  {
+   "id": "LY_CORE_JT_003",
+   "category": "jintuishen",
+   "title": "旺而化进",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"relations","op":"contains","value":"化进神"},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "旺而化进（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化进神；综合旺衰＝旺）"
+   },
+   "level": "GOOD",
+   "text": "用神旺而化进，势头正盛，可使自身更有担当之力。",
+   "plainText": "本身条件好又在向前发展，适合顺势推进。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "世爻官鬼寅木，与月建亥水合，化进神卯木，为身旺能胜财之象。"
+  },
+  {
+   "id": "LY_CORE_JT_004",
+   "category": "jintuishen",
+   "title": "衰而化进待旺",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"relations","op":"contains","value":"化进神"},
+     {"field":"strength","op":"eq","value":"衰"}
+    ],
+    "summary": "衰而化进待旺（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化进神；综合旺衰＝衰）",
+    "timing": ["生旺","逢值"]
+   },
+   "level": "MIXED",
+   "text": "用神时下虽衰而化进神，待临值旺令之时方发挥作用。",
+   "plainText": "现在条件还不够，但趋势向上，可以先积累、等待合适时机。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "但待时间进行到其临或者值令旺象时，那就要发挥作用！"
+  },
+  {
+   "id": "LY_CORE_JT_005",
+   "category": "jintuishen",
+   "title": "化进逢空破待填实",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"relations","op":"contains","value":"化进神"},
+     {"field":"changedKongOrPo","op":"eq","value":true}
+    ],
+    "summary": "化进逢空破待填实（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化进神；变爻旬空或月破）",
+    "timing": ["填实","逢值"]
+   },
+   "level": "MIXED",
+   "text": "化进之支逢空或月破，待实破实空之时方进。",
+   "plainText": "前进的方向已经出现，但还差一步落实，要等对应的条件补上。",
+   "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+   "sourceQuote": "用神未化戌是化月破化空，实破实空时可以化进。"
+  },
+  {
+   "id": "LY_CORE_JT_006",
+   "category": "jintuishen",
+   "title": "有气化退暂不退",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"relations","op":"contains","value":"化退神"},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "有气化退暂不退（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化退神；综合旺衰＝旺）"
+   },
+   "level": "MIXED",
+   "text": "爻有气而化退神，当下仍可作旺论，退势渐显。",
+   "plainText": "底子还在，短期内不会明显回落，但长远宜早作准备。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三月之卯木官鬼有气，动而化退神寅木，也可以旺论。"
+  },
+  {
+   "id": "LY_CORE_JT_007",
+   "category": "jintuishen",
+   "title": "衰而化退",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"relations","op":"contains","value":"化退神"},
+     {"field":"strength","op":"eq","value":"衰"}
+    ],
+    "summary": "衰而化退（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝化退神；综合旺衰＝衰）"
+   },
+   "level": "CAUTION",
+   "text": "用神衰而化退，退与冲皆为转弱之象。",
+   "plainText": "力量本已不足又有回落之势，宜收一收预期，稳住现有成果。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "若卯木为用神化退为寅木，则忌退忌冲。因退和冲都是衰弱之象。"
+  },
+  {
+   "id": "LY_CORE_JT_008",
+   "category": "jintuishen",
+   "title": "忌神化退为利",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["忌神","仇神"]},{"field":"relations","op":"contains","value":"化退神"}],
+    "summary": "忌神化退为利（适用：该爻相对所问之事的角色＝忌神/仇神；本位动变标签集合＝化退神）",
+    "timing": ["逢值","逢冲"]
+   },
+   "level": "GOOD",
+   "text": "忌神化退，阻力渐消，逢值逢冲之时为有利之期。",
+   "plainText": "阻碍的力量在慢慢减弱，局面有望缓和。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "忌神（或仇神），退神待逢值或者逢冲之时，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_JT_009",
+   "category": "jintuishen",
+   "title": "忌神化进宜防",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["忌神","仇神"]},{"field":"relations","op":"contains","value":"化进神"}],
+    "summary": "忌神化进宜防（适用：该爻相对所问之事的角色＝忌神/仇神；本位动变标签集合＝化进神）",
+    "timing": ["逢值","逢合"]
+   },
+   "level": "CAUTION",
+   "text": "忌神化进，阻力有渐增之势。",
+   "plainText": "不利因素可能逐步增加，建议提前准备应对办法。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "忌神（或仇神），进神待逢值或者逢合之时"
+  },
+  {
+   "id": "LY_CORE_JT_010",
+   "category": "jintuishen",
+   "title": "进神应期逢值逢合",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"relations","op":"contains","value":"化进神"}],
+    "summary": "进神应期逢值逢合（适用：该爻相对所问之事的角色＝用神/原神；本位动变标签集合＝化进神）",
+    "timing": ["逢值","逢合"]
+   },
+   "level": "GOOD",
+   "text": "用神化进神，以逢值、逢合之时为应期；一说值取变爻、合取动爻。",
+   "plainText": "推测进展落实的时间，常参考与相关地支相同或相合的日子。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "化进神逢值逢合，化退神忌值忌冲。"
+  },
+  {
+   "id": "LY_CORE_JT_011",
+   "category": "jintuishen",
+   "title": "退神应期逢值逢冲",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"relations","op":"contains","value":"化退神"}],
+    "summary": "退神应期逢值逢冲（适用：该爻相对所问之事的角色＝用神/原神；本位动变标签集合＝化退神）",
+    "timing": ["逢值","逢冲"]
+   },
+   "level": "FAIR",
+   "text": "退神之应，多取逢值或逢冲之时。",
+   "plainText": "回落的趋势较明显地显现，传统上参考对应地支出现或被冲动的时间。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "原神兄弟爻酉金化退神，逢冲逢值为应期。"
+  },
+  {
+   "id": "LY_CORE_JT_012",
+   "category": "jintuishen",
+   "title": "进退皆示变动",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isJinTui","op":"eq","value":true}],
+    "summary": "进退皆示变动（适用：含化进神或化退神）"
+   },
+   "level": "FAIR",
+   "text": "爻化进或化退，皆有变动之象。",
+   "plainText": "无论进还是退，都提示相关事项处在变化之中。",
+   "sourceFile": "第一批/六爻解卦61要诀..txt",
+   "sourceQuote": "测工作，官爻化退化进，有变动之象。"
+  },
+  {
+   "id": "LY_CORE_SH_001",
+   "category": "sanhe",
+   "title": "三合四局",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasSanhe","op":"eq","value":true}],
+    "summary": "三合四局（适用：检出三合候选）"
+   },
+   "level": "FAIR",
+   "text": "三合者：申子辰合水局，寅午戌合火局，亥卯未合木局，巳酉丑合金局。",
+   "plainText": "三个特定地支聚在一起，会形成一股集中的五行力量。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三合者，申子辰合水局"
+  },
+  {
+   "id": "LY_CORE_SH_002",
+   "category": "sanhe",
+   "title": "全动三合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheStatus","op":"eq","value":"全动三合"}],
+    "summary": "全动三合（适用：三合状态＝全动三合）"
+   },
+   "level": "FAIR",
+   "text": "三合局须三爻皆动，暗动亦可计入。较严的口径以此为成局前提。",
+   "plainText": "三方都在行动，合力才真正形成。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "凡三合者，必须三个爻都动（暗动也可）。"
+  },
+  {
+   "id": "LY_CORE_SH_003",
+   "category": "sanhe",
+   "title": "动变三合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheStatus","op":"eq","value":"动变三合"}],
+    "summary": "动变三合（适用：三合状态＝动变三合）"
+   },
+   "level": "FAIR",
+   "text": "动爻与其化出的变爻相配，三支齐备，可成动变三合。",
+   "plainText": "正在发生的变化和它带来的结果也能合在一起，形成一股合力。",
+   "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+   "sourceQuote": "这个三合局是用午火化出的变爻加上动爻寅木凑合成的。"
+  },
+  {
+   "id": "LY_CORE_SH_004",
+   "category": "sanhe",
+   "title": "日月补齐三合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheStatus","op":"eq","value":"日月补齐三合"}],
+    "summary": "日月补齐三合（适用：三合状态＝日月补齐三合）"
+   },
+   "level": "FAIR",
+   "text": "卦中少一支，而所缺之支见于日月，仍可成局。",
+   "plainText": "卦里缺的那一环如果正好由当月或当天补上，合力也能成立。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "所缺之爻，若在日、月上出现时仍可以合。"
+  },
+  {
+   "id": "LY_CORE_SH_005",
+   "category": "sanhe",
+   "title": "虚一待用",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheStatus","op":"eq","value":"虚一待用"}],
+    "summary": "虚一待用（适用：三合状态＝虚一待用）",
+    "timing": ["补缺"]
+   },
+   "level": "MIXED",
+   "text": "三合只现两支而缺一支，为虚一待用，须待所缺之支补足方成。",
+   "plainText": "万事俱备，只欠一环。等缺少的条件出现，事情才容易成形。",
+   "sourceFile": "六爻五行所属行业/六爻妙断必杀技.txt",
+   "sourceQuote": "三爻局中出现两爻，虚一待用"
+  },
+  {
+   "id": "LY_CORE_SH_006",
+   "category": "sanhe",
+   "title": "一静两动为待合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheStaticOne","op":"eq","value":true}],
+    "summary": "一静两动为待合（适用：两动一静）",
+    "timing": ["逢值"]
+   },
+   "level": "MIXED",
+   "text": "合局中一爻静、两爻动，为待合，静爻值日之时应事。",
+   "plainText": "还有一方没有行动，等这一方动起来，合作才能成形。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "如有一爻静两爻动者，为待合，静爻值日"
+  },
+  {
+   "id": "LY_CORE_SH_007",
+   "category": "sanhe",
+   "title": "合局生世用为利",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true},{"field":"sanheToYong","op":"in","value":["生","比和"]}],
+    "summary": "合局生世用为利（适用：三合成局（虚一待用除外）；合局五行对用神的关系＝生/比和）"
+   },
+   "level": "GOOD",
+   "text": "合局生合世爻、用神，或用神、原神入局成势，为有利。",
+   "plainText": "多方力量朝有利的方向汇聚，适合借助团队和合作。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三合、六合生合世爻、用神为吉"
+  },
+  {
+   "id": "LY_CORE_SH_008",
+   "category": "sanhe",
+   "title": "合局克世用宜慎",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true},{"field":"sanheToYong","op":"eq","value":"克"}],
+    "summary": "合局克世用宜慎（适用：三合成局（虚一待用除外）；合局五行对用神的关系＝克）"
+   },
+   "level": "CAUTION",
+   "text": "合局成势而克世爻、用神，压力较为集中。",
+   "plainText": "多方因素叠加成压力，宜分散风险、稳妥应对。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三合、六合生合世爻、用神为吉，克冲世爻、用神为凶"
+  },
+  {
+   "id": "LY_CORE_SH_009",
+   "category": "sanhe",
+   "title": "合局受制不成",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true},{"field":"sanheSuppressed","op":"eq","value":true}],
+    "summary": "合局受制不成（适用：三合成局（虚一待用除外）；合局处休囚且本气支受日月与卦爻同克）"
+   },
+   "level": "MIXED",
+   "text": "日月与卦爻同克合局本气之支，而合局又处休囚，则合局不成。",
+   "plainText": "看似能聚在一起，但核心条件受到压制，合力难以真正形成。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "若月建或日建与卦中之爻同时克三合局中本气之支时，而三合局又在日或月为休囚时，则合局不成。"
+  },
+  {
+   "id": "LY_CORE_SH_010",
+   "category": "sanhe",
+   "title": "合局一支受冲待合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true},{"field":"sanheClashed","op":"eq","value":true}],
+    "summary": "合局一支受冲待合（适用：三合成局（虚一待用除外）；局中一支受冲）",
+    "timing": ["逢合"]
+   },
+   "level": "MIXED",
+   "text": "三合局中有一支被冲破，待逢合之时。",
+   "plainText": "合作中有一环受到干扰，需要等矛盾缓和。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "三合局有一爻冲破者，必须逢合之期"
+  },
+  {
+   "id": "LY_CORE_SH_011",
+   "category": "sanhe",
+   "title": "合局多字可加力",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true},{"field":"sanheHasDuplicate","op":"eq","value":true}],
+    "summary": "合局多字可加力（适用：三合成局（虚一待用除外）；局中某支重复）"
+   },
+   "level": "FAIR",
+   "text": "一说合局中某支多见，可作为合局加力论。",
+   "plainText": "某个条件重复出现，这位作者认为会让合力更强；旧说则认为多一支便不成局。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "实践证明三合局多一个爻或两个爻均可为合局加力论。"
+  },
+  {
+   "id": "LY_CORE_SH_012",
+   "category": "sanhe",
+   "title": "三合主多方聚合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"sanheFormed","op":"eq","value":true}],
+    "summary": "三合主多方聚合（适用：三合成局（虚一待用除外））"
+   },
+   "level": "FAIR",
+   "text": "三合兼有六合之聚意，又主多人、多事聚合。",
+   "plainText": "三合常用来比喻多人参与、集体行动或几件事交织在一起。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "三合除具备六合信息外，还有多人、多事物聚合之象"
+  },
+  {
+   "id": "LY_CORE_HC_001",
+   "category": "liuhe_liuchong",
+   "title": "六合六组",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"hasLiuhe","op":"eq","value":true}],
+    "summary": "六合六组（适用：涉及六合）"
+   },
+   "level": "FAIR",
+   "text": "六合为子丑、寅亥、卯戌、辰酉、巳申、午未六组相合。",
+   "plainText": "十二地支两两相配，形成六组彼此吸引、牵连的关系。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "六合者，子与丑合，寅与亥合"
+  },
+  {
+   "id": "LY_CORE_HC_002",
+   "category": "liuhe_liuchong",
+   "title": "合主聚、冲主散",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"冲合"}],
+    "summary": "合主聚、冲主散（适用：当前分析阶段＝冲合）"
+   },
+   "level": "FAIR",
+   "text": "合主聚合，冲主离散。",
+   "plainText": "简单说，合偏向聚拢和停留，冲偏向分开和变动。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "合主聚，冲主散。"
+  },
+  {
+   "id": "LY_CORE_HC_003",
+   "category": "liuhe_liuchong",
+   "title": "六合卦主迟缓勾连",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"isLiuHe","op":"eq","value":true}],
+    "summary": "六合卦主迟缓勾连（适用：本卦为六合卦）"
+   },
+   "level": "MIXED",
+   "text": "本卦为六合卦，一般主事情较为迟缓，牵连较多。",
+   "plainText": "各方面牵连在一起，关系较稳定，但推进速度往往不快。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "六合主事情迟滞勾连！"
+  },
+  {
+   "id": "LY_CORE_HC_004",
+   "category": "liuhe_liuchong",
+   "title": "六冲卦事发较速",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"isLiuChong","op":"eq","value":true}],
+    "summary": "六冲卦事发较速（适用：本卦为六冲卦）",
+    "timing": ["近期"]
+   },
+   "level": "MIXED",
+   "text": "六冲卦多主事情发展较快。",
+   "plainText": "变化来得比较快，适合快节奏的事项，长期合作则要多加维护。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "此卦六冲卦，事发必速"
+  },
+  {
+   "id": "LY_CORE_HC_005",
+   "category": "liuhe_liuchong",
+   "title": "求合之事逢六冲",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"isLiuChong","op":"eq","value":true},{"field":"topic","op":"eq","value":"合作"}],
+    "summary": "求合之事逢六冲（适用：本卦为六冲卦；问题类型＝合作）"
+   },
+   "level": "CAUTION",
+   "text": "问合作、聚合之事而逢六冲，有离散之象。",
+   "plainText": "谈合作时遇到冲象，双方意见可能不易统一，宜把条款谈清楚。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "测合伙、合作、合好等合和之事：逢六冲都是一种离散之象。"
+  },
+  {
+   "id": "LY_CORE_HC_006",
+   "category": "liuhe_liuchong",
+   "title": "忧患之事喜冲",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"isLiuChong","op":"eq","value":true},{"field":"topic","op":"eq","value":"解忧"}],
+    "summary": "忧患之事喜冲（适用：本卦为六冲卦；问题类型＝解忧）"
+   },
+   "level": "GOOD",
+   "text": "冲主解开，所问为忧虑、纠纷之类而欲其散者，喜逢冲。",
+   "plainText": "如果问的是烦恼能否过去，冲反而有解开、放下的意思。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "冲有冲散、冲脱之意，好事喜事忌冲；忧愁、恐惧之事喜冲。"
+  },
+  {
+   "id": "LY_CORE_HC_007",
+   "category": "liuhe_liuchong",
+   "title": "六冲卦不可一概论",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"isLiuChong","op":"eq","value":true}],
+    "summary": "六冲卦不可一概论（适用：本卦为六冲卦）"
+   },
+   "level": "FAIR",
+   "text": "六冲卦只作参考，仍应以卦爻动静生克为主。",
+   "plainText": "不要只凭六冲这个标签下结论，关键仍是各爻之间的实际关系。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "六冲卦不可一概论凶，应以卦中之爻动静生克为主论之。"
+  },
+  {
+   "id": "LY_CORE_HC_008",
+   "category": "liuhe_liuchong",
+   "title": "六合变六冲（合处逢冲之卦变）",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"chongheTransition","op":"eq","value":"六合变六冲"}],
+    "summary": "六合变六冲（合处逢冲之卦变）（适用：本变卦冲合转换＝六合变六冲）"
+   },
+   "level": "CAUTION",
+   "text": "六合变六冲，示先合后散，难以持久。",
+   "plainText": "开始谈得顺利，后来可能出现分歧，重在做好后续维护。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "只是卦中六合变六冲，是不能长久的兆头。"
+  },
+  {
+   "id": "LY_CORE_HC_009",
+   "category": "liuhe_liuchong",
+   "title": "六冲变六合（冲中逢合之卦变）",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"chongheTransition","op":"eq","value":"六冲变六合"}],
+    "summary": "六冲变六合（冲中逢合之卦变）（适用：本变卦冲合转换＝六冲变六合）"
+   },
+   "level": "GOOD",
+   "text": "卦体六冲变六合，主先难后易、先散后聚。",
+   "plainText": "开头有些波折，后面有望慢慢理顺。",
+   "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+   "sourceQuote": "卦体六冲变六合（注：先难后易，先败后成）"
+  },
+  {
+   "id": "LY_CORE_HC_010",
+   "category": "liuhe_liuchong",
+   "title": "合处逢冲",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isBound","op":"eq","value":true},{"field":"bondClashed","op":"eq","value":true}],
+    "summary": "合处逢冲（适用：被动爻、本位变爻或日月合住；已合之爻又受冲）"
+   },
+   "level": "MIXED",
+   "text": "爻已成合而又逢冲，为合处逢冲，合局由此解开。",
+   "plainText": "原本被牵住或已经约定的状态受到触动，好坏要看你想留住还是想解开。",
+   "sourceFile": "第一批/六爻的技法与运用——王虎应.txt",
+   "sourceQuote": "巳火虽与日辰作合，然卦中亥水动而冲之，为合处逢冲，无妨。"
+  },
+  {
+   "id": "LY_CORE_HC_011",
+   "category": "liuhe_liuchong",
+   "title": "冲中逢合",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"chongZhongFengHe","op":"eq","value":true}],
+    "summary": "冲中逢合（适用：六冲卦或世应相冲，而用神或世爻得合）"
+   },
+   "level": "GOOD",
+   "text": "卦体或世应相冲，而用神或世应得合，为冲中逢合，有先难后成之象。",
+   "plainText": "起初有分歧，后来出现了缓和与合作的机会。",
+   "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+   "sourceQuote": "卦得六冲，本为不吉，但是财爻用神逢变爻生合，此为冲中逢合之象"
+  },
+  {
+   "id": "LY_CORE_HC_012",
+   "category": "liuhe_liuchong",
+   "title": "合中带生",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"bondType","op":"eq","value":"生合"}],
+    "summary": "合中带生（适用：该爻相对所问之事的角色＝用神；合中带生为生合＝生合）"
+   },
+   "level": "GOOD",
+   "text": "日月合爻而又相生，其力更盛，如午月未爻。",
+   "plainText": "既有吸引又有帮助，这种合通常是加分的。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "月日合爻爻得生则更盛如午月未爻。"
+  },
+  {
+   "id": "LY_CORE_HC_013",
+   "category": "liuhe_liuchong",
+   "title": "动爻合绊",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"isMoving","op":"eq","value":true},
+     {"field":"isBound","op":"eq","value":true}
+    ],
+    "summary": "动爻合绊（适用：该爻相对所问之事的角色＝用神；明动；被动爻、本位变爻或日月合住）",
+    "timing": ["逢冲"]
+   },
+   "level": "MIXED",
+   "text": "动爻逢合为绊住，一时难以行动。",
+   "plainText": "想推进却被别的事情牵住，进展会慢一些。常见的解法是等待牵绊解除。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "合则绊住，测行人则不动。"
+  },
+  {
+   "id": "LY_CORE_HC_014",
+   "category": "liuhe_liuchong",
+   "title": "贪合忘生",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"原神"},
+     {"field":"isMoving","op":"eq","value":true},
+     {"field":"isBound","op":"eq","value":true}
+    ],
+    "summary": "贪合忘生（适用：该爻相对所问之事的角色＝原神；明动；被动爻、本位变爻或日月合住）",
+    "timing": ["逢冲"]
+   },
+   "level": "CAUTION",
+   "text": "原神动而逢合，贪合忘生，暂不生用神。",
+   "plainText": "本可以帮忙的一方被别的事占住，助力暂时到不了。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "但惜午火自化未土作合，为贪合忘生"
+  },
+  {
+   "id": "LY_CORE_HC_015",
+   "category": "liuhe_liuchong",
+   "title": "贪合忘克",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"忌神"},
+     {"field":"isMoving","op":"eq","value":true},
+     {"field":"isBound","op":"eq","value":true}
+    ],
+    "summary": "贪合忘克（适用：该爻相对所问之事的角色＝忌神；明动；被动爻、本位变爻或日月合住）",
+    "timing": ["逢冲"]
+   },
+   "level": "GOOD",
+   "text": "忌神动而逢合，贪合忘克，压力暂缓。",
+   "plainText": "带来压力的一方被别的事情牵住，眼下的阻力会减轻。",
+   "sourceFile": "第一批/六爻择吉法..txt",
+   "sourceQuote": "因丙寅日与官鬼的变爻相合，使亥水贪合忘克"
+  },
+  {
+   "id": "LY_CORE_HC_016",
+   "category": "liuhe_liuchong",
+   "title": "世应相合利合作",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"shiyingRelation","op":"eq","value":"合"},{"field":"topic","op":"eq","value":"合作"}],
+    "summary": "世应相合利合作（适用：世应关系＝合；问题类型＝合作）"
+   },
+   "level": "GOOD",
+   "text": "问合作而世应相合，双方较易同心协力。",
+   "plainText": "彼此比较投缘，合作的沟通基础不错。",
+   "sourceFile": "六爻五行所属行业/生克冲合信息.txt",
+   "sourceQuote": "世应相合则双方凝聚力强，同心协力。"
+  },
+  {
+   "id": "LY_CORE_HC_017",
+   "category": "liuhe_liuchong",
+   "title": "冲之散否看力量",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isClashed","op":"eq","value":true}],
+    "summary": "冲之散否看力量（适用：受日月或动爻之冲）"
+   },
+   "level": "MIXED",
+   "text": "相冲能否冲散，取决于双方力量对比。",
+   "plainText": "同样是冲，有实力的一方扛得住，较弱的一方更容易被动摇。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "散不散要看双方力量。"
+  },
+  {
+   "id": "LY_CORE_HC_018",
+   "category": "liuhe_liuchong",
+   "title": "合住待冲开",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"isBound","op":"eq","value":true}],
+    "summary": "合住待冲开（适用：该爻相对所问之事的角色＝用神/原神；被动爻、本位变爻或日月合住）",
+    "timing": ["逢冲"]
+   },
+   "level": "FAIR",
+   "text": "用神被合住，以冲开之时为应期。",
+   "plainText": "受牵绊的事，传统上等牵绊被打开的时机。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "用神合住以冲开之期断之；"
+  },
+  {
+   "id": "LY_CORE_HC_019",
+   "category": "liuhe_liuchong",
+   "title": "逢冲待合",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"isClashed","op":"eq","value":true}],
+    "summary": "逢冲待合（适用：该爻相对所问之事的角色＝用神/原神；受日月或动爻之冲）",
+    "timing": ["逢合","逢值"]
+   },
+   "level": "FAIR",
+   "text": "用神逢冲，以逢合或逢值之时为应期。",
+   "plainText": "被冲散的事，传统上等它重新聚拢的时机。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），逢冲待逢合逢值之时，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_FY_001",
+   "category": "fanyin_fuyin",
+   "title": "反吟主反复、伏吟主忧虑",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasYin","op":"eq","value":true}],
+    "summary": "反吟主反复、伏吟主忧虑（适用：有反吟或伏吟）"
+   },
+   "level": "MIXED",
+   "text": "伏吟多主思虑郁结，反吟多主事情反复。",
+   "plainText": "反吟像来回折腾，伏吟像原地打转、心里放不下。这只是倾向，仍要结合旺衰。",
+   "sourceFile": "六爻五行所属行业/六爻断事提纲.txt",
+   "sourceQuote": "伏吟主忧虑，反吟主反复。"
+  },
+  {
+   "id": "LY_CORE_FY_002",
+   "category": "fanyin_fuyin",
+   "title": "反伏吟终以用爻为重",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasGuaFanyin","op":"eq","value":true}],
+    "summary": "反伏吟终以用爻为重（适用：有卦反吟）"
+   },
+   "level": "FAIR",
+   "text": "卦之反吟主要提供来回往复的信息，成败仍看用爻旺衰。",
+   "plainText": "反吟更多描述过程会有往返，结果仍要综合各爻来看。",
+   "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+   "sourceQuote": "外卦的反吟只是提供了一个去而又返的信息。"
+  },
+  {
+   "id": "LY_CORE_FY_003",
+   "category": "fanyin_fuyin",
+   "title": "卦反吟去而复返",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasGuaFanyin","op":"eq","value":true}],
+    "summary": "卦反吟去而复返（适用：有卦反吟）"
+   },
+   "level": "MIXED",
+   "text": "内卦或外卦变化后逐位相冲，为卦反吟，象主去而复返。",
+   "plainText": "计划可能改了又回到原处，比如换了方向后又折返，宜预留调整空间。",
+   "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+   "sourceQuote": "外卦反吟，去而复返也。"
+  },
+  {
+   "id": "LY_CORE_FY_004",
+   "category": "fanyin_fuyin",
+   "title": "爻反吟",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"爻反吟"}],
+    "summary": "爻反吟（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝爻反吟）"
+   },
+   "level": "CAUTION",
+   "text": "动爻与本位变爻地支相冲，为爻反吟，多示该项反复。其中带克者阻力更明显。",
+   "plainText": "这件事容易来回变动，做决定前最好多确认一遍。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "此为爻变反吟。"
+  },
+  {
+   "id": "LY_CORE_FY_005",
+   "category": "fanyin_fuyin",
+   "title": "反吟应期逢合逢值",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"relations","op":"contains","value":"爻反吟"}],
+    "summary": "反吟应期逢合逢值（适用：该爻相对所问之事的角色＝用神/原神；本位动变标签集合＝爻反吟）",
+    "timing": ["逢合","逢值"]
+   },
+   "level": "FAIR",
+   "text": "用神反吟，待逢合、逢值之时为应期。",
+   "plainText": "反复不定的事，传统上等它能安定下来的时机。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），反吟待逢合逢值之时，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_FY_006",
+   "category": "fanyin_fuyin",
+   "title": "卦伏吟",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasGuaFuyin","op":"eq","value":true}],
+    "summary": "卦伏吟（适用：有卦伏吟）"
+   },
+   "level": "MIXED",
+   "text": "卦虽变化而地支不变，为伏吟，多主心态起伏、进展停滞。",
+   "plainText": "表面在动，实际变化不大，心情也容易起伏。可以先理清自己的真实诉求。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "主卦内外卦的伏吟，也说明了，求测人的参与的心态起伏不定之象。"
+  },
+  {
+   "id": "LY_CORE_FY_007",
+   "category": "fanyin_fuyin",
+   "title": "爻伏吟",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"用神"},{"field":"relations","op":"contains","value":"爻伏吟"}],
+    "summary": "爻伏吟（适用：该爻相对所问之事的角色＝用神；本位动变标签集合＝爻伏吟）"
+   },
+   "level": "CAUTION",
+   "text": "爻伏吟在取象上多示原地往复。本规范以动变前后地支相同为判定标准；所引卦例则以官鬼变官鬼称爻变伏吟，属较宽的说法。",
+   "plainText": "看起来有动作，结果却和原来差不多，不妨换个思路试试。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "官鬼变官鬼（此为爻变伏吟）"
+  },
+  {
+   "id": "LY_CORE_FY_008",
+   "category": "fanyin_fuyin",
+   "title": "伏吟待冲",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"hasGuaFuyin","op":"eq","value":true},{"field":"yongInFuyin","op":"eq","value":true}],
+    "summary": "伏吟待冲（适用：有卦伏吟；世爻或用神位于伏吟部分）",
+    "timing": ["逢冲"]
+   },
+   "level": "MIXED",
+   "text": "卦遇伏吟而世用在其中，待冲开之时始有新变。",
+   "plainText": "停滞的局面需要一个外部推力，才会出现新的变化。",
+   "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+   "sourceQuote": "吟待冲：指的是卦遇伏吟，并且世爻或用神也在伏吟之内，待冲之时为应期。"
+  },
+  {
+   "id": "LY_CORE_FY_009",
+   "category": "fanyin_fuyin",
+   "title": "爻伏吟应期逢冲逢值",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"in","value":["用神","原神"]},{"field":"relations","op":"contains","value":"爻伏吟"}],
+    "summary": "爻伏吟应期逢冲逢值（适用：该爻相对所问之事的角色＝用神/原神；本位动变标签集合＝爻伏吟）",
+    "timing": ["逢冲","逢值"]
+   },
+   "level": "FAIR",
+   "text": "用神伏吟，待逢冲、逢值之时为应期。",
+   "plainText": "原地打转的事，传统上参考被推动或对应地支出现的时间。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），伏吟待逢冲逢值之时，为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_RM_001",
+   "category": "rumu_chumu",
+   "title": "四墓库归属",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"墓库"}],
+    "summary": "四墓库归属（适用：当前分析阶段＝墓库）"
+   },
+   "level": "FAIR",
+   "text": "辰戌丑未为四墓库：辰为水土之墓，戌为火墓，丑为金墓，未为木墓。",
+   "plainText": "四个土支被看作收纳之所，分别收藏不同五行的力量。这里的“墓”是术数对收藏状态的称呼。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "辰戌丑未为墓爻，辰为水土之墓，戌为火墓，丑为金墓，未为木墓。"
+  },
+  {
+   "id": "LY_CORE_RM_002",
+   "category": "rumu_chumu",
+   "title": "墓库取象收藏",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isTombBranch","op":"eq","value":true}],
+    "summary": "墓库取象收藏（适用：爻支为辰戌丑未）"
+   },
+   "level": "FAIR",
+   "text": "墓库本意在收藏、收敛、收容与装载。",
+   "plainText": "墓库可以理解为仓库、盒子一类能容纳东西的地方。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "墓库的本意具有收藏、收敛、收容、装载、躲避的意思。"
+  },
+  {
+   "id": "LY_CORE_RM_003",
+   "category": "rumu_chumu",
+   "title": "入日墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"tombTypes","op":"contains","value":"日墓"}],
+    "summary": "入日墓（适用：日墓、动墓、化墓集合＝日墓）"
+   },
+   "level": "FAIR",
+   "text": "日辰地支为爻之墓库，称为入日墓。所引之说兼及月墓。",
+   "plainText": "当天的地支正是这一爻的库位，它的力量像被暂时收了起来。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "无论动变静爻，逢日、月为墓，都入日、月墓。"
+  },
+  {
+   "id": "LY_CORE_RM_004",
+   "category": "rumu_chumu",
+   "title": "入动墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"tombTypes","op":"contains","value":"动墓"}],
+    "summary": "入动墓（适用：日墓、动墓、化墓集合＝动墓）"
+   },
+   "level": "FAIR",
+   "text": "静爻可入卦中动爻之墓，不入静爻之墓。",
+   "plainText": "卦里有一个作为库位的动爻，可以把相应的静爻收进去。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "静爻可入卦中动爻之墓，而不入静爻之墓"
+  },
+  {
+   "id": "LY_CORE_RM_005",
+   "category": "rumu_chumu",
+   "title": "化墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"tombTypes","op":"contains","value":"化墓"}],
+    "summary": "化墓（适用：日墓、动墓、化墓集合＝化墓）"
+   },
+   "level": "FAIR",
+   "text": "动爻化出本位自身的墓库，称为化墓。",
+   "plainText": "这件事发展到后来，进入了收敛、搁置的状态。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "动爻可入本位变爻之墓。"
+  },
+  {
+   "id": "LY_CORE_RM_006",
+   "category": "rumu_chumu",
+   "title": "月墓仅作取象",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isMonthTomb","op":"eq","value":true}],
+    "summary": "月墓仅作取象（适用：月支为该爻墓库）"
+   },
+   "level": "FAIR",
+   "text": "月墓在成败判断上多不论，取象时可参考。",
+   "plainText": "关于月份算不算墓库，各家意见不同。这里采用只作参考的说法。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "月墓在吉凶成败层面上是没有的，但在观卦取象上是可以用到的。"
+  },
+  {
+   "id": "LY_CORE_RM_007",
+   "category": "rumu_chumu",
+   "title": "旺而入库",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"inTomb","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "旺而入库（适用：该爻相对所问之事的角色＝用神；存在入墓标记；综合旺衰＝旺）",
+    "timing": ["出墓"]
+   },
+   "level": "MIXED",
+   "text": "旺相之爻逢墓称为入库，储而待用，出库仍有用。",
+   "plainText": "有实力的事物被暂时收存，像存进仓库的货物，时机到了还能取出来用。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "卦爻旺相储而待用为“入库”。"
+  },
+  {
+   "id": "LY_CORE_RM_008",
+   "category": "rumu_chumu",
+   "title": "衰而入墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"inTomb","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"衰"}
+    ],
+    "summary": "衰而入墓（适用：该爻相对所问之事的角色＝用神；存在入墓标记；综合旺衰＝衰）"
+   },
+   "level": "CAUTION",
+   "text": "休囚之爻入墓，出墓之后力量仍弱，关键在自身旺衰。",
+   "plainText": "本身力量不足又被搁置，即使有机会重新启动，也要先补足条件。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "当解了这些墓、合、空等是否有生克权，关键还是看它自身的旺衰。"
+  },
+  {
+   "id": "LY_CORE_RM_009",
+   "category": "rumu_chumu",
+   "title": "入库期间生克暂停",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"inTomb","op":"eq","value":true},{"field":"strength","op":"eq","value":"旺"}],
+    "summary": "入库期间生克暂停（适用：存在入墓标记；综合旺衰＝旺）"
+   },
+   "level": "MIXED",
+   "text": "爻在入库期间暂不受他爻之克，亦不能作用他爻。",
+   "plainText": "收存期间相对安全，但也难以对外发挥作用。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "爻在入库期间不受其它爻克，自己也不能克其它爻。"
+  },
+  {
+   "id": "LY_CORE_RM_010",
+   "category": "rumu_chumu",
+   "title": "用神过旺喜库藏",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"inTomb","op":"eq","value":true},
+     {"field":"isOverStrong","op":"eq","value":true}
+    ],
+    "summary": "用神过旺喜库藏（适用：该爻相对所问之事的角色＝用神；存在入墓标记；用神多现或过旺）",
+    "timing": ["入墓"]
+   },
+   "level": "GOOD",
+   "text": "用神多见或过旺，喜得墓库收藏。",
+   "plainText": "资源太多太散时，适当收拢反而更好。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "但用神叠叠，用神太过，喜墓库收藏。"
+  },
+  {
+   "id": "LY_CORE_RM_011",
+   "category": "rumu_chumu",
+   "title": "忌神入墓为利",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"role","op":"eq","value":"忌神"},{"field":"inTomb","op":"eq","value":true}],
+    "summary": "忌神入墓为利（适用：该爻相对所问之事的角色＝忌神；存在入墓标记）"
+   },
+   "level": "GOOD",
+   "text": "忌神入墓，其作用暂受限制，有利于所问。",
+   "plainText": "阻碍暂时被收住，眼下压力较小。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "忌神入墓为好"
+  },
+  {
+   "id": "LY_CORE_RM_012",
+   "category": "rumu_chumu",
+   "title": "金遇丑多论生",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"element","op":"eq","value":"金"},{"field":"inTomb","op":"eq","value":true}],
+    "summary": "金遇丑多论生（适用：爻五行＝金；存在入墓标记）"
+   },
+   "level": "FAIR",
+   "text": "金爻遇丑，一般以土生金论，不径作入墓；休囚时方有入墓之说。",
+   "plainText": "丑土同时也能生金，所以金爻遇到丑，多数情况下先看作得到帮助。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "一般金爻遇丑土不以墓论，而是论生。"
+  },
+  {
+   "id": "LY_CORE_RM_013",
+   "category": "rumu_chumu",
+   "title": "墓逢冲开、逢合闭",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isTombBranch","op":"eq","value":true}],
+    "summary": "墓逢冲开、逢合闭（适用：爻支为辰戌丑未）"
+   },
+   "level": "FAIR",
+   "text": "墓爻逢冲则开，逢合则闭。",
+   "plainText": "库门被冲就打开，被合就关上。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "墓爻逢冲则开，逢合则闭。"
+  },
+  {
+   "id": "LY_CORE_RM_014",
+   "category": "rumu_chumu",
+   "title": "解墓三法",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"inTomb","op":"eq","value":true}],
+    "summary": "解墓三法（适用：存在入墓标记）",
+    "timing": ["冲墓","合墓","逢冲"]
+   },
+   "level": "FAIR",
+   "text": "解墓之法有三：冲墓、合墓、冲入墓之爻。",
+   "plainText": "走出搁置状态，或是打开库门，或是库位被牵走，或是自身被唤醒。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "解墓方式一是冲墓；二合墓；三冲入墓之爻。"
+  },
+  {
+   "id": "LY_CORE_RM_015",
+   "category": "rumu_chumu",
+   "title": "旺入墓待出墓",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"in","value":["用神","原神"]},
+     {"field":"inTomb","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "旺入墓待出墓（适用：该爻相对所问之事的角色＝用神/原神；存在入墓标记；综合旺衰＝旺）",
+    "timing": ["冲墓","逢冲","合墓"]
+   },
+   "level": "GOOD",
+   "text": "旺相的用神入墓，待出墓之时为应期。",
+   "plainText": "暂时收起的有利因素，等合适的契机就会重新发挥作用。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "用神（或原神），旺入墓待出墓（或入墓爻逢冲或墓爻逢冲或逢合），为吉之应期。"
+  },
+  {
+   "id": "LY_CORE_RM_016",
+   "category": "rumu_chumu",
+   "title": "旺相逢墓只称临墓之异说",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"isMoving","op":"eq","value":true},
+     {"field":"inTomb","op":"eq","value":true},
+     {"field":"strength","op":"eq","value":"旺"}
+    ],
+    "summary": "旺相逢墓只称临墓之异说（适用：明动；存在入墓标记；综合旺衰＝旺）"
+   },
+   "level": "FAIR",
+   "text": "一说旺相之爻遇墓只称临墓，受克者方算入墓。",
+   "plainText": "也有作者认为，状态好的爻只是靠近库位，并不真的被困住。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "旺相之爻遇墓只能称为临墓。"
+  },
+  {
+   "id": "LY_CORE_RM_017",
+   "category": "rumu_chumu",
+   "title": "墓库有减力之效",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"inTomb","op":"eq","value":true}],
+    "summary": "墓库有减力之效（适用：存在入墓标记）"
+   },
+   "level": "FAIR",
+   "text": "入墓对爻力有收敛减弱的作用。",
+   "plainText": "处在库中的爻，对当下的影响力会打些折扣。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "墓有减力之作用"
+  },
+  {
+   "id": "LY_CORE_FF_001",
+   "category": "core_methodology",
+   "title": "断卦五步",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"总纲"}],
+    "summary": "断卦五步（适用：当前分析阶段＝总纲）"
+   },
+   "level": "FAIR",
+   "text": "传统步骤为：先定一卦中心，次细辨生克，再研判成败，继而取象，末推应期。",
+   "plainText": "读卦按顺序来：找重点、理关系、看走向、补细节、推时间。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "一是先定一卦中心；二是细辨生克关系；三是研判吉凶成败；四是宏微观象；五是推衍应期。"
+  },
+  {
+   "id": "LY_CORE_FF_002",
+   "category": "core_methodology",
+   "title": "一事一问",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"起卦"}],
+    "summary": "一事一问（适用：当前分析阶段＝起卦）"
+   },
+   "level": "FAIR",
+   "text": "起卦宜一事一问，所问明确。",
+   "plainText": "一次只围绕一个具体问题，后面的分析才有焦点。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "问卦人必须一事一问"
+  },
+  {
+   "id": "LY_CORE_FF_003",
+   "category": "core_methodology",
+   "title": "成败为主、取象为辅",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"总纲"}],
+    "summary": "成败为主、取象为辅（适用：当前分析阶段＝总纲）"
+   },
+   "level": "FAIR",
+   "text": "研判分两层，成败旺衰为主层，观卦取象为辅层。",
+   "plainText": "先把握大方向，再谈细节联想，不要本末倒置。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "二是观卦取象的层面，这是辅助层面。"
+  },
+  {
+   "id": "LY_CORE_FF_004",
+   "category": "core_methodology",
+   "title": "取用以六亲为主",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"取用"}],
+    "summary": "取用以六亲为主（适用：当前分析阶段＝取用）"
+   },
+   "level": "FAIR",
+   "text": "取用神以六亲为主，六亲无法对应时再参考其他因素。",
+   "plainText": "先按六亲分类找到代表所问之事的爻。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "取用神要以六亲为主，只有在六亲无法分析出来时，才去参考其它的因素，来取用。"
+  },
+  {
+   "id": "LY_CORE_FF_005",
+   "category": "core_methodology",
+   "title": "依问意活取用神",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"取用"}],
+    "summary": "依问意活取用神（适用：当前分析阶段＝取用）"
+   },
+   "level": "FAIR",
+   "text": "同一事物，问意不同则取用不同，不可机械套用。",
+   "plainText": "比如买车，问车况看父母爻，问能否借此获利看妻财爻。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "六爻中的用神，须要根据所问的卦，按易理取用神，不可机械套论。"
+  },
+  {
+   "id": "LY_CORE_FF_006",
+   "category": "core_methodology",
+   "title": "理清五神与飞伏",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"取用"}],
+    "summary": "理清五神与飞伏（适用：当前分析阶段＝取用）"
+   },
+   "level": "FAIR",
+   "text": "须理清用神、原神、忌神、仇神及飞伏之间的动静关系。",
+   "plainText": "把目标、助力、阻力和隐藏因素分清楚，分析才有条理。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "须搞清用神、原神、忌神、仇神、飞神、伏神间的静动变化关系。"
+  },
+  {
+   "id": "LY_CORE_FF_007",
+   "category": "core_methodology",
+   "title": "两现相近取近世者",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"role","op":"eq","value":"用神"},
+     {"field":"duplicateCount","op":"eq","value":2},
+     {"field":"duplicatesSimilar","op":"eq","value":true}
+    ],
+    "summary": "两现相近取近世者（适用：该爻相对所问之事的角色＝用神；同类六亲现数＝2；两现条件相近）"
+   },
+   "level": "FAIR",
+   "text": "用神两现而条件相近，可取靠近世爻者。",
+   "plainText": "同一个目标出现两次且条件差不多时，一种取法是选离自己更近的那个。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "两现，两爻基本相同，所以以近世爻者为用神"
+  },
+  {
+   "id": "LY_CORE_FF_008",
+   "category": "core_methodology",
+   "title": "神兆基于动",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"取用"}],
+    "summary": "神兆基于动（适用：当前分析阶段＝取用）"
+   },
+   "level": "FAIR",
+   "text": "定一卦中心时，尤重发动之爻。",
+   "plainText": "发生变化的地方，往往就是事情的关键所在。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "尤其是‘神兆基于动’的动爻"
+  },
+  {
+   "id": "LY_CORE_FF_009",
+   "category": "core_methodology",
+   "title": "辨析生克的顺序",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"生克"}],
+    "summary": "辨析生克的顺序（适用：当前分析阶段＝生克）"
+   },
+   "level": "FAIR",
+   "text": "依次察日月对中心爻、日月对动变爻、动变之间、动爻对中心爻及中心爻之间的关系。",
+   "plainText": "按固定顺序逐项检查，不容易遗漏。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "1.将日建与月建对一卦中心之内爻的生克等关系分辨出来。"
+  },
+  {
+   "id": "LY_CORE_FF_010",
+   "category": "core_methodology",
+   "title": "重在日月与动变静爻",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"生克"}],
+    "summary": "重在日月与动变静爻（适用：当前分析阶段＝生克）"
+   },
+   "level": "FAIR",
+   "text": "须明辨日辰、月令与动爻、变爻、静爻各自的关系。",
+   "plainText": "日期对每一类爻的影响都要分别检查。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "须搞清日辰、月令与动爻的关系。"
+  },
+  {
+   "id": "LY_CORE_FF_011",
+   "category": "core_methodology",
+   "title": "旺衰为解卦基础",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "旺衰为解卦基础（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "旺衰是解卦的基础，以用神旺衰为入手处。",
+   "plainText": "先弄清关键因素强不强，这是整个分析的地基。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "旺衰是解卦的基础"
+  },
+  {
+   "id": "LY_CORE_FF_012",
+   "category": "core_methodology",
+   "title": "以用神筛选有效信息",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"总纲"}],
+    "summary": "以用神筛选有效信息（适用：当前分析阶段＝总纲）"
+   },
+   "level": "FAIR",
+   "text": "卦中信息是否有用，以用神为基点衡量。",
+   "plainText": "和所问之事无关的信息可以先放一边。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "一个卦中的信息有用与无用，首先，都是以用神为基点来分析的"
+  },
+  {
+   "id": "LY_CORE_FF_013",
+   "category": "core_methodology",
+   "title": "辅助信息慎用",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"取象"}],
+    "summary": "辅助信息慎用（适用：当前分析阶段＝取象）"
+   },
+   "level": "FAIR",
+   "text": "六冲六合卦、游魂归魂卦与六神皆属辅助信息，把握不足时可不参。",
+   "plainText": "这些标签只作补充，不能代替对旺衰和生克的分析。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "如六冲卦、六合卦、归魂卦、游魂卦、六神信息，这些如果用不好的时候可以不参考"
+  },
+  {
+   "id": "LY_CORE_FF_014",
+   "category": "core_methodology",
+   "title": "以爻断事",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"总纲"}],
+    "summary": "以爻断事（适用：当前分析阶段＝总纲）"
+   },
+   "level": "FAIR",
+   "text": "摇卦之法以世、应、用、变与日月之间的五行生克为纲。",
+   "plainText": "六爻的核心是各爻之间的五行关系，不单凭卦名卦辞判断。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "它是看世爻、用爻、应爻、变爻、日、月之间的五行生克关系。"
+  },
+  {
+   "id": "LY_CORE_FF_015",
+   "category": "core_methodology",
+   "title": "不混用他法",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"总纲"}],
+    "summary": "不混用他法（适用：当前分析阶段＝总纲）"
+   },
+   "level": "FAIR",
+   "text": "摇卦法与梅花易数体系不同，不宜混用。",
+   "plainText": "不同的起卦方法各有规则，混在一起容易得出矛盾的结论。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "两种不同的起卦方法必须用两种不同的断卦方法。"
+  },
+  {
+   "id": "LY_CORE_FF_016",
+   "category": "core_methodology",
+   "title": "卦中之土一律生金",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"生克"}],
+    "summary": "卦中之土一律生金（适用：当前分析阶段＝生克）"
+   },
+   "level": "FAIR",
+   "text": "六爻中四土不分燥湿，一律以生金论。",
+   "plainText": "这里不套用八字里燥土、湿土的区分。",
+   "sourceFile": "六爻五行所属行业/六爻预测法的断卦核心.txt",
+   "sourceQuote": "卦中土不分燥湿，一律以生金论。"
+  },
+  {
+   "id": "LY_CORE_FF_017",
+   "category": "core_methodology",
+   "title": "十二长生择要而用",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"旺衰"}],
+    "summary": "十二长生择要而用（适用：当前分析阶段＝旺衰）"
+   },
+   "level": "FAIR",
+   "text": "十二长生一般只取长生、帝旺、墓、绝数态，其余多可由生克冲合代替。",
+   "plainText": "不必十二种状态都逐一深究，抓住几个关键状态即可。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "在实际运用长生说中，一般只分析长生，帝旺，墓，绝几个阶段。"
+  },
+  {
+   "id": "LY_CORE_FF_018",
+   "category": "core_methodology",
+   "title": "土遇巳多论生不论绝",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"element","op":"eq","value":"土"},{"field":"facesJue","op":"eq","value":true}],
+    "summary": "土遇巳多论生不论绝（适用：爻五行＝土；逢绝地）"
+   },
+   "level": "FAIR",
+   "text": "土遇巳通常论火生土而不论绝，唯休囚受克时兼参。",
+   "plainText": "状态名称和生克冲突时，一般先生克后状态。",
+   "sourceFile": "第一批/六爻八卦墓库的用法_附带十二长生表.txt",
+   "sourceQuote": "土遇巳通常情况下不论绝只论生"
+  },
+  {
+   "id": "LY_CORE_FF_019",
+   "category": "core_methodology",
+   "title": "飞生伏较易引出",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isFushen","op":"eq","value":true},{"field":"feifuRelation","op":"eq","value":"飞生伏"}],
+    "summary": "飞生伏较易引出（适用：该爻为伏神；飞伏关系＝飞生伏）"
+   },
+   "level": "GOOD",
+   "text": "伏神旺相或得飞神相生，较易为用。",
+   "plainText": "隐藏的因素得到上方爻的支持，更容易显现出来。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "伏神一般旺伏或得飞生多吉。"
+  },
+  {
+   "id": "LY_CORE_FF_020",
+   "category": "core_methodology",
+   "title": "飞克伏较难引出",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [
+     {"field":"isFushen","op":"eq","value":true},
+     {"field":"feifuRelation","op":"eq","value":"飞克伏"},
+     {"field":"strength","op":"eq","value":"衰"}
+    ],
+    "summary": "飞克伏较难引出（适用：该爻为伏神；飞伏关系＝飞克伏；综合旺衰＝衰）",
+    "timing": ["冲飞神","逢冲"]
+   },
+   "level": "CAUTION",
+   "text": "飞神克伏神而伏神又弱，难以引出，须待冲开飞神。",
+   "plainText": "隐藏的机会被压着，需要先移开阻碍。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "若飞神压住伏神（飞神克伏神），必须构成冲破飞神，同时构成冲动伏神的条件"
+  },
+  {
+   "id": "LY_CORE_FF_021",
+   "category": "core_methodology",
+   "title": "伏神引拔之机",
+   "when": {
+    "scope": "yao",
+    "match": "all",
+    "conditions": [{"field":"isFushen","op":"eq","value":true},{"field":"strength","op":"eq","value":"旺"}],
+    "summary": "伏神引拔之机（适用：该爻为伏神；综合旺衰＝旺）",
+    "timing": ["逢值","逢冲","冲飞神"]
+   },
+   "level": "MIXED",
+   "text": "旺相伏神逢值、逢冲，或飞神空破，易于引拔。",
+   "plainText": "潜在因素露面的契机，通常是自身当值或遮挡它的因素松动。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "一般伏神是或逢值或逢冲或飞神空破，则易于引拔"
+  },
+  {
+   "id": "LY_CORE_FF_022",
+   "category": "core_methodology",
+   "title": "先定成败后推应期",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"应期"}],
+    "summary": "先定成败后推应期（适用：当前分析阶段＝应期）"
+   },
+   "level": "FAIR",
+   "text": "应期须建立在成败判断之后，诸般口诀只是通用参考。",
+   "plainText": "先判断大致走向，再推测时间，不要孤立套用口诀。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "下面这些小规则是泛规则，不能抛开吉凶成败而单独运用的。"
+  },
+  {
+   "id": "LY_CORE_FF_023",
+   "category": "core_methodology",
+   "title": "应期远近因事而定",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"应期"}],
+    "summary": "应期远近因事而定（适用：当前分析阶段＝应期）"
+   },
+   "level": "FAIR",
+   "text": "应期远应年月、近应日时，依事情大小远近而定。",
+   "plainText": "短期的事按日、时来推，长期的事按月、年来推。",
+   "sourceFile": "第一批/《周易预测学》讲义..txt",
+   "sourceQuote": "有远应年月，近应日时。"
+  },
+  {
+   "id": "LY_CORE_FF_024",
+   "category": "core_methodology",
+   "title": "应期取近取同",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"应期"}],
+    "summary": "应期取近取同（适用：当前分析阶段＝应期）"
+   },
+   "level": "FAIR",
+   "text": "多个候选应期并存时，靠前者与重合者优先。",
+   "plainText": "有几个可能的时间点时，优先考虑较近的和多条线索共同指向的。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "就是在可能是应期的时间里，靠前的时间优先，重合的时间优先。"
+  },
+  {
+   "id": "LY_CORE_FF_025",
+   "category": "core_methodology",
+   "title": "去繁就简",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"纠偏"}],
+    "summary": "去繁就简（适用：当前分析阶段＝纠偏）"
+   },
+   "level": "FAIR",
+   "text": "研习之法宜去芜存菁，避免规则过度堆叠。",
+   "plainText": "规则不是越多越好，抓住主线、删繁就简更可取。",
+   "sourceFile": "六爻五行所属行业/六爻的思维误区.txt",
+   "sourceQuote": "我们常说大道至简，当然至简不是没有，也不是一上手就简单"
+  },
+  {
+   "id": "LY_CORE_FF_026",
+   "category": "core_methodology",
+   "title": "以事理观卦理",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"纠偏"}],
+    "summary": "以事理观卦理（适用：当前分析阶段＝纠偏）"
+   },
+   "level": "FAIR",
+   "text": "宜将卦理放到现实事理与自然规律中理解，而非把事情硬塞进卦理。",
+   "plainText": "分析要贴合实际情况和常识，不要为了套规则而曲解事实。",
+   "sourceFile": "六爻五行所属行业/六爻的思维误区.txt",
+   "sourceQuote": "易的起源本就是对社会宇宙现象的观察而来，所以不能脱离于自然，并且要遵守自然的规律。"
+  },
+  {
+   "id": "LY_CORE_FF_027",
+   "category": "core_methodology",
+   "title": "活用于理法之中",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"纠偏"}],
+    "summary": "活用于理法之中（适用：当前分析阶段＝纠偏）"
+   },
+   "level": "FAIR",
+   "text": "规则是定式，人与事是活的，变通仍须在理法之内。",
+   "plainText": "可以灵活理解，但不能脱离基本规则随意发挥。",
+   "sourceFile": "第一批/君子易系列丛书-六爻入门-解卦篇.txt",
+   "sourceQuote": "规律是死的，但卦与人是活的，而这个活要在理法之中"
+  },
+  {
+   "id": "LY_CORE_FF_028",
+   "category": "core_methodology",
+   "title": "勿舍卦而揣测",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"纠偏"}],
+    "summary": "勿舍卦而揣测（适用：当前分析阶段＝纠偏）"
+   },
+   "level": "FAIR",
+   "text": "观察言谈神色不可取代卦理分析。",
+   "plainText": "不能丢开卦本身，只靠察言观色去猜。",
+   "sourceFile": "六爻五行所属行业/六爻金典十招（断卦必看）.txt",
+   "sourceQuote": "但千万不要丢开卦去察颜揣摩这样做反倒易使自己陷入虚空，无所凭依。"
+  },
+  {
+   "id": "LY_CORE_FF_029",
+   "category": "core_methodology",
+   "title": "写明步骤与依据",
+   "when": {
+    "scope": "gua",
+    "match": "all",
+    "conditions": [{"field":"step","op":"eq","value":"纠偏"}],
+    "summary": "写明步骤与依据（适用：当前分析阶段＝纠偏）"
+   },
+   "level": "FAIR",
+   "text": "解读时写明步骤与依据，便于交流与复核。",
+   "plainText": "把判断过程讲清楚，方便别人理解，也方便事后检验。",
+   "sourceFile": "六爻五行所属行业/传统六爻断卦步骤.txt",
+   "sourceQuote": "在你给别人断卦的过程中，写明你的断卦步骤和你的卦理，这是对求测人的一种认真负责的态度。"
+  }
+ ]
+}

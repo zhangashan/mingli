@@ -903,3 +903,336 @@ export interface MeihuaVersion {
   ruleCount?: number
   loadedAt?: string
 }
+
+/* 六爻纳甲（POST /api/v1/liuyao/divine 与 /api/v1/meta/liuyao/*），字段以 backend dto/Liuyao.java 为准 */
+export type LiuyaoMethod = 'COIN' | 'AUTO' | 'TIME' | 'NUMBER' | 'MANUAL'
+export type LiuyaoSchool = 'STANDARD' | 'ZHU_CHENBIN'
+export type LiuyaoGender = 'MALE' | 'FEMALE'
+export type LiuyaoLevel = 'GOOD' | 'FAIR' | 'MIXED' | 'CAUTION'
+
+export interface LiuyaoRequest {
+  method: LiuyaoMethod
+  /** 大写专题代码：GENERAL、WEALTH… */
+  topic: string
+  /** 6 个，自下而上：6 老阴 / 7 少阳 / 8 少阴 / 9 老阳（COIN 使用；AUTO 由后端随机生成） */
+  coins?: number[] | null
+  datetime?: string | null
+  num1?: number | null
+  num2?: number | null
+  num3?: number | null
+  /** 「上卦数-下卦数」，如 1-1 */
+  hexagramKey?: string | null
+  /** 不传或空数组为静卦 */
+  movingLines?: number[] | null
+  yongshenOverride?: string | null
+  school?: LiuyaoSchool | null
+  question?: string | null
+  /** 仅婚姻专题用于默认取用 */
+  gender?: LiuyaoGender | null
+}
+
+export interface LiuyaoConclusion {
+  ruleId: string
+  title: string
+  level: LiuyaoLevel | string
+  text: string
+  plainText: string | null
+  source: string | null
+  quote: string | null
+  category: string | null
+  section: string | null
+  school: string | null
+  schoolLabel: string | null
+  sourceLevel: string | null
+  positions: number[]
+  timing: string[] | null
+  timingRule: string | null
+  condition: string | null
+}
+
+export interface LiuyaoGanZhi {
+  year: string
+  month: string
+  day: string
+  hour: string
+  yearGanZhi: string
+  monthGanZhi: string
+  dayGanZhi: string
+  hourGanZhi: string
+  yueJian: string
+  riChen: string
+  xunKong: string[]
+  yearBranch: string
+  monthBranch: string
+  dayStem: string
+  dayBranch: string
+  hourBranch: string
+  yueJianElement: string
+  riChenElement: string
+  xun: string
+  xunKongText: string
+  jieqi: string
+  lunarText: string
+}
+
+export interface LiuyaoChangeTo {
+  position: number
+  yinYang: string
+  yinYangValue: number
+  najiaStem: string
+  branch: string
+  element: string
+  liuqin: string
+  isKong: boolean
+  isYuePo: boolean
+  monthState: string
+  changsheng: string
+  relations: string[]
+}
+
+export interface LiuyaoFushen {
+  position: number
+  najiaStem: string
+  branch: string
+  element: string
+  liuqin: string
+  feishenBranch: string
+  feishenElement: string
+  feishenLiuqin: string
+  relation: string
+  tendency: string
+  isKong: boolean
+  isYuePo: boolean
+  monthState: string
+  changsheng: string
+}
+
+export interface LiuyaoYao {
+  position: number
+  name: string
+  yinYang: string
+  yinYangValue: number
+  value: number | null
+  isMoving: boolean
+  changeTo: LiuyaoChangeTo | null
+  najiaStem: string
+  branch: string
+  element: string
+  liuqin: string
+  liushen: string
+  isShi: boolean
+  isYing: boolean
+  isKong: boolean
+  isYuePo: boolean
+  isRiPo: boolean
+  isAnDong: boolean
+  changsheng: string
+  fushen?: LiuyaoFushen | null
+  monthState: string
+  dayRelation: string
+  isLinMonth: boolean
+  isLinDay: boolean
+  isDayHe: boolean
+  isDayChong: boolean
+  changedFrom: boolean
+}
+
+export interface LiuyaoTrigram {
+  number: number
+  name: string
+  symbol: string
+  binary: string
+  element: string
+  nature: string
+}
+
+export interface LiuyaoHexagram {
+  key: string
+  id: string
+  name: string
+  fullName: string
+  binary: string
+  lines: number[]
+  upperTrigram: LiuyaoTrigram
+  lowerTrigram: LiuyaoTrigram
+  palace: string
+  palaceName: string
+  palaceElement: string
+  palaceRole: string
+  liuqinBasis: string
+  shiYao: number
+  yingYao: number
+  isLiuChong: boolean
+  isLiuHe: boolean
+  youhun: boolean
+  guihun: boolean
+  isYouhun: boolean
+  isGuihun: boolean
+  yaos: LiuyaoYao[]
+}
+
+export interface LiuyaoGuaShen {
+  name: string
+  branch: string
+  element: string
+  positions: number[]
+  status: string
+  present: boolean
+  basis: string
+}
+
+export interface LiuyaoShenRole {
+  role: string
+  liuqin: string
+  element: string
+  positions: number[]
+  present: boolean
+  hidden: boolean
+  wangshuai: string
+}
+
+export interface LiuyaoYongshen {
+  target: string
+  liuqin: string
+  defaultTarget: string
+  defaultRule: string
+  overridden: boolean
+  basis: string
+  position: number
+  /** BEN_GUA 本卦现爻 / FUSHEN 伏神 */
+  source: string
+  isFushen: boolean
+  branch: string
+  element: string
+  liushen: string
+  candidates: number[]
+  yuanshen: LiuyaoShenRole | null
+  jishen: LiuyaoShenRole | null
+  choushen: LiuyaoShenRole | null
+  wangshuai: string
+  strength: string
+  state: string
+  monthState: string
+  dayRelation: string
+  score: number
+  summary: string
+}
+
+export interface LiuyaoPatterns {
+  movingLines: number[]
+  kongPositions: number[]
+  yuePoPositions: number[]
+  anDongPositions: number[]
+  riPoPositions: number[]
+  movingActions: { from: number; to: number; targetMoving: boolean; relations: string[] }[]
+  tombs: { position: number; type: string; tomb: string; fromPosition: number | null; note: string | null }[]
+  sanhe: { element: string; status: string; branches: string[]; filler: string | null }[]
+  fanyinFuyin: { part: string; type: string; from: string; to: string }[]
+  chongheTransition: string | null
+}
+
+export interface LiuyaoSections {
+  wangshuai: LiuyaoConclusion[]
+  dongbian: LiuyaoConclusion[]
+  topicReadings: LiuyaoConclusion[]
+  yingqi: LiuyaoConclusion[]
+  advanced: LiuyaoConclusion[]
+  xiangInsights: LiuyaoConclusion[]
+  alternatives: LiuyaoConclusion[]
+}
+
+export interface LiuyaoResult {
+  ruleSetVersion: string
+  method: LiuyaoMethod
+  methodName: string
+  topic: string
+  topicTitle: string
+  question: string | null
+  castTime: string
+  school: LiuyaoSchool
+  schoolName: string
+  ganzhi: LiuyaoGanZhi
+  coins: number[]
+  benGua: LiuyaoHexagram
+  bianGua: LiuyaoHexagram | null
+  guaShen: LiuyaoGuaShen
+  yongshen: LiuyaoYongshen
+  sections: LiuyaoSections
+  patterns: LiuyaoPatterns
+  castingNotes: string[]
+  disclaimer: string
+}
+
+export interface LiuyaoTopicInfo {
+  code: string
+  title: string
+  defaultYongshen: string
+  defaultYongshenCode: string
+  defaultYongshenText: string
+  description: string
+  topic: string
+  name: string
+  yuanshen: string
+  jishen: string
+  choushen: string
+  auxSignals: string[]
+  notes: string
+  order: number
+  ruleCount: number
+}
+
+export interface LiuyaoHexagramInfo {
+  key: string
+  id: string
+  name: string
+  fullName: string
+  binary: string
+  upper: string
+  lower: string
+  palace: string
+  palaceElement: string
+  palaceRole: string
+  shiYao: number
+  yingYao: number
+  isLiuChong: boolean
+  isLiuHe: boolean
+  youhun: boolean
+  guihun: boolean
+}
+
+export interface LiuyaoReference {
+  ruleSetVersion: string
+  liushenOverview: Record<string, unknown>[]
+  liushenLiuqin: Record<string, unknown>[]
+  yaowei: Record<string, unknown>[]
+  dizhi: Record<string, unknown>[]
+  wuxingIndustries: Record<string, unknown>[]
+  industryCrossReference: Record<string, unknown>
+  zodiacInference: Record<string, unknown>
+  numbers: Record<string, unknown>
+  guashen: Record<string, unknown>
+  trigrams: LiuyaoTrigram[]
+  hexagrams: LiuyaoHexagramInfo[]
+  methodNotes: LiuyaoConclusion[]
+  levels: Record<string, string>
+}
+
+export interface LiuyaoVersion {
+  ruleSetVersion: string
+  version: string
+  ruleCount: number
+  totalRules: number
+  hexagramCount: number
+  trigramCount: number
+  topicCount: number
+  documentCount: number
+  sourceCount: number
+  citationCount: number
+  ruleQuoteCount: number
+  evaluatedRuleCount: number
+  descriptiveRuleCount: number
+  divergentRuleCount: number
+  modules: Record<string, number>
+  xiang: Record<string, number>
+  loadedAt: string
+}

@@ -79,6 +79,17 @@ const SYSTEMS: SystemCard[] = [
     cta: '进入梅花易数',
     to: '/meihua',
   },
+  {
+    seal: '六爻',
+    tone: 'jade',
+    badge: '新增',
+    title: '六爻纳甲',
+    subtitle: '京房八宫 · 纳甲世应 · 用神旺衰',
+    desc: '支持三钱摇卦、自动摇卦、时间起卦、数字起卦与手动排卦 5 种方式，按八宫装纳甲、世应、六亲、六神与伏神，对照月建日辰、旬空动变与 12 类专题条文。',
+    highlights: ['5 种起卦方式', '本卦变卦纳甲排盘', '12 类专题 · 类象速查'],
+    cta: '进入六爻纳甲',
+    to: '/liuyao',
+  },
 ]
 
 interface QuickTopic {
@@ -100,6 +111,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   { glyph: '三命', title: '三命通会参考', desc: '日时断、纳音五行与特殊外格古法条文', to: { path: '/bazi', query: { topic: 'SANMING' } } },
   { glyph: '掌', title: '小六壬速览', desc: '大安留连速喜，掌诀对照研习', to: '/xiaoliuren', accent: 'gold' },
   { glyph: '梅花', title: '梅花易数', desc: '本卦、互卦、变卦与体用生克研习', to: '/meihua' },
+  { glyph: '六爻', title: '六爻纳甲', desc: '八宫世应、纳甲六亲与用神旺衰研习', to: '/liuyao', accent: 'jade' },
 ]
 
 interface ClassicBook {
@@ -160,6 +172,13 @@ const CLASSICS: ClassicBook[] = [
     title: '《梅花易数》',
     author: '宋 · 邵雍 撰',
     summary: '先天八卦数起卦，本卦、互卦、变卦与体用生克，401 条规则，附八卦万物类象与六十四卦辞典。',
+  },
+  {
+    seal: '六爻',
+    tone: 'jade',
+    title: '六爻纳甲文献',
+    author: '京房纳甲 · 历代六爻讲义与笔记',
+    summary: '汇集六爻纳甲装卦、用神旺衰、动变、专题断法、应期与类象文献，按八宫世应排盘并逐条标注出处。',
   },
 ]
 
@@ -256,6 +275,10 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
             <Icon name="plum" :size="18" />
             <span>梅花易数</span>
           </RouterLink>
+          <RouterLink to="/liuyao" class="cta-gold serif">
+            <Icon name="coin" :size="18" />
+            <span>六爻纳甲</span>
+          </RouterLink>
         </div>
       </div>
       <div class="hero-side serif" aria-hidden="true">
@@ -267,8 +290,8 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     <section class="section" aria-labelledby="sec-systems">
       <header class="sec-head">
         <div>
-          <h2 id="sec-systems" class="sec-title">五大研习体系</h2>
-          <p class="sec-sub">格局扶抑、月令调候、三命古法、马前掌诀与梅花体用各有专书，互为参照</p>
+          <h2 id="sec-systems" class="sec-title">六大研习体系</h2>
+          <p class="sec-sub">格局扶抑、月令调候、三命古法、马前掌诀、梅花体用与六爻纳甲各有专书，互为参照</p>
         </div>
       </header>
       <div class="systems-grid">
@@ -316,7 +339,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
       <header class="sec-head">
         <div>
           <h2 id="sec-classics" class="sec-title">典籍依据与推演原则</h2>
-          <p class="sec-sub">已收录 6 部传统经典原著，每条推论均可回溯至原书篇章</p>
+          <p class="sec-sub">已收录 7 部传统经典原著，每条推论均可回溯至原书篇章</p>
         </div>
         <RouterLink to="/about" class="sec-link">查看完整典籍说明 <Icon name="chevron" :size="14" /></RouterLink>
       </header>
@@ -821,7 +844,6 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 @media (max-width: 1060px) {
   .systems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .systems-grid .system-card { grid-column: auto; }
-  .systems-grid .system-card:last-child { grid-column: 1 / -1; }
   .classics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topics-grid, .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

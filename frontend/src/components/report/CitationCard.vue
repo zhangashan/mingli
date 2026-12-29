@@ -16,9 +16,10 @@ const seal = computed(() => {
   if (book.includes('小六壬')) return '六壬'
   if (book.includes('三命')) return '三命'
   if (book.includes('梅花')) return '梅花'
+  if (book.includes('六爻') || book.includes('摇钱古卜') || book.includes('周易预测学') || (props.citation.chapter ?? '').includes('六爻')) return '六爻'
   return '典'
 })
-const sealTone = computed(() => (seal.value === '原注' || seal.value === '穷通' ? 'jade' : seal.value === '阐微' || seal.value === '三命' || seal.value === '梅花' ? 'gold' : seal.value === '渊海' ? 'ink' : ''))
+const sealTone = computed(() => (seal.value === '原注' || seal.value === '穷通' ? 'jade' : seal.value === '阐微' || seal.value === '三命' || seal.value === '梅花' || seal.value === '六爻' ? 'gold' : seal.value === '渊海' ? 'ink' : ''))
 const lines = computed(() => (props.citation.lineStart === props.citation.lineEnd ? `第 ${props.citation.lineStart} 行` : `第 ${props.citation.lineStart}–${props.citation.lineEnd} 行`))
 </script>
 

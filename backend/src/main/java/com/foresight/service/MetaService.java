@@ -3,11 +3,13 @@ package com.foresight.service;
 import com.foresight.domain.Times;
 import com.foresight.domain.Topic;
 import com.foresight.dto.Birthplace;
+import com.foresight.dto.Liuyao;
 import com.foresight.dto.Meihua;
 import com.foresight.dto.Responses;
 import com.foresight.dto.Sanming;
 import com.foresight.entity.BirthplaceEntity;
 import com.foresight.engine.qiongtong.TiaoHouEngine;
+import com.foresight.engine.liuyao.LiuyaoEngine;
 import com.foresight.engine.meihua.MeihuaEngine;
 import com.foresight.engine.sanming.SanmingEngine;
 import com.foresight.engine.rule.RuleRepository;
@@ -24,10 +26,12 @@ public class MetaService {
     private final TiaoHouEngine tiaoHou;
     private final SanmingEngine sanming;
     private final MeihuaEngine meihua;
+    private final LiuyaoEngine liuyao;
     private volatile Map<String, BirthplaceEntity> cache;
 
     public MetaService(BirthplaceRepository repo, RuleRepository rules, TiaoHouEngine tiaoHou,
-                       SanmingEngine sanming, MeihuaEngine meihua) {
+                       SanmingEngine sanming, MeihuaEngine meihua, LiuyaoEngine liuyao) {
+        this.liuyao = liuyao;
         this.meihua = meihua;
         this.sanming = sanming;
         this.repo = repo; this.rules = rules; this.tiaoHou = tiaoHou;
@@ -46,6 +50,10 @@ public class MetaService {
     public Meihua.Version meihuaVersion() { return meihua.version(); }
     public List<Meihua.TopicInfo> meihuaTopics() { return meihua.topics(); }
     public List<Meihua.TrigramInfo> meihuaTrigrams() { return meihua.trigrams(); }
+
+    public Liuyao.Version liuyaoVersion() { return liuyao.version(); }
+    public List<Liuyao.TopicInfo> liuyaoTopics() { return liuyao.topics(); }
+    public Liuyao.Reference liuyaoReference() { return liuyao.reference(); }
 
     public Sanming.Version sanmingVersion() {
         var s = sanming.ruleSet();

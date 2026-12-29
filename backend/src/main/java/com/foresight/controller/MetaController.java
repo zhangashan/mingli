@@ -37,6 +37,15 @@ public class MetaController {
     @GetMapping("/meihua/trigrams")
     public ApiResponse<List<Meihua.TrigramInfo>> meihuaTrigrams() { return ApiResponse.ok(meta.meihuaTrigrams()); }
 
+    @GetMapping("/liuyao/version")
+    public ApiResponse<Liuyao.Version> liuyaoVersion() { return ApiResponse.ok(meta.liuyaoVersion()); }
+
+    @GetMapping("/liuyao/topics")
+    public ApiResponse<List<Liuyao.TopicInfo>> liuyaoTopics() { return ApiResponse.ok(meta.liuyaoTopics()); }
+
+    @GetMapping("/liuyao/reference")
+    public ApiResponse<Liuyao.Reference> liuyaoReference() { return ApiResponse.ok(meta.liuyaoReference()); }
+
     @GetMapping("/tiao-hou/version")
     public ApiResponse<Responses.RuleVersion> tiaoHouVersion() { return ApiResponse.ok(meta.tiaoHouVersion()); }
 }

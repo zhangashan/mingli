@@ -1,10 +1,23 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onMounted, shallowRef } from 'vue'
+import { liuyaoApi, type LiuyaoVersion } from '@/api'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { useMetaStore } from '@/stores/meta'
 import { formatDateTime } from '@/utils/bazi'
 const meta = useMetaStore()
-onMounted(() => meta.loadRules())
+const liuyaoVersion = shallowRef<LiuyaoVersion | null>(null)
+onMounted(() => {
+  meta.loadRules()
+  liuyaoApi.version().then((v) => { liuyaoVersion.value = v }).catch(() => { liuyaoVersion.value = null })
+})
+const liuyaoStats = computed(() => {
+  const v = liuyaoVersion.value
+  const rules = v?.ruleCount ?? 681
+  const hex = v?.hexagramCount ?? 64
+  const docs = v?.documentCount ?? 62
+  const cites = v?.citationCount ?? 815
+  return `${rules} 条规则 · ${hex} 卦 / ${hex * 6} 爻 · ${docs} 份文献 · ${cites} 处原文引文`
+})
 
 const books = [
   {
@@ -88,6 +101,15 @@ const books = [
     excluded: '',
   },
 ]
+const liuyaoBook = {
+  seal: '六爻',
+  tone: 'jade',
+  title: '六爻纳甲文献',
+  author: '京房纳甲 · 历代六爻讲义与笔记',
+  role: '八宫纳甲装卦与用神旺衰',
+  scope: '汇集六爻纳甲装卦规范、用神选取与旺衰、动变分析、12 类专题断法、应期参考、高层要诀，以及六神临六亲、爻位、地支类象与五行行业等取象资料。支持三钱摇卦、自动摇卦、时间起卦、数字起卦与手动排卦 5 种起卦方式，展示本卦与变卦纳甲排盘。',
+  note: '古法文献参考，仅供传统历法与古籍研习；通行体系与朱辰彬等一家之说的口径差异以「另说」折叠对照。',
+}
 const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
 </script>
 
@@ -100,7 +122,7 @@ const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
         <div class="stat"><b class="serif">7</b><span>部典籍</span></div>
         <div class="stat"><b class="serif">3,431</b><span>条规则</span></div>
         <div class="stat"><b class="serif">4,475</b><span>处原文引文</span></div>
-        <div class="stat wide"><b class="serif">5</b><span>大研习体系</span></div>
+        <div class="stat wide"><b class="serif">6</b><span>大研习体系</span></div>
       </div>
       <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。另收录《梅花易数》（宋·邵雍）401 条规则，含起卦法、体用生克、18 类专题断语与应期外应参考，并附八卦万物类象与六十四卦辞典，合计 857 处原文引文。全站共 7 部典籍、3,431 条规则、4,475 处原文引文。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
       <ol class="books">
@@ -117,6 +139,18 @@ const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
           <p v-if="b.note || b.excluded" class="limit">
             <span v-if="b.note">{{ b.note }}</span><span v-if="b.excluded" class="excluded">{{ b.excluded }}</span>
           </p>
+        </li>
+        <li class="book">
+          <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
+          <header class="book-head">
+            <span class="seal" :class="liuyaoBook.tone">{{ liuyaoBook.seal }}</span>
+            <b class="serif book-title">{{ liuyaoBook.title }}</b>
+            <span class="author">{{ liuyaoBook.author }}</span>
+            <span class="count serif small ly-count">{{ liuyaoStats }}<small v-if="liuyaoVersion?.ruleSetVersion"> · v{{ liuyaoVersion?.ruleSetVersion }}</small></span>
+          </header>
+          <p class="role"><span class="idx serif">{{ CN_IDX[books.length] }}</span>{{ liuyaoBook.role }}</p>
+          <p class="scope">{{ liuyaoBook.scope }}</p>
+          <p class="limit"><span>{{ liuyaoBook.note }}</span></p>
         </li>
       </ol>
     </section>
@@ -163,6 +197,7 @@ ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 
 .book-title { color: #5b3f1f; font-size: 17px; }
 .author { font-size: 12px; color: #8a7352; }
 .count { margin-left: auto; color: var(--cinnabar); font-size: 20px; line-height: 1; white-space: nowrap; }
+.count.ly-count { white-space: normal; text-align: right; max-width: 100%; line-height: 1.5; }
 .count small { font-size: 12px; color: #8a7352; font-family: var(--sans, inherit); }
 .role { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6f5226; font-weight: 600; }
 .idx { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--gold); color: #8f6a33; font-size: 12px; font-weight: 400; }

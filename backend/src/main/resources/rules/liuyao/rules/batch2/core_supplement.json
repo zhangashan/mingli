@@ -1,0 +1,4203 @@
+{
+  "meta": {
+    "title": "知微札记·六爻核心断卦规则增量补强（第二批 Group A）",
+    "version": "1.0.0",
+    "tone": "「知微札记」传统历法与古籍研习笔记，所述为传统术数的内部推演规则，仅供文化研习。",
+    "sourceRoot": "sourceFile 相对 docs/liuyao/extracted/；sourceQuote 为原文逐字摘录。",
+    "count": 141,
+    "supplements": "rules/core/wangshuai_and_dongbian.json",
+    "supplementNote": "本文件为第一批 wangshuai_and_dongbian.json（174 条）的第二批 Group A 增量补强，仅收录该基线尚未覆盖或明确有别的规则。id 以 LY-B2A- 为前缀，与基线 LY_CORE_ 前缀互不冲突。",
+    "categories": {
+      "quyong": "用神选取与取用次序",
+      "shiyong_guanxi": "世爻与用神关系",
+      "jinggua_dufa": "静卦断法",
+      "dufa_duodong": "独发与多爻连动",
+      "dongbian_shengke": "动爻变爻生克",
+      "yuejian_richen": "月建日辰旺衰",
+      "xunkong": "旬空与出空",
+      "yuepo_ripo_andong": "月破、日破与暗动",
+      "jintuishen": "化进神与化退神",
+      "sanhe": "三合局",
+      "liuhe_liuchong": "六合与六冲",
+      "fanyin_fuyin": "反吟与伏吟",
+      "rumu_chumu": "入墓与出墓",
+      "feifu": "飞神与伏神",
+      "yingqi": "应期推算",
+      "yinan_bianxi": "疑难辨析与占问规范"
+    },
+    "levels": {
+      "GOOD": "对所问之事偏有利",
+      "FAIR": "中性定义、方法或一般参考",
+      "MIXED": "利弊并存或有待条件转化",
+      "CAUTION": "存在阻力，宜审慎"
+    },
+    "whenSchema": {
+      "scope": "yao 逐爻求值；gua 整卦求值",
+      "match": "all 表示全部满足",
+      "ops": [
+        "eq",
+        "ne",
+        "in",
+        "contains",
+        "gte"
+      ],
+      "timing": "可选，候选应期类型"
+    },
+    "conflictPolicy": "主体取朱辰彬《中国摇钱古卜讲义》（文中称“古卜”）体系，兼采张德、鋈子等家。与基线相异或属一家之言者，已在文中标明出处或“一说”。同一卦宜选用同一体系，不宜跨体系混算。重复版本以文件“中国摇钱古卜讲义..txt”为准。",
+    "sources": [
+      "第二批/中国摇钱古卜讲义..txt",
+      "第二批/《六爻归真》完整版 ..top.txt",
+      "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "第二批/鋈子六爻预测技术答疑100问(排版)..txt"
+    ]
+  },
+  "categories": {
+    "quyong": "用神选取与取用次序",
+    "shiyong_guanxi": "世爻与用神关系",
+    "jinggua_dufa": "静卦断法",
+    "dufa_duodong": "独发与多爻连动",
+    "dongbian_shengke": "动爻变爻生克",
+    "yuejian_richen": "月建日辰旺衰",
+    "xunkong": "旬空与出空",
+    "yuepo_ripo_andong": "月破、日破与暗动",
+    "jintuishen": "化进神与化退神",
+    "sanhe": "三合局",
+    "liuhe_liuchong": "六合与六冲",
+    "fanyin_fuyin": "反吟与伏吟",
+    "rumu_chumu": "入墓与出墓",
+    "feifu": "飞神与伏神",
+    "yingqi": "应期推算",
+    "yinan_bianxi": "疑难辨析与占问规范"
+  },
+  "fields": {
+    "step": "当前分析阶段。方法类规则在进入该阶段时适用。 本文件新增值：旬空、卦意、刑害、一卦多断、变卦。",
+    "role": "该爻相对所问之事的角色：用神、原神、忌神、仇神；世爻、应爻按爻位判定，可与前者并存。 心态卦中以子孙为用神。",
+    "strength": "综合旺衰：旺 / 中和 / 衰。建议：月建生扶 +1、月克或月破 −1；日辰生扶 +1、日克 −1；合计>0 为旺，=0 为中和，<0 为衰。",
+    "monthSupports": "月建生扶该爻。",
+    "isDayHe": "与日辰六合。",
+    "isDayChong": "与日辰六冲。",
+    "hasSupport": "得日辰生、动爻生或回头生。 本文件该用法兼含值临日月。",
+    "isXunkong": "旬空。",
+    "isYuepo": "月破。",
+    "isAndong": "暗动。",
+    "isBroken": "月破或日破。",
+    "isMoving": "明动。",
+    "movingCount": "全卦明动爻数。",
+    "horizon": "所问时间跨度。 本文件细化值：数日（数日内可决）；以及一年以上、一月至一年、一日至一月、一日内。",
+    "topic": "问题类型：合作、解忧等。 本文件取值：一般（默认，不属于下列特例）、求财、医药、行人、出行、解忧、特指、无六亲可配、趋势。",
+    "relations": "本位动变标签集合。 化临旺＝变爻临日月或合月，且无回头生克冲合墓。化破沿用第一批。",
+    "hasHuitou": "含回头生或回头克。",
+    "isJinTui": "含化进神或化退神。",
+    "changedKongOrPo": "变爻旬空或月破。",
+    "movingGeneratesMe": "得有效动爻之生。",
+    "hasSanhe": "检出三合候选。",
+    "sanheFormed": "三合成局（虚一待用除外）。",
+    "sanheHasDuplicate": "局中某支重复。",
+    "hasLiuhe": "涉及六合。",
+    "isLiuChong": "本卦为六冲卦。",
+    "chongheTransition": "本变卦冲合转换。 本文件新增值：六合变六合、六冲变六冲。",
+    "inTomb": "存在入墓标记。",
+    "tombTypes": "日墓、动墓、化墓集合。",
+    "element": "爻五行。",
+    "isFushen": "该爻为伏神。",
+    "feifuRelation": "飞伏关系。 取值：飞生伏、飞克伏、伏生飞、伏克飞。",
+    "duplicateCount": "同类六亲现数。",
+    "zhanType": "占问方式：自占 / 主动代占（出于本人关心而问他人）/ 被动代占（受嘱代摇）/ 心态卦（忧虑、疑虑、喜恶之问）/ 应期卦（结局已定，只问时间）。",
+    "guaKind": "卦型：动卦（有明动）/ 静卦（无明动，可含暗动）。",
+    "dupHasShiying": "候选中有居世应者：用神多现时候选位于世爻或应爻。",
+    "dupHasMoving": "候选中有动兆：多现的用神候选中有明动、变出或暗动者。",
+    "dupHasAbnormal": "候选中有异常者：多现的静爻候选临日月、逢日月合冲、旬空或入墓。",
+    "dupUndecidable": "多现难分先后且指向相异：按次序仍无法择一，且各自指向不同。",
+    "yongInBenGua": "本卦现用神：本卦六爻中出现所取六亲（或存在可用的变出之爻）。",
+    "yongInRiyue": "日月现用神：日支或月支的六亲与所取用神相符。",
+    "shiRole": "持世之爻角色：持世之爻相对用神的角色：用神、原神、忌神、仇神。",
+    "yongStrength": "用神综合旺衰：全卦字段，口径同 strength。",
+    "yongTrend": "用神趋势：趋旺 / 趋弱 / 不旺。趋旺指有用动爻生扶或自化趋旺；静时按日月综合判定。",
+    "shiTrend": "世爻趋势：受制（受动克或自化回头克、化退、化破、化绝等）/ 有兴（未受制，且得日月之一生扶或动爻生扶）/ 无扶（日月动爻皆无生扶）。",
+    "yongToShi": "用神对世爻关系：用神对世爻的单向关系：生、克、同爻、无直接生克。",
+    "yongIsMoving": "用神发动：用神为有用动爻，或经连动形成作用。",
+    "yongHasRiyueSupport": "用神得日月之一生扶：用神得日或月至少一方生扶。",
+    "shiIsRootless": "持世爻无根：生持世之爻的六亲不现于本卦，伏爻与日月不计。",
+    "shiIsBroken": "持世爻逢破：持世之爻月破或日破。",
+    "targetsShiyong": "直接作用世用：动兆直接生、克、冲、合、墓用神或世爻。",
+    "changesInto": "变出之爻：本位变爻的角色，且变爻不回头作用本位爻。",
+    "moveFunction": "动爻功能：作用他爻（作为生克世用的工具）/ 终端（世爻或不再作用世爻的用神）。",
+    "changeOutcome": "自化结果：趋旺（回头生、化进）/ 趋弱（回头克、化退、化绝、无回头作用的化破化散）。",
+    "hasInnerOuterConflict": "化变内外因相左：同一动变中，回头生克、进退、化绝等卦内因素与化破、化临日月等卦外因素指向相反。",
+    "compoundMode": "连动模式：多动爻先相互整合：连续相生 / 相互对抗。",
+    "highLowConflict": "日月高低层力量相反：高层旺（临日月、月合、静爻日合）遇一般层衰为高旺低衰；月破遇一般层日生扶为高衰低旺。",
+    "monthDualMeaning": "月与爻双重关系：土月冲土爻或月合带克，可作两种解读。",
+    "withinMonth": "月内完结：起卦前已确知事情全程在当月内完结。",
+    "isClashWithControl": "冲中带克：来冲之爻同时克该爻。",
+    "moveClashPure": "受动爻纯冲：静爻受有用动爻之冲且对方不克该爻。",
+    "movePullPure": "受动爻纯合：静爻受有用动爻趋合且对方不生克该爻。",
+    "bianDayChong": "变爻受日冲：旺冲=变爻得月气而受日冲；衰冲=变爻失月令而受日冲。",
+    "hasYuqi": "得月令余气：亥子在丑月、寅卯在辰月、巳午在未月、申酉在戌月。",
+    "selfWeakens": "本爻另受动变之伤：被卦中动爻克，或自化回头克、化墓、化绝。",
+    "shiHasSupport": "世爻得日月之一生扶：世爻未受动克，且得日月至少一方生扶。",
+    "jinTuiOneWeak": "进退二支一强一弱：动爻与变爻一支旺相、一支休囚。",
+    "sanhePattern": "限爻位三合：内卦＝初、三爻同动并合变爻成局；外卦＝四、上爻同动并合变爻成局。",
+    "shiyongInSanhe": "世用同入三合局：世爻与用神同在局内，局非忌神局，世爻未化回头克。",
+    "sanheCoreStrong": "三合中神旺相：中神（子、卯、午、酉）旺相。",
+    "bondIsTrue": "真绊情形：全绊＝内卦或外卦三爻全动化绊；限时＝有明确期限的短期事而见绊。",
+    "guaBecomes": "终局卦体：静卦取本卦，动卦取变卦：六冲 / 六合。",
+    "houtianOpp": "后天卦象对冲：乾巽、震兑、艮坤、离坎互变。",
+    "twoMovingClash": "两动相冲：卦中两动爻地支相冲。",
+    "tombDisabled": "墓神失效：墓支旬空、月破、日破，或动墓自化趋弱。",
+    "inSanhe": "处于三合局内：该爻属于已成之三合局。",
+    "feiTrend": "飞神动向：飞神自化或受动爻作用后趋旺 / 趋弱。",
+    "movingGeneratesFu": "伏神得动爻生：卦中动爻生伏神。",
+    "feiDisabled": "飞神空破：飞神旬空、月破或日破。",
+    "stageConflict": "生旺墓绝与卦理冲突：同一关系既可论生旺墓绝，又可论生克冲合或进退。",
+    "stage": "十二长生态：十二长生位置，如绝。",
+    "reZhan": "再占情形：同日存疑再占 / 隔日再占 / 连测数事。",
+    "timeBoundary": "起卦时间临边界：临近子时换日或交节时刻。",
+    "motionLayer": "层面：评判层面：成败 / 应期细节。",
+    "isMovingShi": "世爻发动：世爻明动。",
+    "jianyaoMove": "间爻发动类型：有用的间爻发动且卦理无法解释＝无指向；生合世应＝生合。",
+    "staticWeakPoint": "静卦不利点：用神克世 / 世克用神 / 原神衰弱（鋈子口径）。",
+    "soloMove": "独发形态：唯一动爻的角色与自化结果，如原神化废。",
+    "fanyinKind": "爻反吟性质：纯冲＝动变相冲不带克；冲克＝动变相冲带克。",
+    "yongHidden": "用神藏伏：全卦取伏神为用神。",
+    "shiDayChong": "世爻受日冲：全卦字段，世爻地支与日支相冲。",
+    "isMonthHe": "与月建六合：爻支与月支六合。",
+    "singleCandidate": "候选应期单一：推得的候选应期只有一个。",
+    "isRareMotion": "独静或全动：明动爻数为 5 或 6。",
+    "shiBackControlledByYong": "世爻化用神回头克：世爻明动，所化变爻为用神且回头克世爻。"
+  },
+  "rules": [
+    {
+      "id": "LY-B2A-001",
+      "category": "quyong",
+      "title": "多现取用首取世应",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "dupHasShiying",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "多现取用首取世应（适用：该爻相对所问之事的角色＝用神；同类现数≥2；候选中有居世应者＝是）"
+      },
+      "level": "FAIR",
+      "text": "用神多现，古卜之法先取居世、应之位者；两处俱有，再依有动取动、有异取异细分。",
+      "plainText": "同一个用神出现不止一次时，这一派先选落在世爻或应爻上的那个。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "世应代表着占事相关的人事格局，用神多现，首先优先取世、应位置上有的用神备选爻为用神。"
+    },
+    {
+      "id": "LY-B2A-002",
+      "category": "quyong",
+      "title": "多现次取动兆",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "dupHasShiying",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "dupHasMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "多现次取动兆（适用：该爻相对所问之事的角色＝用神；同类现数≥2；候选中有居世应者＝否；候选中有动兆＝是）"
+      },
+      "level": "FAIR",
+      "text": "世应无用神者，次取动爻、变爻或暗动之候选，谓之有动取动。",
+      "plainText": "世应上没有用神时，就选正在发动、由动爻变出或被冲动的那个候选。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "第二顺序，优先取卦中动爻、变爻、暗动之爻位置上有的备选为用神，称为有动取动为用。"
+    },
+    {
+      "id": "LY-B2A-003",
+      "category": "quyong",
+      "title": "静爻多现有异取异",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "dupHasShiying",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "dupHasMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "dupHasAbnormal",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静爻多现有异取异（适用：该爻相对所问之事的角色＝用神；同类现数≥2；候选中有居世应者＝否；候选中有动兆＝否；候选中有异常者＝是）"
+      },
+      "level": "FAIR",
+      "text": "候选皆静，则取临日月、逢日月合冲或旬空入墓者，谓之有异取异，不以主观择旺代之。",
+      "plainText": "几个候选都不动时，选那个状态比较特殊的，比如与日月相同、相合相冲或正逢旬空。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "第三顺序，选取临月建日建、临月合日合、临月破日冲、或旬空被墓的本卦静爻为用神，称为有异取异为用。"
+    },
+    {
+      "id": "LY-B2A-004",
+      "category": "quyong",
+      "title": "两现难分则并取",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "dupUndecidable",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "两现难分则并取（适用：同类现数≥2；多现难分先后且指向相异＝是）"
+      },
+      "level": "MIXED",
+      "text": "两用神难分先后而又指向相异，可皆取为用，多主得失参半。",
+      "plainText": "两个用神条件相当、方向却相反时，可以一并考虑，通常表示结果好坏掺半。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "此类卦象虽不多见，但动必有因卦无妄成，有此异象必是吉凶并存之兆，是为用神两现，皆取为用。"
+    },
+    {
+      "id": "LY-B2A-005",
+      "category": "quyong",
+      "title": "用神不现先取日月",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongInBenGua",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "yongInRiyue",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神不现先取日月（适用：本卦现用神＝否；日月现用神＝是）"
+      },
+      "level": "FAIR",
+      "text": "卦中用神不见而见于日月，古卜之法先取日月为用，后求伏神。鋈子则主张二者兼看。",
+      "plainText": "卦里找不到用神而起卦的日或月恰好对应时，古卜一派直接拿日月当用神；也有人主张和伏神一起看。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "第五顺序，卦中用神不见，若日令月令位置上见有，直接取为用神。"
+    },
+    {
+      "id": "LY-B2A-006",
+      "category": "quyong",
+      "title": "日月俱无方取伏神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongInBenGua",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "yongInRiyue",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "日月俱无方取伏神（适用：本卦现用神＝否；日月现用神＝否）"
+      },
+      "level": "FAIR",
+      "text": "卦中与日月俱无所取之用，末求于伏神。评判成败时，变卦中的静爻不作候选。",
+      "plainText": "卦里和日月都没有用神，最后才去本宫首卦找伏神。变卦里没有发动的爻不能拿来当用神。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "最后，连日令月令上都没有的，最后才通过套算伏爻为用神。"
+    },
+    {
+      "id": "LY-B2A-007",
+      "category": "quyong",
+      "title": "主动代占取所代之人",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "主动代占"
+          }
+        ],
+        "summary": "主动代占取所代之人（适用：占问方式＝主动代占）"
+      },
+      "level": "FAIR",
+      "text": "出于己念而代问他人之事，统以代表该人之六亲为用，分析焦点在用神一端。",
+      "plainText": "自己主动替别人问事，就用代表这个人的六亲作用神，重点只看这一个爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "此类由于自身主动性意念产生的代占，不管问代占之人何事，均统取代占之人为用神"
+    },
+    {
+      "id": "LY-B2A-008",
+      "category": "quyong",
+      "title": "受嘱代摇视同事主自占",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "被动代占"
+          }
+        ],
+        "summary": "受嘱代摇视同事主自占（适用：占问方式＝被动代占）"
+      },
+      "level": "FAIR",
+      "text": "被动代占者意念仍属事主，可视同事主自占，世爻代表问事之人。",
+      "plainText": "如果只是受托替人摇卦，世爻就代表真正想问事的人，按他自己占来看。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "属于被动性代占，其实意念还是他自己的意念，应视同他自占自摇的卦象来断"
+    },
+    {
+      "id": "LY-B2A-009",
+      "category": "quyong",
+      "title": "心态卦并观喜忧两神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "心态卦"
+          }
+        ],
+        "summary": "心态卦并观喜忧两神（适用：占问方式＝心态卦）"
+      },
+      "level": "FAIR",
+      "text": "忧疑、喜恶之问属心态卦，以子孙为喜神、官鬼为忧神，比较二者之强弱以定趋向。",
+      "plainText": "问的是担不担心、喜不喜欢这类感受时，对比代表安心的子孙爻和代表忧虑的官鬼爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "同时通过卦象中喜忧两用神的旺衰程度对比，来判断卦象的吉凶趋势。"
+    },
+    {
+      "id": "LY-B2A-010",
+      "category": "quyong",
+      "title": "特指之问兼看用神与应爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          },
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "特指"
+          }
+        ],
+        "summary": "特指之问兼看用神与应爻（适用：分析阶段＝取用；所问事项＝特指）"
+      },
+      "level": "FAIR",
+      "text": "所问目标寄于特定之人、地、物者，称双核卦象，目标用神与代表特定对象之应爻皆须兼顾。",
+      "plainText": "问的是某个特定对象上的收益或结果时，既要看代表目标的用神，也要看代表这个对象的应爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "能影响事件的关键元素不单单是代表目标的用神，还有目标所寄身的、代表特定某人某物某方位的应爻"
+    },
+    {
+      "id": "LY-B2A-011",
+      "category": "quyong",
+      "title": "两现分内外远近",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "duplicateCount",
+            "op": "eq",
+            "value": 2
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "两现分内外远近（适用：同类现数＝2；分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "一说两现之爻各有其用，内卦多主本地近处，外卦多主远方。",
+      "plainText": "同一个用神内外卦各有一个时，取象上可以把内卦看作近处、外卦看作远处。",
+      "sourceFile": "第二批/《六爻归真》完整版 ..top.txt",
+      "sourceQuote": "外卦之财爻可代表是远处之财。内卦之财爻代表是本地之财近处之财。"
+    },
+    {
+      "id": "LY-B2A-012",
+      "category": "quyong",
+      "title": "无专属六亲统取应爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "无六亲可配"
+          }
+        ],
+        "summary": "无专属六亲统取应爻（适用：所问事项＝无六亲可配）"
+      },
+      "level": "FAIR",
+      "text": "所问之人、事不在五类六亲专属范围者，统以应爻为用神。",
+      "plainText": "陌生人、竞争或一般事件找不到对应的六亲时，拿应爻当用神。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "凡不属上述具体对象范围的他人他事，统以卦中应爻为用神。"
+    },
+    {
+      "id": "LY-B2A-013",
+      "category": "shiyong_guanxi",
+      "title": "自占须世用并观",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          }
+        ],
+        "summary": "自占须世用并观（适用：占问方式＝自占）"
+      },
+      "level": "FAIR",
+      "text": "凡问自身之事，须兼察用神与世爻：用神示事之成否，世爻示己身之损益。",
+      "plainText": "问自己的事要同时看两处：用神看事情本身，世爻看自己能否受益。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "占问与自身相关的事情，必须同时分析世爻与用神两个爻"
+    },
+    {
+      "id": "LY-B2A-014",
+      "category": "shiyong_guanxi",
+      "title": "动卦用神生世局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "yongIsMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "生"
+          }
+        ],
+        "summary": "动卦用神生世局（适用：占问方式＝自占；卦型＝动卦；用神发动＝是；用神对世爻关系＝生）"
+      },
+      "level": "GOOD",
+      "text": "用神为有用动爻而生世爻，事来就我，为古卜吉利卦局之一，并可分直接、间接与合局三式。",
+      "plainText": "代表事情的用神发力来生助自己，按这一派的说法是顺利的格局。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "自占事用神作为有用动爻，动而生旺世爻，为吉利卦局。"
+    },
+    {
+      "id": "LY-B2A-015",
+      "category": "shiyong_guanxi",
+      "title": "用旺世兴局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "无直接生克"
+          },
+          {
+            "field": "yongTrend",
+            "op": "eq",
+            "value": "趋旺"
+          },
+          {
+            "field": "shiTrend",
+            "op": "eq",
+            "value": "有兴"
+          }
+        ],
+        "summary": "用旺世兴局（适用：占问方式＝自占；用神对世爻关系＝无直接生克；用神趋势＝趋旺；世爻趋势＝有兴）"
+      },
+      "level": "GOOD",
+      "text": "世用无直接作用而用神趋旺，世爻不受伤且得日月之一生扶，称用旺世兴。",
+      "plainText": "事情本身有力，自己又有日月一方的支持，即使两者没有直接联系，也算较顺利。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "就是指自占事用神得旺相；同时世爻在没受动爻克伤或自变衰败的情形下，得日令月令其中之一生扶"
+    },
+    {
+      "id": "LY-B2A-016",
+      "category": "shiyong_guanxi",
+      "title": "动卦以用神得旺为前提",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "无直接生克"
+          },
+          {
+            "field": "yongTrend",
+            "op": "in",
+            "value": [
+              "趋弱",
+              "不旺"
+            ]
+          }
+        ],
+        "summary": "动卦以用神得旺为前提（适用：占问方式＝自占；卦型＝动卦；用神对世爻关系＝无直接生克；用神趋势＝趋弱/不旺）"
+      },
+      "level": "CAUTION",
+      "text": "用神代表所问之事。动卦中用神不显旺相，古卜以为纵使世爻兴起，事亦难望有成。",
+      "plainText": "动卦里代表事情的用神不够旺时，这一派认为就算自己状态不错，事情也不容易成。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "代表事情之爻不显旺相，不管世爻如何地兴旺，事情都将没有成功的指望"
+    },
+    {
+      "id": "LY-B2A-017",
+      "category": "shiyong_guanxi",
+      "title": "世爻受制局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "shiTrend",
+            "op": "eq",
+            "value": "受制"
+          },
+          {
+            "field": "yongToShi",
+            "op": "in",
+            "value": [
+              "无直接生克",
+              "生"
+            ]
+          }
+        ],
+        "summary": "世爻受制局（适用：占问方式＝自占；世爻趋势＝受制；用神对世爻关系＝无直接生克/生）"
+      },
+      "level": "CAUTION",
+      "text": "世爻受动克或自化衰退，承受之基受损，古卜视此事为难有所获。",
+      "plainText": "代表自己的世爻受到压制或自身转弱时，即便事情有机会，自己也不容易接得住。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "若要事吉，世爻不能受动克或自变衰败。"
+    },
+    {
+      "id": "LY-B2A-018",
+      "category": "shiyong_guanxi",
+      "title": "用旺世衰局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "无直接生克"
+          },
+          {
+            "field": "yongTrend",
+            "op": "eq",
+            "value": "趋旺"
+          },
+          {
+            "field": "shiTrend",
+            "op": "eq",
+            "value": "无扶"
+          }
+        ],
+        "summary": "用旺世衰局（适用：占问方式＝自占；用神对世爻关系＝无直接生克；用神趋势＝趋旺；世爻趋势＝无扶）"
+      },
+      "level": "CAUTION",
+      "text": "用神虽旺而世爻于日月动爻全无生扶，机会虽在，己力难承。",
+      "plainText": "机会看起来不错，但自己这边缺少支撑，未必拿得到。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "虽然用神见旺，但世爻于日、月、动爻全然全不见有其一生扶"
+    },
+    {
+      "id": "LY-B2A-019",
+      "category": "shiyong_guanxi",
+      "title": "一般事类不宜用神克世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "克"
+          },
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "一般"
+          }
+        ],
+        "summary": "一般事类不宜用神克世（适用：占问方式＝自占；用神对世爻关系＝克；所问事项＝一般）"
+      },
+      "level": "CAUTION",
+      "text": "古法于用神克世，除求财等少数特例之外，俱以为不宜。",
+      "plainText": "一般情况下，所问的事反过来克自己，按古法视为不顺。求财等少数情况另算。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "外此数占，俱不宜用神而克世也。"
+    },
+    {
+      "id": "LY-B2A-020",
+      "category": "shiyong_guanxi",
+      "title": "财来克世须世能担",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "克"
+          },
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "求财"
+          },
+          {
+            "field": "yongHasRiyueSupport",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "shiTrend",
+            "op": "eq",
+            "value": "有兴"
+          }
+        ],
+        "summary": "财来克世须世能担（适用：占问方式＝自占；用神对世爻关系＝克；所问事项＝求财；用神得日月之一生扶＝是；世爻趋势＝有兴）"
+      },
+      "level": "GOOD",
+      "text": "问求财而得财爻克世，为例外之象。世爻有力能承，方作可得之论。",
+      "plainText": "问求财时财爻克世是例外，只要自己这一方站得稳，传统上认为可以得到。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "自占求财，卦见财爻作为用神动而克世爻，只要世爻旺相能承担财爻之克，即为有财的预兆"
+    },
+    {
+      "id": "LY-B2A-021",
+      "category": "shiyong_guanxi",
+      "title": "问行人用克世主速归",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "克"
+          }
+        ],
+        "summary": "问行人用克世主速归（适用：所问事项＝行人；用神对世爻关系＝克）"
+      },
+      "level": "GOOD",
+      "text": "问行人而用神冲克世爻，古诀以人将速归论，不计世爻旺衰。",
+      "plainText": "问在外的人回不回来，用神克世在传统经验里是快回来的信号。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "占问行人，得用神动而冲克世爻，却是行人将很快回来的兆头。"
+    },
+    {
+      "id": "LY-B2A-022",
+      "category": "shiyong_guanxi",
+      "title": "解忧之问子孙克世为解",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "心态卦"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "克"
+          }
+        ],
+        "summary": "解忧之问子孙克世为解（适用：占问方式＝心态卦；用神对世爻关系＝克）"
+      },
+      "level": "GOOD",
+      "text": "忧疑之问得子孙冲克持世之官鬼，古卜以忧虑消散论。",
+      "plainText": "因为担心某事而问，代表安心的子孙爻去克代表忧虑的世爻，被视为心里的顾虑可以放下。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "就是忧患之占的心态卦，得喜神子孙爻动而冲克世爻"
+    },
+    {
+      "id": "LY-B2A-023",
+      "category": "shiyong_guanxi",
+      "title": "克世特例不及回头之克",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "topic",
+            "op": "in",
+            "value": [
+              "求财",
+              "医药",
+              "行人"
+            ]
+          },
+          {
+            "field": "shiBackControlledByYong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "克世特例不及回头之克（适用：所问事项＝求财/医药/行人；世爻化用神回头克＝是）"
+      },
+      "level": "CAUTION",
+      "text": "求财、医药、行人三事中用神克世的特例，只限旁爻动克，不含世爻自化用神回头相克。",
+      "plainText": "这三类特例只适用于别的爻发动来克世爻。如果是世爻自己变出用神回头克它，就不能套用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "求财者、占病医药者、占行人者，这三类用神克世为吉利的事占，却不包括用神回头克世爻这种模式"
+    },
+    {
+      "id": "LY-B2A-024",
+      "category": "shiyong_guanxi",
+      "title": "自占世爻不入连动",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "isMovingShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "自占世爻不入连动（适用：占问方式＝自占；卦型＝动卦；世爻发动＝是）"
+      },
+      "level": "FAIR",
+      "text": "自占之卦，世爻虽动，只趋向本位变爻，不参与他爻连动，亦不作用于用神。",
+      "plainText": "问自己的事时，古卜一派认为世爻是终点，它就算发动也只看自己变成什么，不去影响别的爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "凡占问自身事情的卦象，在吉凶判断层面，世爻是不参与复合与连动的"
+    },
+    {
+      "id": "LY-B2A-025",
+      "category": "shiyong_guanxi",
+      "title": "卦意法之世动化用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "changesInto",
+            "op": "eq",
+            "value": "用神"
+          }
+        ],
+        "summary": "卦意法之世动化用（适用：占问方式＝自占；卦型＝动卦；变出之爻＝用神）"
+      },
+      "level": "GOOD",
+      "text": "卦理无可循时，世爻自化用神而不受回头作用，依卦意作用神临身论。化出忌神则反之。",
+      "plainText": "自己所在的爻发动后变成了用神，又不涉及回头生克，按卦意理解是事情来到自己身边。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "则直接以变出用神为福、变出忌神为祸的判断方法。"
+    },
+    {
+      "id": "LY-B2A-026",
+      "category": "shiyong_guanxi",
+      "title": "间爻生合世应为助力",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "jianyaoMove",
+            "op": "eq",
+            "value": "生合世应"
+          }
+        ],
+        "summary": "间爻生合世应为助力（适用：间爻发动类型＝生合世应）"
+      },
+      "level": "GOOD",
+      "text": "间爻发动不可概以阻隔论；动而生合世应者，反可得其中间之力。",
+      "plainText": "世应之间的爻代表过程或中间人。它发动后来帮助双方，说明中间环节反而是助力。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "若遇间爻发动，不可概以阻隔断之，若得动而生合世应，反得此辈之力。"
+    },
+    {
+      "id": "LY-B2A-027",
+      "category": "shiyong_guanxi",
+      "title": "间爻发动无指向主阻隔",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "jianyaoMove",
+            "op": "eq",
+            "value": "无指向"
+          }
+        ],
+        "summary": "间爻发动无指向主阻隔（适用：间爻发动类型＝无指向）"
+      },
+      "level": "MIXED",
+      "text": "间爻发动，先于卦理辨其喜忌；卦理不能解释者，方以事情经过多有阻隔论。",
+      "plainText": "中间的爻发动，又看不出它对用神或世爻起什么作用，这时才理解为过程中有阻碍。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "卦有间爻出现，应先从卦理上寻觅其喜忌定性，卦理上不能解释的，才可以阻隔论之"
+    },
+    {
+      "id": "LY-B2A-028",
+      "category": "jinggua_dufa",
+      "title": "无明动即归静卦",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "无明动即归静卦（适用：卦型＝静卦；分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "凡无明动、无变卦者皆归静卦；仅有暗动者亦然。断卦之前先辨动静。",
+      "plainText": "只要没有明动爻，就算静卦，只有暗动的也归这一类。静卦和动卦的看法不同，要先分清。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "只有暗动没有明动的卦象，自然属于静卦的范围内了。"
+    },
+    {
+      "id": "LY-B2A-029",
+      "category": "jinggua_dufa",
+      "title": "静卦旺爻可视同动爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "静卦旺爻可视同动爻（适用：明动爻数＝0；综合旺衰＝旺）"
+      },
+      "level": "FAIR",
+      "text": "静卦无动可依，旧法以旺相之静爻比照动卦之动爻，可生克其余静爻。",
+      "plainText": "按传统看法，全卦都不动时，有力的静爻能像动卦里的动爻那样影响其他爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "因在静卦中并不存在动爻，于是退而求次，静卦中旺相的静爻，功能就如同动卦中的动爻，可以生克作用其余静爻"
+    },
+    {
+      "id": "LY-B2A-030",
+      "category": "jinggua_dufa",
+      "title": "静卦形势平稳缓进",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "静卦形势平稳缓进（适用：卦型＝静卦；分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "静卦与静爻象形势平稳，进退舒缓，少见骤变。",
+      "plainText": "静卦通常表示事情平缓发展，不太会出现急剧变化。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "静卦和静爻表示形势平稳地发展，缓缓地变吉或者慢慢地变凶，没有剧烈的行动和改变。"
+    },
+    {
+      "id": "LY-B2A-031",
+      "category": "jinggua_dufa",
+      "title": "静卦用神持世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "shiIsRootless",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "shiIsBroken",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "静卦用神持世（适用：占问方式＝自占；卦型＝静卦；持世之爻角色＝用神；持世爻无根＝否；持世爻逢破＝否）"
+      },
+      "level": "GOOD",
+      "text": "自占静卦首察何爻持世。用神持世而有根无破，古卜径作顺遂之象。",
+      "plainText": "问自己的事得到静卦，先看世爻是什么。如果正是用神，而且卦里有生它的爻、它也没有被冲破，这一派认为比较顺利。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一般情况下，自问事摇得静卦，若得用神持世，不管世用旺衰与否，即属吉兆"
+    },
+    {
+      "id": "LY-B2A-032",
+      "category": "jinggua_dufa",
+      "title": "静卦忌神持世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "忌神"
+          }
+        ],
+        "summary": "静卦忌神持世（适用：占问方式＝自占；卦型＝静卦；持世之爻角色＝忌神）"
+      },
+      "level": "CAUTION",
+      "text": "自占静卦而忌神持世，古卜多径以事难成就论；特例之外，纵逢破亦然。",
+      "plainText": "静卦里克制用神的爻落在世爻上，这一派一般认为事情不易成。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "自问事摇得静卦忌神持世，则不用看世爻是旺或是囚、用神是兴或是衰"
+    },
+    {
+      "id": "LY-B2A-033",
+      "category": "jinggua_dufa",
+      "title": "静卦用神持世无根",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "shiIsRootless",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静卦用神持世无根（适用：占问方式＝自占；卦型＝静卦；持世之爻角色＝用神；持世爻无根＝是）"
+      },
+      "level": "MIXED",
+      "text": "持世之用神，其原神不现于本卦，谓之无根，伏爻与日月不计。短期或可维持，长久则乏力。",
+      "plainText": "用神持世，但卦面上缺了生助它的爻，就像湖水没有源头，短期尚可，时间一长就难以维持。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "用神持世见无根者，只可保事态短期内暂时无虞，但不利长久"
+    },
+    {
+      "id": "LY-B2A-034",
+      "category": "jinggua_dufa",
+      "title": "静卦用神持世逢破",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "shiIsBroken",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静卦用神持世逢破（适用：占问方式＝自占；卦型＝静卦；持世之爻角色＝用神；持世爻逢破＝是）"
+      },
+      "level": "CAUTION",
+      "text": "持世之用神逢月破或日破，原有顺势由此转折，为例外之象。",
+      "plainText": "用神虽然持世，却被月或日冲破，原来的有利格局就会打折扣。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "持世之爻遭月破或日破即为逢破。"
+    },
+    {
+      "id": "LY-B2A-035",
+      "category": "jinggua_dufa",
+      "title": "特例中忌神持世逢破反顺",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "in",
+            "value": [
+              "自占",
+              "心态卦"
+            ]
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "忌神"
+          },
+          {
+            "field": "shiIsBroken",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "topic",
+            "op": "in",
+            "value": [
+              "求财",
+              "医药",
+              "行人",
+              "解忧"
+            ]
+          }
+        ],
+        "summary": "特例中忌神持世逢破反顺（适用：占问方式＝自占/心态卦；卦型＝静卦；持世之爻角色＝忌神；持世爻逢破＝是；所问事项＝求财/医药/行人/解忧）"
+      },
+      "level": "GOOD",
+      "text": "忌神持世逢破反作顺论，仅限于受用神之克反利的四类事；其余事类仍依旧论。",
+      "plainText": "问求财、医药、行人、解忧这四类事时，静卦忌神持世又被冲破，这一派反而看作有利。其他事情不适用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "若是求财，摇得静卦忌神兄弟持世，无论逢月破、日破或冲起成暗动，都是得财的吉兆"
+    },
+    {
+      "id": "LY-B2A-036",
+      "category": "jinggua_dufa",
+      "title": "静卦用神生世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "生"
+          },
+          {
+            "field": "yongHasRiyueSupport",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongStrength",
+            "op": "in",
+            "value": [
+              "旺",
+              "中和"
+            ]
+          }
+        ],
+        "summary": "静卦用神生世（适用：占问方式＝自占；卦型＝静卦；用神对世爻关系＝生；用神得日月之一生扶＝是；用神综合旺衰＝旺/中和）"
+      },
+      "level": "GOOD",
+      "text": "静卦非用忌持世而用神生世，用神旺相，或得日月之一生扶而平相，即为有力，不必再察世爻。",
+      "plainText": "静卦第二步看用神是否生世爻。用神有日月中至少一方支持，这一派就认为事情对自己有利。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "静卦在用神生世关系下，用神即使在日月总体平相，但只要有日月之一生扶，称为用神有力"
+    },
+    {
+      "id": "LY-B2A-037",
+      "category": "jinggua_dufa",
+      "title": "静卦第三步分察世用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "shiRole",
+            "op": "in",
+            "value": [
+              "原神",
+              "仇神"
+            ]
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "无直接生克"
+          }
+        ],
+        "summary": "静卦第三步分察世用（适用：占问方式＝自占；卦型＝静卦；持世之爻角色＝原神/仇神；用神对世爻关系＝无直接生克）"
+      },
+      "level": "FAIR",
+      "text": "既非用忌持世，用神又无生克世爻，则分察世用旺衰，参照用旺世兴定之。",
+      "plainText": "前两步都对不上时，分别看用神和世爻在日月下的状态，再用“用旺世兴”的标准衡量。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "自占事摇得静卦，非用忌神持世格局，又不构成用神生克世爻格局，则参照动卦吉凶判断格局中的“用旺世兴”原则"
+    },
+    {
+      "id": "LY-B2A-038",
+      "category": "jinggua_dufa",
+      "title": "代占静卦不论持世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "主动代占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          }
+        ],
+        "summary": "代占静卦不论持世（适用：占问方式＝主动代占；卦型＝静卦）"
+      },
+      "level": "FAIR",
+      "text": "代占静卦，世爻不代表事主，不以何爻持世定成败，只察用神旺衰，近占兼参暗动。",
+      "plainText": "替别人问事得到静卦，不看世爻上是什么，只看用神强弱；问近期的事再参考暗动。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "若代占摇得静卦，只需看用神于日月组合的整体旺衰，若为近占，则参考暗动之爻"
+    },
+    {
+      "id": "LY-B2A-039",
+      "category": "jinggua_dufa",
+      "title": "静卦世克用或原神衰弱",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "staticWeakPoint",
+            "op": "in",
+            "value": [
+              "世克用神",
+              "原神衰弱"
+            ]
+          },
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "一般"
+          }
+        ],
+        "summary": "静卦世克用或原神衰弱（适用：占问方式＝自占；卦型＝静卦；静卦不利点＝世克用神/原神衰弱；所问事项＝一般）"
+      },
+      "level": "CAUTION",
+      "text": "一说自占静卦除世用之外兼察原神，世克用神或原神衰弱，一般作不顺论，仍须因事而定。",
+      "plainText": "另一种看法是，静卦里世爻去克用神，或者帮扶用神的原神太弱，一般不太顺利，具体还要看问的是什么。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "而用神克世，世爻克用神，元神衰而无用等属于不吉利。当然这一点也要看占事而定"
+    },
+    {
+      "id": "LY-B2A-040",
+      "category": "dufa_duodong",
+      "title": "独发为全卦关键",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 1
+          }
+        ],
+        "summary": "独发为全卦关键（适用：明动爻数＝1）"
+      },
+      "level": "FAIR",
+      "text": "惟一爻发动谓之独发，其动变趋向常为全卦最要之信息。",
+      "plainText": "全卦只有一个爻发动叫独发，这一个爻怎么变化，往往是判断的重点。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "所以独发之爻的趋势变化，往往成为事态方向最关键的演绎信息。"
+    },
+    {
+      "id": "LY-B2A-041",
+      "category": "dufa_duodong",
+      "title": "原神独发化废示后劲不足",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "field": "soloMove",
+            "op": "eq",
+            "value": "原神化废"
+          }
+        ],
+        "summary": "原神独发化废示后劲不足（适用：明动爻数＝1；独发形态＝原神化废）"
+      },
+      "level": "CAUTION",
+      "text": "原神独发而自化衰退，古卜卦例以为用神之源不继，不因其无用而径予略过。",
+      "plainText": "唯一的动爻本该帮扶用神，自己却变弱了，文献中的例子把这理解为后继乏力。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "事实上是元神发动变废的独发动兆，造成用神官鬼午火能源不继"
+    },
+    {
+      "id": "LY-B2A-042",
+      "category": "dufa_duodong",
+      "title": "独静与全动另属特例",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isRareMotion",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "独静与全动另属特例（适用：独静或全动＝是）"
+      },
+      "level": "FAIR",
+      "text": "五动一静称独静，六爻皆动称全动。古卜将其与独发并列为特殊卦型，惟原书此章仅存前言，未载细则，暂可依常法处理。",
+      "plainText": "五个爻动叫独静，六个爻全动叫全动。作者把它们列为特殊卦型，但现存原文没有展开具体方法，宜先按常规方法分析。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "称为“独静”的只有一个静爻的卦象；称为“全动”的全部是动爻的卦象。"
+    },
+    {
+      "id": "LY-B2A-043",
+      "category": "dufa_duodong",
+      "title": "多动先剔无用再整合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "多动先剔无用再整合（适用：明动爻数≥2；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "多爻同动，先剔去自化衰退之动爻，其余有用动爻先相互整合，再以整体指向世用。",
+      "plainText": "好几个爻一起动时，先去掉自身变弱的，再把剩下的合起来分析，最后看整体指向哪里。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "如卦中出现有多爻同动，在剔除掉无用动爻之后，各有用的动爻先通过相互间的作用关系整合"
+    },
+    {
+      "id": "LY-B2A-044",
+      "category": "dufa_duodong",
+      "title": "合局优先于单爻连动",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "合局优先于单爻连动（适用：明动爻数≥2；三合成局＝是）"
+      },
+      "level": "FAIR",
+      "text": "多动而能合成三合局者，先以合局整体之方向论，不以单爻连动论。",
+      "plainText": "几个动爻能组成三合局时，优先按整个合局的方向判断。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "三合局优先于单爻的连动。多爻连动而复合出三合局的，必须优先以三合局方向来论旺衰"
+    },
+    {
+      "id": "LY-B2A-045",
+      "category": "dufa_duodong",
+      "title": "连动相生聚力于一端",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "compoundMode",
+            "op": "eq",
+            "value": "连续相生"
+          }
+        ],
+        "summary": "连动相生聚力于一端（适用：连动模式＝连续相生）"
+      },
+      "level": "FAIR",
+      "text": "诸动爻递次相生，力量汇于链末之一爻，再由该爻作用世用。",
+      "plainText": "几个动爻一个生一个，力量集中到最后一个，由它去影响用神或世爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "数动爻彼此力量先复合构成连动相生，再以整合形式指向作用世爻或用神"
+    },
+    {
+      "id": "LY-B2A-046",
+      "category": "dufa_duodong",
+      "title": "连动相克先论抵消",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "compoundMode",
+            "op": "eq",
+            "value": "相互对抗"
+          }
+        ],
+        "summary": "连动相克先论抵消（适用：连动模式＝相互对抗）"
+      },
+      "level": "MIXED",
+      "text": "诸动爻之间相克对抗，先论其内部制衡，再察余势之所向。",
+      "plainText": "动爻之间互相克制时，先看它们内部谁牵制谁，再判断剩下的力量影响谁。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "数动爻彼此力量先构成连动相克，相互对抗而抵消"
+    },
+    {
+      "id": "LY-B2A-047",
+      "category": "dongbian_shengke",
+      "title": "动变组合为主导",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "动变组合为主导（适用：卦型＝动卦；分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "一般动卦以动变组合为内因，主导趋向；日月组合为外因，多不能改其方向。",
+      "plainText": "有动爻时，这一派把动变看作决定走向的主要因素，日月更像外部环境。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "在一般的多数情况下，“动变组合”是一卦吉凶判断的主导因素"
+    },
+    {
+      "id": "LY-B2A-048",
+      "category": "dongbian_shengke",
+      "title": "动兆指向惟一",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "动兆指向惟一（适用：明动＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "评判成败时，一个动兆只有一个作用方向，生此则不克彼，归宿在用神或世爻。",
+      "plainText": "判断结果时，每个动爻只选一个作用对象，不能同时去影响好几处。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "“动变组合”却有明确的专向目标，作用方向只有一个爻，生此就不克彼"
+    },
+    {
+      "id": "LY-B2A-049",
+      "category": "dongbian_shengke",
+      "title": "自化衰退为无用动爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          },
+          {
+            "field": "changeOutcome",
+            "op": "eq",
+            "value": "趋弱"
+          }
+        ],
+        "summary": "自化衰退为无用动爻（适用：动爻功能＝作用他爻；自化结果＝趋弱）"
+      },
+      "level": "FAIR",
+      "text": "作用他爻之动爻，自化回头克、化退、化绝或无回头作用之化破化散者，古卜列为无用，评判成效时剔除。",
+      "plainText": "一个动爻自己变化后变弱了，这一派在判断结果时就当作它没有发动。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "有用动爻则有能力生克冲合墓世用，而无用动爻却动了如同没动一样"
+    },
+    {
+      "id": "LY-B2A-050",
+      "category": "dongbian_shengke",
+      "title": "无用动爻细节层仍可参",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          },
+          {
+            "field": "changeOutcome",
+            "op": "eq",
+            "value": "趋弱"
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "应期细节"
+          }
+        ],
+        "summary": "无用动爻细节层仍可参（适用：动爻功能＝作用他爻；自化结果＝趋弱；评判层面＝应期细节）"
+      },
+      "level": "FAIR",
+      "text": "有用无用之别只存于成败评判；入应期与细节层面，凡动皆有所提示。",
+      "plainText": "被判为无用的动爻，在看细节和推时间时仍然可以拿来参考。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "到了细节层面已经没有所谓有用无用的定性标签，只要是发动了的爻，它就具备了某方面的提示寓意。"
+    },
+    {
+      "id": "LY-B2A-051",
+      "category": "dongbian_shengke",
+      "title": "化临日月而无回头作用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化临旺"
+          }
+        ],
+        "summary": "化临日月而无回头作用（适用：动变标签含化临旺）"
+      },
+      "level": "FAIR",
+      "text": "动而化出临日月或合月之支，且无回头生克冲合墓者，古卜列为趋旺之一式。",
+      "plainText": "变出的爻正好是当月、当天的地支或与月相合，又没有回头作用，这一派算作变强。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "爻动变出临日月之爻，或合月之爻，且变爻不产生回头的生克冲合墓。"
+    },
+    {
+      "id": "LY-B2A-052",
+      "category": "dongbian_shengke",
+      "title": "化变矛盾以内因为主",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasInnerOuterConflict",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "化变矛盾以内因为主（适用：化变内外因相左＝是）"
+      },
+      "level": "FAIR",
+      "text": "同一动变两势相左，如化破兼化进、化临日月兼化绝，以外因从内因，取进退、化绝等卦内因素定性。",
+      "plainText": "同一个变化里有相反信号时，以进退、生克这类卦内关系为准，日月造成的破或旺让位。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "在吉凶定性阶段，静因外因要服从于动因内因"
+    },
+    {
+      "id": "LY-B2A-053",
+      "category": "dongbian_shengke",
+      "title": "受回头克而有援短期可用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          },
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头克"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "近期"
+          },
+          {
+            "field": "hasSupport",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "受回头克而有援短期可用（适用：动爻功能＝作用他爻；动变标签含回头克；时间跨度＝近期；得日辰生、动爻生或回头生＝是）"
+      },
+      "level": "MIXED",
+      "text": "一说动爻化回头克，若值日月或得他动爻相生，问短期之事仍暂有其用。",
+      "plainText": "另一种看法：动爻虽然被变爻回头克，但自身有日月或其他动爻帮扶，问短期的事时还暂时起作用。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "当然这个寅木如果是值日或月建，或者有其他动爻来生，那么这个寅木在测短期事情时还是有用的！"
+    },
+    {
+      "id": "LY-B2A-054",
+      "category": "dongbian_shengke",
+      "title": "有用动爻虽衰亦能作用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "有用动爻虽衰亦能作用（适用：动爻功能＝作用他爻；综合旺衰＝衰）"
+      },
+      "level": "FAIR",
+      "text": "有用动爻即使日月休囚，仍能作用于目标静爻，所别只在时间迟速。",
+      "plainText": "只要算有用动爻，即使在日月下偏弱，也照样能影响静爻，只是见效时间不同。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一般来说动卦中的动爻即使是休囚衰弱而动，只要它是属于有用动爻，也有能力生克冲合目标静爻，只在于作用时间上存在区别。"
+    },
+    {
+      "id": "LY-B2A-055",
+      "category": "dongbian_shengke",
+      "title": "动而无的则归冲合墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          },
+          {
+            "field": "targetsShiyong",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "动而无的则归冲合墓（适用：动爻功能＝作用他爻；直接作用世用＝否）"
+      },
+      "level": "FAIR",
+      "text": "有用动爻不直接作用世用时，可对旁爻施冲、合、墓，以求间接达于世用。",
+      "plainText": "动爻跟用神、世爻都没有直接关系时，可以看它能不能通过冲、合、墓别的爻，间接影响到目标。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "动爻试图通过作用这些爻，从而达到间接性地对用神与世爻产生作用的目的"
+    },
+    {
+      "id": "LY-B2A-056",
+      "category": "dongbian_shengke",
+      "title": "变卦静位不作动变论",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "纠偏"
+          }
+        ],
+        "summary": "变卦静位不作动变论（适用：卦型＝动卦；分析阶段＝纠偏）"
+      },
+      "level": "FAIR",
+      "text": "动卦只取明动所化之爻论关系，不可将变卦对位之静爻套作回头生克或进退。",
+      "plainText": "只有真正发动的爻才有变爻。没动的爻不要拿去和变卦同一位置的爻论生克。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "把主卦中的静爻和变卦中的同爻位的爻一起看，从而衍生出什么回头生克，进退神等等作用关系"
+    },
+    {
+      "id": "LY-B2A-057",
+      "category": "yuejian_richen",
+      "title": "高层之旺胜一般之衰",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "highLowConflict",
+            "op": "eq",
+            "value": "高旺低衰"
+          }
+        ],
+        "summary": "高层之旺胜一般之衰（适用：日月高低层力量相反＝高旺低衰）"
+      },
+      "level": "GOOD",
+      "text": "古卜以临日月、月合及静爻得日合为高层之旺，虽遇一般之克，综合仍旺。此为其一家分层之法。",
+      "plainText": "这一派认为，与日月同支、被月合，或静爻被日合，分量较重，即使另一方来克，总体仍算旺。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "其中爻得月建、爻得月合为高层次的旺相，其余属于一般层次的旺相"
+    },
+    {
+      "id": "LY-B2A-058",
+      "category": "yuejian_richen",
+      "title": "高层之衰胜一般之旺",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "highLowConflict",
+            "op": "eq",
+            "value": "高衰低旺"
+          }
+        ],
+        "summary": "高层之衰胜一般之旺（适用：日月高低层力量相反＝高衰低旺）"
+      },
+      "level": "CAUTION",
+      "text": "月破属高层之衰，仅得一般之相生相扶者，综合仍衰。",
+      "plainText": "同一派还认为，月破的分量比普通的相生更重，所以月破又只得到一般帮扶时，总体仍偏弱。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "其中爻遭月破为高层次的衰相，其余属一般层次的衰相"
+    },
+    {
+      "id": "LY-B2A-059",
+      "category": "yuejian_richen",
+      "title": "月令两义参以实情",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "monthDualMeaning",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月令两义参以实情（适用：月与爻双重关系＝是）"
+      },
+      "level": "FAIR",
+      "text": "土爻逢土月之冲而同气，或月合而带克，两义并存时，宜对照实情取其一。",
+      "plainText": "比如土月冲土爻，既可论冲也可论扶。这种情况要对照事情的实际情况来选。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "正确方法应是对照事情客观现状为依据作判断"
+    },
+    {
+      "id": "LY-B2A-060",
+      "category": "yuejian_richen",
+      "title": "日月单向施于卦爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "日月单向施于卦爻（适用：分析阶段＝旺衰；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "日月可施作于诸爻，卦爻不能反施于日月，受其影响者恒为爻本身。",
+      "plainText": "日月会影响卦里的爻，爻却影响不了日月。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "日月与卦中各爻的关系，其实只是单向性的"
+    },
+    {
+      "id": "LY-B2A-061",
+      "category": "yuejian_richen",
+      "title": "月令时效卦以月令为重",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "withinMonth",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月令时效卦以月令为重（适用：月内完结＝是）"
+      },
+      "level": "FAIR",
+      "text": "事前确知全程于当月完结者，古卜称月令时效卦，世用临月或逢月破可独立定向。",
+      "plainText": "如果事先确定事情这个月内就会结束，这一派让月建说了算，临月或月破的影响会压过其他因素。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "就是指所问占的事情，不管成与败，它的整个进程与结局，都将会在当月之内完成。"
+    },
+    {
+      "id": "LY-B2A-062",
+      "category": "yuejian_richen",
+      "title": "月主既往、日主当前",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "应期细节"
+          }
+        ],
+        "summary": "月主既往、日主当前（适用：分析阶段＝旺衰；评判层面＝应期细节）"
+      },
+      "level": "FAIR",
+      "text": "一说起卦之月表示一向以来之态，起卦之日表示当前之态，推后续走势仍以此为基。",
+      "plainText": "有作者把起卦月份看作事情一直以来的背景，把当天看作眼下的状态。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "原象月令表示事情开始以来的状态；原象日辰表示当前的状态"
+    },
+    {
+      "id": "LY-B2A-063",
+      "category": "xunkong",
+      "title": "用神平相逢空亦作真空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "中和"
+          }
+        ],
+        "summary": "用神平相逢空亦作真空（适用：该爻相对所问之事的角色＝用神；旬空＝是；明动＝否；综合旺衰＝中和）"
+      },
+      "level": "CAUTION",
+      "text": "古卜之用神须旺，故静止之用神虽属平相而逢空，亦归空而难用之列。此说较通行口径为严。",
+      "plainText": "这一派对用神要求较严。用神不动、力量只是中平又逢空，也被看作难以起作用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "因此针对用神而言，真空的范围就是：静而整体不旺相的空爻。"
+    },
+    {
+      "id": "LY-B2A-064",
+      "category": "xunkong",
+      "title": "世爻得一生扶则空而不真",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "shiHasSupport",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "in",
+            "value": [
+              "中和",
+              "衰"
+            ]
+          }
+        ],
+        "summary": "世爻得一生扶则空而不真（适用：该爻相对所问之事的角色＝世爻；旬空＝是；明动＝否；世爻得日月之一生扶＝是；综合旺衰＝中和/衰）"
+      },
+      "level": "FAIR",
+      "text": "静空之世爻未受动克，但得日月之一生扶，虽总体不旺，仍作假空。",
+      "plainText": "世爻的标准宽一些，只要没有被动爻克，又得到日或月一方帮扶，逢空也不算真的落空。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "世爻在得日月其一生扶状态下出现静空，即使总体衰败也不算真空"
+    },
+    {
+      "id": "LY-B2A-065",
+      "category": "xunkong",
+      "title": "空亡于应期层一律作空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "应期细节"
+          }
+        ],
+        "summary": "空亡于应期层一律作空（适用：旬空＝是；评判层面＝应期细节）"
+      },
+      "level": "FAIR",
+      "text": "真假之辨专属成败评判；至应期细节，假空者亦须待出空方见其用。",
+      "plainText": "判断结果时可以忽略的旬空，推算时间时仍要考虑，等出空之后才显现。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "不论吉凶层面上属真空假空，在应期细节层面一律看作是空亡"
+    },
+    {
+      "id": "LY-B2A-066",
+      "category": "xunkong",
+      "title": "解忧之问喜神逢空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "心态卦"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "解忧之问喜神逢空（适用：占问方式＝心态卦；该爻相对所问之事的角色＝用神；旬空＝是）"
+      },
+      "level": "MIXED",
+      "text": "忧疑之问而子孙逢空，古卜以近期心绪未宁、终将安定论之。",
+      "plainText": "因担心而问，代表安心的子孙爻逢空，这一派认为短期内还放不下心，最后会平稳下来。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "忧患心态之占，若占得喜神子孙爻逢空，反是忧患短期内无法了结"
+    },
+    {
+      "id": "LY-B2A-067",
+      "category": "xunkong",
+      "title": "起卦日月本身不论空",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旬空"
+          }
+        ],
+        "summary": "起卦日月本身不论空（适用：分析阶段＝旬空）"
+      },
+      "level": "FAIR",
+      "text": "旬空惟落于卦爻。月支纵与空支相同，月建亦不作空论。",
+      "plainText": "旬空只标在卦里的爻上。月份的地支就算和空亡相同，月建本身也不空。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "在六爻体系中，旬空只体现在卦爻，而不能体现在作为公共资源的起卦时空上。"
+    },
+    {
+      "id": "LY-B2A-068",
+      "category": "yuepo_ripo_andong",
+      "title": "月破复受动变之伤为真破",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "selfWeakens",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月破复受动变之伤为真破（适用：月破＝是；本爻另受动变之伤＝是）"
+      },
+      "level": "CAUTION",
+      "text": "月破之爻复受卦中动克，或自化回头克、墓、绝，多属真破。",
+      "plainText": "一个爻月破之后，又被别的动爻克制，或者自己变成不利的状态，通常就当作真破。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "如果这个爻再被卦中其他动爻克，或者其是动爻而自化回头克、墓、绝等，那么这个爻基本就是真月破了。"
+    },
+    {
+      "id": "LY-B2A-069",
+      "category": "yuepo_ripo_andong",
+      "title": "化破而能回头者非真破",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化破"
+          },
+          {
+            "field": "hasHuitou",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "化破而能回头者非真破（适用：动变标签含化破；含回头生克＝是）"
+      },
+      "level": "FAIR",
+      "text": "所化之支虽破而能回头作用于本位，或呈化进之势，古卜皆作假破。",
+      "plainText": "变出的爻虽然逢破，但它能回头作用于原来的爻，或者属于化进，这一派不把它算作真破。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "虽动而化破，但变爻可回头作用动爻者不为真破"
+    },
+    {
+      "id": "LY-B2A-070",
+      "category": "yuepo_ripo_andong",
+      "title": "冲破兼克者力重",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isClashWithControl",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "冲破兼克者力重（适用：月破＝是；冲中带克＝是）"
+      },
+      "level": "FAIR",
+      "text": "同为月破，冲中带克者力度较大，只冲不克者较小。",
+      "plainText": "同样是月破，如果月建冲的同时还克它，影响会更重一些。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "连冲带克力度大，只冲不克力度小"
+    },
+    {
+      "id": "LY-B2A-071",
+      "category": "yuepo_ripo_andong",
+      "title": "得季末余气受冲为暗动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "hasYuqi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "得季末余气受冲为暗动（适用：与日辰六冲＝是；明动＝否；得月令余气＝是）"
+      },
+      "level": "FAIR",
+      "text": "水在丑月、木在辰月、火在未月、金在戌月，谓得月气，受日冲亦作暗动。",
+      "plainText": "季节末月里还留有上一季的余气，比如木爻在辰月。这时被日辰冲，也算暗动。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "古论月令之气，指的是亥子水爻气在丑月，寅卯木爻气在辰月，巳午火爻气在未月，申酉金爻气在戌月。"
+    },
+    {
+      "id": "LY-B2A-072",
+      "category": "yuepo_ripo_andong",
+      "title": "休囚得动生受冲转暗动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "monthSupports",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "movingGeneratesMe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "休囚得动生受冲转暗动（适用：与日辰六冲＝是；明动＝否；月建生扶该爻＝否；得有效动爻之生＝是）"
+      },
+      "level": "FAIR",
+      "text": "静爻虽失月令，受日冲之际另得有用动爻相生，转作暗动。",
+      "plainText": "静爻本来不得月令，但有别的动爻生它，这时再被日辰冲，就算暗动而不是日破。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "静爻虽在月令休囚，但在受日冲的同时又得动爻来生旺，为冲起暗动，谓之动爻趋旺。"
+    },
+    {
+      "id": "LY-B2A-073",
+      "category": "yuepo_ripo_andong",
+      "title": "用神得旺则世爻受冲皆起",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongTrend",
+            "op": "eq",
+            "value": "趋旺"
+          },
+          {
+            "field": "shiDayChong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神得旺则世爻受冲皆起（适用：用神趋势＝趋旺；世爻受日冲＝是）"
+      },
+      "level": "FAIR",
+      "text": "古卜一说：用神已得旺相，则世爻受日冲不论旺衰，俱作暗动。",
+      "plainText": "这是作者自己总结的一条：用神已经有力时，世爻被日辰冲，不管强弱都当作暗动。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "问事若用神得旺相，同时世爻若受日令冲动，则无论其旺衰，皆算冲起暗动。"
+    },
+    {
+      "id": "LY-B2A-074",
+      "category": "yuepo_ripo_andong",
+      "title": "空爻受日冲之异说",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "空爻受日冲之异说（适用：旬空＝是；与日辰六冲＝是；明动＝否）"
+      },
+      "level": "FAIR",
+      "text": "古卜以静空受日冲，不论旺衰皆为冲空暗动；张德则谓只复其不空之静，不成暗动。二者均异于以旺衰分判之常法。",
+      "plainText": "空爻被日辰冲，各家说法不同。古卜一派不论强弱都算暗动，也有人认为只是恢复为普通静爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "静爻正处于旬空状态下受日冲，为冲起暗动。谓之冲空。"
+    },
+    {
+      "id": "LY-B2A-075",
+      "category": "yuepo_ripo_andong",
+      "title": "明动受冲不为散",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          }
+        ],
+        "summary": "明动受冲不为散（适用：与日辰六冲＝是；明动＝是；动爻功能＝作用他爻）"
+      },
+      "level": "FAIR",
+      "text": "明动之爻受日冲，古卜不论旺衰，皆谓动不为散，评定成效不因之减。",
+      "plainText": "已经发动的爻被日辰冲，这一派认为不会因此被冲散。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "明动之爻受日冲，不论旺衰，皆属冲起有用"
+    },
+    {
+      "id": "LY-B2A-076",
+      "category": "yuepo_ripo_andong",
+      "title": "变爻得月受冲为化暗动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bianDayChong",
+            "op": "eq",
+            "value": "旺冲"
+          }
+        ],
+        "summary": "变爻得月受冲为化暗动（适用：变爻受日冲＝旺冲）"
+      },
+      "level": "FAIR",
+      "text": "变爻受日冲，唯依月令定其旺衰。得月而冲为化暗动，短期仍有其用。",
+      "plainText": "变爻被日辰冲时只看月令。得月令的叫化暗动，短期内仍有作用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "得月旺而受日冲的变爻，可定义为冲起，称为化暗动"
+    },
+    {
+      "id": "LY-B2A-077",
+      "category": "yuepo_ripo_andong",
+      "title": "变爻失令受冲为化散",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bianDayChong",
+            "op": "eq",
+            "value": "衰冲"
+          }
+        ],
+        "summary": "变爻失令受冲为化散（适用：变爻受日冲＝衰冲）"
+      },
+      "level": "CAUTION",
+      "text": "变爻失月令而受日冲，为化散，古卜以之与化破同列。",
+      "plainText": "变爻不得月令又被日辰冲，叫化散，传统上和化破一样看作力量转弱。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "遭月衰囚而受日冲的变爻，可定义为冲散，称为化日破或叫化散。"
+    },
+    {
+      "id": "LY-B2A-078",
+      "category": "yuepo_ripo_andong",
+      "title": "远问之中暗动难任",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          }
+        ],
+        "summary": "远问之中暗动难任（适用：暗动＝是；时间跨度＝远期）"
+      },
+      "level": "FAIR",
+      "text": "暗动借日冲而起，力不持久。古卜于长久之问不以之为凭；张德则持异议，谓原象日辰持久有权。",
+      "plainText": "古卜一派认为暗动只在短期有效，问长久的事时不把它当主力。也有作者不同意这种限制。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "它介乎于动静爻之间，只能在短事之测的范围内产生作用"
+    },
+    {
+      "id": "LY-B2A-079",
+      "category": "jintuishen",
+      "title": "短事之问进退只作发动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isJinTui",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "数日"
+          }
+        ],
+        "summary": "短事之问进退只作发动（适用：含化进神或化退神＝是；时间跨度＝数日）"
+      },
+      "level": "FAIR",
+      "text": "进退之效须借时日缓冲。数日可决之问，古卜多以发动论而不论进退。",
+      "plainText": "进退需要一段时间才显现。问几天内的事，这一派通常只当作普通动爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一般周期在数天内断事之问，卦中出现化进化退，基本上可以确定是真发动假进退。"
+    },
+    {
+      "id": "LY-B2A-080",
+      "category": "jintuishen",
+      "title": "心态卦中进退只作发动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isJinTui",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "心态卦"
+          }
+        ],
+        "summary": "心态卦中进退只作发动（适用：含化进神或化退神＝是；占问方式＝心态卦）"
+      },
+      "level": "FAIR",
+      "text": "心态卦所映为一时之心绪，其间化进化退，于成败层俱以发动论。",
+      "plainText": "问当下心情的卦反映的是一时状态，这一派不分进退，只当作发动。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "但凡心态卦中出现化进化退的动爻，其实都没有进或退的区别"
+    },
+    {
+      "id": "LY-B2A-081",
+      "category": "jintuishen",
+      "title": "往来之问进主远、退主近",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isJinTui",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "topic",
+            "op": "in",
+            "value": [
+              "行人",
+              "出行"
+            ]
+          }
+        ],
+        "summary": "往来之问进主远、退主近（适用：含化进神或化退神＝是；该爻相对所问之事的角色＝用神；所问事项＝行人/出行）"
+      },
+      "level": "FAIR",
+      "text": "问往来者，进退化为行止之喻：化进主远去，化退主归近，不以旺衰论。",
+      "plainText": "问出行或归期时，化进表示走远，化退表示靠近或回来，不再按强弱理解。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一般以摇卦者为轴心，行人远离摇卦者他去谓之化进，行人向摇卦者靠近谓之化退"
+    },
+    {
+      "id": "LY-B2A-082",
+      "category": "jintuishen",
+      "title": "化退而一支尚旺待休囚乃退",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化退神"
+          },
+          {
+            "field": "jinTuiOneWeak",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "化退而一支尚旺待休囚乃退（适用：动变标签含化退神；进退二支一强一弱＝是）",
+        "timing": [
+          "休囚"
+        ]
+      },
+      "level": "MIXED",
+      "text": "动变二支尚有一旺，退势不即显，待其休囚之时而退。",
+      "plainText": "化退神时如果其中一方还有力，不会马上退，要等到它转弱的时候。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "动爻与其变爻，有一旺相，待休囚之日而退"
+    },
+    {
+      "id": "LY-B2A-083",
+      "category": "jintuishen",
+      "title": "化退逢空破待填而退",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化退神"
+          },
+          {
+            "field": "changedKongOrPo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "化退逢空破待填而退（适用：动变标签含化退神；变爻旬空或月破＝是）",
+        "timing": [
+          "填实"
+        ]
+      },
+      "level": "MIXED",
+      "text": "化退之二支有一逢空破，退意暂悬，待填实之时而退。",
+      "plainText": "化退时遇到旬空或被冲破，退的过程会推迟到补实之后。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "动爻与其变爻，有一空破，待填实之日而退"
+    },
+    {
+      "id": "LY-B2A-084",
+      "category": "sanhe",
+      "title": "动变三合限初三与四上",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanhePattern",
+            "op": "in",
+            "value": [
+              "内卦",
+              "外卦"
+            ]
+          }
+        ],
+        "summary": "动变三合限初三与四上（适用：限爻位三合＝内卦/外卦）"
+      },
+      "level": "FAIR",
+      "text": "动变合成之三合，多以内卦初、三两爻或外卦四、上两爻同动为基本架构。",
+      "plainText": "动爻和变爻凑成三合局，通常要求初爻和三爻同动，或者四爻和上爻同动。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "六爻中三合局的基本架构是：初爻、三爻均动化而组成三合局；四爻、上爻均动化而组成三合局。"
+    },
+    {
+      "id": "LY-B2A-085",
+      "category": "sanhe",
+      "title": "成败层三合不借日月与静爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasSanhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "成败层三合不借日月与静爻（适用：检出三合候选＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "古卜严法：成败层面之三合全由卦中动变构成，不容日月补齐，亦不取静爻。",
+      "plainText": "古卜一派对三合要求很严，判断结果时只用卦里发动或变出的爻，不借日月，也不算静爻。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一是形成三合局的爻全是卦中的动变之爻，不含日月也不含静爻"
+    },
+    {
+      "id": "LY-B2A-086",
+      "category": "sanhe",
+      "title": "世用同入合局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "shiyongInSanhe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世用同入合局（适用：占问方式＝自占；世用同入三合局＝是）"
+      },
+      "level": "GOOD",
+      "text": "世爻与用神同居一局，所成非忌神局，世爻又无回头之克，为自占之顺局。",
+      "plainText": "自己和所求的事聚在同一个三合局里，合成的又不是制约力量，这一派看作顺利。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "自占事，用神与世爻同在三合局内，形成的不是忌神局，而且世爻没有动变回头克"
+    },
+    {
+      "id": "LY-B2A-087",
+      "category": "sanhe",
+      "title": "中神不旺合而不化",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheCoreStrong",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "中神不旺合而不化（适用：三合成局＝是；三合中神旺相＝否）",
+        "timing": [
+          "中神生旺"
+        ]
+      },
+      "level": "MIXED",
+      "text": "三合本在拱扶中神。中神不旺则合而不化，暂成牵绊，待中神转旺方化。",
+      "plainText": "三合局围绕中间那个地支聚合。它不够有力时只是牵在一起，要等它变旺才真正成势。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "必须中神旺相才能顺利合化，否则合而不化为绊住，须待中神趋旺之时方可合化。"
+    },
+    {
+      "id": "LY-B2A-088",
+      "category": "sanhe",
+      "title": "局中多一动支待去留",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheHasDuplicate",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          }
+        ],
+        "summary": "局中多一动支待去留（适用：局中某支重复＝是；卦型＝动卦）",
+        "timing": [
+          "冲合多余之支"
+        ]
+      },
+      "level": "MIXED",
+      "text": "一说与“多字加力”相反：局中多一动支则局不成，须冲去或合住其多方成。",
+      "plainText": "还有一种相反的看法：三合局多出一个重复的动爻反而不成局，要把多出的那个冲开或合住。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "三合局之支，多一支发动也不可成局，必须把多余的一支冲去或合住方可成局"
+    },
+    {
+      "id": "LY-B2A-089",
+      "category": "liuhe_liuchong",
+      "title": "旺静受纯冲动而兴起",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveClashPure",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "旺静受纯冲动而兴起（适用：受动爻纯冲＝是；综合旺衰＝旺）"
+      },
+      "level": "GOOD",
+      "text": "静爻受动爻之冲而不带克，自身旺者反被冲起。",
+      "plainText": "静爻自己有力，被只冲不克的动爻冲动，反而会被带动起来。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "因此动爻冲静爻而冲中不克者，只要被冲静爻旺相则受动冲不凶反吉利"
+    },
+    {
+      "id": "LY-B2A-090",
+      "category": "liuhe_liuchong",
+      "title": "衰静受纯冲则被动散",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "moveClashPure",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "衰静受纯冲则被动散（适用：受动爻纯冲＝是；综合旺衰＝衰）"
+      },
+      "level": "CAUTION",
+      "text": "静爻自身衰弱而受动爻纯冲，古卜以冲散论。",
+      "plainText": "静爻本身偏弱，被别的动爻一冲就容易散。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "申金旺则被冲起不衰，申金弱则被冲破而衰败。"
+    },
+    {
+      "id": "LY-B2A-091",
+      "category": "liuhe_liuchong",
+      "title": "趋合无生克看受者强弱",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movePullPure",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "趋合无生克看受者强弱（适用：受动爻纯合＝是）"
+      },
+      "level": "MIXED",
+      "text": "动而纯合静爻谓之趋合：静爻旺则受益更旺，弱则反被牵引转弱。",
+      "plainText": "动爻来合静爻、彼此没有生克时，要看静爻本身：强的更强，弱的反被牵走。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "辰土若显旺，则能把酉金吸引过来而更显旺相，若辰土衰弱，则会立足不稳反被酉金吸引而显出衰相。"
+    },
+    {
+      "id": "LY-B2A-092",
+      "category": "liuhe_liuchong",
+      "title": "合冲带生克者先论生克",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasLiuhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "合冲带生克者先论生克（适用：涉及六合＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "动静之间合中带生克或冲中带克，评判成败时以生克为断；推应期时仍可论合。",
+      "plainText": "合或冲里同时含有生克的，判断结果时先按生克算，推时间时再考虑合。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "此两种动而趋合的形式，在吉凶判断层面并不能作合断，而必须按生与克来分析。"
+    },
+    {
+      "id": "LY-B2A-093",
+      "category": "liuhe_liuchong",
+      "title": "绊只施于动爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "绊只施于动爻（适用：与日辰六合＝是；明动＝否）"
+      },
+      "level": "FAIR",
+      "text": "合绊有日绊、动绊、化绊三式，俱指动爻而言；静爻逢合不作绊论。",
+      "plainText": "所谓被合绊住，只针对动爻。静爻遇到合，不算被绊住。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "动爻有绊而静爻没有绊，动爻合绊有三：日建合动爻曰日绊、动爻与另一动爻合曰动绊、动爻与本位变爻合曰化绊。"
+    },
+    {
+      "id": "LY-B2A-094",
+      "category": "liuhe_liuchong",
+      "title": "半卦全动化绊为真绊",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bondIsTrue",
+            "op": "eq",
+            "value": "全绊"
+          }
+        ],
+        "summary": "半卦全动化绊为真绊（适用：真绊情形＝全绊）"
+      },
+      "level": "CAUTION",
+      "text": "内卦或外卦三爻全动而化绊，古卜定为真绊，事多悬延。",
+      "plainText": "上半卦或下半卦三个爻全部发动并被合住，这一派认为事情容易搁置。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "卦象出现外卦三爻全部动而化绊，或内卦三爻全部动而化绊"
+    },
+    {
+      "id": "LY-B2A-095",
+      "category": "liuhe_liuchong",
+      "title": "限时之问逢绊难如期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bondIsTrue",
+            "op": "eq",
+            "value": "限时"
+          }
+        ],
+        "summary": "限时之问逢绊难如期（适用：真绊情形＝限时）"
+      },
+      "level": "CAUTION",
+      "text": "有明确期限或既定行程之短期事而逢绊，古卜作真绊，谓期内难如所愿；另有论者以为终属暂悬。",
+      "plainText": "事情有明确的截止时间，卦里又出现合绊，这一派认为期限内不易落实。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "就是有着明确的目标期限、或行程计划清晰的短期性事占"
+    },
+    {
+      "id": "LY-B2A-096",
+      "category": "liuhe_liuchong",
+      "title": "动卦之本卦六冲主现状",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "isLiuChong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动卦之本卦六冲主现状（适用：卦型＝动卦；本卦为六冲卦＝是）"
+      },
+      "level": "FAIR",
+      "text": "动卦以本卦六冲映照近况之骤起，对最终走向影响有限。",
+      "plainText": "有动爻的卦里，本卦是六冲多半说明近况来得突然，对最终走向影响不大。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "它反映的是一种现状性质的信息，而不是未来趋势的信息"
+    },
+    {
+      "id": "LY-B2A-097",
+      "category": "liuhe_liuchong",
+      "title": "远问逢终局六冲难持久",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaBecomes",
+            "op": "eq",
+            "value": "六冲"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          }
+        ],
+        "summary": "远问逢终局六冲难持久（适用：终局卦体＝六冲；时间跨度＝远期）"
+      },
+      "level": "MIXED",
+      "text": "静卦六冲或卦变六冲，问长远之事多见后劲不足，然于不利之势亦有冲淡之效。",
+      "plainText": "问长远的事遇到六冲收尾，一般认为不太持久，无论原本走向好坏都会被削弱。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "即使占得好预期，也多因中途而废或后劲不济而影响吉兆的成色"
+    },
+    {
+      "id": "LY-B2A-098",
+      "category": "liuhe_liuchong",
+      "title": "六合复变六合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "chongheTransition",
+            "op": "eq",
+            "value": "六合变六合"
+          }
+        ],
+        "summary": "六合复变六合（适用：本变卦冲合转换＝六合变六合）"
+      },
+      "level": "FAIR",
+      "text": "合而复合，迁延纠缠之象更显，其本身不定成败。",
+      "plainText": "六合卦又变成六合卦，拖延、牵连的意味更重，但成败还要看卦爻本身。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "六合变六合，乃是拖延不决的现状加上缠绵不绝的趋势"
+    },
+    {
+      "id": "LY-B2A-099",
+      "category": "liuhe_liuchong",
+      "title": "六冲复变六冲",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "chongheTransition",
+            "op": "eq",
+            "value": "六冲变六冲"
+          }
+        ],
+        "summary": "六冲复变六冲（适用：本变卦冲合转换＝六冲变六冲）"
+      },
+      "level": "MIXED",
+      "text": "冲而复冲，骤起之事继起波澜，来去俱速，难期久长。",
+      "plainText": "六冲卦又变成六冲卦，来得快去得也快，起伏大而难以持久。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "六冲变六冲，指的是突发冲起之事紧接着又起波澜"
+    },
+    {
+      "id": "LY-B2A-100",
+      "category": "fanyin_fuyin",
+      "title": "卦象反吟取后天对冲之异说",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "houtianOpp",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "卦象反吟取后天对冲之异说（适用：后天卦象对冲＝是）"
+      },
+      "level": "FAIR",
+      "text": "古卜以乾巽、震兑、艮坤、离坎之后天对冲为卦象反吟，异于按爻支逐位相冲之口径；张德则不论卦象反吟。",
+      "plainText": "有一派按后天八卦的对立方位来认卦象反吟，和按地支相冲认定的方法不同，也有作者不用这种说法。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "即乾与巽为之对冲、震与兑为之对冲、艮与坤为之对冲、离与坎为之对冲。"
+    },
+    {
+      "id": "LY-B2A-101",
+      "category": "fanyin_fuyin",
+      "title": "两动对冲为动吟",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "twoMovingClash",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "两动对冲为动吟（适用：两动相冲＝是）"
+      },
+      "level": "MIXED",
+      "text": "相冲之两爻俱动，古卜称动吟，亦归爻之反吟，主彼此往复。",
+      "plainText": "这一派把两个相冲的爻同时发动也叫反吟，称为动吟，表示来回拉扯。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "其一是“动吟”，即是指相冲的两爻皆为动爻"
+    },
+    {
+      "id": "LY-B2A-102",
+      "category": "fanyin_fuyin",
+      "title": "冲而不克之反吟只主反复",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "fanyinKind",
+            "op": "eq",
+            "value": "纯冲"
+          }
+        ],
+        "summary": "冲而不克之反吟只主反复（适用：爻反吟性质＝纯冲）"
+      },
+      "level": "MIXED",
+      "text": "动变相冲而不相克，世用遇之止见周折，作用他爻者仍可如常。",
+      "plainText": "反吟只冲不克时，多半只是过程曲折，作用仍在。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "吉反吟世用动爻遇之，不为凶相只见反复，动爻也能如常作用他爻"
+    },
+    {
+      "id": "LY-B2A-103",
+      "category": "fanyin_fuyin",
+      "title": "冲而带克之反吟难施其用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "fanyinKind",
+            "op": "eq",
+            "value": "冲克"
+          },
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          }
+        ],
+        "summary": "冲而带克之反吟难施其用（适用：爻反吟性质＝冲克；动爻功能＝作用他爻）"
+      },
+      "level": "FAIR",
+      "text": "作用他爻之动爻化出冲克，反复之后难以施力，归入无用。",
+      "plainText": "本来要去影响别人的动爻，变出又冲又克自己的爻，折腾之后难以发挥作用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "动爻遇之，反复之下则最终变得有动如无，沦为无用动爻。"
+    },
+    {
+      "id": "LY-B2A-104",
+      "category": "fanyin_fuyin",
+      "title": "作用他爻者伏吟仍有用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "爻伏吟"
+          },
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          }
+        ],
+        "summary": "作用他爻者伏吟仍有用（适用：动变标签含爻伏吟；动爻功能＝作用他爻）"
+      },
+      "level": "FAIR",
+      "text": "作为施力一方之动爻虽化伏吟，古卜仍视作有用，照常作用目标。",
+      "plainText": "负责去影响别的爻的动爻，即使化成伏吟，这一派仍认为它有作用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "作用他爻的动爻伏吟，依然不失其有用动爻的本色，仍可以自如作用目标对象"
+    },
+    {
+      "id": "LY-B2A-105",
+      "category": "fanyin_fuyin",
+      "title": "终端爻伏吟偏于不利",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "爻伏吟"
+          },
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "终端"
+          }
+        ],
+        "summary": "终端爻伏吟偏于不利（适用：动变标签含爻伏吟；动爻功能＝终端）"
+      },
+      "level": "CAUTION",
+      "text": "世爻或终端用神自化伏吟，动如未动，古卜以趋向不安、进展不称作不利之征。",
+      "plainText": "处在终点的世爻或用神化成伏吟，像是动了又没动，这一派认为走向不太顺利。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "当它作为最终目标爻时（世爻或不作用世爻的用神），它动变伏吟却是衰相的体现。"
+    },
+    {
+      "id": "LY-B2A-106",
+      "category": "rumu_chumu",
+      "title": "水遇辰先论受克",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "element",
+            "op": "eq",
+            "value": "水"
+          },
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "水遇辰先论受克（适用：爻五行＝水；存在入墓标记＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "成败层面，水爻遇辰多论土克水，不另作入墓论。",
+      "plainText": "在判断结果这一层，水爻遇到辰土，一般按土克水来算，不另外算入墓。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "吉凶成败层面，水墓论克，金墓论生，木火爻入墓一般论墓等"
+    },
+    {
+      "id": "LY-B2A-107",
+      "category": "rumu_chumu",
+      "title": "施力之动爻化墓为假",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombTypes",
+            "op": "contains",
+            "value": "化墓"
+          },
+          {
+            "field": "moveFunction",
+            "op": "eq",
+            "value": "作用他爻"
+          }
+        ],
+        "summary": "施力之动爻化墓为假（适用：日墓、动墓、化墓集合含化墓；动爻功能＝作用他爻）"
+      },
+      "level": "FAIR",
+      "text": "作用他爻之动爻化墓，古卜定为假墓，其施力方向不改。",
+      "plainText": "去影响别的爻的动爻即使化墓，这一派认为它原来的作用方向不变。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "作用他爻的动爻，化墓其实都属于假墓，其生克的方向，并不会因化墓而存在任何变数"
+    },
+    {
+      "id": "LY-B2A-108",
+      "category": "rumu_chumu",
+      "title": "动爻不为他动所墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombTypes",
+            "op": "contains",
+            "value": "动墓"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻不为他动所墓（适用：日墓、动墓、化墓集合含动墓；明动＝是）"
+      },
+      "level": "FAIR",
+      "text": "受墓者本身发动，则他动爻之墓于成败层不能将其拘住。",
+      "plainText": "自己也在发动的爻，不会被另一个动爻收进墓里。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "动爻被动墓为假。"
+    },
+    {
+      "id": "LY-B2A-109",
+      "category": "rumu_chumu",
+      "title": "动爻入日墓为假",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombTypes",
+            "op": "contains",
+            "value": "日墓"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻入日墓为假（适用：日墓、动墓、化墓集合含日墓；明动＝是）"
+      },
+      "level": "FAIR",
+      "text": "发动之爻逢日墓，动为事始，成败层可置而不论。",
+      "plainText": "正在发动的爻遇到日墓，这一派在判断结果时可以忽略。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "指的是爻发动若被日令墓住，这其实是假墓，在吉凶定性的时候可以予以忽略。"
+    },
+    {
+      "id": "LY-B2A-110",
+      "category": "rumu_chumu",
+      "title": "墓神空破自衰则难拘",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "tombDisabled",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "墓神空破自衰则难拘（适用：存在入墓标记＝是；墓神失效＝是）"
+      },
+      "level": "MIXED",
+      "text": "墓支逢空破，或施墓之动爻自化衰退，墓如网破；古卜并谓此效偏于短期。",
+      "plainText": "收纳它的那个墓自己落空、被冲破或变弱，就关不住了，不过这种效果偏向短期。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "墓神被日月动爻冲破非真也，盖墓破如网破，容易而出矣"
+    },
+    {
+      "id": "LY-B2A-111",
+      "category": "rumu_chumu",
+      "title": "三合局内世爻之墓不论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "inSanhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "三合局内世爻之墓不论（适用：该爻相对所问之事的角色＝世爻；存在入墓标记＝是；处于三合局内＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "三合既成一体，局内世爻之动墓、化墓于成败层从略，细节层仍可参看。",
+      "plainText": "世爻处在已经合成的三合局里时，局中的墓不影响结果判断，看细节时仍可参考。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "处于三合局内的世爻动墓化墓，都一概归为假墓"
+    },
+    {
+      "id": "LY-B2A-112",
+      "category": "rumu_chumu",
+      "title": "动爻施于旁爻惟取动墓",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "墓库"
+          }
+        ],
+        "summary": "动爻施于旁爻惟取动墓（适用：卦型＝动卦；评判层面＝成败；分析阶段＝墓库）"
+      },
+      "level": "FAIR",
+      "text": "生旺墓绝施于他爻之间，成败层惟动墓有实用，动长生、动帝旺、动绝多可从略。",
+      "plainText": "一个动爻对别的爻，在生旺墓绝里实际只考虑“动墓”，其余几种基本不用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "但除却“动墓”有其实用功能，其他如动长生、动帝旺、动绝等在这个领域上基本没有任何实际意义"
+    },
+    {
+      "id": "LY-B2A-113",
+      "category": "feifu",
+      "title": "伏神专指取用之伏爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          }
+        ],
+        "summary": "伏神专指取用之伏爻（适用：为伏神＝是；该爻相对所问之事的角色＝用神）"
+      },
+      "level": "FAIR",
+      "text": "伏而取作用神者方称伏神；其余伏爻、藏爻多用于细节取象。",
+      "plainText": "只有被拿来当用神的隐藏爻才叫伏神，其他隐藏爻主要用来看细节。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "伏神，其实单单是指取为用神的伏爻；不作为用神的称为伏爻"
+    },
+    {
+      "id": "LY-B2A-114",
+      "category": "feifu",
+      "title": "伏生飞谓之泄气",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feifuRelation",
+            "op": "eq",
+            "value": "伏生飞"
+          }
+        ],
+        "summary": "伏生飞谓之泄气（适用：为伏神＝是；飞伏关系＝伏生飞）"
+      },
+      "level": "MIXED",
+      "text": "古法分飞伏为四：伏神生飞神谓之泄气，伏之力为飞所耗。",
+      "plainText": "伏神去生上面的飞神，自己的力量会被慢慢消耗。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "伏飞关系为伏神生飞神，谓之“泄气”，意味着伏神因生飞神，自身力量被飞神慢慢消耗掉。"
+    },
+    {
+      "id": "LY-B2A-115",
+      "category": "feifu",
+      "title": "伏克飞主相激",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feifuRelation",
+            "op": "eq",
+            "value": "伏克飞"
+          }
+        ],
+        "summary": "伏克飞主相激（适用：为伏神＝是；飞伏关系＝伏克飞）"
+      },
+      "level": "MIXED",
+      "text": "伏神在下而反克飞神，古称出暴一类，多主来势急促。",
+      "plainText": "下面的伏神反过来克上面的飞神，传统上认为事情来得急、冲劲大。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "因伏神在下飞神在上，伏神反压飞神引发彼此激烈碰撞"
+    },
+    {
+      "id": "LY-B2A-116",
+      "category": "feifu",
+      "title": "动爻可径生伏神",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingGeneratesFu",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻可径生伏神（适用：为伏神＝是；伏神得动爻生＝是）"
+      },
+      "level": "GOOD",
+      "text": "动爻能越过飞神径生伏神，得生者为有用之一端。",
+      "plainText": "按这位作者的看法，卦里的动爻可以直接生助伏神，这是伏神有用的条件之一。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "动爻可以隔着飞爻直接生或者克伏神么？这里明确答复你们，可以的！"
+    },
+    {
+      "id": "LY-B2A-117",
+      "category": "feifu",
+      "title": "对立之飞伏喜飞神转弱",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feifuRelation",
+            "op": "in",
+            "value": [
+              "飞克伏",
+              "伏克飞",
+              "伏生飞"
+            ]
+          },
+          {
+            "field": "feiTrend",
+            "op": "eq",
+            "value": "趋弱"
+          }
+        ],
+        "summary": "对立之飞伏喜飞神转弱（适用：为伏神＝是；飞伏关系＝飞克伏/伏克飞/伏生飞；飞神动向＝趋弱）"
+      },
+      "level": "GOOD",
+      "text": "飞伏相克或伏泄于飞者，飞神自化衰退或受动克，则伏神得伸；飞神转旺则反是。",
+      "plainText": "飞神和伏神关系不和时，飞神这一方变弱，伏神就比较容易发挥作用。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "当飞神动变衰败，或被动爻相克，则代表伏神得解放而兴旺"
+    },
+    {
+      "id": "LY-B2A-118",
+      "category": "feifu",
+      "title": "依存之飞伏重在飞神",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feifuRelation",
+            "op": "eq",
+            "value": "飞生伏"
+          },
+          {
+            "field": "feiTrend",
+            "op": "in",
+            "value": [
+              "趋弱",
+              "趋旺"
+            ]
+          }
+        ],
+        "summary": "依存之飞伏重在飞神（适用：为伏神＝是；飞伏关系＝飞生伏；飞神动向＝趋弱/趋旺）"
+      },
+      "level": "MIXED",
+      "text": "飞来生伏如根之于枝，关键在飞神：飞神转旺则伏神受益，飞神受克则不利。",
+      "plainText": "飞神生伏神时，飞神像树根。飞神有力，伏神受益；飞神受压，伏神也跟着受影响。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "飞神是否得旺才是吉凶预兆的核心因素"
+    },
+    {
+      "id": "LY-B2A-119",
+      "category": "feifu",
+      "title": "用藏而世爻受制",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiTrend",
+            "op": "eq",
+            "value": "受制"
+          },
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "yongHidden",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用藏而世爻受制（适用：世爻趋势＝受制；占问方式＝自占；用神藏伏＝是）"
+      },
+      "level": "CAUTION",
+      "text": "自占用神藏伏，世爻复受动克或自化衰退，古卜称用藏世伤，所谋难遂。",
+      "plainText": "要找的用神藏着不出现，自己这一方又受到压制，这一派认为所谋之事不易实现。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "在用神藏伏的同时，世爻出现自变衰败、或遭受动爻克伤等世爻受伤情况，形成“用藏世伤”的局面"
+    },
+    {
+      "id": "LY-B2A-120",
+      "category": "feifu",
+      "title": "伏用逢破难成",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isBroken",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "伏用逢破难成（适用：为伏神＝是；该爻相对所问之事的角色＝用神；月破或日破＝是）"
+      },
+      "level": "CAUTION",
+      "text": "藏伏之用神又逢日破、月破，古卜多以为事难有成。",
+      "plainText": "伏着的用神又被冲破，这一派一般认为事情很难办成。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "破是指藏伏的用神陷入日破或月破"
+    },
+    {
+      "id": "LY-B2A-121",
+      "category": "feifu",
+      "title": "近问遇飞神空破",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feiDisabled",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "近期"
+          }
+        ],
+        "summary": "近问遇飞神空破（适用：为伏神＝是；飞神空破＝是；时间跨度＝近期）"
+      },
+      "level": "GOOD",
+      "text": "失物、文书等短期之问，用神虽伏而飞神空破，古卜作成败层之利好信号。",
+      "plainText": "问找东西、文书往来这类短期的事，用神虽藏着，但盖住它的飞神落空或被破，被看作有利信号。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "遇到卦象用神藏伏，但飞神出现旬空或遭破的信息，吉凶层面这便是吉利的信号"
+    },
+    {
+      "id": "LY-B2A-122",
+      "category": "yingqi",
+      "title": "应期单位按跨度分段",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "horizon",
+            "op": "in",
+            "value": [
+              "一年以上",
+              "一月至一年",
+              "一日至一月",
+              "一日内"
+            ]
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "应期单位按跨度分段（适用：时间跨度＝一年以上/一月至一年/一日至一月/一日内；分析阶段＝应期）"
+      },
+      "level": "FAIR",
+      "text": "一说逾年者以年计，一月至一年者以月计，一日至一月者以日计，日内者以时辰计。",
+      "plainText": "把应期单位细分：超过一年按年，一个月到一年按月，一天到一个月按日，一天之内按时辰。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "测中期之事（一个月以上、一年以内的，包括流月、当年运气在内），应期以月断；"
+    },
+    {
+      "id": "LY-B2A-123",
+      "category": "yingqi",
+      "title": "静爻逢值逢冲，旺者多取冲",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "静爻逢值逢冲，旺者多取冲（适用：该爻相对所问之事的角色＝用神；明动＝否；暗动＝否；综合旺衰＝旺）",
+        "timing": [
+          "逢冲",
+          "逢值"
+        ]
+      },
+      "level": "FAIR",
+      "text": "爻静者以逢值、逢冲为期。古卜细分为静旺多应逢冲，偏弱多应逢值。",
+      "plainText": "安静的爻一般在它当值或被冲的时段应验。这一派细分：有力的多在逢冲时，偏弱的多在逢值时。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "主事爻静旺者，多会应在逢冲之期；而主事爻为衰弱者，较多会应在逢值之期"
+    },
+    {
+      "id": "LY-B2A-124",
+      "category": "yingqi",
+      "title": "动爻逢值逢合而应",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "应期细节"
+          }
+        ],
+        "summary": "动爻逢值逢合而应（适用：该爻相对所问之事的角色＝用神；明动＝是；评判层面＝应期细节）",
+        "timing": [
+          "逢值",
+          "逢合"
+        ]
+      },
+      "level": "FAIR",
+      "text": "动爻之期，通例取逢值与逢合之时。",
+      "plainText": "发动的爻，一般在它当值或与它相合的时段应验。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "爻动，逢合逢值之期应事。"
+    },
+    {
+      "id": "LY-B2A-125",
+      "category": "yingqi",
+      "title": "暗动应期亦作冲看待",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "应期细节"
+          }
+        ],
+        "summary": "暗动应期亦作冲看待（适用：暗动＝是；评判层面＝应期细节）",
+        "timing": [
+          "逢值",
+          "逢合",
+          "当期或次期"
+        ]
+      },
+      "level": "FAIR",
+      "text": "成败层作暗动者，应期层仍视同被冲，取逢值、逢合，速者可应于当期或次期。",
+      "plainText": "推时间时，暗动也按被冲处理，看逢值或逢合；来得快的就在当期或下一期。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "日冲者，在应期层面也视为破，一般逢填实、或补破之时应事"
+    },
+    {
+      "id": "LY-B2A-126",
+      "category": "yingqi",
+      "title": "无回头之变爻取逢值逢冲",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "hasHuitou",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "无回头之变爻取逢值逢冲（适用：明动＝是；含回头生克＝否）",
+        "timing": [
+          "逢值",
+          "逢冲"
+        ]
+      },
+      "level": "FAIR",
+      "text": "以变爻推期，无回头生克者取逢值、逢冲；有回头生克者取逢值、逢合。",
+      "plainText": "用变爻推时间：没有回头生克的看逢值或逢冲，有回头生克的看逢值或逢合。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "变爻者，若非回头生克，逢值逢冲之期应事之吉凶；若存在回头生克，逢值逢合之期应事。"
+    },
+    {
+      "id": "LY-B2A-127",
+      "category": "yingqi",
+      "title": "动逢月合多应于后三月",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMonthHe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动逢月合多应于后三月（适用：明动＝是；与月建六合＝是）",
+        "timing": [
+          "后三月内"
+        ]
+      },
+      "level": "FAIR",
+      "text": "古卜经验：动爻与月建相合，多在其后三个月内应事。",
+      "plainText": "这是作者的经验之谈：发动的爻和月份相合，事情多在接下来三个月内有结果。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "动逢月合，一般数后三个月内应事。"
+    },
+    {
+      "id": "LY-B2A-128",
+      "category": "yingqi",
+      "title": "应期单一可旁及同气之支",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          },
+          {
+            "field": "singleCandidate",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "应期单一可旁及同气之支（适用：分析阶段＝应期；候选应期单一＝是）",
+        "timing": [
+          "同气之支"
+        ]
+      },
+      "level": "FAIR",
+      "text": "候选应期单一时，古卜经验容许应于同五行而相连之支，如当子而应亥。",
+      "plainText": "只有一个候选时间时，作者认为也可能落在五行相同的相邻地支上，比如该应子而应在亥。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "应期单一者，同属性之期应事。"
+    },
+    {
+      "id": "LY-B2A-129",
+      "category": "yingqi",
+      "title": "逢绝待长生",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "绝"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          }
+        ],
+        "summary": "逢绝待长生（适用：十二长生态＝绝；该爻相对所问之事的角色＝用神）",
+        "timing": [
+          "长生"
+        ]
+      },
+      "level": "FAIR",
+      "text": "爻居绝地者，以长生之时为候选应期。",
+      "plainText": "处在“绝”位的爻，可以把“长生”对应的时段作为候选。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "绝                待长生"
+    },
+    {
+      "id": "LY-B2A-130",
+      "category": "yingqi",
+      "title": "应期卦不以生克定成败",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "应期卦"
+          }
+        ],
+        "summary": "应期卦不以生克定成败（适用：占问方式＝应期卦）"
+      },
+      "level": "FAIR",
+      "text": "结局已定而惟问时日者，诸动兆皆作时间线索，不再据其生克另判成败。",
+      "plainText": "结果已经确定、只问什么时候发生的卦，里面的生克都当作时间线索，不再重新判断成败。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "应期卦的最大特征，就是所有动兆不论其生克，都不是事情吉凶的定性依据，而只是事情具体应期的信号"
+    },
+    {
+      "id": "LY-B2A-131",
+      "category": "yinan_bianxi",
+      "title": "先卦理而后卦意",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "卦意"
+          }
+        ],
+        "summary": "先卦理而后卦意（适用：分析阶段＝卦意）"
+      },
+      "level": "FAIR",
+      "text": "卦意诸法，惟于卦理生克无从着手处方可援用，其次序先理后意。",
+      "plainText": "先按生克旺衰这些正规格则分析，实在分析不出时，再借助卦意类比。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "彼此的应用顺序必须是先卦理而后卦意。"
+    },
+    {
+      "id": "LY-B2A-132",
+      "category": "yinan_bianxi",
+      "title": "生旺墓绝从于卦理",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "stageConflict",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "motionLayer",
+            "op": "eq",
+            "value": "成败"
+          }
+        ],
+        "summary": "生旺墓绝从于卦理（适用：生旺墓绝与卦理冲突＝是；评判层面＝成败）"
+      },
+      "level": "FAIR",
+      "text": "生旺墓绝与生克冲合等卦理相左时，以卦理为先，如寅申论冲不论绝。",
+      "plainText": "同一对地支既能论冲克又能论长生墓绝时，判断结果以冲合生克为准。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "一切卦理卦意理论若与之性质相冲突，均是卦理卦意优先"
+    },
+    {
+      "id": "LY-B2A-133",
+      "category": "yinan_bianxi",
+      "title": "旺爻不论绝",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "绝"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "旺爻不论绝（适用：十二长生态＝绝；综合旺衰＝旺）"
+      },
+      "level": "FAIR",
+      "text": "爻得月令生扶而旺，纵居日绝之地，亦不以绝论。",
+      "plainText": "一个爻本身已被月令扶助，就算落在日辰的绝位，也不按绝来算。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "旺爻不论绝"
+    },
+    {
+      "id": "LY-B2A-134",
+      "category": "yinan_bianxi",
+      "title": "刑害从生克合冲而论",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "刑害"
+          }
+        ],
+        "summary": "刑害从生克合冲而论（适用：分析阶段＝刑害）"
+      },
+      "level": "FAIR",
+      "text": "刑害于作用上仍循生克冲合；取象时刑示不协，害示妨碍。",
+      "plainText": "刑和害在判断作用时仍按普通的生克冲合处理，只在取象时表示不协调。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "刑害在作用上按一般的合冲生克处理；在象义上刑表示不协调一致，害表示拆散、独占。"
+    },
+    {
+      "id": "LY-B2A-135",
+      "category": "yinan_bianxi",
+      "title": "连占之界定",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "reZhan",
+            "op": "eq",
+            "value": "同日存疑再占"
+          }
+        ],
+        "summary": "连占之界定（适用：再占情形＝同日存疑再占）"
+      },
+      "level": "FAIR",
+      "text": "古卜以同日内因前卦确有疑义而再占者为连占；仅因结果不惬己意而重占者不在此列。",
+      "plainText": "同一天里因为前一卦确实看不明白而再占，叫连占。只是不满意结果就重来，不算这一类。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "连占卦，又叫再占，指的是针对某事趋势的问占，对卦象的信息提示不明所以、或卦理存在疑惑、或解读上仍存在某方面疑点，在同一天之内通过再占一卦的方式，来加以确认的行为。"
+    },
+    {
+      "id": "LY-B2A-136",
+      "category": "yinan_bianxi",
+      "title": "隔日再问作独立之卦",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "reZhan",
+            "op": "eq",
+            "value": "隔日再占"
+          }
+        ],
+        "summary": "隔日再问作独立之卦（适用：再占情形＝隔日再占）"
+      },
+      "level": "FAIR",
+      "text": "同日之外复问前事，古卜视为独立之卦，不入连占。",
+      "plainText": "隔了一天再问同一件事，就当作一个新的独立卦来看。",
+      "sourceFile": "第二批/中国摇钱古卜讲义..txt",
+      "sourceQuote": "同一件事情隔日再问占，就不再属于连占范围了。"
+    },
+    {
+      "id": "LY-B2A-137",
+      "category": "yinan_bianxi",
+      "title": "诸事并陈先问最急者",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "reZhan",
+            "op": "eq",
+            "value": "连测数事"
+          }
+        ],
+        "summary": "诸事并陈先问最急者（适用：再占情形＝连测数事）"
+      },
+      "level": "CAUTION",
+      "text": "心系数事，宜先问当下最切要者，不宜接连占问多事。",
+      "plainText": "同时有好几件事想问时，先挑最着急的一件，不要一口气连着问。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "心怀两三事的，宜预测眼下最关注最急迫的事情，不宜连续摇卦测数件事。"
+    },
+    {
+      "id": "LY-B2A-138",
+      "category": "yinan_bianxi",
+      "title": "一卦多断限于相关之事",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "一卦多断"
+          }
+        ],
+        "summary": "一卦多断限于相关之事（适用：分析阶段＝一卦多断）"
+      },
+      "level": "FAIR",
+      "text": "推衍旁及，以与本题相关者为限，不宜漫无边际。",
+      "plainText": "想从一卦里多看一些内容，只看和所问之事有关的部分。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "一卦多断应该体现在断占事和断与占事相关的内容上"
+    },
+    {
+      "id": "LY-B2A-139",
+      "category": "yinan_bianxi",
+      "title": "趋势之问先定时限",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "起卦"
+          },
+          {
+            "field": "topic",
+            "op": "eq",
+            "value": "趋势"
+          }
+        ],
+        "summary": "趋势之问先定时限（适用：分析阶段＝起卦；所问事项＝趋势）"
+      },
+      "level": "FAIR",
+      "text": "问走势而未定范围者，宜于起卦前先约时限，以便在该区间内研判。",
+      "plainText": "问一段时间的走势，最好在起卦前说清楚时间范围。",
+      "sourceFile": "第二批/鋈子六爻预测技术答疑100问(排版)..txt",
+      "sourceQuote": "让求测人起卦时给定一个时间范围"
+    },
+    {
+      "id": "LY-B2A-140",
+      "category": "yinan_bianxi",
+      "title": "起卦宜避换日交节之际",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "timeBoundary",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "起卦宜避换日交节之际（适用：起卦时间临边界＝是）"
+      },
+      "level": "FAIR",
+      "text": "换日与交节前后，干支易致歧义，起卦宜避之或先行核定。",
+      "plainText": "临近半夜换日或节气交接时，干支容易弄混，最好避开，或者先核对清楚。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "所以要尽量避免在模糊的时间段起卦，尤其是当日、次日之交的时间段以及交节令的时间段。"
+    },
+    {
+      "id": "LY-B2A-141",
+      "category": "yinan_bianxi",
+      "title": "变卦世应不予论列",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "变卦"
+          }
+        ],
+        "summary": "变卦世应不予论列（适用：分析阶段＝变卦）"
+      },
+      "level": "FAIR",
+      "text": "变爻六亲仍从本卦之宫，故评断之时一般不论变卦之宫与世应。",
+      "plainText": "分析时不用管变卦属于哪一宫、变卦的世应在哪里。",
+      "sourceFile": "第二批/六爻正道2009【2009书面文字版，133页】张德..txt",
+      "sourceQuote": "所以六爻预测体系不用考虑变卦的卦宫五行和世应"
+    }
+  ]
+}

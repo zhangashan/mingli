@@ -8,6 +8,7 @@ import { CalendarError } from './calendar'
 import { mockXlrDivine, mockXlrMeta, mockXlrStrokes } from './xiaoliuren'
 import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
 import { SANMING_VERSION, mockSanming, mockSanmingTopics } from './sanming'
+import { LiuyaoMockError, mockLiuyaoDivine, mockLiuyaoReference, mockLiuyaoTopics, mockLiuyaoVersion } from './liuyao'
 import { MeihuaMockError, mockMeihuaDivine, mockMeihuaTopics, mockMeihuaTrigrams, mockMeihuaVersion } from './meihua'
 
 interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null }
@@ -211,6 +212,10 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/meta/meihua/version') return mockMeihuaVersion()
   if (path === '/meta/meihua/topics') return mockMeihuaTopics()
   if (path === '/meta/meihua/trigrams') return mockMeihuaTrigrams()
+  if (path === '/liuyao/divine' && method === 'POST') return mockLiuyaoDivine(body as T.LiuyaoRequest)
+  if (path === '/meta/liuyao/version') return mockLiuyaoVersion()
+  if (path === '/meta/liuyao/topics') return mockLiuyaoTopics()
+  if (path === '/meta/liuyao/reference') return mockLiuyaoReference()
   if (path === '/meta/birthplaces') return BIRTHPLACES
   if (path === '/meta/topics') return TOPICS
   if (path === '/meta/rules/version') return { version: RULE_VERSION, ruleCount: 24, loadedAt: now() }
@@ -388,6 +393,7 @@ export async function mockAdapter(config: InternalAxiosRequestConfig): Promise<A
   } catch (e) {
     if (e instanceof CalendarError) e = new Fail(e.code, e.message)
     if (e instanceof MeihuaMockError) e = new Fail(e.code, e.message)
+    if (e instanceof LiuyaoMockError) e = new Fail(e.code, e.message)
     if (!(e instanceof Fail)) throw e
     status = Math.floor(e.code / 100)
     data = { code: e.code, message: e.message, data: e.data }

@@ -49,7 +49,8 @@ public class RateLimitInterceptor implements HandlerInterceptor {
                 || path.startsWith("/api/v1/readings")
                 || path.startsWith("/api/v1/share/")
                 || path.startsWith("/api/v1/xiaoliuren/")
-                || path.startsWith("/api/v1/meihua/")) {
+                || path.startsWith("/api/v1/meihua/")
+                || path.startsWith("/api/v1/liuyao/")) {
             return SecurityRateLimiter.Group.API;
         }
         return null;

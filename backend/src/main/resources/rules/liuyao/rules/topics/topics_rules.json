@@ -1,0 +1,2184 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "知微札记",
+  "generatedAt": "2026-12-28T21:24:11-06:00",
+  "disclaimer": "本文为「知微札记」传统古籍研习笔记，整理六爻专题断法、应期与高层技法的文献规则，仅供文化研习与方法对照，不作宿命论断，不替代医疗、法律或财务等专业意见。宜结合现实情况综合参考。",
+  "topicDefinitions": [
+    {
+      "topic": "general",
+      "name": "综合",
+      "defaultYongshen": "世爻（按所问之事另取用神）",
+      "yuanshen": "生世爻之六亲",
+      "jishen": "克世爻之六亲",
+      "choushen": "生忌神、克原神之六亲",
+      "auxSignals": [
+        "应爻",
+        "卦身",
+        "动爻与变爻",
+        "日月建",
+        "六神"
+      ],
+      "dialecticalNotes": "综合占先辨所问之事再定用神；自占吉凶以世爻为主。用神多现时，优先取发动、空破或临世应之爻。",
+      "description": "未归入专项的综合事项，以及断卦总纲：取用、辨旺衰、查生克、定吉凶。"
+    },
+    {
+      "topic": "wealth",
+      "name": "求财",
+      "defaultYongshen": "妻财",
+      "yuanshen": "子孙",
+      "jishen": "兄弟",
+      "choushen": "父母",
+      "auxSignals": [
+        "世爻担财能力",
+        "应爻（客户/环境）",
+        "子孙（货源、财源）",
+        "六神"
+      ],
+      "dialecticalNotes": "一般求财以妻财为用，子孙为财源；技艺求财兼看官鬼。长期求财重财与世的生合，短期求财重财世能否发生作用。财克世而世旺，传统亦有“财来找我”之象。",
+      "description": "经营、劳务、借贷、讨债等财物得失。不含证券行情与投资收益预测。"
+    },
+    {
+      "topic": "career",
+      "name": "事业功名",
+      "defaultYongshen": "官鬼",
+      "yuanshen": "妻财",
+      "jishen": "子孙",
+      "choushen": "兄弟",
+      "auxSignals": [
+        "父母（单位、文书）",
+        "世爻",
+        "应爻（上司或对方单位）"
+      ],
+      "dialecticalNotes": "求职、升迁、功名以官鬼为用；劳力型工作有取父母为用的说法。占公司前景可参看应爻，占上司多以父母为用。",
+      "description": "求职、职位、单位与事业进展。"
+    },
+    {
+      "topic": "marriage",
+      "name": "婚姻感情",
+      "defaultYongshen": "男占妻财，女占官鬼；关系未明时兼看世应",
+      "yuanshen": "男占子孙，女占妻财",
+      "jishen": "男占兄弟，女占子孙",
+      "choushen": "男占父母，女占兄弟",
+      "auxSignals": [
+        "世爻",
+        "应爻",
+        "间爻（媒妁、阻隔）",
+        "父母（婚书、长辈）",
+        "六神"
+      ],
+      "dialecticalNotes": "双方尚未明确关系时，世为自己、应为对方；关系明确后男以财为对方、女以官为对方。已婚重世与配偶星的生合刑冲。",
+      "description": "恋爱、婚配、夫妻关系与婚期。表述保持中性，不作人格贬损。"
+    },
+    {
+      "topic": "housing",
+      "name": "家宅阳宅",
+      "defaultYongshen": "父母（兼看二爻、世爻）",
+      "yuanshen": "官鬼",
+      "jishen": "妻财",
+      "choushen": "子孙",
+      "auxSignals": [
+        "二爻为宅",
+        "初爻为地基",
+        "五爻为人口与道路",
+        "子孙、妻财的聚气之象",
+        "六神方位"
+      ],
+      "dialecticalNotes": "家宅以父母为用，二爻为房屋本身。看经营与居住气场时，传统讲义还重子孙（气源）与妻财（聚气），兄弟、父母发动多作泄耗之象。",
+      "description": "住宅、店铺、搬迁与居住环境的传统象意，仅供文化研习参考。"
+    },
+    {
+      "topic": "travel",
+      "name": "出行",
+      "defaultYongshen": "世爻（自占出行）；问行人归来以所问之六亲为用",
+      "yuanshen": "生世爻之六亲",
+      "jishen": "克世爻之六亲",
+      "choushen": "生忌神之六亲",
+      "auxSignals": [
+        "应爻",
+        "五爻道路",
+        "驿马",
+        "六冲六合",
+        "动爻方向"
+      ],
+      "dialecticalNotes": "自问出行安否以世爻为主；问他人归期按六亲取用，兄弟、父母、子孙、妻财、官鬼各有所指。用神在外卦多主在外，在内卦多主在近。",
+      "description": "出行、远行、行人归期与路途顺逆。"
+    },
+    {
+      "topic": "lost_item",
+      "name": "失物",
+      "defaultYongshen": "妻财（一般财物）；文书契券取父母",
+      "yuanshen": "子孙",
+      "jishen": "兄弟",
+      "choushen": "父母",
+      "auxSignals": [
+        "世爻",
+        "子孙持世",
+        "玄武",
+        "爻位（内外、宅爻）",
+        "伏神"
+      ],
+      "dialecticalNotes": "一般财物以妻财为用；书本、契约、公文以父母为用；车辆丢失多看财，损坏多看父母。用神伏于世下多主在身边。",
+      "description": "遗失、遗忘物品能否寻回及大致方位。"
+    },
+    {
+      "topic": "study",
+      "name": "学业考试",
+      "defaultYongshen": "父母",
+      "yuanshen": "官鬼",
+      "jishen": "妻财",
+      "choushen": "子孙",
+      "auxSignals": [
+        "官鬼（录取、名次）",
+        "世爻",
+        "文书爻空破"
+      ],
+      "dialecticalNotes": "学校考试以父母为用、兼看官鬼；偏重录取资格的考试，有以官鬼为用、父母为成绩辅助的说法。",
+      "description": "考试、升学、文书成绩与录取。"
+    },
+    {
+      "topic": "cooperation",
+      "name": "合作谋事",
+      "defaultYongshen": "应爻（对方）；兼看妻财与世爻",
+      "yuanshen": "生应爻或生世爻之六亲",
+      "jishen": "冲克世应之爻",
+      "choushen": "兄弟（争夺、阻隔）",
+      "auxSignals": [
+        "世应生克冲合",
+        "间爻",
+        "财爻向着世还是应",
+        "六神"
+      ],
+      "dialecticalNotes": "合作以应为对方，先看世应是否相生相合，再看财爻旺衰及财生合哪一方。应空多主对方心意不实。",
+      "description": "合伙、协作、借贷往来与双方谋事。"
+    },
+    {
+      "topic": "health",
+      "name": "健康参考",
+      "defaultYongshen": "世爻（自占）；占他人按六亲取用",
+      "yuanshen": "子孙（传统以子孙为医药、解忧之象）",
+      "jishen": "官鬼（传统以官鬼为病象）",
+      "choushen": "妻财（生官鬼）",
+      "auxSignals": [
+        "官鬼所临五行与爻位",
+        "子孙爻旺衰",
+        "六神"
+      ],
+      "dialecticalNotes": "自占以世爻看自身状态，官鬼多作病象参考，子孙多作医药、缓解之象。占父母之病以父母为用。本专题仅供传统象意参考，不替代医疗诊断，不作治疗建议。",
+      "description": "传统六爻中的健康象意参考。仅供古籍研习，不替代医疗诊断，身体不适请及时就医。"
+    },
+    {
+      "topic": "auspicious_date",
+      "name": "择吉",
+      "defaultYongshen": "随所择之事而定（开业看财，婚嫁男看财女看官，搬家盖房看世）",
+      "yuanshen": "生用神之六亲",
+      "jishen": "克用神之六亲",
+      "choushen": "生忌神之六亲",
+      "auxSignals": [
+        "世爻",
+        "用神空破合墓",
+        "忌神发动",
+        "日辰时辰"
+      ],
+      "dialecticalNotes": "择日围绕用神：用神弱选生扶之日，用神空选冲实之日，用神破选合之日，用神被合选冲开之日，忌神动可选制忌或生用之日。",
+      "description": "为开业、婚嫁、搬迁、动土等事选择日期的传统方法，宜结合现实安排综合参考。"
+    },
+    {
+      "topic": "annual",
+      "name": "流年",
+      "defaultYongshen": "世爻",
+      "yuanshen": "生世爻之六亲",
+      "jishen": "克世爻之六亲",
+      "choushen": "生忌神之六亲",
+      "auxSignals": [
+        "太岁",
+        "动爻与暗动",
+        "各六亲",
+        "六神",
+        "流月"
+      ],
+      "dialecticalNotes": "流年先看世爻旺衰，再看动爻、暗动与世的向背。年运以月为观察中心，终身卦以年为观察中心。内因（卦中动变）重于外因（日月）。",
+      "description": "一年运气、流月起伏与终身卦行限的传统看法。"
+    }
+  ],
+  "rules": [
+    {
+      "id": "LY-TOPIC-GENERAL-001",
+      "topic": "general",
+      "yongshen": "世爻",
+      "title": "取用神为断卦第一步",
+      "when": {
+        "step": "取用神",
+        "risk": "用神取错"
+      },
+      "level": "neutral",
+      "text": "传统六爻笔记认为，取用神是断卦的第一步；用神取错，后面的生克判断就失去依据。宜先问清所测之事，再确定用神。",
+      "plainText": "先确认问的是什么事、该看哪一爻，再谈吉凶。问题没对准，后面分析容易偏。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "取用神是断卦的第一步，用神捉错，全盘皆错。",
+      "mergedSources": [
+        "六爻五行所属行业/六爻取用神之辩证看法.txt"
+      ]
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-002",
+      "topic": "general",
+      "yongshen": "按所问之事",
+      "title": "六亲取用的基本对应",
+      "when": {
+        "questionType": [
+          "父母长辈",
+          "兄弟朋友",
+          "子女",
+          "妻财货物",
+          "官贵功名"
+        ]
+      },
+      "level": "neutral",
+      "text": "古籍取用章的通行说法是：占父母长辈以父母爻为用，占兄弟朋友以兄弟爻为用，占妻财货物以妻财爻为用，占功名官府以官鬼爻为用。此为取用的基础，仍须结合具体问意变通。",
+      "plainText": "不同问题对应不同的六亲。这是入门对照，不是一成不变的公式。",
+      "sourceFile": "六爻五行所属行业/六爻取用神之辩证看法.txt",
+      "sourceQuote": "历来六爻卜易名家无不以此为取用的根本。"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-003",
+      "topic": "general",
+      "yongshen": "按问意",
+      "title": "问意变化则用神可能随之调整",
+      "when": {
+        "intentChanged": true
+      },
+      "level": "neutral",
+      "text": "有讲义指出，求测者摇卦时的意念会影响用神的落点。例如关系已定、所问转为是否成婚时，除财官外还宜兼看父母爻（证书、婚约）。宜先辨明真实问意。",
+      "plainText": "同样是问感情，问“有没有缘分”和问“能不能领证”，关注点可能不同。先弄清对方真正想知道什么。",
+      "sourceFile": "六爻五行所属行业/六爻取用神之辩证看法.txt",
+      "sourceQuote": "由此可以得知，求测者摇卦时的意念可以导致用神太极点发生变化。"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-004",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "吉凶占看用神所受生克",
+      "when": {
+        "questionKind": "吉凶"
+      },
+      "level": "neutral",
+      "text": "黎光三大技法将占事分为吉凶、得失、应期三类。占吉凶时，先取用爻，以月日辨旺衰，再查动变之爻对用神的生克，据此定吉凶。",
+      "plainText": "问安危顺逆时，重点看代表该事的那一爻是否得生、是否受克。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "吉凶观生克(即用爻所受生克)；"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-005",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "用旺逢生、用旺无克为吉象",
+      "when": {
+        "yongshen": "用神",
+        "status": [
+          "旺相"
+        ],
+        "relations": [
+          "有生",
+          "无克"
+        ]
+      },
+      "level": "auspicious",
+      "text": "用爻在月日旺相，又得卦中动变之爻相生，称为用旺逢生；旺相而卦中无动变之爻来克，称为用旺无克。传统多以此为吉象，仍须排除旺极、弱极等例外。",
+      "plainText": "代表事情的爻本身有力，又得到生助或没有受到克制，传统上多看作顺利的迹象。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻在月日旺相者，再逢变爻、或动爻、或变动爻相生者，此称为用旺逢生，为吉象。"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-006",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "用衰逢生为危而有救",
+      "when": {
+        "yongshen": "用神",
+        "status": [
+          "休囚"
+        ],
+        "relations": [
+          "动变爻相生"
+        ]
+      },
+      "level": "mixed",
+      "text": "用爻在月日休囚，但得动爻或变爻相生，称为用衰逢生，传统视为危而有救。若用神弱极无根，即使逢生也难作吉论。",
+      "plainText": "事情本身偏弱，但有力量来扶助，往往还有转机；弱到没有根基时，扶助的作用会打折扣。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻在月日休囚者，再逢变爻、或动爻、或变动爻相生者，此称为用衰逢生，为危而有救之"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-007",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "用神受克分旺克与衰克",
+      "when": {
+        "yongshen": "用神",
+        "relations": [
+          "受动变爻克"
+        ]
+      },
+      "level": "caution",
+      "text": "用爻受卦中动变之爻相克，传统作不利之象。用爻旺相或克神休囚，为旺而受克，程度较轻；用爻休囚或克神旺相，为弱而受克，程度较重。",
+      "plainText": "受到克制不等于结果一定不好，要看被克的一方还有没有力量。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻受卦中变动爻相克者，此为凶象。"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-008",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "中和状态须再看动变生克",
+      "when": {
+        "yongshen": "用神",
+        "status": [
+          "中和"
+        ]
+      },
+      "level": "neutral",
+      "text": "用神在月令休囚而逢日建生扶，或在月令旺相而逢日建克损，称为中和。中和本身不吉不凶，须再看卦中动变之爻是生还是克。",
+      "plainText": "月和日对用神的作用一好一坏时，先不下结论，再看卦内其他爻的作用。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用神中和者，不吉不凶。"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-009",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "原神受伤则生扶无力",
+      "when": {
+        "yuanshen": "受伤",
+        "relations": [
+          "原神被克"
+        ]
+      },
+      "level": "caution",
+      "text": "原神是生用神之爻。原神被月日或动变之爻克伤，称为原神受伤，用神失去生扶之源。用神旺时影响较轻，用神衰时影响更明显。",
+      "plainText": "本来能帮助事情的那股力量如果自己先受伤，对事情的支持就会减弱。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "原神若受月日变动爻克伤者，即为原神受伤"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-010",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "用神多现取有特殊意义之爻",
+      "when": {
+        "yongshen": "多现"
+      },
+      "level": "neutral",
+      "text": "用神两现或多现时，传统取法是优先取发动之爻；无动则看空破；再看冲合，以及临世应之爻。也有“择其旺者而用之”的说法，须结合卦情。",
+      "plainText": "同一个用神出现两次以上时，优先看有动静、空破或临世应这些更显眼的那一爻。",
+      "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+      "sourceQuote": "用神多现，就是取有特殊意义的爻为用神"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-011",
+      "topic": "general",
+      "yongshen": "世爻",
+      "title": "得失占看世爻与用爻的组合",
+      "when": {
+        "questionKind": "得失"
+      },
+      "level": "neutral",
+      "text": "占事情得失成败，传统得失占先辨世爻与用爻旺衰，再按世爻所临六亲定位为用神、泄神、原神、仇神、忌神持世等组合，判断得失趋势。",
+      "plainText": "问能不能得到时，不只看事情本身，还要看自己与这件事处在什么关系上。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "得失观组合(即世爻与用神组合)；"
+    },
+    {
+      "id": "LY-TOPIC-GENERAL-012",
+      "topic": "general",
+      "yongshen": "用神",
+      "title": "日月为外因，卦中动变为内因",
+      "when": {
+        "scope": "一事一测"
+      },
+      "level": "neutral",
+      "text": "曲炜一系讲义强调：断卦以起卦时的原象定吉凶，吉凶确定后再按进行时推应期。日月属于外因，卦中动变属于内因；外因多通过内因起作用。",
+      "plainText": "先根据卦里已经形成的组合判断顺逆，再推断时间。不要把后来月份的变化直接当成眼前的结论。",
+      "sourceFile": "第一批/六爻真传一句话.txt",
+      "sourceQuote": "断卦以起卦时的原象定吉凶，吉凶确定后，再按进行时推应期"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-001",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "财爻持世且旺相为得财之象",
+      "when": {
+        "yongshen": "妻财",
+        "status": [
+          "旺相"
+        ],
+        "position": "持世"
+      },
+      "level": "auspicious",
+      "text": "求财一般以财爻持世为佳，但仍须财爻旺相，所获方厚。财爻持世只说明财与自身贴近，力量不足时所得有限。",
+      "plainText": "财爻落在代表自己的世爻上，且本身有力，传统多看作求财较顺。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(1)一般以财爻持世为最佳．但亦需财芟旺相获财方厚。",
+      "mergedSources": [
+        "第一批/实用六爻技法 .txt"
+      ]
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-002",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "财爻克世须世爻有力",
+      "when": {
+        "yongshen": "妻财",
+        "relations": [
+          "克世"
+        ],
+        "shiStatus": [
+          "旺"
+        ]
+      },
+      "level": "mixed",
+      "text": "财爻持世、克世均有利于求财之说，但财克衰世不吉，须待世爻旺相的日月方可得。三大技法亦称：求财时财来克世为财来找我，须财世都有气。",
+      "plainText": "财来克自己，并不一律是坏事；自己有承担能力时，传统看作财来相就，自己太弱则难以承受。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(2)财爻持世、克世均利干求财但克衰世不吉．"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-003",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "兄弟持世或兄弟旺动不利求财",
+      "when": {
+        "brother": [
+          "持世",
+          "旺动"
+        ]
+      },
+      "level": "caution",
+      "text": "兄弟为劫财之神。兄弟持世，或兄弟在卦中旺而发动，不利求财，且易有破耗。兄弟旺而持世也有财来财去之象；兄弟衰则劫财之力较弱。",
+      "plainText": "兄弟爻代表分夺、花费。它有力时，求财容易伴随开销或被分走。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(4)兄弟持世或在卦中旺动均不利求财且易破财。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-004",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "财爻所化六亲辨财之去向",
+      "when": {
+        "yongshen": "妻财",
+        "moving": true
+      },
+      "level": "mixed",
+      "text": "财爻发动后所化之爻，可辅助观察财的变化：化兄弟多主被分夺，化官鬼多主有耗费，化父母多主劳而有损，化子孙或化进神多主财源较盛，化退神则有减少之象。",
+      "plainText": "财爻变化成什么六亲，可用来辅助判断钱财是增加、消耗还是被分走。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(5)财爻化兄终被劫、化鬼会有耗、化父劳累损、化子化进财源盛．化退有减或无。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-005",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "伏财须辨旺衰与所伏之爻",
+      "when": {
+        "yongshen": "妻财",
+        "hidden": true
+      },
+      "level": "mixed",
+      "text": "财爻不上卦而伏藏时，伏财旺尚可求，伏财衰则难寻。伏于子孙之下较有利，伏于官鬼、父母之下力量有减，伏于兄弟之下多主财被他人把握。",
+      "plainText": "财没有出现在卦面上时，要看它藏在哪里、本身旺不旺，再判断能不能求得。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(3)伏财旺可求．衰则难寻．伏子孙爻下最利．伏鬼父有减伏兄为别人把握。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-006",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "长期求财须财世相生合且两旺",
+      "when": {
+        "period": "长期",
+        "relations": [
+          "财生合世",
+          "财持世"
+        ]
+      },
+      "level": "auspicious",
+      "text": "长期经营求财，除财与世两旺或有气外，还须财爻生合世爻或财爻持世。若财与世相克，须有通关之爻发动，财气才能流通到世爻。",
+      "plainText": "做长久生意，传统看法是财和自己要有顺畅的联系，并且双方都有力量。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "总之长期求财，须财与世相生相合或持世，相克须有通关才行，同时必须财、世两旺或有气。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-007",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "短期求财重财世能否发生作用",
+      "when": {
+        "period": "短期"
+      },
+      "level": "neutral",
+      "text": "短期、一次性求财与长期经营不同。传统看法是财世两旺，且财与世之间能发生生克冲合等联系，方可得财；一方空墓、构不成联系，则难得。",
+      "plainText": "一次性的进账，重点看财和自己能不能碰上、双方有没有力量，不太强调长期关系。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "短期求财要财世两旺，无论是财爻冲克生合世爻，只要财爻与世爻能发生某种生克关系就能得财"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-008",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "能否得财看财气能否流通到世爻",
+      "when": {
+        "yongshen": "妻财",
+        "visible": true
+      },
+      "level": "neutral",
+      "text": "有讲义认为，测求财时财爻现于卦中即表示有财可论，财的旺衰主要表示多少；能否得财，关键看财爻的五行之气能否流通到世爻。流通得到则有财，流通不到则无财。",
+      "plainText": "卦里有财，不等于自己一定拿到。还要看这股财气能不能连到代表自己的世爻。",
+      "sourceFile": "第一批/六爻真传一句话.txt",
+      "sourceQuote": "能否得财与财在日月的旺衰、是否受克被合等无关系，而取决于财爻的五行之气能否流通到世爻。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-009",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "兄弟持世而世空，劫财之力减弱",
+      "when": {
+        "brother": "持世",
+        "shiStatus": [
+          "旬空"
+        ],
+        "condition": "财爻旺相"
+      },
+      "level": "mixed",
+      "text": "兄弟持世测求财，若世爻旬空，兄弟暂无力劫财，在财爻旺相的前提下，反而有易于求财之说。此为条件性看法，不可脱离财爻状态单独使用。",
+      "plainText": "代表争夺的兄弟爻如果落空，暂时难以分夺，但前提是财本身还在。",
+      "sourceFile": "第一批/六爻真传一句话.txt",
+      "sourceQuote": "☆兄弟爻持世，测求财，世爻空易于求财"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-010",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "生意求财兼看子孙货物与官父耗费",
+      "when": {
+        "mode": "生意"
+      },
+      "level": "neutral",
+      "text": "生意求财时，世爻代表自身担财能力，应爻代表客户与环境，财爻代表财力，子孙代表货物产品。父母、官鬼发动多主耗费：管理漏洞、税费租金等开支增大。",
+      "plainText": "做生意不只看财爻，还要看货源、客户，以及管理和费用是否在消耗利润。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "父爻、官爻是耗财的因素，官爻发动耗财是管理上有漏洞、损失或税费租金高。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-011",
+      "topic": "wealth",
+      "yongshen": "官鬼",
+      "title": "技艺求财兼看官鬼与世爻",
+      "when": {
+        "mode": "技艺"
+      },
+      "level": "neutral",
+      "text": "靠技艺、信息、中介而不靠大量本金的求财，有讲义主张兼看官鬼旺衰（名气、客源）以及世爻、财爻。靠体力者主要看世爻与财爻是否有气。",
+      "plainText": "靠手艺或服务挣钱时，除了财，还要看自身状态和客源、名声。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "如果靠技艺挣钱，关键看官爻旺衰"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-012",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "借贷须世应有力且财爻旺相",
+      "when": {
+        "mode": "借贷"
+      },
+      "level": "neutral",
+      "text": "测借贷，主要看世爻、应爻、财爻。世应都有生克权，世应相生相合或比和，且财爻旺相有气，传统视为可借得的条件。应生世多主对方愿意借出；财空破休囚则难成。",
+      "plainText": "能不能借到钱，要看自己、对方和这笔钱三方面是否都站得住。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "能借到款必须具备的条件是："
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-013",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "讨债看世应关系与财爻有无",
+      "when": {
+        "mode": "讨债"
+      },
+      "level": "neutral",
+      "text": "讨债看世爻旺衰（自身能力）、世应关系（对方是否愿意还）以及财爻旺衰（对方有无钱可还）。应爻冲克世爻，多主对方不愿偿还。",
+      "plainText": "要账时，对方愿不愿意还、有没有能力还，是两件不同的事。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "若应爻冲克世爻，说明对方根本不想还钱，自己也没办法。"
+    },
+    {
+      "id": "LY-TOPIC-WEALTH-014",
+      "topic": "wealth",
+      "yongshen": "妻财",
+      "title": "财爻合应或合日，财有旁落之象",
+      "when": {
+        "yongshen": "妻财",
+        "relations": [
+          "合应",
+          "合日"
+        ]
+      },
+      "level": "caution",
+      "text": "合则绊住。测财时财爻合应爻或合日辰，传统有“视为别人得”的说法，须待冲开合绊，财路才较顺。",
+      "plainText": "财被合住，传统上多理解为暂时拿不到，或利益偏向另一方。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "测财合应爻、日　 视为别人得。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-001",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官鬼旺相持世或生世利于功名",
+      "when": {
+        "yongshen": "官鬼",
+        "status": [
+          "旺相"
+        ],
+        "relations": [
+          "持世",
+          "生世"
+        ]
+      },
+      "level": "auspicious",
+      "text": "求官求职，官鬼旺则为官、为职位之象，衰则为压力、阻滞之象。官爻持世且旺最吉，官旺而生世亦利。官衰多表示职位低或机会不足。",
+      "plainText": "代表职位的官鬼爻有力，并且贴近或生助自己，传统多看作事业上较顺。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(1)官鬼爻旺则为官衰则为鬼。一般官爻持世且旺最吉"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-002",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "子孙发动克官不利于职位",
+      "when": {
+        "yongshen": "官鬼",
+        "relations": [
+          "子孙动克"
+        ]
+      },
+      "level": "caution",
+      "text": "官鬼最怕子孙发动来克，克则职位不稳、升迁受阻。子孙持世，传统多认为与功名缘分较浅。平民求安与仕途求官，对子孙的喜忌并不相同。",
+      "plainText": "子孙爻克官鬼。问升职时，子孙发动往往表示职位上有阻力。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(3)官鬼爻最怕子孙爻动克克则易丢官。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-003",
+      "topic": "career",
+      "yongshen": "父母",
+      "title": "父母爻旺衰辅助看单位规模",
+      "when": {
+        "yongshen": "官鬼",
+        "aux": "父母"
+      },
+      "level": "neutral",
+      "text": "求官之中，父母爻可表示单位、文书与平台。父母旺相多主单位较大、前景较稳；父母休囚或受刑克，多主单位较小或经营吃力。",
+      "plainText": "看工作环境时，父母爻常被用来辅助判断单位或平台的状况。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(2)父母爻在求官中表示单位旺则单位大．衰则单位小。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-004",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官鬼所化六亲辨职位变化",
+      "when": {
+        "yongshen": "官鬼",
+        "moving": true
+      },
+      "level": "mixed",
+      "text": "官鬼发动后：化财多主得到助力、有进取之象，化父母多主名声、文书方面较显，化兄弟多主破费，化子孙多主职位不稳或职务变动。",
+      "plainText": "官鬼变成哪一种六亲，可辅助判断这次职位变化是得助、费力还是不稳。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "(4 )官鬼化财表示得助、进取化父名盛．化兄会破财、化子定失职。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-005",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官鬼生合世或化进有升迁之象",
+      "when": {
+        "yongshen": "官鬼",
+        "relations": [
+          "生世",
+          "合世"
+        ],
+        "transform": [
+          "化进",
+          "化生"
+        ]
+      },
+      "level": "auspicious",
+      "text": "常用直断中，官鬼发动生合世爻，或世持官鬼又化生、化进，或财爻发动相生，再得日月扶助，传统多看作升迁、职务进展之象。仍须官鬼本身有气。",
+      "plainText": "职位之星来生合自己，或自身所临官星变得更有力，传统多看作事业上有进展。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "官动生合世或世持官化生化进或财动相生，日月太岁相生主升官晋职。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-006",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官鬼化退或化进主工作变动",
+      "when": {
+        "yongshen": "官鬼",
+        "transform": [
+          "化进",
+          "化退"
+        ]
+      },
+      "level": "mixed",
+      "text": "测工作，官爻化退或化进，传统直读为有变动之象。变动本身不等于得失，须再看官鬼旺衰及是否受克。",
+      "plainText": "官鬼出现进退变化，多提示工作上可能有调整，好坏还要结合其他条件。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "测工作，官爻化退化进，有变动之象。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-007",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官动克世多主工作压力",
+      "when": {
+        "yongshen": "官鬼",
+        "relations": [
+          "动克世"
+        ]
+      },
+      "level": "caution",
+      "text": "官鬼发动克世，传统直断中多主工作压力大、受管束或事务繁重。若官鬼同时生合世，则另作得用之论，不可一概而论。",
+      "plainText": "代表职务或压力的官鬼来克自己，常被理解为工作负担较重。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "官动克世为坐办公室的，工作压力大。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-008",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官鬼伏于子孙之下有补缺可成之象",
+      "when": {
+        "yongshen": "官鬼",
+        "hiddenUnder": "子孙"
+      },
+      "level": "mixed",
+      "text": "常用直断有“鬼伏子下：找工作补缺可成”的说法。伏神仍须有气、能够透出，方宜采用；伏而休囚受克则另论。",
+      "plainText": "职位之星藏在子孙爻下面，传统有补缺、递补可成的说法，但要看它能不能出来发挥作用。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "鬼伏子下：找工作补缺可成。"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-009",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "占求职以官鬼为用，劳力者兼看父母",
+      "when": {
+        "question": "求职"
+      },
+      "level": "neutral",
+      "text": "取用诀窍区分：占求职以官爻为用神，劳力型工作有用父母爻的说法；占公司前景以应爻为用神；占上司以父母爻为用神。",
+      "plainText": "问找工作、问公司前景、问上司，所看的爻并不完全相同。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "１、 占求职：官爻为用神。（劳力者用父母爻）"
+    },
+    {
+      "id": "LY-TOPIC-CAREER-010",
+      "topic": "career",
+      "yongshen": "官鬼",
+      "title": "官临地支辅助分辨正职副职",
+      "when": {
+        "yongshen": "官鬼",
+        "branchGroup": [
+          "子午卯酉",
+          "寅申巳亥",
+          "辰戌丑未"
+        ]
+      },
+      "level": "neutral",
+      "text": "传统直断以官鬼所临地支辅助分辨职务性质：子午卯酉为正职之象，寅申巳亥为副职之象，辰戌丑未为杂职之象。仅作象意参考，须结合现实职务。",
+      "plainText": "官鬼落在不同地支上，传统用来辅助区分正职、副职或事务性职务，不能当作定论。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "官临子午卯酉为正职，寅申巳亥为副职，辰戌丑未为杂官。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-001",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "关系未明时以世应为主",
+      "when": {
+        "stage": "关系未明确"
+      },
+      "level": "neutral",
+      "text": "取用诀窍提出：双方尚未明确的阶段，世爻代表自己，应爻代表对方，不必先执着于财官。关系明确后，男占以财为对方，女占以官为对方。",
+      "plainText": "还没确定关系时，先看双方（世与应）的态度和互动；关系明确后再看配偶星。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "１、 双方尚未明确的阶段：世爻代表自己，应爻代表对方。（完全不看财官）"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-002",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "世应相生相合利于婚恋可成",
+      "when": {
+        "relations": [
+          "世应相生",
+          "世应相合",
+          "世应比和"
+        ]
+      },
+      "level": "auspicious",
+      "text": "未婚测婚，世应相生相合或比和，传统多主双方有意、婚恋可成。世应相生，主吉而易结成。世应比和或相合，又得日辰合世，多主有媒妁或中间人助力。",
+      "plainText": "代表双方的世爻和应爻互相生助或相合，传统多看作关系较容易推进。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "世应双方相生相合或比合为好，婚姻可成。",
+      "mergedSources": [
+        "第一批/周易六爻预测婚姻断卦技法..txt"
+      ]
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-003",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "世应相冲相克婚恋难成",
+      "when": {
+        "relations": [
+          "世应相冲",
+          "世应相克"
+        ]
+      },
+      "level": "caution",
+      "text": "世应相冲相克，多主一方不同意或彼此看不上，婚恋难成，除非卦中有通关化解。世应都是阴爻，多主关系慢慢冷淡；都是阳爻又发动相克，多主争执较快。",
+      "plainText": "双方位置互相冲克，传统多看作意见不合、事情不容易成。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "世应相冲相克，就有不同意有一方看不上另一方的信息。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-004",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "世应空亡主动意不实",
+      "when": {
+        "status": [
+          "世空",
+          "应空"
+        ]
+      },
+      "level": "caution",
+      "text": "世爻空亡，多主自己一方心意不实或犹豫；应爻空亡，多主对方心意不实。世应俱空或逢日月破，传统多主谈婚难有结果。",
+      "plainText": "世或应落空，常被理解为这一方还没拿定主意，或态度不够落实。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "世爻空亡，主自己方不诚实或不实在，应空亡主对方不诚实或不实在"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-005",
+      "topic": "marriage",
+      "yongshen": "应爻",
+      "title": "应爻化进利于成，化退多主对方退意",
+      "when": {
+        "yao": "应爻",
+        "transform": [
+          "化进",
+          "化退"
+        ]
+      },
+      "level": "mixed",
+      "text": "应爻化进神，多主对方有意推进；应爻化退神，多主对方态度后退，婚恋难成。世爻化退、化空、化回头克，则多主自身原因导致不成。",
+      "plainText": "对方位置的爻变得更积极或更退缩，可用来辅助判断对方态度。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "应爻化退神主在不久对方必退婚，婚姻难成；化进主对方有意成婚，婚姻易成。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-006",
+      "topic": "marriage",
+      "yongshen": "妻财",
+      "title": "男占财爻生合世为感情相得之象",
+      "when": {
+        "asker": "男",
+        "yongshen": "妻财",
+        "relations": [
+          "生世",
+          "合世",
+          "持世"
+        ],
+        "status": [
+          "旺相"
+        ]
+      },
+      "level": "auspicious",
+      "text": "男测婚姻，财爻生旺、生世、持世、合世，或临日月，传统多主婚后感情较稳、彼此相得。女测则以官爻作同样观察。用神生世合世，多主婚后能相亲相爱。",
+      "plainText": "代表对方的那一爻有力，并且生助或合住自己，传统多看作感情基础较好。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "用神爻生世合世爻，主婚后能相亲相爱。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-007",
+      "topic": "marriage",
+      "yongshen": "妻财",
+      "title": "财官休囚空破多主婚恋根基不稳",
+      "when": {
+        "yongshen": [
+          "妻财",
+          "官鬼"
+        ],
+        "status": [
+          "休囚",
+          "旬空",
+          "月破",
+          "入墓",
+          "绝"
+        ]
+      },
+      "level": "caution",
+      "text": "财官爻休囚、空亡、月破、入墓或临绝，传统多视为婚恋根基不稳、进展反复之象。宜结合世应关系和现实沟通综合参考，不作绝对判断。",
+      "plainText": "代表配偶的爻如果无力、落空或受破，传统多看作这段关系不够稳固。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "财官爻休囚、空、破、库绝，为破散之婚。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-008",
+      "topic": "marriage",
+      "yongshen": "世爻",
+      "title": "男忌兄弟持世、女忌子孙持世的传统说法",
+      "when": {
+        "holder": [
+          "兄弟持世（男）",
+          "子孙持世（女）"
+        ]
+      },
+      "level": "caution",
+      "text": "传统婚姻笔记中，男测兄弟持世、女测子孙持世，未婚多主阻力或心意不专，已婚多主关系易有波折。亦有讲义认为，兄弟持世也可能表示有竞争或阻隔，须结合其他爻综合看。",
+      "plainText": "某些六亲持世，在婚姻专题里传统上多提示阻力或关系不稳，但仍要结合全卦。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "测婚男忌兄持世，女忌子孙持世，未婚主不成"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-009",
+      "topic": "marriage",
+      "yongshen": "间爻",
+      "title": "间爻生合世应多主有人撮合",
+      "when": {
+        "yao": "间爻",
+        "relations": [
+          "生合世"
+        ]
+      },
+      "level": "auspicious",
+      "text": "间爻发动生合世爻，传统多主得到媒人或中间人帮助。间爻发动冲克世应，则多主有阻隔，谈婚不顺。",
+      "plainText": "中间位置的爻如果来生合自己，常被理解为有人从中帮忙；若来冲克，则多是阻隔。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "间爻动生合世爻，主得到媒人之力帮助。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-010",
+      "topic": "marriage",
+      "yongshen": "父母",
+      "title": "日合父母多主婚期已有安排",
+      "when": {
+        "yao": "父母",
+        "relations": [
+          "日合父母",
+          "临父母"
+        ]
+      },
+      "level": "neutral",
+      "text": "父母爻主婚书、证书与长辈。日辰合父母爻或临父母爻，传统多主婚期已定或手续已有安排。宜与现实筹备情况对照。",
+      "plainText": "父母爻与婚约、证书有关。它被日辰合住或临日，传统上常看作婚期方面已有着落。",
+      "sourceFile": "第一批/周易六爻预测婚姻断卦技法..txt",
+      "sourceQuote": "日合父爻或临父爻，主婚期已定。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-011",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "测婚忌六冲卦",
+      "when": {
+        "gua": "六冲"
+      },
+      "level": "caution",
+      "text": "测婚无论未婚已婚，传统最忌六冲卦，多主聚散不定、关系难稳。若卦中有通关，也可能有人从中调解，仍须看用神旺衰。",
+      "plainText": "六冲卦在婚姻里传统多看作容易分开或反复，不宜单独据此下结论。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "测婚无论未婚、已婚，最忌六冲，凡这样的卦即使成了，也不出三年也得散。"
+    },
+    {
+      "id": "LY-TOPIC-MARRIAGE-012",
+      "topic": "marriage",
+      "yongshen": "世应",
+      "title": "发动之方多为主动一方",
+      "when": {
+        "moving": [
+          "世",
+          "应"
+        ]
+      },
+      "level": "neutral",
+      "text": "测婚姻中，发动的一方多为主动方，可表现为主动追求，也可表现为主动提出分开。世应不宜化退、化空，空多作心意不实之象。",
+      "plainText": "哪一方的爻在动，传统多看作哪一方更主动，具体是推进还是退出，要看动变结果。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "在测婚姻中，发动之方为主动方，有主动去爱、去退婚等信息。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-001",
+      "topic": "housing",
+      "yongshen": "父母",
+      "title": "家宅以父母、二爻、世爻为主",
+      "when": {
+        "yongshen": "父母",
+        "positions": [
+          "二爻",
+          "世爻"
+        ]
+      },
+      "level": "neutral",
+      "text": "阳宅讲义提出，断房宅先看爻位：二爻、父母爻、世爻主宅，五爻主人、道路与梁脊。房产相关还宜看初爻地基。宜分爻位、地支五行类象寻找对应点。",
+      "plainText": "看住宅时，传统上重点看父母爻、第二爻和世爻，再结合其他爻位看环境。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "1、\t看爻位，2、\t二爻、父母爻、世爻主宅，3、\t五爻主人和路屋梁屋脊等"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-002",
+      "topic": "housing",
+      "yongshen": "子孙",
+      "title": "子孙为气源、妻财为聚气",
+      "when": {
+        "focus": [
+          "子孙",
+          "妻财"
+        ]
+      },
+      "level": "auspicious",
+      "text": "断阳宅经营与居住气场时，讲义主张主要看子孙爻和财爻：子孙为气源，财为聚气。子孙、财爻喜动而旺，兄弟、父母宜休囚安静。此为传统风水象意，仅供文化参考。",
+      "plainText": "传统住宅看法里，子孙爻常代表生气和来源，财爻代表聚集。两者有力，多看作环境较聚气。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "7、\t主要看子孙爻和财爻，8、\t子孙产气，9、\t财聚气"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-003",
+      "topic": "housing",
+      "yongshen": "兄弟",
+      "title": "兄弟父母发动多作破气之象",
+      "when": {
+        "moving": [
+          "兄弟",
+          "父母"
+        ]
+      },
+      "level": "caution",
+      "text": "阳宅讲义以兄弟爻为破坏财气之神，父母爻为泄气之神。兄弟、父母宜休囚安静；若旺动，多主花费、泄耗。宜与子孙、财爻的力量对照。",
+      "plainText": "兄弟、父母在住宅卦里发动，传统多看作耗散，不一定直接等于坏事，要看整体。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "10、\t兄弟爻为忌破坏财气，11、\t父母爻泄气"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-004",
+      "topic": "housing",
+      "yongshen": "世爻",
+      "title": "财旺生合世为吉宅之象",
+      "when": {
+        "yongshen": "妻财",
+        "status": [
+          "旺相"
+        ],
+        "relations": [
+          "生世",
+          "合世"
+        ]
+      },
+      "level": "auspicious",
+      "text": "财爻旺相而生合世爻，阳宅讲义视为吉宅之象。财子孙动旺，或生合世爻，多主藏风聚气，利于居住者。",
+      "plainText": "财爻有力并且生合代表宅主的世爻，传统多看作居住环境对主人较为有利。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "11、财旺生合世是吉宅。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-005",
+      "topic": "housing",
+      "yongshen": "世爻",
+      "title": "六合主聚、六冲主散",
+      "when": {
+        "gua": [
+          "六合",
+          "六冲"
+        ]
+      },
+      "level": "mixed",
+      "text": "家宅看卦体：六冲多主气散、人心离散、财物易耗、谋事少成；六合多主藏风聚气、人心和合、谋事多成。仍须结合用神旺衰。",
+      "plainText": "六合卦传统上偏聚拢、和合，六冲卦偏分散、变动。看住宅时可作为整体气氛的参考。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "六冲主风散气散，人心离散，财易破散，求事少成。六合主藏风聚气，人心和合，和气生财，求事多成。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-006",
+      "topic": "housing",
+      "yongshen": "二爻",
+      "title": "二爻为宅最怕冲克",
+      "when": {
+        "position": "二爻",
+        "relations": [
+          "冲",
+          "克"
+        ]
+      },
+      "level": "caution",
+      "text": "二爻为宅，最怕冲克。二爻受冲克，传统多主破耗，或居住不长久。宜再看冲克来自何方、力量大小。",
+      "plainText": "代表房屋的第二爻如果被冲被克，传统多提示居住或房产方面不够安稳。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "二爻为宅 ,最怕冲克 ,冲克必破财 ,或住不长久。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-007",
+      "topic": "housing",
+      "yongshen": "二爻",
+      "title": "二爻所临六亲辨宅内气象",
+      "when": {
+        "position": "二爻"
+      },
+      "level": "neutral",
+      "text": "二爻为厨房、宅内：临财或子孙且旺相发动，多主家业较兴；临父母多主灶房新修；临兄弟多主口舌争执；临官鬼多主宅内有病符、是非之象。宜结合旺衰。",
+      "plainText": "第二爻配上不同六亲，传统用来描述家里的气氛，例如兴旺、修缮、争吵或不安。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "二爻为厨房，临财福旺相发动说明家业昌隆 ,休囚 ,家业不旺而平常。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-008",
+      "topic": "housing",
+      "yongshen": "官鬼",
+      "title": "官鬼持世或临二爻多主宅内不安",
+      "when": {
+        "yongshen": "官鬼",
+        "position": [
+          "持世",
+          "二爻"
+        ]
+      },
+      "level": "caution",
+      "text": "白虎、官鬼持世，传统多主家中多病扰；二爻临官鬼，多主宅中有病、伤或官非之象。若官鬼休囚不克世，则影响较轻。仅作传统象意参考。",
+      "plainText": "官鬼落在世爻或代表家宅的爻上，传统多提示家里容易有烦扰，轻重还要看力量。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "二爻临官鬼 ,家中有病 , 伤 , 官灾 。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-009",
+      "topic": "housing",
+      "yongshen": "五爻",
+      "title": "五爻为路，冲克宅爻多主路冲",
+      "when": {
+        "position": "五爻",
+        "relations": [
+          "克世",
+          "冲宅"
+        ]
+      },
+      "level": "caution",
+      "text": "五爻为道路、人口。五爻克世，传统多主有路冲宅之象；若再临白虎、螣蛇，象意更显。宜结合实地环境，不宜单凭卦象判断。",
+      "plainText": "第五爻常代表道路。它来冲克住宅相关的爻，传统多看作门前道路对住宅形成冲对。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "五爻克世 ,有路冲宅 ,大凶。"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-010",
+      "topic": "housing",
+      "yongshen": "父母",
+      "title": "父母两现或世化父母多主两处房屋",
+      "when": {
+        "yongshen": "父母",
+        "count": "两现"
+      },
+      "level": "neutral",
+      "text": "世在二爻又化出父母，或内外卦两重父母爻，传统多主有两处房屋，也可兼看两重文书、职业。须细辨父母爻旺衰与进退。",
+      "plainText": "父母爻重复出现，传统上常提示不止一处住所，或不止一份文书。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "世在二爻化父母及内外两重父母爻 ,主有两处房屋"
+    },
+    {
+      "id": "LY-TOPIC-HOUSING-011",
+      "topic": "housing",
+      "yongshen": "世爻",
+      "title": "定坐向以世爻为参考",
+      "when": {
+        "purpose": "坐向"
+      },
+      "level": "neutral",
+      "text": "定宅之坐向，讲义以世爻为参考：世爻旺而安静、得日辰生扶，可以世爻所冲之方为向；世爻发动或受日辰冲克，则另取世前一爻或世后一爻。还宜参看三四爻与朱雀、玄武，不可拘泥一法。",
+      "plainText": "传统上会用世爻的状态辅助判断房屋朝向，但方法不止一种，需要综合看。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "定宅之山向 ，以世爻为用 ,以相冲者为向道"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-001",
+      "topic": "travel",
+      "yongshen": "世爻",
+      "title": "自占出行以世爻旺衰为先",
+      "when": {
+        "asker": "本人",
+        "yongshen": "世爻"
+      },
+      "level": "neutral",
+      "text": "自问出行，传统以世爻代表自身。世爻旺相有气，多主自身状态较好、出行较有把握；世爻休囚空破，多主准备不足或行程易有阻滞。宜兼看应爻与五爻道路。",
+      "plainText": "自己出门，先看代表自己的世爻有没有力量。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "世爻为求测者，改建以后仍是自己居住，所以以世爻为神，主要看世爻的吉凶。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-002",
+      "topic": "travel",
+      "yongshen": "用神",
+      "title": "行人用神旺空出空可见",
+      "when": {
+        "question": "行人",
+        "status": [
+          "旺空"
+        ]
+      },
+      "level": "mixed",
+      "text": "测行人，用爻旺而旬空，传统多主出空之后人可出现；用爻衰而空，则多主迟滞或音信难凭。空亡须结合旺衰，不可一见空就断不归。",
+      "plainText": "问人何时回来时，用神落空不一定回不来；本身有力的空，多等到出空之时。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "3、测行人　 用爻旺空出空人可现。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-003",
+      "topic": "travel",
+      "yongshen": "用神",
+      "title": "用神被合多主行人暂不动",
+      "when": {
+        "question": "行人",
+        "relations": [
+          "逢合"
+        ]
+      },
+      "level": "neutral",
+      "text": "合则绊住。测行人而用神被合，传统多主暂时不动、行程被牵绊，须待冲开合绊，方主启程或归来。",
+      "plainText": "代表行人的爻被合住，传统多看作暂时走不开，或还没动身。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "合则绊住测行人则不动。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-004",
+      "topic": "travel",
+      "yongshen": "用神",
+      "title": "用神伏藏待出现或冲飞",
+      "when": {
+        "hidden": true
+      },
+      "level": "neutral",
+      "text": "用神伏藏，应期多取出现之日或冲开飞神之日。测行人、文书到达，伏而有气较易引出；飞神空破或被冲，伏神较易透出。",
+      "plainText": "要找的人或物藏在别的爻下面时，传统多等到它露出来，或压在上面的爻被冲开。",
+      "sourceFile": "六爻五行所属行业/断卦定准应期决窍.txt",
+      "sourceQuote": "用爻伏藏，即以出现之日或合飞神之日断之"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-005",
+      "topic": "travel",
+      "yongshen": "卦体",
+      "title": "六冲主散、六合主留",
+      "when": {
+        "gua": [
+          "六冲",
+          "六合"
+        ]
+      },
+      "level": "mixed",
+      "text": "出行、行人专题中，六冲多主动、主散、主行程变化；六合多主羁绊、停留、相聚。须结合用神是否受冲合，以及所问是出发还是归来。",
+      "plainText": "六冲偏变动，六合偏停留。问出行还是问归来，解释方向可能不同。",
+      "sourceFile": "第一批/六爻阳宅风水断解讲义..txt",
+      "sourceQuote": "六冲主风散气散，人心离散，财易破散，求事少成。六合主藏风聚气，人心和合，和气生财，求事多成。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-006",
+      "topic": "travel",
+      "yongshen": "五爻",
+      "title": "五爻为道路，动则多主路途之事",
+      "when": {
+        "position": "五爻"
+      },
+      "level": "neutral",
+      "text": "爻位用法中，五爻为道路。五爻发动或五爻来伤卦中之爻，传统多联系到路上、途中之事。出行占宜兼看五爻旺衰与所临六神。",
+      "plainText": "第五爻常代表道路。它有动静时，传统多联想到路途是否顺利。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "行人：初爻为足二爻为身．三、四爻为门户．五爻为道路六爻为远处。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-007",
+      "topic": "travel",
+      "yongshen": "世爻",
+      "title": "世静逢冲之年多主迁动",
+      "when": {
+        "shi": "静",
+        "relations": [
+          "逢冲"
+        ]
+      },
+      "level": "mixed",
+      "text": "常用直断有“世静逢冲之年有工作变动或搬家”的说法。世爻安静而被冲，传统多主自身将有变动，可能表现为工作调整或迁居。",
+      "plainText": "代表自己的世爻本来不动，却遇到冲，传统多看作会有变动，比如换工作或搬家。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "世静逢冲之年有工作变动或搬家。"
+    },
+    {
+      "id": "LY-TOPIC-TRAVEL-008",
+      "topic": "travel",
+      "yongshen": "用神",
+      "title": "驿马须辨旺衰，旺冲为动、衰冲为破",
+      "when": {
+        "shensha": "驿马"
+      },
+      "level": "mixed",
+      "text": "《易隐》一系认为，同样是被太岁所冲，旺相之爻逢冲可作驿马、出行看；休囚之爻逢冲则多作岁破、不顺看。动象与破象须按旺衰区分。",
+      "plainText": "被冲不一定都是出发。爻本身有力，冲多主走动；本身无力，冲多主受损。",
+      "sourceFile": "第一批/京房遗法 筮法巅峰——《易隐》高层断法破解..txt",
+      "sourceQuote": "卦爻在月日旺相者，逢岁冲者为驿马，做出行之论；卦爻在月日休囚者，逢岁冲则为岁破，做岁破凶灾之论。"
+    },
+    {
+      "id": "LY-TOPIC-LOST-001",
+      "topic": "lost_item",
+      "yongshen": "妻财",
+      "title": "一般财物以妻财为用",
+      "when": {
+        "itemType": "一般财物"
+      },
+      "level": "neutral",
+      "text": "失物取用：一般财物以妻财为用；书本、契约、公文等文书以父母为用。手机丢失多看财，手机损坏多看父母。须先分清所失何物。",
+      "plainText": "找东西先确定丢的是什么。普通财物多看财爻，证件文书多看父母爻。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "１、 一般的财物：财爻为用神。",
+      "mergedSources": [
+        "六爻五行所属行业/王虎应--六爻指迷.txt"
+      ]
+    },
+    {
+      "id": "LY-TOPIC-LOST-002",
+      "topic": "lost_item",
+      "yongshen": "父母",
+      "title": "文书契券失物以父母为用",
+      "when": {
+        "itemType": [
+          "书本",
+          "契约",
+          "公文",
+          "单据"
+        ]
+      },
+      "level": "neutral",
+      "text": "书本、契约、公文等正式文书遗失，以父母爻为用神。用神旺相、安静，多主物未远去；用神休囚入墓，多主难寻。",
+      "plainText": "丢的是证件、单据、书籍一类，传统多改看父母爻。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "２、 书本、契约、公文等正式文书：父母爻为用神。"
+    },
+    {
+      "id": "LY-TOPIC-LOST-003",
+      "topic": "lost_item",
+      "yongshen": "子孙",
+      "title": "子孙持世多主物不失",
+      "when": {
+        "position": "子孙持世"
+      },
+      "level": "auspicious",
+      "text": "失物卦例中，子孙持世且有气，传统多主物不失、可以寻回。若子孙发动克官鬼，也有案情较易明朗之象。仍须看用神是否受克。",
+      "plainText": "子孙爻落在世爻上，传统失物看法里多偏向东西还在、有机会找回。",
+      "sourceFile": "第一批/《正宗六爻高层断解实例》  .txt",
+      "sourceQuote": "子孙持世物不失，今子孙持世临日辰，又化回头生动而克官鬼，此案不日可破，所失钱款可追回。"
+    },
+    {
+      "id": "LY-TOPIC-LOST-004",
+      "topic": "lost_item",
+      "yongshen": "用神",
+      "title": "卦逢比和多主物未失落远处",
+      "when": {
+        "gua": "八纯比和"
+      },
+      "level": "auspicious",
+      "text": "失物见八纯比和之卦，旧有“卦逢比和物不失”的说法。再看用神是否旺相、是否化用，可辅助判断物品是否仍在附近。",
+      "plainText": "上下卦相同的八纯卦，在失物里传统有东西没丢远的说法，还要看用神状态。",
+      "sourceFile": "第一批/《正宗六爻高层断解实例》  .txt",
+      "sourceQuote": "震为比和卦，“卦逢比和物不失”"
+    },
+    {
+      "id": "LY-TOPIC-LOST-005",
+      "topic": "lost_item",
+      "yongshen": "妻财",
+      "title": "财伏世下多主物在身边",
+      "when": {
+        "hidden": true,
+        "under": "世爻"
+      },
+      "level": "auspicious",
+      "text": "用神伏于世爻之下，传统多主物在身边、不在远处。若伏神得日生，更偏向可以找到。伏而休囚受克，则另论。",
+      "plainText": "代表失物的爻藏在自己这一爻下面，常被理解为东西其实就在附近。",
+      "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+      "sourceQuote": "用伏世下，就在身边，得日生为吉，二爻为宅，三爻为卧室，房间。"
+    },
+    {
+      "id": "LY-TOPIC-LOST-006",
+      "topic": "lost_item",
+      "yongshen": "用神",
+      "title": "用神逢日合多主被遮藏",
+      "when": {
+        "relations": [
+          "日合用神"
+        ]
+      },
+      "level": "neutral",
+      "text": "用神逢日合，传统有“器掩遮藏”之意，多主物品在不易看见的地方，寻找费力，不一定等于已经被人拿走。",
+      "plainText": "用神被日辰合住，传统多看作东西被遮住、压住，不一定是丢到外面。",
+      "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+      "sourceQuote": "用逢日合，器掩遮藏，钥匙是在看不到的地方，不好找"
+    },
+    {
+      "id": "LY-TOPIC-LOST-007",
+      "topic": "lost_item",
+      "yongshen": "妻财",
+      "title": "财伏兄弟之下恐有损耗",
+      "when": {
+        "hiddenUnder": "兄弟"
+      },
+      "level": "caution",
+      "text": "失窃之财伏于兄弟之下，尤其兄弟临玄武，传统多主即使找回，也可能已有部分损失。兄弟为劫财之神。",
+      "plainText": "财物藏在兄弟爻下面，传统多提示可能找不全，会有一部分损耗。",
+      "sourceFile": "第一批/《正宗六爻高层断解实例》  .txt",
+      "sourceQuote": "财伏玄武兄弟之下，恐要损失一部分，才能如数追回。"
+    },
+    {
+      "id": "LY-TOPIC-LOST-008",
+      "topic": "lost_item",
+      "yongshen": "用神",
+      "title": "用神所在爻位辅助判断存放位置",
+      "when": {
+        "purpose": "方位"
+      },
+      "level": "neutral",
+      "text": "寻物可参用神所在爻位与卦象：初爻多主底部、低处，二爻多主宅内，用神在内卦多主家中。再结合卦象类物，如震为木、为多层器物。",
+      "plainText": "东西大概在哪里，可以参考用神落在第几爻、内卦还是外卦，以及卦象像什么物件。",
+      "sourceFile": "第一批/《正宗六爻高层断解实例》  .txt",
+      "sourceQuote": "用神子水居震之初爻，收据应放在一多层抽屉的家具内且在最底部。"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-001",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "学校考试以父母为用兼看官鬼",
+      "when": {
+        "examType": "学校考试"
+      },
+      "level": "neutral",
+      "text": "考试篇区分：学校考试以父母爻为用神，兼看官爻。父母主文书、成绩与学业材料。",
+      "plainText": "一般考试多看父母爻，同时参考官鬼所代表的录取与名分。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "１、 学校考试：以父母爻为用神，兼看官爻。"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-002",
+      "topic": "study",
+      "yongshen": "官鬼",
+      "title": "偏重录取的考试兼以官鬼为用",
+      "when": {
+        "examType": "录取资格"
+      },
+      "level": "neutral",
+      "text": "偏重能否录取、是否得到官方认可的考试，有以官爻为用神、父母爻为成绩辅助的说法。两类考试取用不同，宜先辨所问重点。",
+      "plainText": "如果关键在能不能被录取，传统有以官鬼为主、父母为成绩参考的看法。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "２、国家考试：以官爻为用神，父母爻为辅助用神，代表成绩"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-003",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "用神持世且旺相利于考试",
+      "when": {
+        "yongshen": "父母",
+        "position": "持世",
+        "status": [
+          "旺相"
+        ]
+      },
+      "level": "auspicious",
+      "text": "考试得失占中，父母持世为用神持世，若用神旺相，又得原神生扶，传统多主成绩较好、文书可成。用神休囚受克则另论。",
+      "plainText": "代表考试文书的父母爻落在自己身上并且有力，传统多看作考试较有利。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "取父母为用，此为用神持世，为吉组合。用神旺相暗动，又得原神官爻旺生，大吉之象，故"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-004",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "父母化进利于成绩进展",
+      "when": {
+        "yongshen": "父母",
+        "transform": "化进"
+      },
+      "level": "auspicious",
+      "text": "父母用神旺相而化进神，传统多主文书、成绩有进展之象。化退、化空、化破则多主成绩或手续不稳。",
+      "plainText": "父母爻变得更有力，传统多看作学业或文书方面在向前推进。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用神旺相化进，又得日建作官星生世，大吉之象，"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-005",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "父母受克或休囚多主文书不利",
+      "when": {
+        "yongshen": "父母",
+        "status": [
+          "休囚",
+          "受克",
+          "空亡"
+        ]
+      },
+      "level": "caution",
+      "text": "父母为文书、成绩。父母休囚、空破或受财爻克制，传统多主考试、证件、手续不够顺利。常用直断亦有“父爻克世，考试证件办不下来”之说，宜结合旺衰。",
+      "plainText": "代表文书的父母爻无力或受克，传统多看作考试或证件办理不够顺。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "父爻克世，考试证件办不下来。"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-006",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "父母衰伤或空亡多主学业文书不足",
+      "when": {
+        "yongshen": "父母",
+        "status": [
+          "衰",
+          "空亡"
+        ]
+      },
+      "level": "caution",
+      "text": "父母爻旺相，文凭、证书多作真实有力之象；父母爻衰伤，多主学业根基不足；父母空亡，多主文书未成或尚未落实。",
+      "plainText": "父母爻的强弱，常被用来辅助看学业和证书是否落实。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "父爻衰伤文化不高，空亡没毕业。"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-007",
+      "topic": "study",
+      "yongshen": "官鬼",
+      "title": "原神官鬼生父母利于考试",
+      "when": {
+        "yuanshen": "官鬼",
+        "relations": [
+          "生用神父母"
+        ]
+      },
+      "level": "auspicious",
+      "text": "父母的原神是官鬼。考试中官鬼旺而生父母，传统多主有录取、名分方面的助力。官鬼休囚或受子孙克制，则助力减弱。",
+      "plainText": "能生助父母爻的官鬼如果有力，传统多看作考试或录取方面有支持。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "又得原神官爻旺生，大吉之象"
+    },
+    {
+      "id": "LY-TOPIC-STUDY-008",
+      "topic": "study",
+      "yongshen": "父母",
+      "title": "忌神持世不利于求名文书",
+      "when": {
+        "shiRole": "忌神持世",
+        "example": "妻财持世而问文书"
+      },
+      "level": "caution",
+      "text": "考试求文书以父母为用。若世爻为妻财，妻财克制父母，属于忌神持世，传统多主求名、文书难成。若世爻动而化出父母且父母有气，则另有可成之例。",
+      "plainText": "自己所临的爻如果正好克制代表文书的父母，传统多看作求学求证不够顺，除非后来化出有力的父母。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "取父母爻为用，此为忌神持世，所以此人学后无成。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-001",
+      "topic": "cooperation",
+      "yongshen": "应爻",
+      "title": "测合作以应爻为对方",
+      "when": {
+        "yongshen": "应爻"
+      },
+      "level": "neutral",
+      "text": "测合作以应爻为用，代表对方。应爻空亡，多主对方心意不实。应旺而空，多主对方多虑、尚未定准；应衰而空，多主对方实力不足或承诺不实。",
+      "plainText": "合作先看应爻代表的对方。应爻落空，传统多看作对方还没落实或不够确定。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "1、测合作以应为用　 应空则对方不实．"
+    },
+    {
+      "id": "LY-TOPIC-COOP-002",
+      "topic": "cooperation",
+      "yongshen": "世应",
+      "title": "世应旺相相生合作较易成",
+      "when": {
+        "relations": [
+          "世应相生"
+        ],
+        "status": [
+          "旺相"
+        ]
+      },
+      "level": "auspicious",
+      "text": "合作卦中，世应都旺相并且相生，传统多主双方有合作基础，成功可能性较大。仍须再看财爻旺衰，合作成不等于一定有收益。",
+      "plainText": "双方都有力量并且互相生助，传统多看作合作谈得拢。能不能有收益，还要另看财爻。",
+      "sourceFile": "第一批/《正宗六爻高层断解实例》  .txt",
+      "sourceQuote": "世应旺相相生，说明双方合作成功可能性很大。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-003",
+      "topic": "cooperation",
+      "yongshen": "世应",
+      "title": "世克应、应生世于己较有利",
+      "when": {
+        "relations": [
+          "世克应",
+          "应生世"
+        ]
+      },
+      "level": "auspicious",
+      "text": "合作求财仍要财旺方有财。世克应、应生世，传统多主于己有利；世生应则多主自己付出较多、利于对方。",
+      "plainText": "对方来生自己，或自己能制约对方，传统多看作合作中自己较主动、较有利。",
+      "sourceFile": "第一批/六爻断卦技法.doc.txt",
+      "sourceQuote": "世克应、应生世于己有利。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-004",
+      "topic": "cooperation",
+      "yongshen": "世应",
+      "title": "世应相冲多主合作难合",
+      "when": {
+        "relations": [
+          "世应相冲"
+        ]
+      },
+      "level": "caution",
+      "text": "合伙宜世应相生相合或比和。世应相冲，传统多主意见不合、合伙易散，或合作难以成立。",
+      "plainText": "双方位置相冲，传统多看作合作容易起分歧。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "世应相冲有反目成仇或合伙必散，或合不成，或合伙属于不成功的合作。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-005",
+      "topic": "cooperation",
+      "yongshen": "世应",
+      "title": "世空自己不实，应空对方不实",
+      "when": {
+        "status": [
+          "世空",
+          "应空"
+        ]
+      },
+      "level": "caution",
+      "text": "合伙求财，世爻空多主自己心意不实或准备不足；应爻空多主对方不实、不诚心。双方有一方空破，合作基础不稳。",
+      "plainText": "哪一方的爻落空，传统多看作哪一方还没真正投入。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "世爻空，说明自己不实，应爻空说明对方不实。(不实就是不诚心)。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-006",
+      "topic": "cooperation",
+      "yongshen": "妻财",
+      "title": "财生合世利于自己，财生合应利于对方",
+      "when": {
+        "yongshen": "妻财",
+        "relations": [
+          "生合世",
+          "生合应"
+        ]
+      },
+      "level": "mixed",
+      "text": "合伙看财爻向着谁。财爻利于生合世爻或持世；若财生合应爻，多主利益被对方把握。财既生世又生应，多主双方都有所得，多少看力量。",
+      "plainText": "合作里的财如果靠近自己，传统多看作利益偏向自己；靠近对方，则偏向对方。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "财爻利于生合世爻，持世也可以，不宜生合应爻。若财生合应爻，说明财被人家把握，人家得财。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-007",
+      "topic": "cooperation",
+      "yongshen": "应爻",
+      "title": "应爻化退、化空多主对方改变主意",
+      "when": {
+        "yao": "应爻",
+        "transform": [
+          "化退",
+          "化空",
+          "化破",
+          "化墓"
+        ]
+      },
+      "level": "caution",
+      "text": "合伙经营中，应爻化回头克、化空、化破、化墓或化退，传统多主对方有退悔、不想继续合作。世爻出现同样变化，则多主自己有退意。",
+      "plainText": "对方的爻变弱、落空或后退，传统多看作对方可能改变主意。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "合伙经营，应爻被日、月、动、变爻或被合、或冲破，主对方会改变主意，合伙不成。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-008",
+      "topic": "cooperation",
+      "yongshen": "兄弟",
+      "title": "兄弟发动临朱雀多主合作口舌",
+      "when": {
+        "moving": "兄弟",
+        "liushen": "朱雀"
+      },
+      "level": "caution",
+      "text": "合伙经营忌兄弟发动且临朱雀，传统多主口舌是非、争执。兄弟本身为争夺、阻隔之神。",
+      "plainText": "兄弟爻发动又带口舌之象时，传统多提示合作中容易有争执。",
+      "sourceFile": "第一批/六爻特训班讲义 曲炜2 - 渤海散人 MySpace聚友博客.txt",
+      "sourceQuote": "合伙经营忌兄弟发动临朱雀，必有口舌是非争端。"
+    },
+    {
+      "id": "LY-TOPIC-COOP-009",
+      "topic": "cooperation",
+      "yongshen": "用神",
+      "title": "用神动而生应不利竞争中的自己",
+      "when": {
+        "relations": [
+          "用神动生应"
+        ],
+        "context": "双方竞争"
+      },
+      "level": "caution",
+      "text": "凡占有竞争之事，即使世用都旺，若用爻动而生应不生世，传统多主此事利于对方、不利于自己。合作与竞标都宜看用神生向哪一方。",
+      "plainText": "代表事情的爻如果去生对方，传统多看作好处偏向对方。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻却动来生应而不生世爻，说明所测之事无"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-001",
+      "topic": "health",
+      "yongshen": "世爻",
+      "title": "自占健康以世爻为自身参考",
+      "when": {
+        "asker": "本人"
+      },
+      "level": "neutral",
+      "text": "自占身体状态，传统以世爻为自身参考。世爻旺相、不受动爻克制，多主自身状态较稳；世爻休囚、空破或受克，多主劳乏、不适之象。本条仅供传统象意参考，不替代医疗诊断。",
+      "plainText": "问自己的身体状态时，传统先看世爻是否有力。这只是古籍象意，身体不适应当就医。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "自占病取世爻为用。"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-002",
+      "topic": "health",
+      "yongshen": "官鬼",
+      "title": "官鬼为病象、子孙为医药之象",
+      "when": {
+        "symbols": {
+          "官鬼": "病象",
+          "子孙": "医药缓解之象"
+        }
+      },
+      "level": "neutral",
+      "text": "疾病篇的传统取象：官爻多作疾病之象，子孙爻多作医药、缓解之象。占父母之病以父母为用，官鬼为病象参考。仅供古籍研习，不作为诊断或用药依据。",
+      "plainText": "传统六爻把官鬼看作病的象，把子孙看作缓解、医药的象。这不能代替医生判断。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "１、 官爻：疾病。"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-003",
+      "topic": "health",
+      "yongshen": "用神",
+      "title": "用神旺相有生多主状态较稳",
+      "when": {
+        "status": [
+          "旺相"
+        ],
+        "relations": [
+          "有生",
+          "无克"
+        ]
+      },
+      "level": "auspicious",
+      "text": "健康参考中，代表自身或所问之人的用神旺相，又得生扶或不受克，传统多主状态较稳、恢复条件较好。仅供象意参考，不替代医疗诊断。",
+      "plainText": "代表本人的爻有力、得到生助，传统多看作状态较平稳。仍应以实际身体情况和医生意见为准。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻在月日旺相者，而卦中又无变动爻来克者，此称为用旺无克，为吉象。"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-004",
+      "topic": "health",
+      "yongshen": "用神",
+      "title": "用神休囚受克多主状态偏弱",
+      "when": {
+        "status": [
+          "休囚"
+        ],
+        "relations": [
+          "受克"
+        ]
+      },
+      "level": "caution",
+      "text": "用神休囚又受动变之爻克制，传统多主状态偏弱、调养压力较大。此为古籍象意，不推断具体疾病，不替代医疗诊断。",
+      "plainText": "代表本人的爻偏弱又受克，传统多提示需要留意休息和检查。不能据此判断病名。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻在月日休囚者，再受变动爻之克，此为用衰逢克，此为大凶)"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-005",
+      "topic": "health",
+      "yongshen": "子孙",
+      "title": "子孙旺动克官鬼多主缓解之象",
+      "when": {
+        "yongshen": "子孙",
+        "relations": [
+          "克官鬼"
+        ]
+      },
+      "level": "auspicious",
+      "text": "子孙为克官鬼之神。在健康参考中，子孙旺而发动克制官鬼，传统多作病象受制、有缓解条件的象。子孙休囚则力量不足。仅供参考，不替代医疗。",
+      "plainText": "子孙爻有力并克制代表病象的官鬼，传统多看作有缓解的条件。具体仍应就医。",
+      "sourceFile": "六爻五行所属行业/六爻取用神诀窍.txt",
+      "sourceQuote": "２、 子孙爻：药。"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-006",
+      "topic": "health",
+      "yongshen": "官鬼",
+      "title": "官鬼所临五行只作部位象意参考",
+      "when": {
+        "yongshen": "官鬼",
+        "byElement": true
+      },
+      "level": "neutral",
+      "text": "常用直断以官鬼所临五行联系身体部位象意，如水多联系肾与水湿，木多联系筋骨肝胆，火多联系心与血脉，土多联系脾胃，金多联系肺与骨骼。此类对应仅供传统象意参考，不替代医疗诊断，不可据此自行判断病情。",
+      "plainText": "古籍会把五行和身体部位联系起来，只能当作文化象意，不能用来诊断。",
+      "sourceFile": "六爻五行所属行业/六爻常用直断用语.txt",
+      "sourceQuote": "官鬼亥子水局内卦，肾、膀胱、血液、风湿病。"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-007",
+      "topic": "health",
+      "yongshen": "用神",
+      "title": "用神弱极逢生难起",
+      "when": {
+        "status": [
+          "弱极"
+        ]
+      },
+      "level": "caution",
+      "text": "用爻在月日及动变中处处受损、没有生扶，称为弱极。传统认为弱极时即使逢生也难起作用。健康参考中只说明状态偏弱，不作预后断言，不替代医疗诊断。",
+      "plainText": "代表本人的爻弱到没有根基时，传统认为外来生助也难以发挥作用。这不是医学结论。",
+      "sourceFile": "第一批/六爻三大技法真正完整稿件..txt",
+      "sourceQuote": "用爻弱极时，逢生难救，逢克更伤，故俱做凶论"
+    },
+    {
+      "id": "LY-TOPIC-HEALTH-008",
+      "topic": "health",
+      "yongshen": "世爻",
+      "title": "白虎临世或克世多主病伤之象",
+      "when": {
+        "liushen": "白虎",
+        "relations": [
+          "临世",
+          "克世"
+        ]
+      },
+      "level": "caution",
+      "text": "流年讲义把白虎发动克世、或世爻临白虎又受克，作为病伤方面较明显的象意标志。仅供传统参考，不替代医疗诊断，也不作恐吓性判断。",
+      "plainText": "白虎在传统六神里常和伤病、急躁相联系。看到这类组合，宜当作提醒，而不是结论。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "凡是被发动的白虎爻所克以及某爻临白虎被克，都是病伤灾的明显信息。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-001",
+      "topic": "auspicious_date",
+      "yongshen": "随事而定",
+      "title": "择日围绕用神的病处来选",
+      "when": {
+        "method": "补用神之病"
+      },
+      "level": "neutral",
+      "text": "六爻择吉围绕用神：用神弱则选助旺用神的日子，用神空则选冲用神的日子，用神破则选合用神的日子，忌神动则可选元神之日或冲克忌神之日。没有固定公式，须按卦中动静生克确定。",
+      "plainText": "选日子时，先看这件事的用神缺什么，再选能补上这一点的日子。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "用神弱时就需要选助旺用神的日子，用神空时就需要选冲用神的日子，用神破时就需要选合用神的日子"
+    },
+    {
+      "id": "LY-TOPIC-DATE-002",
+      "topic": "auspicious_date",
+      "yongshen": "随事而定",
+      "title": "择日用神随所办之事而定",
+      "when": {
+        "method": "按事取用"
+      },
+      "level": "neutral",
+      "text": "择日与预测取用相近：生意开业多看财，男方婚嫁选日多看财，女方多看官，搬家、盖房多看世爻。没有特定用神时，世爻关乎本人状态，仍须兼看。",
+      "plainText": "选什么日子，取决于要办的事。开业看财，搬家多看自己的世爻。",
+      "sourceFile": "六爻五行所属行业/王虎应--六爻指迷.txt",
+      "sourceQuote": "基本上和预测是一样的，看为什么择日，就选取什么为用神，比如生意开张就看财，搬家就看世，以此类推。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-003",
+      "topic": "auspicious_date",
+      "yongshen": "用神",
+      "title": "用神被合宜选冲开之日",
+      "when": {
+        "yongshenStatus": [
+          "被合",
+          "合绊"
+        ]
+      },
+      "level": "auspicious",
+      "text": "合处逢冲。用神被日辰或他爻合绊，择日可选冲开合神的日子，使被绊的用神得以舒展。开业择日中有以此选定开业日的实例。",
+      "plainText": "用神被合住时，传统择日会选一个能冲开这个合的日子。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "合处逢冲，用神被合就要冲开，因此我为其选定了己酉日开业。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-004",
+      "topic": "auspicious_date",
+      "yongshen": "用神",
+      "title": "用神月破宜选合破或实破之日",
+      "when": {
+        "yongshenStatus": [
+          "月破"
+        ]
+      },
+      "level": "mixed",
+      "text": "用神月破为不利信息，可用实破或合破来补。择吉讲义举例：一般盖房用合破，拆房用实破。须结合所办之事，不可机械套用。",
+      "plainText": "用神被月冲破时，可选与它相合的日子，或与它相同的日子来填实。具体选哪一种，要看办的是什么事。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "世爻月破为不利信息，可以用实破和合破，一般盖房用合破，拆房用实破。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-005",
+      "topic": "auspicious_date",
+      "yongshen": "世爻",
+      "title": "世弱选生世之日，世过旺另择泄耗",
+      "when": {
+        "shiStatus": [
+          "弱",
+          "过旺"
+        ]
+      },
+      "level": "neutral",
+      "text": "搬家等没有特定用神的择日，重点看世爻。世爻弱就选生世爻的日子；世爻过旺，则有选克世或世爻入墓之日以取平衡的说法。宜结合全卦。",
+      "plainText": "看自己状态来选日子：自己偏弱，选能扶助自己的日子；过旺时，传统也有取平衡的选法。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "世爻弱就选生世爻的日子，世爻过旺就选克世爻或世爻入墓等的日子。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-006",
+      "topic": "auspicious_date",
+      "yongshen": "用神",
+      "title": "用神伏藏可选冲开飞神之日",
+      "when": {
+        "yongshenStatus": [
+          "伏藏"
+        ]
+      },
+      "level": "neutral",
+      "text": "用神不上卦而伏于飞神之下，择日可选冲开飞神、使伏神透出的日子。伏神本身还须有气，否则透出也难发挥作用。",
+      "plainText": "用神藏着时，可选能冲开压在上面那一爻的日子，让它露出来。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "所以我选冲开用神飞爻的巳日为开业的日子。"
+    },
+    {
+      "id": "LY-TOPIC-DATE-007",
+      "topic": "auspicious_date",
+      "yongshen": "用神",
+      "title": "用神空亡可选冲实之日",
+      "when": {
+        "yongshenStatus": [
+          "旬空"
+        ]
+      },
+      "level": "auspicious",
+      "text": "用神旬空，择日可选冲空、填实之日，使空亡之爻暂时有用。若用神衰而无气，冲实之后仍须看是否受克。",
+      "plainText": "用神落空时，传统可选冲起它的日子，让它能够发挥作用。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "第二日为戊申日，世爻空亡被冲实"
+    },
+    {
+      "id": "LY-TOPIC-DATE-008",
+      "topic": "auspicious_date",
+      "yongshen": "用神",
+      "title": "择日宜兼顾忌神与变爻",
+      "when": {
+        "focus": "忌神动或变爻克用"
+      },
+      "level": "mixed",
+      "text": "择日不只补用神，也要处理忌神。忌神发动克用时，可选合住忌神、或生助用神的日子。搬家择日中有用合绊克神、同时扶助官鬼的取法。",
+      "plainText": "如果有一爻在克制关键用神，选日子时也可以考虑让这股克制暂时被合住。",
+      "sourceFile": "第一批/六爻择吉法..txt",
+      "sourceQuote": "因丙寅日与官鬼的变爻相合，使亥水贪合忘克，又能助起官鬼，一举两得。"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-001",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "流年先看世爻旺衰",
+      "when": {
+        "step": "先看世爻"
+      },
+      "level": "neutral",
+      "text": "流年卦以世爻为一卦之主。先看世爻旺衰，以及是否逢空、入墓；再看动爻、暗动与世爻的向背，最后看静爻。世爻旺多主一年能动性较强，世爻衰多主能动性较弱。",
+      "plainText": "看一年运势，传统先看代表自己的世爻有没有力量，再看其他爻怎样作用到它。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "先从世爻开始看，因为世爻是一卦之主，它的旺衰直接提示卦主的能动性和运气高低"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-002",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "动爻生合世为益，冲克世为不利",
+      "when": {
+        "relations": [
+          "动爻生合世",
+          "动爻冲克世"
+        ]
+      },
+      "level": "mixed",
+      "text": "流年卦中，动爻生合世爻，多主该爻所代表的人事对自己有帮助；动爻冲克世爻，多主该爻所代表的人事对自己不利。具体何事，须结合六亲、爻位、六神。",
+      "plainText": "一年里哪些方面帮忙、哪些方面添堵，可看发动的爻是生合自己还是冲克自己。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "如果流年卦有动爻冲克世爻，何爻冲克世爻，就是何爻所代表的人、事、物对卦主不利。"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-003",
+      "topic": "annual",
+      "yongshen": "兄弟",
+      "title": "兄弟发动多主破耗阻隔",
+      "when": {
+        "moving": "兄弟"
+      },
+      "level": "caution",
+      "text": "兄弟为劫财、阻隔之神。流年兄弟发动，传统多主一年破耗较多、办事多阻。若子孙同时发动通关，则破耗之中仍有财源流转之象。",
+      "plainText": "兄弟爻在流年里发动，传统多看作花费、阻碍较多。若同时有子孙爻通关，情况可能缓和。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "如果兄弟爻发动，一年必然多有破耗之事，遇事多有阻隔，办事多枝节，多耗费。"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-004",
+      "topic": "annual",
+      "yongshen": "子孙",
+      "title": "子孙发动利于平民与经营者，不利于问官职",
+      "when": {
+        "moving": "子孙"
+      },
+      "level": "mixed",
+      "text": "子孙为财源、平安之象，又为克官之神。平民或经营者多喜子孙发动；问官职者则忌子孙发动。须按求测者身份取舍。",
+      "plainText": "子孙爻发动，对求财、求安多偏有利；对问职位的人，传统多看作不利于官星。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "而平民百姓和做生意之人最喜子孙爻发动，主财源广进，平安顺利"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-005",
+      "topic": "annual",
+      "yongshen": "官鬼",
+      "title": "官鬼生世利于公务，克世多主压力",
+      "when": {
+        "yongshen": "官鬼",
+        "relations": [
+          "生世",
+          "克世"
+        ]
+      },
+      "level": "mixed",
+      "text": "官鬼代表职位、压力与管束。官鬼生世，从事公务者多主工作上有进展；官鬼克世，多主压力、是非或受上级约束。平民不宜官鬼持世，多主忧虑；公务人员官鬼持世则另论。",
+      "plainText": "官鬼对世爻是生还是克，传统用来区分工作上的助力还是压力。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "利于官鬼爻生世，官鬼生世从事公职之人会有升职或在工作事业方面有好的变化，不宜克世"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-006",
+      "topic": "annual",
+      "yongshen": "父母",
+      "title": "父母持世多主辛苦操劳",
+      "when": {
+        "position": "父母持世"
+      },
+      "level": "mixed",
+      "text": "父母持世，流年多主辛苦操劳、烦心事较多。从事文教或公务者，父母持世又得官鬼生世，则多主文书、职位方面较顺。",
+      "plainText": "父母爻落在自己身上，传统多看作一年比较劳累；做文字、公务的人则可能因此得力。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "父母持世多主一年辛苦操劳，烦恼、烦心事较多"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-007",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "内因有克方主大事，外因单独作用较轻",
+      "when": {
+        "cause": "内因优先"
+      },
+      "level": "neutral",
+      "text": "流年以卦中动变为内因，以年月日为外因。卦的内因没有冲克世爻，即使外因冲克世爻，传统多主没有大的波折，顶多不顺。内因有克，逢旺月则容易引发。",
+      "plainText": "一年是否有明显起伏，传统更看卦里有没有发动的爻来作用，而不只看月份本身。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "卦的内因没有冲克世爻，即使外因全冲克世爻，卦主也不会有大灾，顶多是不顺而已"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-008",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "流年应期以月为单位",
+      "when": {
+        "timingUnit": "月"
+      },
+      "level": "neutral",
+      "text": "判断流年之事的应期，因所测是一年之事，传统以月为单位推。方法与一般应期相近：动待合，静待冲，衰待旺，空待出，墓待冲开。",
+      "plainText": "看一年中哪个月应事，通常按月来推，原则和一般应期相同。",
+      "sourceFile": "第一批/六爻断流年秘籍 曲炜 ..txt",
+      "sourceQuote": "判断流年发生的事之应期，由于是测流年之事，所以应期是以月为单位来推的。"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-009",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "年运以月为中心，终身以年为中心",
+      "when": {
+        "chartType": [
+          "年运",
+          "终身"
+        ]
+      },
+      "level": "neutral",
+      "text": "年运卦以月为观察中心，看流月对各爻的引发；终身卦以年为观察中心，看各年太岁对各爻的影响。卦中原有状态是基础，流年只是影响。",
+      "plainText": "看一年，多按月份观察；看更长的人生阶段，多按年份观察。",
+      "sourceFile": "第一批/实用六爻技法 .txt",
+      "sourceQuote": "年运卦以月为中心，终身卦以年为中心，看各年太岁对各爻的影响"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-010",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "终身卦动爻为重，行限以五年为一段",
+      "when": {
+        "chartType": "终身"
+      },
+      "level": "neutral",
+      "text": "终身卦心得认为，一卦之中动爻最重；大限所临之爻，限定该五年的总体得失。行限有从世爻起、每爻五年等说法，各家不一，宜结合旺衰，不宜单法硬套。",
+      "plainText": "终身卦里，发动的爻分量较重。有的方法把每爻对应五年，用来分段观察。",
+      "sourceFile": "六爻五行所属行业/终身卦集.txt",
+      "sourceQuote": "5 一卦之中动爻最重"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-011",
+      "topic": "annual",
+      "yongshen": "太岁",
+      "title": "四直生合世为益，刑冲克世为损",
+      "when": {
+        "relations": [
+          "四直生合世",
+          "四直刑冲克世"
+        ]
+      },
+      "level": "mixed",
+      "text": "《易隐》流年法：四直带财生合世，多主财禄增益；四直带父母生合，多主得尊长提拔；四直刑冲克害世，则按所临六亲分辨缘由。太岁主年内，月建主月内。",
+      "plainText": "流年、流月与自己相生相合，传统多看作有帮助；相冲相克，则多看作有损耗或压力。",
+      "sourceFile": "第一批/京房遗法 筮法巅峰——《易隐》高层断法破解..txt",
+      "sourceQuote": "如四直带财生合世，必增财进禄；四直带福生合，有婚姻孕育喜庆事"
+    },
+    {
+      "id": "LY-TOPIC-ANNUAL-012",
+      "topic": "annual",
+      "yongshen": "世爻",
+      "title": "世爻有用则有可为，无用则多平淡",
+      "when": {
+        "shiStatus": [
+          "有用",
+          "无用"
+        ]
+      },
+      "level": "mixed",
+      "text": "流年卦中，世爻有用多预示有事可为；世爻无用，多预示一年平淡。世爻在日月受克但卦中无动爻克世，传统多主平安，只是一年难有作为。",
+      "plainText": "自己这一爻有力量，传统多看作一年有可为；力量不足又没有内在发动，多看作平淡。",
+      "sourceFile": "第一批/六爻真传一句话.txt",
+      "sourceQuote": "流年卦，世爻有用则预示着有好事出现，世爻无用，则预示着一年平平淡淡"
+    }
+  ]
+}

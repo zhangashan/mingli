@@ -57,6 +57,14 @@ export const meihuaApi = {
   trigrams: () => request<T.MeihuaTrigramInfo[]>({ method: 'GET', url: '/meta/meihua/trigrams', anonymous: true, silent: true }),
 }
 
+export const liuyaoApi = {
+  /** 六爻纳甲起卦与装卦研习 */
+  divine: (data: T.LiuyaoRequest) => request<T.LiuyaoResult>({ method: 'POST', url: '/liuyao/divine', data, anonymous: true, silent: true }),
+  version: () => request<T.LiuyaoVersion>({ method: 'GET', url: '/meta/liuyao/version', anonymous: true, silent: true }),
+  topics: () => request<T.LiuyaoTopicInfo[]>({ method: 'GET', url: '/meta/liuyao/topics', anonymous: true, silent: true }),
+  reference: () => request<T.LiuyaoReference>({ method: 'GET', url: '/meta/liuyao/reference', anonymous: true, silent: true }),
+}
+
 export const profileApi = {
   list: (params: { keyword?: string; page?: number; size?: number } = {}, config: { silent?: boolean } = {}) =>
     owned<T.Page<T.Profile>>({ method: 'GET', url: '/profiles', params, silent: config.silent }),
