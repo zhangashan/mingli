@@ -39,7 +39,7 @@ class RuleEngineTest {
     @Test
     void loadsAllPhase2Rules() {
         assertEquals("2.1.0", SET.version());
-        assertEquals(471, SET.rules().size());
+        assertEquals(482, SET.rules().size());
         Set<String> books = new HashSet<>();
         int citations = 0;
         for (Rule r : SET.rules()) {
@@ -48,7 +48,7 @@ class RuleEngineTest {
             r.citations().forEach(c -> books.add(c.book()));
             assertTrue(SET.templates().path("sections").has(r.then().section()), r.id());
         }
-        assertEquals(742, citations);
+        assertEquals(761, citations);
         assertEquals(Set.of("原注滴天髓", "子平真诠评注", "滴天髓阐微", "渊海子平"), books);
         assertEquals(RuleLoader.PHASE2_BOOKS, books);
         assertTrue(RuleLoader.BOOKS.containsAll(books) && RuleLoader.BOOKS.contains("《三命通会》"));
@@ -58,7 +58,7 @@ class RuleEngineTest {
             assertTrue(SET.rules().stream().anyMatch(r -> r.topics().contains(t.name())), t.name());
             assertTrue(SET.templates().path("summary").has(t.name()), t.name());
         }
-        assertEquals(471, new RuleLoader("classpath:rules/", false, true).load().rules().size());
+        assertEquals(482, new RuleLoader("classpath:rules/", false, true).load().rules().size());
     }
 
     @Test

@@ -233,15 +233,6 @@ public class LiuyaoLoader {
             relatedExtra.forEach((k, v) -> titles.put(k, Anonymizer.INSTANCE.modern(v)));
             for (Rule r : set.rules) titles.put(r.id(), r.classic() ? Anonymizer.INSTANCE.text(r.title()) : Anonymizer.INSTANCE.modern(r.title()));
             set.rules.replaceAll(r -> r.published(titles));
-            Set<String> gone = new HashSet<>();
-            for (Rule r : set.rules) if (REDLINE.withhold(r.id(), shown(r.out()))) gone.add(r.id());
-            if (!gone.isEmpty()) {
-                set.rules.removeIf(r -> gone.contains(r.id()));
-                set.modules.replaceAll((mod, n) -> (int) set.rules.stream().filter(r -> r.module().equals(mod)).count());
-                set.rules.replaceAll(r -> r.x() == null || Collections.disjoint(r.x().relatedTo(), gone) ? r : unlink(r, gone).published(titles));
-                set.conflicts.removeIf(c -> !Collections.disjoint(c.ruleIds(), gone) && c.ruleIds().stream().filter(i -> !gone.contains(i)).count() < 2);
-                set.conflicts.replaceAll(c -> new SystemConflict(c.point(), c.note(), c.ruleIds().stream().filter(i -> !gone.contains(i)).toList(), List.of()));
-            }
             set.conflicts.replaceAll(c -> new SystemConflict(c.point(), c.note(), c.ruleIds(), LiuyaoRuleSet.titlesOf(c.ruleIds(), titles)));
             paged.clear();
             for (var s : sides.values()) for (String id : s) check(ids.contains(id), "engine-map 引用未知规则 " + id);
@@ -271,23 +262,6 @@ public class LiuyaoLoader {
         } catch (RuntimeException e) {
             throw fail(e.toString());
         }
-    }
-
-    private static final com.foresight.output.ContentRedline REDLINE = com.foresight.output.ContentRedline.of("liuyao");
-
-    static List<String> shown(Conclusion c) {
-        List<String> s = new ArrayList<>(Arrays.asList(c.title(), c.text(), c.plainText(), c.quote(), c.timingRule(), c.condition(), c.chapter(), c.note()));
-        if (c.timing() != null) s.addAll(c.timing());
-        if (c.conflicts() != null) s.addAll(c.conflicts());
-        return s;
-    }
-
-    private static Rule unlink(Rule r, Set<String> gone) {
-        Extra x = r.x();
-        Extra y = new Extra(x.classic(), x.book(), x.page(), x.pageType(), x.chapter(), x.ocrNotice(), x.lineage(), x.relation(),
-                x.relatedTo().stream().filter(i -> !gone.contains(i)).toList(), x.note(), x.conflicts(), x.changed());
-        return new Rule(r.id(), r.module(), r.category(), r.section(), r.topic(), r.title(), r.level(), r.sourceLevel(), r.text(), r.plain(),
-                r.source(), r.sourceFile(), r.quote(), r.when(), r.descriptive(), r.side(), r.order(), r.timing(), r.timingRule(), y, null);
     }
 
     private void loadSpec(JsonNode d) {
@@ -666,26 +640,20 @@ public class LiuyaoLoader {
                 set.rules.stream().filter(x -> x.when() == null).map(x -> x.view(List.of())).toList(), lv, List.copyOf(set.conflicts));
     }
 
-    private static JsonNode pub(String id, JsonNode n) { return REDLINE.clean(id, Anonymizer.INSTANCE.tree(n).deepCopy()); }
-
     /** 校验全部通过后，生成对外输出的匿名化版本。 */
     private void publish() {
         Anonymizer a = Anonymizer.INSTANCE;
         Reference r = set.reference;
         Map<String, String> lv = new LinkedHashMap<>();
         r.levels().forEach((k, v) -> lv.put(k, a.text(v)));
-        for (Xiang x : set.xiang.values()) REDLINE.require(x.id(), shown(x.out()));
-        set.publicReference = new Reference(r.ruleSetVersion(), pub("liushen", r.liushenOverview()), pub("liushenLiuqin", r.liushenLiuqin()), pub("yaowei", r.yaowei()),
-                pub("dizhi", r.dizhi()), pub("industries", r.wuxingIndustries()), pub("industries", r.industryCrossReference()), pub("zodiac", r.zodiacInference()),
-                pub("numbers", r.numbers()), pub("guashen", r.guashen()), r.trigrams(), r.hexagrams(), r.methodNotes(), lv,
+        set.publicReference = new Reference(r.ruleSetVersion(), a.tree(r.liushenOverview()), a.tree(r.liushenLiuqin()), a.tree(r.yaowei()),
+                a.tree(r.dizhi()), a.tree(r.wuxingIndustries()), a.tree(r.industryCrossReference()), a.tree(r.zodiacInference()),
+                a.tree(r.numbers()), a.tree(r.guashen()), r.trigrams(), r.hexagrams(), r.methodNotes(), lv,
                 r.conflicts().stream().map(c -> new SystemConflict(a.text(c.point()), a.text(c.note()), c.ruleIds(), c.ruleTitles())).toList());
-        int industries = 0;
-        for (JsonNode x : set.publicReference.wuxingIndustries()) industries += x.path("industries").size();
-        set.xiangCounts.put("industries", industries);
         set.publicTopics = new LinkedHashMap<>();
         set.topics.forEach((k, t) -> set.publicTopics.put(k, new TopicInfo(t.code(), a.text(t.title()), t.defaultYongshen(),
                 t.defaultYongshenCode(), a.text(t.defaultYongshenText()), a.text(t.description()), t.topic(), a.text(t.name()),
-                a.text(t.yuanshen()), a.text(t.jishen()), a.text(t.choushen()), REDLINE.filter("topic." + k, a.text(t.auxSignals())), a.text(t.notes()),
+                a.text(t.yuanshen()), a.text(t.jishen()), a.text(t.choushen()), a.text(t.auxSignals()), a.text(t.notes()),
                 t.order(), t.ruleCount(), a.text(t.subscenes()))));
         Map<String, String> why = new HashMap<>();
         TriggerMapping m = set.mapping;

@@ -123,7 +123,6 @@ public class MeihuaLoader {
             loadTiYong(ty);
             loadTopics(tp);
             loadPractice(yq);
-            redact();
             tones = read("chars/tones.txt").strip();
             leftStrokes = read("chars/left-strokes.txt").strip();
             check(tones.length() == CHARS && tones.matches("[0-4]+"), "声调表无效");
@@ -138,30 +137,6 @@ public class MeihuaLoader {
             throw x;
         }
     }
-
-    private static boolean held(MeihuaRule r) {
-        Conclusion c = r.view();
-        var w = com.foresight.output.ModernRewrites.MEIHUA;
-        return REDLINE.withhold(r.id(), com.foresight.output.ContentRedline.texts(c.citations(), w.apply(c.title()), w.apply(c.text()), w.apply(c.plainText())));
-    }
-
-    private void redact() {
-        for (MeihuaRule r : tiYong) if (r.category().equals("ti_yong_relation")) REDLINE.require(r.id(), r.view().title(), r.view().text());
-        tiYong.removeIf(MeihuaLoader::held);
-        practice.removeIf(MeihuaLoader::held);
-        Set<String> gone = new HashSet<>();
-        for (MeihuaRule r : topics) if (held(r)) gone.add(r.id());
-        if (gone.isEmpty()) return;
-        topics.removeIf(r -> gone.contains(r.id()));
-        byTopic.forEach((t, l) -> {
-            l.removeIf(r -> gone.contains(r.id()));
-            TopicInfo i = topicInfo.get(t);
-            topicInfo.put(t, new TopicInfo(i.code(), i.title(), i.ignoreTiYong(), i.order(), i.ruleCode(), i.topicCode(),
-                    i.topic(), i.name(), i.usesTiYong(), i.chapter(), i.roles(), i.plainText(), l.size()));
-        });
-    }
-
-    private static final com.foresight.output.ContentRedline REDLINE = com.foresight.output.ContentRedline.of("meihua");
 
     // ------------------------------------------------------------------ citations
 
@@ -285,15 +260,14 @@ public class MeihuaLoader {
             check(bin.matches("[01]{3}") && bin.contentEquals(rb) && bins.add(bin), w + " 爻码无效");
             check(ELEMENTS.contains(el) && el.equals(row.path("element").asText()) && name.equals(row.path("name").asText()), w + " 与起卦表不一致");
             Map<String, List<String>> cats = new LinkedHashMap<>();
-            t.path("categories").properties().forEach(e -> cats.put(e.getKey(), REDLINE.filter("trigram." + code, strs(e.getValue(), w + "." + e.getKey()))));
+            t.path("categories").properties().forEach(e -> cats.put(e.getKey(), strs(e.getValue(), w + "." + e.getKey())));
             check(!cats.isEmpty(), w + " 缺少类象");
             String elName = str(t, "elementName", w), yy = str(t, "yinYang", w), dir = str(t, "houtianDirection", w);
             String dirCode = str(row, "houtianDirection", w), nat = str(t, "nature", w), fam = str(t, "familyRole", w);
             Trigram view = new Trigram(code, num, name, sym, bin, el, elName, yy, dir, dirCode, nat, fam);
             TrigramInfo info = new TrigramInfo(num, code, name, sym, bin, el, elName, yy, str(t, "xiantianDirection", w), dir, dirCode,
                     str(t, "season", w), nat, fam, strs(row.get("timing"), w), strs(row.get("numbers"), w),
-                    Collections.unmodifiableMap(cats), REDLINE.strip("trigram." + code, str(t, "text", w)),
-                    REDLINE.strip("trigram." + code, str(t, "plainText", w)), REDLINE.strip("trigram." + code, cites(t, w)));
+                    Collections.unmodifiableMap(cats), str(t, "text", w), str(t, "plainText", w), cites(t, w));
             guas.add(new Gua(num, code, el, bin, view, info));
         }
     }
@@ -322,7 +296,6 @@ public class MeihuaLoader {
             int n = h.path("kingWenNumber").asInt();
             check(n >= 1 && n <= 64 && kw.add(n), k + " 卦序无效");
             cites(h, k);
-            REDLINE.require("hexagram." + k, h.path("summary").asText(), h.path("plainText").asText());
             hexagrams.put(k, new Hexagram(k, n, name, str(h, "fullName", k), bin, bin.chars().map(c -> c - '0').boxed().toList(),
                     u.view(), l.view(), str(h, "guaci", k), str(h, "summary", k), str(h, "plainText", k), level, strs(h.get("keywords"), k)));
         }
@@ -465,7 +438,6 @@ public class MeihuaLoader {
             Map<String, String> roles = new LinkedHashMap<>();
             n.path("roles").properties().forEach(e -> roles.put(e.getKey(), e.getValue().asText()));
             cites(n, t.title);
-            REDLINE.require("topic." + t, n.path("plainText").asText());
             topicInfo.put(t, new TopicInfo(t, t.title, !use, n.path("order").asInt(), t.ruleCode, t.name(), t.title, t.title, use,
                     str(n, "chapter", t.title), roles.isEmpty() ? null : roles, str(n, "plainText", t.title), count));
         }

@@ -186,8 +186,6 @@ public final class CeziRuleSet {
         if (withheld.containsKey(id)) return;
         for (String s : List.of(title, plain, label)) scan(id, s);
         for (Citation c : cs) { if (c.quote() != null) scan(id, c.quote()); scan(id, c.chapter()); }
-        com.foresight.output.ContentRedline redline = com.foresight.output.ContentRedline.of("cezi");
-        if (redline.withhold(id, com.foresight.output.ContentRedline.texts(cs, title, plain, label))) { withheld.put(id, redline.hidden().get(id)); return; }
         into.add(rule);
     }
 

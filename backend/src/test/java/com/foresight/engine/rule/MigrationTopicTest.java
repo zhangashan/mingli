@@ -37,7 +37,7 @@ class MigrationTopicTest {
             assertEquals(List.of("MIGRATION"), r.topics(), r.id());
             r.citations().forEach(c -> assertEquals("渊海子平", c.book(), r.id()));
         }
-        assertEquals(471, SET.rules().size());
+        assertEquals(482, SET.rules().size());
     }
 
     @Test

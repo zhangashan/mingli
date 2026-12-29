@@ -79,7 +79,7 @@ public class XiaoLiuRenEngine {
         scopes.put("MONTH", "流月盘"); scopes.put("CHILD", "十岁前小运");
         return new Meta("小六壬马前课", rules.version(), strings(rules.at("/source/chapters")), modes, ts, ps, bs,
                 RELATIVES, GODS, STARS, strings(rules.at("/quick/items")), cites(rules.at("/palaceCites")), pr, scopes,
-                XlrRules.notes(strings(rules.at("/source/notes"))));
+                strings(rules.at("/source/notes")));
     }
 
     public Strokes strokes(String text) {
@@ -220,9 +220,7 @@ public class XiaoLiuRenEngine {
 
     // ---------------------------------------------------------------- divine
 
-    public DivineResult divine(DivineRequest req) { return XlrRules.visible(cast(req)); }
-
-    private DivineResult cast(DivineRequest req) {
+    public DivineResult divine(DivineRequest req) {
         if (req == null || req.mode() == null) throw ApiException.invalid("mode", "请选择起课方式");
         if (req.question() != null && req.question().length() > 100) throw ApiException.invalid("question", "所问之事不超过 100 字");
         if (req.mode() == Mode.FATE) return fate(req);

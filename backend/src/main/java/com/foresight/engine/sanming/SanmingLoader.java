@@ -33,8 +33,7 @@ public class SanmingLoader {
             Map<String, SanmingFeatures.Nayin> nayin = SanmingFeatures.parseNayin(loader.tree(man.at("/tables/nayin").asText("tables/nayin.json")));
             if (!nayin.equals(SanmingFeatures.nayinTable())) throw fail("纳音对照表与特征引擎不一致");
 
-            RuleLoader.RuleSet set = loader.load(false);
-            List<Rule> shown = RuleLoader.publishable(com.foresight.output.ContentRedline.of("sanming"), set.rules());
+            RuleLoader.RuleSet set = loader.load();
             if (man.path("totalRules").asInt(-1) != set.rules().size()) throw fail("规则总数与 manifest.totalRules 不符");
 
             Map<String, Integer> counts = new HashMap<>();
@@ -52,8 +51,7 @@ public class SanmingLoader {
                 if (m.path("ruleCount").asInt(-1) != n) throw fail("模块 " + key + " 规则数与 manifest 不符");
                 if (m.path("title").asText("").isBlank() || m.path("productForm").asText("").isBlank()) throw fail("模块 " + key + " 缺少 title/productForm");
                 if (!integrationOf(key).equals(m.path("integration").asText())) throw fail("模块 " + key + " 的 integration 无效");
-                metas.add(new SanmingRuleSet.ModuleMeta(key, m.get("title").asText(), integrationOf(key), m.get("productForm").asText(),
-                        (int) shown.stream().filter(r -> key.equals(r.module())).count()));
+                metas.add(new SanmingRuleSet.ModuleMeta(key, m.get("title").asText(), integrationOf(key), m.get("productForm").asText(), n));
             }
             if (metas.size() != MODULES.size()) throw fail("manifest.json 模块不全");
 
@@ -64,7 +62,7 @@ public class SanmingLoader {
                 e.getValue().forEach(x -> l.add(x.asText()));
                 syn.put(e.getKey(), List.copyOf(l));
             });
-            return new SanmingRuleSet(set.version(), set.loadedAt(), metas, shown, nayin, syn);
+            return new SanmingRuleSet(set.version(), set.loadedAt(), metas, set.rules(), nayin, syn);
         } catch (RuleLoadException e) {
             if (e.getMessage().startsWith("《三命通会》")) throw e;
             throw fail(e.getMessage());

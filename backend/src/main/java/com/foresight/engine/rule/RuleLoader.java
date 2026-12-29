@@ -76,20 +76,7 @@ public class RuleLoader {
         return new RuleLoadException(msg);
     }
 
-    public RuleSet load() { return load(true); }
-
-    /** 去掉命中内容红线的规则。 */
-    public static List<Rule> publishable(com.foresight.output.ContentRedline redline, List<Rule> rules) {
-        return rules.stream().filter(r -> {
-            Rule.Then t = r.then();
-            List<String> s = com.foresight.output.ContentRedline.texts(r.citations(), t.title(), t.textTemplate(), t.plainTextTemplate());
-            if (t.tags() != null) s.addAll(t.tags());
-            return !redline.withhold(r.id(), s);
-        }).toList();
-    }
-
-    /** redact 为 false 时返回未过滤的全集，供调用方先校验再过滤。 */
-    public RuleSet load(boolean redact) {
+    public RuleSet load() {
         try {
             JsonNode manifest = om.readTree(bytes("manifest.json"));
             String version = manifest.path("ruleSetVersion").asText("");
@@ -119,7 +106,6 @@ public class RuleLoader {
             for (Rule r : all) for (String o : r.overrideIds()) if (!ids.contains(o)) throw fail("规则 " + r.id() + " 的 overrides 指向不存在的规则 " + o);
             List<Rule> active = all.stream().filter(r -> loadDraft || !r.status().equals("draft"))
                     .sorted(Comparator.comparing(Rule::priority).reversed()).toList();
-            if (redact) active = publishable(com.foresight.output.ContentRedline.of("bazi"), active);
             Resource tpl = new DefaultResourceLoader().getResource(base + "templates/summary.json");
             JsonNode templates = tpl.exists() ? om.readTree(bytes("templates/summary.json")) : om.createObjectNode();
             int citations = active.stream().mapToInt(r -> r.citations().size()).sum();

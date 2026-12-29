@@ -161,23 +161,12 @@ public class QtLoader {
             }
         }
         if (man.path("totalRules").asInt(-1) != rules.size()) throw fail("manifest.totalRules 不符");
-        com.foresight.output.ContentRedline redline = com.foresight.output.ContentRedline.of("qiongtong");
-        for (QtRuleSet.Cell c : draft.values())
-            redline.require("总表" + c.dayStem() + c.monthBranch(), com.foresight.output.ContentRedline.texts(c.citations(), c.climate(), c.corePrinciple().classical(), c.corePrinciple().plain()));
-        Set<String> held = new HashSet<>();
-        for (QtRuleSet.Rule r : rules) {
-            if (redline.withhold(r.id(), com.foresight.output.ContentRedline.texts(r.citations(), r.textTemplate(), r.plainTextTemplate()))) {
-                held.add(r.id());
-                citations -= r.citations().size();
-            }
-        }
-        rules.removeIf(r -> held.contains(r.id()));
 
         Map<String, QtRuleSet.Cell> cells = new LinkedHashMap<>();
         for (var e : draft.entrySet()) {
             List<QtRuleSet.Rule> rs = byCell.getOrDefault(e.getKey(), List.of());
             if (rs.size() < 3) throw fail(e.getKey() + ": 规则少于 3 条");
-            List<QtRuleSet.Rule> sorted = rs.stream().filter(r -> !held.contains(r.id())).sorted(ORDER).toList();
+            List<QtRuleSet.Rule> sorted = rs.stream().sorted(ORDER).toList();
             QtRuleSet.Cell c = e.getValue();
             cells.put(e.getKey(), new QtRuleSet.Cell(c.dayStem(), c.monthBranch(), c.monthName(), c.climate(),
                     c.primaryStems(), c.secondaryStems(), c.tabooStems(), c.corePrinciple(), c.citations(),

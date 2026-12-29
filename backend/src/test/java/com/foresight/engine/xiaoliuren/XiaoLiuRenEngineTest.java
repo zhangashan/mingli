@@ -163,7 +163,7 @@ class XiaoLiuRenEngineTest {
     @Test
     void allTopicsProduceCitedConclusions() {
         Meta meta = E.meta();
-        assertEquals(29, meta.topics().size());
+        assertEquals(31, meta.topics().size());
         for (TopicInfo t : meta.topics()) {
             if (t.special() != null) continue;
             for (int d = 1; d <= 6; d++) for (String z : List.of("子", "卯", "午", "酉")) for (String g : List.of("MALE", "FEMALE")) {
@@ -224,8 +224,10 @@ class XiaoLiuRenEngineTest {
 
     @Test
     void specialTopics() {
-        assertThrows(ApiException.class, () -> run(req("mode", "TIME", "topic", "PREGNANCY", "birth", lunar(8, 22, "子"), "age", 20, "pregnancyMonth", 5)));
-        assertThrows(ApiException.class, () -> time(3, "午", "FIRSTBORN", "MALE"));
+        DivineResult p = run(req("mode", "TIME", "topic", "PREGNANCY", "birth", lunar(8, 22, "子"), "age", 20, "pregnancyMonth", 5));
+        assertEquals(List.of("留连", "小吉", "空亡", "赤口"), p.steps().stream().map(Step::palace).toList());
+        assertEquals("速喜", p.summary().yongShenPalace());
+        assertEquals("男", p.summary().verdict());
         DivineResult n = run(req("mode", "TIME", "topic", "NAME", "name", "李小龙"));
         assertEquals(List.of("大安", "速喜", "大安"), n.steps().stream().map(Step::palace).toList());
         DivineResult c = run(req("mode", "TIME", "topic", "CODE", "code", "15114117548"));

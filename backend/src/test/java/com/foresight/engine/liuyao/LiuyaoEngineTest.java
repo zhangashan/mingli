@@ -112,11 +112,11 @@ class LiuyaoEngineTest {
         assertEquals("liuyao-1.1.0", v.ruleSetVersion());
         assertEquals(12, SET.testCases.size());
         assertEquals(64, v.hexagramCount());
-        assertEquals(1738, v.ruleCount());
-        assertEquals(List.of(174, 119, 36, 56, 141, 67, 85, 135, 137, 182, 250, 356), List.copyOf(v.modules().values()));
+        assertEquals(1745, v.ruleCount());
+        assertEquals(List.of(174, 120, 36, 57, 141, 68, 85, 135, 137, 182, 254, 356), List.copyOf(v.modules().values()));
         assertEquals(1745, v.ruleQuoteCount());
         assertTrue(v.citationCount() > 1745);
-        assertEquals(149, v.xiang().get("industries"));
+        assertEquals(151, v.xiang().get("industries"));
         assertEquals(30, E.reference().liushenLiuqin().size());
         assertEquals(v.descriptiveRuleCount(), E.reference().methodNotes().size());
     }
