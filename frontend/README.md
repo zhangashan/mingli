@@ -24,3 +24,11 @@ Mock 演示账号：`demo / 123456`。Mock 排盘会按输入的公历/农历年
 - `src/stores`：auth、meta、reading、ui
 - `src/components`：layout、ui、form、chart、report、profile
 - `src/views`：首页、登录注册、报告、个人中心、分享、典籍说明
+
+## 八字深度报告
+
+- 入口在报告页专题栏首位「深度报告 · 导出 PDF」，页面 `/deep-report`（`src/views/DeepReportView.vue`），接口封装 `src/api/deepReport.ts`。
+- `http.ts` 新增 `download()`，下载 PDF 时复用原有的鉴权、次数不足和错误提示处理。
+- 每份消耗次数在后台「次数与邀请」的次数配置中修改。
+- 后端 PDF 库（OpenHTMLToPDF，LGPL）、字体（Noto Serif SC / 思源宋体，SIL OFL）及 BAZI 板块开关接入点见 `backend/README.md`。
+- Mock 模式不支持此功能。
