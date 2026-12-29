@@ -3,7 +3,7 @@ import { toast } from '@/composables/useToast'
 export const formatQuotaTime = (t: string | null | undefined) => (t ? t.slice(0, 16).replace('T', ' ') : '—')
 export const signed = (n: number) => (n > 0 ? '+' + n : String(n))
 
-const SYSTEMS: Record<string, string> = { bazi: '八字', sanming: '三命通会', meihua: '梅花易数', liuyao: '六爻', xiaoliuren: '小六壬' }
+const SYSTEMS: Record<string, string> = { bazi: '八字', hepan: '八字合盘', sanming: '三命通会', meihua: '梅花易数', liuyao: '六爻', xiaoliuren: '小六壬' }
 export function readingSystem(ref: string | null): string {
   return SYSTEMS[(ref ?? '').split(':')[0]] ?? ''
 }

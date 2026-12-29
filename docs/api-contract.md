@@ -302,6 +302,7 @@
 | 档案 | `PUT /profiles/{id}/default` | JWT | 设为本人默认命盘 |
 | 推算 | `POST /readings` | 可选 | 专项推算并保存记录 |
 | 推算 | `POST /readings/batch` | 可选 | 一次推算多个专项（如总览 + 各专项），每个专项各存一条记录 |
+| 合盘 | `POST /readings/hepan` | 可选（用档案时需 JWT 或游客） | 八字合盘，不保存记录 |
 | 记录 | `GET /readings` | JWT 或游客 | 历史记录 |
 | 记录 | `GET /readings/{id}` | JWT 或游客 | 记录详情 |
 | 记录 | `DELETE /readings/{id}` | JWT 或游客 | 删除记录 |
@@ -556,6 +557,68 @@
 - 现代文字中「占卜」作「占断」、「算命」作「推演」，以「古卜」指代流派时改称「该派」；现代条目的引文为 null（见 2.8）；古籍原文（`quote`、`sourceQuote`）不改这些用词。
 - `text`、`plainText`、`note`、`condition` 等显示文字中不出现规则编号。`ruleId`、`relatedTo`、`conflicts[].ruleIds` 等标识字段保留，前端展示时改用 `relatedTitles`、`ruleTitles`。
 
+### 3.9 八字合盘（hepan-1.0.0）
+
+**`POST /readings/hepan`**
+
+请求：
+```json
+{
+  "partyA": { "profileId": null, "birth": { "calendarType": "SOLAR", "gender": "FEMALE", "solarDate": "1995-06-18", "birthTime": "09:30", "hourUnknown": false }, "options": { "trueSolarTime": false, "birthplace": null } },
+  "partyB": { "profileId": 10, "birth": null, "options": null }
+}
+```
+- `partyA`（甲方）、`partyB`（乙方）均必填。每方 `profileId` 与 `birth` 二选一，同时传以 `birth` 为准；两方可混用两种方式。
+- 使用档案且未传 `options` 时沿用档案选项。档案须属于调用者，否则 403 / 40301 或 404 / 40401。
+- `birth.gender` 仍为排盘必填，两方性别任意组合，对照逻辑不区分性别。
+- 某一方校验失败时，错误 `message` 前加「甲方：」或「乙方：」，`errors[].field` 前加 `partyA.` 或 `partyB.`。
+
+响应 `data`：
+```json
+{
+  "ruleSetVersion": "hepan-1.0.0",
+  "partyA": { "side": "A", "label": "甲方", "profileId": null, "profileName": null, "chart": { } },
+  "partyB": { "side": "B", "label": "乙方", "profileId": 10, "profileName": "朋友", "chart": { } },
+  "sections": [
+    {
+      "key": "RELATIONS", "title": "干支合冲刑害", "intro": "……", "emptyText": null,
+      "items": [
+        {
+          "type": "CHONG", "title": "地支六冲",
+          "facts": ["甲方日支子与乙方日支午：子午相冲"],
+          "links": [ { "type": "CHONG", "members": [ { "side": "A", "position": "day", "value": "子" }, { "side": "B", "position": "day", "value": "午" } ] } ],
+          "sourced": true,
+          "conclusion": "……", "plainText": "……",
+          "ruleIds": ["ZPZQ-07-CHONGJI-107"],
+          "citations": [ { "book": "子平真诠（某知名大师评注）", "chapter": "七、论刑冲会合解法", "lineStart": 775, "lineEnd": 775, "quote": "……", "note": null } ],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "notices": ["……"]
+}
+```
+
+| section.key | 内容 | item.type |
+|---|---|---|
+| `DAY_MASTER` | 日主五行生克 | `SAME` / `GENERATE_A_TO_B` / `GENERATE_B_TO_A` / `CONTROL_A_TO_B` / `CONTROL_B_TO_A` |
+| `RELATIONS` | 两盘四柱间的干支关系，每类合并为一条 | `HE` / `LIUHE` / `SANHE` / `CHONG` / `XING` / `HAI` |
+| `TEN_GODS` | 先「甲方日主在乙方的十神」，后反之 | 十神名 |
+| `TIAO_HOU` | 各自首选调候用神是否见于对方天干或地支本气 | `PROVIDED` / `NOT_PROVIDED` |
+| `USEFUL_GOD` | 对方日主五行在本方喜忌中的类别 | `USEFUL` / `FAVORABLE` / `UNFAVORABLE` / `IDLE` / `UNKNOWN` |
+| `PALACE` | 两方日支关系 | `LIUHE` / `CHONG` / `XING` / `HAI` / `SANHE` / `SAME` / `NONE` |
+
+- `sourced = true`：必有 `conclusion`、`plainText`、`ruleIds`（现有规则库的规则 id，调候为 `QT-MATRIX-*`）和 `citations`。`quote` 为该规则引文的原文或其连续片段。
+- `sourced = false`：规则库无可用依据，只列 `facts`；`conclusion`、`plainText` 为 null，`ruleIds`、`citations` 为空，`note` 说明原因。
+- `links` 与 `facts` 按下标对应（仅 `RELATIONS`、`PALACE`）。`SANHE` 要求两盘合并后三字齐全，且任一方单独不齐；`PALACE` 中的 `SANHE` 表示两日支同属一组。
+- 没有关系时 `items` 为空，`emptyText` 给出说明。
+- 不输出分数、等级或吉凶评级。引文出处按 2.7 输出。结果不落库，不进入历史记录。
+
+扣次：每次新提交扣 1 次（流水 `ref = hepan`），计算成功后才扣，并在响应头返回 `X-Reading-Pass`。该凭证绑定调用者与这一组命盘（区分甲乙顺序），携带后对同一组再次请求免扣。它与单盘凭证互不通用。详见 6.1。
+
+板块开关：归属 `BAZI` 板块。调用点为 `HepanController` 中的 `ModuleSwitch.require("BAZI")`，在扣次之前执行；开关尚未实现，目前一律放行。
+
 ---
 
 ## 4. MySQL 核心表结构草案
@@ -678,7 +741,7 @@ CREATE TABLE birthplaces (
 
 ### 6.1 扣次规则
 
-- 计次接口：`POST /readings`、`POST /readings/batch`、`POST /readings/sanming`（未带 `chartId` 时）、`POST /xiaoliuren/divine`、`POST /meihua/divine`、`POST /liuyao/divine`。每次新提交扣 1 次，一次 batch 只扣 1 次。
+- 计次接口：`POST /readings`、`POST /readings/batch`、`POST /readings/sanming`（未带 `chartId` 时）、`POST /readings/hepan`、`POST /xiaoliuren/divine`、`POST /meihua/divine`、`POST /liuyao/divine`。每次新提交扣 1 次，一次 batch 只扣 1 次。
 - 不计次：`/charts/calculate` 排盘预览、meta 与参考接口、查看已保存记录、带 `chartId` 的三命查询（须为本人记录）。
 - 先计算结果，成功后才扣次；参数错误或计算失败不扣。八字记录落库与扣次在同一事务内。
 - 管理员与普通用户一样计次。
@@ -690,9 +753,11 @@ CREATE TABLE birthplaces (
 |---|---|---|
 | `X-Device-Id` | 请求 | 16–128 位可见 ASCII；游客计数与邀请防刷使用 |
 | `X-Quota-Remaining` | 响应 | 本次扣次后的剩余次数，未扣次时不返回 |
-| `X-Reading-Pass` | 双向 | 八字续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming` 及 `GET /readings/{id}` 返回 |
+| `X-Reading-Pass` | 双向 | 八字续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming`、`/readings/hepan` 及 `GET /readings/{id}` 返回 |
 
 续看凭证为 HMAC 签名，绑定调用者（用户或游客设备）与命盘（四柱、性别、出生时间）。在同一结果内切换专题、大运、流年、子女流派时携带则免扣，余额为 0 也可用。新提交的测算不要携带。凭证无效或命盘不同时按新测算处理。
+
+合盘凭证绑定调用者与甲乙两张命盘（含顺序），只对同一组合盘的再次请求免扣，不能用于单盘推算；单盘凭证也不能用于合盘。前端切换对照页签不发请求，重新打开页面直接展示本地保存的结果。
 
 ### 6.2 用户接口
 

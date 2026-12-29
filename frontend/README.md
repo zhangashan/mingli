@@ -32,3 +32,8 @@ Mock 演示账号：`demo / 123456`。Mock 排盘会按输入的公历/农历年
 - 每份消耗次数在后台「次数与邀请」的次数配置中修改。
 - 后端 PDF 库（OpenHTMLToPDF，LGPL）、字体（Noto Serif SC / 思源宋体，SIL OFL）及 BAZI 板块开关接入点见 `backend/README.md`。
 - Mock 模式不支持此功能。
+
+
+## 八字合盘
+
+页面路由 `/hepan`（`src/views/HepanView.vue`，组件在 `src/components/hepan/`，状态在 `src/stores/hepan.ts`）。最近一次结果与续看凭证保存在 localStorage，切换页签和重新打开不扣次。Mock 模式不支持，需连接真实后端。BAZI 板块开关调用点见 `backend/README.md`。

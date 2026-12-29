@@ -61,6 +61,12 @@ public class ReadingPass {
         return c.pillarsText() + "|" + c.gender() + "|" + (when == null ? "" : when) + "|" + (cal != null && cal.trueSolarTimeApplied()) + "|" + start;
     }
 
+    /** 合盘指纹带独立前缀，与单盘凭证互不通用。 */
+    static String pairFingerprint(Chart a, Chart b) {
+        String fa = fingerprint(a), fb = fingerprint(b);
+        return "hepan|" + fa.length() + ":" + fa + "|" + fb;
+    }
+
     private static long nowSec() { return System.currentTimeMillis() / 1000; }
 
     private String sign(String owner, String fp, long exp) {

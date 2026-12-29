@@ -99,6 +99,17 @@ public class ReadingGate {
      */
     public <T> T bazi(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
                       Function<T, Chart> chartOf, Function<T, String> refOf) {
+        return gated(c, req, res, work, out -> ReadingPass.fingerprint(chartOf.apply(out)), refOf);
+    }
+
+    /** 八字合盘：每次新提交扣 1 次，携带同一组合盘的有效凭证时免扣。 */
+    public <T> T hepan(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
+                       Function<T, Chart> a, Function<T, Chart> b) {
+        return gated(c, req, res, work, out -> ReadingPass.pairFingerprint(a.apply(out), b.apply(out)), out -> "hepan");
+    }
+
+    private <T> T gated(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
+                        Function<T, String> fingerprintOf, Function<T, String> refOf) {
         if (!enabled) return work.get();
         Payer p = payer(c, req);
         String pass = req.getHeader(PASS_HEADER);
@@ -108,7 +119,7 @@ public class ReadingGate {
 
         Done<T> done = tx.execute(s -> {
             T out = work.get();
-            String fp = ReadingPass.fingerprint(chartOf.apply(out));
+            String fp = fingerprintOf.apply(out);
             if (mayBeFree && passes.valid(pass, p.owner(), fp)) return new Done<>(out, null, pass);
             return new Done<>(out, charge(p, refOf.apply(out)), passes.issue(p.owner(), fp));
         });

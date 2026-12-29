@@ -4,6 +4,7 @@ import type { BirthInput, CalendarType, PillarKey } from '@/api'
 import { JIAZI, LUNAR_DAYS, LUNAR_MONTHS, currentYear, elClass } from '@/utils/bazi'
 
 const model = defineModel<BirthInput>({ required: true })
+defineProps<{ hideGender?: boolean }>()
 const uid = useId()
 const patch = (p: Partial<BirthInput>) => (model.value = { ...model.value, ...p })
 
@@ -34,7 +35,7 @@ const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10)
       <button v-for="t in TABS" :key="t.key" type="button" role="tab" :aria-selected="model.calendarType === t.key" @click="patch({ calendarType: t.key })">{{ t.label }}</button>
     </div>
 
-    <div class="field">
+    <div v-if="!hideGender" class="field">
       <span class="label" :id="uid + 'g'">性别</span>
       <div class="seg block" role="radiogroup" :aria-labelledby="uid + 'g'">
         <button type="button" role="radio" :aria-checked="model.gender === 'MALE'" @click="patch({ gender: 'MALE' })">男 · 乾造</button>
