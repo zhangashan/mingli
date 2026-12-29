@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && vite build && npm run seo:build",
+    "build:spa": "vue-tsc --noEmit && vite build",
+    "seo:build": "node seo/build.mjs",
+    "seo:extract": "node seo/extract.mjs",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit"
   },
@@ -20,6 +23,7 @@
     "@vitejs/plugin-vue": "^5.2.1",
     "typescript": "~5.7.2",
     "vite": "^6.0.7",
+    "vite-ssg": "^28.3.0",
     "vue-tsc": "^3.4.5"
   }
 }

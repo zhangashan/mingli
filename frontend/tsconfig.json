@@ -34,6 +34,8 @@
     "src/**/*.ts",
     "src/**/*.d.ts",
     "src/**/*.vue",
-    "vite.config.ts"
+    "vite.config.ts",
+    "seo/app/**/*.ts",
+    "seo/app/**/*.vue"
   ]
 }
