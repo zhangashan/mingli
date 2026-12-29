@@ -9,6 +9,9 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 
+/** 顶栏 mock 标记：仅当 mock 开关开启且当前页实际用到 mock 接口时显示 */
+const showMockTag = computed(() => ADMIN_MOCK_ENABLED && route.meta.usesMock === true)
+
 const menus = computed(() => menuRoutes.map((r) => ({ name: String(r.name), title: String(r.meta?.title ?? r.name) })))
 
 async function logout() {
@@ -28,7 +31,7 @@ async function logout() {
     <el-container>
       <el-header class="header">
         <span class="title">{{ route.meta.title }}</span>
-        <el-tag v-if="ADMIN_MOCK_ENABLED" type="warning" size="small" title="次数与邀请、站点次数配置、二维码、礼品码、报表等未就绪接口当前使用本地 mock 数据">{{ MOCK_LABEL }}</el-tag>
+        <el-tag v-if="showMockTag" type="warning" size="small" title="次数与邀请、站点次数配置、二维码、礼品码、报表等未就绪接口当前使用本地 mock 数据">{{ MOCK_LABEL }}</el-tag>
         <span class="spacer" />
         <el-tag type="warning" effect="plain">管理员 · {{ auth.user?.nickname || auth.user?.username }}</el-tag>
         <el-button link @click="logout">退出登录</el-button>

@@ -38,6 +38,7 @@ npm run preview    # http://localhost:4175
 | `/site-config` | 站点配置 | 注册初始免费次数（默认 99）、游客每日次数（默认 3）、邀请奖励次数（默认 10）、联系作者微信二维码上传（预览，PNG/JPG/WebP，≤ 2 MB） |
 | `/gift-codes` | 礼品码管理 | 创建（通用 / 一次性 / 多次，赠送次数、可用总次数、有效期）、列表、筛选、停用（二次确认）、兑换记录 |
 | `/reports` | 数据报表 | 注册量、各板块测算量、邀请转化、次日/7 日/30 日留存、礼品码兑换；日期范围选择；ECharts 按需引入 |
+| `/modules` | 功能开关 | 6 个板块（八字排盘、梅花易数、穷通调候、六爻纳甲、小六壬起课、《三命通会》）独立开关；关闭前二次确认，保存失败回滚 |
 | `/content` | 公告与分享 | 迁移自用户站 `/admin?tab=content`：公告/维护/注册开关、公开分享列表与下架 |
 | `/admin?tab=...` | — | 兼容旧地址，重定向到对应页面 |
 
@@ -195,7 +196,12 @@ server {
 
     location /assets/ {
         expires 30d;
+        # 本 location 内出现 add_header 后，server 级的 add_header 不再继承，因此在此重复声明安全头
         add_header Cache-Control "public, immutable";
+        add_header X-Frame-Options DENY always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header X-Robots-Tag "noindex, nofollow" always;
     }
 
     # 前端路由 history 模式
@@ -208,7 +214,7 @@ server {
 说明：
 - `location =` 精确匹配优先；`^~` 前缀匹配优先于正则 location，因此三类放行路径不会被后面的规则覆盖；其余 `/api/` 落到 `location /api/ { return 404; }`。
 - 后台前端只会请求 `/api/v1/auth/login`、`/api/v1/auth/logout`、`/api/v1/users/me` 和 `/api/v1/admin/**`。
-- `/assets/` 中的 `add_header` 会覆盖 server 级的安全响应头；如需保留，可在该 location 内重复添加。
+- `/assets/` 内设置了 `Cache-Control`，因此在该 location 内重复声明了 server 级的安全响应头，避免静态资源丢失这些头。
 - 如后端依据 `X-Forwarded-For` 记录来源 IP，请确认后端只信任本机 Nginx。
 - 用户站 Nginx 可将旧地址 `/admin` 301 到 `https://admin.zhiweizj.site/`（由部署方决定）。
 

@@ -6,6 +6,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string
     public?: boolean
+    /** 当前页是否使用了尚未就绪的 mock 接口（顶栏据此显示 mock 标记） */
+    usesMock?: boolean
   }
 }
 
@@ -15,11 +17,12 @@ declare module 'vue-router' {
  */
 export const menuRoutes: RouteRecordRaw[] = [
   { path: 'stats', name: 'stats', component: () => import('@/views/StatsView.vue'), meta: { title: '流量看板' } },
-  { path: 'users', name: 'users', component: () => import('@/views/UsersView.vue'), meta: { title: '用户与防刷' } },
-  { path: 'quota', name: 'quota', component: () => import('@/views/QuotaInviteView.vue'), meta: { title: '次数与邀请' } },
-  { path: 'site-config', name: 'site-config', component: () => import('@/views/SiteConfigView.vue'), meta: { title: '站点配置' } },
-  { path: 'gift-codes', name: 'gift-codes', component: () => import('@/views/GiftCodesView.vue'), meta: { title: '礼品码管理' } },
-  { path: 'reports', name: 'reports', component: () => import('@/views/ReportsView.vue'), meta: { title: '数据报表' } },
+  { path: 'users', name: 'users', component: () => import('@/views/UsersView.vue'), meta: { title: '用户与防刷', usesMock: true } },
+  { path: 'quota', name: 'quota', component: () => import('@/views/QuotaInviteView.vue'), meta: { title: '次数与邀请', usesMock: true } },
+  { path: 'site-config', name: 'site-config', component: () => import('@/views/SiteConfigView.vue'), meta: { title: '站点配置', usesMock: true } },
+  { path: 'gift-codes', name: 'gift-codes', component: () => import('@/views/GiftCodesView.vue'), meta: { title: '礼品码管理', usesMock: true } },
+  { path: 'reports', name: 'reports', component: () => import('@/views/ReportsView.vue'), meta: { title: '数据报表', usesMock: true } },
+  { path: 'modules', name: 'modules', component: () => import('@/views/ModulesView.vue'), meta: { title: '功能开关', usesMock: true } },
   { path: 'content', name: 'content', component: () => import('@/views/ContentView.vue'), meta: { title: '公告与分享' } },
 ]
 
