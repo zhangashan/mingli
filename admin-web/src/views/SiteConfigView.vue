@@ -50,6 +50,7 @@ async function saveConfig() {
     ['guestIpDailyQuota', '游客每 IP 每日次数', 100000],
     ['inviteReward', '邀请奖励次数', 10000],
     ['inviteDailyCap', '邀请人每日奖励上限', 1000],
+    ['invitePendingCap', '待发放邀请奖励累计上限', 10000],
     ['reportPdfCost', '导出 PDF 扣次', 1000],
   ]
   for (const [k, label, max] of ranges) {
@@ -161,7 +162,7 @@ onMounted(() => {
     <el-card shadow="never" v-loading="cfgLoading">
       <template #header><div class="card-head"><b>次数配置</b></div></template>
       <el-alert v-if="cfgError" :title="cfgError" type="error" show-icon :closable="false" class="mb" />
-      <el-form label-width="160px" label-position="left" @submit.prevent="saveConfig" style="max-width: 560px">
+      <el-form label-width="190px" label-position="left" @submit.prevent="saveConfig" style="max-width: 640px">
         <el-form-item label="注册初始免费次数">
           <el-input-number v-model="cfg.initialQuota" :min="0" :max="100000" :precision="0" />
           <span class="muted small ml">新用户注册时赠送，默认 99</span>
@@ -181,6 +182,10 @@ onMounted(() => {
         <el-form-item label="邀请人每日奖励上限">
           <el-input-number v-model="cfg.inviteDailyCap" :min="0" :max="1000" :precision="0" />
           <span class="muted small ml">每个邀请人每天最多获得的邀请奖励次数，默认 5，范围 0–1000；0 表示暂停发放</span>
+        </el-form-item>
+        <el-form-item label="待发放邀请奖励累计上限">
+          <el-input-number v-model="cfg.invitePendingCap" :min="0" :max="10000" :precision="0" />
+          <span class="muted small ml">每个邀请人累计可顺延的待发放奖励上限，默认 30，范围 0–10000；达到后新邀请记为不发放</span>
         </el-form-item>
         <el-form-item label="导出 PDF 扣次">
           <el-input-number v-model="cfg.reportPdfCost" :min="0" :max="1000" :precision="0" />

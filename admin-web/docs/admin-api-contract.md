@@ -49,8 +49,8 @@
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }`，默认 99 / 3 / 30 / 10 / 5；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 pdf-report 分支 26346d2 契约 6.4 / 6.5）目前联调后端 7d24573 尚未返回，响应中没有该字段时前端显示默认值 1 并标注「需 PDF 报告后端合并后生效」；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放 |
-| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`reportPdfCost` 须为 0–1000 的整数，PUT 照常带上该字段；7d24573 会忽略未知字段并返回 200（已实测）；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
+| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }`，默认 99 / 3 / 30 / 10 / 5；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 pdf-report 分支 26346d2 契约 6.4 / 6.5）目前联调后端 7d24573 尚未返回，响应中没有该字段时前端显示默认值 1 并标注「需 PDF 报告后端合并后生效」；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放；`invitePendingCap`（2d41a5d 新增）为每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，默认 30，0–10000，达到后新邀请记为 `PENDING_LIMIT` |
+| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`invitePendingCap` 须为 0–10000 的整数；`reportPdfCost` 须为 0–1000 的整数，PUT 照常带上该字段；7d24573 会忽略未知字段并返回 200（已实测）；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
 | 已上线 | GET | `/admin/quotas` | query：`keyword?`（用户名、昵称、手机号、邀请码）、`page`、`size` | `{ items: AdminUserQuota[], total, page, size }` |
 | 已上线 | GET | `/admin/users/{id}/quota` | — | `{ user: AdminUserQuota, rewardsEarned, inviter: AdminInvite \| null, ledger: AdminLedgerEntry[] }`，`ledger` 为最近 50 条 |
 | 已上线 | POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`：`delta` 为 ±100000 内非零整数，`reason` 必填且不超过 200 字，调整后不得为负；写审计 `ADJUST_QUOTA` | 调整后的用户详情（同 GET `/admin/users/{id}/quota`） |
@@ -73,9 +73,9 @@ AdminLedgerEntry = { id, delta, balanceAfter, reason, reasonText, ref, note, ope
 
 ### f33d717 安全修复后的调整规则（第 6.4 节）
 
-- 请求体 `{ delta, reason, requestId? }`。`requestId` 为 8–64 位字母、数字、下划线或短横线（代码允许短横线，因此 `crypto.randomUUID()` 生成的 UUID 可用）；同一管理员重复提交同一 `requestId` 不会重复入账，直接返回当前余额。不带 `requestId` 时，10 秒内相同的调整视为重复。
+- 请求体 `{ delta, reason, requestId? }`。`requestId` 为 8–64 位，可包含字母、数字、下划线和连字符（2d41a5d 契约已统一此写法，首尾空白会去掉，不符合时返回 400 / 40001；`crypto.randomUUID()` 生成的 UUID 符合要求）；同一管理员重复提交同一 `requestId` 不会重复入账，直接返回当前余额。不带 `requestId` 时，10 秒内相同的调整视为重复。
 - admin-web 在每次打开「确认调整次数」对话框时用 `crypto.randomUUID()` 生成 requestId；提交失败后，若用户、调整值和原因都没变，重试沿用同一个 requestId；成功后重新生成。提交期间禁用按钮，防止重复点击。
-- 管理员不能调整自己账号的次数，后端返回 400 / 40001，message「不能调整自己账号的次数」。admin-web 在前端先拦截并提示，同时识别该后端错误。
+- 管理员不能调整自己账号的次数，f33d717 时后端返回 400 / 40001；2d41a5d 起改为专用错误码 403 / 40309（`QUOTA_SELF_ADJUST`），message「不能调整自己账号的次数」。admin-web 在前端先拦截并提示，后端错误只按错误码 40309 判断，不再按消息文字匹配。
 - 409 / 40904 在 f33d717 契约第 8 节中的含义是「命盘档案数量已达上限」（`POST /profiles` 超过 200 条），不是重复请求或冲突；重复的调整请求由后端按 requestId 幂等处理并返回 200。admin-web 仍对 40904 做兜底：提示「操作冲突：…，已刷新数据」并重新加载用户详情。
 - `GET /admin/users/{id}/invites` 是分页的「该用户邀请的人」列表，不包含「被谁邀请」；「被谁邀请」来自详情中的 `inviter` 或列表项的 `invitedBy`。
 - 邀请记录字段为 `reward`、`registeredAt`，并带 `inviteCode`、`status`、`statusText`。
@@ -195,6 +195,8 @@ proposal 补充：
 | `REWARDED` | 已发放 | success |
 | `IP_LIMIT` | 不发放：同一网络当天使用该邀请码注册的账号过多 | danger |
 | `INVITEE_INACTIVE` | 不发放：被邀请人账号已注销或被禁用 | danger |
+| `PENDING_LIMIT` | 不发放：邀请人待发放的邀请奖励已达累计上限（2d41a5d 新增） | danger |
+| `INVITER_INACTIVE` | 不发放：邀请人账号已注销或被禁用（2d41a5d 新增） | info（灰色） |
 | 其他（`SELF_INVITE`、`SAME_DEVICE`、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`） | 沿用后端文案 | info |
 
 标签文字优先使用后端返回的 `statusText`。
@@ -268,3 +270,11 @@ mock 开关：`VITE_FEEDBACK_MOCK`，只管留言反馈这一组接口，默认�
 错误码：参数无效 400 / 40001（如「签到奖励次数须在 0–1000 之间」「checkinReward 取值不合法」「请提供要修改的配置」）。签到本身的错误码 409 / 40907 今天已经签到过了、403 / 40308 签到功能暂未开放，与本配置页无关。
 
 当前联调后端 7d24573 没有该接口，GET 返回 404 / 40401。前端对此不弹错误提示，卡片显示「需留存功能后端合并后生效」，展示默认值并禁用表单。
+
+## 13. 安全复测修复适配（已上线，后端 2d41a5d 契约第 10 节）
+
+- quota-config 新增 `invitePendingCap`：默认 30，范围 0–10000，迁移 `V11__invite_pending_cap.sql`。次数配置页新增「待发放邀请奖励累计上限」，前端校验 0–10000 的整数。
+- 邀请状态新增 `PENDING_LIMIT`（红色）和 `INVITER_INACTIVE`（灰色），`/quota` 邀请列表和用户详情的邀请列表共用同一套标签，文字优先使用 `statusText`。
+- 管理员调整自己账号的次数返回 403 / 40309。
+- 调次 `requestId` 为 8–64 位字母、数字、下划线或连字符。
+- 2d41a5d 仍没有 `reportPdfCost` 和 `/admin/checkin-config`（后者返回 404）。

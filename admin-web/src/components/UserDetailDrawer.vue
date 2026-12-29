@@ -131,7 +131,8 @@ async function submitAdjust() {
       // 40904：命盘档案数量已达上限（契约第 8 节）。调整接口正常不会返回，这里兜底提示并刷新
       ElMessage.warning('操作冲突：' + (e.message || '数据已达上限') + '，已刷新数据')
       await loadAll()
-    } else if (e instanceof ApiError && e.message.includes('不能调整自己')) {
+    } else if (e instanceof ApiError && e.code === 40309) {
+      // 40309 QUOTA_SELF_ADJUST：管理员调整自己账号的次数（2d41a5d）
       ElMessage.warning('不能调整自己账号的次数')
     }
     /* 其他错误已由请求层提示；保留 requestId 供重试沿用 */
