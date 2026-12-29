@@ -27,7 +27,8 @@ npm run build:spa    # 只构建 SPA
 - 自撰文案在 `frontend/seo/content/`，页面组装在 `frontend/seo/pages.mjs`。
 - 古籍原文和对照表抽取自 `backend/src/main/resources/rules`，快照为 `frontend/seo/data/classics.json`。后端相关数据变更后执行 `npm run seo:extract`。
 - `frontend/seo/check.mjs` 在构建末尾检查元信息、站内链接和禁用词，不通过则构建失败。
-- 备案号下发后，在 `frontend/seo/app/App.vue` 页脚的预留位置补上。
+- 备案号目前留空。下发后在 `frontend/seo/app/App.vue` 的 `<footer>` 内补上。
+- SPA 页脚（`frontend/src/components/layout/StudyLinks.vue`）和首页简介区用普通 `<a href>` 链接到静态页。不要改成 `RouterLink`，否则会被 SPA 的兜底路由重定向到首页。
 
 ## 3. Nginx 配置
 

@@ -18,7 +18,6 @@ const route = useRoute()
     <div class="wrap">
       <p>本站内容基于传统历法与古籍文献整理，仅供文化研究与研习参考，不构成医疗、投资、婚育或其他任何决策建议。</p>
       <p>知微札记 · zhiweizj.site · <a href="/about">典籍依据</a></p>
-      <!-- ICP 备案号预留：下号后在此填写 -->
     </div>
   </footer>
 </template>
