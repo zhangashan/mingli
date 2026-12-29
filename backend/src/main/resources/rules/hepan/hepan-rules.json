@@ -1,0 +1,356 @@
+{
+  "version": "hepan-1.0.0",
+  "texts": {
+    "side.A": "甲方",
+    "side.B": "乙方",
+    "pos.year": "年",
+    "pos.month": "月",
+    "pos.day": "日",
+    "pos.hour": "时",
+    "el.WOOD": "木",
+    "el.FIRE": "火",
+    "el.EARTH": "土",
+    "el.METAL": "金",
+    "el.WATER": "水",
+    "sec.DAY_MASTER": "日主五行生克",
+    "sec.RELATIONS": "干支合冲刑害",
+    "sec.TEN_GODS": "十神互见",
+    "sec.TIAO_HOU": "调候互补",
+    "sec.USEFUL_GOD": "用神喜忌互补",
+    "sec.PALACE": "婚姻宫（日支）",
+    "intro.DAY_MASTER": "比较两方日干所属五行之间的相生、相克或同类关系。",
+    "intro.RELATIONS": "逐一比对两方四柱之间的天干五合与地支六合、三合、六冲、相刑、相害。三合指两方地支合起来凑齐三字，且任一方单独都不齐。",
+    "intro.TEN_GODS": "以一方日干为准，看另一方日干对应的十神。",
+    "intro.TIAO_HOU": "按各自日干与月令取《穷通宝鉴》的首选调候用神，查看对方四柱天干与地支本气中是否出现。",
+    "intro.USEFUL_GOD": "沿用现有排盘引擎给出的用神与喜忌，查看对方日主五行落在哪一类。",
+    "intro.PALACE": "比较两方日支之间的关系。",
+    "empty.RELATIONS": "两方四柱之间未见上述合、冲、刑、害关系。",
+    "notice.scope": "所引古籍原文多就单一命局而论，此处仅借其说明该类干支关系的一般含义，作为传统文化研习参考，不代表对两人关系的判断。",
+    "notice.noHour": "{side}时辰不详，只按年、月、日三柱对照。",
+    "factOnly": "现有古籍规则库中没有适用于此项的依据，仅列出事实。",
+    "dm.title.SAME": "日主同属{el}",
+    "dm.title.GEN": "{fromEl}生{toEl}",
+    "dm.title.CTL": "{fromEl}克{toEl}",
+    "dm.fact.SAME": "甲方日主{a}{aEl}，乙方日主{b}{bEl}，同属{el}",
+    "dm.fact.GEN": "甲方日主{a}{aEl}，乙方日主{b}{bEl}，{from}生{to}（{fromEl}生{toEl}）",
+    "dm.fact.CTL": "甲方日主{a}{aEl}，乙方日主{b}{bEl}，{from}克{to}（{fromEl}克{toEl}）",
+    "rel.title.HE": "天干五合",
+    "rel.title.LIUHE": "地支六合",
+    "rel.title.SANHE": "地支三合",
+    "rel.title.CHONG": "地支六冲",
+    "rel.title.XING": "地支相刑",
+    "rel.title.HAI": "地支相害",
+    "rel.word.HE": "相合",
+    "rel.word.LIUHE": "六合",
+    "rel.word.CHONG": "相冲",
+    "rel.word.XING": "相刑",
+    "rel.word.HAI": "相害",
+    "rel.fact.HE": "甲方{pa}干{x}与乙方{pb}干{y}：{x}{y}{word}",
+    "rel.fact.branch": "甲方{pa}支{x}与乙方{pb}支{y}：{x}{y}{word}",
+    "rel.fact.SANHE": "{group}三合{el}局（甲方：{a}；乙方：{b}）",
+    "rel.member": "{p}支{x}",
+    "god.title": "{other}日主为{self}的{god}",
+    "god.fact": "以{self}日主{s}为准，{other}日主{o}为{god}",
+    "th.title": "{self}的调候所需",
+    "th.fact": "{self}日主{s}生于{m}月（{monthName}），首选调候用神为{stems}",
+    "th.fact.stem": "{stem}见于{other}的{where}",
+    "th.fact.hidden": "{stem}为{other}{where}的本气",
+    "th.fact.none": "{other}的天干与地支本气中未见{stems}",
+    "th.where.gan": "{p}干",
+    "th.where.zhi": "{p}支",
+    "th.concl.found": "按《穷通宝鉴》调候之法，{monthName}{s}{el}以{stems}为先。{other}命局中见{found}，就调候取用而言，与{self}所取之神相应。",
+    "th.concl.none": "按《穷通宝鉴》调候之法，{monthName}{s}{el}以{stems}为先。{other}命局的天干与地支本气中未见这些天干，就调候取用而言，此项未形成对应。",
+    "ug.title": "{other}日主与{self}的喜忌",
+    "ug.fact.base": "{self}用神为{useful}（{usefulEl}），喜{fav}，忌{unfav}",
+    "ug.fact.none": "无",
+    "ug.group": "{group}（{el}）",
+    "ug.fact.USEFUL": "{other}日主{o}{el}，对应{self}的{group}，属用神一类",
+    "ug.fact.FAVORABLE": "{other}日主{o}{el}，对应{self}的{group}，属喜神一类",
+    "ug.fact.UNFAVORABLE": "{other}日主{o}{el}，对应{self}的{group}，属忌神一类",
+    "ug.fact.IDLE": "{other}日主{o}{el}，对应{self}的{group}，不在喜忌之列",
+    "ug.fact.missing": "{self}暂无用神喜忌结果；{other}日主{o}{el}，对应{self}的{group}",
+    "palace.title": "日支{x}与{y}",
+    "palace.fact": "日支{x}{y}{word}",
+    "palace.fact.sanhe": "日支{x}{y}同属{group}三合",
+    "palace.fact.same": "日支同为{x}",
+    "palace.fact.none": "日支{x}与{y}之间无合、冲、刑、害关系",
+    "palace.fact.elements": "甲方日支{x}属{xe}，乙方日支{y}属{ye}"
+  },
+  "rules": [
+    {
+      "key": "dm.gen.WOOD",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-02-SHENGKE-126",
+          "excerpt": "木赖水火，水多木漂"
+        }
+      ],
+      "conclusion": "{from}日主属水，{to}日主属木，按五行相生之理，水对木有生扶之意；古籍同时提醒生扶贵在适度。",
+      "plainText": "古书说木依靠水来生助，但水过多反而会成为木的负担。借这一道理来看，两方之间有一方给予、一方承接的意味，帮助也要讲究分寸。"
+    },
+    {
+      "key": "dm.gen.FIRE",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-02-SHENGKE-126",
+          "excerpt": "火赖木生，木多火炽"
+        }
+      ],
+      "conclusion": "{from}日主属木，{to}日主属火，按五行相生之理，木对火有生扶之意；古籍同时提醒生扶贵在适度。",
+      "plainText": "古书说火依靠木来生助，但木过多反而会成为火的负担。借这一道理来看，两方之间有一方给予、一方承接的意味，帮助也要讲究分寸。"
+    },
+    {
+      "key": "dm.gen.EARTH",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-02-SHENGKE-126",
+          "excerpt": "土赖火生，火多土焦"
+        }
+      ],
+      "conclusion": "{from}日主属火，{to}日主属土，按五行相生之理，火对土有生扶之意；古籍同时提醒生扶贵在适度。",
+      "plainText": "古书说土依靠火来生助，但火过多反而会成为土的负担。借这一道理来看，两方之间有一方给予、一方承接的意味，帮助也要讲究分寸。"
+    },
+    {
+      "key": "dm.gen.METAL",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-02-SHENGKE-126",
+          "excerpt": "金赖土生，土多金埋"
+        }
+      ],
+      "conclusion": "{from}日主属土，{to}日主属金，按五行相生之理，土对金有生扶之意；古籍同时提醒生扶贵在适度。",
+      "plainText": "古书说金依靠土来生助，但土过多反而会成为金的负担。借这一道理来看，两方之间有一方给予、一方承接的意味，帮助也要讲究分寸。"
+    },
+    {
+      "key": "dm.gen.WATER",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-02-SHENGKE-126",
+          "excerpt": "水赖金生，金多水浊"
+        }
+      ],
+      "conclusion": "{from}日主属金，{to}日主属水，按五行相生之理，金对水有生扶之意；古籍同时提醒生扶贵在适度。",
+      "plainText": "古书说水依靠金来生助，但金过多反而会成为水的负担。借这一道理来看，两方之间有一方给予、一方承接的意味，帮助也要讲究分寸。"
+    },
+    {
+      "key": "dm.ctl",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-25-LN-CHONG-003",
+          "excerpt": "冲克须看喜忌"
+        }
+      ],
+      "conclusion": "{from}日主属{fromEl}，{to}日主属{toEl}，按五行相克之理，{fromEl}对{toEl}有制约之意；制约的得失须结合喜忌来看。",
+      "plainText": "五行相克是一种约束和制衡。古书提醒，冲和克本身不能一概而论，要看被作用的一方是否需要这种约束。"
+    },
+    {
+      "key": "dm.ctl.WOOD_METAL",
+      "refs": [
+        {
+          "ruleId": "DTS-TS33-ZHENDUI-121",
+          "excerpt": "震兑主仁义之真机，势不两立，而有相成者存。"
+        }
+      ],
+      "conclusion": "{from}日主属金，{to}日主属木，金木相对；古籍认为二者虽有对立，也有互相成就的一面。",
+      "plainText": "震代表木，兑代表金。古书说金与木看似难以并存，但其中也有彼此成全的可能，比如金修剪木材使之成器。"
+    },
+    {
+      "key": "dm.ctl.FIRE_WATER",
+      "refs": [
+        {
+          "ruleId": "DTS-TS34-KANLI-122",
+          "excerpt": "坎离宰天地之中气，成不独成，而有相持者在。"
+        }
+      ],
+      "conclusion": "{from}日主属水，{to}日主属火，水火相对；古籍认为二者难以单独成就，彼此之间相互牵持。",
+      "plainText": "坎代表水，离代表火。古书说水火各自主持一方，任何一方都不能独自成事，两者之间既相互制衡又相互依存。"
+    },
+    {
+      "key": "dm.same",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-06-DESHI-086",
+          "excerpt": "党众为强，助寡为弱。"
+        }
+      ],
+      "conclusion": "两方日主同属{el}，五行同类；古籍以同类相助的多寡衡量力量强弱。",
+      "plainText": "古书说同类帮扶的多，力量就偏强；帮扶的少，力量就偏弱。两方日主五行相同，属于同类相见，至于帮扶是否合宜，还要看各自命局的需要。"
+    },
+    {
+      "key": "rel.HE",
+      "refs": [
+        {
+          "ruleId": "DTS-LQ19-HE-104",
+          "excerpt": "合有宜不宜，合多不为奇。"
+        }
+      ],
+      "conclusion": "两方天干之间有五合关系，表示相互牵合；古籍认为合有适宜与不适宜之分。",
+      "plainText": "天干相合像是彼此吸引、相互牵系。古书提醒，合有合得合适的，也有不合适的，合的数量多并不稀奇。"
+    },
+    {
+      "key": "rel.LIUHE",
+      "refs": [
+        {
+          "ruleId": "SMTH-TP-LQ-16",
+          "excerpt": "三合六合相和，友善五湖四海。"
+        }
+      ],
+      "conclusion": "两方地支之间有六合关系；古籍把三合、六合相和视为和洽友善之象。",
+      "plainText": "古书说命局里三合、六合相处和顺，往往善于和各地的人友好往来。这里借它说明六合所代表的和合之意。"
+    },
+    {
+      "key": "rel.SANHE",
+      "refs": [
+        {
+          "ruleId": "SMTH-TP-LQ-16",
+          "excerpt": "三合六合相和，友善五湖四海。"
+        }
+      ],
+      "conclusion": "两方地支合看凑成三合；古籍把三合、六合相和视为和洽友善之象。",
+      "plainText": "三合是三个地支会聚成同一股五行力量。古书把三合、六合相和看作善于与人友好相处的表现。"
+    },
+    {
+      "key": "rel.CHONG",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-07-CHONGJI-107",
+          "excerpt": "喜用被冲，则非美事，忌神被冲，则以成格，非可一例言也。"
+        }
+      ],
+      "conclusion": "两方地支之间有六冲关系，表示相互触动；古籍认为冲的得失要看所冲为何，不能一概而论。",
+      "plainText": "地支相冲意味着变动和触碰。古书说冲到有利的力量不好，冲去不利的力量反而有益，所以不能把所有的冲都同等看待。"
+    },
+    {
+      "key": "rel.XING",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-07-CHONGXI-108",
+          "excerpt": "支神只以冲为重，刑与穿兮动不动。"
+        }
+      ],
+      "conclusion": "两方地支之间有相刑关系；《滴天髓》认为地支以冲为重，刑的作用较轻。",
+      "plainText": "古书认为地支之间最值得重视的是冲，刑和穿（即相害）是否真能动摇命局并不确定，分量相对较轻。"
+    },
+    {
+      "key": "rel.HAI",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-07-CHONGXI-108",
+          "excerpt": "支神只以冲为重，刑与穿兮动不动。"
+        }
+      ],
+      "conclusion": "两方地支之间有相害关系；《滴天髓》认为地支以冲为重，穿（害）的作用较轻。",
+      "plainText": "穿就是相害。古书认为地支之间最值得重视的是冲，刑和穿是否真能动摇命局并不确定，分量相对较轻。"
+    },
+    {
+      "key": "god.比肩",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-23-XD-001",
+          "excerpt": "兄弟互助而有益，或连累而相害，皆为可见。"
+        }
+      ],
+      "conclusion": "比肩为与日主同类之神；古籍论同类关系，认为既可能互助有益，也可能相互牵累。",
+      "plainText": "比肩是和日主五行、阴阳都相同的天干，好比平辈同伴。古书说同伴之间互相帮助而得益，或者彼此牵累，两种情形都看得到。"
+    },
+    {
+      "key": "god.食神",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-37-SHI-016",
+          "excerpt": "故食神生财，美格也。"
+        }
+      ],
+      "conclusion": "食神为日主所生之神；古籍重视食神生财的流通作用。",
+      "plainText": "食神是由日主生出、阴阳相同的天干，代表向外舒展和付出。古书认为食神能进一步生助财星，是一种顺畅的流通。"
+    },
+    {
+      "key": "god.伤官",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-41-SG-018",
+          "excerpt": "伤官虽非吉神，实为秀气"
+        }
+      ],
+      "conclusion": "伤官为日主所生之神；古籍虽不把它列为吉神，却认为它是秀气所在。",
+      "plainText": "伤官是由日主生出、阴阳相异的天干。古书说伤官虽然不算传统意义上的吉神，实际上却体现才华和灵气的流露。"
+    },
+    {
+      "key": "god.正财",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-33-CAI-SHENRUO-002",
+          "excerpt": "财为我克，必须身强"
+        }
+      ],
+      "conclusion": "正财为日主所克之神；古籍认为驾驭财星需要日主自身有力。",
+      "plainText": "正财是受日主制约、阴阳相异的天干，代表可以经营和掌管的事物。古书说要担当得起财，自身需要有足够的力量。"
+    },
+    {
+      "key": "god.偏财",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-33-CAI-SHENRUO-002",
+          "excerpt": "财为我克，必须身强"
+        }
+      ],
+      "conclusion": "偏财为日主所克之神；古籍认为驾驭财星需要日主自身有力。",
+      "plainText": "偏财是受日主制约、阴阳相同的天干，代表可以经营和调度的事物。古书说要担当得起财，自身需要有足够的力量。"
+    },
+    {
+      "key": "god.七煞",
+      "refs": [
+        {
+          "ruleId": "ZPZQ-39-SHA-010",
+          "excerpt": "盖控制得宜，煞为我用"
+        }
+      ],
+      "conclusion": "七煞为克制日主之神；古籍认为只要驾驭得当，七煞也可以为我所用。",
+      "plainText": "七煞是制约日主、阴阳相同的天干，代表压力和挑战。古书说如果控制得恰到好处，这种压力也能转化为可用的力量。"
+    },
+    {
+      "key": "god.正官",
+      "refs": [
+        {
+          "ruleId": "DTS-HZ-GUI-006",
+          "excerpt": "身旺官弱，财能生官，官旺身弱，官能生印"
+        }
+      ],
+      "conclusion": "正官为克制日主之神；古籍论官，重在官星与日主之间的平衡配合。",
+      "plainText": "正官是制约日主、阴阳相异的天干，代表规范和约束。古书说日主强而官弱时可由财来生官，官强而日主弱时官可转而生印，关键在于平衡。"
+    },
+    {
+      "key": "god.正印",
+      "refs": [
+        {
+          "ruleId": "YHZP-XX-040",
+          "excerpt": "印綬主多智慧、丰身自在心慈。"
+        }
+      ],
+      "conclusion": "正印为生助日主之神；古籍以印绶象征智慧与慈和。",
+      "plainText": "正印是生助日主、阴阳相异的天干，代表扶持和涵养。古书把印绶与聪慧、安然自在、心地慈和联系在一起。"
+    },
+    {
+      "key": "ug.good",
+      "refs": [
+        {
+          "ruleId": "DTS-HZ-JI-117",
+          "excerpt": "喜神者，辅用助主之神也。"
+        }
+      ],
+      "conclusion": "{other}日主五行属{self}的喜用一类；古籍把喜神解释为辅助用神、扶助日主的力量。",
+      "plainText": "喜神指能辅助用神、帮助日主的五行力量。这里只是说明{other}日主的五行恰好属于{self}命局所喜的类别。"
+    },
+    {
+      "key": "ug.bad",
+      "refs": [
+        {
+          "ruleId": "DTS-HZ-XIONG-118",
+          "excerpt": "忌神者，损害体用之神也。"
+        }
+      ],
+      "conclusion": "{other}日主五行属{self}的忌神一类；古籍把忌神解释为妨碍命局体用的力量。",
+      "plainText": "忌神指对命局的本体和用神起妨碍作用的五行力量。这里只是说明{other}日主的五行恰好属于{self}命局所忌的类别，并不涉及对{other}本人的评价。"
+    }
+  ]
+}
