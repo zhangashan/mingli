@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 import com.foresight.exception.RuleLoadException;
+import com.foresight.output.ModernRewrites;
 import com.foresight.output.SourceAnonymizer;
 import com.foresight.output.SourceAnonymizer.Rules;
 
@@ -56,8 +57,13 @@ final class Anonymizer {
 
     List<String> text(List<String> l) { return l == null ? null : l.stream().map(this::text).toList(); }
 
-    /** 引文：古籍原文不改词（含泛指古代卜法的「古卜」），现代引文同一般文案。 */
+    /** 引文脱敏：古籍原文不改词（含泛指古代卜法的「古卜」）。现代引文不对外输出。 */
     String quote(String s, boolean classic) { return classic ? mask(s) : text(s); }
+
+    /** 现代来源文案：先换成改写稿，再匿名化。 */
+    String modern(String s) { return text(ModernRewrites.LIUYAO.apply(s)); }
+
+    List<String> modern(List<String> l) { return l == null ? null : l.stream().map((String s) -> modern(s)).toList(); }
 
     /** 出处字段（可带书名号）：未列入保留名单的一律匿名。 */
     String source(String s) {
@@ -84,7 +90,7 @@ final class Anonymizer {
     /** 复制并改写速查数据，原节点不变。 */
     JsonNode tree(JsonNode n) {
         if (n == null) return null;
-        if (n.isTextual()) return TextNode.valueOf(text(n.asText()));
+        if (n.isTextual()) return TextNode.valueOf(modern(n.asText()));
         if (n.isArray()) {
             ArrayNode a = ((ArrayNode) n).arrayNode(n.size());
             n.forEach(x -> a.add(tree(x)));
@@ -97,13 +103,14 @@ final class Anonymizer {
                 JsonNode v = e.getValue();
                 String k = e.getKey();
                 JsonNode w;
+                if (!classic && (k.equals("sourceQuote") || k.equals("quote"))) { o.putNull(k); continue; }
                 if (idFields.contains(k)) w = v.deepCopy();
                 else if (!v.isTextual()) w = tree(v);
                 else w = switch (k) {
                     case "sourceFile" -> TextNode.valueOf(file(v.asText()));
                     case "source", "book" -> TextNode.valueOf(source(v.asText()));
                     case "sourceQuote", "quote" -> TextNode.valueOf(quote(v.asText(), classic));
-                    default -> TextNode.valueOf(text(v.asText()));
+                    default -> TextNode.valueOf(classic ? text(v.asText()) : modern(v.asText()));
                 };
                 o.set(text(k), w);
             }

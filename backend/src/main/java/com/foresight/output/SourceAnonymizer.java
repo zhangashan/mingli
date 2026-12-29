@@ -226,6 +226,14 @@ public final class SourceAnonymizer {
         return text(s);
     }
 
+    /** 出处是否属于 titles 中登记的现代著作；古籍与评注本不算。 */
+    public boolean isModern(String s) {
+        if (s == null || s.isEmpty() || ascii(s)) return false;
+        if (s.contains(titleMask)) return true;
+        for (Hit h : hits(s)) if (h.term().kind() == Kind.TITLE) return true;
+        return false;
+    }
+
     /** 出处来源字段：内部文件名换成公开出处。 */
     public String source(String book, String s) {
         if (s == null) return null;

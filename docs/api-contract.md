@@ -185,7 +185,7 @@
 
 - `book`：`原注滴天髓` 或 `子平真诠（某知名大师评注）`（源书《子平真诠评注》的对外写法，其余模块见 2.7）。
 - `lineStart`/`lineEnd`：对应原始 Markdown 文件的行号。
-- `quote`：原文摘录，保留原字，不改错字；其中涉及的现代书名、人名按 2.7 替换。
+- `quote`：原文摘录，保留原字，不改错字；其中涉及的现代书名、人名按 2.7 替换。现代著作的 `quote` 为 null，见 2.8。
 - `note`：补充说明，例如“《子平真诠》（某知名大师评注）转述《滴天髓》（某知名大师评注）”；无则为 null。
 - `source`：三命通会、梅花易数、小六壬等模块的引文另带此字段，取值见 2.7；子平与穷通宝鉴的引文不输出。
 
@@ -262,6 +262,15 @@
 - 「汇刊本」等现代出版物名称改为「他本」并去掉页码。梅花附注中的「第N节课」、课程页码等讲课痕迹删除，正文中的「讲义」改为中性表述。
 - 各模块输出均不出现内部 `.txt` 文件名。六爻保留的古籍合集如需输出 `sourceFile`，写作 `六爻古籍合集`。
 - 用户输入的回显（如 `question`、姓名）不改写。匿名化不改变字段结构。调用方不要再按旧书名或内部文件名做判断。
+
+### 2.8 现代著作不输出原文
+
+- 范围：`anonymize.json` 的 `titles` 所列现代著作，即对外显示为「不知名著作」的梅花现代参考资料、小六壬全部内容和六爻现代文献。古籍以及已进入公有领域的评注本（`annotatedTitles`，如子平真诠、穷通宝鉴的评注）不受影响，`quote` 照常输出。
+- 引文：所有接口（含 divine、reference、历史记录、分享页）中，现代来源条目的 `quote`、`sourceQuote` 一律为 null。`book`、`source`、`chapter`、行号及六爻 `page` / `pageType` 保留。六爻现代条目 `ocr` 为 `false`，不输出 `ocrNotice`。
+- 正文：与现代原文重合较多的 `text`、`plainText`、`title`、`condition` 及速查数据，在输出层换成自行改写的文案，与现代原文不存在连续 12 个汉字的重合（比对时忽略标点、空白和数字）。改写表为 `backend/src/main/resources/rules/modern-rewrite.json`。
+- 小六壬的 `text`（含 `summary.text`）原先就是原文，现全部输出改写后的要义，可能与 `plainText` 相同。六爻正文若与原文相同且无改写稿，输出 `plainText`。
+- 规则编号、条件、评分与判断逻辑不变；内部引文仅保留在资源文件中用于启动回源校验。各 version 接口的引文计数仍按内部校验数统计。
+- 前端对现代来源显示「出处：不知名著作（原文不予展示）」，不渲染空的引文块。
 
 ---
 
@@ -517,7 +526,7 @@
 | `book` | string | 书名，不带书名号；口径见 2.7 |
 | `page` / `pageType` | string | 出处位置，如 `12`、`12-13`（`PDF` 页码）或 `L5-18`（`LINE` 行号） |
 | `chapter` | string | 篇章 |
-| `ocr` / `ocrNotice` | boolean / string | 是否据扫描本识别及相应提示 |
+| `ocr` / `ocrNotice` | boolean / string | 是否据扫描本识别及相应提示；现代条目 ocr 为 false、不输出 ocrNotice |
 | `lineage` | string | 所属一家，现代人物为 `某知名大师` |
 | `relation` | string | 与已有规则的关系：`new` 新增 / `variant` 变体 / `alternative` 另说 |
 | `relatedTo` | string[] | 关联规则编号，无关联时为空数组 |
@@ -536,7 +545,7 @@
 
 **文字口径**（除 2.7 外）
 
-- 现代文字中「占卜」作「占断」、「算命」作「推演」，以「古卜」指代流派时改称「该派」；古籍原文（`quote`、`sourceQuote`）不改这些用词。
+- 现代文字中「占卜」作「占断」、「算命」作「推演」，以「古卜」指代流派时改称「该派」；现代条目的引文为 null（见 2.8）；古籍原文（`quote`、`sourceQuote`）不改这些用词。
 - `text`、`plainText`、`note`、`condition` 等显示文字中不出现规则编号。`ruleId`、`relatedTo`、`conflicts[].ruleIds` 等标识字段保留，前端展示时改用 `relatedTitles`、`ruleTitles`。
 
 ---

@@ -208,7 +208,7 @@ class SitewideAnonymizeTest {
         post(u, m("mode", "QUICK", "gender", "MALE", "birth", bi, "moment", mo));
         for (String s : List.of("NATAL", "DECADE", "YEAR", "MONTH", "CHILD"))
             post(u, m("mode", "FATE", "gender", "MALE", "fateScope", s, "age", s.equals("CHILD") ? 5 : 22, "yearBranch", 4, "flowMonth", 4, "birth", bi));
-        scan.done("text", "plainText", "quote", "source", "book", "description");
+        scan.done("text", "plainText", "source", "book", "description");
         assertEquals(Set.of(BOOK), scan.books);
         assertTrue(scan.sources.stream().allMatch(s -> s.startsWith("《" + BOOK + "·")), scan.sources.iterator().next());
 
@@ -238,7 +238,7 @@ class SitewideAnonymizeTest {
             q.put("school", "ZHU_CHENBIN");
             post("/liuyao/divine", q);
         }
-        scan.done("schoolName", "basis", "note", "condition", "sourceQuote", "ruleId", "ruleIds", "relatedTo");
+        scan.done("schoolName", "basis", "note", "condition", "quote", "sourceFile", "ruleId", "ruleIds", "relatedTo");
         assertTrue(scan.seen.stream().anyMatch(x -> x.startsWith("iLY-")), "标识字段应保留");
     }
 

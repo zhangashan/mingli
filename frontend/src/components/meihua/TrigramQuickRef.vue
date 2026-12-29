@@ -51,7 +51,7 @@ const isHi = (t: MeihuaTrigramInfo) => (props.highlight ?? []).includes(String(t
         <div v-if="current.plainText" class="plain"><span class="plain-label">白话解读</span><p>{{ current.plainText }}</p></div>
         <details v-if="current.citations?.length" class="cites">
           <summary>典籍出处 · {{ current.citations.length }} 处</summary>
-          <div class="list"><CitationCard system="meihua" v-for="(ci, i) in current.citations" :key="i" :citation="{ book: ci.book || '《梅花易数》', chapter: ci.chapter, lineStart: ci.lineStart, lineEnd: ci.lineEnd, quote: ci.quote, note: ci.note ?? null }" /></div>
+          <div class="list"><CitationCard system="meihua" v-for="(ci, i) in current.citations" :key="i" :citation="{ book: ci.book || '《梅花易数》', chapter: ci.chapter, lineStart: ci.lineStart, lineEnd: ci.lineEnd, quote: ci.quote, source: ci.source ?? null, note: ci.note ?? null }" /></div>
         </details>
       </article>
     </div>

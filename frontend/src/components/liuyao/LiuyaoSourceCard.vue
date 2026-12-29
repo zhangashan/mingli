@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { LiuyaoConclusion } from '@/api'
-import { DEFAULT_OCR_NOTICE, bookTitle, formatPage, hasPagedSource, sealOf } from './liuyao'
+import { HIDDEN_QUOTE_TEXT } from '@/utils/bookTitle'
+import { DEFAULT_OCR_NOTICE, bookTitle, formatPage, hasPagedSource, isModernRule, sealOf } from './liuyao'
 
 const { c } = defineProps<{ c: LiuyaoConclusion }>()
 const book = computed(() => bookTitle(c))
 const seal = computed(() => sealOf(c))
 const page = computed(() => formatPage(c.page, c.pageType))
-const quote = computed(() => (c.quote ?? '').trim() || (hasPagedSource(c) ? '' : c.text))
+const hidden = computed(() => isModernRule(c))
+const quote = computed(() => (hidden.value ? '' : (c.quote ?? '').trim() || (hasPagedSource(c) ? '' : c.text)))
 </script>
 
 <template>
@@ -15,7 +17,7 @@ const quote = computed(() => (c.quote ?? '').trim() || (hasPagedSource(c) ? '' :
     <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
     <figcaption>
       <span class="seal" :class="seal.tone">{{ seal.text }}</span>
-      <b class="serif">{{ book }}</b>
+      <b class="serif">{{ hidden ? HIDDEN_QUOTE_TEXT : book }}</b>
       <span v-if="c.lineage" class="lineage">{{ c.lineage }}</span>
       <span v-if="c.chapter" class="chapter">{{ c.chapter }}</span>
       <span v-if="page" class="page-no">{{ page }}</span>
@@ -24,7 +26,7 @@ const quote = computed(() => (c.quote ?? '').trim() || (hasPagedSource(c) ? '' :
       <span class="q-label">{{ c.ocr ? 'OCR 原文' : '原文摘录' }}</span>
       <blockquote class="serif">{{ quote }}</blockquote>
     </template>
-    <p v-if="c.ocr" class="ocr">{{ c.ocrNotice || DEFAULT_OCR_NOTICE }}</p>
+    <p v-if="c.ocr && !hidden" class="ocr">{{ c.ocrNotice || DEFAULT_OCR_NOTICE }}</p>
   </figure>
 </template>
 

@@ -225,8 +225,10 @@ class LiuyaoBatch3Test {
     @Test
     void provenance() {
         Conclusion c = mainRules(go("method", "TIME").sections()).stream().filter(x -> x.ruleId().equals("LY-B3B-111")).findFirst().orElseThrow();
-        assertTrue(c.ocr());
-        assertEquals("据扫描本识别，个别字或有讹误", c.ocrNotice());
+        assertFalse(c.ocr());
+        assertNull(c.ocrNotice());
+        assertNull(c.quote());
+        assertEquals("据扫描本识别，个别字或有讹误", rule("B-111").x().ocrNotice());
         assertEquals("图解周易预测学：六爻占断真的很容易", rule("B-111").x().book());
         assertEquals("不知名著作", c.book());
         assertEquals("《不知名著作》", c.source());
@@ -236,6 +238,9 @@ class LiuyaoBatch3Test {
         assertEquals("卜筮全书", d.book());
         assertEquals("PDF", d.pageType());
         assertNotNull(d.chapter());
+        assertTrue(d.ocr());
+        assertEquals("据扫描本识别，个别字或有讹误", d.ocrNotice());
+        assertEquals(rule("D2-019").quote(), d.quote());
     }
 
     @Test

@@ -148,7 +148,8 @@ export interface Citation {
   chapter: string
   lineStart: number
   lineEnd: number
-  quote: string
+  /** 现代著作为 null */
+  quote: string | null
   note: string | null
   /** 《三命通会》引文扩展：源文件名 */
   source?: string | null
@@ -711,7 +712,8 @@ export interface MeihuaCitation {
   chapter: string
   lineStart: number
   lineEnd: number
-  quote: string
+  /** 现代著作为 null */
+  quote: string | null
   note?: string | null
   source?: string | null
 }

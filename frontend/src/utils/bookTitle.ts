@@ -53,3 +53,9 @@ export function formatSourceText(raw: string | null | undefined): string {
     .replace(/《[^《》]*》|[《》]/g, (m) => (m.length > 1 ? m : ''))
     .replace(/^[、，,\s]+|[、，,\s]+$/g, '')
 }
+
+/** 现代著作：后端只给出处，不返回原文 */
+export const MODERN_BOOK = '不知名著作'
+export const isModernSource = (...parts: (string | null | undefined)[]) => parts.some((p) => (p ?? '').includes(MODERN_BOOK))
+export const HIDDEN_QUOTE_NOTE = '（原文不予展示）'
+export const HIDDEN_QUOTE_TEXT = '出处：' + MODERN_BOOK + HIDDEN_QUOTE_NOTE

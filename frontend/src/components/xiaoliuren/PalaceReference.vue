@@ -14,7 +14,8 @@ const rows = computed(() => [
   ['四季', p.value.season], ['定数', p.value.numbers.join('、')], ['财数', String(p.value.wealthNumber)], ['颜色', p.value.color],
   ['年龄', p.value.age], ['相貌', p.value.appearance], ['病位', p.value.body], ['五行脏腑', p.value.organs],
 ])
-const cites = computed(() => [...(props.citations ?? []), ...props.meta.palaceCitations])
+// 原文不展示后，同一章节只保留一条出处
+const cites = computed(() => [...new Map([...(props.citations ?? []), ...props.meta.palaceCitations].map((c) => [c.chapter, c])).values()])
 </script>
 
 <template>

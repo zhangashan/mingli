@@ -146,7 +146,7 @@ export function toCitation(c: MeihuaCitation): Citation {
     chapter: c.chapter ?? '',
     lineStart: c.lineStart ?? 0,
     lineEnd: c.lineEnd ?? c.lineStart ?? 0,
-    quote: c.quote ?? '',
+    quote: c.quote ?? null,
     note: c.note ?? null,
     source: c.source ?? null,
   }

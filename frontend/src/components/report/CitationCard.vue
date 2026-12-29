@@ -2,13 +2,15 @@
 import { computed } from 'vue'
 import type { Citation } from '@/api'
 
-import { normalizeBookTitle } from '@/utils/bookTitle'
+import { HIDDEN_QUOTE_TEXT, isModernSource, normalizeBookTitle } from '@/utils/bookTitle'
 
 /** system 由调用处传入；书名匿名后靠它决定角标 */
 const SYSTEM_SEAL = { meihua: '梅花', xiaoliuren: '六壬', sanming: '三命' } as const
 
 const props = defineProps<{ citation: Citation; system?: keyof typeof SYSTEM_SEAL }>()
 const title = computed(() => normalizeBookTitle(props.citation.book))
+const hidden = computed(() => isModernSource(props.citation.book, props.citation.source))
+const quote = computed(() => props.citation.quote ?? '')
 const volume = computed(() => props.citation.volume?.trim() || '')
 const seal = computed(() => {
   const book = title.value.name
@@ -33,13 +35,14 @@ const lines = computed(() => (props.citation.lineStart === props.citation.lineEn
     <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
     <figcaption>
       <span class="seal" :class="sealTone">{{ seal }}</span>
-      <b v-if="title.text" class="serif">{{ title.text }}</b>
+      <b v-if="hidden" class="serif hidden-quote">{{ HIDDEN_QUOTE_TEXT }}</b>
+      <b v-else-if="title.text" class="serif">{{ title.text }}</b>
       <span v-if="volume" class="chapter volume">{{ volume }}</span>
       <span v-if="volume" class="dot" aria-hidden="true">·</span>
       <span class="chapter">{{ citation.chapter }}</span>
       <span class="lines">{{ lines }}</span>
     </figcaption>
-    <blockquote class="serif">{{ citation.quote }}</blockquote>
+    <blockquote v-if="!hidden && quote" class="serif">{{ quote }}</blockquote>
     <p v-if="citation.note" class="note">注：{{ citation.note }}</p>
   </figure>
 </template>

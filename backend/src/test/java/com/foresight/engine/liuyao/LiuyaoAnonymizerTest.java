@@ -167,7 +167,8 @@ class LiuyaoAnonymizerTest {
                     String raw = r.path("when").path(k).asText("");
                     if (raw.isEmpty() || x.descriptive() == null || !x.descriptive().contains(raw)) continue;
                     seen.merge(k, 1, Integer::sum);
-                    assertTrue(out.contains(Anonymizer.INSTANCE.text(raw)), x.id());
+                    if (!x.classic() && LiuyaoRuleSet.REWRITTEN_DESC.containsKey(x.descriptive())) assertEquals(Anonymizer.INSTANCE.text(LiuyaoRuleSet.REWRITTEN_DESC.get(x.descriptive())), out, x.id());
+                    else assertTrue(out.contains(x.classic() ? Anonymizer.INSTANCE.text(raw) : Anonymizer.INSTANCE.modern(raw)), x.id());
                     s.scan(Map.of(k, out));
                 }
             }
@@ -200,7 +201,7 @@ class LiuyaoAnonymizerTest {
         s.scan(E.reference());
         s.scan(E.version());
         s.scan(E.topics());
-        s.done("sourceFile", "source", "sourceQuote", "literatureNote", "summary", "point", "note", "ruleTitles",
+        s.done("sourceFile", "source", "quote", "literatureNote", "summary", "point", "note", "ruleTitles",
                 "condition", "schoolLabel", "description", "notes", "keywords");
         assertFalse(E.reference().methodNotes().isEmpty());
     }

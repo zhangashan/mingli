@@ -62,7 +62,7 @@ const folded = computed(() => result.value?.sections.filter((s) => s.key === 'wa
       <div class="hero-text">
         <div class="row"><span class="seal solid">六壬</span><span class="seal gold book">《不知名著作》</span></div>
         <h1>小六壬</h1>
-        <p>掐指起课，六宫流转。排地支、定六亲、装六神、起五星，以用神断吉凶，每条断语皆附原文出处。</p>
+        <p>掐指起课，六宫流转。排地支、定六亲、装六神、起五星，以用神断吉凶，每条断语皆附出处。</p>
       </div>
       <div class="hero-side serif" aria-hidden="true"><span>掌</span><span>上</span><span>乾</span><span>坤</span></div>
     </section>
@@ -92,7 +92,7 @@ const folded = computed(() => result.value?.sections.filter((s) => s.key === 'wa
             </div>
           </div>
           <p class="orig serif">{{ result.summary.text }}</p>
-          <div class="plain"><span class="plain-label">白话解读</span><p>{{ result.summary.plainText }}</p></div>
+          <div v-if="result.summary.plainText !== result.summary.text" class="plain"><span class="plain-label">白话解读</span><p>{{ result.summary.plainText }}</p></div>
           <dl class="facts">
             <div v-for="f in result.summary.facts" :key="f.label"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
           </dl>

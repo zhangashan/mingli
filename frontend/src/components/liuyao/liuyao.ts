@@ -1,6 +1,6 @@
 import type { LiuyaoAskContext, LiuyaoBoardSide, LiuyaoConclusion, LiuyaoDominantValue, LiuyaoHexagramInfo, LiuyaoHorizon, LiuyaoMethod, LiuyaoReference, LiuyaoRequest, LiuyaoSubsceneSource, LiuyaoTopicInfo } from '@/api'
 
-import { formatBookTitle, formatSourceText, normalizeBookTitle } from '@/utils/bookTitle'
+import { HIDDEN_QUOTE_NOTE, MODERN_BOOK, isModernSource, formatBookTitle, formatSourceText, normalizeBookTitle } from '@/utils/bookTitle'
 
 /** 六爻页面共用的展示常量与工具（字段以 backend dto/Liuyao.java 为准） */
 
@@ -128,8 +128,16 @@ export function sealOf(c: LiuyaoConclusion): { text: string; tone: string } {
   const hit = CLASSIC_SEALS[bookName(c)]
   return hit ? { text: hit[0], tone: hit[1] } : { text: '六爻', tone: 'gold' }
 }
-/** 古籍条目保留「古文原典」，其余讲义类条目正文为整理文字 */
-export const textLabel = (c: LiuyaoConclusion) => (hasPagedSource(c) && !isClassicRule(c) ? '条文要义' : '古文原典')
+/** 现代著作条目：不展示原文 */
+export const isModernRule = (c: LiuyaoConclusion) => !isClassicRule(c) && isModernSource(c.book, c.source)
+/** 古籍条目保留「古文原典」，其余整理类条目正文为要义 */
+export const textLabel = (c: LiuyaoConclusion) => ((hasPagedSource(c) && !isClassicRule(c)) || isModernRule(c) ? '条文要义' : '古文原典')
+/** 速查面板出处行 */
+export function sourceLine(source: string): string {
+  if (!isModernSource(source)) return source
+  const rest = source.replace(formatBookTitle(MODERN_BOOK), '').replace(MODERN_BOOK, '').replace(/^[\s·]+/, '')
+  return MODERN_BOOK + HIDDEN_QUOTE_NOTE + (rest ? ' · ' + rest : '')
+}
 
 /** 体系名与起卦工作台的选项统一 */
 export const ZHU_SCHOOL_LABEL = '某知名大师体系'

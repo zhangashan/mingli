@@ -15,8 +15,8 @@ defineProps<{ c: XlrConclusion; compact?: boolean }>()
       <span class="spacer" />
       <span v-for="t in c.tags" :key="t" class="tag">{{ t }}</span>
     </header>
-    <p class="text serif"><span class="src">原文</span>{{ c.text }}</p>
-    <div v-if="c.plainText" class="plain">
+    <p class="text serif"><span class="src">要义</span>{{ c.text }}</p>
+    <div v-if="c.plainText && c.plainText !== c.text" class="plain">
       <span class="plain-label">白话解读</span>
       <p class="plain-text">{{ c.plainText }}</p>
     </div>

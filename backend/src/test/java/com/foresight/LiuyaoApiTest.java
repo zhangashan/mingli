@@ -160,8 +160,12 @@ class LiuyaoApiTest {
         int n = 0;
         for (JsonNode c : d.at("/sections/wangshuai")) {
             if (!c.get("ruleId").asText().startsWith("LY-B3")) { assertFalse(c.has("ocr")); continue; }
-            has(c, "text", "quote", "book", "page", "pageType", "ocr", "ocrNotice", "relation", "relatedTo", "boardSide");
-            assertTrue(c.get("ocr").asBoolean() && c.get("page").isTextual());
+            has(c, "text", "book", "page", "pageType", "ocr", "relation", "relatedTo", "boardSide");
+            assertTrue(c.get("page").isTextual());
+            boolean classic = c.get("ruleId").asText().startsWith("LY-B3D");
+            if (classic) has(c, "quote", "ocrNotice");
+            else assertTrue(c.path("quote").asText("").isEmpty() && !c.has("ocrNotice"));
+            assertEquals(classic, c.get("ocr").asBoolean());
             n++;
         }
         assertTrue(n > 0);

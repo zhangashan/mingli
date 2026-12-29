@@ -2,9 +2,11 @@ package com.foresight.engine.liuyao;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.foresight.dto.Liuyao.*;
+import com.foresight.output.ModernRewrites;
 
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.function.UnaryOperator;
 
 /** 已校验的六爻规则库。 */
 public final class LiuyaoRuleSet {
@@ -32,23 +34,35 @@ public final class LiuyaoRuleSet {
                 case ZHU -> new String[]{"ZHU_CHENBIN", ZHU_LABEL};
                 case OTHER -> new String[]{"OTHER", "一家之说"};
             };
-            String t = a.text(title), tx = a.text(text), pl = a.text(plain), src = a.source(source), q = a.quote(quote, classic()),
-                    label = a.text(sc[1]), cond = a.text(descriptive), rule = a.text(timingRule);
-            List<String> tm = a.text(timing);
+            boolean old = classic();
+            UnaryOperator<String> w = old ? a::text : a::modern;
+            String t = w.apply(title), tx = w.apply(body()), pl = w.apply(plain), src = a.source(source),
+                    q = old ? a.quote(quote, true) : null,
+                    label = a.text(sc[1]), cond = w.apply(old || descriptive == null ? descriptive : REWRITTEN_DESC.getOrDefault(descriptive, descriptive)), rule = w.apply(timingRule);
+            List<String> tm = old ? a.text(timing) : a.modern(timing);
             Conclusion c = x == null
                     ? plainView(id, t, level, tx, pl, src, q, category, section, sc[0], label, sourceLevel, List.of(), tm, rule, cond)
                     : new Conclusion(id, t, level, tx, pl, src, q, category, section, sc[0], label, sourceLevel, List.of(), tm, rule, cond,
-                    a.source(x.book()), x.page(), x.pageType(), a.text(x.chapter()), x.ocrNotice() != null, a.text(x.ocrNotice()),
-                    a.person(x.lineage()), x.relation(), x.relatedTo(), titlesOf(x.relatedTo(), titles), a.text(x.note()),
+                    a.source(x.book()), x.page(), x.pageType(), w.apply(x.chapter()), old && x.ocrNotice() != null, old ? a.text(x.ocrNotice()) : null,
+                    a.person(x.lineage()), x.relation(), x.relatedTo(), titlesOf(x.relatedTo(), titles), w.apply(x.note()),
                     x.conflicts().isEmpty() ? null : a.text(x.conflicts()), x.changed() ? "CHANGED" : "MAIN");
             return new Rule(id, module, category, section, topic, title, level, sourceLevel, text, plain, source, sourceFile, quote,
                     when, descriptive, side, order, timing, timingRule, x, c);
         }
+        /** 现代条目若正文就是原文且未登记改写，对外退回白话。 */
+        private String body() { return !classic() && ModernRewrites.LIUYAO.find(text) == null && same(text, quote) ? plain : text; }
         Conclusion view(List<Integer> pos) { return at(out, pos); }
     }
 
     record Extra(boolean classic, String book, String page, String pageType, String chapter, String ocrNotice,
                  String lineage, String relation, List<String> relatedTo, String note, List<String> conflicts, boolean changed) {}
+
+    /** 对象型条件由多项拼成：拼接串 → 逐项改写后的串，仅供对外输出。 */
+    static final Map<String, String> REWRITTEN_DESC = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static boolean same(String a, String b) {
+        return a != null && b != null && a.replaceAll("[^\u3400-\u9fff]", "").equals(b.replaceAll("[^\u3400-\u9fff]", ""));
+    }
 
     static List<String> titlesOf(List<String> ids, Map<String, String> titles) {
         return ids.stream().map(id -> Objects.requireNonNull(titles.get(id), id)).toList();
@@ -71,8 +85,8 @@ public final class LiuyaoRuleSet {
     record Xiang(String id, String category, Conclusion out) {
         static Xiang of(String id, String category, String title, String text, String plain, String source, String quote) {
             Anonymizer a = Anonymizer.INSTANCE;
-            return new Xiang(id, category, plainView(id, a.text(title), "FAIR", a.text(text), a.text(plain), a.source(source),
-                    a.text(quote), category, "xiangInsights", "COMMON", "通行", null, List.of(), null, null, null));
+            return new Xiang(id, category, plainView(id, a.modern(title), "FAIR", a.modern(text), a.modern(plain), a.source(source),
+                    null, category, "xiangInsights", "COMMON", "通行", null, List.of(), null, null, null));
         }
         Conclusion view(int pos) { return at(out, pos > 0 ? List.of(pos) : List.of()); }
     }

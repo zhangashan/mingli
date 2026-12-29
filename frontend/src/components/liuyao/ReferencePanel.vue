@@ -3,7 +3,8 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import type { LiuyaoReference } from '@/api'
 import Icon from '@/components/ui/Icon.vue'
 import Pager from '@/components/profile/Pager.vue'
-import { referenceGroups, type RefItem } from './liuyao'
+import { isModernSource } from '@/utils/bookTitle'
+import { referenceGroups, sourceLine, type RefItem } from './liuyao'
 
 const props = defineProps<{ reference: LiuyaoReference | null; ruleTitles?: Map<string, string> }>()
 const groups = computed(() => referenceGroups(props.reference, props.ruleTitles).filter((g) => g.items.length))
@@ -90,9 +91,9 @@ function goPage(p: number) {
           <article v-for="(it, i) in shown" :key="it.id ?? i" class="ref-item">
             <header><b class="serif">{{ it.title }}</b></header>
             <p v-if="it.meta.length" class="meta"><span v-for="(m, mi) in it.meta" :key="mi" class="tag">{{ m }}</span></p>
-            <p v-if="it.text" class="orig serif"><span class="src">{{ it.label ?? '古文' }}</span>{{ it.text }}</p>
-            <p v-if="it.plainText" class="plain"><span class="plain-label">{{ it.links ? '分歧' : '白话' }}</span>{{ it.plainText }}</p>
-            <p v-if="it.source" class="muted small">出处：{{ it.source }}</p>
+            <p v-if="it.text" class="orig serif"><span class="src">{{ it.label ?? (isModernSource(it.source) ? '要义' : '古文') }}</span>{{ it.text }}</p>
+            <p v-if="it.plainText && !(isModernSource(it.source) && it.plainText === it.text)" class="plain"><span class="plain-label">{{ it.links ? '分歧' : '白话' }}</span>{{ it.plainText }}</p>
+            <p v-if="it.source" class="muted small">出处：{{ sourceLine(it.source) }}</p>
             <ul v-if="it.links?.length" class="links" aria-label="关联条文"><li v-for="l in it.links" :key="l.key" class="tag">{{ l.title }}</li></ul>
           </article>
         </div>

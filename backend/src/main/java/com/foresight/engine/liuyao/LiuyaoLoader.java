@@ -229,9 +229,9 @@ public class LiuyaoLoader {
             JsonNode st = map.at("/batch3/triggerStats");
             set.mapping = new TriggerMapping(mapped + degraded.size(), mapped, degraded.size(),
                     st.path("exactInBaseline").asInt(), st.path("recombined").asInt(), Map.copyOf(degraded));
-            Map<String, String> titles = new HashMap<>(relatedExtra);
-            for (Rule r : set.rules) titles.put(r.id(), r.title());
-            titles.replaceAll((k, v) -> Anonymizer.INSTANCE.text(v));
+            Map<String, String> titles = new HashMap<>();
+            relatedExtra.forEach((k, v) -> titles.put(k, Anonymizer.INSTANCE.modern(v)));
+            for (Rule r : set.rules) titles.put(r.id(), r.classic() ? Anonymizer.INSTANCE.text(r.title()) : Anonymizer.INSTANCE.modern(r.title()));
             set.rules.replaceAll(r -> r.published(titles));
             set.conflicts.replaceAll(c -> new SystemConflict(c.point(), c.note(), c.ruleIds(), LiuyaoRuleSet.titlesOf(c.ruleIds(), titles)));
             paged.clear();
@@ -395,6 +395,11 @@ public class LiuyaoLoader {
                     w.properties().forEach(e -> { if (!e.getValue().isBoolean() && !e.getKey().equals("conflictWith"))
                         j.add(e.getValue().isArray() ? String.join("、", strs(e.getValue())) : e.getValue().isTextual() ? e.getValue().asText() : e.getValue().toString()); });
                     desc = j.length() == 0 ? null : j.toString();
+                    StringJoiner rw = new StringJoiner("；");
+                    var mr = com.foresight.output.ModernRewrites.LIUYAO;
+                    w.properties().forEach(e -> { if (!e.getValue().isBoolean() && !e.getKey().equals("conflictWith"))
+                        rw.add(e.getValue().isArray() ? String.join("、", mr.apply(strs(e.getValue()))) : e.getValue().isTextual() ? mr.apply(e.getValue().asText()) : e.getValue().toString()); });
+                    if (desc != null && !desc.equals(rw.toString())) LiuyaoRuleSet.REWRITTEN_DESC.put(desc, rw.toString());
                 }
                 JsonNode t = map.path("triggers").get(id);
                 if (t != null) {

@@ -33,13 +33,33 @@ public final class OutputRewriter {
     private OutputRewriter(SourceAnonymizer a) { this.a = a; }
 
     public Citation citation(Citation c) {
-        return new Citation(a.book(c.book()), a.text(c.chapter()), c.lineStart(), c.lineEnd(), a.text(c.quote()),
+        String quote = a.isModern(c.book()) || a.isModern(c.source()) ? null : a.text(c.quote());
+        return new Citation(a.book(c.book()), a.text(c.chapter()), c.lineStart(), c.lineEnd(), quote,
                 a.text(c.note()), a.source(c.book(), c.source()), a.text(c.volume()));
     }
 
     public XiaoLiuRen.Cite cite(XiaoLiuRen.Cite c) {
         return new XiaoLiuRen.Cite(a.book(c.book()), a.text(c.chapter()), a.source(c.book(), c.source()), c.lineStart(),
-                c.lineEnd(), a.text(c.quote()), a.text(c.note()));
+                c.lineEnd(), null, xlr(c.note()));
+    }
+
+    private String xlr(String s) { return a.text(ModernRewrites.XIAOLIUREN.apply(s)); }
+
+    /** 小六壬的内部 text 即现代原文：对外只给改写稿，未登记时退回白话。 */
+    private String xlrBody(String text, String plain) {
+        String body = ModernRewrites.XIAOLIUREN.find(text);
+        return body != null ? a.text(body) : text == null ? null : xlr(plain);
+    }
+
+    private XiaoLiuRen.Conclusion conclusion(XiaoLiuRen.Conclusion c) {
+        return new XiaoLiuRen.Conclusion(xlr(c.title()), xlrBody(c.text(), c.plainText()), xlr(c.plainText()), c.polarity(),
+                c.tags() == null ? null : c.tags().stream().map(this::xlr).toList(), typed(c.citations()));
+    }
+
+    private XiaoLiuRen.Summary summary(XiaoLiuRen.Summary s) {
+        String title = echo(s, "title", s.title()) ? s.title() : xlr(s.title());
+        return new XiaoLiuRen.Summary(title, s.polarity(), xlr(s.verdict()), xlrBody(s.text(), s.plainText()), xlr(s.plainText()),
+                xlr(s.yongShen()), xlr(s.yongShenPalace()), typed(s.facts()));
     }
 
     @SuppressWarnings("unchecked")
@@ -47,9 +67,11 @@ public final class OutputRewriter {
 
     public Object rewrite(Object o) {
         if (o == null) return null;
-        if (o instanceof String s) return a.text(s);
+        if (o instanceof String s) return a.text(ModernRewrites.MEIHUA.apply(s));
         if (o instanceof Citation c) { Citation r = citation(c); return r.equals(c) ? c : r; }
         if (o instanceof XiaoLiuRen.Cite c) { XiaoLiuRen.Cite r = cite(c); return r.equals(c) ? c : r; }
+        if (o instanceof XiaoLiuRen.Conclusion c) return conclusion(c);
+        if (o instanceof XiaoLiuRen.Summary s) return summary(s);
         if (o instanceof List<?> l) return list(l);
         if (o instanceof Map<?, ?> m) return map(m);
         if (o instanceof JsonNode j) return tree(j);
@@ -63,7 +85,18 @@ public final class OutputRewriter {
                 Object x = s.getters[i].invoke(o);
                 String f = s.names[i];
                 Object y = x;
-                if (x != null && !echo(o, f, x)) y = f.equals("book") && x instanceof String b ? a.book(b) : rewrite(x);
+                if (x != null && !echo(o, f, x)) {
+                    if (f.equals("book") && x instanceof String b) y = a.book(b);
+                    else if (c.getEnclosingClass() == XiaoLiuRen.class && x instanceof String t) y = xlr(t);
+                    else if (c.getEnclosingClass() == XiaoLiuRen.class && x instanceof List<?> l && !l.isEmpty() && l.get(0) instanceof String)
+                        y = l.stream().map(t -> (Object) xlr((String) t)).toList();
+                    else if (c.getEnclosingClass() == XiaoLiuRen.class && x instanceof Map<?, ?> fm && fm.values().stream().allMatch(String.class::isInstance)) {
+                        Map<Object, Object> out = new LinkedHashMap<>();
+                        fm.forEach((k, t) -> out.put(k instanceof String ks ? xlr(ks) : k, xlr((String) t)));
+                        y = out;
+                    }
+                    else y = rewrite(x);
+                }
                 v[i] = y;
                 if (x != y && !Objects.equals(x, y)) changed = true;
             }
@@ -120,9 +153,11 @@ public final class OutputRewriter {
         if (n instanceof ObjectNode obj) {
             ObjectNode o = obj.objectNode();
             String book = obj.path("book").asText(null);
+            boolean modern = obj.has("quote") && (a.isModern(book) || a.isModern(obj.path("source").asText(null)));
             for (var e : obj.properties()) {
                 JsonNode v = e.getValue();
-                if (v.isTextual() && e.getKey().equals("book")) o.put("book", a.book(v.asText()));
+                if (modern && e.getKey().equals("quote")) o.putNull("quote");
+                else if (v.isTextual() && e.getKey().equals("book")) o.put("book", a.book(v.asText()));
                 else if (v.isTextual() && e.getKey().equals("source")) o.put("source", a.source(book, v.asText()));
                 else o.set(a.text(e.getKey()), tree(v));
             }

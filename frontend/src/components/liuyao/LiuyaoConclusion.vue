@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import type { LiuyaoConclusion } from '@/api'
 import LiuyaoSourceCard from './LiuyaoSourceCard.vue'
-import { RELATIONS, boardSideOf, hasPagedSource, hasSource, levelGlyph, levelTone, lineName, pagedSourceText, schoolText, sideText, textLabel, titleRefs } from './liuyao'
+import { RELATIONS, isClassicRule, boardSideOf, hasPagedSource, hasSource, levelGlyph, levelTone, lineName, pagedSourceText, schoolText, sideText, textLabel, titleRefs } from './liuyao'
 import { useReadingFocus } from './readingFocus'
 
 const props = defineProps<{ c: LiuyaoConclusion }>()
@@ -36,7 +36,7 @@ function locate(e: MouseEvent) {
     <p v-if="c.sourceLevel && c.sourceLevel !== c.level" class="muted small src-level">原分级：{{ c.sourceLevel }}</p>
     <p v-if="c.condition" class="muted small">{{ c.condition }}</p>
     <p v-if="c.text" class="text serif"><span class="src">{{ textLabel(c) }}</span>{{ c.text }}</p>
-    <div v-if="c.plainText" class="plain">
+    <div v-if="c.plainText && (isClassicRule(c) || c.plainText !== c.text)" class="plain">
       <span class="plain-label">白话解读</span>
       <p class="plain-text">{{ c.plainText }}</p>
     </div>

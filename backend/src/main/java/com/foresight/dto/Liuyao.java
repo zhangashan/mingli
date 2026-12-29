@@ -53,7 +53,7 @@ public final class Liuyao {
      * level 统一为 GOOD/FAIR/MIXED/CAUTION；sourceLevel 保留规则库原值。
      * positions 为命中的爻位；section 为该条所属分区（另说中可据此归位）。
      * book 起为第三批条目附加字段，基线条目省略。page 原样为「12」「12-13」或「L5-18」，pageType 为 PDF / LINE；
-     * quote 保留识别原文，text 用规范字；boardSide 为 MAIN / CHANGED。
+     * 古籍 quote 保留识别原文，现代著作对外 quote 为 null、不附 OCR 说明，text 用规范字或改写稿；boardSide 为 MAIN / CHANGED。
      * relatedTitles 与 relatedTo 一一对应。现代书名、人名在输出时匿名化，school 枚举代码不变。
      */
     public record Conclusion(String ruleId, String title, String level, String text, String plainText,
