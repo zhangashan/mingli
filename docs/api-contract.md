@@ -1123,7 +1123,7 @@ CREATE TABLE birthplaces (
 ### 11.1 测算历史
 
 - 自动记录：`POST /readings`、`POST /readings/batch`（每个专项一条）、`POST /readings/sanming`、`POST /meihua/divine`、`POST /liuyao/divine`、`POST /xiaoliuren/divine`、`POST /readings/hepan` 成功后各记一条，保存输入摘要、结果摘要与结果快照；八字与穷通另保存 `recordId` 作为结果引用（原记录删除后 `recordId` 置为 null，历史仍可凭快照打开）。匿名调用不记录。记录失败不影响测算结果与扣次。
-- 每人最多保留最近 500 条，且快照总量登录用户不超过 32 MB、游客不超过 8 MB。超出时淘汰最旧的记录，并删除挂在其上的笔记。去重与单条上限见第 15 节。
+- 每人最多保留最近 500 条，且快照总量登录用户不超过 32 MB、游客不超过 8 MB。超出时淘汰最旧的记录，并删除挂在其上的笔记。去重与单条上限见第 15 节，测算记录上限见第 16 节。
 - `module`：`BAZI` 八字 / `SANMING` 三命通会 / `QIONGTONG` 穷通调候 / `MEIHUA` 梅花易数 / `LIUYAO` 六爻 / `XIAOLIUREN` 小六壬 / `HEPAN` 合盘。
 - `HEPAN`：`POST /readings/hepan`（见 3.9）每次新提交成功后自动记录，携带有效凭证续看时不重复记录。`partyASummary` / `partyBSummary` 为甲乙两方摘要，`input` 与 `result` 即该接口的请求与响应。重新打开时补发绑定甲乙两张盘的 `X-Reading-Pass`，与单盘凭证不通用。
 - 快照在写入前按测算接口同一套规则（2.7、2.8）改写，重新打开时原样返回。
@@ -1308,7 +1308,7 @@ CREATE TABLE birthplaces (
 
 ## 14. 迁移顺序
 
-Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`、`V51__security_hardening.sql`。
+Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`、`V51__security_hardening.sql`、`V52__fortune_record_caps.sql`。
 
 ## 15. 安全加固（安全测试 7ffbef6）
 
@@ -1320,3 +1320,9 @@ Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布�
 - R-06：`GET /checkin` 的 `month` 与 `GET /admin/feedback` 的 `from`、`to` 超出 1900–2100 年返回 400 / 40001。
 - R-07：深度报告预览与导出分开限额，见 13.4。
 - R-08：同一所有者的相同收藏由唯一约束保证只有一条，并发重复提交返回同一条；游客数据并入账号时丢弃账号已有的相同收藏。
+
+## 16. 测算记录上限（安全复测 8d072b7）
+
+- S-01：免扣续看按凭证的命盘指纹加专题、目标年份、大运步序、是否含三命、流派去重，命中时返回库中已存的命盘与报告。真太阳时未生效（未开启、时辰不详或四柱输入）时，测算忽略出生地，入库的是去掉出生地后的输入。档案和偏好设置不受影响。
+- S-01：测算记录（`fortune_records`）每个登录用户最多 2000 条、32 MB，每个游客最多 300 条、8 MB。超出上限时，免扣请求照常返回结果但不保存（`recordId` 为 null，`saved` 为 false）。付费请求（以及关闭次数限制时的请求）淘汰最旧的未收藏、未分享记录后保存；没有可淘汰的记录时同样只返回结果、不保存。游客记录并入账号时，超出账号上限的较旧游客记录不再转移。
+- R-09 补充：路径中含分号（含 `%3B`、`%253B`）的请求一律返回 400 / 40001，查询串不受影响。

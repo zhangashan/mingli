@@ -167,7 +167,7 @@ class SecurityFixesTest {
     // ---------------- H-02 ----------------
     @Test
     void h02_encodedAndVariantPathsAreStillRateLimited() throws Exception {
-        for (String p : List.of("/api/v1/%71uota", "/api/v1//quota", "/api/v1/Quota", "/api/v1/quota/", "/api/v1/quota;x=1",
+        for (String p : List.of("/api/v1/%71uota", "/api/v1//quota", "/api/v1/Quota", "/api/v1/quota/", 
                 "/api/v1/%2571uota", "/api/v1/profiles", "/api/v1/%70rofiles/", "/api/v1/PROFILES")) {
             limiter.resetAll();
             String ip = ip();
@@ -175,6 +175,7 @@ class SecurityFixesTest {
             for (int i = 0; i < 12; i++) if (raw("GET", p, null, null, ip, null, null).status() == 429) limited++;
             assertTrue(limited >= 2, p + " should be rate limited, got " + limited);
         }
+        assertEquals(400, raw("GET", "/api/v1/quota;x=1", null, null, ip(), null, null).status());
         for (String p : List.of("/api/v1/%61uth/login", "/api/v1/auth//login", "/api/v1/AUTH/login/")) {
             limiter.resetAll();
             String ip = ip();

@@ -35,6 +35,11 @@ public class FortuneRecord {
     private String shareToken;
     private boolean shareShowBirth;
     private LocalDateTime createdAt;
+    private String dedupeKey;
+    private int storedBytes;
+
+    public void setDedupeKey(String v) { this.dedupeKey = v; }
+    public void setStoredBytes(int v) { this.storedBytes = v; }
 
     public Long getId() { return id; }
     public void setId(Long v) { this.id = v; }

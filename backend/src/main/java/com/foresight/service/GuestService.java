@@ -106,9 +106,15 @@ public class GuestService {
 
     private static String marks(List<Long> ids) { return String.join(",", java.util.Collections.nCopies(ids.size(), "?")); }
 
+    private RecordQuota recordQuota;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    void setRecordQuota(RecordQuota q) { this.recordQuota = q; }
+
     private Responses.Claim transfer(GuestSession g, Long userId, LocalDateTime now) {
         List<BaziProfile> ps = profiles.findByGuestSessionId(g.getId());
         for (BaziProfile p : ps) { p.setGuestSessionId(null); p.setUserId(userId); p.setUpdatedAt(now); }
+        recordQuota.trimForClaim(g.getId(), userId);
         List<FortuneRecord> rs = records.findByGuestSessionId(g.getId());
         for (FortuneRecord r : rs) { r.setGuestSessionId(null); r.setUserId(userId); }
         // 留存数据随游客归档转移到登录用户；账号里已有的相同收藏不再转移

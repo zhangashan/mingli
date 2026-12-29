@@ -122,7 +122,7 @@ public class HistoryService {
             String out = write(OutputRewriter.INSTANCE.rewrite(result));
             int size = bytes(in) + bytes(out);
             if (size > MAX_SNAPSHOT_BYTES) { log.warn("skip reading history: snapshot too large ({}, {} bytes)", module, size); return null; }
-            String key = variant == null ? null : sha256(module + "|" + topic + "|" + in + "|" + variant);
+            String key = variant == null ? null : sha256(module + "|" + topic + "|" + variant);
             if (reuse && key != null) {
                 List<Long> same = db.queryForList("select id from reading_history where " + ownerWhere(c) + " and dedupe_key = ? order by id desc limit 1",
                         Long.class, ownerId(c), key);
@@ -222,7 +222,8 @@ public class HistoryService {
         insert(c, moduleOf(t), t.name(), join(" · ", pillars, topicName),
                 join(" · ", birthText(in.birth(), profileId), topicName),
                 rep.summary() == null ? null : rep.summary().text(),
-                r.recordId(), compact(input), r, pillars, freePass);
+                r.recordId(), compact(input), r, String.join("|", com.foresight.quota.ReadingPass.fingerprint(r.chart()), String.valueOf(rep.targetYear()),
+                        String.valueOf(input.decadeIndex()), String.valueOf(input.includeSanming()), String.valueOf(rep.childrenSchool())), freePass);
     }
 
     public void recordBatch(Caller c, Requests.BatchReading req, Responses.BatchResult r) { recordBatch(c, req, r, false); }
@@ -243,18 +244,19 @@ public class HistoryService {
         List<String> mods = new ArrayList<>();
         if (r.modules() != null) for (Sanming.Module m : r.modules()) mods.add(m.module());
         List<String> chosen = com.foresight.engine.sanming.SanmingEngine.normalizeModules(req.modules()).stream().sorted().toList();
-        String pillars = null;
+        String pillars = null, variant = "chart:" + req.chartId();
         Requests.SanmingReading input;
         if (req.chartId() != null) input = new Requests.SanmingReading(req.chartId(), chosen, null, null, null);
         else {
             var in = normalized(c, req.profileId(), req.birth(), req.options());
             if (in == null) return;
             pillars = in.chart().pillarsText();
+            variant = com.foresight.quota.ReadingPass.fingerprint(in.chart());
             input = new Requests.SanmingReading(null, chosen, req.profileId(), in.birth(), in.options());
         }
         insert(c, "SANMING", null, join(" · ", pillars, "三命通会"),
                 join(" · ", req.chartId() != null ? "记录 #" + req.chartId() : birthText(input.birth(), req.profileId()), String.join("/", mods)),
-                null, req.chartId(), compact(input), r, String.valueOf(pillars), freePass);
+                null, req.chartId(), compact(input), r, String.join(",", chosen) + "|" + variant, freePass);
     }
 
     public void recordMeihua(Caller c, Meihua.DivineRequest req, Meihua.DivineResult r) {

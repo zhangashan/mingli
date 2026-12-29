@@ -28,12 +28,16 @@ public class ReadingGate {
     private final QuotaConfigService config;
     private final ReadingPass passes;
     private final TransactionTemplate tx;
+    private final TransactionTemplate baziTx;
     private volatile boolean enabled;
 
     public ReadingGate(QuotaService quota, QuotaConfigService config, ReadingPass passes, PlatformTransactionManager tm,
                        @Value("${app.quota.enabled:true}") boolean enabled) {
         this.quota = quota; this.config = config; this.passes = passes;
         this.tx = new TransactionTemplate(tm);
+        // 读已提交：锁住所有者行之后统计到的记录用量包含其他事务刚提交的写入
+        this.baziTx = new TransactionTemplate(tm);
+        this.baziTx.setIsolationLevel(org.springframework.transaction.TransactionDefinition.ISOLATION_READ_COMMITTED);
         this.enabled = enabled;
     }
 
@@ -118,7 +122,7 @@ public class ReadingGate {
      */
     public <T> T bazi(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
                       Function<T, Chart> chartOf, Function<T, String> refOf) {
-        return gated(c, req, res, work, out -> ReadingPass.fingerprint(chartOf.apply(out)), refOf);
+        return gated(baziTx, c, req, res, work, out -> ReadingPass.fingerprint(chartOf.apply(out)), refOf);
     }
 
     /** 本次八字推算是否凭续看凭证免扣。在 {@link #bazi} 返回后调用。 */
@@ -127,10 +131,10 @@ public class ReadingGate {
     /** 八字合盘：每次新提交扣 1 次，携带同一组合盘的有效凭证时免扣。 */
     public <T> T hepan(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
                        Function<T, Chart> a, Function<T, Chart> b) {
-        return gated(c, req, res, work, out -> ReadingPass.pairFingerprint(a.apply(out), b.apply(out)), out -> "hepan");
+        return gated(tx, c, req, res, work, out -> ReadingPass.pairFingerprint(a.apply(out), b.apply(out)), out -> "hepan");
     }
 
-    private <T> T gated(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
+    private <T> T gated(TransactionTemplate tx, Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
                         Function<T, String> fingerprintOf, Function<T, String> refOf) {
         if (!enabled) return work.get();
         Payer p = payer(c, req);

@@ -37,24 +37,26 @@ public class ReadingService {
     private final com.foresight.quota.ReadingPass passes;
     private final SanmingEngine sanmingEngine;
     private final org.springframework.jdbc.core.JdbcTemplate db;
+    private final RecordQuota recordQuota;
 
     public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
                           ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine,
-                          org.springframework.jdbc.core.JdbcTemplate db, com.foresight.quota.ReadingPass passes) {
+                          org.springframework.jdbc.core.JdbcTemplate db, com.foresight.quota.ReadingPass passes, RecordQuota recordQuota) {
+        this.recordQuota = recordQuota;
         this.sanmingEngine = sanmingEngine; this.db = db; this.passes = passes;
         this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
     }
 
-    /** 规范化后的出生信息与排盘选项。 */
+    /** 规范化后的出生信息与排盘选项，去掉不影响计算的出生地。 */
     public ChartService.Computed input(Caller c, Long profileId, BirthInput birth, ChartOptions options) {
         if (birth != null) {
             if (profileId != null) profiles.owned(c, profileId);
-            return charts.compute(birth, charts.options(c, options));
+            return charts.canonical(birth, charts.options(c, options));
         }
         if (profileId == null) throw ApiException.invalid("birth", "请提供出生信息或档案");
         BaziProfile p = profiles.owned(c, profileId);
         ChartOptions o = options == null ? profiles.optionsOf(p) : charts.options(c, options);
-        return charts.compute(profiles.birthOf(p), o);
+        return charts.canonical(profiles.birthOf(p), o);
     }
 
     private static Integer year(Topic t, Integer y) {
@@ -68,7 +70,7 @@ public class ReadingService {
         return y;
     }
 
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.ReadingResult create(Caller c, Requests.Reading req) {
         Topic t = Topic.parse(req.topic());
         Integer y = year(t, req.targetYear());
@@ -76,27 +78,31 @@ public class ReadingService {
         Report report = rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null,
                 Boolean.TRUE.equals(req.includeSanming()));
         LocalDateTime now = Times.now();
-        Long id = shouldSave(c, req.save()) ? save(c, req.profileId(), in, report, now) : null;
-        return new Responses.ReadingResult(id, id != null, in.chart(), report, Times.format(now));
+        Saved sv = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now).save(report) : new Saved(null, in.chart(), report);
+        return new Responses.ReadingResult(sv.id(), sv.id() != null, sv.chart(), sv.report(), Times.format(now));
     }
 
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.BatchResult batch(Caller c, Requests.BatchReading req) {
         if (req.topics() == null || req.topics().isEmpty()) throw ApiException.invalid("topics", "请选择专项");
         if (req.topics().size() > Topic.values().length) throw ApiException.invalid("topics", "专项数量过多");
         List<Topic> ts = new ArrayList<>(new LinkedHashSet<>(req.topics().stream().map(Topic::parse).toList()));
         ts.forEach(t -> year(t, req.targetYear()));
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
-        boolean save = shouldSave(c, req.save());
         LocalDateTime now = Times.now();
+        List<Report> reports = new ArrayList<>();
+        for (Topic t : ts) reports.add(rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()),
+                t == Topic.DECADE ? req.decadeIndex() : null, Boolean.TRUE.equals(req.includeSanming())));
+        Writer w = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now) : null;
+        Chart chart = in.chart();
+        boolean reused = false;
         List<Responses.BatchItem> out = new ArrayList<>();
-        for (Topic t : ts) {
-            Report r = rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()), t == Topic.DECADE ? req.decadeIndex() : null,
-                    Boolean.TRUE.equals(req.includeSanming()));
-            Long id = save ? save(c, req.profileId(), in, r, now) : null;
-            out.add(new Responses.BatchItem(id, id != null, r));
+        for (Report r : reports) {
+            Saved sv = w == null ? new Saved(null, in.chart(), r) : w.save(r);
+            if (!reused && sv.chart() != in.chart()) { chart = sv.chart(); reused = true; }
+            out.add(new Responses.BatchItem(sv.id(), sv.id() != null, sv.report()));
         }
-        return new Responses.BatchResult(in.chart(), out);
+        return new Responses.BatchResult(chart, out);
     }
 
     /** 《三命通会》独立推算，只读不落库。 */
@@ -116,68 +122,109 @@ public class ReadingService {
 
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
 
-    /**
-     * 携带同一命盘有效续看凭证的免扣查看：若本人已有同一命盘、同一专题、同一目标年份、同一流派、同一步大运、
-     * 且三命选项相同的记录，直接返回已有记录，不再新增。
-     */
-    private Long existingForFreePass(Caller c, ChartService.Computed in, Report r) {
+    private record Saved(Long id, Chart chart, Report report) {}
+
+    private static boolean freePass(Caller c, String fingerprint, com.foresight.quota.ReadingPass passes) {
         var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
-        if (!(attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sa)) return null;
+        if (!(attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sa)) return false;
         String pass = sa.getRequest().getHeader(com.foresight.quota.ReadingGate.PASS_HEADER);
-        if (com.foresight.quota.ReadingPass.expiry(pass) == null) return null;
+        if (com.foresight.quota.ReadingPass.expiry(pass) == null) return false;
         String dev = com.foresight.quota.ReadingGate.device(sa.getRequest());
         String owner = c.isUser() ? "u:" + c.userId()
-                : dev != null ? "d:" + dev.toLowerCase(java.util.Locale.ROOT)
+                : dev != null ? "d:" + dev.toLowerCase(Locale.ROOT)
                 : "i:" + com.foresight.quota.QuotaService.ipBucket(com.foresight.security.ClientIpResolver.resolve(sa.getRequest()));
-        if (!passes.valid(pass, owner, com.foresight.quota.ReadingPass.fingerprint(in.chart()))) return null;
-        // chart_json 为 JSON 列，MySQL 会规范化存储内容，不能直接与序列化字符串比较；取出候选后按解析结果比较
-        String sql = "select id, chart_json, report_json from fortune_records where " + (c.isUser() ? "user_id = ?" : "guest_session_id = ?")
-                + " and topic = ? and pillars_text = ? and children_school = ? and " + (r.targetYear() == null ? "target_year is null" : "target_year = ?")
-                + " order by id desc limit 200";
-        List<Object> args = new ArrayList<>();
-        args.add(c.isUser() ? c.userId() : c.guestId());
-        args.add(r.topic().name());
-        args.add(in.chart().pillarsText());
-        args.add(r.childrenSchool().name());
-        if (r.targetYear() != null) args.add(r.targetYear());
-        List<Long> ids = db.query(sql, (rs, n) -> {
-            try {
-                if (!in.chart().equals(json.read(rs.getString("chart_json"), Chart.class))) return null;
-                Report old = json.read(rs.getString("report_json"), Report.class);
-                return sameVariant(old, r) ? rs.getLong("id") : null;
-            } catch (RuntimeException e) {
-                return null;
+        return passes.valid(pass, owner, fingerprint);
+    }
+
+    /** 去重键：续看凭证的命盘指纹加专题参数。 */
+    static String dedupeKey(String fingerprint, Report r) {
+        Integer decade = r.decadeInfo() == null ? null : r.decadeInfo().index();
+        return com.foresight.quota.InviteCodes.sha256(String.join("|", "v1", r.topic().name(), String.valueOf(r.targetYear()),
+                String.valueOf(decade), String.valueOf(r.sanming() != null), String.valueOf(r.childrenSchool()), fingerprint));
+    }
+
+    private static int bytes(String s) { return s.getBytes(java.nio.charset.StandardCharsets.UTF_8).length; }
+
+    private Writer writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now) {
+        return new Writer(c, profileId, in, now);
+    }
+
+    /**
+     * 一次请求内的记录写入。凭有效续看凭证免扣时复用同键记录，并返回库中内容，保证所见与所存一致。
+     * 超出上限时照常返回结果但不落库（recordId 为 null，saved 为 false）。
+     */
+    private final class Writer {
+        private final Caller c;
+        private final Long profileId;
+        private final ChartService.Computed in;
+        private final LocalDateTime now;
+        private final String fingerprint, inputJson, chartJson;
+        private final int baseBytes;
+        private final boolean free;
+        private final RecordQuota.Usage usage;
+
+        Writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now) {
+            this.c = c; this.profileId = profileId; this.in = in; this.now = now;
+            fingerprint = com.foresight.quota.ReadingPass.fingerprint(in.chart());
+            free = freePass(c, fingerprint, passes);
+            inputJson = json.write(new Requests.Calculate(in.birth(), in.options()));
+            chartJson = json.write(in.chart());
+            baseBytes = bytes(inputJson) + bytes(chartJson);
+            usage = recordQuota.lock(c);
+        }
+
+        Saved save(Report r) {
+            if (usage == null) return new Saved(null, in.chart(), r);
+            String key = dedupeKey(fingerprint, r);
+            if (free) {
+                Saved old = existing(key, r);
+                if (old != null) return old;
             }
-        }, args.toArray());
-        return ids.stream().filter(java.util.Objects::nonNull).findFirst().orElse(null);
-    }
+            String reportJson = json.write(r);
+            int size = baseBytes + bytes(reportJson);
+            if (!usage.reserve(size, !free)) return new Saved(null, in.chart(), r);
+            FortuneRecord f = new FortuneRecord();
+            f.setUserId(c.userId());
+            f.setGuestSessionId(c.guestId());
+            f.setProfileId(profileId);
+            f.setTopic(r.topic());
+            f.setTargetYear(r.targetYear());
+            f.setChildrenSchool(r.childrenSchool());
+            f.setGender(in.birth().gender());
+            f.setInputJson(inputJson);
+            f.setPillarsText(in.chart().pillarsText());
+            f.setChartJson(chartJson);
+            f.setReportJson(reportJson);
+            String s = r.summary().text();
+            f.setSummaryText(s.length() > 500 ? s.substring(0, 500) : s);
+            f.setRuleSetVersion(r.ruleSetVersion());
+            f.setCreatedAt(now);
+            f.setDedupeKey(key);
+            f.setStoredBytes(size);
+            return new Saved(repo.save(f).getId(), in.chart(), r);
+        }
 
-    private static boolean sameVariant(Report a, Report b) {
-        Integer da = a.decadeInfo() == null ? null : a.decadeInfo().index(), db2 = b.decadeInfo() == null ? null : b.decadeInfo().index();
-        return java.util.Objects.equals(da, db2) && (a.sanming() == null) == (b.sanming() == null)
-                && a.childrenSchool() == b.childrenSchool();
-    }
-
-    private Long save(Caller c, Long profileId, ChartService.Computed in, Report r, LocalDateTime now) {
-        Long existing = existingForFreePass(c, in, r);
-        if (existing != null) return existing;
-        FortuneRecord f = new FortuneRecord();
-        f.setUserId(c.userId());
-        f.setGuestSessionId(c.guestId());
-        f.setProfileId(profileId);
-        f.setTopic(r.topic());
-        f.setTargetYear(r.targetYear());
-        f.setChildrenSchool(r.childrenSchool());
-        f.setGender(in.birth().gender());
-        f.setInputJson(json.write(new Requests.Calculate(in.birth(), in.options())));
-        f.setPillarsText(in.chart().pillarsText());
-        f.setChartJson(json.write(in.chart()));
-        f.setReportJson(json.write(r));
-        String s = r.summary().text();
-        f.setSummaryText(s.length() > 500 ? s.substring(0, 500) : s);
-        f.setRuleSetVersion(r.ruleSetVersion());
-        f.setCreatedAt(now);
-        return repo.save(f).getId();
+        private Saved existing(String key, Report r) {
+            String w = RecordQuota.where(c);
+            List<Object> args = new ArrayList<>(List.of(RecordQuota.owner(c), key, r.topic().name(), in.chart().pillarsText(), r.childrenSchool().name()));
+            // dedupe_key 为空的是 V52 之前的记录，取出后现算
+            String sql = "select id, dedupe_key, chart_json, report_json from fortune_records where " + w
+                    + " and (dedupe_key = ? or (dedupe_key is null and topic = ? and pillars_text = ? and children_school = ? and "
+                    + (r.targetYear() == null ? "target_year is null" : "target_year = ?") + ")) order by id desc limit 200";
+            if (r.targetYear() != null) args.add(r.targetYear());
+            List<Saved> found = db.query(sql, (rs, n) -> {
+                try {
+                    Chart ch = json.read(rs.getString("chart_json"), Chart.class);
+                    Report rep = json.read(rs.getString("report_json"), Report.class);
+                    if (rs.getString("dedupe_key") == null
+                            && !key.equals(dedupeKey(com.foresight.quota.ReadingPass.fingerprint(ch), rep))) return null;
+                    return new Saved(rs.getLong("id"), ch, rep);
+                } catch (RuntimeException e) {
+                    return null;
+                }
+            }, args.toArray());
+            return found.stream().filter(Objects::nonNull).findFirst().orElse(null);
+        }
     }
 
     @Transactional(readOnly = true)

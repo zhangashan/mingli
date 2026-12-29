@@ -42,6 +42,14 @@ public class ChartService {
         return new ChartOptions(o.solar(), bp, school);
     }
 
+    /** 测算用：真太阳时未生效时出生地不参与计算，去掉它，使入库内容规范一致。 */
+    public Computed canonical(BirthInput birth, ChartOptions options) {
+        BirthInput b = engine.normalize(birth);
+        boolean applies = options.solar() && !b.unknownHour() && b.calendarType() != com.foresight.domain.CalendarType.PILLARS;
+        ChartOptions o = applies ? options : new ChartOptions(false, null, options.school());
+        return new Computed(b, o, engine.calculate(b, o));
+    }
+
     public Computed compute(BirthInput birth, ChartOptions options) {
         BirthInput b = engine.normalize(birth);
         return new Computed(b, options, engine.calculate(b, options));
