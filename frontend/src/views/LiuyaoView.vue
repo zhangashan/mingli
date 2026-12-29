@@ -34,7 +34,7 @@ async function load() {
     version.value = v.value.ruleSetVersion
     ruleCount.value = v.value.ruleCount
   }
-  metaNote.value = t.status === 'rejected' ? '专题列表暂未能从服务端加载，已使用本地整理的 12 类专题。' : ''
+  metaNote.value = t.status === 'rejected' ? '专题列表暂时无法加载，已显示常用的 12 类专题。' : ''
   ready.value = true
 }
 onMounted(load)

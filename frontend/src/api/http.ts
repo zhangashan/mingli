@@ -149,9 +149,9 @@ const STATUS_TEXT: Record<number, string> = {
   422: '该专项暂不支持',
   429: '请求过于频繁，请稍后再试',
   500: '服务器内部错误',
-  502: '无法连接后端服务',
+  502: '服务暂时不可用，请稍后再试',
   503: '系统维护中，请稍后再试',
-  504: '后端服务响应超时',
+  504: '服务响应超时，请稍后再试',
 }
 
 /** 429 / 503 使用友好兜底文案；后端返回了具体 message 时优先展示后端文案。 */
@@ -176,7 +176,7 @@ function toApiError(error: unknown): ApiError {
       return withModuleHint(new ApiError(numeric, friendlyStatusMessage(status, body.message) || body.message || STATUS_TEXT[status] || '请求失败', status, body.data?.errors ?? []), body.data)
     }
     if (!status) {
-      return new ApiError(-1, error.code === 'ECONNABORTED' ? '请求超时，请稍后再试' : '网络异常，无法连接后端服务')
+      return new ApiError(-1, error.code === 'ECONNABORTED' ? '请求超时，请稍后再试' : '网络异常，请检查网络后重试')
     }
     return new ApiError(status, STATUS_TEXT[status] ?? `请求失败（${status}）`, status)
   }
@@ -188,7 +188,7 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     const response = await http.request<ApiEnvelope<T>>(config)
     const body = response.data
     if (!body || typeof body !== 'object' || typeof body.code !== 'number') {
-      throw new ApiError(-1, '接口返回格式异常，请检查后端服务', response.status)
+      throw new ApiError(-1, '服务暂时异常，请稍后再试', response.status)
     }
     if (body.code !== 0) {
       const data = body.data as { errors?: FieldError[] } | null

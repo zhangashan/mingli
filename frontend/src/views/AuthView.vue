@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
 import { session } from '@/api/session'
@@ -17,9 +17,6 @@ import { useUiStore } from '@/stores/ui'
 import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 import { safeRedirect } from '@/utils/redirect'
 import { isMockMode } from '@/utils/storage'
-
-// 演示账号一键填入仅在开发环境加载，生产构建不包含该组件及其文案
-const DemoFill = import.meta.env.DEV ? defineAsyncComponent(() => import('@/components/auth/DemoFill.vue')) : null
 
 const route = useRoute()
 const router = useRouter()
@@ -94,11 +91,6 @@ async function submit() {
     return false
   }
 }
-function fillDemo(account: { username: string; password: string }) {
-  if (!import.meta.env.DEV) return
-  username.value = account.username
-  password.value = account.password
-}
 </script>
 
 <template>
@@ -162,7 +154,6 @@ function fillDemo(account: { username: string; password: string }) {
           <MorphButton ref="btn" :label="mode === 'login' ? '登录' : '注册并登录'" :action="submit" block />
           <button type="submit" class="sr-only" tabindex="-1">提交</button>
           <RouterLink to="/" class="btn btn-ghost">先以游客身份体验</RouterLink>
-          <DemoFill v-if="DemoFill && mock && mode === 'login'" @fill="fillDemo" />
         </form>
       </div>
       <footer class="auth-foot muted small"><p>知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p><FooterLinks new-tab /></footer>
@@ -181,12 +172,10 @@ function fillDemo(account: { username: string; password: string }) {
 .box > .seal { align-self: flex-start; }
 h1 { font-size: 28px; }
 .hint { margin: 0; font-size: 12px; color: var(--muted); }
-.demo { border: 0; background: none; color: var(--muted); font-size: 13px; min-height: 36px; }
 .auth-foot { margin-top: 28px; text-align: center; letter-spacing: 0.06em; }
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; }
   .art { display: none; }
   .pane { place-items: start center; padding: 76px 20px 40px; }
-  .demo { min-height: 44px; }
 }
 </style>

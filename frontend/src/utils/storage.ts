@@ -23,22 +23,14 @@ export function removeStore(key: string): void {
   }
 }
 
-const MODE_KEY = 'foresight.mode'
+/** 仅开发环境显式设置 VITE_USE_MOCK=true 时启用；生产构建恒为 false。 */
+const MOCK_ENABLED = import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true'
 
 export function isMockMode(): boolean {
-  // 生产环境始终使用真实后端，忽略 localStorage 中的 foresight.mode 与 VITE_USE_MOCK
-  if (!import.meta.env.DEV) return false
-  const stored = readStore<'mock' | 'live' | null>(MODE_KEY, null)
-  if (stored) return stored === 'mock'
-  return (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false'
-}
-
-export function switchMode(mock: boolean): void {
-  writeStore(MODE_KEY, mock ? 'mock' : 'live')
-  window.location.assign('/')
+  return MOCK_ENABLED
 }
 
 /** Session data is namespaced so mock tokens never leak into the live backend. */
 export function scopedKey(name: string): string {
-  return `foresight.${isMockMode() ? 'mock' : 'live'}.${name}`
+  return import.meta.env.DEV && MOCK_ENABLED ? `foresight.mock.${name}` : `foresight.live.${name}`
 }

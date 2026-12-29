@@ -280,7 +280,7 @@ export function mockMeihuaDivine(req: T.MeihuaRequest): T.MeihuaResult {
       } else {
         upperN = mod8(us); lowerN = mod8(ls); moving = mod6(us + ls)
       }
-      notes.push('字占（演示模式按字形编码近似笔画/声调数，真实后端按原典笔画与平仄计算）：前段合计 ' + (n === 1 ? Math.ceil(vals[0] / 2) : us) + ' 除八取上卦，后段合计 ' + (n === 1 ? Math.floor(vals[0] / 2) || 1 : ls) + ' 除八取下卦，合计除六取动爻。')
+      notes.push('字占（按字形编码近似笔画/声调数）：前段合计 ' + (n === 1 ? Math.ceil(vals[0] / 2) : us) + ' 除八取上卦，后段合计 ' + (n === 1 ? Math.floor(vals[0] / 2) || 1 : ls) + ' 除八取下卦，合计除六取动爻。')
     }
   } else if (method === 'DIRECTION') {
     const obj = code(req.objectTrigram, '所见物象对应的八卦')

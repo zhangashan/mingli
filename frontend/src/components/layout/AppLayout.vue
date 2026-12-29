@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import NoticeBell from '@/components/notice/NoticeBell.vue'
 import QuotaBadge from '@/components/quota/QuotaBadge.vue'
@@ -15,9 +15,6 @@ import FooterLinks from './FooterLinks.vue'
 import ModuleClosed from './ModuleClosed.vue'
 import Sidebar from './Sidebar.vue'
 import SpeedDial from './SpeedDial.vue'
-
-// 仅开发环境加载 Mock/后端切换入口；生产构建中该分支被静态消除，ModeSwitch 不会打包进产物
-const ModeSwitch = import.meta.env.DEV ? defineAsyncComponent(() => import('./ModeSwitch.vue')) : null
 
 const route = useRoute()
 const ui = useUiStore()
@@ -63,7 +60,6 @@ watch(mobile, () => (ui.drawerOpen = false))
         <span class="spacer" />
         <QuotaBadge />
         <NoticeBell />
-        <ModeSwitch v-if="ModeSwitch" />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
         <template v-else>
           <RouterLink v-if="auth.user?.role === 'ADMIN'" to="/admin" class="btn admin-entry" exact-active-class="on">管理后台</RouterLink>

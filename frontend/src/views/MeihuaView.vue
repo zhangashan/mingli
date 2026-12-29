@@ -28,7 +28,7 @@ async function load() {
   topics.value = t.status === 'fulfilled' ? normalizeTopics(t.value) : FALLBACK_TOPICS
   trigrams.value = g.status === 'fulfilled' ? normalizeTrigrams(g.value) : FALLBACK_TRIGRAMS
   if (v.status === 'fulfilled' && v.value) version.value = v.value.ruleSetVersion ?? v.value.version ?? ''
-  metaNote.value = t.status === 'rejected' || g.status === 'rejected' ? '专题或八卦类象暂未能从服务端加载，已使用本地整理的基础列表。' : ''
+  metaNote.value = t.status === 'rejected' || g.status === 'rejected' ? '专题或八卦类象暂时无法加载，已显示基础列表。' : ''
   ready.value = true
 }
 onMounted(load)
