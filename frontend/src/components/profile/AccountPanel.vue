@@ -9,6 +9,7 @@ import MorphButton from '@/components/ui/MorphButton.vue'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { useReadingStore } from '@/stores/reading'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useUiStore } from '@/stores/ui'
 import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 import { GENDER_TEXT, defaultOptions, formatDateTime, normalizeOptions, profilePillarsText, validateOptions } from '@/utils/bazi'
@@ -18,6 +19,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
 const reading = useReadingStore()
+const extras = useSiteExtrasStore()
 const nickname = ref('')
 const prefs = ref<ChartOptions>(defaultOptions())
 const picker = ref(false)
@@ -137,7 +139,7 @@ async function logout() {
             </template>
             <p v-else class="muted">尚未设置本人默认命盘。</p>
             <div class="row">
-              <button v-if="auth.user.defaultProfile" type="button" class="btn btn-primary" @click="viewDefault">查看命盘</button>
+              <button v-if="auth.user.defaultProfile && extras.isOn('BAZI')" type="button" class="btn btn-primary" @click="viewDefault">查看命盘</button>
               <button type="button" class="btn" @click="openPicker">{{ auth.user.defaultProfile ? '更换' : '设置默认命盘' }}</button>
             </div>
           </div>

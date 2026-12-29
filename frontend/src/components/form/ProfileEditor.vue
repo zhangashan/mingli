@@ -5,6 +5,7 @@ import Modal from '@/components/ui/Modal.vue'
 import MorphButton from '@/components/ui/MorphButton.vue'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useUiStore } from '@/stores/ui'
 import { RELATION_TEXT, defaultBirth, defaultOptions, normalizeBirth, normalizeOptions, validateBirth, validateOptions } from '@/utils/bazi'
 import BirthForm from './BirthForm.vue'
@@ -12,6 +13,7 @@ import PillarPreview from './PillarPreview.vue'
 import OptionsFields from './OptionsFields.vue'
 
 const ui = useUiStore()
+const extras = useSiteExtrasStore()
 const auth = useAuthStore()
 const name = ref('')
 const relation = ref<Relation>('SELF')
@@ -69,7 +71,7 @@ async function save() {
       </div>
       <BirthForm v-model="birth" />
       <OptionsFields v-model="options" />
-      <PillarPreview :birth="birth" :options="options" />
+      <PillarPreview v-if="extras.isOn('BAZI')" :birth="birth" :options="options" />
       <div class="field">
         <label for="pf-remark">备注</label>
         <textarea id="pf-remark" v-model="remark" class="textarea" maxlength="255" placeholder="可选" />

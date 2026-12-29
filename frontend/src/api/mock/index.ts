@@ -6,12 +6,13 @@ import { readStore, writeStore } from '@/utils/storage'
 import { BIRTHPLACES, RULE_VERSION, mockChart, mockReport } from './fixtures'
 import { CalendarError } from './calendar'
 import { mockXlrDivine, mockXlrMeta, mockXlrStrokes } from './xiaoliuren'
+import { handleT25, mockExtras } from './t25'
 import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
 import { SANMING_VERSION, mockSanming, mockSanmingTopics } from './sanming'
 import { LiuyaoMockError, mockLiuyaoDivine, mockLiuyaoReference, mockLiuyaoTopics, mockLiuyaoVersion } from './liuyao'
 import { MeihuaMockError, mockMeihuaDivine, mockMeihuaTopics, mockMeihuaTrigrams, mockMeihuaVersion } from './meihua'
 
-interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null }
+interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null; cancelled?: boolean; cancelReason?: string }
 interface Owned<X> { owner: string; value: X }
 interface MockRecord { owner: string; id: number; profileId: number | null; chart: T.Chart; report: T.Report; createdAt: string; favorite: boolean; shareToken: string | null; showBirth: boolean; birth?: T.BirthInput; options?: T.ChartOptions }
 interface Db {
@@ -142,6 +143,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const user = auth ? db.users.find((u) => auth.startsWith(`Bearer mock.${u.id}.`)) ?? fail(40101, '登录已过期，请重新登录') : null
   // 与后端 DisabledAccountInterceptor 一致：已封禁账号携带有效令牌访问任何接口都返回 403 / 40303
   if (user && user.status === 'DISABLED' && !(method === 'POST' && path === '/auth/logout')) fail(40303, '账号已被禁用，请联系管理员')
+  if (user?.cancelled) fail(40101, '登录已过期，请重新登录')
   const guest = !user && guestHeader ? (db.guests[guestHeader] && db.guests[guestHeader].claimedBy === null ? guestHeader : fail(40103, '游客令牌无效或过期')) : null
   const owner = user ? `u:${user.id}` : guest
   const needUser = () => user ?? fail(40101, '请先登录')
@@ -149,7 +151,10 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const m = (re: RegExp) => path.match(re)
   let r: RegExpMatchArray | null
 
-  // 次数与邀请依赖后端，Mock 模式不模拟
+  const t25 = handleT25(method, path, body ?? {}, q, user, fail)
+  if (t25) return t25.value
+  if (path === '/site/public-config') return { ...mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]), ...mockExtras(fail) }
+  // 后台次数与邀请管理依赖后端，Mock 模式不模拟
   if (/^\/(quota|invites)(\/|$)|^\/admin\/(quota|invites|users\/\d+\/(quota|invites))/.test(path)) fail(40401, 'Mock 模式不支持次数与邀请功能，请切换到真实后端')
 
   const adminResult = handleAdmin(db as unknown as Parameters<typeof handleAdmin>[0], method, path, body ?? {}, q, user, fail)
@@ -180,6 +185,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
       db.users.push(u)
     } else {
       u = db.users.find((x) => x.username === body.username && x.password === body.password) ?? fail(40102, '用户名或密码错误')
+      if (u.cancelled) fail(40307, '账号已注销，无法继续使用')
       if (u.status === 'DISABLED') fail(40303, '该账号已被封禁，请联系管理员')
     }
     const claimed = guest ? claim(db, guest, u.id) : null

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
+import type { ModuleKey } from '@/utils/modules'
 import { useRouter } from 'vue-router'
 import Icon from '@/components/ui/Icon.vue'
 import type { IconName } from '@/components/ui/icons'
@@ -10,17 +12,20 @@ const router = useRouter()
 const ui = useUiStore()
 const open = ref(false)
 const root = ref<HTMLElement>()
-const actions: { label: string; icon: IconName; run: () => void }[] = [
-  { label: '八字排盘', icon: 'chart', run: () => router.push('/bazi') },
-  { label: '穷通调候', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'TIAO_HOU' } }) },
-  { label: '三命通会', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'SANMING' } }) },
-  { label: '小六壬', icon: 'palm', run: () => router.push('/xiaoliuren') },
-  { label: '梅花易数', icon: 'plum', run: () => router.push('/meihua') },
-  { label: '六爻纳甲', icon: 'coin', run: () => router.push('/liuyao') },
+const extras = useSiteExtrasStore()
+interface DialAction { label: string; icon: IconName; module?: ModuleKey; run: () => void }
+const allActions: DialAction[] = [
+  { module: 'BAZI', label: '八字排盘', icon: 'chart', run: () => router.push('/bazi') },
+  { module: 'QIONGTONG', label: '穷通调候', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'TIAO_HOU' } }) },
+  { module: 'SANMING', label: '三命通会', icon: 'book', run: () => router.push({ path: '/bazi', query: { topic: 'SANMING' } }) },
+  { module: 'XIAOLIUREN', label: '小六壬', icon: 'palm', run: () => router.push('/xiaoliuren') },
+  { module: 'MEIHUA', label: '梅花易数', icon: 'plum', run: () => router.push('/meihua') },
+  { module: 'LIUYAO', label: '六爻纳甲', icon: 'coin', run: () => router.push('/liuyao') },
   { label: '新建命盘', icon: 'plus', run: () => ui.openProfileEditor() },
   { label: '历史记录', icon: 'history', run: () => router.push('/history') },
 ]
-function pick(a: (typeof actions)[number]) {
+const actions = computed(() => allActions.filter((a) => !a.module || extras.isOn(a.module)))
+function pick(a: DialAction) {
   open.value = false
   a.run()
 }

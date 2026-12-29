@@ -9,6 +9,7 @@ import Modal from '@/components/ui/Modal.vue'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { useMetaStore } from '@/stores/meta'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useReadingStore } from '@/stores/reading'
 import { useUiStore } from '@/stores/ui'
 import { SCHOOL_TEXT, TOPIC_GLYPH, formatDateTime } from '@/utils/bazi'
@@ -114,6 +115,7 @@ async function remove(r: ReadingListItem) {
   toast('记录已删除')
   load()
 }
+const chartEntry = computed(() => useSiteExtrasStore().chartEntry())
 </script>
 
 <template>
@@ -138,7 +140,7 @@ async function remove(r: ReadingListItem) {
       <Loader v-if="loading && !list.length" />
       <div v-else-if="!list.length" class="card empty">
         <p>{{ search || chips.length ? '没有符合条件的记录' : favoritesOnly ? '暂无收藏的报告' : '暂无测算记录' }}</p>
-        <RouterLink to="/bazi" class="btn btn-primary">去排盘</RouterLink>
+        <RouterLink v-if="chartEntry" :to="chartEntry" class="btn btn-primary">去排盘</RouterLink>
       </div>
       <ul v-else class="cards">
         <li v-for="r in list" :key="r.id" class="card item">

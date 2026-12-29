@@ -6,6 +6,7 @@ import Taiji from '@/components/ui/Taiji.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useMetaStore } from '@/stores/meta'
 import { useReadingStore } from '@/stores/reading'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useUiStore } from '@/stores/ui'
 import { TOPIC_GLYPH, parseTopic } from '@/utils/bazi'
 import { NAV_ITEMS, activeNav, type NavItem } from './nav'
@@ -24,7 +25,10 @@ const collapsed = computed(() => !props.drawer && ui.collapsed)
 const active = computed(() => activeNav(route.path, route.query))
 const activeTopic = computed(() => (route.path.startsWith('/reading/') ? parseTopic(route.params.topic) : route.path.startsWith('/report/') ? reading.current?.report.topic : null))
 
-const items = computed<NavItem[]>(() => {
+const extras = useSiteExtrasStore()
+// 专项推算归属八字；穷通调候有独立入口
+const topics = computed(() => extras.filterTopics(meta.topics))
+const allItems = computed<NavItem[]>(() => {
   const rank = (id: string) => {
     const i = ui.order.indexOf(id)
     if (i !== -1) return i
@@ -35,6 +39,7 @@ const items = computed<NavItem[]>(() => {
   }
   return [...NAV_ITEMS].sort((a, b) => rank(a.id) - rank(b.id))
 })
+const items = computed(() => allItems.value.filter((n) => extras.canOpen(n.to)))
 
 const expanded = ref(active.value === 'readings')
 watch(active, (v) => {
@@ -74,7 +79,14 @@ function measure() {
   indicator.value = { y: top, h: target.offsetHeight, show: true }
 }
 let ro: ResizeObserver | undefined
-watch([active, activeTopic, expanded, collapsed, items], () => nextTick(measure))
+let remeasure = 0
+watch([active, activeTopic, expanded, collapsed, items], () => {
+  nextTick(measure)
+  // 入口随板块开关增减时，等离场与排序动画结束后再校准指示条
+  clearTimeout(remeasure)
+  remeasure = window.setTimeout(measure, 500)
+})
+onBeforeUnmount(() => clearTimeout(remeasure))
 const subActive = computed(() => active.value === 'readings' && expanded.value && !collapsed.value && !!activeTopic.value)
 
 /* Flyout */
@@ -138,7 +150,9 @@ function reorder(fromId: string, toIndex: number) {
   const from = ids.indexOf(fromId)
   if (from === -1 || toIndex < 0 || toIndex >= ids.length || from === toIndex) return
   ids.splice(toIndex, 0, ...ids.splice(from, 1))
-  ui.order = ids
+  // 被隐藏的入口保留在原位置
+  const queue = [...ids]
+  ui.order = allItems.value.map((n) => (extras.canOpen(n.to) ? queue.shift()! : n.id))
 }
 function onDragStart(e: DragEvent, id: string) {
   dragging.value = id
@@ -213,7 +227,7 @@ onBeforeUnmount(() => {
           </button>
           <div v-if="item.id === 'readings'" class="sub" :class="{ open: expanded && !collapsed }" :inert="!(expanded && !collapsed)">
             <ul>
-              <li v-for="(t, j) in meta.topics" :key="t.topic" :style="{ '--i': j }">
+              <li v-for="(t, j) in topics" :key="t.topic" :style="{ '--i': j }">
                 <button type="button" class="subitem" :class="{ current: activeTopic === t.topic }" :data-active="subActive && activeTopic === t.topic"
                   :aria-current="activeTopic === t.topic ? 'page' : undefined" @keydown="onItemKey($event, '', -1)" @click="goTopic(t.topic)">
                   <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<span v-if="t.topic === 'TIAO_HOU'" class="indep">独立</span>
@@ -246,7 +260,7 @@ onBeforeUnmount(() => {
         <div v-if="flyout" ref="flyoutEl" class="flyout" role="menu" aria-label="专项推算" :style="{ top: flyout.top + 'px' }"
           @mouseenter="openFlyout()" @mouseleave="scheduleClose" @keydown.esc.stop="closeFlyout(true)">
           <div class="fly-title">专项推算</div>
-          <button v-for="t in meta.topics" :key="t.topic" type="button" role="menuitem" class="subitem" :class="{ current: activeTopic === t.topic }" @click="goTopic(t.topic)">
+          <button v-for="t in topics" :key="t.topic" type="button" role="menuitem" class="subitem" :class="{ current: activeTopic === t.topic }" @click="goTopic(t.topic)">
             <span class="glyph" aria-hidden="true">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<span v-if="t.topic === 'TIAO_HOU'" class="indep">独立</span>
           </button>
         </div>

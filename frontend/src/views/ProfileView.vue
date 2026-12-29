@@ -2,6 +2,9 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AccountPanel from '@/components/profile/AccountPanel.vue'
+import CancelAccount from '@/components/profile/CancelAccount.vue'
+import GiftRedeemCard from '@/components/quota/GiftRedeemCard.vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import ProfileList from '@/components/profile/ProfileList.vue'
 import RecordList from '@/components/profile/RecordList.vue'
 import QuotaSummary from '@/components/quota/QuotaSummary.vue'
@@ -19,6 +22,8 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
+const extras = useSiteExtrasStore()
+const chartEntry = computed(() => extras.chartEntry())
 const tab = computed(() => TABS.find((t) => t.key === route.query.tab)?.key ?? 'account')
 const go = (key: string) => router.replace({ path: '/profile', query: key === 'account' ? {} : { tab: key } })
 onMounted(() => {
@@ -32,7 +37,7 @@ onMounted(() => {
       <div><h1>个人中心</h1><p>管理命盘档案、测算记录与收藏</p></div>
       <div class="bottom-bar">
         <button type="button" class="btn btn-primary grow" @click="ui.openProfileEditor()"><Icon name="plus" :size="18" />新建命盘</button>
-        <RouterLink to="/bazi" class="btn grow"><Icon name="chart" :size="18" />八字排盘</RouterLink>
+        <RouterLink v-if="chartEntry" :to="chartEntry" class="btn grow"><Icon name="chart" :size="18" />{{ extras.isOn('BAZI') ? '八字排盘' : '去排盘' }}</RouterLink>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="个人中心">
@@ -40,7 +45,9 @@ onMounted(() => {
     </div>
     <template v-if="tab === 'account'">
       <QuotaSummary />
+      <GiftRedeemCard v-if="auth.isLoggedIn" />
       <AccountPanel />
+      <CancelAccount v-if="auth.isLoggedIn && auth.user && auth.user.role !== 'ADMIN'" />
     </template>
     <ProfileList v-else-if="tab === 'profiles'" />
     <RecordList v-else :key="tab" :favorites-only="tab === 'favorites'" />

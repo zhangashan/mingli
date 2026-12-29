@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import ContactButton from '@/components/contact/ContactButton.vue'
 import Modal from '@/components/ui/Modal.vue'
 import { useQuotaStore } from '@/stores/quota'
 
@@ -26,6 +27,10 @@ function go(path: string, mode?: string) {
 <template>
   <Modal :open="!!quota.exhausted" :title="title" variant="sheet" :width="440" @close="quota.dismiss()">
     <p class="quota-msg">{{ message }}</p>
+    <div class="extra">
+      <button v-if="!guest" type="button" class="btn" @click="go('/profile')">兑换礼品码</button>
+      <ContactButton @open="quota.dismiss()" />
+    </div>
     <template #footer>
       <template v-if="guest">
         <button type="button" class="btn" @click="go('/auth')">登录</button>
@@ -41,4 +46,6 @@ function go(path: string, mode?: string) {
 
 <style scoped>
 .quota-msg { line-height: 1.8; }
+.extra { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.extra:not(:has(button)) { display: none; }
 </style>

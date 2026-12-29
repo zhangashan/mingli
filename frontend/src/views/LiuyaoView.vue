@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { ApiError, liuyaoApi, type LiuyaoReference, type LiuyaoRequest, type LiuyaoResult } from '@/api'
+import ResultDisclaimer from '@/components/legal/ResultDisclaimer.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import Loader from '@/components/ui/Loader.vue'
 import Taiji from '@/components/ui/Taiji.vue'
@@ -94,7 +95,8 @@ const schoolLabel = computed(() => result.value ? schoolText(result.value.school
 
       <ReferencePanel :reference="reference" :rule-titles="ruleTitles" />
       <CloudDivider />
-      <p class="muted small disclaim">{{ result?.disclaimer || '以上为六爻纳甲古法文献参考，仅供传统历法与古籍研习，不构成对现实事项的预测或建议。' }}</p>
+      <ResultDisclaimer v-if="result" />
+      <p v-else class="muted small disclaim">{{ '以上为六爻纳甲古法文献参考，仅供传统历法与古籍研习，不构成对现实事项的预测或建议。' }}</p>
       <p class="muted small disclaim">知微札记 · 六爻纳甲古籍研习笔记<template v-if="version"> · 规则库 v{{ version }}</template> · 传统历法与古籍研习笔记</p>
     </template>
   </div>

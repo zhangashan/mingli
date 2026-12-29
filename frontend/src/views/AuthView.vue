@@ -3,6 +3,8 @@ import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
 import { session } from '@/api/session'
+import ConsentCheck from '@/components/legal/ConsentCheck.vue'
+import FooterLinks from '@/components/layout/FooterLinks.vue'
 import InviteCodeField from '@/components/quota/InviteCodeField.vue'
 import { useQuotaStore } from '@/stores/quota'
 import { sanitizeInvite } from '@/utils/quota'
@@ -38,6 +40,10 @@ const nickname = ref('')
 const phone = ref('')
 const PHONE_RE = /^1[3-9]\d{9}$/
 const error = ref('')
+const agreed = ref(false)
+const CONSENT_HINT = '请先阅读并勾选同意《用户协议》和《隐私政策》，再完成注册'
+const consent = ref<InstanceType<typeof ConsentCheck>>()
+watch(agreed, (v) => { if (v && error.value === CONSENT_HINT) error.value = '' })
 const result = ref<AuthResult | null>(null)
 const guest = ref<{ profiles: number; records: number } | null>(null)
 const btn = ref<InstanceType<typeof MorphButton>>()
@@ -68,7 +74,9 @@ async function submit() {
   else if (mode.value === 'register' && registrationClosed.value) error.value = '站点暂未开放注册'
   else if (mode.value === 'login' && !password.value) error.value = '请输入密码'
   else if (mode.value === 'register' && validatePassword(password.value)) error.value = validatePassword(password.value)
+  else if (mode.value === 'register' && !agreed.value) error.value = CONSENT_HINT
   else error.value = ''
+  if (error.value === CONSENT_HINT) consent.value?.focus()
   if (error.value) return false
   try {
     const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim(), phone.value.trim(), undefined, inviteCode.value.trim())
@@ -149,6 +157,7 @@ function fillDemo(account: { username: string; password: string }) {
           </div>
           <InviteCodeField v-if="mode === 'register' && !mock" v-model="inviteCode" />
           <p v-if="mode === 'register' && quota.visible && quota.status?.initialQuota" class="notice ok"><span>注册即得 {{ quota.status.initialQuota }} 次免费测算</span></p>
+          <ConsentCheck v-if="mode === 'register'" ref="consent" v-model="agreed" :invalid="error === CONSENT_HINT" />
           <p v-if="error" class="notice error" role="alert">{{ error }}</p>
           <MorphButton ref="btn" :label="mode === 'login' ? '登录' : '注册并登录'" :action="submit" block />
           <button type="submit" class="sr-only" tabindex="-1">提交</button>
@@ -156,7 +165,7 @@ function fillDemo(account: { username: string; password: string }) {
           <DemoFill v-if="DemoFill && mock && mode === 'login'" @fill="fillDemo" />
         </form>
       </div>
-      <p class="auth-foot muted small">知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>
+      <footer class="auth-foot muted small"><p>知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p><FooterLinks new-tab /></footer>
     </main>
   </div>
 </template>

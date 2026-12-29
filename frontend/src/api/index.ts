@@ -30,6 +30,8 @@ export const userApi = {
     request<T.UserMe>({ method: 'PUT', url: '/users/me', data }),
   password: (data: { oldPassword: string; newPassword: string }) =>
     request<null>({ method: 'PUT', url: '/users/me/password', data }),
+  cancel: (data: { password: string; reason?: string }) =>
+    request<null>({ method: 'POST', url: '/users/me/cancel', data, silent: true }),
 }
 
 export const metaApi = {

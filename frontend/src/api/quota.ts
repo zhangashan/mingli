@@ -15,7 +15,7 @@ export interface LedgerEntry {
   id: number
   delta: number
   balanceAfter: number
-  reason: 'INITIAL_GRANT' | 'READING' | 'INVITE_REWARD' | 'ADMIN_ADJUST'
+  reason: 'INITIAL_GRANT' | 'READING' | 'INVITE_REWARD' | 'ADMIN_ADJUST' | 'GIFT_CODE'
   reasonText: string
   ref: string | null
   note: string | null

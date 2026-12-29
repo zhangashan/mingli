@@ -2,6 +2,8 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, profileApi, type BirthInput, type ChartOptions, type Profile, type Topic } from '@/api'
+import ResultDisclaimer from '@/components/legal/ResultDisclaimer.vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import BirthForm from '@/components/form/BirthForm.vue'
 import OptionsFields from '@/components/form/OptionsFields.vue'
 import PillarPreview from '@/components/form/PillarPreview.vue'
@@ -24,6 +26,8 @@ const auth = useAuthStore()
 const meta = useMetaStore()
 const reading = useReadingStore()
 const ui = useUiStore()
+const extras = useSiteExtrasStore()
+const topics = computed(() => extras.filterTopics(meta.topics))
 
 const birth = ref<BirthInput>(defaultBirth())
 const options = ref<ChartOptions>({ ...defaultOptions(), ...(auth.user?.preferences ?? {}) })
@@ -65,7 +69,9 @@ watch(() => route.query.topic, (q) => {
 
 function pickTopic(t: Topic) {
   topic.value = t
-  if (sanmingMode.value) {
+  // 地址所属板块与所选专题不同（八字 / 穷通）时同步地址，保持与开关判断一致
+  const crossesModule = (parseTopic(route.query.topic) === 'TIAO_HOU') !== (t === 'TIAO_HOU') && !(extras.isOn('BAZI') && extras.isOn('QIONGTONG'))
+  if (sanmingMode.value || crossesModule) {
     sanmingMode.value = false
     router.replace({ path: '/bazi', query: { ...route.query, topic: t } })
   }
@@ -104,7 +110,8 @@ async function submit() {
     const pid = selected.value?.id ?? null
     // 先通过 POST /readings 生成已保存的推算记录，再用其 recordId 作为 readings/sanming 的 chartId
     let recordId: number | null = null
-    try {
+    // 八字板块关闭时直接调用三命接口，两个板块互不依赖
+    if (extras.isOn('BAZI')) try {
       const res = await reading.start({ profileId: pid, profileName: selected.value?.name, birth: b, options: o, includeSanming: false }, 'OVERALL')
       recordId = res.recordId
     } catch (e) {
@@ -118,7 +125,7 @@ async function submit() {
     window.setTimeout(() => document.getElementById('sanming-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 400)
     return true
   }
-  const res = await reading.start({ profileId: selected.value?.id, profileName: selected.value?.name, birth: b, options: o, includeSanming: includeSanming.value }, topic.value)
+  const res = await reading.start({ profileId: selected.value?.id, profileName: selected.value?.name, birth: b, options: o, includeSanming: includeSanming.value && extras.isOn('SANMING') }, topic.value)
   window.setTimeout(() => router.push(res.recordId ? `/report/${res.recordId}` : `/reading/${topic.value.toLowerCase()}`), 550)
   return true
 }
@@ -145,14 +152,14 @@ async function submit() {
           <BirthForm v-model="birth" />
           <CloudDivider />
           <OptionsFields v-model="options" />
-          <PillarPreview :birth="birth" :options="options" />
+          <PillarPreview v-if="extras.isOn('BAZI')" :birth="birth" :options="options" />
           <div v-if="!sanmingMode" class="field">
             <label for="home-topic">推算专项</label>
             <select id="home-topic" v-model="topic" class="select">
-              <option v-for="t in meta.topics" :key="t.topic" :value="t.topic">{{ t.topic === 'TIAO_HOU' ? t.name + ' · 独立体系' : t.name }}</option>
+              <option v-for="t in topics" :key="t.topic" :value="t.topic">{{ t.topic === 'TIAO_HOU' ? t.name + ' · 独立体系' : t.name }}</option>
             </select>
           </div>
-          <div v-if="!sanmingMode && topic !== 'TIAO_HOU'" class="sm-switch">
+          <div v-if="!sanmingMode && topic !== 'TIAO_HOU' && extras.isOn('SANMING')" class="sm-switch">
             <div class="sm-switch-text">
               <div class="serif">附加《三命通会》专题增强</div>
               <div class="muted small">开启后在报告末尾附上《三命通会》与本专题相关的古法条文，默认开启</div>
@@ -163,7 +170,7 @@ async function submit() {
             <span class="seal gold">三命</span>
             <div class="sm-switch-text">
               <div class="serif">《三命通会》古法参考 · 独立板块</div>
-              <div class="muted small">对照六十甲子日时断、纳音五行与特殊外格三类条文。<button type="button" class="linklike" @click="pickTopic('OVERALL')">返回八字专项推算</button></div>
+              <div class="muted small">对照六十甲子日时断、纳音五行与特殊外格三类条文。<button v-if="extras.isOn('BAZI')" type="button" class="linklike" @click="pickTopic('OVERALL')">返回八字专项推算</button></div>
             </div>
           </div>
           <p v-if="error" class="notice error" role="alert">{{ error }}</p>
@@ -195,10 +202,10 @@ async function submit() {
         <section class="card">
           <h2 class="card-title">专项推算</h2>
           <div class="topics">
-            <button v-for="t in meta.topics" :key="t.topic" type="button" :class="{ on: !sanmingMode && topic === t.topic }" :aria-pressed="!sanmingMode && topic === t.topic" @click="pickTopic(t.topic)">
+            <button v-for="t in topics" :key="t.topic" type="button" :class="{ on: !sanmingMode && topic === t.topic }" :aria-pressed="!sanmingMode && topic === t.topic" @click="pickTopic(t.topic)">
               <span class="serif g">{{ TOPIC_GLYPH[t.topic] }}</span>{{ t.name }}<small v-if="t.topic === 'TIAO_HOU'" class="indep">独立体系</small>
             </button>
-            <button type="button" class="sanming-pick" :class="{ on: sanmingMode }" :aria-pressed="sanmingMode" @click="pickSanming">
+            <button v-if="extras.isOn('SANMING')" type="button" class="sanming-pick" :class="{ on: sanmingMode }" :aria-pressed="sanmingMode" @click="pickSanming">
               <span class="serif g">三命</span>《三命通会》<small class="indep">独立板块</small>
             </button>
           </div>
@@ -211,11 +218,13 @@ async function submit() {
 
     <section v-if="sanmingMode && sanmingSource" id="sanming-result" class="sanming-result">
       <SanmingPanel :record-id="sanmingSource.recordId" :profile-id="sanmingSource.profileId" :birth="sanmingSource.birth" :options="sanmingSource.options" />
+      <ResultDisclaimer class="disclaimer-gap" />
     </section>
   </div>
 </template>
 
 <style scoped>
+.disclaimer-gap { margin-top: 16px; }
 .hero { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; padding: 34px 40px; border-radius: 12px;
   background: radial-gradient(circle at 80% 50%, #2c2720, var(--ink) 70%); color: #efe3c8; border: 1px solid #3a332a; }
 .hero-bg { position: absolute; right: -60px; top: 50%; margin-top: -170px; color: var(--gold); opacity: 0.13; animation: spin 120s linear infinite; }

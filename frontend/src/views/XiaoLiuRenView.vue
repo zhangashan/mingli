@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, shallowRef, useTemplateRef } from 'vue'
 import { ApiError, xiaoliurenApi, type XlrMeta, type XlrRequest, type XlrResult } from '@/api'
+import ResultDisclaimer from '@/components/legal/ResultDisclaimer.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import Loader from '@/components/ui/Loader.vue'
 import Taiji from '@/components/ui/Taiji.vue'
@@ -114,6 +115,7 @@ const folded = computed(() => result.value?.sections.filter((s) => s.key === 'wa
 
       <PalaceReference v-model:selected="selected" :meta="meta" :citations="result?.methodCitations" />
       <CloudDivider />
+      <ResultDisclaimer v-if="result" />
       <p class="muted small disclaim">知微札记 · 依据《不知名著作》整理 · 规则库 v{{ meta.version }} · 传统术数文献研习参考</p>
     </template>
   </div>

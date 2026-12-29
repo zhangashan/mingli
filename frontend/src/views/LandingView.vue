@@ -2,6 +2,8 @@
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import { profileApi, readingApi, type Profile, type ReadingListItem } from '@/api'
+import FooterLinks from '@/components/layout/FooterLinks.vue'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import PillarsText from '@/components/profile/PillarsText.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import Icon from '@/components/ui/Icon.vue'
@@ -13,6 +15,7 @@ import { GENDER_TEXT, RELATION_TEXT, TOPIC_GLYPH, formatDateTime, profilePillars
 
 const auth = useAuthStore()
 const ui = useUiStore()
+const extras = useSiteExtrasStore()
 
 interface SystemCard {
   seal: string
@@ -238,11 +241,14 @@ onMounted(loadPersonal)
 
 /* 六爻统计取自 /meta/liuyao/version，未取到时保持不带数字的原文案 */
 const { stats: liuyaoStats } = useLiuyaoStats()
-const systemCards = computed<SystemCard[]>(() => {
+const allSystemCards = computed<SystemCard[]>(() => {
   const s = liuyaoStats.value
   if (!s) return SYSTEMS
   return SYSTEMS.map((c) => (c.to === '/liuyao' ? { ...c, highlights: [...c.highlights.slice(0, 2), `${fmtCount(s.rules)} 条规则 · ${s.topics} 类专题`] } : c))
 })
+const systemCards = computed(() => allSystemCards.value.filter((c) => extras.canOpen(c.to)))
+const allSystemsOn = computed(() => systemCards.value.length === SYSTEMS.length)
+const quickTopics = computed(() => QUICK_TOPICS.filter((t) => extras.canOpen(t.to)))
 const classicBooks = computed<ClassicBook[]>(() => {
   const s = liuyaoStats.value
   if (!s) return CLASSICS
@@ -266,28 +272,28 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
           面向<strong>传统干支历法排盘</strong>与<strong>古典文献条文研习</strong>：文言原文与白话笔记双显，逐条标注古籍书名、篇章与原文摘录，坚持出处可核、不作无据发挥。
         </p>
         <div class="hero-actions">
-          <span class="mag-wrap" @pointermove="onMagMove" @pointerleave="onMagLeave">
+          <span v-if="extras.isOn('BAZI')" class="mag-wrap" @pointermove="onMagMove" @pointerleave="onMagLeave">
             <RouterLink to="/bazi" class="cta-primary serif" :style="magStyle">
               <Icon name="chart" :size="18" />
               <span>八字排盘</span>
             </RouterLink>
           </span>
-          <RouterLink :to="{ path: '/bazi', query: { topic: 'TIAO_HOU' } }" class="cta-jade serif">
+          <RouterLink v-if="extras.isOn('QIONGTONG')" :to="{ path: '/bazi', query: { topic: 'TIAO_HOU' } }" class="cta-jade serif">
             <span>穷通调候</span>
             <span class="cta-pill">独立</span>
           </RouterLink>
-          <RouterLink to="/xiaoliuren" class="cta-gold serif">
+          <RouterLink v-if="extras.isOn('XIAOLIUREN')" to="/xiaoliuren" class="cta-gold serif">
             <Icon name="palm" :size="18" />
             <span>小六壬起课</span>
           </RouterLink>
-          <RouterLink :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
+          <RouterLink v-if="extras.isOn('SANMING')" :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
             <span>《三命通会》</span>
           </RouterLink>
-          <RouterLink to="/meihua" class="cta-gold serif">
+          <RouterLink v-if="extras.isOn('MEIHUA')" to="/meihua" class="cta-gold serif">
             <Icon name="plum" :size="18" />
             <span>梅花易数</span>
           </RouterLink>
-          <RouterLink to="/liuyao" class="cta-gold serif">
+          <RouterLink v-if="extras.isOn('LIUYAO')" to="/liuyao" class="cta-gold serif">
             <Icon name="coin" :size="18" />
             <span>六爻纳甲</span>
           </RouterLink>
@@ -299,11 +305,11 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     </section>
 
     <!-- 2. 三大推算体系入口大卡片 -->
-    <section class="section" aria-labelledby="sec-systems">
+    <section v-if="systemCards.length" class="section" aria-labelledby="sec-systems">
       <header class="sec-head">
         <div>
-          <h2 id="sec-systems" class="sec-title">六大研习体系</h2>
-          <p class="sec-sub">格局扶抑、月令调候、三命古法、马前掌诀、梅花体用与六爻纳甲各有专书，互为参照</p>
+          <h2 id="sec-systems" class="sec-title">{{ allSystemsOn ? '六大研习体系' : '研习体系' }}</h2>
+          <p class="sec-sub">{{ allSystemsOn ? '格局扶抑、月令调候、三命古法、马前掌诀、梅花体用与六爻纳甲各有专书，互为参照' : '各体系自有专书，可择一研读' }}</p>
         </div>
       </header>
       <div class="systems-grid">
@@ -324,16 +330,16 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     </section>
 
     <!-- 3. 高频专项快捷入口区 -->
-    <section class="section" aria-labelledby="sec-topics">
+    <section v-if="quickTopics.length" class="section" aria-labelledby="sec-topics">
       <header class="sec-head">
         <div>
           <h2 id="sec-topics" class="sec-title">高频专项快捷入口</h2>
           <p class="sec-sub">直达常用流年、大运、婚恋、事业与速断专题</p>
         </div>
-        <RouterLink to="/bazi" class="sec-link">全部 13 个八字专项 <Icon name="chevron" :size="14" /></RouterLink>
+        <RouterLink v-if="extras.isOn('BAZI')" to="/bazi" class="sec-link">全部 13 个八字专项 <Icon name="chevron" :size="14" /></RouterLink>
       </header>
       <div class="topics-grid">
-        <RouterLink v-for="t in QUICK_TOPICS" :key="t.title" :to="t.to" class="topic-card" :class="t.accent">
+        <RouterLink v-for="t in quickTopics" :key="t.title" :to="t.to" class="topic-card" :class="t.accent">
           <span class="topic-glyph serif" aria-hidden="true">{{ t.glyph }}</span>
           <div class="topic-body">
             <b class="topic-name serif">{{ t.title }}</b>
@@ -406,7 +412,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
           </div>
           <ul v-else class="personal-list">
             <li v-for="p in profiles" :key="p.id">
-              <RouterLink :to="{ path: '/bazi', query: { profileId: String(p.id) } }" class="personal-row">
+              <RouterLink :to="extras.chartEntry({ profileId: String(p.id) }) ?? { path: '/profile', query: { tab: 'profiles' } }" class="personal-row">
                 <div class="personal-row-head">
                   <b class="personal-name">{{ p.name }}</b>
                   <span class="tag">{{ RELATION_TEXT[p.relation] }} · {{ GENDER_TEXT[p.gender] }}</span>
@@ -432,7 +438,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
           <p v-if="loadingPersonal && !records.length" class="muted small">正在读取记录…</p>
           <div v-else-if="!records.length" class="personal-empty">
             <p class="muted small">还没有推算记录，选一个推算体系开始体验吧。</p>
-            <RouterLink to="/bazi" class="btn btn-primary">开始八字排盘</RouterLink>
+            <RouterLink v-if="extras.isOn('BAZI')" to="/bazi" class="btn btn-primary">开始八字排盘</RouterLink>
           </div>
           <ul v-else class="personal-list">
             <li v-for="r in records" :key="r.id">
@@ -465,7 +471,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
         <div class="guest-actions">
           <RouterLink to="/auth" class="btn btn-primary">登录 / 注册</RouterLink>
           <RouterLink :to="{ path: '/auth', query: { mode: 'register' } }" class="btn">免费注册</RouterLink>
-          <RouterLink to="/bazi" class="btn btn-ghost">先去排盘</RouterLink>
+          <RouterLink v-if="extras.isOn('BAZI')" to="/bazi" class="btn btn-ghost">先去排盘</RouterLink>
         </div>
       </div>
     </section>
@@ -473,6 +479,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     <footer class="landing-foot">
       <p class="foot-brand serif">知微札记 · zhiweizj.site</p>
       <p class="foot-copy muted small">© 2026 知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>
+      <FooterLinks />
       <!-- ICP 备案号预留：下号后在此填写，例如「闽ICP备xxxxxxxx号」 -->
       <p class="notice">免责声明：本站内容源自传统历法与古籍文献整理，仅供文化研究与研习参考，不构成医疗、投资、婚育或其他任何决策建议。</p>
     </footer>

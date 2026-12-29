@@ -1,12 +1,18 @@
 import { computed, onMounted, shallowRef } from 'vue'
 import { liuyaoApi, type LiuyaoVersion } from '@/api'
+import { useSiteConfigStore } from '@/stores/siteConfig'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 
 export const fmtCount = (n: number) => n.toLocaleString('en-US')
 
 /** 首页与典籍页共用的六爻规则库统计，取自 /meta/liuyao/version；未取到时为 null */
 export function useLiuyaoStats() {
   const version = shallowRef<LiuyaoVersion | null>(null)
-  onMounted(() => {
+  const site = useSiteConfigStore()
+  const extras = useSiteExtrasStore()
+  onMounted(async () => {
+    await site.load()
+    if (!extras.isOn('LIUYAO')) return
     liuyaoApi.version().then((v) => { version.value = v }).catch(() => { version.value = null })
   })
   const stats = computed(() => {

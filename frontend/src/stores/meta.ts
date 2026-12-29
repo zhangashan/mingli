@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { metaApi, type Province, type RulesVersion, type Topic, type TopicMeta } from '@/api'
 import { TOPICS } from '@/utils/bazi'
+import { useSiteConfigStore } from './siteConfig'
+import { useSiteExtrasStore } from './siteExtras'
 
 export const useMetaStore = defineStore('meta', () => {
   const topics = ref<TopicMeta[]>(TOPICS)
@@ -44,7 +46,9 @@ export const useMetaStore = defineStore('meta', () => {
   }
 
   async function loadRules() {
-    rules.value = await metaApi.rulesVersion().catch(() => null)
+    // /meta/rules/version 受八字板块开关控制
+    await useSiteConfigStore().load()
+    rules.value = useSiteExtrasStore().isOn('BAZI') ? await metaApi.rulesVersion().catch(() => null) : null
   }
 
   const topicOf = (topic: Topic) => topics.value.find((t) => t.topic === topic) ?? TOPICS.find((t) => t.topic === topic)!

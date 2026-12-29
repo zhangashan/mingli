@@ -1,4 +1,5 @@
 import { request } from './http'
+import { normalizeExtras, type SiteExtras } from './site'
 import type { SitePublicConfig, UserRole, UserStatus } from './types'
 
 export type { UserRole, UserStatus }
@@ -221,4 +222,9 @@ export const adminApi = {
 export const siteApi = {
   publicConfig: async () =>
     normalizeSiteConfig(await request<unknown>({ method: 'GET', url: '/site/public-config', anonymous: true, silent: true })),
+  /** 一次请求同时取站点配置与新增的二维码、板块开关；extras 不进入后台保存的配置体。 */
+  publicConfigWithExtras: async (timeout: number): Promise<{ config: SitePublicConfig; extras: SiteExtras }> => {
+    const raw = await request<unknown>({ method: 'GET', url: '/site/public-config', anonymous: true, silent: true, timeout })
+    return { config: normalizeSiteConfig(raw), extras: normalizeExtras(raw) }
+  },
 }
