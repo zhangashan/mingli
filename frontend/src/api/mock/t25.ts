@@ -8,7 +8,7 @@ import { readStore, writeStore } from '@/utils/storage'
  * contactQr: false 关闭二维码；modules: { LIUYAO: false }；configFail: true 让 public-config 失败；
  * force40306: ['MEIHUA'] 配置显示开启但接口返回 40306；exhaust: true 测算时返回次数用完。
  */
-interface MockT25Config { contactQr?: boolean; modules?: Partial<Record<ModuleKey, boolean>>; configFail?: boolean; force40306?: ModuleKey[]; exhaust?: boolean }
+interface MockT25Config { contactQr?: boolean; modules?: Partial<Record<ModuleKey, boolean>>; configFail?: boolean; force40306?: ModuleKey[]; exhaust?: boolean; profileLimit?: boolean }
 const cfg = () => readStore<MockT25Config>('foresight.mock.t25', {})
 
 type Fail = (code: number, message: string, data?: unknown) => never
@@ -59,6 +59,8 @@ export function handleT25(method: string, path: string, body: any, q: Record<str
   if ((path === '/charts/calculate' || path === '/meta/topics') && off('BAZI')) fail(40306, '「' + MODULE_NAMES.BAZI + '」暂未开放')
   if (c.exhaust && method === 'POST' && (/\/divine$/.test(path) || path === '/readings')) fail(user ? 40304 : 40305, '免费测算次数已用完')
 
+  if (c.profileLimit && method === 'POST' && path === '/profiles') fail(40904, '命盘档案最多保存 200 条，请先删除不用的档案')
+
   if (path === '/quota') {
     const s: QuotaStatus = user
       ? { kind: 'USER', enabled: true, remaining: c.exhaust ? 0 : quotaOf(user.id).remaining, guestDailyLimit: null, resetAt: null, initialQuota: INITIAL, inviteReward: 3 }
@@ -71,7 +73,11 @@ export function handleT25(method: string, path: string, body: any, q: Record<str
   }
   if (path === '/quota/invites') {
     if (!user) fail(40101, '请先登录')
-    return { value: { inviteCode: 'ZW8K2M', inviteUrl: null, invitePath: '/register?invite=ZW8K2M', rewardPerInvite: 3, invitedCount: 0, rewardsEarned: 0, invitees: [] } }
+    return { value: { inviteCode: 'ZW8K2M', inviteUrl: null, invitePath: '/register?invite=ZW8K2M', rewardPerInvite: 3, invitedCount: 1, rewardsEarned: 3, invitees: [
+      { name: 'li***8', status: 'PENDING', reward: 0, registeredAt: '2026-12-29T09:12:00+08:00' },
+      { name: 'wa***g', status: 'DAILY_CAP', reward: 0, registeredAt: '2026-12-28T21:40:00+08:00' },
+      { name: 'ch***n', status: 'REWARDED', reward: 3, registeredAt: '2026-12-27T15:05:00+08:00' },
+    ] } }
   }
   if (path === '/gift-codes/redeem' && method === 'POST') {
     const u = user ?? fail(40101, '请先登录')

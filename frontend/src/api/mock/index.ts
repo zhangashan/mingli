@@ -6,6 +6,7 @@ import { readStore, writeStore } from '@/utils/storage'
 import { BIRTHPLACES, RULE_VERSION, mockChart, mockReport } from './fixtures'
 import { CalendarError } from './calendar'
 import { mockXlrDivine, mockXlrMeta, mockXlrStrokes } from './xiaoliuren'
+import { handleNotices, mockNoticeSummary } from './announcements'
 import { handleT25, mockExtras } from './t25'
 import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
 import { SANMING_VERSION, mockSanming, mockSanmingTopics } from './sanming'
@@ -153,7 +154,8 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
 
   const t25 = handleT25(method, path, body ?? {}, q, user, fail)
   if (t25) return t25.value
-  if (path === '/site/public-config') return { ...mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]), ...mockExtras(fail) }
+  if (path === '/announcements' || path.startsWith('/announcements/')) return handleNotices(path, q, fail)
+  if (path === '/site/public-config') return { ...mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]), ...mockExtras(fail), announcements: mockNoticeSummary() }
   // 后台次数与邀请管理依赖后端，Mock 模式不模拟
   if (/^\/(quota|invites)(\/|$)|^\/admin\/(quota|invites|users\/\d+\/(quota|invites))/.test(path)) fail(40401, 'Mock 模式不支持次数与邀请功能，请切换到真实后端')
 
@@ -239,6 +241,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/profiles') {
     const o = needOwner()
     if (method === 'POST') {
+      if (db.profiles.filter((x) => x.owner === o).length >= 200) fail(40904, '命盘档案最多保存 200 条，请先删除不用的档案')
       const value = buildProfile(db, body)
       db.profiles.unshift({ owner: o, value })
       return value

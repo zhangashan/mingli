@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { IconName } from './icons'
 const PATHS: Record<IconName, string> = {
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0M12 3v2',
   home: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
   chart: 'M4 4h16v16H4zM4 10h16M4 15h16M9 4v16M15 4v16',
   book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',

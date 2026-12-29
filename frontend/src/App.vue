@@ -4,6 +4,7 @@ import QuotaExhaustedDialog from '@/components/quota/QuotaExhaustedDialog.vue'
 import { useQuotaStore } from '@/stores/quota'
 import ProfileEditor from '@/components/form/ProfileEditor.vue'
 import SiteBanners from '@/components/layout/SiteBanners.vue'
+import NoticePopup from '@/components/notice/NoticePopup.vue'
 import ContactDialog from '@/components/contact/ContactDialog.vue'
 import ToastHost from '@/components/ui/ToastHost.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -30,5 +31,6 @@ onMounted(() => {
   <ProfileEditor />
   <QuotaExhaustedDialog />
   <ContactDialog />
+  <NoticePopup />
   <ToastHost />
 </template>

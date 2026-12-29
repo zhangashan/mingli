@@ -29,6 +29,7 @@ export interface MyInvites {
   rewardPerInvite: number
   invitedCount: number
   rewardsEarned: number
+  /** status：REWARDED 已发放；PENDING、DAILY_CAP 待发放 */
   invitees: { name: string; status: string; reward: number; registeredAt: string }[]
 }
 export interface UserRef { userId: number; username: string; nickname: string }

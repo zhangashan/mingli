@@ -31,3 +31,10 @@ export async function copyText(text: string, label: string) {
   area.remove()
   toast(ok ? label + '已复制' : '复制失败，请手动选择复制', ok ? 'success' : 'error')
 }
+
+const PENDING_HINTS = new Map([
+  ['PENDING', '好友完成首次测算后发放奖励'],
+  ['DAILY_CAP', '当日奖励已达上限，之后好友再次测算时重新结算'],
+])
+/** 待发放状态的说明；其他状态返回空串 */
+export const invitePendingHint = (status: string | null | undefined) => PENDING_HINTS.get(status ?? '') ?? ''

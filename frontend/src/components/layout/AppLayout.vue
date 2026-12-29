@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import NoticeBell from '@/components/notice/NoticeBell.vue'
 import QuotaBadge from '@/components/quota/QuotaBadge.vue'
 import { useQuotaStore } from '@/stores/quota'
 import Icon from '@/components/ui/Icon.vue'
@@ -61,6 +62,7 @@ watch(mobile, () => (ui.drawerOpen = false))
         </nav>
         <span class="spacer" />
         <QuotaBadge />
+        <NoticeBell />
         <ModeSwitch v-if="ModeSwitch" />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
         <template v-else>
@@ -93,7 +95,7 @@ main { outline: none; }
 .skip:focus { left: 8px; }
 .topbar { position: sticky; top: 0; z-index: 15; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 32px;
   background: rgba(246, 242, 233, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.crumb { font-size: 17px; letter-spacing: 0.12em; }
+.crumb { font-size: 17px; letter-spacing: 0.12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .admin-entry { min-height: 34px; padding: 0 12px; font-size: 13px; border-color: rgba(184, 139, 74, 0.5); color: #8f6a33; }
 .admin-entry.on { background: var(--gold-bg); }
 .login { min-height: 34px; padding: 0 14px; }
@@ -109,7 +111,10 @@ main { outline: none; }
 .drawer-enter-from :deep(.sidebar), .drawer-leave-to :deep(.sidebar) { transform: translateX(-100%); }
 @media (max-width: 860px) {
   .topbar { height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; gap: 4px; }
-  .login { min-height: 44px; }
+  .login { min-height: 44px; padding: 0 12px; }
+  .crumb { font-size: 16px; letter-spacing: 0.04em; }
+  .topbar { gap: 2px; }
+  .topbar .icon-btn { width: 40px; flex: none; }
   .admin-entry { min-height: 40px; padding: 0 10px; }
 }
 

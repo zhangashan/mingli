@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { ApiError, PROFILE_LIMIT_CODE } from '@/api/http'
 import { profileApi, type BirthInput, type ChartOptions, type Relation } from '@/api'
 import Modal from '@/components/ui/Modal.vue'
 import MorphButton from '@/components/ui/MorphButton.vue'
@@ -21,6 +22,7 @@ const remark = ref('')
 const birth = ref<BirthInput>(defaultBirth())
 const options = ref<ChartOptions>(defaultOptions())
 const error = ref('')
+const limitError = ref('')
 const editing = computed(() => ui.profileEditor?.profile)
 
 watch(() => ui.profileEditor, (d) => {
@@ -32,6 +34,7 @@ watch(() => ui.profileEditor, (d) => {
   birth.value = { ...defaultBirth(), ...(p?.birth ?? d.birth ?? {}) }
   options.value = { ...defaultOptions(), ...(p?.options ?? d.options ?? auth.user?.preferences ?? {}) }
   error.value = ''
+  limitError.value = ''
 })
 
 const close = () => (ui.profileEditor = null)
@@ -42,7 +45,16 @@ async function save() {
   error.value = (!name.value.trim() ? '请填写档案名称' : validateBirth(b) ?? validateOptions(o)) ?? ''
   if (error.value) return false
   const payload = { name: name.value.trim(), relation: relation.value, birth: b, options: o, remark: remark.value.trim() || null }
-  const saved = editing.value ? await profileApi.update(editing.value.id, payload) : await profileApi.create(payload)
+  const saved = editing.value
+    ? await profileApi.update(editing.value.id, payload)
+    : await profileApi.create(payload).catch((e) => {
+        if (e instanceof ApiError && e.code === PROFILE_LIMIT_CODE) {
+          limitError.value = e.message
+          return null
+        }
+        throw e
+      })
+  if (!saved) return false
   if (!editing.value && saved.relation === 'SELF' && auth.isLoggedIn && !auth.user?.defaultProfile) {
     await profileApi.setDefault(saved.id).catch(() => null)
   }
@@ -79,8 +91,14 @@ async function save() {
       <p v-if="error" class="notice error" role="alert">{{ error }}</p>
     </form>
     <template #footer>
+      <p v-if="limitError" class="notice error limit" role="alert">{{ limitError }}</p>
       <button type="button" class="btn desktop-only" @click="close">取消</button>
       <MorphButton label="保存命盘" :action="save" />
     </template>
   </Modal>
 </template>
+
+<style scoped>
+.limit { flex: 1 0 100%; margin: 0; }
+:global(.overlay footer:has(.limit)) { flex-wrap: wrap; }
+</style>

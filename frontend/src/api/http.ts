@@ -21,6 +21,8 @@ declare module 'axios' {
   }
 }
 
+export const PROFILE_LIMIT_CODE = 40904
+
 export class ApiError extends Error {
   constructor(
     public code: number,
@@ -224,7 +226,10 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
     }
     const owner = quotaExhaustedOwner(err.code)
     if (owner) quotaHandlers?.exhausted(owner)
-    if (!config.silent && !disabled && !(owner && quotaHandlers)) {
+    // 档案超限由新建档案表单内联提示；上限可由后端配置，优先取后端文案中的数字
+    const profileLimit = err.code === PROFILE_LIMIT_CODE
+    if (profileLimit) err.message = '档案已达上限 ' + (/\d+/.exec(err.message)?.[0] ?? '200') + ' 条，请先删除不需要的档案'
+    if (!config.silent && !disabled && !profileLimit && !(owner && quotaHandlers)) {
       const detail = err.errors.map((e) => e.reason).join('；')
       toast(detail ? `${err.message}：${detail}` : err.message, 'error')
     }

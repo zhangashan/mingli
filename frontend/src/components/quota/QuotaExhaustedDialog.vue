@@ -16,7 +16,7 @@ const message = computed(() => {
     const grant = s && s.initialQuota > 0 ? `，新注册可得 ${s.initialQuota} 次免费测算` : ''
     return `游客每天的免费测算次数有限，明天 0 点（北京时间）恢复。登录或注册后即可继续${grant}。`
   }
-  return s && s.inviteReward > 0 ? `邀请好友注册使用本站，每成功邀请 1 人，您可获得 ${s.inviteReward} 次免费测算。` : '您的免费测算次数已用完，可查看邀请页面了解获取方式。'
+  return s && s.inviteReward > 0 ? `邀请好友注册本站，好友完成首次测算后，每成功邀请 1 人，您可获得 ${s.inviteReward} 次免费测算。` : '您的免费测算次数已用完，可查看邀请页面了解获取方式。'
 })
 function go(path: string, mode?: string) {
   quota.dismiss()

@@ -22,6 +22,7 @@ const router = createRouter({
         { path: 'meihua', name: 'meihua', component: () => import('@/views/MeihuaView.vue'), meta: { title: '梅花易数' } },
         { path: 'liuyao', name: 'liuyao', component: () => import('@/views/LiuyaoView.vue'), meta: { title: '六爻' } },
         { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
+        { path: 'notices/:id?', name: 'notices', component: () => import('@/views/NoticesView.vue'), meta: { title: '公告中心' } },
         { path: 'invite', name: 'invite', component: () => import('@/views/InviteView.vue'), meta: { title: '我的邀请' } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
         { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },
