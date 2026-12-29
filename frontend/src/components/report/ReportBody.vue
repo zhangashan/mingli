@@ -143,7 +143,7 @@ function vernacularOf(c: Report['sections'][number]['conclusions'][number]) {
     <SanmingTopics :report="report" />
 
     <CloudDivider />
-    <p class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
+    <p class="muted small disclaim">{{ report.topic === 'TIAO_HOU' || report.tiaoHou ? '依据《穷通宝鉴》调候取用法生成，独立于子平格局与扶抑' : '依据《子平真诠》（某知名大师评注）、《原注滴天髓》《滴天髓阐微》《渊海子平》四部典籍规则生成' }} · 规则库 v{{ report.ruleSetVersion }} · 仅供参考</p>
   </article>
 </template>
 

@@ -51,7 +51,7 @@ const SYSTEMS: SystemCard[] = [
   {
     seal: '六壬',
     tone: 'gold',
-    title: '小六壬马前课',
+    title: '小六壬',
     subtitle: '掌诀速览 · 六宫时辰对照笔记',
     desc: '收录 6 种传统起课方式与交互式掌诀盘，覆盖 31 个日常专题对照，便于核对手诀宫位、古籍原断与白话笔记。',
     highlights: ['6 种传统起课法', '交互式掌诀盘', '31 个日常专题对照'],
@@ -126,8 +126,8 @@ const CLASSICS: ClassicBook[] = [
   {
     seal: '评注',
     tone: '',
-    title: '《子平真诠评注》',
-    author: '沈孝瞻 原著 · 徐乐吾 评注',
+    title: '《子平真诠》',
+    author: '沈孝瞻 原著 · 某知名大师 评注',
     summary: '子平格局主干，覆盖月令用神、八格成败救应、相神喜忌与各格取运。',
   },
   {
@@ -148,13 +148,13 @@ const CLASSICS: ClassicBook[] = [
     seal: '穷通',
     tone: 'jade',
     title: '《穷通宝鉴》',
-    author: '《栏江网》 · 徐乐吾 评注本',
+    author: '《栏江网》 · 某知名大师 评注本',
     summary: '独立调候取用体系，10 天干 × 12 月令 120 组、808 条规则、1,166 处引文。',
   },
   {
     seal: '六壬',
     tone: 'gold',
-    title: '《小六壬马前课》',
+    title: '《不知名著作》',
     author: '传统民间掌诀古法',
     summary: '六宫掌诀、六种起课与 31 项生活事类占断，古法口诀与白话并呈。',
   },

@@ -227,8 +227,9 @@ class LiuyaoBatch3Test {
         Conclusion c = mainRules(go("method", "TIME").sections()).stream().filter(x -> x.ruleId().equals("LY-B3B-111")).findFirst().orElseThrow();
         assertTrue(c.ocr());
         assertEquals("据扫描本识别，个别字或有讹误", c.ocrNotice());
-        assertEquals("图解周易预测学：六爻占断真的很容易", c.book());
-        assertEquals("《图解周易预测学：六爻占断真的很容易》", c.source());
+        assertEquals("图解周易预测学：六爻占断真的很容易", rule("B-111").x().book());
+        assertEquals("不知名著作", c.book());
+        assertEquals("《不知名著作》", c.source());
         assertEquals("PDF", c.pageType());
         assertEquals("MAIN", c.boardSide());
         Conclusion d = rule("D2-019").view(List.of());
@@ -253,7 +254,7 @@ class LiuyaoBatch3Test {
             Sections s = E.sections(a, a);
             for (Conclusion c : mainRules(s)) {
                 assertNotEquals("alternative", c.relation());
-                assertNotEquals("吕文艺", c.lineage());
+                assertNotEquals("吕文艺", SET.rules.stream().filter(r -> r.id().equals(c.ruleId())).findFirst().map(r -> r.x() == null ? "" : r.x().lineage()).orElse(""));
                 assertNull(c.conflicts());
             }
             parts(s).forEach(l -> assertTrue(l.size() <= 24));

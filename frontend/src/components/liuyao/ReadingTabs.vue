@@ -2,6 +2,7 @@
 import { computed, shallowRef } from 'vue'
 import type { LiuyaoResult } from '@/api'
 import Icon from '@/components/ui/Icon.vue'
+import { ZHU_SCHOOL_LABEL } from './liuyao'
 import LiuyaoConclusion from './LiuyaoConclusion.vue'
 import type { LiuyaoConclusion as Conclusion } from '@/api'
 
@@ -39,7 +40,7 @@ const current = computed<Conclusion[]>(() => {
   }
 })
 const alternatives = computed(() => s.value.alternatives)
-const altTitle = computed(() => props.result.school === 'ZHU_CHENBIN' ? '另说（通行口径）' : '另说（朱辰彬体系等口径差异）')
+const altTitle = computed(() => props.result.school === 'ZHU_CHENBIN' ? '另说（通行口径）' : '另说（' + ZHU_SCHOOL_LABEL + '等口径差异）')
 </script>
 
 <template>

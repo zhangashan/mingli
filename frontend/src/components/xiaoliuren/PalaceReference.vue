@@ -43,7 +43,7 @@ const cites = computed(() => [...(props.citations ?? []), ...props.meta.palaceCi
       </div>
     </div>
     <div v-else-if="tab === 'cite'" class="stack">
-      <CitationCard v-for="(c, i) in cites" :key="i" :citation="c" />
+      <CitationCard system="xiaoliuren" v-for="(c, i) in cites" :key="i" :citation="c" />
     </div>
     <div v-else class="stack">
       <ConclusionCard v-for="c in meta.principles" :key="c.title" :c="c" compact />

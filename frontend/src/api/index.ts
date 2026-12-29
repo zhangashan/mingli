@@ -1,4 +1,5 @@
 import { ensureGuestSession, request } from './http'
+import { sanitizeLiuyao } from '@/utils/liuyaoText'
 import type * as T from './types'
 
 export * from './types'
@@ -59,10 +60,10 @@ export const meihuaApi = {
 
 export const liuyaoApi = {
   /** 六爻纳甲起卦与装卦研习 */
-  divine: (data: T.LiuyaoRequest) => request<T.LiuyaoResult>({ method: 'POST', url: '/liuyao/divine', data, anonymous: true, silent: true }),
-  version: () => request<T.LiuyaoVersion>({ method: 'GET', url: '/meta/liuyao/version', anonymous: true, silent: true }),
-  topics: () => request<T.LiuyaoTopicInfo[]>({ method: 'GET', url: '/meta/liuyao/topics', anonymous: true, silent: true }),
-  reference: () => request<T.LiuyaoReference>({ method: 'GET', url: '/meta/liuyao/reference', anonymous: true, silent: true }),
+  divine: (data: T.LiuyaoRequest) => request<T.LiuyaoResult>({ method: 'POST', url: '/liuyao/divine', data, anonymous: true, silent: true }).then(sanitizeLiuyao),
+  version: () => request<T.LiuyaoVersion>({ method: 'GET', url: '/meta/liuyao/version', anonymous: true, silent: true }).then(sanitizeLiuyao),
+  topics: () => request<T.LiuyaoTopicInfo[]>({ method: 'GET', url: '/meta/liuyao/topics', anonymous: true, silent: true }).then(sanitizeLiuyao),
+  reference: () => request<T.LiuyaoReference>({ method: 'GET', url: '/meta/liuyao/reference', anonymous: true, silent: true }).then(sanitizeLiuyao),
 }
 
 export const profileApi = {

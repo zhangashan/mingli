@@ -30,7 +30,7 @@ const SPIRITS = tables.spirits as Record<string, string[]>
 const GUASHEN = tables.guashen as Record<string, { 阳世: string; 阴世: string }>
 const STAGES = tables.stages as Record<string, Record<string, string>>
 
-interface Rule { id: string; title: string | null; level: string | null; text: string | null; plainText: string | null; sourceFile: string | null; sourceQuote: string | null; category?: string; topic?: string; ruleType?: string }
+interface Rule { id: string; title: string | null; level: string | null; text: string | null; plainText: string | null; sourceFile: string | null; sourceQuote: string | null; category?: string; topic?: string; ruleType?: string; school?: string }
 const RULES = ruleData as unknown as Record<'core' | 'coreB2' | 'topics' | 'topicsB2' | 'yingqi' | 'advanced' | 'xiangB2', Rule[]>
 
 const unwrap = <V>(w: unknown): V => ((w as { data?: V }).data ?? w) as V
@@ -424,12 +424,7 @@ const LEVEL_MAP: Record<string, T.LiuyaoLevel> = {
   MIXED: 'MIXED', mixed: 'MIXED',
   CAUTION: 'CAUTION', caution: 'CAUTION',
 }
-function bookOf(file: string | null): string {
-  if (!file) return '六爻古籍文献'
-  const parts = file.split('/')
-  const name = (parts[parts.length - 1] ?? file).replace(/\.txt$/i, '').replace(/[.\s]+$/g, '').replace(/^[《_]+|[》_]+$/g, '').trim()
-  return name || '六爻古籍文献'
-}
+const bookOf = (book: string | null): string => book || '不知名著作'
 function toConclusion(r: Rule, section: string, school: string): T.LiuyaoConclusion {
   const srcLevel = r.level ?? 'FAIR'
   const level = LEVEL_MAP[srcLevel] ?? 'FAIR'
@@ -445,7 +440,7 @@ function toConclusion(r: Rule, section: string, school: string): T.LiuyaoConclus
     category: r.category ?? r.ruleType ?? null,
     section,
     school: zhu ? 'ZHU_CHENBIN' : 'COMMON',
-    schoolLabel: zhu ? '朱辰彬' : '通行',
+    schoolLabel: zhu ? '某知名大师体系' : '通行',
     sourceLevel: srcLevel,
     positions: [],
     timing: null,
@@ -568,7 +563,7 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
   const topicRules = [...RULES.topics, ...RULES.topicsB2].filter((r) => (r.topic ?? '').toLowerCase() === topic.topic)
   const generalTopic = RULES.topics.filter((r) => r.topic === 'general')
   const topicList = topicRules.length ? topicRules : generalTopic
-  const zhu = [...RULES.coreB2, ...RULES.topicsB2].filter((r) => (r.sourceFile ?? '').includes('摇钱古卜'))
+  const zhu = [...RULES.coreB2, ...RULES.topicsB2].filter((r) => r.school === 'ZHU_CHENBIN')
   const altPool = zhu.length ? zhu : RULES.coreB2
 
   const xiang: T.LiuyaoConclusion[] = []
@@ -577,7 +572,7 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
   for (const pos of focus) {
     const y = ben.gua.yaos[pos - 1]
     const m = matrix.find((x) => x.liushen === y.liushen && x.liuqin === y.liuqin)
-    if (m) xiang.push(toConclusion({ id: 'LY-XIANG-' + pos, title: '第' + pos + '爻 ' + m.liushen + '临' + m.liuqin, level: 'FAIR', text: m.text ?? '', plainText: m.plainText ?? '', sourceFile: m.sourceFile ?? null, sourceQuote: m.sourceQuote ?? null }, 'xiangInsights', 'STANDARD'))
+    if (m) xiang.push(toConclusion({ id: 'xiang-' + pos, title: '第' + pos + '爻 ' + m.liushen + '临' + m.liuqin, level: 'FAIR', text: m.text ?? '', plainText: m.plainText ?? '', sourceFile: m.sourceFile ?? null, sourceQuote: m.sourceQuote ?? null }, 'xiangInsights', 'STANDARD'))
   }
   xiang.push(...pick(RULES.xiangB2, [], 2, seed).map((r) => toConclusion(r, 'xiangInsights', 'STANDARD')))
 
@@ -617,7 +612,7 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
     question: question || null,
     castTime: dt.solarDate + 'T' + dt.clock,
     school,
-    schoolName: school === 'ZHU_CHENBIN' ? '朱辰彬古卜体系' : '通行口径',
+    schoolName: school === 'ZHU_CHENBIN' ? '某知名大师体系' : '通行口径',
     ganzhi: {
       year: p.year, month: p.month, day: p.day, hour,
       yearGanZhi: p.year, monthGanZhi: p.month, dayGanZhi: p.day, hourGanZhi: hour,

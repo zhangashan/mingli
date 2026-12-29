@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { XlrConclusion } from '@/api'
 import CitationCard from '@/components/report/CitationCard.vue'
+import { formatBookTitle, formatSourceText } from '@/utils/bookTitle'
 import { POL_TEXT } from './xlr'
 
 defineProps<{ c: XlrConclusion; compact?: boolean }>()
@@ -20,8 +21,8 @@ defineProps<{ c: XlrConclusion; compact?: boolean }>()
       <p class="plain-text">{{ c.plainText }}</p>
     </div>
     <details class="cites">
-      <summary>典籍依据 · {{ c.citations[0]?.source }}</summary>
-      <div class="list"><CitationCard v-for="(ci, i) in c.citations" :key="i" :citation="ci" /></div>
+      <summary>典籍依据<template v-if="formatSourceText(c.citations[0]?.source) || formatBookTitle(c.citations[0]?.book)"> · {{ formatSourceText(c.citations[0]?.source) || formatBookTitle(c.citations[0]?.book) }}</template></summary>
+      <div class="list"><CitationCard system="xiaoliuren" v-for="(ci, i) in c.citations" :key="i" :citation="ci" /></div>
     </details>
   </article>
 </template>

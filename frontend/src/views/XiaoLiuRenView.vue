@@ -60,8 +60,8 @@ const folded = computed(() => result.value?.sections.filter((s) => s.key === 'wa
     <section class="hero">
       <Taiji class="hero-bg" :size="300" bagua />
       <div class="hero-text">
-        <div class="row"><span class="seal solid">马前课</span><span class="seal gold book">《小六壬马前课》</span></div>
-        <h1>小六壬 · 马前课</h1>
+        <div class="row"><span class="seal solid">六壬</span><span class="seal gold book">《不知名著作》</span></div>
+        <h1>小六壬</h1>
         <p>掐指起课，六宫流转。排地支、定六亲、装六神、起五星，以用神断吉凶，每条断语皆附原文出处。</p>
       </div>
       <div class="hero-side serif" aria-hidden="true"><span>掌</span><span>上</span><span>乾</span><span>坤</span></div>
@@ -114,7 +114,7 @@ const folded = computed(() => result.value?.sections.filter((s) => s.key === 'wa
 
       <PalaceReference v-model:selected="selected" :meta="meta" :citations="result?.methodCitations" />
       <CloudDivider />
-      <p class="muted small disclaim">知微札记 · 依据《小六壬马前课》整理 · 规则库 v{{ meta.version }} · 传统术数文献研习参考</p>
+      <p class="muted small disclaim">知微札记 · 依据《不知名著作》整理 · 规则库 v{{ meta.version }} · 传统术数文献研习参考</p>
     </template>
   </div>
 </template>

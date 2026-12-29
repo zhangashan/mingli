@@ -28,7 +28,7 @@ const plainOf = (c: SanmingConclusion) => c.plainText?.trim() || ''
     </div>
     <details v-if="conclusion.citations?.length" open class="cites">
       <summary>典籍依据 · {{ conclusion.citations.length }} 条</summary>
-      <div class="list"><CitationCard v-for="(ci, i) in conclusion.citations" :key="i" :citation="ci" /></div>
+      <div class="list"><CitationCard system="sanming" v-for="(ci, i) in conclusion.citations" :key="i" :citation="ci" /></div>
     </details>
   </div>
 </template>

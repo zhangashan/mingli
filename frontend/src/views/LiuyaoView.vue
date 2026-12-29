@@ -9,7 +9,7 @@ import NajiaBoard from '@/components/liuyao/NajiaBoard.vue'
 import ReadingTabs from '@/components/liuyao/ReadingTabs.vue'
 import ReferencePanel from '@/components/liuyao/ReferencePanel.vue'
 import { provideReadingFocus } from '@/components/liuyao/readingFocus'
-import { FALLBACK_TOPICS, normalizeTopics, type TopicOption } from '@/components/liuyao/liuyao'
+import { FALLBACK_TOPICS, normalizeTopics, schoolText, type TopicOption } from '@/components/liuyao/liuyao'
 
 const topics = shallowRef<TopicOption[]>(FALLBACK_TOPICS)
 const reference = shallowRef<LiuyaoReference | null>(null)
@@ -54,7 +54,7 @@ async function cast(req: LiuyaoRequest) {
 }
 
 const methodLabel = computed(() => result.value?.methodName ?? '')
-const schoolLabel = computed(() => result.value?.schoolName ?? '')
+const schoolLabel = computed(() => result.value ? schoolText(result.value.school, result.value.schoolName) : '')
 </script>
 
 <template>
@@ -85,7 +85,7 @@ const schoolLabel = computed(() => result.value?.schoolName ?? '')
             <span v-if="result.ruleSetVersion" class="muted small">规则库 v{{ result.ruleSetVersion }}</span>
           </div>
           <p v-if="result.question" class="question serif">备忘：{{ result.question }}</p>
-          <p v-for="n in result.castingNotes" :key="n" class="muted small cast-note">{{ n }}</p>
+          <p v-for="(n, i) in result.castingNotes" :key="i" class="muted small cast-note">{{ n }}</p>
         </section>
 
         <NajiaBoard :result="result" />

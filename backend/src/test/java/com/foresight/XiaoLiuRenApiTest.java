@@ -42,7 +42,7 @@ class XiaoLiuRenApiTest {
     @Test
     void metaIsPublic() throws Exception {
         JsonNode d = call(get("/api/v1/xiaoliuren/meta"), 200).get("data");
-        assertEquals("小六壬马前课", d.get("book").asText());
+        assertEquals("不知名著作", d.get("book").asText());
         assertEquals(6, d.get("palaces").size());
         assertEquals(6, d.get("modes").size());
         assertEquals(31, d.get("topics").size());

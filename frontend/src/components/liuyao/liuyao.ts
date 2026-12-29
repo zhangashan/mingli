@@ -1,4 +1,6 @@
-import type { Citation, LiuyaoAskContext, LiuyaoBoardSide, LiuyaoConclusion, LiuyaoDominantValue, LiuyaoHexagramInfo, LiuyaoHorizon, LiuyaoMethod, LiuyaoReference, LiuyaoRequest, LiuyaoSubsceneSource, LiuyaoTopicInfo } from '@/api'
+import type { LiuyaoAskContext, LiuyaoBoardSide, LiuyaoConclusion, LiuyaoDominantValue, LiuyaoHexagramInfo, LiuyaoHorizon, LiuyaoMethod, LiuyaoReference, LiuyaoRequest, LiuyaoSubsceneSource, LiuyaoTopicInfo } from '@/api'
+
+import { formatBookTitle, formatSourceText, normalizeBookTitle } from '@/utils/bookTitle'
 
 /** 六爻页面共用的展示常量与工具（字段以 backend dto/Liuyao.java 为准） */
 
@@ -57,21 +59,8 @@ export function levelGlyph(c: LiuyaoConclusion): string {
   return l === 'GOOD' ? '顺' : l === 'MIXED' ? '参' : l === 'CAUTION' ? '慎' : '平'
 }
 
-function cleanBook(file: string): { book: string; chapter: string } {
-  const parts = file.split('/')
-  const group = parts.length > 1 ? parts[0] : ''
-  const name = (parts[parts.length - 1] ?? file).replace(/\.txt$/i, '').replace(/[.\s]+$/g, '').replace(/^[《_]+|[》_]+$/g, '').trim()
-  return { book: name || '六爻古籍文献', chapter: group ? `六爻文献 · ${group}` : '六爻文献' }
-}
-
-/** 出处卡片：后端 source 已是「《书名》」形式，quote 为原文摘录 */
-export function citationsOf(c: LiuyaoConclusion): Citation[] {
-  const src = (c.source ?? '').trim()
-  const quote = (c.quote ?? '').trim()
-  if (!src && !quote) return []
-  const book = src.replace(/^《|》$/g, '') || '六爻古籍文献'
-  return [{ book, chapter: '六爻文献', lineStart: 0, lineEnd: 0, quote: quote || c.text, note: null, source: src || null }]
-}
+/** 是否显示出处卡片 */
+export const hasSource = (c: LiuyaoConclusion) => Boolean((c.source ?? '').trim() || (c.quote ?? '').trim() || c.book || c.page)
 
 /* ---------- 细化问事 ---------- */
 export const DOMINANT_VALUES: LiuyaoDominantValue[] = ['年', '月', '日', '时']
@@ -108,7 +97,9 @@ export function contextTags(ctx: LiuyaoAskContext | null | undefined): { label: 
 /* ---------- 第三批条目 ---------- */
 export const DEFAULT_OCR_NOTICE = '据扫描本识别，个别字或有讹误'
 export const hasPagedSource = (c: LiuyaoConclusion) => Boolean(c.book || c.page)
-export const bookName = (c: LiuyaoConclusion) => (c.book || c.source || '').trim().replace(/^《|》$/g, '') || '六爻古籍文献'
+const LIUYAO_BOOK = '六爻古籍文献'
+export const bookName = (c: LiuyaoConclusion) => normalizeBookTitle(c.book || c.source, LIUYAO_BOOK).name
+export const bookTitle = (c: LiuyaoConclusion) => formatBookTitle(c.book || c.source, LIUYAO_BOOK)
 
 /** 「12」→ 第 12 页；「12-13」→ 第 12–13 页；「L5-18」→ 第 5–18 行 */
 export function formatPage(page: string | number | null | undefined, pageType?: string | null): string {
@@ -122,23 +113,43 @@ export function formatPage(page: string | number | null | undefined, pageType?: 
 }
 
 export function pagedSourceText(c: LiuyaoConclusion): string {
-  return ['《' + bookName(c) + '》', c.chapter?.trim() ?? '', formatPage(c.page, c.pageType)].filter(Boolean).join(' · ')
+  return [bookTitle(c), c.chapter?.trim() ?? '', formatPage(c.page, c.pageType)].filter(Boolean).join(' · ')
 }
 
-const CLASSIC_SEALS: [string, string, string][] = [
-  ['增删卜易', '增删', ''], ['卜筮正宗', '正宗', 'ink'], ['卜筮全书', '卜筮', ''], ['火珠林', '火珠', ''],
-  ['易冒', '易冒', 'jade'], ['易隐', '易隐', 'ink'], ['易林补遗', '易林', 'jade'],
-]
-export function sealOf(book: string): { text: string; tone: string; classic: boolean } {
-  const hit = CLASSIC_SEALS.find(([name]) => book.includes(name))
-  return hit ? { text: hit[1], tone: hit[2], classic: true } : { text: '六爻', tone: 'gold', classic: false }
+/** 第三批中的古籍两组由 ruleId 判定，不依赖书名 */
+export const isClassicRule = (c: LiuyaoConclusion) => /^LY-B3D[12]-/.test(c.ruleId ?? '')
+/** 古籍专属印章只在已判定为古籍条目后选用 */
+const CLASSIC_SEALS: Record<string, [string, string]> = {
+  增删卜易: ['增删', ''], 卜筮正宗: ['正宗', 'ink'], 卜筮全书: ['卜筮', ''], 火珠林: ['火珠', ''],
+  易冒: ['易冒', 'jade'], 易隐: ['易隐', 'ink'], 易林补遗: ['易林', 'jade'], 黄金策: ['金策', 'jade'],
 }
-/** 古籍两组（D1、D2）保留「古文原典」，其余讲义类条目正文为整理文字 */
-export const textLabel = (c: LiuyaoConclusion) => (hasPagedSource(c) && !c.ruleId?.startsWith('LY-B3D') && !sealOf(bookName(c)).classic ? '条文要义' : '古文原典')
+export function sealOf(c: LiuyaoConclusion): { text: string; tone: string } {
+  if (!isClassicRule(c)) return { text: '研习', tone: 'anon' }
+  const hit = CLASSIC_SEALS[bookName(c)]
+  return hit ? { text: hit[0], tone: hit[1] } : { text: '六爻', tone: 'gold' }
+}
+/** 古籍条目保留「古文原典」，其余讲义类条目正文为整理文字 */
+export const textLabel = (c: LiuyaoConclusion) => (hasPagedSource(c) && !isClassicRule(c) ? '条文要义' : '古文原典')
+
+/** 体系名与起卦工作台的选项统一 */
+export const ZHU_SCHOOL_LABEL = '某知名大师体系'
+export const schoolText = (school: string | null | undefined, label: string | null | undefined) => (school === 'ZHU_CHENBIN' ? ZHU_SCHOOL_LABEL : label ?? '')
 
 export const RELATIONS: Record<string, { badge: string; desc: string }> = {
   variant: { badge: '互参', desc: '与已有条文同源或相近，另有补充、收窄或调整' },
   alternative: { badge: '另说', desc: '与已有条文说法不同，并列以供对照' },
+}
+
+export interface TitleRef { key: string; title: string }
+/** 标题与编号一一对应，以编号为 key；只略过缺标题的项，不按文字去重 */
+export function titleRefs(titles: string[] | undefined, ids: string[] | undefined): TitleRef[] {
+  if (!Array.isArray(titles)) return []
+  const out: TitleRef[] = []
+  titles.forEach((t, i) => {
+    const title = typeof t === 'string' ? t.trim() : ''
+    if (title) out.push({ key: (ids?.[i] ?? '') + '#' + i, title })
+  })
+  return out
 }
 
 export const boardSideOf = (c: LiuyaoConclusion): LiuyaoBoardSide => (c.boardSide === 'CHANGED' ? 'CHANGED' : 'MAIN')
@@ -151,14 +162,14 @@ export function nowLocalInput(): string {
 }
 
 /* ---------- 速查面板 ---------- */
-export interface RefItem { title: string; meta: string[]; text: string; plainText: string; source: string; quote: string; group?: string; label?: string; category?: string; id?: string; links?: { id: string; title: string }[] }
+export interface RefItem { title: string; meta: string[]; text: string; plainText: string; source: string; quote: string; group?: string; label?: string; category?: string; id?: string; links?: TitleRef[] }
 export interface RefGroup { key: string; label: string; items: RefItem[]; searchable?: boolean; grouped?: boolean; categorized?: boolean; paged?: boolean }
 
 const str = (v: unknown) => (v == null ? '' : String(v))
 const arr = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : [])
 const rows = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Record<string, unknown>[]) : [])
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {})
-const srcOf = (x: Record<string, unknown>) => str(x.source) || (x.sourceFile ? '《' + cleanBook(str(x.sourceFile)).book + '》' : '')
+const srcOf = (x: Record<string, unknown>) => formatSourceText(str(x.source))
 
 const SECTION_LABEL: Record<string, string> = {
   wangshuai: '用神与旺衰', dongbian: '动变分析', topicReadings: '专题断语', yingqi: '应期参考', advanced: '高层要诀', xiangInsights: '类象取象',
@@ -196,7 +207,7 @@ function numbersItems(n: Record<string, unknown>): RefItem[] {
       text: '', plainText: '', source: srcOf(obj(n.guaNumbersSource)), quote: str(obj(n.guaNumbersSource).sourceQuote), group: '八卦卦数',
     })
   }
-  for (const r of rows(n.rules)) out.push({ title: str(r.title), meta: [], text: str(r.summary), plainText: str(r.plainText), source: srcOf(r), quote: str(r.sourceQuote), group: '取数规则' })
+  for (const r of rows(n.rules)) out.push({ id: str(r.ruleId ?? r.id) || undefined, title: str(r.title), meta: [], text: str(r.summary), plainText: str(r.plainText), source: srcOf(r), quote: str(r.sourceQuote), group: '取数规则' })
   return out
 }
 
@@ -210,7 +221,7 @@ function guashenItems(g: Record<string, unknown>): RefItem[] {
     out.push({ title: str(c.name) || '月卦身起法', meta, text: [str(c.rule), ...arr(c.steps)].join(' '), plainText: '', source: srcOf(c), quote: str(c.sourceQuote), group: '起法' })
     for (const o of rows(c.otherScopes)) out.push({ title: str(o.name), meta: [], text: str(o.summary), plainText: '', source: srcOf(c), quote: str(o.sourceQuote), group: '起法' })
   }
-  for (const r of rows(g.rules)) out.push({ title: str(r.title), meta: [], text: str(r.summary), plainText: str(r.plainText), source: srcOf(r), quote: str(r.sourceQuote), group: '卦身条文' })
+  for (const r of rows(g.rules)) out.push({ id: str(r.ruleId ?? r.id) || undefined, title: str(r.title), meta: [], text: str(r.summary), plainText: str(r.plainText), source: srcOf(r), quote: str(r.sourceQuote), group: '卦身条文' })
   return out
 }
 
@@ -224,7 +235,7 @@ function hexagramItems(list: LiuyaoHexagramInfo[]): RefItem[] {
 
 export function referenceGroups(ref: LiuyaoReference | null | undefined, known?: Map<string, string>): RefGroup[] {
   if (!ref) return []
-  const notes = Array.isArray(ref.methodNotes) ? ref.methodNotes : []
+  const notes = (Array.isArray(ref.methodNotes) ? ref.methodNotes : []).filter((c) => c.title || c.text || c.plainText)
   const titles = new Map([...notes.map((c): [string, string] => [c.ruleId, c.title]), ...(known ?? [])])
   return [
     { key: 'liushen', label: '六神临六亲', items: rows(ref.liushenLiuqin).map((x) => ({ title: `${str(x.liushen)}临${str(x.liuqin)}`, meta: arr(x.keywords), text: str(x.text), plainText: str(x.plainText), source: srcOf(x), quote: str(x.sourceQuote) })) },
@@ -238,15 +249,15 @@ export function referenceGroups(ref: LiuyaoReference | null | undefined, known?:
       key: 'methodNotes', label: '方法参考', searchable: true, grouped: true, categorized: true, paged: true,
       items: notes.map((c) => ({
         id: c.ruleId, title: c.title, category: categoryLabel(c.category),
-        meta: [sectionLabel(c.section), categoryLabel(c.category), c.lineage || c.schoolLabel || ''].filter(Boolean),
-        label: textLabel(c) === '条文要义' ? '要义' : '古文', text: c.text, plainText: c.plainText ?? '', source: hasPagedSource(c) ? pagedSourceText(c) : c.source ?? '', quote: c.quote ?? '', group: sectionLabel(c.section) || '其他',
+        meta: [sectionLabel(c.section), categoryLabel(c.category), c.lineage || schoolText(c.school, c.schoolLabel)].filter(Boolean),
+        label: textLabel(c) === '条文要义' ? '要义' : '古文', text: c.text, plainText: c.plainText ?? '', source: hasPagedSource(c) ? pagedSourceText(c) : formatSourceText(c.source), quote: c.quote ?? '', group: sectionLabel(c.section) || '其他',
       })),
     },
     {
       key: 'conflicts', label: '诸家分歧',
-      items: (Array.isArray(ref.conflicts) ? ref.conflicts : []).map((x) => ({
-        title: x.point, meta: x.ruleIds?.length ? ['关联条文 ' + x.ruleIds.length + ' 条'] : [], text: '', plainText: x.note ?? '', source: '', quote: '',
-        links: (x.ruleIds ?? []).map((id) => ({ id, title: titles.get(id) ?? '' })),
+      items: (Array.isArray(ref.conflicts) ? ref.conflicts : []).filter((x) => x.point || x.note).map((x, idx) => ({
+        id: 'conflict#' + idx, title: x.point, meta: x.ruleIds?.length ? ['关联条文 ' + x.ruleIds.length + ' 条'] : [], text: '', plainText: x.note ?? '', source: '', quote: '',
+        links: titleRefs(x.ruleTitles?.length ? x.ruleTitles : (x.ruleIds ?? []).map((id) => titles.get(id) ?? ''), x.ruleIds),
       })),
     },
   ]

@@ -224,11 +224,16 @@ public class LiuyaoLoader {
             }
             set.subscenes.configure(map.path("batch3"));
             for (Rule r : set.rules) if (r.x() != null) for (String to : r.x().relatedTo())
-                check(ids.contains(to) || relatedExtra.contains(to), r.id() + " relatedTo 引用未知规则 " + to);
+                check(ids.contains(to) || relatedExtra.containsKey(to), r.id() + " relatedTo 引用未知规则 " + to);
             for (SystemConflict c : set.conflicts) for (String id : c.ruleIds()) check(ids.contains(id), "conflicts 引用未知规则 " + id);
             JsonNode st = map.at("/batch3/triggerStats");
             set.mapping = new TriggerMapping(mapped + degraded.size(), mapped, degraded.size(),
                     st.path("exactInBaseline").asInt(), st.path("recombined").asInt(), Map.copyOf(degraded));
+            Map<String, String> titles = new HashMap<>(relatedExtra);
+            for (Rule r : set.rules) titles.put(r.id(), r.title());
+            titles.replaceAll((k, v) -> Anonymizer.INSTANCE.text(v));
+            set.rules.replaceAll(r -> r.published(titles));
+            set.conflicts.replaceAll(c -> new SystemConflict(c.point(), c.note(), c.ruleIds(), LiuyaoRuleSet.titlesOf(c.ruleIds(), titles)));
             paged.clear();
             for (var s : sides.values()) for (String id : s) check(ids.contains(id), "engine-map 引用未知规则 " + id);
             map.path("triggers").fieldNames().forEachRemaining(id -> check(used.contains(id), "engine-map 引用未知规则 " + id));
@@ -245,6 +250,7 @@ public class LiuyaoLoader {
             }
             for (Rule r : set.rules) check(r.topic() == null || set.topics.containsKey(r.topic()), r.id() + " 专题未知 " + r.topic());
             loadXiang();
+            publish();
             set.documents = sources.size();
             sources.clear();
             squeezed.clear();
@@ -401,11 +407,12 @@ public class LiuyaoLoader {
             throw fail("规则 " + id + " 条件无效: " + e.getMessage());
         }
         return new Rule(id, mod, cat, section(mod, cat, id), topic, str(r, "title", id), level, raw, str(r, "text", id),
-                str(r, "plainText", id), title(file), file, quote, c, desc, side, order, timing, r.path("timingRule").asText(null), null);
+                str(r, "plainText", id), title(file), file, quote, c, desc, side, order, timing, r.path("timingRule").asText(null), null, null);
     }
 
     // ------------------------------------------------------------ batch 3
-    private final Set<String> coreFields = new HashSet<>(), relatedExtra = new HashSet<>();
+    private final Set<String> coreFields = new HashSet<>();
+    private final Map<String, String> relatedExtra = new HashMap<>();
     private final Map<String, PagedSource> paged = new HashMap<>();
     private final Map<String, List<String>> conflictOf = new HashMap<>();
     private final Map<String, String> degraded = new LinkedHashMap<>();
@@ -413,7 +420,7 @@ public class LiuyaoLoader {
 
     private void xiangIds() {
         JsonNode n = json("rules/xiang/numbers_and_guashan.json");
-        for (String p : List.of("/guashen/rules", "/numbers/rules")) n.at(p).forEach(x -> relatedExtra.add(x.path("id").asText()));
+        for (String p : List.of("/guashen/rules", "/numbers/rules")) n.at(p).forEach(x -> relatedExtra.put(x.path("id").asText(), str(x, "title", "numbers_and_guashan")));
     }
 
     private static final Set<String> TOPICS = Set.of("GENERAL WEALTH CAREER MARRIAGE HOUSING TRAVEL LOST_ITEM STUDY COOPERATION HEALTH AUSPICIOUS_DATE ANNUAL".split(" "));
@@ -451,7 +458,7 @@ public class LiuyaoLoader {
         if (mod.equals("coreB3")) {
             for (String f : strs(arr(meta.get("newFields"), 64, "meta.newFields"))) check(Ext.FIELDS.contains(f), file + " 新字段未实现: " + f);
             for (JsonNode c : arr(meta.get("conflicts"), 11, "meta.conflicts")) {
-                SystemConflict sc = new SystemConflict(str(c, "point", "conflicts"), str(c, "note", "conflicts"), strs(arr(c.get("rules"), -1, "conflicts")));
+                SystemConflict sc = new SystemConflict(str(c, "point", "conflicts"), str(c, "note", "conflicts"), strs(arr(c.get("rules"), -1, "conflicts")), List.of());
                 set.conflicts.add(sc);
                 for (String id : sc.ruleIds()) conflictOf.computeIfAbsent(id, k -> new ArrayList<>()).add(sc.point());
             }
@@ -545,7 +552,7 @@ public class LiuyaoLoader {
             Extra x = new Extra(classic, book, loc.text(), loc.lines() ? "LINE" : "PDF", r.path("chapter").asText(null),
                     notice, lineage, rel, related, r.path("note").asText(null), conflicts, changed);
             set.rules.add(new Rule(id, mod, cat, sec, topic, str(r, "title", id), level, level, str(r, "text", id),
-                    str(r, "plainText", id), "《" + book + "》", f, quote, c, desc, side, order, timing, null, x));
+                    str(r, "plainText", id), "《" + book + "》", f, quote, c, desc, side, order, timing, null, x, null));
         }
     }
 
@@ -579,7 +586,7 @@ public class LiuyaoLoader {
 
     private void xiang(String key, String cat, String title, JsonNode n) {
         String text = n.has("text") ? n.get("text").asText() : n.path("summary").asText(n.path("coreNature").asText());
-        set.xiang.put(key, new Xiang("LY-XIANG-" + n.path("id").asText(n.path("key").asText(key)), cat, title, text,
+        set.xiang.put(key, Xiang.of("LY-XIANG-" + n.path("id").asText(n.path("key").asText(key)), cat, title, text,
                 n.path("plainText").asText(text), title(normalizeFile(n.path("sourceFile").asText())), n.path("sourceQuote").asText()));
     }
 
@@ -626,5 +633,26 @@ public class LiuyaoLoader {
                 named(yw.get("zodiacInference")), named(num.get("numbers")), named(num.get("guashen")), tris,
                 set.ordered.stream().map(Gua::info).toList(),
                 set.rules.stream().filter(x -> x.when() == null).map(x -> x.view(List.of())).toList(), lv, List.copyOf(set.conflicts));
+    }
+
+    /** 校验全部通过后，生成对外输出的匿名化版本。 */
+    private void publish() {
+        Anonymizer a = Anonymizer.INSTANCE;
+        Reference r = set.reference;
+        Map<String, String> lv = new LinkedHashMap<>();
+        r.levels().forEach((k, v) -> lv.put(k, a.text(v)));
+        set.publicReference = new Reference(r.ruleSetVersion(), a.tree(r.liushenOverview()), a.tree(r.liushenLiuqin()), a.tree(r.yaowei()),
+                a.tree(r.dizhi()), a.tree(r.wuxingIndustries()), a.tree(r.industryCrossReference()), a.tree(r.zodiacInference()),
+                a.tree(r.numbers()), a.tree(r.guashen()), r.trigrams(), r.hexagrams(), r.methodNotes(), lv,
+                r.conflicts().stream().map(c -> new SystemConflict(a.text(c.point()), a.text(c.note()), c.ruleIds(), c.ruleTitles())).toList());
+        set.publicTopics = new LinkedHashMap<>();
+        set.topics.forEach((k, t) -> set.publicTopics.put(k, new TopicInfo(t.code(), a.text(t.title()), t.defaultYongshen(),
+                t.defaultYongshenCode(), a.text(t.defaultYongshenText()), a.text(t.description()), t.topic(), a.text(t.name()),
+                a.text(t.yuanshen()), a.text(t.jishen()), a.text(t.choushen()), a.text(t.auxSignals()), a.text(t.notes()),
+                t.order(), t.ruleCount(), a.text(t.subscenes()))));
+        Map<String, String> why = new HashMap<>();
+        TriggerMapping m = set.mapping;
+        m.degradedReasons().forEach((k, v) -> why.put(k, a.text(v)));
+        set.mapping = new TriggerMapping(m.rules(), m.mapped(), m.degraded(), m.exactOccurrences(), m.recombinedOccurrences(), Map.copyOf(why));
     }
 }

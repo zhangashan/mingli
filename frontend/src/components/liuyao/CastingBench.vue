@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, reactive, shallowRef } from 'vue'
 import type { LiuyaoGender, LiuyaoMethod, LiuyaoRequest, LiuyaoSchool } from '@/api'
 import Icon from '@/components/ui/Icon.vue'
 import AskDetailFields from './AskDetailFields.vue'
-import { askDetailParams, emptyAskDetail, type AskDetail, COIN_VALUE_NAME, LINE_NAMES, METHODS, YONGSHEN_OVERRIDES, nowLocalInput, type TopicOption } from './liuyao'
+import { askDetailParams, emptyAskDetail, type AskDetail, COIN_VALUE_NAME, LINE_NAMES, METHODS, YONGSHEN_OVERRIDES, ZHU_SCHOOL_LABEL, nowLocalInput, type TopicOption } from './liuyao'
 import { HEXAGRAM_OPTIONS } from './hexagrams'
 
 const props = defineProps<{ topics: TopicOption[]; busy: boolean }>()
@@ -283,7 +283,7 @@ function lineClass(v: number | null) {
           <span class="label" id="ly-school-label">研习体系</span>
           <div class="seg block" role="radiogroup" aria-labelledby="ly-school-label">
             <button type="button" role="radio" :aria-checked="school === 'STANDARD'" @click="school = 'STANDARD'">通行</button>
-            <button type="button" role="radio" :aria-checked="school === 'ZHU_CHENBIN'" @click="school = 'ZHU_CHENBIN'">朱辰彬另说</button>
+            <button type="button" role="radio" :aria-checked="school === 'ZHU_CHENBIN'" @click="school = 'ZHU_CHENBIN'">{{ ZHU_SCHOOL_LABEL }}</button>
           </div>
         </div>
       </div>

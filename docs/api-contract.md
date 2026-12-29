@@ -174,7 +174,7 @@
 
 ```json
 {
-  "book": "子平真诠评注",
+  "book": "子平真诠（某知名大师评注）",
   "chapter": "九、论用神成败救应",
   "lineStart": 958,
   "lineEnd": 958,
@@ -183,10 +183,11 @@
 }
 ```
 
-- `book`：`原注滴天髓` 或 `子平真诠评注`。
+- `book`：`原注滴天髓` 或 `子平真诠（某知名大师评注）`（源书《子平真诠评注》的对外写法，其余模块见 2.7）。
 - `lineStart`/`lineEnd`：对应原始 Markdown 文件的行号。
-- `quote`：原文摘录，保留原字，不改错字。
-- `note`：补充说明，例如“《子平真诠评注》转述《滴天髓征义》”；无则为 null。
+- `quote`：原文摘录，保留原字，不改错字；其中涉及的现代书名、人名按 2.7 替换。
+- `note`：补充说明，例如“《子平真诠》（某知名大师评注）转述《滴天髓》（某知名大师评注）”；无则为 null。
+- `source`：三命通会、梅花易数、小六壬等模块的引文另带此字段，取值见 2.7；子平与穷通宝鉴的引文不输出。
 
 ### 2.5 报告结论 `Conclusion`
 
@@ -199,7 +200,7 @@
   "level": null,
   "tags": ["格局", "官格"],
   "school": "ANY",
-  "citations": [ { "book": "子平真诠评注", "chapter": "九、论用神成败救应", "lineStart": 958, "lineEnd": 958, "quote": "官逢财印，又无刑冲破害，官格成也", "note": null } ]
+  "citations": [ { "book": "子平真诠（某知名大师评注）", "chapter": "九、论用神成败救应", "lineStart": 958, "lineEnd": 958, "quote": "官逢财印，又无刑冲破害，官格成也", "note": null } ]
 }
 ```
 
@@ -238,6 +239,29 @@
   "trend": [ { "year": 2024, "ganZhi": "甲辰", "level": "MIXED" }, { "year": 2025, "ganZhi": "乙巳", "level": "FAIR" } ]
 }
 ```
+
+### 2.7 出处匿名化输出口径
+
+接口输出对现代资料的书名、作者和内部文件名做统一替换。替换只发生在输出层，内部规则、回源校验和入库记录保持原样；历史记录与分享页同样按本节输出。名单与替换规则集中在 `backend/src/main/resources/rules/anonymize.json`。
+
+| 模块 | 来源 | `book` 输出 | `source` 输出 |
+|---|---|---|---|
+| 八字 | 《子平真诠评注》 | `子平真诠（某知名大师评注）` | 不输出 |
+| 八字 | 原注滴天髓、滴天髓阐微、渊海子平 | 保留原名，如 `原注滴天髓` | 不输出 |
+| 穷通宝鉴 | 《穷通宝鉴评注》 | `穷通宝鉴（某知名大师评注）` | 不输出 |
+| 三命通会 | 《三命通会》（原内部文件 `sanming_wan_utf8.txt`、`sanming_pdf_clean.txt`） | `《三命通会》` | `《三命通会》（万民英）` |
+| 梅花易数 | 邵雍原典（原 `梅花易数-宋-邵雍.txt`） | `《梅花易数》` | `《梅花易数》（邵雍）` |
+| 梅花易数 | 卦辞（原 `卦辞.txt`；目前仅用于内部校验，接口暂不输出，此处为预留映射） | `《周易·卦辞》` | `《周易》` |
+| 梅花易数 | 现代参考资料 | `《不知名著作》` | `不知名著作` |
+| 小六壬 | 《小六壬马前课》（`GET /xiaoliuren/meta` 的 `book` 及各引文） | `不知名著作` | 引文为 `《不知名著作·章节》` |
+| 六爻 | 现代文献 | `不知名著作` | `《不知名著作》` |
+| 六爻 | 古籍 | 保留原名，如 `增删卜易` | 保留原名，如 `《增删卜易》` |
+
+- 评注本在 `book` 中不带外层书名号，由前端展示时加书名号；在 `text`、`plainText`、`quote`、`note` 等文字中写作 `《子平真诠》（某知名大师评注）`、`《滴天髓》（某知名大师评注）`、`《穷通宝鉴》（某知名大师评注）`。
+- 徐乐吾等现代人名输出为 `某知名大师`；同一段文字出现多位时，按首次出现顺序记为 `某知名大师（甲）`、`某知名大师（乙）`……。沈孝瞻、刘基、任铁樵、徐大升、万民英、邵雍等古人保留原名。
+- 「汇刊本」等现代出版物名称改为「他本」并去掉页码。梅花附注中的「第N节课」、课程页码等讲课痕迹删除，正文中的「讲义」改为中性表述。
+- 各模块输出均不出现内部 `.txt` 文件名。六爻保留的古籍合集如需输出 `sourceFile`，写作 `六爻古籍合集`。
+- 用户输入的回显（如 `question`、姓名）不改写。匿名化不改变字段结构。调用方不要再按旧书名或内部文件名做判断。
 
 ---
 
@@ -443,6 +467,77 @@
 **`POST /readings/{id}/share`**：`{ "showBirthDate": false }`（默认 false）。响应：`{ "shareToken": "s_...", "shareUrl": "/share/s_..." }`。
 
 **`GET /share/{shareToken}`**：返回 `{ "chart": Chart, "report": Report, "birthVisible": false }`；`birthVisible = false` 时 `chart.calendar` 中的日期时间字段为 null，只保留四柱。
+
+### 3.8 六爻（规则库 liuyao-1.1.0）
+
+| 方法与路径 | 鉴权 | 说明 |
+|---|---|---|
+| `POST /liuyao/divine` | 可选 | 起卦推演，结果不落库 |
+| `GET /meta/liuyao/topics` | 无 | 专题列表 |
+| `GET /meta/liuyao/version` | 无 | 规则库版本与统计 |
+| `GET /meta/liuyao/reference` | 无 | 速查资料、方法说明与体系分歧 |
+
+本节列出 1.1.0 新增字段与输出口径。
+
+**体系**
+
+| `school` 代码 | `schoolName` |
+|---|---|
+| `STANDARD`（缺省） | `通行口径` |
+| `ZHU_CHENBIN` | `某知名大师体系` |
+
+- 枚举代码保持不变，仅供程序使用；界面展示用 `schoolName` / `schoolLabel`。
+- 结论的 `school` / `schoolLabel`：`COMMON` 通行、`STANDARD` 通行口径、`ZHU_CHENBIN` 某知名大师体系、`OTHER` 一家之说。
+
+**`POST /liuyao/divine` 新增请求字段**（均可选；取值非法返回 400 / 40001）
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `subscene` | string | 细分场景，可选值见 `GET /meta/liuyao/topics` 各项的 `subscenes`。缺省时在本专题的场景中推断：先看取用（改取非世爻时，含「行人」场景的专题取「行人」），再按 `question` 关键词匹配，否则取专题默认场景。填了 `question` 但匹配不上时，只保留专题本身固有的默认场景 |
+| `dominantValue` | string | 主事四值：`年` / `月` / `日` / `时` |
+| `isMajorMatter` | boolean | 是否重大事项 |
+| `horizon` | string | 时间跨度：`一日内` / `数日` / `一日至一月` / `一月至一年` / `一年以上` / `近期` / `远期`。前三项同时匹配「近期」规则，「一月至一年」「一年以上」同时匹配「远期」规则 |
+
+未提供 `dominantValue`、`isMajorMatter`、`horizon` 时，依赖这些条件的第三批规则不触发。
+
+**响应 `context`**：本次实际采用的问事情境。
+
+```json
+"context": { "subscenes": ["讨账"], "subsceneSource": "REQUEST", "dominantValue": "月", "isMajorMatter": false, "horizon": "一日至一月" }
+```
+
+- `subscenes`：采用的细分场景，可为多个或空数组。
+- `subsceneSource`：`REQUEST` 请求指定 / `QUESTION` 由问句推断 / `TOPIC` 按专题确定 / `NONE` 无场景。
+- `dominantValue`、`isMajorMatter`、`horizon`：未提供时为 null。
+
+**结论（Conclusion）附加字段**：仅第三批条目输出，基线条目省略；无值的附加字段同样省略。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `book` | string | 书名，不带书名号；口径见 2.7 |
+| `page` / `pageType` | string | 出处位置，如 `12`、`12-13`（`PDF` 页码）或 `L5-18`（`LINE` 行号） |
+| `chapter` | string | 篇章 |
+| `ocr` / `ocrNotice` | boolean / string | 是否据扫描本识别及相应提示 |
+| `lineage` | string | 所属一家，现代人物为 `某知名大师` |
+| `relation` | string | 与已有规则的关系：`new` 新增 / `variant` 变体 / `alternative` 另说 |
+| `relatedTo` | string[] | 关联规则编号，无关联时为空数组 |
+| `relatedTitles` | string[] | 关联规则标题，与 `relatedTo` 一一对应，供界面展示 |
+| `note` | string | 说明 |
+| `conflicts` | string[] | 所属体系分歧点（对应 reference 中 `conflicts[].point`），无则省略 |
+| `boardSide` | string | `MAIN` 主卦 / `CHANGED` 变卦 |
+
+`relation = alternative`、带 `conflicts` 或属不重旺衰一家的条目列入 `sections.alternatives`。
+
+**`GET /meta/liuyao/topics`**：每项新增 `subscenes`（string[]），没有细分场景时为空数组。
+
+**`GET /meta/liuyao/reference`**：新增 `conflicts` 数组，每项 `{ point, note, ruleIds, ruleTitles }`。`ruleIds` 为该分歧涉及的规则编号，`ruleTitles` 为一一对应的标题。`methodNotes` 中的条目同上述结论结构。
+
+**`GET /meta/liuyao/version`**：新增 `moduleStats`（各模块 `{ total, evaluable, reference }`）和 `triggerMapping`（触发词映射统计 `{ rules, mapped, degraded, exactOccurrences, recombinedOccurrences, degradedReasons }`，`degradedReasons` 以规则编号为键）。
+
+**文字口径**（除 2.7 外）
+
+- 现代文字中「占卜」作「占断」、「算命」作「推演」，以「古卜」指代流派时改称「该派」；古籍原文（`quote`、`sourceQuote`）不改这些用词。
+- `text`、`plainText`、`note`、`condition` 等显示文字中不出现规则编号。`ruleId`、`relatedTo`、`conflicts[].ruleIds` 等标识字段保留，前端展示时改用 `relatedTitles`、`ruleTitles`。
 
 ---
 

@@ -1,1212 +1,1212 @@
 [
- {
-  "topic": "CAREER",
-  "section": "pattern",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-09-ZG-CHENG-001",
-   "title": "官格成",
-   "text": "月令正官，得财或印辅助，又无刑冲破害，官格成。",
-   "plainText": "月令是正官，又有财星或印星来辅助，命局中也没有刑、冲、破、害来破坏，这样的官格就算成立，格局基础较好。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "格局",
-    "官格"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "九、论用神成败救应",
-     "lineStart": 958,
-     "lineEnd": 958,
-     "quote": "官逢财印，又无刑冲破害，官格成也",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "OVERALL",
-  "section": "pattern",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-09-CAI-JIU-005",
-   "title": "败中有救",
-   "text": "财虽逢比劫，但透食伤化劫生财，为败中有救。",
-   "plainText": "财星虽然遇到比肩、劫财来分夺，但天干透出食神或伤官，能把比劫的力量转化过去再生财，所以格局虽有破绽，仍有补救的余地。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "格局",
-    "救应"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "九、论用神成败救应",
-     "lineStart": 1023,
-     "lineEnd": 1023,
-     "quote": "财逢劫而透食以化之",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "WEALTH",
-  "section": "pattern",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-09-CAI-JIU-005",
-   "title": "败中有救",
-   "text": "财虽逢比劫，但透食伤化劫生财，为败中有救。",
-   "plainText": "财星虽然遇到比肩、劫财来分夺，但天干透出食神或伤官，能把比劫的力量转化过去再生财，所以格局虽有破绽，仍有补救的余地。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "格局",
-    "救应"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "九、论用神成败救应",
-     "lineStart": 1023,
-     "lineEnd": 1023,
-     "quote": "财逢劫而透食以化之",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "WEALTH",
-  "section": "wealth",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-HZ-FU-001",
-   "title": "财气通门户",
-   "text": "财旺而身强，财有根气，属于“财气通门户”的情形，财运基础较好。",
-   "plainText": "财星旺而日主也强，担得起财，而且财星在地支有根、不虚浮，属于财运基础比较稳的情形。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "财运"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 190,
-     "lineEnd": 191,
-     "quote": "何知其人富？财气通门户。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 191,
-     "lineEnd": 191,
-     "quote": "财旺身强，官星卫财",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "WEALTH",
-  "section": "wealth",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-33-CAI-FUCAI-003",
-   "title": "浮财",
-   "text": "天干透财而地支无根，为浮财，不足为用。",
-   "polarity": "CAUTION",
-   "level": null,
-   "tags": [
-    "财运"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "三十三、论财",
-     "lineStart": 1769,
-     "lineEnd": 1769,
-     "quote": "若天干之财，地支无根，是为浮财，不足为用。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CAREER",
-  "section": "career",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-HZ-GUI-004",
-   "title": "官星有理会",
-   "text": "官星有根而身旺，不见伤官克官，属于“官星有理会”的情形，事业上有进取之象。",
-   "plainText": "官星在地支有根，日主也旺，能够承担官星，同时又没有伤官来克官，事业上多有进取、向上发展的迹象。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "事业"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 192,
-     "lineEnd": 193,
-     "quote": "何知其人贵？官星有理会。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 193,
-     "lineEnd": 193,
-     "quote": "官旺身旺，印绶卫官",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CAREER",
-  "section": "career",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-CS-QING-005",
-   "title": "格局清纯",
-   "text": "格局成而少浊气，按《滴天髓》出身篇，清气是发达的重要条件。",
-   "plainText": "格局成立，而且组合单纯、少有混杂，按《滴天髓》的说法，这种清纯之气是日后有所成就的重要条件。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "事业",
-    "出身"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十六、出身",
-     "lineStart": 310,
-     "lineEnd": 310,
-     "quote": "清得尽时黄榜客，虽存浊气亦中式。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "MARRIAGE",
-  "section": "palace",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-24-HQ-XI-001",
-   "title": "妻宫为喜用",
-   "text": "日支（妻宫）为偏财，属喜用，妻宫为美。",
-   "plainText": "日支代表配偶宫，这里是偏财，而且属于命中的喜用，说明配偶宫的条件较好，婚姻关系相对和美。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "婚姻",
-    "妻宫"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十四、论妻子",
-     "lineStart": 1520,
-     "lineEnd": 1520,
-     "quote": "总之妻宫为喜神，则为美，妻宫为忌神，则为凶",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1511,
-     "lineEnd": 1511,
-     "quote": "日支为妻宫",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "MARRIAGE",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-24-QX-CHENG-003",
-   "title": "妻星成局",
-   "text": "财星（妻星）透干而为喜用，即使日支无用，也主得内助。",
-   "plainText": "代表妻子的财星透出天干，并且是命中的喜用，即使日支本身不理想，也多主能得到妻子的帮助。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "婚姻",
-    "妻星"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十四、论妻子",
-     "lineStart": 1521,
-     "lineEnd": 1521,
-     "quote": "妻星者，干头之财也。妻透而成局，若官格透财、印多逢财、食伤透财为用之类，即坐下无用，亦主内助。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "MARRIAGE",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-FQ-XI-005",
-   "title": "喜神即财神",
-   "text": "财为用神，即喜神就是财神，主妻美而且得力。",
-   "plainText": "财星正好是命中的用神，也就是喜神与财星合一，多主妻子贤美，并且能在生活中给予实际助力。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "婚姻",
-    "妻星"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·一、夫妻",
-     "lineStart": 178,
-     "lineEnd": 178,
-     "quote": "在率依财看妻，如喜神即是财神，其妻美而且富贵",
-     "note": "原文“在率”疑为“大率”之误，摘录保留原字"
-    }
-   ]
-  }
- },
- {
-  "topic": "MARRIAGE",
-  "section": "star",
-  "gender": "FEMALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-NM-FU-006",
-   "title": "官星明顺",
-   "text": "女命官星（夫星）明顺，不混七煞、不被伤官，主夫缘较顺。",
-   "plainText": "女命以官星代表丈夫，官星清透顺畅，没有七煞混杂，也没有被伤官克制，丈夫缘分相对顺利。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "婚姻",
-    "女命"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·六、女命章",
-     "lineStart": 209,
-     "lineEnd": 209,
-     "quote": "局中官星明顺，夫贵而吉，理自然矣。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "palace",
-  "gender": "ANY",
-  "hour": true,
-  "c": {
-   "ruleId": "ZPZQ-24-ZV-GONG-001",
-   "title": "子孙宫得力",
-   "text": "时支为子孙宫，喜用聚于时支，子孙得力，晚运尤佳。",
-   "plainText": "时支代表子女宫，喜用集中在时支，多主子女得力，晚年运势也相对较好。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女",
-    "子孙宫"
-   ],
-   "school": "ZHENQUAN_GUANSHA",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1511,
-     "lineEnd": 1511,
-     "quote": "时支为子孙宫",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1511,
-     "lineEnd": 1511,
-     "quote": "聚于时支者，子孙必得力，晚运尤佳。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-24-ZV-XING-002",
-   "title": "子星为喜用",
-   "text": "以官煞为子星，子星在局中为喜用，子息缘分较好。",
-   "plainText": "按官煞为子女星的看法，代表子女的官煞星在命局中属于喜用，与子女的缘分相对较好。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女",
-    "子星"
-   ],
-   "school": "ZHENQUAN_GUANSHA",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十四、论妻子",
-     "lineStart": 1524,
-     "lineEnd": 1524,
-     "quote": "官煞者，子星也；时支者，子息之宫分也。配合喜忌，与论妻略同",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "hour",
-  "gender": "ANY",
-  "hour": true,
-  "c": {
-   "ruleId": "ZPZQ-24-ZV-SHIGAN-003",
-   "title": "时干有用",
-   "text": "时干所透为喜用，即时干有用，主子贵。",
-   "plainText": "时柱天干透出的是命中的喜用，称为时干有用，多主子女有出息。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女"
-   ],
-   "school": "ZHENQUAN_GUANSHA",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十四、论妻子",
-     "lineStart": 1528,
-     "lineEnd": 1528,
-     "quote": "如财格而时干透食，官格而时干透财之类，皆谓时干有用，即使时逢死绝，亦主子贵，但不甚繁耳。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-ZV-SS-004",
-   "title": "子星为喜用（食伤）",
-   "text": "按《滴天髓》一系以食伤为子，食伤在局中为喜用，子息缘分较好。",
-   "plainText": "按《滴天髓》一系以食伤为子女的看法，食伤在命局中属于喜用，与子女的缘分相对较好。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女",
-    "子星",
-    "食伤派"
-   ],
-   "school": "DITIAN_SHISHANG",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1513,
-     "lineEnd": 1513,
-     "quote": "《滴天髓征义》以印为父母，以食伤为子女，颇合于京焦之易，理论相通，无须拘执。",
-     "note": "《子平真诠评注》转述《滴天髓征义》"
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十四、论妻子",
-     "lineStart": 1524,
-     "lineEnd": 1524,
-     "quote": "《滴天髓征义》以食伤为子，财为妻，财旺暗生官煞，即使四柱不明见子星，亦必多子",
-     "note": "《子平真诠评注》转述《滴天髓征义》"
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-ZV-SS-JI-005",
-   "title": "子星不利（食伤）",
-   "text": "按食伤为子之说，食伤为忌或透偏印夺食，子息方面需多留意。",
-   "plainText": "按食伤为子女的说法，如果食伤是忌神，或者透出偏印来克制食神，子女方面就需要多加留意。",
-   "polarity": "CAUTION",
-   "level": null,
-   "tags": [
-    "子女",
-    "子星",
-    "食伤派"
-   ],
-   "school": "DITIAN_SHISHANG",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1513,
-     "lineEnd": 1513,
-     "quote": "《滴天髓征义》以印为父母，以食伤为子女",
-     "note": "《子平真诠评注》转述《滴天髓征义》"
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1513,
-     "lineEnd": 1513,
-     "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "star",
-  "gender": "MALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-ZV-GUAN-006",
-   "title": "喜神即官星",
-   "text": "喜神即是官星，主其子贤俊。",
-   "plainText": "喜神正好是官星，官星又代表子女，多主子女贤能出众。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女",
-    "子星"
-   ],
-   "school": "ZHENQUAN_GUANSHA",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二、子女",
-     "lineStart": 181,
-     "lineEnd": 181,
-     "quote": "大率依官看子。如喜神即是官星，其子贤俊",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "CHILDREN",
-  "section": "star",
-  "gender": "FEMALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-NM-ZV-007",
-   "title": "伤官清显",
-   "text": "女命以食伤为子，伤官清显为喜用，主子贵而亲。",
-   "plainText": "女命以食伤代表子女，伤官清透显露且属于喜用，多主子女有出息，与母亲也亲近。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "子女",
-    "女命"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·六、女命章",
-     "lineStart": 209,
-     "lineEnd": 209,
-     "quote": "局中伤官清显，子贵而亲，不必言也。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "YEAR",
-  "section": "year",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-25-LN-XI-001",
-   "title": "运岁助喜用",
-   "text": "大运与流年都扶助命中喜用，此年较为顺遂。",
-   "plainText": "这一年的大运和流年都在扶助命中的喜用，整体来看这一年比较顺遂。",
-   "polarity": "POSITIVE",
-   "level": "GOOD",
-   "tags": [
-    "流年"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十五、论行运",
-     "lineStart": 1536,
-     "lineEnd": 1536,
-     "quote": "何为喜？命中所喜之神，我得而助之者是也。",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十五、论行运",
-     "lineStart": 1534,
-     "lineEnd": 1534,
-     "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "YEAR",
-  "section": "year",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-25-LN-JI-002",
-   "title": "运岁伤喜用",
-   "text": "流年克伤命中用神或喜神，此年需多留意。",
-   "plainText": "这一年的流年克制或损伤了命中的用神或喜神，这一年需要多加留意。",
-   "polarity": "CAUTION",
-   "level": "CAUTION",
-   "tags": [
-    "流年"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十五、论行运",
-     "lineStart": 1543,
-     "lineEnd": 1543,
-     "quote": "何谓忌？命中所忌，我逆而施之者是也。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "YEAR",
-  "section": "year",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-25-LN-CHONG-003",
-   "title": "喜运逢流年冲",
-   "text": "大运虽为喜，但流年并冲，此年不为吉，宜稳守。",
-   "plainText": "大运本身是喜用，但流年与它相冲，这一年不算吉利，适合稳妥守成，不宜冒进。",
-   "polarity": "CAUTION",
-   "level": "MIXED",
-   "tags": [
-    "流年"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十五、论行运",
-     "lineStart": 1566,
-     "lineEnd": 1566,
-     "quote": "冲克须看喜忌，运喜而冲忌则轻，运忌而冲喜则重。更须推看流年，或运虽为喜而流年并冲，亦不为吉。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "YEAR",
-  "section": "year",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-SY-ZHONG-004",
-   "title": "运忌岁喜",
-   "text": "大运重地支，其支为忌；太岁重天干，其干为喜。运岁互见，吉凶相杂，宜分别看待。",
-   "plainText": "大运主要看地支，这里的地支是忌神；流年主要看天干，这里的天干是喜神。大运与流年吉凶并存，需要分开来看。",
-   "polarity": "NEUTRAL",
-   "level": "MIXED",
-   "tags": [
-    "流年",
-    "岁运"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十八、岁运",
-     "lineStart": 327,
-     "lineEnd": 327,
-     "quote": "大运譬所到之地，故重地支，未尝无天干。太岁譬所遇之人，故重天干，未偿无地支。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十八、岁运",
-     "lineStart": 326,
-     "lineEnd": 326,
-     "quote": "休囚系乎运，尤系乎岁，战冲视孰降，和好视孰切。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "YEAR",
-  "section": "year",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-SY-CHONG-005",
-   "title": "岁运相冲",
-   "text": "流年与大运相冲，须看所冲之神为喜为忌、孰强孰弱，变动较大。",
-   "plainText": "流年与大运相冲，要看被冲的是喜神还是忌神、哪一方更强，这一年变动相对较大。",
-   "polarity": "CAUTION",
-   "level": "MIXED",
-   "tags": [
-    "流年",
-    "岁运"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十八、岁运",
-     "lineStart": 326,
-     "lineEnd": 326,
-     "quote": "战冲视孰降，和好视孰切。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "OVERALL",
-  "section": "strength",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-SW-001",
-   "title": "旺衰之机",
-   "text": "日主之气宜辨旺衰：旺则宜泄宜伤，衰则喜帮喜助，仍须细察旺中之衰、衰中之旺。",
-   "plainText": "判断日主的强弱很重要：日主偏旺时适合泄耗，偏弱时适合生扶，同时还要细看旺中带衰、衰中带旺的情况。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "旺衰"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "通神论·十七、衰旺",
-     "lineStart": 122,
-     "lineEnd": 122,
-     "quote": "旺则宜泄宜伤，衰则喜帮喜助，子平之理也。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "OVERALL",
-  "section": "pattern",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-45-JL-001",
-   "title": "建禄月劫取用",
-   "text": "建禄与月劫同格，本身不取为用，另取财官煞食为用神。",
-   "plainText": "建禄格和月劫格本身不直接取作月令用神，而是另外从财、官、七煞、食神中选取用神。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "格局"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "四十五、论建禄月劫",
-     "lineStart": 2239,
-     "lineEnd": 2239,
-     "quote": "建禄月劫，皆无取以为用之法，另取财官煞食用神，则与财官煞食看法无二。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "OVERALL",
-  "section": "fortune",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-HZ-JI-001",
-   "title": "喜神为辅弼",
-   "text": "柱中所喜之神左右终始皆得其力者，主吉。",
-   "plainText": "命中所喜的神如果在各柱之间前后都能得到助力，整体多主吉利。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "吉凶"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 199,
-     "lineEnd": 199,
-     "quote": "何知其人吉？喜神为辅弼。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 200,
-     "lineEnd": 200,
-     "quote": "柱中所喜之神，左右终始，皆得其力者必吉",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "MARRIAGE",
-  "section": "palace",
-  "gender": "FEMALE",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-FQ-001",
-   "title": "夫妻因缘",
-   "text": "论夫妻以喜神为要，喜神有意傍财者较佳。",
-   "plainText": "论婚姻以喜神为关键，喜神与代表配偶的财星关系亲近的，婚姻缘分相对较好。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "婚姻"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·一、夫妻",
-     "lineStart": 177,
-     "lineEnd": 177,
-     "quote": "夫妻因缘宿世来，喜神有意傍天财。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "PARENTS",
-  "section": "palace",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "ZPZQ-23-FM-001",
-   "title": "月支为父母",
-   "text": "月支为父母宫分，喜用聚于年月支者，父母之荫庇较厚。",
-   "plainText": "月支代表父母宫，喜用集中在年支、月支的，多主得到父母的庇荫较多。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "父母",
-    "宫分"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1511,
-     "lineEnd": 1511,
-     "quote": "月支为父母",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1511,
-     "lineEnd": 1511,
-     "quote": "凡喜用聚于年月支者，祖基必丰，父母之荫庇必厚，幼年享用现成",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "PARENTS",
-  "section": "star",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-FM-002",
-   "title": "财父印母",
-   "text": "以财为父、以印为母，而看岁月为紧；岁月不伤喜神者，父母较昌。",
-   "plainText": "以财星代表父亲、印星代表母亲，重点看年柱和月柱；年、月不损伤喜神的，父母的境况相对较好。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "父母"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·三、父母",
-     "lineStart": 184,
-     "lineEnd": 184,
-     "quote": "子平之法，以财为父，以印为母，以断其吉凶，十有九验，然看岁月为紧。",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1512,
-     "lineEnd": 1512,
-     "quote": "正印为母，则偏才为父矣。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "SIBLINGS",
-  "section": "star",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-XD-001",
-   "title": "比肩为兄弟",
-   "text": "败财、比肩、羊刃皆兄弟也，须与提纲之神、财神喜神较其轻重。",
-   "plainText": "劫财、比肩、羊刃都代表兄弟，需要结合月令和财星、喜神来比较它们的轻重。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "兄弟"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·四、兄弟",
-     "lineStart": 187,
-     "lineEnd": 187,
-     "quote": "败财比肩羊刃，皆兄弟也。要在提纲之神，与财神喜神较其重轻",
-     "note": null
-    },
-    {
-     "book": "子平真诠评注",
-     "chapter": "二十三、论宫分用神配六亲",
-     "lineStart": 1512,
-     "lineEnd": 1512,
-     "quote": "至于比肩为兄弟，又理之显然者。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "SIBLINGS",
-  "section": "star",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-XD-002",
-   "title": "兄弟助主",
-   "text": "财官旺而比劫出其助主之功者，兄弟必美。",
-   "plainText": "财星、官星旺时，比肩、劫财能起到帮助日主的作用，这样的情况多主兄弟关系和睦、得力。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "兄弟"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·四、兄弟",
-     "lineStart": 187,
-     "lineEnd": 187,
-     "quote": "财官旺，三者出其助主之功，兄弟必美",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "HEALTH",
-  "section": "health",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-JB-001",
-   "title": "五行和者",
-   "text": "五行生克得宜则和，主一世少灾。",
-   "plainText": "五行之间生克得当、趋于平衡，多主一生较少疾病灾患。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "健康"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十五、疾病",
-     "lineStart": 294,
-     "lineEnd": 294,
-     "quote": "五行和者，一世无灾。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十五、疾病",
-     "lineStart": 295,
-     "lineEnd": 295,
-     "quote": "生者宜生，克者宜克，则和矣。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "HEALTH",
-  "section": "health",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-JB-002",
-   "title": "忌神入五脏",
-   "text": "柱中所忌之神若不制不化，隐伏深固，须留意相应脏腑。",
-   "plainText": "命中所忌的神如果没有被克制或化解，潜藏较深，需要留意与它对应的脏腑。",
-   "polarity": "CAUTION",
-   "level": null,
-   "tags": [
-    "健康"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十五、疾病",
-     "lineStart": 298,
-     "lineEnd": 298,
-     "quote": "忌神入五脏而病凶。",
-     "note": null
-    },
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十五、疾病",
-     "lineStart": 299,
-     "lineEnd": 299,
-     "quote": "柱中所忌之神，不制不化，不冲不散，隐伏深固，相克五脏，则其病凶。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "HEALTH",
-  "section": "health",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-HZ-SHOU-003",
-   "title": "性定元神厚",
-   "text": "柱中无冲无合、无缺无贪则性定，元神厚者主寿。",
-   "polarity": "POSITIVE",
-   "level": null,
-   "tags": [
-    "寿元"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·五、何知章",
-     "lineStart": 203,
-     "lineEnd": 203,
-     "quote": "何知其人寿？性定元神厚",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "PERSONALITY",
-  "section": "nature",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-XQ-001",
-   "title": "五气与性情",
-   "text": "五气不戾则性情中和，浊乱偏枯则性情乖逆。",
-   "plainText": "五行五气不偏激，性情就比较中和；如果五行杂乱或偏枯，性情就容易偏激。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "性情"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十四、性情",
-     "lineStart": 270,
-     "lineEnd": 270,
-     "quote": "五气不戾，性情中和；浊乱偏枯，性情乖逆。",
-     "note": null
-    }
-   ]
-  }
- },
- {
-  "topic": "PERSONALITY",
-  "section": "nature",
-  "gender": "ANY",
-  "hour": false,
-  "c": {
-   "ruleId": "DTS-XQ-002",
-   "title": "顺生之机",
-   "text": "五行顺生则性情自相和平，中遇击神则抗而勇猛。",
-   "plainText": "五行之间顺次相生，性情自然平和；中间遇到克制的力量，性情就容易刚强好胜。",
-   "polarity": "NEUTRAL",
-   "level": null,
-   "tags": [
-    "性情"
-   ],
-   "school": "ANY",
-   "citations": [
-    {
-     "book": "原注滴天髓",
-     "chapter": "六亲论·二十四、性情",
-     "lineStart": 285,
-     "lineEnd": 285,
-     "quote": "如木生火，火生土，一路顺其性情次序，自相和平：中遇击神，而不得遂其顺生之性，则抗而勇猛。",
-     "note": null
-    }
-   ]
-  }
- },
-    {
-        "topic": "MIGRATION",
-        "section": "migration",
-        "gender": "ANY",
-        "hour": false,
-        "c": {
-            "ruleId": "MOCK-QY-001",
-            "title": "驿马动而外出",
-            "text": "命局气机流动，驿马逢生，外出迁移多有机遇，宜向外发展。",
-            "plainText": "命局里流动之气较旺，外出、迁移、换环境时往往能遇到机会，适合向外部发展。（Mock 演示数据）",
-            "polarity": "POSITIVE",
-            "level": null,
-            "tags": [
-                "迁移"
-            ],
-            "school": "ANY",
-            "citations": [
-                {
-                    "book": "子平真诠评注",
-                    "chapter": "二十五、论行运",
-                    "lineStart": 1536,
-                    "lineEnd": 1536,
-                    "quote": "何为喜？命中所喜之神，我得而助之者是也。",
-                    "note": null
-                },
-                {
-                    "book": "子平真诠评注",
-                    "chapter": "二十五、论行运",
-                    "lineStart": 1534,
-                    "lineEnd": 1534,
-                    "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
-                    "note": null
-                }
-            ]
+  {
+    "topic": "CAREER",
+    "section": "pattern",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-09-ZG-CHENG-001",
+      "title": "官格成",
+      "text": "月令正官，得财或印辅助，又无刑冲破害，官格成。",
+      "plainText": "月令是正官，又有财星或印星来辅助，命局中也没有刑、冲、破、害来破坏，这样的官格就算成立，格局基础较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "格局",
+        "官格"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "九、论用神成败救应",
+          "lineStart": 958,
+          "lineEnd": 958,
+          "quote": "官逢财印，又无刑冲破害，官格成也",
+          "note": null
         }
-    },
-    {
-        "topic": "MIGRATION",
-        "section": "migration",
-        "gender": "ANY",
-        "hour": false,
-        "c": {
-            "ruleId": "MOCK-QY-002",
-            "title": "冲则动，动宜择时",
-            "text": "命局逢冲则动，迁动之年宜审喜忌，喜则迁而有益，忌则动而多劳。",
-            "plainText": "命局遇到冲的时候容易有变动，搬迁或外出的年份要看冲的是喜神还是忌神：是喜神则变动有利，是忌神则奔波较多。（Mock 演示数据）",
-            "polarity": "NEUTRAL",
-            "level": null,
-            "tags": [
-                "迁移",
-                "外出"
-            ],
-            "school": "ANY",
-            "citations": [
-                {
-                    "book": "子平真诠评注",
-                    "chapter": "二十五、论行运",
-                    "lineStart": 1536,
-                    "lineEnd": 1536,
-                    "quote": "何为喜？命中所喜之神，我得而助之者是也。",
-                    "note": null
-                },
-                {
-                    "book": "子平真诠评注",
-                    "chapter": "二十五、论行运",
-                    "lineStart": 1534,
-                    "lineEnd": 1534,
-                    "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
-                    "note": null
-                }
-            ]
-        }
+      ]
     }
+  },
+  {
+    "topic": "OVERALL",
+    "section": "pattern",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-09-CAI-JIU-005",
+      "title": "败中有救",
+      "text": "财虽逢比劫，但透食伤化劫生财，为败中有救。",
+      "plainText": "财星虽然遇到比肩、劫财来分夺，但天干透出食神或伤官，能把比劫的力量转化过去再生财，所以格局虽有破绽，仍有补救的余地。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "九、论用神成败救应",
+          "lineStart": 1023,
+          "lineEnd": 1023,
+          "quote": "财逢劫而透食以化之",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "WEALTH",
+    "section": "pattern",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-09-CAI-JIU-005",
+      "title": "败中有救",
+      "text": "财虽逢比劫，但透食伤化劫生财，为败中有救。",
+      "plainText": "财星虽然遇到比肩、劫财来分夺，但天干透出食神或伤官，能把比劫的力量转化过去再生财，所以格局虽有破绽，仍有补救的余地。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "格局",
+        "救应"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "九、论用神成败救应",
+          "lineStart": 1023,
+          "lineEnd": 1023,
+          "quote": "财逢劫而透食以化之",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "WEALTH",
+    "section": "wealth",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-HZ-FU-001",
+      "title": "财气通门户",
+      "text": "财旺而身强，财有根气，属于“财气通门户”的情形，财运基础较好。",
+      "plainText": "财星旺而日主也强，担得起财，而且财星在地支有根、不虚浮，属于财运基础比较稳的情形。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "财运"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 190,
+          "lineEnd": 191,
+          "quote": "何知其人富？财气通门户。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 191,
+          "lineEnd": 191,
+          "quote": "财旺身强，官星卫财",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "WEALTH",
+    "section": "wealth",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-33-CAI-FUCAI-003",
+      "title": "浮财",
+      "text": "天干透财而地支无根，为浮财，不足为用。",
+      "polarity": "CAUTION",
+      "level": null,
+      "tags": [
+        "财运"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "三十三、论财",
+          "lineStart": 1769,
+          "lineEnd": 1769,
+          "quote": "若天干之财，地支无根，是为浮财，不足为用。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CAREER",
+    "section": "career",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-HZ-GUI-004",
+      "title": "官星有理会",
+      "text": "官星有根而身旺，不见伤官克官，属于“官星有理会”的情形，事业上有进取之象。",
+      "plainText": "官星在地支有根，日主也旺，能够承担官星，同时又没有伤官来克官，事业上多有进取、向上发展的迹象。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "事业"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 192,
+          "lineEnd": 193,
+          "quote": "何知其人贵？官星有理会。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 193,
+          "lineEnd": 193,
+          "quote": "官旺身旺，印绶卫官",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CAREER",
+    "section": "career",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-CS-QING-005",
+      "title": "格局清纯",
+      "text": "格局成而少浊气，按《滴天髓》出身篇，清气是发达的重要条件。",
+      "plainText": "格局成立，而且组合单纯、少有混杂，按《滴天髓》的说法，这种清纯之气是日后有所成就的重要条件。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "事业",
+        "出身"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十六、出身",
+          "lineStart": 310,
+          "lineEnd": 310,
+          "quote": "清得尽时黄榜客，虽存浊气亦中式。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MARRIAGE",
+    "section": "palace",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-24-HQ-XI-001",
+      "title": "妻宫为喜用",
+      "text": "日支（妻宫）为偏财，属喜用，妻宫为美。",
+      "plainText": "日支代表配偶宫，这里是偏财，而且属于命中的喜用，说明配偶宫的条件较好，婚姻关系相对和美。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "婚姻",
+        "妻宫"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十四、论妻子",
+          "lineStart": 1520,
+          "lineEnd": 1520,
+          "quote": "总之妻宫为喜神，则为美，妻宫为忌神，则为凶",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1511,
+          "lineEnd": 1511,
+          "quote": "日支为妻宫",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MARRIAGE",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-24-QX-CHENG-003",
+      "title": "妻星成局",
+      "text": "财星（妻星）透干而为喜用，即使日支无用，也主得内助。",
+      "plainText": "代表妻子的财星透出天干，并且是命中的喜用，即使日支本身不理想，也多主能得到妻子的帮助。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十四、论妻子",
+          "lineStart": 1521,
+          "lineEnd": 1521,
+          "quote": "妻星者，干头之财也。妻透而成局，若官格透财、印多逢财、食伤透财为用之类，即坐下无用，亦主内助。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MARRIAGE",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-FQ-XI-005",
+      "title": "喜神即财神",
+      "text": "财为用神，即喜神就是财神，主妻美而且得力。",
+      "plainText": "财星正好是命中的用神，也就是喜神与财星合一，多主妻子贤美，并且能在生活中给予实际助力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "婚姻",
+        "妻星"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·一、夫妻",
+          "lineStart": 178,
+          "lineEnd": 178,
+          "quote": "在率依财看妻，如喜神即是财神，其妻美而且富贵",
+          "note": "原文“在率”疑为“大率”之误，摘录保留原字"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MARRIAGE",
+    "section": "star",
+    "gender": "FEMALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-NM-FU-006",
+      "title": "官星明顺",
+      "text": "女命官星（夫星）明顺，不混七煞、不被伤官，主夫缘较顺。",
+      "plainText": "女命以官星代表丈夫，官星清透顺畅，没有七煞混杂，也没有被伤官克制，丈夫缘分相对顺利。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "婚姻",
+        "女命"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·六、女命章",
+          "lineStart": 209,
+          "lineEnd": 209,
+          "quote": "局中官星明顺，夫贵而吉，理自然矣。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "palace",
+    "gender": "ANY",
+    "hour": true,
+    "c": {
+      "ruleId": "ZPZQ-24-ZV-GONG-001",
+      "title": "子孙宫得力",
+      "text": "时支为子孙宫，喜用聚于时支，子孙得力，晚运尤佳。",
+      "plainText": "时支代表子女宫，喜用集中在时支，多主子女得力，晚年运势也相对较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女",
+        "子孙宫"
+      ],
+      "school": "ZHENQUAN_GUANSHA",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1511,
+          "lineEnd": 1511,
+          "quote": "时支为子孙宫",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1511,
+          "lineEnd": 1511,
+          "quote": "聚于时支者，子孙必得力，晚运尤佳。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-24-ZV-XING-002",
+      "title": "子星为喜用",
+      "text": "以官煞为子星，子星在局中为喜用，子息缘分较好。",
+      "plainText": "按官煞为子女星的看法，代表子女的官煞星在命局中属于喜用，与子女的缘分相对较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "school": "ZHENQUAN_GUANSHA",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十四、论妻子",
+          "lineStart": 1524,
+          "lineEnd": 1524,
+          "quote": "官煞者，子星也；时支者，子息之宫分也。配合喜忌，与论妻略同",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "hour",
+    "gender": "ANY",
+    "hour": true,
+    "c": {
+      "ruleId": "ZPZQ-24-ZV-SHIGAN-003",
+      "title": "时干有用",
+      "text": "时干所透为喜用，即时干有用，主子贵。",
+      "plainText": "时柱天干透出的是命中的喜用，称为时干有用，多主子女有出息。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女"
+      ],
+      "school": "ZHENQUAN_GUANSHA",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十四、论妻子",
+          "lineStart": 1528,
+          "lineEnd": 1528,
+          "quote": "如财格而时干透食，官格而时干透财之类，皆谓时干有用，即使时逢死绝，亦主子贵，但不甚繁耳。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-ZV-SS-004",
+      "title": "子星为喜用（食伤）",
+      "text": "按《滴天髓》一系以食伤为子，食伤在局中为喜用，子息缘分较好。",
+      "plainText": "按《滴天髓》一系以食伤为子女的看法，食伤在命局中属于喜用，与子女的缘分相对较好。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "school": "DITIAN_SHISHANG",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1513,
+          "lineEnd": 1513,
+          "quote": "《滴天髓》（某知名大师评注）以印为父母，以食伤为子女，颇合于京焦之易，理论相通，无须拘执。",
+          "note": "《子平真诠》（某知名大师评注）转述《滴天髓》（某知名大师评注）"
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十四、论妻子",
+          "lineStart": 1524,
+          "lineEnd": 1524,
+          "quote": "《滴天髓》（某知名大师评注）以食伤为子，财为妻，财旺暗生官煞，即使四柱不明见子星，亦必多子",
+          "note": "《子平真诠》（某知名大师评注）转述《滴天髓》（某知名大师评注）"
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-ZV-SS-JI-005",
+      "title": "子星不利（食伤）",
+      "text": "按食伤为子之说，食伤为忌或透偏印夺食，子息方面需多留意。",
+      "plainText": "按食伤为子女的说法，如果食伤是忌神，或者透出偏印来克制食神，子女方面就需要多加留意。",
+      "polarity": "CAUTION",
+      "level": null,
+      "tags": [
+        "子女",
+        "子星",
+        "食伤派"
+      ],
+      "school": "DITIAN_SHISHANG",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1513,
+          "lineEnd": 1513,
+          "quote": "《滴天髓》（某知名大师评注）以印为父母，以食伤为子女",
+          "note": "《子平真诠》（某知名大师评注）转述《滴天髓》（某知名大师评注）"
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1513,
+          "lineEnd": 1513,
+          "quote": "总之以用神配六亲，更须察其宫分地位，以及喜忌，则大致不谬。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "star",
+    "gender": "MALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-ZV-GUAN-006",
+      "title": "喜神即官星",
+      "text": "喜神即是官星，主其子贤俊。",
+      "plainText": "喜神正好是官星，官星又代表子女，多主子女贤能出众。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女",
+        "子星"
+      ],
+      "school": "ZHENQUAN_GUANSHA",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二、子女",
+          "lineStart": 181,
+          "lineEnd": 181,
+          "quote": "大率依官看子。如喜神即是官星，其子贤俊",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "CHILDREN",
+    "section": "star",
+    "gender": "FEMALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-NM-ZV-007",
+      "title": "伤官清显",
+      "text": "女命以食伤为子，伤官清显为喜用，主子贵而亲。",
+      "plainText": "女命以食伤代表子女，伤官清透显露且属于喜用，多主子女有出息，与母亲也亲近。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "子女",
+        "女命"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·六、女命章",
+          "lineStart": 209,
+          "lineEnd": 209,
+          "quote": "局中伤官清显，子贵而亲，不必言也。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "YEAR",
+    "section": "year",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-25-LN-XI-001",
+      "title": "运岁助喜用",
+      "text": "大运与流年都扶助命中喜用，此年较为顺遂。",
+      "plainText": "这一年的大运和流年都在扶助命中的喜用，整体来看这一年比较顺遂。",
+      "polarity": "POSITIVE",
+      "level": "GOOD",
+      "tags": [
+        "流年"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1536,
+          "lineEnd": 1536,
+          "quote": "何为喜？命中所喜之神，我得而助之者是也。",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1534,
+          "lineEnd": 1534,
+          "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "YEAR",
+    "section": "year",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-25-LN-JI-002",
+      "title": "运岁伤喜用",
+      "text": "流年克伤命中用神或喜神，此年需多留意。",
+      "plainText": "这一年的流年克制或损伤了命中的用神或喜神，这一年需要多加留意。",
+      "polarity": "CAUTION",
+      "level": "CAUTION",
+      "tags": [
+        "流年"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1543,
+          "lineEnd": 1543,
+          "quote": "何谓忌？命中所忌，我逆而施之者是也。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "YEAR",
+    "section": "year",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-25-LN-CHONG-003",
+      "title": "喜运逢流年冲",
+      "text": "大运虽为喜，但流年并冲，此年不为吉，宜稳守。",
+      "plainText": "大运本身是喜用，但流年与它相冲，这一年不算吉利，适合稳妥守成，不宜冒进。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "tags": [
+        "流年"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1566,
+          "lineEnd": 1566,
+          "quote": "冲克须看喜忌，运喜而冲忌则轻，运忌而冲喜则重。更须推看流年，或运虽为喜而流年并冲，亦不为吉。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "YEAR",
+    "section": "year",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-SY-ZHONG-004",
+      "title": "运忌岁喜",
+      "text": "大运重地支，其支为忌；太岁重天干，其干为喜。运岁互见，吉凶相杂，宜分别看待。",
+      "plainText": "大运主要看地支，这里的地支是忌神；流年主要看天干，这里的天干是喜神。大运与流年吉凶并存，需要分开来看。",
+      "polarity": "NEUTRAL",
+      "level": "MIXED",
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十八、岁运",
+          "lineStart": 327,
+          "lineEnd": 327,
+          "quote": "大运譬所到之地，故重地支，未尝无天干。太岁譬所遇之人，故重天干，未偿无地支。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十八、岁运",
+          "lineStart": 326,
+          "lineEnd": 326,
+          "quote": "休囚系乎运，尤系乎岁，战冲视孰降，和好视孰切。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "YEAR",
+    "section": "year",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-SY-CHONG-005",
+      "title": "岁运相冲",
+      "text": "流年与大运相冲，须看所冲之神为喜为忌、孰强孰弱，变动较大。",
+      "plainText": "流年与大运相冲，要看被冲的是喜神还是忌神、哪一方更强，这一年变动相对较大。",
+      "polarity": "CAUTION",
+      "level": "MIXED",
+      "tags": [
+        "流年",
+        "岁运"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十八、岁运",
+          "lineStart": 326,
+          "lineEnd": 326,
+          "quote": "战冲视孰降，和好视孰切。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "OVERALL",
+    "section": "strength",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-SW-001",
+      "title": "旺衰之机",
+      "text": "日主之气宜辨旺衰：旺则宜泄宜伤，衰则喜帮喜助，仍须细察旺中之衰、衰中之旺。",
+      "plainText": "判断日主的强弱很重要：日主偏旺时适合泄耗，偏弱时适合生扶，同时还要细看旺中带衰、衰中带旺的情况。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "旺衰"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "通神论·十七、衰旺",
+          "lineStart": 122,
+          "lineEnd": 122,
+          "quote": "旺则宜泄宜伤，衰则喜帮喜助，子平之理也。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "OVERALL",
+    "section": "pattern",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-45-JL-001",
+      "title": "建禄月劫取用",
+      "text": "建禄与月劫同格，本身不取为用，另取财官煞食为用神。",
+      "plainText": "建禄格和月劫格本身不直接取作月令用神，而是另外从财、官、七煞、食神中选取用神。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "格局"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "四十五、论建禄月劫",
+          "lineStart": 2239,
+          "lineEnd": 2239,
+          "quote": "建禄月劫，皆无取以为用之法，另取财官煞食用神，则与财官煞食看法无二。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "OVERALL",
+    "section": "fortune",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-HZ-JI-001",
+      "title": "喜神为辅弼",
+      "text": "柱中所喜之神左右终始皆得其力者，主吉。",
+      "plainText": "命中所喜的神如果在各柱之间前后都能得到助力，整体多主吉利。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "吉凶"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 199,
+          "lineEnd": 199,
+          "quote": "何知其人吉？喜神为辅弼。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 200,
+          "lineEnd": 200,
+          "quote": "柱中所喜之神，左右终始，皆得其力者必吉",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MARRIAGE",
+    "section": "palace",
+    "gender": "FEMALE",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-FQ-001",
+      "title": "夫妻因缘",
+      "text": "论夫妻以喜神为要，喜神有意傍财者较佳。",
+      "plainText": "论婚姻以喜神为关键，喜神与代表配偶的财星关系亲近的，婚姻缘分相对较好。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "婚姻"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·一、夫妻",
+          "lineStart": 177,
+          "lineEnd": 177,
+          "quote": "夫妻因缘宿世来，喜神有意傍天财。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "PARENTS",
+    "section": "palace",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "ZPZQ-23-FM-001",
+      "title": "月支为父母",
+      "text": "月支为父母宫分，喜用聚于年月支者，父母之荫庇较厚。",
+      "plainText": "月支代表父母宫，喜用集中在年支、月支的，多主得到父母的庇荫较多。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "父母",
+        "宫分"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1511,
+          "lineEnd": 1511,
+          "quote": "月支为父母",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1511,
+          "lineEnd": 1511,
+          "quote": "凡喜用聚于年月支者，祖基必丰，父母之荫庇必厚，幼年享用现成",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "PARENTS",
+    "section": "star",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-FM-002",
+      "title": "财父印母",
+      "text": "以财为父、以印为母，而看岁月为紧；岁月不伤喜神者，父母较昌。",
+      "plainText": "以财星代表父亲、印星代表母亲，重点看年柱和月柱；年、月不损伤喜神的，父母的境况相对较好。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "父母"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·三、父母",
+          "lineStart": 184,
+          "lineEnd": 184,
+          "quote": "子平之法，以财为父，以印为母，以断其吉凶，十有九验，然看岁月为紧。",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1512,
+          "lineEnd": 1512,
+          "quote": "正印为母，则偏才为父矣。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "SIBLINGS",
+    "section": "star",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-XD-001",
+      "title": "比肩为兄弟",
+      "text": "败财、比肩、羊刃皆兄弟也，须与提纲之神、财神喜神较其轻重。",
+      "plainText": "劫财、比肩、羊刃都代表兄弟，需要结合月令和财星、喜神来比较它们的轻重。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "兄弟"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·四、兄弟",
+          "lineStart": 187,
+          "lineEnd": 187,
+          "quote": "败财比肩羊刃，皆兄弟也。要在提纲之神，与财神喜神较其重轻",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十三、论宫分用神配六亲",
+          "lineStart": 1512,
+          "lineEnd": 1512,
+          "quote": "至于比肩为兄弟，又理之显然者。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "SIBLINGS",
+    "section": "star",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-XD-002",
+      "title": "兄弟助主",
+      "text": "财官旺而比劫出其助主之功者，兄弟必美。",
+      "plainText": "财星、官星旺时，比肩、劫财能起到帮助日主的作用，这样的情况多主兄弟关系和睦、得力。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "兄弟"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·四、兄弟",
+          "lineStart": 187,
+          "lineEnd": 187,
+          "quote": "财官旺，三者出其助主之功，兄弟必美",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "HEALTH",
+    "section": "health",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-JB-001",
+      "title": "五行和者",
+      "text": "五行生克得宜则和，主一世少灾。",
+      "plainText": "五行之间生克得当、趋于平衡，多主一生较少疾病灾患。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "健康"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十五、疾病",
+          "lineStart": 294,
+          "lineEnd": 294,
+          "quote": "五行和者，一世无灾。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十五、疾病",
+          "lineStart": 295,
+          "lineEnd": 295,
+          "quote": "生者宜生，克者宜克，则和矣。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "HEALTH",
+    "section": "health",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-JB-002",
+      "title": "忌神入五脏",
+      "text": "柱中所忌之神若不制不化，隐伏深固，须留意相应脏腑。",
+      "plainText": "命中所忌的神如果没有被克制或化解，潜藏较深，需要留意与它对应的脏腑。",
+      "polarity": "CAUTION",
+      "level": null,
+      "tags": [
+        "健康"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十五、疾病",
+          "lineStart": 298,
+          "lineEnd": 298,
+          "quote": "忌神入五脏而病凶。",
+          "note": null
+        },
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十五、疾病",
+          "lineStart": 299,
+          "lineEnd": 299,
+          "quote": "柱中所忌之神，不制不化，不冲不散，隐伏深固，相克五脏，则其病凶。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "HEALTH",
+    "section": "health",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-HZ-SHOU-003",
+      "title": "性定元神厚",
+      "text": "柱中无冲无合、无缺无贪则性定，元神厚者主寿。",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "寿元"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·五、何知章",
+          "lineStart": 203,
+          "lineEnd": 203,
+          "quote": "何知其人寿？性定元神厚",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "PERSONALITY",
+    "section": "nature",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-XQ-001",
+      "title": "五气与性情",
+      "text": "五气不戾则性情中和，浊乱偏枯则性情乖逆。",
+      "plainText": "五行五气不偏激，性情就比较中和；如果五行杂乱或偏枯，性情就容易偏激。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "性情"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十四、性情",
+          "lineStart": 270,
+          "lineEnd": 270,
+          "quote": "五气不戾，性情中和；浊乱偏枯，性情乖逆。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "PERSONALITY",
+    "section": "nature",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "DTS-XQ-002",
+      "title": "顺生之机",
+      "text": "五行顺生则性情自相和平，中遇击神则抗而勇猛。",
+      "plainText": "五行之间顺次相生，性情自然平和；中间遇到克制的力量，性情就容易刚强好胜。",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "性情"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "原注滴天髓",
+          "chapter": "六亲论·二十四、性情",
+          "lineStart": 285,
+          "lineEnd": 285,
+          "quote": "如木生火，火生土，一路顺其性情次序，自相和平：中遇击神，而不得遂其顺生之性，则抗而勇猛。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MIGRATION",
+    "section": "migration",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "MOCK-QY-001",
+      "title": "驿马动而外出",
+      "text": "命局气机流动，驿马逢生，外出迁移多有机遇，宜向外发展。",
+      "plainText": "命局里流动之气较旺，外出、迁移、换环境时往往能遇到机会，适合向外部发展。（Mock 演示数据）",
+      "polarity": "POSITIVE",
+      "level": null,
+      "tags": [
+        "迁移"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1536,
+          "lineEnd": 1536,
+          "quote": "何为喜？命中所喜之神，我得而助之者是也。",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1534,
+          "lineEnd": 1534,
+          "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "topic": "MIGRATION",
+    "section": "migration",
+    "gender": "ANY",
+    "hour": false,
+    "c": {
+      "ruleId": "MOCK-QY-002",
+      "title": "冲则动，动宜择时",
+      "text": "命局逢冲则动，迁动之年宜审喜忌，喜则迁而有益，忌则动而多劳。",
+      "plainText": "命局遇到冲的时候容易有变动，搬迁或外出的年份要看冲的是喜神还是忌神：是喜神则变动有利，是忌神则奔波较多。（Mock 演示数据）",
+      "polarity": "NEUTRAL",
+      "level": null,
+      "tags": [
+        "迁移",
+        "外出"
+      ],
+      "school": "ANY",
+      "citations": [
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1536,
+          "lineEnd": 1536,
+          "quote": "何为喜？命中所喜之神，我得而助之者是也。",
+          "note": null
+        },
+        {
+          "book": "子平真诠（某知名大师评注）",
+          "chapter": "二十五、论行运",
+          "lineStart": 1534,
+          "lineEnd": 1534,
+          "quote": "故运中每运行一字，即必以此一字，配命中干支而统观之，为喜为忌，吉凶判然矣。",
+          "note": null
+        }
+      ]
+    }
+  }
 ]

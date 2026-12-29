@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { LiuyaoConclusion } from '@/api'
-import CitationCard from '@/components/report/CitationCard.vue'
 import LiuyaoSourceCard from './LiuyaoSourceCard.vue'
-import { RELATIONS, boardSideOf, citationsOf, hasPagedSource, levelGlyph, levelTone, lineName, pagedSourceText, sideText, textLabel } from './liuyao'
+import { RELATIONS, boardSideOf, hasPagedSource, hasSource, levelGlyph, levelTone, lineName, pagedSourceText, schoolText, sideText, textLabel, titleRefs } from './liuyao'
 import { useReadingFocus } from './readingFocus'
 
 const props = defineProps<{ c: LiuyaoConclusion }>()
 const ctx = useReadingFocus()
-const paged = computed(() => hasPagedSource(props.c))
-const cites = computed(() => (paged.value ? [] : citationsOf(props.c)))
 
 const relation = computed(() => (props.c.relation ? RELATIONS[props.c.relation] : undefined))
-const related = computed(() => (relation.value ? (props.c.relatedTo ?? []).map((id) => ({ id, title: ctx?.ruleTitles.value.get(id) ?? '' })) : []))
-const knownRelated = computed(() => related.value.filter((r) => r.title))
-const conflicts = computed(() => (props.c.conflicts ?? []).map((point) => ({ point, note: ctx?.conflicts.value.get(point)?.note ?? '' })))
+const related = computed(() => (relation.value ? titleRefs(props.c.relatedTitles, props.c.relatedTo) : []))
+const conflicts = computed(() => (props.c.conflicts ?? []).filter(Boolean).map((point) => ({ point, note: ctx?.conflicts.value.get(point)?.note ?? '' })))
 const hasNotes = computed(() => Boolean(props.c.note || conflicts.value.length || related.value.length))
 const notesTitle = computed(() => (relation.value || conflicts.value.length ? relation.value ? relation.value.badge + '说明' : '分歧说明' : '备注'))
 
@@ -29,13 +25,13 @@ function locate(e: MouseEvent) {
 </script>
 
 <template>
-  <article class="card concl" :class="'p-' + levelTone(c)" :data-rule="c.ruleId">
+  <article class="card concl" :class="'p-' + levelTone(c)">
     <header class="row ch">
       <span class="pol serif">{{ levelGlyph(c) }}</span>
       <h4>{{ c.title || '条文' }}</h4>
       <span class="spacer" />
       <span v-if="relation" class="tag rel" :class="'rel-' + c.relation" :title="relation.desc">{{ relation.badge }}</span>
-      <span v-if="c.schoolLabel" class="tag">{{ c.schoolLabel }}</span>
+      <span v-if="schoolText(c.school, c.schoolLabel)" class="tag">{{ schoolText(c.school, c.schoolLabel) }}</span>
     </header>
     <p v-if="c.sourceLevel && c.sourceLevel !== c.level" class="muted small src-level">原分级：{{ c.sourceLevel }}</p>
     <p v-if="c.condition" class="muted small">{{ c.condition }}</p>
@@ -56,20 +52,16 @@ function locate(e: MouseEvent) {
       <div class="notes">
         <p v-if="relation" class="muted small">{{ relation.desc }}。</p>
         <p v-if="c.note" class="note">{{ c.note }}</p>
-        <div v-for="x in conflicts" :key="x.point" class="conflict">
+        <div v-for="(x, i) in conflicts" :key="i" class="conflict">
           <b>诸家分歧 · {{ x.point }}</b>
           <p v-if="x.note">{{ x.note }}</p>
         </div>
-        <p v-if="related.length" class="related muted small">参照条文：<span v-for="r in knownRelated" :key="r.id" class="tag">{{ r.title }}</span><span v-if="related.length > knownRelated.length">{{ knownRelated.length ? '另有 ' : '' }}{{ related.length - knownRelated.length }} 条（本次未命中，编号 {{ related.filter((r) => !r.title).map((r) => r.id).join('、') }}）</span></p>
+        <p v-if="related.length" class="related muted small">参照条文：<span v-for="r in related" :key="r.key" class="tag">{{ r.title }}</span></p>
       </div>
     </details>
-    <details v-if="paged" class="cites src-details">
-      <summary>典籍出处 · {{ pagedSourceText(c) }}</summary>
+    <details v-if="hasSource(c)" class="cites src-details">
+      <summary>典籍出处 · {{ hasPagedSource(c) ? pagedSourceText(c) : '1 处' }}</summary>
       <div class="list"><LiuyaoSourceCard :c="c" /></div>
-    </details>
-    <details v-else-if="cites.length" class="cites src-details">
-      <summary>典籍出处 · {{ cites.length }} 处</summary>
-      <div class="list"><CitationCard v-for="(ci, i) in cites" :key="i" :citation="ci" /></div>
     </details>
   </article>
 </template>

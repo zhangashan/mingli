@@ -16,7 +16,7 @@ export function mockXlrDivine(req: T.XlrRequest): T.XlrResult {
     modeName: mode?.name ?? base.modeName,
     topicName: data.results[key] ? base.topicName : (topic?.name ?? base.topicName),
     question: req.question ?? null,
-    notes: ['演示模式：展示的是《小六壬马前课》示例盘，切换到真实后端可按输入推算。', ...base.notes],
+    notes: ['演示模式：展示的是小六壬示例盘，切换到真实后端可按输入推算。', ...base.notes],
   }
 }
 

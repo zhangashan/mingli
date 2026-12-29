@@ -89,11 +89,11 @@ function goPage(p: number) {
         <div class="ref-grid">
           <article v-for="(it, i) in shown" :key="it.id ?? i" class="ref-item">
             <header><b class="serif">{{ it.title }}</b></header>
-            <p v-if="it.meta.length" class="meta"><span v-for="m in it.meta" :key="m" class="tag">{{ m }}</span></p>
+            <p v-if="it.meta.length" class="meta"><span v-for="(m, mi) in it.meta" :key="mi" class="tag">{{ m }}</span></p>
             <p v-if="it.text" class="orig serif"><span class="src">{{ it.label ?? '古文' }}</span>{{ it.text }}</p>
             <p v-if="it.plainText" class="plain"><span class="plain-label">{{ it.links ? '分歧' : '白话' }}</span>{{ it.plainText }}</p>
             <p v-if="it.source" class="muted small">出处：{{ it.source }}</p>
-            <ul v-if="it.links?.length" class="links" aria-label="关联条文"><li v-for="l in it.links" :key="l.id"><span v-if="l.title">{{ l.title }}</span><code>{{ l.id }}</code></li></ul>
+            <ul v-if="it.links?.length" class="links" aria-label="关联条文"><li v-for="l in it.links" :key="l.key" class="tag">{{ l.title }}</li></ul>
           </article>
         </div>
         <Pager v-if="current?.paged" :model-value="page" :total="visible.length" :size="PAGE_SIZE" @update:model-value="goPage" />
@@ -120,8 +120,7 @@ function goPage(p: number) {
 .ref-tools .select { max-width: 240px; flex: 1 1 180px; }
 .meta .tag { white-space: normal; }
 .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #7a6446; }
-.links span { margin-right: 4px; }
-.links code { font-size: 11px; color: var(--muted); }
+.links .tag { white-space: normal; }
 .ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ref-item { border: 1px solid var(--line); border-radius: var(--r-s); padding: 12px 14px; background: #fdfaf3; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ref-item b { font-size: 16px; color: #5b3f1f; }

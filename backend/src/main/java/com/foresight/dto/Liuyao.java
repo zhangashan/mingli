@@ -54,6 +54,7 @@ public final class Liuyao {
      * positions 为命中的爻位；section 为该条所属分区（另说中可据此归位）。
      * book 起为第三批条目附加字段，基线条目省略。page 原样为「12」「12-13」或「L5-18」，pageType 为 PDF / LINE；
      * quote 保留识别原文，text 用规范字；boardSide 为 MAIN / CHANGED。
+     * relatedTitles 与 relatedTo 一一对应。现代书名、人名在输出时匿名化，school 枚举代码不变。
      */
     public record Conclusion(String ruleId, String title, String level, String text, String plainText,
                              String source, String quote, String category, String section, String school,
@@ -61,7 +62,7 @@ public final class Liuyao {
                              String timingRule, String condition,
                              @JsonInclude(JsonInclude.Include.NON_NULL) String book, @JsonInclude(JsonInclude.Include.NON_NULL) String page, @JsonInclude(JsonInclude.Include.NON_NULL) String pageType, @JsonInclude(JsonInclude.Include.NON_NULL) String chapter,
                              @JsonInclude(JsonInclude.Include.NON_NULL) Boolean ocr, @JsonInclude(JsonInclude.Include.NON_NULL) String ocrNotice, @JsonInclude(JsonInclude.Include.NON_NULL) String lineage,
-                             @JsonInclude(JsonInclude.Include.NON_NULL) String relation, @JsonInclude(JsonInclude.Include.NON_NULL) List<String> relatedTo, @JsonInclude(JsonInclude.Include.NON_NULL) String note,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String relation, @JsonInclude(JsonInclude.Include.NON_NULL) List<String> relatedTo, @JsonInclude(JsonInclude.Include.NON_NULL) List<String> relatedTitles, @JsonInclude(JsonInclude.Include.NON_NULL) String note,
                              @JsonInclude(JsonInclude.Include.NON_NULL) List<String> conflicts, @JsonInclude(JsonInclude.Include.NON_NULL) String boardSide) {}
 
     public record Ganzhi(String year, String month, String day, String hour,
@@ -148,8 +149,8 @@ public final class Liuyao {
                             List<HexagramInfo> hexagrams, List<Conclusion> methodNotes, Map<String, String> levels,
                             List<SystemConflict> conflicts) {}
 
-    /** 各家体系冲突点；组内规则均列入另说。 */
-    public record SystemConflict(String point, String note, List<String> ruleIds) {}
+    /** 各家体系冲突点；组内规则均列入另说；ruleTitles 与 ruleIds 一一对应。 */
+    public record SystemConflict(String point, String note, List<String> ruleIds, List<String> ruleTitles) {}
 
     public record Version(String ruleSetVersion, String version, int ruleCount, int totalRules, int hexagramCount,
                           int trigramCount, int topicCount, int documentCount, int sourceCount, int citationCount,

@@ -2,21 +2,26 @@
 import { computed } from 'vue'
 import type { Citation } from '@/api'
 
-const props = defineProps<{ citation: Citation }>()
-/** 书名可能自带书名号（如「《三命通会》」），去掉后统一由模板加书名号 */
-const bookName = computed(() => props.citation.book.replace(/^《|》$/g, ''))
+import { normalizeBookTitle } from '@/utils/bookTitle'
+
+/** system 由调用处传入；书名匿名后靠它决定角标 */
+const SYSTEM_SEAL = { meihua: '梅花', xiaoliuren: '六壬', sanming: '三命' } as const
+
+const props = defineProps<{ citation: Citation; system?: keyof typeof SYSTEM_SEAL }>()
+const title = computed(() => normalizeBookTitle(props.citation.book))
 const volume = computed(() => props.citation.volume?.trim() || '')
 const seal = computed(() => {
-  const book = bookName.value
+  const book = title.value.name
   if (book.includes('穷通') || book.includes('栏江')) return '穷通'
   if (book.includes('阐微')) return '阐微'
   if (book.includes('渊海')) return '渊海'
-  if (book.includes('滴天髓')) return '原注'
-  if (book.includes('评注')) return '评注'
+  if (book.includes('滴天髓')) return title.value.note.includes('评注') ? '评注' : '原注'
+  if (book.includes('真诠') || title.value.note.includes('评注')) return '评注'
   if (book.includes('小六壬')) return '六壬'
   if (book.includes('三命')) return '三命'
   if (book.includes('梅花')) return '梅花'
-  if (book.includes('六爻') || book.includes('摇钱古卜') || book.includes('周易预测学') || (props.citation.chapter ?? '').includes('六爻')) return '六爻'
+  if (props.system) return SYSTEM_SEAL[props.system]
+  if (book.includes('六爻') || (props.citation.chapter ?? '').includes('六爻')) return '六爻'
   return '典'
 })
 const sealTone = computed(() => (seal.value === '原注' || seal.value === '穷通' ? 'jade' : seal.value === '阐微' || seal.value === '三命' || seal.value === '梅花' || seal.value === '六爻' ? 'gold' : seal.value === '渊海' ? 'ink' : ''))
@@ -28,7 +33,7 @@ const lines = computed(() => (props.citation.lineStart === props.citation.lineEn
     <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
     <figcaption>
       <span class="seal" :class="sealTone">{{ seal }}</span>
-      <b class="serif">《{{ bookName }}》</b>
+      <b v-if="title.text" class="serif">{{ title.text }}</b>
       <span v-if="volume" class="chapter volume">{{ volume }}</span>
       <span v-if="volume" class="dot" aria-hidden="true">·</span>
       <span class="chapter">{{ citation.chapter }}</span>

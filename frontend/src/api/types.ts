@@ -977,6 +977,8 @@ export interface LiuyaoConclusion {
   lineage?: string
   relation?: 'new' | 'variant' | 'alternative'
   relatedTo?: string[]
+  /** 参照条文标题，与 relatedTo 一一对应 */
+  relatedTitles?: string[]
   note?: string
   /** 分歧点名称，对应 LiuyaoSystemConflict.point */
   conflicts?: string[]
@@ -988,6 +990,8 @@ export interface LiuyaoSystemConflict {
   point: string
   note: string
   ruleIds: string[]
+  /** 与 ruleIds 一一对应 */
+  ruleTitles?: string[]
 }
 
 export interface LiuyaoModuleStat {

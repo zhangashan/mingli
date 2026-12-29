@@ -23,7 +23,7 @@ const cites = computed(() => (props.c.citations ?? []).map(toCitation))
     </div>
     <details v-if="cites.length" class="cites">
       <summary>典籍出处 · {{ cites.length }} 处</summary>
-      <div class="list"><CitationCard v-for="(ci, i) in cites" :key="i" :citation="ci" /></div>
+      <div class="list"><CitationCard system="meihua" v-for="(ci, i) in cites" :key="i" :citation="ci" /></div>
     </details>
   </article>
 </template>

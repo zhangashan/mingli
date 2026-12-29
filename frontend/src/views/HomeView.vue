@@ -130,7 +130,7 @@ async function submit() {
       <div class="hero-text">
         <span class="seal solid">{{ sanmingMode ? '三命' : '子平' }}</span>
         <h1>干支历法排盘 · 溯源典籍</h1>
-        <p>以《子平真诠评注》《原注滴天髓》《滴天髓阐微》《渊海子平》为子平格局之据，并另立《穷通宝鉴》穷通调候独立取用，兼收《三命通会》古法文献参考，每一条结论皆附原文出处。</p>
+        <p>以《子平真诠》（某知名大师评注）、《原注滴天髓》《滴天髓阐微》《渊海子平》为子平格局之据，并另立《穷通宝鉴》穷通调候独立取用，兼收《三命通会》古法文献参考，每一条结论皆附原文出处。</p>
       </div>
       <div class="hero-side serif" aria-hidden="true"><span>道</span><span>法</span><span>自</span><span>然</span></div>
     </section>

@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { LiuyaoConclusion } from '@/api'
-import { DEFAULT_OCR_NOTICE, bookName, formatPage, sealOf } from './liuyao'
+import { DEFAULT_OCR_NOTICE, bookTitle, formatPage, hasPagedSource, sealOf } from './liuyao'
 
 const { c } = defineProps<{ c: LiuyaoConclusion }>()
-const book = computed(() => bookName(c))
-const seal = computed(() => sealOf(book.value))
+const book = computed(() => bookTitle(c))
+const seal = computed(() => sealOf(c))
 const page = computed(() => formatPage(c.page, c.pageType))
-const quote = computed(() => (c.quote ?? '').trim())
+const quote = computed(() => (c.quote ?? '').trim() || (hasPagedSource(c) ? '' : c.text))
 </script>
 
 <template>
-  <figure class="ly-cite">
+  <figure class="ly-cite" :class="{ anonymous: seal.tone === 'anon' }">
     <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
     <figcaption>
       <span class="seal" :class="seal.tone">{{ seal.text }}</span>
-      <b class="serif">《{{ book }}》</b>
+      <b class="serif">{{ book }}</b>
       <span v-if="c.lineage" class="lineage">{{ c.lineage }}</span>
       <span v-if="c.chapter" class="chapter">{{ c.chapter }}</span>
       <span v-if="page" class="page-no">{{ page }}</span>
@@ -43,5 +43,7 @@ blockquote { margin: 2px 0 0; font-size: 15px; line-height: 1.9; color: #3a2e22;
 blockquote::before { content: "「"; color: var(--cinnabar); }
 blockquote::after { content: "」"; color: var(--cinnabar); }
 .ocr { margin-top: 6px; font-size: 12px; color: #8a7352; border-top: 1px dashed #d3c2a1; padding-top: 6px; }
+.ly-cite.anonymous { background: linear-gradient(90deg, #ecebe4, #f6f5ef 30%, #f4f2eb); border-color: #d4d0c3; }
+.seal.anon { border-color: #8a8172; color: #6f675a; box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 2.2px rgba(122, 112, 100, 0.3); }
 .seal.ink { border-color: var(--ink-3); color: var(--ink-3); box-shadow: inset 0 0 0 1.5px var(--card), inset 0 0 0 2.2px rgba(42, 39, 35, 0.3); }
 </style>

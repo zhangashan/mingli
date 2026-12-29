@@ -95,7 +95,7 @@ const catEntries = (cats: Record<string, string[]> | null | undefined) =>
         <div v-if="ins.plainText" class="plain"><span class="plain-label">白话解读</span><p>{{ ins.plainText }}</p></div>
         <details v-if="ins.citations?.length" class="cites">
           <summary>典籍出处 · {{ ins.citations.length }} 处</summary>
-          <div class="list"><CitationCard v-for="(ci, i) in ins.citations" :key="i" :citation="toCitation(ci)" /></div>
+          <div class="list"><CitationCard system="meihua" v-for="(ci, i) in ins.citations" :key="i" :citation="toCitation(ci)" /></div>
         </details>
       </article>
     </div>

@@ -62,8 +62,8 @@ public class LiuyaoEngine {
         }
         return o;
     }
-    public List<TopicInfo> topics() { return List.copyOf(set.topics.values()); }
-    public Reference reference() { return set.reference; }
+    public List<TopicInfo> topics() { return List.copyOf(set.publicTopics.values()); }
+    public Reference reference() { return set.publicReference; }
 
     static String targetName(int t) { return t == Analysis.SHI ? "世爻" : t == Analysis.YING ? "应爻" : LIUQIN.get(t); }
     private static String clean(String v) { return v == null || v.isBlank() ? null : v.strip(); }
@@ -81,7 +81,7 @@ public class LiuyaoEngine {
     DivineResult divine(DivineRequest req, LocalDateTime now) {
         if (req.method() == null) throw ApiException.invalid("method", "请选择起卦方式");
         String topic = req.topic() == null ? "general" : req.topic().toLowerCase(Locale.ROOT);
-        TopicInfo info = set.topics.get(topic);
+        TopicInfo info = set.publicTopics.get(topic);
         if (info == null) throw ApiException.invalid("topic", "不支持的占问专题");
         if (req.question() != null && req.question().length() > 100) throw ApiException.invalid("question", "所问事项不能超过100个字");
         String question = clean(req.question());
@@ -138,8 +138,8 @@ public class LiuyaoEngine {
         if (ov == null && topic.equals("marriage") && gender == null) notes.add("未指明求测性别，按「关系未明时兼看世应」暂以应爻为用神，可改取妻财或官鬼。");
         if (ov == null && topic.equals("auspicious_date")) notes.add("择吉用神随所择之事而定，未指定时暂以世爻为用神。");
         return new DivineResult(set.version(), req.method(), METHOD_NAMES.get(req.method()), info.code(), info.title(), question,
-                Times.format(time), school, zhu ? "朱辰彬古卜体系" : "通行口径", gz, Arrays.stream(v).boxed().toList(),
-                view(b, false), b.c == null ? null : view(b, true), gs, yongshen(main, info, def), sections(main, alt), pt, notes, LiuyaoRuleSet.DISCLAIMER, new AskContext(ss.values(), ss.source(), dom, req.isMajorMatter(), hz));
+                Times.format(time), school, zhu ? LiuyaoRuleSet.ZHU_SCHOOL_NAME : "通行口径", gz, Arrays.stream(v).boxed().toList(),
+                view(b, false), b.c == null ? null : view(b, true), gs, yongshen(main, info, def), sections(main, alt), pt, Anonymizer.INSTANCE.text(notes), LiuyaoRuleSet.DISCLAIMER, new AskContext(ss.values(), ss.source(), dom, req.isMajorMatter(), hz));
     }
 
     Board board(int[] v, String month, String day) {
@@ -276,7 +276,7 @@ public class LiuyaoEngine {
         String st = a.strength(y), ms = STATES.get(y.mDelta), dr = DELTA.get(y.dDelta), tn = targetName(a.ctx.target());
         String basis = a.ctx.overridden() ? "指定以" + tn + "为用神" : info.title() + "专题默认以" + tn + "为用神";
         if (y.hidden) basis += "；本卦不现，取本宫首卦同位伏神";
-        else if (a.cands.size() > 1) basis += a.ctx.zhu() ? "；用神多现，依古卜先世应、次动兆、再有异取异" : "；用神多现，依通行次序先发动、次空破、再临世应";
+        else if (a.cands.size() > 1) basis += a.ctx.zhu() ? Anonymizer.INSTANCE.text("；用神多现，依古卜先世应、次动兆、再有异取异") : "；用神多现，依通行次序先发动、次空破、再临世应";
         String where = y.hidden ? "伏于" + POS.get(y.pos - 1) + "之下" : "居" + POS.get(y.pos - 1);
         return new Yongshen(tn, y.qinName(), targetName(def), info.defaultYongshenText(), a.ctx.overridden(), basis, y.pos,
                 y.hidden ? "FUSHEN" : "BEN_GUA", y.hidden, zhi(y.b), wx(y.e), LIUSHEN.get(y.spirit),

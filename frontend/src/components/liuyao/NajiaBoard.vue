@@ -95,7 +95,7 @@ function guaTags(g: LiuyaoHexagram | null): string[] {
   if (g.isLiuHe) out.push('六合')
   if (g.isYouhun) out.push('游魂')
   if (g.isGuihun) out.push('归魂')
-  return out
+  return [...new Set(out)]
 }
 function shenText(role: LiuyaoShenRole | null): string {
   if (!role) return ''
