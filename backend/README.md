@@ -43,3 +43,14 @@ CREATE DATABASE IF NOT EXISTS foresight DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 ## 规则库与特征引擎
 
 `src/main/resources/rules/` 为第二阶段规则库（2.0.0，407 条规则、637 条引文，四部典籍）。特征引擎 v2 见 `com.foresight.engine.feature`，规格为 `docs/phase2/feature-engine-v2-spec.md`。
+
+## 八字合盘
+
+接口 `POST /api/v1/readings/hepan`，契约见 `docs/api-contract.md` 第 3.9 节。结果不落库，无新增数据库迁移。
+
+- 引擎：`com.foresight.engine.hepan.HepanEngine`
+- 扣次：`ReadingGate.hepan`，每次新提交扣 1 次，同一组合盘凭 `X-Reading-Pass` 免扣。
+- **BAZI 板块开关调用点**：`src/main/java/com/foresight/controller/HepanController.java` 的 `compare` 方法第一行 `modules.require(ModuleSwitch.BAZI)`，在扣次之前执行。开关目前尚未实现，预留在 `src/main/java/com/foresight/service/ModuleSwitch.java` 的 `enabled(String module)`（现固定返回 true）。接入全站开关时改这个方法即可。
+- 模板与引文映射：`src/main/resources/rules/hepan/hepan-rules.json`。引文按现有规则 id 从已加载的规则库读取，`excerpt` 必须是原引文的连续片段；找不到、属于限定性别的规则或命中红线词时，该条降级为仅列事实。调候引文直接取穷通调候总表。
+- 红线词表：`src/main/resources/rules/hepan/redline.json`。
+- 仅列事实的项：婚姻宫（日支）全部、十神中的劫财与偏印、用神喜忌中的「不在喜忌之列」和「无喜忌结果」。
