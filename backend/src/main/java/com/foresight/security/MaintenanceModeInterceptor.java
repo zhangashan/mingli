@@ -32,7 +32,7 @@ public class MaintenanceModeInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) throws Exception {
         if ("OPTIONS".equalsIgnoreCase(req.getMethod())) return true;
-        String path = req.getRequestURI();
+        String path = RequestPaths.normalized(req);
         if (isAllowedDuringMaintenance(path)) return true;
         if (!site.maintenanceMode()) return true;
         if (isAdminSelfLookup(req, path)) return true;
@@ -50,6 +50,7 @@ public class MaintenanceModeInterceptor implements HandlerInterceptor {
     static boolean isAllowedDuringMaintenance(String path) {
         if (path == null) return true;
         return path.equals("/api/v1/site/public-config")
+                || path.equals("/api/v1/site/contact-qr")
                 || path.equals("/api/v1/auth/login")
                 || path.equals("/api/v1/auth/logout")
                 || path.equals("/api/v1/admin")

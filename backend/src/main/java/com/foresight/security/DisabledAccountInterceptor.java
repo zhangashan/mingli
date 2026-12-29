@@ -26,9 +26,11 @@ public class DisabledAccountInterceptor implements HandlerInterceptor {
     private final JwtService jwt;
     private final UserRepository users;
     private final ObjectMapper om;
+    private final com.foresight.admin.ActivityTracker activity;
 
-    public DisabledAccountInterceptor(JwtService jwt, UserRepository users, ObjectMapper om) {
-        this.jwt = jwt; this.users = users; this.om = om;
+    public DisabledAccountInterceptor(JwtService jwt, UserRepository users, ObjectMapper om,
+                                      com.foresight.admin.ActivityTracker activity) {
+        this.jwt = jwt; this.users = users; this.om = om; this.activity = activity;
     }
 
     @Override
@@ -58,7 +60,13 @@ public class DisabledAccountInterceptor implements HandlerInterceptor {
             writeError(res, ErrorCode.ACCOUNT_DISABLED);
             return false;
         }
+        if (u.isCancelled()) {
+            SecurityAuditLogger.log("ACCOUNT_CANCELLED", ip, u.getId(), u.getUsername(), path, "account_cancelled");
+            writeError(res, ErrorCode.ACCOUNT_CANCELLED);
+            return false;
+        }
         req.setAttribute(ATTR_AUTH_USER, u);
+        activity.touch(u.getId());
         return true;
     }
 

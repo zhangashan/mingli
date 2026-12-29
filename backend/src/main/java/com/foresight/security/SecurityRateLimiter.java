@@ -66,7 +66,23 @@ public class SecurityRateLimiter {
         this.registerPerIpPerDay = Math.max(1, registerPerIpPerDay);
     }
 
+    @Value("${app.security.rate-limit.gift-redeem-user-per-minute:5}")
+    private int giftRedeemUserPerMinute = 5;
+    @Value("${app.security.rate-limit.gift-redeem-ip-per-minute:10}")
+    private int giftRedeemIpPerMinute = 10;
+
     public enum Group { AUTH, GUEST, API, INVITE }
+
+    /** 礼品码兑换限流：同一用户与同一 IP 各自按分钟计数，防止枚举礼品码。 */
+    public boolean allowGiftRedeem(long userId, String ip) {
+        if (minuteBuckets.size() > MAX_ENTRIES) pruneMinuteBuckets();
+        long now = clock.millis();
+        boolean user = minuteBuckets.computeIfAbsent("GIFT_USER|" + userId, k -> new WindowBucket())
+                .tryAcquire(now, MINUTE_MS, Math.max(1, giftRedeemUserPerMinute));
+        boolean addr = minuteBuckets.computeIfAbsent("GIFT_IP|" + safeIp(ip), k -> new WindowBucket())
+                .tryAcquire(now, MINUTE_MS, Math.max(1, giftRedeemIpPerMinute));
+        return user && addr;
+    }
 
     /** 邀请码校验限流（含注册时提交的邀请码），防止枚举。在调用点检查，不受 URL 编码影响。 */
     public void checkInviteLookup(String ip, String path) {
@@ -89,26 +105,49 @@ public class SecurityRateLimiter {
         return bucket.tryAcquire(now, MINUTE_MS, limit);
     }
 
-    public void checkLoginLockout(String ip, String username) {
-        String key = loginKey(ip, username);
+    /** 规范化用户名：NFKC、去掉零宽等格式字符与组合附加符号、去空白、转小写，使 MySQL ai_ci 视为相同的写法落到同一个锁定键。 */
+    public static String normalizeUsername(String raw) {
+        if (raw == null) return "";
+        String s = java.text.Normalizer.normalize(raw, java.text.Normalizer.Form.NFKC);
+        s = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD);
+        StringBuilder sb = new StringBuilder(s.length());
+        s.codePoints().forEach(cp -> {
+            int t = Character.getType(cp);
+            if (t == Character.FORMAT || t == Character.NON_SPACING_MARK || t == Character.ENCLOSING_MARK || t == Character.COMBINING_SPACING_MARK) return;
+            if (Character.isISOControl(cp) || Character.isWhitespace(cp) || Character.isSpaceChar(cp)) return;
+            sb.appendCodePoint(cp);
+        });
+        return java.text.Normalizer.normalize(sb.toString(), java.text.Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
+    }
+
+    private boolean locked(String key) {
         LoginState st = loginStates.get(key);
-        if (st == null) return;
+        if (st == null) return false;
         long now = clock.millis();
         synchronized (st) {
-            if (st.lockedUntil > now) {
-                SecurityAuditLogger.log("LOGIN_LOCKED", ip, null, username, "/api/v1/auth/login", "account_ip_locked");
-                throw new ApiException(ErrorCode.TOO_MANY_REQUESTS, "登录失败次数过多，请" + loginLockoutMinutes + "分钟后再试");
-            }
-            if (st.lockedUntil > 0 && st.lockedUntil <= now) {
-                st.lockedUntil = 0;
-                st.failures = 0;
-            }
+            if (st.lockedUntil > now) return true;
+            if (st.lockedUntil > 0) { st.lockedUntil = 0; st.failures = 0; }
+            return false;
         }
     }
 
-    public void recordLoginFailure(String ip, String username) {
+    private void lockedError(String ip, String username, String scope) {
+        SecurityAuditLogger.log("LOGIN_LOCKED", ip, null, username, "/api/v1/auth/login", scope);
+        throw new ApiException(ErrorCode.TOO_MANY_REQUESTS, "登录失败次数过多，请" + loginLockoutMinutes + "分钟后再试");
+    }
+
+    /** 按 IP + 规范化用户名检查锁定。 */
+    public void checkLoginLockout(String ip, String username) {
+        if (locked(loginKey(ip, username))) lockedError(ip, username, "account_ip_locked");
+    }
+
+    /** 账号存在时再按 userId 检查锁定，防止用等价写法或更换 IP 绕过。 */
+    public void checkLoginLockoutByUser(String ip, long userId, String username) {
+        if (locked("uid|" + safeIp(ip) + "|" + userId)) lockedError(ip, username, "account_locked");
+    }
+
+    private void fail(String key) {
         if (loginStates.size() > MAX_ENTRIES) pruneLoginStates();
-        String key = loginKey(ip, username);
         long now = clock.millis();
         LoginState st = loginStates.computeIfAbsent(key, k -> new LoginState());
         synchronized (st) {
@@ -118,9 +157,34 @@ public class SecurityRateLimiter {
             if (st.failures >= loginMaxFailures) {
                 st.lockedUntil = now + loginLockoutMinutes * MINUTE_MS;
                 st.failures = 0;
-                SecurityAuditLogger.log("LOGIN_LOCKED", ip, null, username, "/api/v1/auth/login",
-                        "consecutive_failures=" + loginMaxFailures + ",lockoutMinutes=" + loginLockoutMinutes);
             }
+        }
+    }
+
+    public void recordLoginFailureByUser(String ip, long userId) {
+        fail("uid|" + safeIp(ip) + "|" + userId);
+    }
+
+    public void clearLoginFailuresByUser(String ip, long userId) {
+        loginStates.remove("uid|" + safeIp(ip) + "|" + userId);
+    }
+
+    /** 修改密码时原密码错误的次数限制，按用户计数。 */
+    public void checkPasswordChangeLockout(long userId) {
+        if (locked("pwd|" + userId)) throw new ApiException(ErrorCode.TOO_MANY_REQUESTS, "原密码错误次数过多，请" + loginLockoutMinutes + "分钟后再试");
+    }
+
+    public void recordPasswordChangeFailure(long userId) { fail("pwd|" + userId); }
+
+    public void clearPasswordChangeFailures(long userId) { loginStates.remove("pwd|" + userId); }
+
+    public void recordLoginFailure(String ip, String username) {
+        String key = loginKey(ip, username);
+        boolean wasLocked = locked(key);
+        fail(key);
+        if (!wasLocked && locked(key)) {
+            SecurityAuditLogger.log("LOGIN_LOCKED", ip, null, username, "/api/v1/auth/login",
+                    "consecutive_failures=" + loginMaxFailures + ",lockoutMinutes=" + loginLockoutMinutes);
         }
     }
 
@@ -218,12 +282,12 @@ public class SecurityRateLimiter {
     }
 
     private static String loginKey(String ip, String username) {
-        String u = username == null ? "" : username.trim().toLowerCase(Locale.ROOT);
-        return safeIp(ip) + "|" + u;
+        return safeIp(ip) + "|" + normalizeUsername(username);
     }
 
-    private static String safeIp(String ip) {
-        return ip == null || ip.isBlank() ? "unknown" : ip.trim();
+    /** IPv6 按 /64 归并，防止同一网段内轮换地址绕过限流。 */
+    static String safeIp(String ip) {
+        return com.foresight.quota.QuotaService.ipBucket(ip);
     }
 
     private static final class WindowBucket {

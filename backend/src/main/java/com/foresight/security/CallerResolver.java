@@ -49,6 +49,11 @@ public class CallerResolver implements HandlerMethodArgumentResolver {
                         r.getRequestURI(), "account_disabled");
                 throw new ApiException(ErrorCode.ACCOUNT_DISABLED);
             }
+            if (u.isCancelled()) {
+                SecurityAuditLogger.log("ACCOUNT_CANCELLED", ClientIpResolver.resolve(r), u.getId(), u.getUsername(),
+                        r.getRequestURI(), "account_cancelled");
+                throw new ApiException(ErrorCode.ACCOUNT_CANCELLED);
+            }
             r.setAttribute(DisabledAccountInterceptor.ATTR_AUTH_USER, u);
             return new Caller(u.getId(), null);
         }

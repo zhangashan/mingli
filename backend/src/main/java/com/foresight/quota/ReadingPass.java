@@ -43,7 +43,7 @@ public class ReadingPass {
     }
 
     /** 格式正确且未过期时返回过期时间。 */
-    static Long expiry(String pass) {
+    public static Long expiry(String pass) {
         if (pass == null || pass.length() > 80) return null;
         int dot = pass.indexOf('.');
         if (dot < 1 || dot > 12) return null;
@@ -53,7 +53,7 @@ public class ReadingPass {
         return exp > nowSec() ? exp : null;
     }
 
-    static String fingerprint(Chart c) {
+    public static String fingerprint(Chart c) {
         Chart.CalendarInfo cal = c.calendar();
         String when = cal == null ? null : cal.beijingTime() != null ? cal.beijingTime() : cal.solarDateTime();
         Integer start = c.luck() == null || c.luck().decades() == null || c.luck().decades().isEmpty()

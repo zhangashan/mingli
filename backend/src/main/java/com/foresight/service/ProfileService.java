@@ -30,9 +30,19 @@ public class ProfileService {
     private final UserRepository users;
     private final ChartService charts;
     private final JsonCodec json;
+    private final int maxPerOwner;
+
+    static final int DEFAULT_MAX_PER_OWNER = 200;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json,
+                          @org.springframework.beans.factory.annotation.Value("${app.profiles.max-per-owner:200}") int maxPerOwner) {
+        this.repo = repo; this.users = users; this.charts = charts; this.json = json;
+        this.maxPerOwner = maxPerOwner <= 0 ? DEFAULT_MAX_PER_OWNER : maxPerOwner;
+    }
 
     public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json) {
-        this.repo = repo; this.users = users; this.charts = charts; this.json = json;
+        this(repo, users, charts, json, DEFAULT_MAX_PER_OWNER);
     }
 
     @Transactional(readOnly = true)
@@ -55,6 +65,8 @@ public class ProfileService {
     @Transactional
     public Responses.Profile create(Caller c, Requests.ProfileUpsert req) {
         c.requireOwner();
+        long saved = c.isUser() ? repo.countByUserId(c.userId()) : repo.countByGuestSessionId(c.guestId());
+        if (saved >= maxPerOwner) throw new ApiException(ErrorCode.PROFILE_LIMIT, "命盘档案最多保存 " + maxPerOwner + " 条，请先删除不用的档案");
         BaziProfile p = new BaziProfile();
         p.setUserId(c.userId());
         p.setGuestSessionId(c.guestId());

@@ -696,7 +696,7 @@ CREATE TABLE birthplaces (
 
 - `GET /quota`：`{ kind: "USER"|"GUEST", enabled, remaining, guestDailyLimit, resetAt, initialQuota, inviteReward }`。
 - `GET /quota/ledger?page=1&size=20`（需登录）：分页 `{ id, delta, balanceAfter, reason, reasonText, ref, note, createdAt }`。reason 为 `INITIAL_GRANT` / `READING` / `INVITE_REWARD` / `ADMIN_ADJUST`。后台调整的备注与操作人只对管理员可见。
-- `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。只统计成功发放的邀请，用户名脱敏，最多返回最近 100 条。
+- `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。返回已发放（`REWARDED`）、待发放（`PENDING`）和当日上限顺延（`DAILY_CAP`）的邀请，每条带 `status` 字段；不返回其他不发放状态。用户名脱敏，不返回被邀请人 ID，最多返回最近 100 条。`invitedCount`、`rewardsEarned` 仍只统计已发放的邀请。
 - `GET /invites/check?code=`（公开）：`{ valid }`，不透露邀请人信息。超限返回 429 / 42901。
 - `POST /auth/register` 新增可选 `inviteCode`。响应 `inviteApplied`：`null` 未填写，`true` 邀请生效，`false` 已注册但不满足奖励条件。
 
@@ -707,17 +707,30 @@ CREATE TABLE birthplaces (
 - **无效邀请码（含邀请人已被禁用）拒绝本次注册**（400 / 40006），用户修改或清空后可重新提交。这样可避免笔误导致邀请关系丢失。
 - 同手机号、同设备的重复注册沿用既有 409 拒绝。若注册本身成功但不满足奖励条件，账号照常创建，邀请关系记为未发放，不给奖励。原因：`SELF_INVITE`、`SAME_DEVICE`（与邀请人注册或登录使用过的设备相同）、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`。后台解绑设备不会清除设备历史。
 
+**邀请奖励改为延后发放（安全修复 M-01）**
+
+- 通过上述防刷校验的邀请，注册时记为 `PENDING`（待发放），此时不增加邀请人次数。注册响应 `inviteApplied` 对 `PENDING` 仍为 `true`，表示邀请关系已登记。
+- 被邀请人首次成功测算（八字、批量、三命、六爻、梅花、小六壬任一）后结算：
+  - 同一 IP（IPv6 按 /64 网段）当天使用同一邀请码注册的账号，按注册先后排序，第 4 个及之后记为 `IP_LIMIT`，不发放。
+  - 被邀请人已注销或被禁用记为 `INVITEE_INACTIVE`，不发放。
+  - 邀请人当天（北京时间）已发放次数达到 `quota_invite_daily_cap` 时记为 `DAILY_CAP`，仍属待发放；之后被邀请人再次成功测算时重新结算，可在之后的日期发放。
+  - 否则发放 `quota_invite_reward`，记为 `REWARDED`；邀请人余额达到上限时记为 `BALANCE_LIMIT`。
+- 结算使用条件更新（仅 `PENDING`/`DAILY_CAP` 可变为 `REWARDED`）并锁定邀请人账户行，重复或并发测算不会重复发放。
+- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；`INVITER_INACTIVE` 不发放：邀请人账号已注销或被禁用；`PENDING_LIMIT` 不发放：邀请人待发放的邀请奖励已达累计上限；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
+- 用户侧 `GET /quota/invites` 的 `invitedCount`、`rewardsEarned` 仍只统计已发放的邀请；`invitees` 列表同时返回 `PENDING`、`DAILY_CAP` 记录并带 `status`。
+- 用户侧 `GET /quota/ledger` 中 `INVITE_REWARD` 记录的 `ref`、`note` 返回 `null`，不再暴露被邀请人标识。
+
 ### 6.4 后台接口
 
 均需 ADMIN。分页与其他后台接口一致，从 0 开始，返回 `{ items, total, page, size }`。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
-| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason }`，delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
+| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`，delta 必须是 JSON 整数（小数或字符串返回 400），不能调整自己的账号，此时返回 403 / 40309；`requestId` 为 8–64 位，可包含字母、数字、下划线和连字符（首尾空白会去掉，不符合时返回 400 / 40001），同一管理员重复提交同一 `requestId` 不会重复入账；未提供时，10 秒内同一管理员对同一用户的相同调整视为重复提交。delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
 | GET | `/admin/users/{id}/invites?keyword=` | 该用户邀请的人，含注册时间与发放结果 |
 | GET | `/admin/invites?keyword=` | 全站邀请关系搜索 |
 
@@ -729,6 +742,8 @@ CREATE TABLE birthplaces (
 | `quota_guest_daily`（API `guestDailyQuota`） | 3 | 0–1000 | 游客每个设备每日次数，立即生效；0 表示游客不能测算 |
 | `quota_guest_ip_daily`（API `guestIpDailyQuota`） | 30 | 0–100000 | 游客每个出口 IP（IPv6 按 /64）每日次数，立即生效；0 表示游客不能测算 |
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
+| `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
+| `quota_invite_pending_cap`（API `invitePendingCap`） | 30 | 0–10000 | 每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，达到后新邀请记为 `PENDING_LIMIT`，不再发放 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
 |---|---|---|---|
@@ -738,3 +753,207 @@ CREATE TABLE birthplaces (
 | `RATE_LIMIT_INVITE_CHECK_PER_MIN` | `app.security.rate-limit.invite-check-per-minute` | 10 | 每 IP 每分钟邀请码校验次数（含带邀请码的注册） |
 
 表结构见迁移 `V6__quota_and_invites.sql`。
+
+
+## 7. 后台与用户站新增接口（礼品码、报表、二维码、注销、板块开关）
+
+迁移：`V8__admin_backend.sql`。所有 `/api/v1/admin/**` 接口要求 ADMIN 角色：未登录 401 / 40101，普通用户 403 / 40300。新增后台列表分页从 0 开始，返回 `{ list, items, page, size, total }`，其中 `list` 与 `items` 内容相同（后台前端读取 `list`，既有后台接口使用 `items`）。
+
+### 7.1 新增错误码
+
+| HTTP | 业务码 | 枚举 | 说明 |
+|---|---|---|---|
+| 400 | 40007 | `GIFT_CODE_INVALID` | 礼品码无效或不可用。不存在、未生效、已过期、已停用、已用完、本人已兑换过，均返回同一提示，避免泄露礼品码是否存在 |
+| 403 | 40306 | `MODULE_DISABLED` | 该板块已关闭，暂未开放 |
+| 403 | 40307 | `ACCOUNT_CANCELLED` | 账号已注销。已注销账号登录时返回；若注销后旧 token 仍与库中版本一致也返回此码，通常旧 token 因 `token_version` 递增而先返回 401 / 40101 |
+| 403 | 40309 | `QUOTA_SELF_ADJUST` | 管理员通过 `POST /admin/users/{id}/quota/adjust` 调整自己账号的次数 |
+
+### 7.2 礼品码
+
+| Method | Path | 鉴权 | 说明 |
+|---|---|---|---|
+| GET | `/api/v1/admin/gift-codes?keyword=&type=&status=&page=&size=` | 管理员 | keyword 匹配码或备注；type：UNIVERSAL / SINGLE / MULTI；status：ACTIVE / DISABLED / EXPIRED / EXHAUSTED |
+| POST | `/api/v1/admin/gift-codes` | 管理员 | `{ type, code?, grantQuota, maxRedemptions, validFrom, validTo, remark?, quantity? }`，返回 `GiftCode[]`。审计 `CREATE_GIFT_CODE` |
+| POST | `/api/v1/admin/gift-codes/{id}/disable` | 管理员 | 停用，返回该 GiftCode。审计 `DISABLE_GIFT_CODE` |
+| GET | `/api/v1/admin/gift-codes/{id}/redemptions?page=&size=` | 管理员 | 兑换记录 `{ id, giftCodeId, code, userId, username, nickname, grantQuota, redeemedAt }` |
+| POST | `/api/v1/gift-codes/redeem` | 登录用户 | `{ code }` → `{ grantQuota, remaining }` |
+
+- `GiftCode = { id, code, type, grantQuota, maxRedemptions, redeemedCount, validFrom, validTo, status, remark, createdBy, createdAt }`。`createdBy` 为管理员用户名。
+- 类型：UNIVERSAL 通用码，每人一次，`maxRedemptions` 可为 null（不限总量）或正整数；SINGLE 一次性码，`maxRedemptions` 固定为 1；MULTI 多次码，必须填写 1–1000000 的总次数，每人一次。
+- 自动生成的码为 16 位 SecureRandom 字符（去掉易混字符）；自定义码为 8–32 位字母、数字、下划线或短横线，统一转大写保存，兑换时不区分大小写。`quantity` 为 1–500，填写自定义码时只生成 1 个。`grantQuota` 为 1–100000。
+- 有效期接受 `YYYY-MM-DDTHH:mm:ssZ`（如 `+0800`、`+08:00`、`Z`）、不带时区的本地时间（按北京时间）或 `YYYY-MM-DD`（开始取 00:00:00，结束取 23:59:59）。
+- 状态：DISABLED 优先；其次 validTo 已过为 EXPIRED；再次已兑次数达到上限为 EXHAUSTED；否则 ACTIVE。
+- 兑换在一个事务中完成：插入兑换记录（唯一约束 `(gift_code_id, user_id)` 防止同一用户重复兑换）→ 条件更新 `UPDATE gift_codes SET redeemed_count = redeemed_count + 1 WHERE ... status = 'ACTIVE' AND (max_redemptions IS NULL OR redeemed_count < max_redemptions) AND 在有效期内` → 给用户加次数并写 `quota_ledger`（reason = `GIFT_CODE`）。任一步失败整体回滚。
+- 兑换限流：每个用户每分钟 5 次、每个 IP 每分钟 10 次，超出返回 429 / 42901。可用 `RATE_LIMIT_GIFT_REDEEM_USER_PER_MIN`、`RATE_LIMIT_GIFT_REDEEM_IP_PER_MIN` 调整。
+- 用户余额加上赠送次数会超过 1000000 时兑换失败并回滚，该码的次数不被占用。
+
+### 7.3 数据报表
+
+`GET /api/v1/admin/reports/overview?from=YYYY-MM-DD&to=YYYY-MM-DD`（管理员）。日期为北京时间自然日，含首尾；省略时取最近 30 天；区间最长 366 天。
+
+返回 `{ from, to, registrations{total,daily[]}, readings{total,byModule[{module,moduleName,count}],daily[]}, inviteConversion{registrations,invitedRegistrations,inviters,conversionRate}, retention{summary{nextDay,day7,day30},cohorts[{date,cohortSize,nextDay,day7,day30}]}, giftRedemptions{total,quotaGranted,daily[]} }`。
+
+- 注册数不含管理员账号。
+- 测算量来自 `reading_events`，从本版本上线后开始累计。板块：BAZI（八字各专项、batch）、QIONGTONG（topic = TIAO_HOU）、SANMING（`POST /readings/sanming`，以及 includeSanming = true 的八字推算额外计一次）、MEIHUA、LIUYAO、XIAOLIUREN。一次 batch 按涉及的板块各计一次。
+- 邀请转化：区间内注册用户中存在邀请关系的人数 / 注册数；inviters 为这些被邀请人对应的邀请人数。
+- 留存：按注册日分组。次日 / 7 日 / 30 日留存 = 该组用户中在注册后第 1 / 7 / 30 天当天有活跃记录的比例。活跃指当天携带有效登录凭证访问过任一接口（记录在 `user_activity_days`，自上线后开始累计）。目标日晚于今天，或该组人数为 0 时为 null。summary 为已到期各组按人数加权的比例。比率为 0–1，保留 4 位小数。
+
+### 7.4 联系作者二维码
+
+| Method | Path | 鉴权 | 说明 |
+|---|---|---|---|
+| GET | `/api/v1/admin/site-config/contact-qr` | 管理员 | `{ url, updatedAt }`，未上传时 url 为 null |
+| POST | `/api/v1/admin/site-config/contact-qr` | 管理员 | multipart/form-data，字段 `file`。审计 `UPLOAD_CONTACT_QR` |
+| DELETE | `/api/v1/admin/site-config/contact-qr` | 管理员 | 删除图片，返回 `{ url: null, updatedAt }`。审计 `DELETE_CONTACT_QR` |
+| GET | `/api/v1/site/contact-qr` | 公开 | 返回 PNG 图片；未上传时 404 / 40401 |
+
+- 只接受 PNG、JPG、WebP，按文件内容（magic bytes）判断，不信任扩展名或 Content-Type；不超过 2MB；宽高不超过 4096。
+- 解码后重新编码为 PNG，去除 EXIF 等元数据。文件名随机为 `contact-qr-<32位十六进制>.png`，上传时的文件名不参与存储路径；读取时只接受该命名格式，并确认路径位于上传目录内。
+- 存储目录由 `UPLOAD_DIR`（配置 `app.upload.dir`）指定，默认 `./uploads`。生产环境应设为后端运行用户可写、且不对外直接暴露的目录，并纳入备份。
+- 返回的 url 形如 `/api/v1/site/contact-qr?v=<版本>`，更换图片后版本变化，便于刷新缓存。
+
+### 7.5 注销账号
+
+| Method | Path | 鉴权 | 说明 |
+|---|---|---|---|
+| POST | `/api/v1/users/me/cancel` | 登录用户 | `{ password, reason? }`。密码错误 401 / 40102。只作用于当前登录用户 |
+| GET | `/api/v1/admin/users/{id}/cancellation` | 管理员 | `{ userId, cancelled, cancelledAt, reason, operator }` |
+| PUT | `/api/v1/admin/users/{id}/cancellation` | 管理员 | `{ cancelled, reason }`，reason 必填。`cancelled = false` 表示取消注销标记。审计 `CANCEL_USER` / `RESTORE_USER` |
+
+- 注销只设置 `users.cancelled`、`cancelled_at`、`cancel_reason`、`cancel_operator`，并递增 `token_version` 使已签发 token 失效；不删除任何数据。
+- 已注销账号不能登录（403 / 40307）。手机号与注册设备的唯一约束仍然有效，注销后不能用同一手机号或设备重新注册。
+- 管理员账号不能注销。
+
+### 7.6 板块开关
+
+| Method | Path | 鉴权 | 说明 |
+|---|---|---|---|
+| GET | `/api/v1/admin/modules` | 管理员 | `[{ key, name, enabled, updatedAt, updatedBy }]`，顺序 BAZI、MEIHUA、QIONGTONG、LIUYAO、XIAOLIUREN、SANMING |
+| PUT | `/api/v1/admin/modules/{key}` | 管理员 | `{ enabled }`，返回该项。未知 key 返回 404 / 40401。审计 `UPDATE_MODULE` |
+| GET | `/api/v1/site/public-config` | 公开 | 新增 `modules: { BAZI, MEIHUA, QIONGTONG, LIUYAO, XIAOLIUREN, SANMING }` 与 `contactQrUrl`（未上传为 null） |
+
+板块关闭时，对应接口返回 HTTP 403 / 40306，判断发生在扣次数之前，因此不扣次数：
+
+| 板块 | 受控接口 |
+|---|---|
+| BAZI | `POST /charts/calculate`、`POST /bazi/chart`、`POST /readings` 与 `POST /readings/batch` 中 topic 不是 TIAO_HOU 的请求、`GET /meta/topics`、`GET /meta/rules/version` |
+| QIONGTONG | `POST /readings` 中 topic = TIAO_HOU；`POST /readings/batch` 的 topics 含 TIAO_HOU；`GET /meta/tiao-hou/matrix`、`GET /meta/tiao-hou/version` |
+| SANMING | `POST /readings/sanming`；`POST /readings`、`POST /readings/batch` 中 includeSanming = true；`GET /meta/sanming/version` |
+| MEIHUA | `POST /meihua/divine`、`GET /meta/meihua/version`、`/meta/meihua/topics`、`/meta/meihua/trigrams` |
+| LIUYAO | `POST /liuyao/divine`、`GET /meta/liuyao/version`、`/meta/liuyao/topics`、`/meta/liuyao/reference` |
+| XIAOLIUREN | `POST /xiaoliuren/divine`、`GET /xiaoliuren/meta`、`GET /xiaoliuren/strokes` |
+
+- batch 中只要有一个非 TIAO_HOU 专项就要求 BAZI 开启，只要含 TIAO_HOU 就要求 QIONGTONG 开启。
+- 不受开关影响：历史记录的列表、详情、分享查看，档案，`GET /meta/birthplaces`。
+- 专项名无法识别时仍按原有错误返回。
+
+### 7.7 次数流水
+
+- `GET /api/v1/admin/quotas` 已返回 `status` 与 `createdAt`，本次未改动。
+- `GET /api/v1/admin/users/{id}/quota/ledger?page=&size=`（管理员）：`{ id, userId, change, balanceAfter, source, reason, operator, createdAt }`。source：REGISTER（初始赠送）、CONSUME（测算消耗）、INVITE_REWARD、GIFT_CODE、ADMIN_ADJUST。reason 为中文说明，后台调整时附备注。operator 为管理员用户名，系统行为为 null。用户不存在返回 404 / 40401。
+
+### 7.8 V8 表结构
+
+- `users` 新增 `cancelled`、`cancelled_at`、`cancel_reason`、`cancel_operator`。
+- `gift_codes`：`code`（唯一）、`type`、`grant_quota`、`max_redemptions`（null 为不限）、`redeemed_count`、`valid_from`、`valid_to`、`status`（ACTIVE / DISABLED）、`remark`、`created_by`、`created_at`、`updated_at`。
+- `gift_code_redemptions`：`gift_code_id`、`user_id`、`grant_quota`、`redeemed_at`，唯一约束 `(gift_code_id, user_id)`。
+- `reading_events`：`module`、`subject_type`（USER / GUEST / ANON）、`user_id`、`subject_key`（SHA-256）、`created_at`。不保存出生信息。
+- `user_activity_days`：`(user_id, activity_date)`。
+- `site_configs` 新增 `module_enabled_<KEY>`（默认 true）；修改后另存 `module_updated_by_<KEY>`；二维码使用 `contact_qr_file`、`contact_qr_updated_at`。
+
+## 8. 安全修复（安全测试 ea90d2c）
+
+- 登录锁定：锁定键使用规范化用户名（NFKC、去掉零宽等格式字符与组合附加符号、去空白、转小写）加 IP；账号存在时再按 IP + userId 计数，任一计数达到上限即锁定。
+- 限流：按解码并规范化的路径匹配（百分号解码、去矩阵参数、合并斜杠、忽略大小写与结尾斜杠）。`/api/v1/**` 下除 `/api/v1/admin/**` 外的接口都计入限流，包括 `/profiles` 与携带续看凭证的测算写记录请求。限流 IP 对 IPv6 按 /64 归并。
+- `POST /profiles`：每个用户或游客最多保存 200 条档案（`app.profiles.max-per-owner`），超出返回 409 / 40904。
+- `PUT /users/me/password`：原密码连续错误 5 次后锁定 15 分钟，返回 429 / 42901。
+- 分页 `page` 超过 100000 返回 400 / 40001；超出范围的时间参数返回 400 / 40001。
+- 新增错误码 40904：命盘档案数量已达上限。
+- 新增迁移 `V9__invite_pending_rewards.sql`。
+
+## 9. 网站公告（多条）
+
+旧的单条公告存放在 `site_configs` 表的 `announcement_enabled`、`announcement_text` 两个键中（迁移 `V4__admin_and_site_config.sql` 写入）。本次新增 `announcements` 表保存多条公告，旧键保留不删。
+
+### 9.1 字段
+
+| 字段 | 说明 |
+|---|---|
+| id | 公告 ID |
+| title | 必填，最多 60 字 |
+| content | 纯文本，必填，最多 5000 字 |
+| type | `NORMAL`、`IMPORTANT`、`MAINTENANCE`，默认 `NORMAL` |
+| pinned | 是否置顶，默认 false |
+| status | `DRAFT`、`PUBLISHED`、`OFFLINE` |
+| startAt、endAt | 可空；同时填写时 endAt 必须晚于 startAt |
+| createdBy | 创建的管理员 ID；迁移生成的旧公告为 null |
+| createdAt、updatedAt、publishedAt | 时间，北京时间 ISO 格式 |
+
+「字」按 Unicode 字符（code point）计数，emoji 等补充平面字符算 1 字。
+
+内容处理：换行统一为 `\n`，去掉首尾空白；标题中的换行和制表符替换为空格。其他控制字符、零宽字符、BOM、双向控制符返回 400 / 40001。内容按纯文本原样保存和返回，后端不做 HTML 转义。**前端必须按文本渲染（例如 `{{ }}` 插值），不得使用 `v-html` 或 `innerHTML`**，否则公告中的 HTML 会被当作代码执行。
+
+### 9.2 管理端接口
+
+全部要求 ADMIN。分页从 0 开始，返回 `{ list, items, total, page, size }`。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/admin/announcements?status=&type=&keyword=&page=&size=` | 列表；keyword 匹配标题和内容；按置顶、更新时间倒序 |
+| POST | `/admin/announcements` | 新增 `{ title, content, type?, pinned?, startAt?, endAt? }`，状态为 DRAFT |
+| PUT | `/admin/announcements/{id}` | 修改，字段为 null 表示不修改；startAt / endAt 传空字符串表示清除；不改变状态 |
+| POST | `/admin/announcements/{id}/publish` | 发布 |
+| POST | `/admin/announcements/{id}/offline` | 下线 |
+| DELETE | `/admin/announcements/{id}` | 只能删除草稿 |
+
+时间参数支持 `YYYY-MM-DD`、`YYYY-MM-DDTHH:mm:ss` 和带时区的 ISO 时间。
+
+状态流转：
+
+- 新增为 DRAFT。
+- 发布：DRAFT 或 OFFLINE → PUBLISHED，`published_at` 设为当前时间。已下线的公告可以重新发布，重新发布会刷新 `published_at`，排序随之靠前。已是 PUBLISHED 时重复发布为幂等操作，不改变 `published_at`。
+- 下线：PUBLISHED → OFFLINE。已是 OFFLINE 时幂等返回。DRAFT 不能下线，返回 409 / 40906。
+- 修改不改变状态：已发布的公告修改后仍为已发布，已下线的修改后仍为已下线。
+- 删除：只有 DRAFT 可以删除；PUBLISHED 或 OFFLINE 返回 409 / 40905，需先下线并保留记录。
+- 新增、修改、发布、下线、删除都写入 `admin_audit_logs`，action 分别为 `CREATE_ANNOUNCEMENT`、`UPDATE_ANNOUNCEMENT`、`PUBLISH_ANNOUNCEMENT`、`OFFLINE_ANNOUNCEMENT`、`DELETE_ANNOUNCEMENT`。幂等的重复发布、重复下线不重复记录。
+
+### 9.3 公开接口
+
+无需登录，分页从 1 开始，返回 `{ list, page, size, total }`，受 API 组限流（含百分号编码、双斜杠、大小写、结尾斜杠等路径变体），维护模式下返回 503 / 50301。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/announcements?page=&size=&type=` | 生效中的公告：状态为 PUBLISHED，且当前时间不早于 startAt（为空不限）、不晚于 endAt（为空不限）。先置顶，再按 publishedAt 倒序，再按 id 倒序。可选 `type` 筛选：`NORMAL`、`IMPORTANT`、`MAINTENANCE`（不区分大小写，空值表示不筛选），其他值返回 400 / 40001 |
+| GET | `/announcements/{id}` | 只能读取生效中的公告；草稿、已下线、未开始、已过期或不存在都返回 404 / 40401 |
+
+公开返回字段：`id, title, content, type, pinned, startAt, endAt, publishedAt`。
+
+### 9.4 public-config 兼容
+
+`GET /site/public-config` 中旧字段 `announcementEnabled`、`announcementText` 继续返回 `site_configs` 中的旧值，兼容一个版本，之后移除。旧的后台站点配置接口仍可修改这两个值，但修改不会同步到 `announcements` 表。新增字段 `announcements`：`{ activeCount, latest }`，latest 为按公开列表顺序排列的最新 3 条生效公告摘要（`id, title, type, pinned, publishedAt`）。另含 `latestPublishedAt`：所有生效公告中最新的 `publishedAt`，没有生效公告时为 null；`recentIds`：生效公告按 `publishedAt` 倒序（不考虑置顶）的最近 20 条 id；`latestImportantId`：当前生效的 IMPORTANT 公告中 `publishedAt` 最新那条的 id（不考虑置顶），没有时为 null。前端可用 `latestPublishedAt` / `recentIds` 判断新公告红点，用 `latestImportantId` 判断重要公告提醒。
+
+### 9.5 错误码
+
+| HTTP | code | 说明 |
+|---|---|---|
+| 409 | 40905 | 只能删除草稿状态的公告 |
+| 409 | 40906 | 当前公告状态不允许该操作（草稿下线） |
+
+### 9.6 迁移
+
+`V10__announcements.sql` 创建 `announcements` 表及索引 `idx_announcements_public (status, pinned, published_at)`、`idx_announcements_status_type (status, type)`、`idx_announcements_window (start_at, end_at)`。旧 `announcement_text` 去掉首尾空白后不为空时，迁成一条标题为「网站公告」的 NORMAL 公告；旧 `announcement_enabled` 为 true 时状态为 PUBLISHED 并写入 published_at，否则为 OFFLINE。已在 H2 MySQL 模式验证；SQL 只使用 MySQL 8 与 H2 都支持的语法。
+
+## 10. 安全复测修复（安全复测 f33d717）
+
+- N-01：邀请奖励结算在事务外查出邀请人，结算事务的第一条语句即锁定邀请人账户行，并发结算不再突破每日上限。
+- M-01：新增累计待发上限 `quota_invite_pending_cap`（API `invitePendingCap`，默认 30），迁移 `V11__invite_pending_cap.sql`。达到上限后新邀请记为 `PENDING_LIMIT`；顺延结算时若累计待发超过上限，也记为 `PENDING_LIMIT`。本轮不接入人机校验。
+- M-03：携带同一命盘有效续看凭证的免扣查看，若本人已有同一命盘、同一专题、同一目标年份的记录，返回已有记录，不再新增。
+- L-06：日志（含异常栈）中的中国大陆手机号统一脱敏为前 3 位 + `****` + 后 4 位（`logback-spring.xml`）；关闭 Hibernate 6 实际使用的 `org.hibernate.engine.jdbc.spi.SqlExceptionHelper` 输出。
+- L-07 / N-08：所有日期时间参数解析后校验年份在 1900–2100 之间，超出范围或解析失败返回 400 / 40001，不再返回 500；全局捕获 `DateTimeException` 返回 400。
+- N-02：`POST /users/me/cancel` 的密码校验与修改密码共用按用户计数的失败锁定，锁定期间返回 429；管理员账号在校验密码前直接返回 400。
+- N-03：分享记录的所有者已注销、被禁用或不存在时，`GET /share/{shareToken}` 返回 404；已注销邀请人的邀请码校验为无效，结算时记为 `INVITER_INACTIVE`。
+- N-05：管理员不能兑换自己创建的礼品码；创建礼品码的 `grantQuota`、`maxRedemptions`、`quantity` 只接受 JSON 整数，小数或字符串返回 400。
+- N-06：自定义礼品码最少 8 位（仍为明文存储）。
+- N-07：`UPLOAD_DIR` 改到 `app.upload.dir` 下，环境变量 `UPLOAD_DIR` 现在生效。
+- 不处理：N-04（产品决策）、M-04 剩余项（需升级 Spring Boot 4）。
+- ask-g6ofh7：管理员调整自己账号次数返回专用错误码 403 / 40309（`QUOTA_SELF_ADJUST`）；调次 `requestId` 统一为 8–64 位字母、数字、下划线或连字符。

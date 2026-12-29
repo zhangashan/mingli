@@ -34,11 +34,14 @@ public class ReadingService {
     private final ChartService charts;
     private final RuleEngine rules;
     private final JsonCodec json;
+    private final org.springframework.jdbc.core.JdbcTemplate db;
+    private final com.foresight.quota.ReadingPass passes;
     private final SanmingEngine sanmingEngine;
 
     public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
-                          ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine) {
-        this.sanmingEngine = sanmingEngine;
+                          ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine,
+                          org.springframework.jdbc.core.JdbcTemplate db, com.foresight.quota.ReadingPass passes) {
+        this.sanmingEngine = sanmingEngine; this.db = db; this.passes = passes;
         this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
     }
 
@@ -112,7 +115,41 @@ public class ReadingService {
 
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
 
+    /**
+     * 携带同一命盘有效续看凭证的免扣查看：若本人已有同一命盘、同一专题、同一目标年份的记录，直接返回已有记录，不再新增。
+     */
+    private Long existingForFreePass(Caller c, ChartService.Computed in, Report r) {
+        var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if (!(attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sa)) return null;
+        String pass = sa.getRequest().getHeader(com.foresight.quota.ReadingGate.PASS_HEADER);
+        if (com.foresight.quota.ReadingPass.expiry(pass) == null) return null;
+        String dev = com.foresight.quota.ReadingGate.device(sa.getRequest());
+        String owner = c.isUser() ? "u:" + c.userId()
+                : dev != null ? "d:" + dev.toLowerCase(java.util.Locale.ROOT)
+                : "i:" + com.foresight.quota.QuotaService.ipBucket(com.foresight.security.ClientIpResolver.resolve(sa.getRequest()));
+        if (!passes.valid(pass, owner, com.foresight.quota.ReadingPass.fingerprint(in.chart()))) return null;
+        // chart_json 为 JSON 列，MySQL 会规范化存储内容，不能直接与序列化字符串比较；取出候选后按解析结果比较
+        String sql = "select id, chart_json from fortune_records where " + (c.isUser() ? "user_id = ?" : "guest_session_id = ?")
+                + " and topic = ? and pillars_text = ? and " + (r.targetYear() == null ? "target_year is null" : "target_year = ?")
+                + " order by id desc limit 200";
+        List<Object> args = new ArrayList<>();
+        args.add(c.isUser() ? c.userId() : c.guestId());
+        args.add(r.topic().name());
+        args.add(in.chart().pillarsText());
+        if (r.targetYear() != null) args.add(r.targetYear());
+        List<Long> ids = db.query(sql, (rs, n) -> {
+            try {
+                return in.chart().equals(json.read(rs.getString("chart_json"), Chart.class)) ? rs.getLong("id") : null;
+            } catch (RuntimeException e) {
+                return null;
+            }
+        }, args.toArray());
+        return ids.stream().filter(java.util.Objects::nonNull).findFirst().orElse(null);
+    }
+
     private Long save(Caller c, Long profileId, ChartService.Computed in, Report r, LocalDateTime now) {
+        Long existing = existingForFreePass(c, in, r);
+        if (existing != null) return existing;
         FortuneRecord f = new FortuneRecord();
         f.setUserId(c.userId());
         f.setGuestSessionId(c.guestId());
@@ -183,12 +220,13 @@ public class ReadingService {
         try {
             if (s.length() == 10) {
                 LocalDate d = LocalDate.parse(s);
+                DateBounds.check(d, field);
                 return end ? d.atTime(23, 59, 59) : d.atStartOfDay();
             }
-            if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:\\d{2}$")) return OffsetDateTime.parse(s).withOffsetSameInstant(Times.BEIJING).toLocalDateTime();
-            return LocalDateTime.parse(s);
-        } catch (DateTimeParseException e) {
-            throw ApiException.invalid(field, field + " 日期格式错误");
+            if (s.endsWith("Z") || s.matches(".*[+-]\\d{2}:\\d{2}$")) return DateBounds.check(OffsetDateTime.parse(s).withOffsetSameInstant(Times.BEIJING).toLocalDateTime(), field);
+            return DateBounds.check(LocalDateTime.parse(s), field);
+        } catch (java.time.DateTimeException e) {
+            throw ApiException.invalid(field, field + " 日期格式错误或超出范围");
         }
     }
 
@@ -252,6 +290,12 @@ public class ReadingService {
     @Transactional(readOnly = true)
     public Responses.Shared shared(String token) {
         FortuneRecord r = repo.findByShareToken(token).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "分享链接不存在或已取消"));
+        // 所有者已注销、被禁用或不存在时，分享链接视为失效
+        if (r.getUserId() != null) {
+            Integer active = db.queryForObject("select count(*) from users where id = ? and cancelled = false and status = 'ACTIVE'", Integer.class, r.getUserId());
+            if (active == null || active == 0) throw new ApiException(ErrorCode.NOT_FOUND, "分享链接不存在或已取消");
+
+        }
         Chart ch = json.read(r.getChartJson(), Chart.class);
         Report rp = json.read(r.getReportJson(), Report.class);
         if (r.getShareShowBirth()) return new Responses.Shared(ch, rp, true);

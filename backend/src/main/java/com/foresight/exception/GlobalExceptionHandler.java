@@ -66,6 +66,12 @@ public class GlobalExceptionHandler {
         return validation(List.of(new FieldError("body", "请求体格式错误")));
     }
 
+    /** 日期时间解析或运算越界统一返回 400，避免落到 500。 */
+    @ExceptionHandler(java.time.DateTimeException.class)
+    public ResponseEntity<ApiResponse<Object>> dateTime(java.time.DateTimeException ex) {
+        return validation(List.of(new FieldError("date", "日期或时间格式错误或超出范围")));
+    }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Object>> mismatch(MethodArgumentTypeMismatchException ex) {
         return validation(List.of(new FieldError(ex.getName(), ex.getName() + " 格式错误")));
@@ -84,6 +90,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({HttpRequestMethodNotSupportedException.class, HttpMediaTypeNotSupportedException.class})
     public ResponseEntity<ApiResponse<Object>> method(Exception ex) {
         return validation(List.of(new FieldError("request", "不支持的请求方式或内容类型")));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiResponse<Object>> tooLarge(Exception ex) {
+        return validation(List.of(new FieldError("file", "图片不能超过 2MB")));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MultipartException.class)
+    public ResponseEntity<ApiResponse<Object>> multipart(Exception ex) {
+        return validation(List.of(new FieldError("file", "上传内容格式错误，请使用 multipart/form-data 并提供 file 字段")));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException.class)
+    public ResponseEntity<ApiResponse<Object>> missingPart(Exception ex) {
+        return validation(List.of(new FieldError("file", "请选择要上传的图片")));
     }
 
     @ExceptionHandler(Exception.class)

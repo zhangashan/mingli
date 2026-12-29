@@ -27,6 +27,14 @@ public class User {
     private String status = "ACTIVE";
     @Column(name = "token_version", nullable = false)
     private int tokenVersion = 0;
+    @Column(nullable = false)
+    private boolean cancelled = false;
+    @Column(name = "cancelled_at")
+    private LocalDateTime cancelledAt;
+    @Column(name = "cancel_reason", length = 255)
+    private String cancelReason;
+    @Column(name = "cancel_operator", length = 64)
+    private String cancelOperator;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -58,6 +66,14 @@ public class User {
     public void setTokenVersion(int v) { this.tokenVersion = v; }
     public void bumpTokenVersion() { this.tokenVersion++; }
     public boolean isDisabled() { return "DISABLED".equals(status); }
+    public boolean isCancelled() { return cancelled; }
+    public void setCancelled(boolean v) { this.cancelled = v; }
+    public LocalDateTime getCancelledAt() { return cancelledAt; }
+    public void setCancelledAt(LocalDateTime v) { this.cancelledAt = v; }
+    public String getCancelReason() { return cancelReason; }
+    public void setCancelReason(String v) { this.cancelReason = v; }
+    public String getCancelOperator() { return cancelOperator; }
+    public void setCancelOperator(String v) { this.cancelOperator = v; }
     public boolean isAdmin() { return "ADMIN".equals(role); }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime v) { this.createdAt = v; }

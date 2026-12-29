@@ -4,6 +4,8 @@ import com.foresight.dto.ApiResponse;
 import com.foresight.dto.XiaoLiuRen.*;
 import com.foresight.engine.xiaoliuren.XiaoLiuRenEngine;
 import com.foresight.quota.ReadingGate;
+import com.foresight.admin.ModuleSwitchService;
+import com.foresight.admin.ReadingEvents;
 import com.foresight.security.Caller;
 import com.foresight.security.ReadOnlyCaller;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,17 +20,24 @@ public class XiaoLiuRenController {
     private final XiaoLiuRenEngine engine;
 
     private final ReadingGate gate;
+    private ModuleSwitchService modules;
+    private ReadingEvents events;
     public XiaoLiuRenController(XiaoLiuRenEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
+    @org.springframework.beans.factory.annotation.Autowired
+    void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
 
     @GetMapping("/meta")
-    public ApiResponse<Meta> meta() { return ApiResponse.ok(engine.meta()); }
+    public ApiResponse<Meta> meta() { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(engine.meta()); }
 
     @GetMapping("/strokes")
-    public ApiResponse<Strokes> strokes(@RequestParam String text) { return ApiResponse.ok(engine.strokes(text)); }
+    public ApiResponse<Strokes> strokes(@RequestParam String text) { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(engine.strokes(text)); }
 
     @PostMapping("/divine")
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
-        return ApiResponse.ok(gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req)));
+        modules.require(ModuleSwitchService.Module.XIAOLIUREN);
+        var out = gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req));
+        events.record(caller, java.util.List.of("XIAOLIUREN"));
+        return ApiResponse.ok(out);
     }
 }
