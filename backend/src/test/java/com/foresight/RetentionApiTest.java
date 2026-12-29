@@ -372,6 +372,7 @@ class RetentionApiTest {
         assertEquals("小寒", get("/almanac?date=2027-01-05&time=" + tt.plusMinutes(1), null).at("/currentTerm/name").asText());
     }
 
+    @Test
     void almanacByDate() throws Exception {
         JsonNode d = get("/almanac?date=2026-12-29", null);
         assertEquals("2026-12-29", d.get("date").asText());
