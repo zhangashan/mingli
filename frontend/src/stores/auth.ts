@@ -1,13 +1,12 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { authApi, guestApi, userApi, type AuthResult, type ClaimResult, type UserMe } from '@/api'
+import { authApi, guestApi, userApi, type AuthResult, type UserMe } from '@/api'
 import { session } from '@/api/session'
 import { getOrCreateDeviceId } from '@/utils/device'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(session.accessToken)
   const user = ref<UserMe | null>(null)
-  const lastClaim = ref<ClaimResult | null>(null)
   const isLoggedIn = computed(() => !!token.value)
 
   async function fetchMe(): Promise<UserMe | null> {
@@ -24,7 +23,6 @@ export const useAuthStore = defineStore('auth', () => {
       claimed = await guestApi.claim().catch(() => null)
     }
     session.guestToken = null
-    lastClaim.value = claimed
     await fetchMe().catch(() => null)
     return { ...result, claimed }
   }
@@ -44,7 +42,6 @@ export const useAuthStore = defineStore('auth', () => {
     session.accessToken = null
     token.value = null
     user.value = null
-    lastClaim.value = null
   }
 
   async function logout() {
@@ -56,5 +53,5 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { token, user, lastClaim, isLoggedIn, fetchMe, login, register, logout, clear }
+  return { token, user, isLoggedIn, fetchMe, login, register, logout, clear }
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
+import { ApiError, profileApi, readingApi, type AuthResult, type ClaimResult } from '@/api'
 import { session } from '@/api/session'
 import ConsentCheck from '@/components/legal/ConsentCheck.vue'
 import FooterLinks from '@/components/layout/FooterLinks.vue'
@@ -41,11 +41,30 @@ const agreed = ref(false)
 const CONSENT_HINT = '请先阅读并勾选同意《用户协议》和《隐私政策》，再完成注册'
 const consent = ref<InstanceType<typeof ConsentCheck>>()
 watch(agreed, (v) => { if (v && error.value === CONSENT_HINT) error.value = '' })
-const result = ref<AuthResult | null>(null)
 const guest = ref<{ profiles: number; records: number } | null>(null)
 const btn = ref<InstanceType<typeof MorphButton>>()
 const mock = isMockMode()
-const next = computed(() => safeRedirect(route.query.redirect, '/profile'))
+const next = computed(() => {
+  const to = safeRedirect(route.query.redirect, '/')
+  // 回跳地址仍是登录页时改去首页，避免停留在本页
+  return router.resolve(to).name === 'auth' ? '/' : to
+})
+let done = false
+
+function claimText(c: ClaimResult | null | undefined): string {
+  const parts: string[] = []
+  if (c && c.claimedProfiles > 0) parts.push(c.claimedProfiles + ' 份档案')
+  if (c && c.claimedRecords > 0) parts.push(c.claimedRecords + ' 条记录')
+  return parts.length ? '已将游客期间的 ' + parts.join('、') + '归入你的账号' : ''
+}
+
+async function enter(res: AuthResult) {
+  const to = next.value
+  await router.replace(to)
+  const text = claimText(res.claimed)
+  if (text) toast(text, 'success', 4000)
+  if (res.inviteApplied === false) toast('账号已注册成功，但本次注册不满足邀请奖励条件（如设备重复），邀请人不会获得奖励次数。', 'info', 6000)
+}
 
 onMounted(async () => {
   site.load()
@@ -63,6 +82,7 @@ onMounted(async () => {
 })
 
 async function submit() {
+  if (done) return false
   const u = username.value.trim()
   if (mode.value === 'register' && !/^[A-Za-z0-9_]{4,32}$/.test(u)) error.value = '用户名需为 4–32 位字母、数字或下划线'
   else if (!u) error.value = '请输入用户名'
@@ -78,7 +98,8 @@ async function submit() {
   try {
     const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim(), phone.value.trim(), undefined, inviteCode.value.trim())
     ui.bump()
-    window.setTimeout(() => (result.value = res), 500)
+    done = true
+    window.setTimeout(() => void enter(res), 400)
     return true
   } catch (e) {
     // 后端返回的错误（如手机号已注册、当前设备已注册过账号）同时显示在表单内
@@ -107,21 +128,10 @@ async function submit() {
     <main class="pane">
       <RouterLink to="/" class="back">← 返回首页</RouterLink>
       <div class="box">
-        <template v-if="result">
-          <span class="seal jade">归档</span>
-          <h1>欢迎，{{ result.user.nickname }}</h1>
-          <div v-if="result.claimed" class="notice ok" role="status">
-            游客数据已归档：{{ result.claimed.claimedProfiles }} 份命盘档案、{{ result.claimed.claimedRecords }} 条测算记录已转入您的账号。
-          </div>
-          <div v-else class="notice" role="status">本次没有需要归档的游客数据。</div>
-          <div v-if="result.inviteApplied === false" class="notice" role="status">账号已注册成功，但本次注册不满足邀请奖励条件（如设备重复），邀请人不会获得奖励次数。</div>
-          <div v-if="mode === 'register' && quota.visible && quota.status?.kind === 'USER'" class="notice ok" role="status">您当前有 {{ quota.status.remaining }} 次免费测算。<template v-if="quota.status.inviteReward > 0">邀请好友注册，每人再得 {{ quota.status.inviteReward }} 次。</template></div>
-          <button type="button" class="btn btn-primary" @click="router.replace(next)">继续</button>
-        </template>
-        <form v-else class="stack" @submit.prevent="btn?.run()">
+        <form class="stack" @submit.prevent="btn?.run()">
           <h1>{{ mode === 'login' ? '登录知微札记' : '注册账号' }}</h1>
           <div class="notice">
-            <span v-if="guest">当前为游客身份，已有 {{ guest.profiles }} 份档案、{{ guest.records }} 条测算记录。登录或注册后将自动归档到账号。</span>
+            <span v-if="guest && (guest.profiles || guest.records)">当前为游客身份，已有 {{ guest.profiles }} 份档案、{{ guest.records }} 条测算记录。登录或注册后将自动归档到账号。</span>
             <span v-else>当前为游客身份。登录后可长期保存命盘档案，并使用收藏与分享。</span>
           </div>
           <p v-if="registrationClosed" class="notice" role="status">站点暂未开放注册，已有账号可直接登录。</p>
@@ -169,7 +179,6 @@ async function submit() {
 .pane { position: relative; display: grid; place-items: center; padding: 40px 24px; }
 .back { position: absolute; top: 20px; left: 24px; color: var(--muted); font-size: 14px; padding: 10px 0; }
 .box { width: min(400px, 100%); display: flex; flex-direction: column; gap: 16px; }
-.box > .seal { align-self: flex-start; }
 h1 { font-size: 28px; }
 .hint { margin: 0; font-size: 12px; color: var(--muted); }
 .auth-foot { margin-top: 28px; text-align: center; letter-spacing: 0.06em; }

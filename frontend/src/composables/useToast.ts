@@ -9,12 +9,12 @@ export interface Toast {
 const toasts = ref<Toast[]>([])
 let seq = 0
 
-export function toast(text: string, kind: Toast['kind'] = 'info'): void {
+export function toast(text: string, kind: Toast['kind'] = 'info', duration = kind === 'error' ? 4200 : 2600): void {
   const id = ++seq
   toasts.value = [...toasts.value.slice(-3), { id, text, kind }]
   window.setTimeout(() => {
     toasts.value = toasts.value.filter((t) => t.id !== id)
-  }, kind === 'error' ? 4200 : 2600)
+  }, duration)
 }
 
 export function useToast() {
