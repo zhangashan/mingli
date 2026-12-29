@@ -112,6 +112,6 @@ public class AlmanacService {
         return new Almanac(d.toString(), "星期" + WEEK[d.getDayOfWeek().getValue() - 1], lunarText, lunar.getYearInGanZhi(),
                 Math.abs(lunar.getMonth()), lunar.getDay(), lunar.getMonth() < 0, lunar.getYearShengXiao(),
                 Pillar.of(year), Pillar.of(month), Pillar.of(day), info(prev), info(next), info(prev), yearTerms, days,
-                "年柱以立春为界，月柱以节为界；查询当天按当前北京时间判断节气，其他日期按当日 12:00 判断，可用 time 参数指定时刻。日柱以当日 0 点为界。");
+                "年柱以立春为界，月柱以十二节交节为界：查询今天时按当前北京时间判断，查询其他日期时按当天中午 12 点判断。若当天恰逢交节（十二节之一），交节时刻之前仍属上一个月柱。日柱以当日 0 点为界。");
     }
 }

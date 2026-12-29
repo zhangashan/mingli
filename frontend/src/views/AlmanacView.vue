@@ -39,6 +39,13 @@ function today() {
   date.value = now.toISOString().slice(0, 10)
 }
 const fmt = (t: string | null | undefined) => (t ? t.replace('T', ' ').slice(0, 16) : '—')
+/** 查询日期当天交节的节气（北京时间日期与查询日期相同）；不是交节日时为 null */
+const termOnDay = computed(() => {
+  const d = data.value
+  if (!d) return null
+  const all = [...d.yearTerms, d.previousTerm, d.currentTerm, d.nextTerm].filter((t): t is NonNullable<typeof t> => !!t)
+  return all.find((t) => t.time.slice(0, 10) === d.date) ?? null
+})
 const lead = computed(() => {
   if (!data.value?.monthDays.length) return 0
   const d = new Date(data.value.monthDays[0].date + 'T12:00:00Z')
@@ -67,6 +74,7 @@ const lead = computed(() => {
           <div class="pillar"><span class="lbl">月柱</span><span class="gz serif">{{ data.month.ganZhi }}</span></div>
           <div class="pillar"><span class="lbl">日柱</span><span class="gz serif">{{ data.day.ganZhi }}</span></div>
         </div>
+        <p v-if="termOnDay" class="term-day" data-testid="term-on-day">当日交节：<b>{{ termOnDay.name }}</b> {{ fmt(termOnDay.time) }}（北京时间）</p>
         <div class="terms">
           <div><span class="lbl">当前节气</span><b>{{ data.currentTerm?.name ?? '—' }}</b><span class="muted small">{{ fmt(data.currentTerm?.time) }} 交节</span></div>
           <div><span class="lbl">下一节气</span><b>{{ data.nextTerm?.name ?? '—' }}</b><span class="muted small">{{ fmt(data.nextTerm?.time) }}</span></div>
@@ -107,6 +115,7 @@ const lead = computed(() => {
 .pillar { display: flex; flex-direction: column; align-items: center; padding: 12px 4px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--paper-2); }
 .gz { font-size: 34px; letter-spacing: 0.1em; color: var(--cinnabar); }
 .lbl { color: var(--muted); font-size: 13px; }
+.term-day { margin: 0; padding: 8px 12px; border-radius: var(--r-s); background: var(--gold-bg, #f6efe0); font-size: 14px; }
 .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .terms > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-s); min-width: 0; }
 .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
