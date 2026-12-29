@@ -18,12 +18,15 @@ import org.springframework.web.bind.annotation.*;
 public class MeihuaController {
     private final MeihuaEngine engine;
     private final ReadingGate gate;
-    public MeihuaController(MeihuaEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
+    private final com.foresight.retention.HistoryService history;
+    public MeihuaController(MeihuaEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
 
     /** caller 决定扣减谁的次数；结果不落库。 */
     @PostMapping("/divine")
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
-        return ApiResponse.ok(gate.divine(caller, hr, hs, "meihua", () -> engine.divine(req)));
+        var out = gate.divine(caller, hr, hs, "meihua", () -> engine.divine(req));
+        history.recordMeihua(caller, req, out);
+        return ApiResponse.ok(out);
     }
 }

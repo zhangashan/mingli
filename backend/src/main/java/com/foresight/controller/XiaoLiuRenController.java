@@ -18,7 +18,8 @@ public class XiaoLiuRenController {
     private final XiaoLiuRenEngine engine;
 
     private final ReadingGate gate;
-    public XiaoLiuRenController(XiaoLiuRenEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
+    private final com.foresight.retention.HistoryService history;
+    public XiaoLiuRenController(XiaoLiuRenEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
 
     @GetMapping("/meta")
     public ApiResponse<Meta> meta() { return ApiResponse.ok(engine.meta()); }
@@ -29,6 +30,8 @@ public class XiaoLiuRenController {
     @PostMapping("/divine")
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
-        return ApiResponse.ok(gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req)));
+        var out = gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req));
+        history.recordXiaoliuren(caller, req, out);
+        return ApiResponse.ok(out);
     }
 }

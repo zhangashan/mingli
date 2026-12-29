@@ -17,6 +17,8 @@ public enum ErrorCode {
     QUOTA_EXHAUSTED(403, 40304, "免费测算次数已用完，邀请好友注册可获得更多次数"),
     GUEST_QUOTA_EXHAUSTED(403, 40305, "今日游客免费测算次数已用完，注册或登录后可继续使用"),
     NOT_FOUND(404, 40401, "资源不存在"),
+    ALREADY_CHECKED_IN(409, 40904, "今天已经签到过了"),
+    CHECKIN_DISABLED(403, 40306, "签到功能暂未开放"),
     USERNAME_EXISTS(409, 40901, "用户名已存在"),
     PHONE_EXISTS(409, 40902, "该手机号已注册，请直接登录或更换手机号"),
     DEVICE_REGISTERED(409, 40903, "当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录"),

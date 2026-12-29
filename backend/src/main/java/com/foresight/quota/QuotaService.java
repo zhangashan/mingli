@@ -42,7 +42,8 @@ public class QuotaService {
             "INITIAL_GRANT", "初始赠送",
             "READING", "测算消耗",
             "INVITE_REWARD", "邀请奖励",
-            "ADMIN_ADJUST", "后台调整");
+            "ADMIN_ADJUST", "后台调整",
+            "CHECKIN", "每日签到");
 
     public record Subject(String type, String hash) {}
 
@@ -147,6 +148,16 @@ public class QuotaService {
             ledger(userId, delta, after, reason, ref, note, operator);
             return after;
         });
+    }
+
+    /** 签到奖励入账（调用方事务内）；奖励为 0 或已达上限时不写流水，返回当前余额。 */
+    public int grantCheckin(long userId, int amount, String ref) {
+        if (amount > 0) {
+            int n = db.update("update user_quotas set remaining = remaining + ?, updated_at = ? where user_id = ? and remaining + ? <= ?",
+                    amount, Times.now(), userId, amount, MAX_BALANCE);
+            if (n > 0) ledger(userId, amount, lockedBalance(userId), "CHECKIN", ref, null, null);
+        }
+        return balance(userId);
     }
 
     /** 奖励入账；账户已达上限时不入账并返回 false，不阻断注册。 */

@@ -14,27 +14,35 @@ import org.springframework.web.bind.annotation.*;
 public class ReadingController {
     private final ReadingService readings;
     private final ReadingGate gate;
-    public ReadingController(ReadingService readings, ReadingGate gate) { this.readings = readings; this.gate = gate; }
+    private final com.foresight.retention.HistoryService history;
+    public ReadingController(ReadingService readings, ReadingGate gate, com.foresight.retention.HistoryService history) { this.readings = readings; this.gate = gate; this.history = history; }
 
     @PostMapping("/readings")
     public ApiResponse<Responses.ReadingResult> create(Caller c, @Valid @RequestBody Requests.Reading req,
             HttpServletRequest hr, HttpServletResponse hs) {
-        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.create(c, req), Responses.ReadingResult::chart,
-                r -> r.recordId() == null ? "bazi" : "bazi:" + r.recordId()));
+        Responses.ReadingResult out = gate.bazi(c, hr, hs, () -> readings.create(c, req), Responses.ReadingResult::chart,
+                r -> r.recordId() == null ? "bazi" : "bazi:" + r.recordId());
+        history.recordReading(c, req, out);
+        return ApiResponse.ok(out);
     }
 
     @PostMapping("/readings/sanming")
     public ApiResponse<Sanming> sanming(Caller c, @Valid @RequestBody Requests.SanmingReading req,
             HttpServletRequest hr, HttpServletResponse hs) {
         // chartId 指向本人已扣次并保存的记录（服务层校验归属），视为同一结果内查看，不再扣次
-        if (!gate.enabled() || req.chartId() != null) return ApiResponse.ok(readings.sanming(c, req));
-        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.sanming(c, req), r -> readings.sanmingChart(c, req), r -> "sanming"));
+        Sanming out;
+        if (!gate.enabled() || req.chartId() != null) out = readings.sanming(c, req);
+        else out = gate.bazi(c, hr, hs, () -> readings.sanming(c, req), r -> readings.sanmingChart(c, req), r -> "sanming");
+        history.recordSanming(c, req, out);
+        return ApiResponse.ok(out);
     }
 
     @PostMapping("/readings/batch")
     public ApiResponse<Responses.BatchResult> batch(Caller c, @Valid @RequestBody Requests.BatchReading req,
             HttpServletRequest hr, HttpServletResponse hs) {
-        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.batch(c, req), Responses.BatchResult::chart, r -> "bazi:batch"));
+        Responses.BatchResult out = gate.bazi(c, hr, hs, () -> readings.batch(c, req), Responses.BatchResult::chart, r -> "bazi:batch");
+        history.recordBatch(c, req, out);
+        return ApiResponse.ok(out);
     }
 
     @GetMapping("/readings")

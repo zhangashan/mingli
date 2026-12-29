@@ -31,7 +31,10 @@ public class ProfileService {
     private final ChartService charts;
     private final JsonCodec json;
 
-    public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json) {
+    private final org.springframework.jdbc.core.JdbcTemplate db;
+
+    public ProfileService(BaziProfileRepository repo, UserRepository users, ChartService charts, JsonCodec json, org.springframework.jdbc.core.JdbcTemplate db) {
+        this.db = db;
         this.repo = repo; this.users = users; this.charts = charts; this.json = json;
     }
 
@@ -80,6 +83,7 @@ public class ProfileService {
     public void delete(Caller c, Long id) {
         BaziProfile p = owned(c, id);
         if (p.getIsDefault() && c.isUser()) users.findById(c.userId()).ifPresent(u -> u.setDefaultProfileId(null));
+        db.update("delete from user_notes where target_type = 'PROFILE' and target_id = ?", p.getId());
         repo.delete(p);
     }
 
