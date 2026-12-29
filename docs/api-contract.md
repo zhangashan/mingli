@@ -552,6 +552,70 @@
 - 现代文字中「占卜」作「占断」、「算命」作「推演」，以「古卜」指代流派时改称「该派」；现代条目的引文为 null（见 2.8）；古籍原文（`quote`、`sourceQuote`）不改这些用词。
 - `text`、`plainText`、`note`、`condition` 等显示文字中不出现规则编号。`ruleId`、`relatedTo`、`conflicts[].ruleIds` 等标识字段保留，前端展示时改用 `relatedTitles`、`ruleTitles`。
 
+### 3.9 梅花易数 · 测字（规则库 meihua-1.1.0）
+
+依据《梅花易数》卷四、卷五测字部分，纯规则匹配输出。属梅花易数板块（`module` 为 `MEIHUA`）。`/meta/meihua/version` 的条数统计仍只计起卦规则，测字条数见 `GET /meihua/cezi/meta`。
+
+| 方法与路径 | 鉴权 | 说明 |
+|---|---|---|
+| `GET /meihua/cezi/meta` | 无 | 版本、条数与全部可选项，不计次 |
+| `POST /meihua/cezi` | 可选 | 测字，结果不落库，计次 1 次（见 6.1） |
+
+**可选项** `data`：`{ruleSetVersion, module, source, counts, topics, styles, spacings, shapes, omens, directions, elements, disclaimer}`。选项为 `{code, label}`，`topics[]` 另有 `ruleCount`（该专题可由字形或书写特征直接匹配的实务条目数）。`counts` 为 `{core, coreEvaluable, dict, practice, practiceEvaluable, total, withheld, active}`。
+
+**请求**（除 `text` 外均可省略）
+
+| 字段 | 说明 |
+|---|---|
+| `text` | 1–3 个汉字（U+4E00–U+9FFF），忽略空白与标点；重复的字只分析一次 |
+| `topic` | 缺省 `GENERAL`。`GENERAL` 综合、`PLANNING` 求谋、`WEALTH` 求财、`CAREER` 功名学业、`MARRIAGE` 婚恋、`HOUSEHOLD` 家宅、`TRAVELER` 出行行人、`LOST_ITEM` 失物、`DISPUTE` 纠纷、`HEALTH` 健康调养 |
+| `style` | 书写风格：`NEAT` 端正、`STEADY` 稳重、`REFINED` 清秀、`VIGOROUS` 刚健、`LIGHT` 轻快、`ROUND` 圆润、`CURSIVE` 连笔草书、`UNEVEN` 高低不齐、`LOOSE` 潦草、`BROKEN` 笔画有缺损 |
+| `spacing` | 笔画疏密：`JOINED` 笔画相连、`SPACED` 稀疏开阔 |
+| `shape` | 字形体态，给出时据此定主五行：`SLENDER` 瘦长、`SQUARE` 方正、`PLUMP` 丰满、`STURDY` 敦厚、`TAPERED_TOP` 上尖下阔 |
+| `omens` | 字符串数组，最多 3 项；`CLEAR` 与 `RAIN` 互斥，`IN_BAMBOO` 与 `BESIDE_FRUIT_TREE` 互斥。`HAPPY_TALK` 闻欢声笑语、`SAD_TALK` 闻忧愁言语、`MAGPIE` 闻喜鹊声、`ROOSTER` 闻鸡鸣、`HORSE` 闻马嘶、`QING` 闻敲击声、`WATER` 闻水声、`BREAKING` 闻破碎声、`FLOWER_CARRIED` 见人持花、`WINE_CARRIED` 见人携酒、`FRUIT` 见到果子、`PAINTING` 见到图画、`FISH` 见到鱼、`PEAR` 见到梨、`SEAL` 见到印章、`SCALE` 见到秤、`BROKEN_VESSEL` 见破损器物、`CLEAR` 天晴、`RAIN` 下雨、`IN_BAMBOO` 在竹林间、`BESIDE_FRUIT_TREE` 在果树旁、`NIB_FALLEN` 笔头落地、`INK_BREAK` 墨迹中断、`INCOMPLETE` 字未写全 |
+| `direction` | 外应方位：`FRONT` 前方、`BACK` 后方、`LEFT` 左方、`RIGHT` 右方 |
+| `ownElement` | 本人五行 `WOOD` / `FIRE` / `EARTH` / `METAL` / `WATER`，用于匹配字与人的生克条目 |
+| `datetime` | 北京时间，如 `2026-12-29T10:00`，缺省为当前时刻；23 时后按次日 |
+
+非法字符、字数超限或未知选项返回 400（40001），不扣次。
+
+```json
+{ "text": "银", "topic": "WEALTH", "style": "NEAT", "omens": ["MAGPIE"], "datetime": "2026-12-29T10:00" }
+```
+
+**响应** `data`
+
+| 字段 | 说明 |
+|---|---|
+| `ruleSetVersion` / `module` / `input` / `topic` / `topicTitle` / `castTime` | 基本信息 |
+| `lunarInfo` | 与 `POST /meihua/divine` 相同的历法信息 |
+| `context` | `{season, seasonName, timeOfDay (DAY\|NIGHT), hourName, dayStemElement, hourElement, daySpirit, choices[]}`，`choices` 为已选项的中文名 |
+| `glyphs[]` | 拆字分析 |
+| `topicReadings[]` | 所选专题命中的条目，`GENERAL` 时为空 |
+| `generalReadings[]` | 通论条目；由字形命中的每字最多 8 条 |
+| `waiying[]` | 外应条目 |
+| `references[]` | 时令旺相、卦位等参考 |
+| `methodNotes[]` | 不能由字形自动判定的方法说明 |
+| `notes[]` / `notice` / `disclaimer` | 推算口径、提示（无则 null）、免责声明 |
+
+`glyphs[]` 每项：`{glyph, classical, strokes, radical, structure, structureName, parts[], element, trigrams[], numberTrigram, sixSpirits[], glyphReadings[], radicalImages[]}`
+
+- `classical` 为检索字诀所用的繁体字，与输入相同时为 null。`structure` 取 `SINGLE` / `LEFT_RIGHT` / `TOP_BOTTOM` / `SEMI_ENCLOSED` / `ENCLOSED`。
+- `element`：`{element, elementName, basis, shares[{element, elementName, count}], state, stateName, changSheng, evidence}`。主五行依次按所选体态、五行本字、带五行含义的部首、相对常见字平均水平最突出的笔画类别取定。原文旺相表不列「死」，未列时 `state` 为 null、`stateName` 为「原表未列」。
+- `trigrams[]`（字形取卦，最多 3 个）与 `numberTrigram`（总笔画除八取余配先天卦数）：`{code, number, name, symbol, elementName, nature, image, basis, references[]}`。
+- `sixSpirits[]`：`{code, name, basis}`。
+
+条目 `CeziEntry`：`{ruleId, glyph, title, level, category, basis, plainText, citations[]}`。`glyph` 仅在多字输入且条目归属某一字时有值。`ruleId` 供定位，前端不展示。
+
+**续看**：响应头返回 `X-Reading-Pass`，绑定调用者、`input`、`castTime` 与全部可选项。携带该凭证、把 `datetime` 设为返回的 `castTime`、只改 `topic` 时免扣。
+
+**口径**
+
+- 出处统一为「《梅花易数》（邵雍）」，`volume` 为卷四或卷五，`lineStart` / `lineEnd` 为 null；属古籍，经 2.7 输出层后原样展示 `quote`。`input`、`glyph`、`classical` 不做改写。
+- 三份规则原件共 650 条。其中神煞名目、刑狱灾祸、孕产推断、六亲刑克、贬损人格等 42 条列在 `rules/cezi/cezi_integration.json` 的 `withheld` 中，加载但不输出；其余条目加载时做红线扫描。不设六甲专题。
+- `HEALTH`：只输出调养倾向，`level` 统一为 `REFERENCE`，病症类条目保留出处但 `quote` 为 null 并以 `note` 说明；不输出通论、外应、字诀、偏旁取象和六神之形。
+- 字形数据来源与许可见 `rules/meihua/chars/README.txt`、`UNICODE-LICENSE.txt`。笔画多少等数量阈值为工程约定。
+
 ---
 
 ## 4. MySQL 核心表结构草案
@@ -674,7 +738,7 @@ CREATE TABLE birthplaces (
 
 ### 6.1 扣次规则
 
-- 计次接口：`POST /readings`、`POST /readings/batch`、`POST /readings/sanming`（未带 `chartId` 时）、`POST /xiaoliuren/divine`、`POST /meihua/divine`、`POST /liuyao/divine`。每次新提交扣 1 次，一次 batch 只扣 1 次。
+- 计次接口：`POST /readings`、`POST /readings/batch`、`POST /readings/sanming`（未带 `chartId` 时）、`POST /xiaoliuren/divine`、`POST /meihua/divine`、`POST /meihua/cezi`（计为 meihua）、`POST /liuyao/divine`。每次新提交扣 1 次，一次 batch 只扣 1 次。
 - 不计次：`/charts/calculate` 排盘预览、meta 与参考接口、查看已保存记录、带 `chartId` 的三命查询（须为本人记录）。
 - 先计算结果，成功后才扣次；参数错误或计算失败不扣。八字记录落库与扣次在同一事务内。
 - 管理员与普通用户一样计次。
@@ -686,9 +750,9 @@ CREATE TABLE birthplaces (
 |---|---|---|
 | `X-Device-Id` | 请求 | 16–128 位可见 ASCII；游客计数与邀请防刷使用 |
 | `X-Quota-Remaining` | 响应 | 本次扣次后的剩余次数，未扣次时不返回 |
-| `X-Reading-Pass` | 双向 | 八字续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming` 及 `GET /readings/{id}` 返回 |
+| `X-Reading-Pass` | 双向 | 续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming`、`GET /readings/{id}` 及 `POST /meihua/cezi` 返回 |
 
-续看凭证为 HMAC 签名，绑定调用者（用户或游客设备）与命盘（四柱、性别、出生时间）。在同一结果内切换专题、大运、流年、子女流派时携带则免扣，余额为 0 也可用。新提交的测算不要携带。凭证无效或命盘不同时按新测算处理。
+续看凭证为 HMAC 签名，绑定调用者（用户或游客设备）与命盘（四柱、性别、出生时间）。在同一结果内切换专题、大运、流年、子女流派时携带则免扣，余额为 0 也可用。新提交的测算不要携带。凭证无效或命盘不同时按新测算处理。测字的凭证绑定输入的字、时间与可选项，切换专题免扣（见 3.9）。
 
 ### 6.2 用户接口
 

@@ -53,7 +53,7 @@ class MeihuaEngineTest {
     @Test
     void loadsAllResources() {
         Version v = E.version();
-        assertEquals("meihua-1.0.0", v.ruleSetVersion());
+        assertEquals("meihua-1.1.0", v.ruleSetVersion());
         assertEquals(8, v.trigramCount());
         assertEquals(64, v.hexagramCount());
         assertEquals(401, v.ruleCount());

@@ -115,6 +115,7 @@ public final class OutputRewriter {
     /** 用户输入的回显保持原样。 */
     private static boolean echo(Object o, String f, Object x) {
         return switch (f) {
+            case "input", "glyph", "classical" -> o.getClass().getEnclosingClass() == Cezi.class;
             case "question", "profileName", "shareToken", "shareUrl" -> true;
             case "title" -> o instanceof XiaoLiuRen.Summary && x instanceof String s && (s.startsWith("姓名「") || s.startsWith("号码「"));
             default -> false;

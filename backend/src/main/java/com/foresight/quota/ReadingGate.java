@@ -94,6 +94,25 @@ public class ReadingGate {
         return out;
     }
 
+    /** 无状态占卜，带续看凭证：凭证与指纹相符时免扣。 */
+    public <T> T divineWithPass(Caller c, HttpServletRequest req, HttpServletResponse res, String system, Supplier<T> work, Function<T, String> fpOf) {
+        if (!enabled) return work.get();
+        Payer p = payer(c, req);
+        String pass = req.getHeader(PASS_HEADER);
+        boolean mayBeFree = ReadingPass.expiry(pass) != null;
+        if (!mayBeFree) requireAvailable(p);
+        T out = work.get();
+        String fp = fpOf.apply(out);
+        if (mayBeFree && passes.valid(pass, p.owner(), fp)) {
+            res.setHeader(PASS_HEADER, pass);
+            return out;
+        }
+        if (mayBeFree) requireAvailable(p);
+        res.setHeader(REMAINING_HEADER, String.valueOf(charge(p, system)));
+        res.setHeader(PASS_HEADER, passes.issue(p.owner(), fp));
+        return out;
+    }
+
     /**
      * 八字推算：结果落库与扣次在同一事务内。携带同一命盘的有效凭证时免扣。
      */

@@ -60,7 +60,7 @@ class MeihuaApiTest {
     @Test
     void metaEndpoints() throws Exception {
         JsonNode v = call(get("/api/v1/meta/meihua/version"), 200).get("data");
-        assertEquals("meihua-1.0.0", v.get("ruleSetVersion").asText());
+        assertEquals("meihua-1.1.0", v.get("ruleSetVersion").asText());
         assertEquals(401, v.get("ruleCount").asInt());
         assertEquals(8, v.get("trigramCount").asInt());
         assertEquals(64, v.get("hexagramCount").asInt());
@@ -99,7 +99,7 @@ class MeihuaApiTest {
         for (var b : bodies) {
             JsonNode d = ok(b);
             assertEquals(b.get("method"), d.get("method").asText());
-            assertEquals("meihua-1.0.0", d.get("ruleSetVersion").asText());
+            assertEquals("meihua-1.1.0", d.get("ruleSetVersion").asText());
             assertTrue(d.get("castTime").asText().endsWith("+08:00"));
             assertTrue(d.at("/sections/tiYong").size() > 0);
         }

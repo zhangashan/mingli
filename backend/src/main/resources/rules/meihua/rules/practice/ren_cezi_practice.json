@@ -1,0 +1,2162 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "1.0.0",
+  "version": "1.0.0",
+  "module": "practice_ren_cezi",
+  "book": "《梅花易数》",
+  "description": "从《梅花易数》人卷 PDF 第32–35、61–67、77–96页整理的测字实务规则。仅供传统易学与古籍研习。",
+  "disclaimer": "本规则库为「知微札记」整理的传统易学与古籍研习资料，仅供文化参考，不构成对现实事项的预测或建议。",
+  "levels": {
+    "CORE": "原典主干方法，宜优先匹配",
+    "GOOD": "原典视为顺遂或可优先采用",
+    "FAIR": "平顺、中性或条件性参考",
+    "MIXED": "有得有失，需兼顾其他条件",
+    "CAUTION": "原典视为有阻，宜审慎",
+    "SUPPLEMENTARY": "补充说明，不单独决定结论",
+    "REFERENCE": "类象参考，须结合占事"
+  },
+  "categories": {
+    "婚姻": "婚姻",
+    "词讼": "词讼",
+    "疾病": "疾病",
+    "六甲": "六甲",
+    "求谋": "求谋",
+    "行人": "行人",
+    "官贵": "官贵",
+    "失物": "失物",
+    "功名": "功名",
+    "通用拆字法": "通用拆字法",
+    "求财": "求财",
+    "家宅": "家宅"
+  },
+  "categoryCounts": {
+    "婚姻": 6,
+    "词讼": 10,
+    "疾病": 8,
+    "六甲": 2,
+    "求谋": 6,
+    "行人": 5,
+    "官贵": 1,
+    "失物": 6,
+    "功名": 8,
+    "通用拆字法": 32,
+    "求财": 7,
+    "家宅": 10
+  },
+  "totalRules": 101,
+  "evaluableCount": 59,
+  "notes": [
+    "source 固定为「《梅花易数》（邵雍）」。page 为 PDF 页码。",
+    "quote 尽量按页面图像核对；未能确认的字形在 ren-practice-check.md 列为存疑，不臆补。",
+    "疾病只保留脏腑与调养倾向，年龄推算与死亡断语不收。",
+    "61–64 页古人相字案例、85–90 页格物物理铺陈、94–96 页文章，因属个案或难以规则化，未拆成规则。"
+  ],
+  "rules": [
+    {
+      "id": "MH-REN-P-001",
+      "category": "婚姻",
+      "title": "笔画相粘或直落成双主可成",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "笔画相粘",
+          "直落成双"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "凡事寫得相粘者可成又字畫直落成雙者可成",
+      "text": "问婚姻时，所写之字笔画彼此粘连，或竖向笔画成双，主婚事可成。",
+      "plainText": "问婚姻时，所写之字笔画彼此粘连，或竖向笔画成双，主婚事可成。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画是否粘连、竖画是否成双判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-002",
+      "category": "婚姻",
+      "title": "中间开阔不粘或偏旁长短主不成",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "中间阔而不粘",
+          "偏旁长短不齐"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "字中間闊而不粘及直橫成雙者偏旁長短者不成",
+      "text": "字的中间开阔、笔画不相粘，或偏旁长短不齐，主婚姻不成。",
+      "plainText": "字的中间开阔、笔画不相粘，或偏旁长短不齐，主婚姻不成。",
+      "evaluable": true,
+      "evaluableNote": "可由字中疏密、偏旁长短判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-003",
+      "category": "婚姻",
+      "title": "字脚勾齐、四齐、上短下长主成",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "字脚勾齐",
+          "四边整齐",
+          "上短下长"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "凡寫字得腳勾齊者皆就字四齊者尤吉字上短下長者方成",
+      "text": "字脚勾画整齐主婚事可就；上下左右四边整齐尤其吉利；字形上短下长也主可成。",
+      "plainText": "字脚勾画整齐主婚事可就；上下左右四边整齐尤其吉利；字形上短下长也主可成。",
+      "evaluable": true,
+      "evaluableNote": "可由字脚与外轮廓是否整齐判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-004",
+      "category": "婚姻",
+      "title": "字上有破主久不就",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "字上部破损"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "字上有破久不就",
+      "text": "字形上部有破损、缺口，主婚姻拖延、久久不成。",
+      "plainText": "字形上部有破损、缺口，主婚姻拖延、久久不成。",
+      "evaluable": true,
+      "evaluableNote": "可由字头是否残缺判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-005",
+      "category": "婚姻",
+      "title": "左右偏旁长短看两家意愿",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "左边偏旁长",
+          "右边偏旁长"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "左邊長者男家順女家不肯右邊長者女家順男家未然",
+      "text": "左边偏旁较长，主男方愿意而女方未肯；右边偏旁较长，主女方愿意而男方未必。只说明两边意愿是否一致，不作褒贬。",
+      "plainText": "左边偏旁较长，主男方愿意而女方未肯；右边偏旁较长，主女方愿意而男方未必。只说明两边意愿是否一致，不作褒贬。",
+      "evaluable": true,
+      "evaluableNote": "可由左右偏旁相对长短判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-006",
+      "category": "词讼",
+      "title": "字画破碎或见牛字主杖责牢狱之忧",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "字画破碎",
+          "见牛字"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "或見文字或字一ノ一破碎斷有杖責或見牛字有牢獄之憂",
+      "text": "问官事时，字画破碎，或写出牛字，主有杖责、牢狱之忧。句首「文字」与笔画记号的读法见存疑。",
+      "plainText": "问官事时，字画破碎，或写出牛字，主有杖责、牢狱之忧。句首「文字」与笔画记号的读法见存疑。",
+      "evaluable": true,
+      "evaluableNote": "破碎与牛字可由字形判断；句首用字存疑。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-007",
+      "category": "词讼",
+      "title": "木笔开口或笔画长者亦有杖责",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "木笔开口",
+          "笔画长",
+          "见杖竹之类",
+          "字画散乱"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "或木筆開口者亦有杖責字畫散亂者易了或有ノノ長者亦有杖刑或見杖竹之類亦有打兆",
+      "text": "木笔而开口、笔画拖长，或见到杖、竹一类形状，也主有杖责、挨打之兆；字画散乱则事情容易了结。",
+      "plainText": "木笔而开口、笔画拖长，或见到杖、竹一类形状，也主有杖责、挨打之兆；字画散乱则事情容易了结。",
+      "evaluable": true,
+      "evaluableNote": "开口、长画、散乱可由字形判断；「杖竹之类」需人工辨形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-008",
+      "category": "词讼",
+      "title": "火命人写水字主有官灾，草头姓得力",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "水字",
+          "草头"
+        ],
+        "requires": [
+          "问者本命五行"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 32,
+      "quote": "火命人寫水字來問必有官災或字有草頭者說草頭姓得力",
+      "text": "火命的人写水字来问官事，主有官灾；字带草头，则草头姓的人可以得力。",
+      "plainText": "火命的人写水字来问官事，主有官灾；字带草头，则草头姓的人可以得力。",
+      "evaluable": false,
+      "evaluableNote": "需要问者本命五行，不能只凭字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第32页"
+    },
+    {
+      "id": "MH-REN-P-009",
+      "category": "疾病",
+      "title": "金笔多主心肺痰膈之疾",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "金笔多"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "金筆多心肺痰膈臟腑疾",
+      "text": "问病时金笔偏多，主心肺、痰膈一类脏腑不适，宜留意呼吸与胸部调养。不作死亡判断。",
+      "plainText": "问病时金笔偏多，主心肺、痰膈一类脏腑不适，宜留意呼吸与胸部调养。不作死亡判断。",
+      "evaluable": true,
+      "evaluableNote": "可由金性笔画多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-010",
+      "category": "疾病",
+      "title": "水笔多主心气或泻痢吐呕",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "水笔多"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "水筆多心氣疾",
+      "text": "问病时水笔偏多，主心气方面的不适，宜调养心气。同页又说水笔多可见泻痢吐呕，宜留意脾胃。",
+      "plainText": "问病时水笔偏多，主心气方面的不适，宜调养心气。同页又说水笔多可见泻痢吐呕，宜留意脾胃。",
+      "evaluable": true,
+      "evaluableNote": "可由水笔多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-011",
+      "category": "疾病",
+      "title": "火笔多主潮热伤寒时气",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "火笔多"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "火筆潮熱傷寒時行",
+      "text": "火笔偏多，主潮热、伤寒、时气一类病象，宜注意寒热调护。原文随后有病势轻重语，因涉生死判断未收入引文。",
+      "plainText": "火笔偏多，主潮热、伤寒、时气一类病象，宜注意寒热调护。原文随后有病势轻重语，因涉生死判断未收入引文。",
+      "evaluable": true,
+      "evaluableNote": "可由火笔多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-012",
+      "category": "疾病",
+      "title": "土笔多主脾胃疮疾",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "土笔多"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "土筆多脾胃兼瘡疾",
+      "text": "土笔偏多，主脾胃兼疮疡一类不适，宜调养脾胃。原文有病势断语，因涉生死判断未收入。",
+      "plainText": "土笔偏多，主脾胃兼疮疡一类不适，宜调养脾胃。原文有病势断语，因涉生死判断未收入。",
+      "evaluable": true,
+      "evaluableNote": "可由土笔多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-013",
+      "category": "六甲",
+      "title": "字画粘连主易产，字画断开主有惊",
+      "when": {
+        "topic": "六甲",
+        "features": [
+          "字画粘连",
+          "字画断开"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "寫得粘者易產字畫斷皆主有驚",
+      "text": "问六甲时，字画粘连主生产较顺利；字画断开主过程有惊扰，宜加强照护。原文另有涉及母子安危的断语，未收入。",
+      "plainText": "问六甲时，字画粘连主生产较顺利；字画断开主过程有惊扰，宜加强照护。原文另有涉及母子安危的断语，未收入。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画粘连或断开判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-014",
+      "category": "六甲",
+      "title": "直落成双为阴喜，成单为男喜",
+      "when": {
+        "topic": "六甲",
+        "features": [
+          "直落成双",
+          "直落成单"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "字畫直落成雙者陰喜成單者男喜",
+      "text": "竖向笔画成双，主所孕为女；成单，主所孕为男。仅作古籍性别倾向记录，不作现实判断依据。",
+      "plainText": "竖向笔画成双，主所孕为女；成单，主所孕为男。仅作古籍性别倾向记录，不作现实判断依据。",
+      "evaluable": true,
+      "evaluableNote": "可由竖画奇偶判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-015",
+      "category": "求谋",
+      "title": "中间开阔主所谋无成",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "中间阔"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "凡字寫得中間闊者所謀無成",
+      "text": "问求谋时，字形中间开阔，主所谋难以成就。",
+      "plainText": "问求谋时，字形中间开阔，主所谋难以成就。",
+      "evaluable": true,
+      "evaluableNote": "可由字中疏密判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-016",
+      "category": "求谋",
+      "title": "笔画相粘主二十四五前可成",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "笔画相粘"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 33,
+      "quote": "字寫得相粘者二十四五前成",
+      "text": "字画相粘，主所谋在二十四、二十五日之前可以成就。下页接「盖有隔字体故也」。",
+      "plainText": "字画相粘，主所谋在二十四、二十五日之前可以成就。下页接「盖有隔字体故也」。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画是否粘连判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第33页"
+    },
+    {
+      "id": "MH-REN-P-017",
+      "category": "求谋",
+      "title": "以「求」字来问，士人不利",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "所写为求字"
+        ],
+        "requires": [
+          "问者身份"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "求字來問者不分人吉士人不利",
+      "text": "直接写「求」字来问，普通人尚可，士人则不利。",
+      "plainText": "直接写「求」字来问，普通人尚可，士人则不利。",
+      "evaluable": false,
+      "evaluableNote": "需要问者身份，不能只凭字形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-018",
+      "category": "行人",
+      "title": "字脚短而齐主人便至，不齐则不至",
+      "when": {
+        "topic": "行人",
+        "features": [
+          "字脚短而齐",
+          "字脚不齐"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "如行字得腳短一般齊者人便至字腳或不齊行人皆不至",
+      "text": "问行人时，字脚短而且整齐，主行人很快回来；字脚不齐，主行人未至。",
+      "plainText": "问行人时，字脚短而且整齐，主行人很快回来；字脚不齐，主行人未至。",
+      "evaluable": true,
+      "evaluableNote": "可由字脚长短与是否整齐判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-019",
+      "category": "行人",
+      "title": "直落点多主陷身，画少主人便至",
+      "when": {
+        "topic": "行人",
+        "features": [
+          "直落点多",
+          "字画少"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "字畫直落點多者其人必陷身字畫少者人便至",
+      "text": "竖画和点偏多，主行人在外受阻；笔画少，主行人很快回来。",
+      "plainText": "竖画和点偏多，主行人在外受阻；笔画少，主行人很快回来。",
+      "evaluable": true,
+      "evaluableNote": "可由竖画、点的多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-020",
+      "category": "行人",
+      "title": "人字起者已动，有言字主有信",
+      "when": {
+        "topic": "行人",
+        "features": [
+          "人字潦倒",
+          "人字起",
+          "来字",
+          "行字",
+          "字中有言字"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "人字潦倒未動寫得人字起者已動人以來字問者未至行字問者且待凡字中有言字有信至人未至也",
+      "text": "人字写得潦倒主尚未动身；人字有起势主已经动身。用来字问主未到，用行字问主还要等待。字中有言字，主有书信到而人尚未到。",
+      "plainText": "人字写得潦倒主尚未动身；人字有起势主已经动身。用来字问主未到，用行字问主还要等待。字中有言字，主有书信到而人尚未到。",
+      "evaluable": true,
+      "evaluableNote": "可由所写之字及人字笔势判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页"
+    },
+    {
+      "id": "MH-REN-P-021",
+      "category": "官贵",
+      "title": "一点当先、字画相粘主贵人顺",
+      "when": {
+        "topic": "官贵",
+        "features": [
+          "一点当先",
+          "笔画相粘",
+          "点多"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "凡字有二數一點當先者無阻塞事濟所寫之字相粘伶俐者貴人順點多者事不減",
+      "text": "一点在前、没有阻塞，事情可成；所写之字相粘而伶俐，主贵人顺遂。点多则事情不易消减。首句「二数」所指存疑。",
+      "plainText": "一点在前、没有阻塞，事情可成；所写之字相粘而伶俐，主贵人顺遂。点多则事情不易消减。首句「二数」所指存疑。",
+      "evaluable": true,
+      "evaluableNote": "相粘、点的位置与多少可由字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-022",
+      "category": "失物",
+      "title": "有失字体主难寻，朱雀动有口舌",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "失字体",
+          "朱雀动"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "凡字有失字體及字中皆難覓朱雀動有口舌日久難尋",
+      "text": "字中带有「失」的字体，主失物难以寻回；朱雀动则有口舌，日子久了更难寻。",
+      "plainText": "字中带有「失」的字体，主失物难以寻回；朱雀动则有口舌，日子久了更难寻。",
+      "evaluable": true,
+      "evaluableNote": "失字体可由部件判断；朱雀需先配六神。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-023",
+      "category": "失物",
+      "title": "金笔多而艮上有破，五金之物宜速寻",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "金笔多",
+          "艮上有破"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "金筆多艮上有破五金之物宜速尋",
+      "text": "金笔多，且字的艮位（上方一侧）有破损，所失若是五金器物，宜赶快寻找。",
+      "plainText": "金笔多，且字的艮位（上方一侧）有破损，所失若是五金器物，宜赶快寻找。",
+      "evaluable": true,
+      "evaluableNote": "金笔与艮位破损可由字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-024",
+      "category": "失物",
+      "title": "土笔多而坎上破碎，物在北方",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "土笔多",
+          "坎上破碎"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "土筆多坎上有破碎其物在北",
+      "text": "土笔多，且坎位有破碎，主失物在北方，或在井、窑灶、坑坎一类地方。",
+      "plainText": "土笔多，且坎位有破碎，主失物在北方，或在井、窑灶、坑坎一类地方。",
+      "evaluable": true,
+      "evaluableNote": "可由土笔与坎位破碎判断方位。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-025",
+      "category": "失物",
+      "title": "坤上有钩主被人取去，不易得回",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "坤上有钩"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "坤上有一鉤者乃奴婢偷去不可取得",
+      "text": "坤位上有一钩，主失物被人取走，不易寻回。原文称谓保留，说明改为中性。",
+      "plainText": "坤位上有一钩，主失物被人取走，不易寻回。原文称谓保留，说明改为中性。",
+      "evaluable": true,
+      "evaluableNote": "可由坤位是否有钩判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-026",
+      "category": "失物",
+      "title": "兑上不足，主被带金之人携去",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "兑上不足"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 34,
+      "quote": "兌上不足乃妻妾為腳帶金人將去",
+      "text": "兑位不足，主失物被身边带金饰的人带走。原文涉及家属称谓，说明不作贬义。",
+      "plainText": "兑位不足，主失物被身边带金饰的人带走。原文涉及家属称谓，说明不作贬义。",
+      "evaluable": true,
+      "evaluableNote": "可由兑位是否残缺判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第34页"
+    },
+    {
+      "id": "MH-REN-P-027",
+      "category": "失物",
+      "title": "上一画不完主南方人取去，见东方则物仍在",
+      "when": {
+        "topic": "失物",
+        "features": [
+          "上一画不完",
+          "见东方"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "上一畫不完者乃南方火命人將去見東方失物仍在",
+      "text": "字的上一画不完整，主失物被南方、火命的人拿走；若见到东方之象，则失物仍在原处。",
+      "plainText": "字的上一画不完整，主失物被南方、火命的人拿走；若见到东方之象，则失物仍在原处。",
+      "evaluable": true,
+      "evaluableNote": "上一画是否完整可由字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页"
+    },
+    {
+      "id": "MH-REN-P-028",
+      "category": "功名",
+      "title": "有贵人头，或金笔端正、木笔轻长，主贵",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "贵人头",
+          "金笔端正",
+          "木笔轻长"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "字畫貴人頭有功名字金筆多端正及木筆輕而長者皆貴",
+      "text": "字中有贵人的头形，主有功名；金笔多而端正，或木笔轻而长，都主贵。",
+      "plainText": "字中有贵人的头形，主有功名；金笔多而端正，或木笔轻而长，都主贵。",
+      "evaluable": true,
+      "evaluableNote": "笔形端正、轻长可由字形判断；贵人头需辨形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页"
+    },
+    {
+      "id": "MH-REN-P-029",
+      "category": "功名",
+      "title": "一画一点者多贵",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "一画一点"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 65,
+      "quote": "一畫一點者多貴為官食祿不然亦近貴",
+      "text": "字中一画一点配置得当，多主贵，可为官食禄，不然也接近贵人。",
+      "plainText": "字中一画一点配置得当，多主贵，可为官食禄，不然也接近贵人。",
+      "evaluable": true,
+      "evaluableNote": "可由画与点的配置判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第65页"
+    },
+    {
+      "id": "MH-REN-P-030",
+      "category": "通用拆字法",
+      "title": "喜字、庆字来问，反有忧脚",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "喜字",
+          "庆字"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "喜字來問者未可言喜有吉字腳有以慶字來問者未可言慶有憂字腳",
+      "text": "写喜字来问，未必就是喜，因其下有吉字之脚；写庆字来问，也未必就是庆，因其下有忧字之脚。这是反体看法。个别用字见存疑。",
+      "plainText": "写喜字来问，未必就是喜，因其下有吉字之脚；写庆字来问，也未必就是庆，因其下有忧字之脚。这是反体看法。个别用字见存疑。",
+      "evaluable": true,
+      "evaluableNote": "可由所写是否为喜、庆判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-031",
+      "category": "疾病",
+      "title": "星字来问，问病不利",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "星字"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "星字來問者日在上星辰不見問病必凶",
+      "text": "写星字来问，日在上而星辰不见，问病主不利，宜谨慎调养。只作健康倾向提示。",
+      "plainText": "写星字来问，日在上而星辰不见，问病主不利，宜谨慎调养。只作健康倾向提示。",
+      "evaluable": true,
+      "evaluableNote": "可由所写是否为星字判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页"
+    },
+    {
+      "id": "MH-REN-P-032",
+      "category": "通用拆字法",
+      "title": "所写之字与身份不相应，则不足为凭",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "武字",
+          "文字"
+        ],
+        "requires": [
+          "问者身份"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 35,
+      "quote": "凡文人不可寫武字武人不可寫文字",
+      "text": "文人不宜以武字来占，武人不宜以文字来占。所写之字与本人身份不相应时，断语要打折扣。原文后半涉及阴阳称谓，未收入。",
+      "plainText": "文人不宜以武字来占，武人不宜以文字来占。所写之字与本人身份不相应时，断语要打折扣。原文后半涉及阴阳称谓，未收入。",
+      "evaluable": false,
+      "evaluableNote": "需要问者身份。",
+      "sourceNote": "《梅花易数》人卷，PDF 第35页"
+    },
+    {
+      "id": "MH-REN-P-033",
+      "category": "求财",
+      "title": "字形健壮主发财有田产",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "字形健壮"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 65,
+      "quote": "凡字寫得健壯其人必發大財有田土好產",
+      "text": "问财时，字形写得健壮，主发财，并有田土产业。",
+      "plainText": "问财时，字形写得健壮，主发财，并有田土产业。",
+      "evaluable": true,
+      "evaluableNote": "健壮属于笔势，程序只能近似判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第65页"
+    },
+    {
+      "id": "MH-REN-P-034",
+      "category": "求财",
+      "title": "多一画一笔主横财，少一画一笔主破败自立",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "多一画",
+          "少一画"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 65,
+      "quote": "字中或多了一畫一ノ一亦主橫財祿多過貴得成名利或少了一畫一ノ一人其破祖自立成敗",
+      "text": "字中多出一画或一笔，主有意外之财，名利可成；少了一画或一笔，主破祖业而自立，成败不定。",
+      "plainText": "字中多出一画或一笔，主有意外之财，名利可成；少了一画或一笔，主破祖业而自立，成败不定。",
+      "evaluable": true,
+      "evaluableNote": "需与该字标准笔画比较，程序可做但依赖标准字形库。",
+      "sourceNote": "《梅花易数》人卷，PDF 第65页"
+    },
+    {
+      "id": "MH-REN-P-035",
+      "category": "功名",
+      "title": "名字写得正当无缺主有名分",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "字正当",
+          "无缺折"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "如名目字寫得如法正當無缺折者其人有名分",
+      "text": "名字一类的字写得端正、没有缺折，主其人有名分。",
+      "plainText": "名字一类的字写得端正、没有缺折，主其人有名分。",
+      "evaluable": true,
+      "evaluableNote": "端正与缺折可由字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-036",
+      "category": "通用拆字法",
+      "title": "横画短而长主慷慨，直画长而短主吝啬",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "横画当短而长",
+          "直画长而短"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "字中有畫當短而長其人慷慨會使錢近貴○字畫直長而短其人鄙吝一錢不使",
+      "text": "横画本应短却写得长，主为人慷慨、近贵；竖画本应长却写得短，主为人吝啬。",
+      "plainText": "横画本应短却写得长，主为人慷慨、近贵；竖画本应长却写得短，主为人吝啬。",
+      "evaluable": true,
+      "evaluableNote": "需比较笔画应有长短，依赖标准字形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-037",
+      "category": "家宅",
+      "title": "横画两头尖伤妻，竖画两头尖伤子",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "横画两头尖",
+          "直落两头尖"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "橫畫兩頭尖者傷妻直落兩頭尖者傷子",
+      "text": "横画两头尖，主配偶一方不利；竖画两头尖，主子女一方不利。只作家宅关系的谨慎提示。",
+      "plainText": "横画两头尖，主配偶一方不利；竖画两头尖，主子女一方不利。只作家宅关系的谨慎提示。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画两端是否尖锐判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-038",
+      "category": "家宅",
+      "title": "挽画少或不沾主孤",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "挽画少",
+          "挽画不沾"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "字挽畫少者孤挽畫不沾者亦孤為僧或九流",
+      "text": "字的挽画少，或挽画不相连接，主六亲缘分较薄。",
+      "plainText": "字的挽画少，或挽画不相连接，主六亲缘分较薄。",
+      "evaluable": true,
+      "evaluableNote": "可由挽画多少与是否连接判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-039",
+      "category": "家宅",
+      "title": "十字两头尖主六亲刑克",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "十字两头尖"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "如見十字兩頭尖者穿心六害刑妻子兄弟骨肉皆空",
+      "text": "见到十字而两头尖，主六亲刑克、骨肉缘薄。",
+      "plainText": "见到十字而两头尖，主六亲刑克、骨肉缘薄。",
+      "evaluable": true,
+      "evaluableNote": "可由十字及两端形状判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-040",
+      "category": "通用拆字法",
+      "title": "点多主漂荡，居止不定",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "点多"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "字中點多者主人淫濫漂蕩貪花好色居止不定",
+      "text": "字中点多，主其人漂荡、居处不定。说明取中性含义，不沿用原文贬语。",
+      "plainText": "字中点多，主其人漂荡、居处不定。说明取中性含义，不沿用原文贬语。",
+      "evaluable": true,
+      "evaluableNote": "可由点的多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-041",
+      "category": "家宅",
+      "title": "十字下脚不失主晚得子",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "十字下脚不失"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "十字下面腳不失者晚得子方",
+      "text": "十字下面的脚没有缺失，主晚年得子。",
+      "plainText": "十字下面的脚没有缺失，主晚年得子。",
+      "evaluable": true,
+      "evaluableNote": "可由十字下脚是否完整判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-042",
+      "category": "家宅",
+      "title": "上一画重叠主难为六亲，点重主商旅发财",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "上一画重",
+          "点重"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "如見上一畫重者平頭殺亦難為六親輕者初年不免中末如意或點重者為商旅發財離鄉失井出外卓立",
+      "text": "上一画重叠，主六亲缘分较薄，轻者早年不顺而中晚年如意；点画重叠，主外出经商发财、离乡自立。",
+      "plainText": "上一画重叠，主六亲缘分较薄，轻者早年不顺而中晚年如意；点画重叠，主外出经商发财、离乡自立。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画是否重叠判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-043",
+      "category": "通用拆字法",
+      "title": "竖画多主聪明机巧，可为手艺",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "直落多"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 66,
+      "quote": "直落多者聰明機巧為手藝之人白手求趂",
+      "text": "竖画偏多，主聪明机巧，适合手艺，可以白手谋生。",
+      "plainText": "竖画偏多，主聪明机巧，适合手艺，可以白手谋生。",
+      "evaluable": true,
+      "evaluableNote": "可由竖画多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第66页"
+    },
+    {
+      "id": "MH-REN-P-044",
+      "category": "疾病",
+      "title": "画多主心胁脾胃之疾，木多主心气之疾",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "画多",
+          "木多"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "畫多者必有心脇脾胃之疾木多有心氣之疾晚年見之",
+      "text": "笔画多，主心胁、脾胃方面宜调养；木笔多，主心气方面宜调养，晚年尤其要注意。",
+      "plainText": "笔画多，主心胁、脾胃方面宜调养；木笔多，主心气方面宜调养，晚年尤其要注意。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画与木笔多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-045",
+      "category": "词讼",
+      "title": "口字或四围有口主口舌破财",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "口字",
+          "四围有口"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "寫口字或四圍有口者有口舌旬日見之或破財不足",
+      "text": "写出「口」，或字的四围有口，主十日内有口舌，或破财、不足。",
+      "plainText": "写出「口」，或字的四围有口，主十日内有口舌，或破财、不足。",
+      "evaluable": true,
+      "evaluableNote": "可由口形部件判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-046",
+      "category": "求财",
+      "title": "见发字头主将来发财",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "发字头"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "發字頭見者未主發財",
+      "text": "见到「发」字的字头，主将来可以发财。「未」字是否为「末」存疑。",
+      "plainText": "见到「发」字的字头，主将来可以发财。「未」字是否为「末」存疑。",
+      "evaluable": true,
+      "evaluableNote": "可由发字头判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-047",
+      "category": "通用拆字法",
+      "title": "一字分三截，以上中下三段分断",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "字分上中下三截"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "一字分作三截上中下三主斷之",
+      "text": "把一个字分成上、中、下三截，分别对应事情的初、中、末来判断。",
+      "plainText": "把一个字分成上、中、下三截，分别对应事情的初、中、末来判断。",
+      "evaluable": true,
+      "evaluableNote": "分段可由字形结构完成。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-048",
+      "category": "功名",
+      "title": "士头文脚主有文学",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "士头",
+          "文脚"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "士頭文腳主有文學",
+      "text": "字头是士、字脚是文，主其人有文学。",
+      "plainText": "字头是士、字脚是文，主其人有文学。",
+      "evaluable": true,
+      "evaluableNote": "可由字头字脚部件判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-049",
+      "category": "通用拆字法",
+      "title": "金笔重或见干戈字脚主武职",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "金笔重",
+          "干戈字脚"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "金筆重或見于干戈字腳者必是用武之士",
+      "text": "金笔重，或字脚见到干、戈，主其人从事武职。",
+      "plainText": "金笔重，或字脚见到干、戈，主其人从事武职。",
+      "evaluable": true,
+      "evaluableNote": "可由金笔与干戈部件判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-050",
+      "category": "通用拆字法",
+      "title": "带三点主有变动",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "三点水"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "帶三點必有動意如三之類",
+      "text": "字中带三点，如「氵」之类，主事情有变动。",
+      "plainText": "字中带三点，如「氵」之类，主事情有变动。",
+      "evaluable": true,
+      "evaluableNote": "可由三点部件判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-051",
+      "category": "求谋",
+      "title": "偶然出了笔头主事破无成",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "书写时笔头脱出"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "凡寫字之人偶然出了筆頭此事破而无成",
+      "text": "写字时笔头偶然脱出，主所问之事破败无成。这是书写过程中的外应。",
+      "plainText": "写字时笔头偶然脱出，主所问之事破败无成。这是书写过程中的外应。",
+      "evaluable": false,
+      "evaluableNote": "属于书写过程外应，不是字形本身。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-052",
+      "category": "通用拆字法",
+      "title": "近火边写字主心下不宁",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "近火边写字"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "或近火邊寫字必心下不寧",
+      "text": "靠近火边写字，主心中不安。",
+      "plainText": "靠近火边写字，主心中不安。",
+      "evaluable": false,
+      "evaluableNote": "属于环境外应。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-053",
+      "category": "词讼",
+      "title": "纸张破碎主有口舌",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "纸张破碎"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "或取紙來寫破碎者主有口舌",
+      "text": "拿来写字的纸已经破碎，主有口舌。",
+      "plainText": "拿来写字的纸已经破碎，主有口舌。",
+      "evaluable": false,
+      "evaluableNote": "属于书写用品外应。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-054",
+      "category": "行人",
+      "title": "在船上写来主有虚惊",
+      "when": {
+        "topic": "行人",
+        "features": [
+          "在船上写字"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "或在船上寫來主有虛驚",
+      "text": "在船上写字来问，主有虚惊。",
+      "plainText": "在船上写字来问，主有虚惊。",
+      "evaluable": false,
+      "evaluableNote": "属于场所外应。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-055",
+      "category": "通用拆字法",
+      "title": "扇上写来，夏吉冬不吉",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "扇上写字"
+        ],
+        "requires": [
+          "季节"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "或扇上寫來問夏吉冬不吉",
+      "text": "在扇子上写字来问，夏天为吉，冬天不吉。",
+      "plainText": "在扇子上写字来问，夏天为吉，冬天不吉。",
+      "evaluable": false,
+      "evaluableNote": "需要书写载体和季节。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-056",
+      "category": "通用拆字法",
+      "title": "本命金而金笔多主贵，土笔多主富",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "金笔多",
+          "土笔多"
+        ],
+        "requires": [
+          "问者本命五行"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 67,
+      "quote": "如本命金金筆多者貴土筆多者富五行生剋亦然皆依此",
+      "text": "本命属金而所写金笔多，主贵；土笔多，主富。其余五行生克也按同样原则类推。",
+      "plainText": "本命属金而所写金笔多，主贵；土笔多，主富。其余五行生克也按同样原则类推。",
+      "evaluable": false,
+      "evaluableNote": "需要问者本命五行。",
+      "sourceNote": "《梅花易数》人卷，PDF 第67页"
+    },
+    {
+      "id": "MH-REN-P-057",
+      "category": "通用拆字法",
+      "title": "用神健旺则宜，衰弱则失机",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "用神健旺",
+          "用神衰弱"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "用神健旺事所必宜用神衰弱必失其機",
+      "text": "用神健旺，所问之事相宜；用神衰弱，就会失去机会。",
+      "plainText": "用神健旺，所问之事相宜；用神衰弱，就会失去机会。",
+      "evaluable": false,
+      "evaluableNote": "用神旺衰要结合时令，不能只看字形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-058",
+      "category": "通用拆字法",
+      "title": "字无用神则推末笔",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "无用神",
+          "末笔"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "字無用神始推末筆",
+      "text": "字中找不到用神时，再从末笔去推。",
+      "plainText": "字中找不到用神时，再从末笔去推。",
+      "evaluable": true,
+      "evaluableNote": "可先检查用神部件，再取末笔。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-059",
+      "category": "功名",
+      "title": "字中有贵人之像主贵",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "贵人形象"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "字中有像便是貴人",
+      "text": "字中出现贵人的形象，便可看作贵人。",
+      "plainText": "字中出现贵人的形象，便可看作贵人。",
+      "evaluable": false,
+      "evaluableNote": "「像」需要人工辨认，难以程序化。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-060",
+      "category": "求财",
+      "title": "求财取债，金忌火多，夏月不利",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "金用神",
+          "火多"
+        ],
+        "requires": [
+          "季节"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "求財取債金忌火多身逢夏月不利消磨",
+      "text": "求财、取债时，金属用神忌火多；又逢夏季，更不利，财物容易消磨。",
+      "plainText": "求财、取债时，金属用神忌火多；又逢夏季，更不利，财物容易消磨。",
+      "evaluable": false,
+      "evaluableNote": "需要季节与用神五行。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-061",
+      "category": "词讼",
+      "title": "词讼看字的结尾，两造分明则胜负立见",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "结尾两造分明",
+          "字可平分"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "相爭詞訟字詳結尾兩造分明勝負立刻字可平分訟不成",
+      "text": "争讼要看字的结尾：两边分明，胜负立刻可见；字形可以平分，则讼事不成。",
+      "plainText": "争讼要看字的结尾：两边分明，胜负立刻可见；字形可以平分，则讼事不成。",
+      "evaluable": true,
+      "evaluableNote": "结尾是否对称、字形能否平分，可由结构近似判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-062",
+      "category": "词讼",
+      "title": "人在圈内主拘系",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "人在圈内"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "人居圈內縲絏之中",
+      "text": "「人」被圈在里面，主有拘系、牢狱之象。",
+      "plainText": "「人」被圈在里面，主有拘系、牢狱之象。",
+      "evaluable": true,
+      "evaluableNote": "可由人与包围结构判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-063",
+      "category": "求谋",
+      "title": "青龙在数主求谋不误，无水则无助",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "青龙",
+          "无水"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "青龍在數求謀不誤若無水來反為無助",
+      "text": "青龙出现在字中，求谋不致失误；如果没有水来配合，反而无助。",
+      "plainText": "青龙出现在字中，求谋不致失误；如果没有水来配合，反而无助。",
+      "evaluable": false,
+      "evaluableNote": "青龙需先按六神配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-064",
+      "category": "求财",
+      "title": "玄武自来主水上生财",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "玄武"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "玄武自來水上生財",
+      "text": "玄武自行出现，主从水上、流动之处生财。",
+      "plainText": "玄武自行出现，主从水上、流动之处生财。",
+      "evaluable": false,
+      "evaluableNote": "玄武需先配六神。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-065",
+      "category": "通用拆字法",
+      "title": "白虎同至主惹灾",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "白虎"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "白虎同至惹火招災",
+      "text": "白虎一同出现，主招惹是非灾祸。",
+      "plainText": "白虎一同出现，主招惹是非灾祸。",
+      "evaluable": false,
+      "evaluableNote": "白虎需先配六神。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-066",
+      "category": "词讼",
+      "title": "朱雀临头主文书已动，叠见口则重重",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "朱雀临头",
+          "口重叠"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "朱雀臨頭文書已動事在公門不與人共朱雀疊疊口者重重",
+      "text": "朱雀临到字头，主文书已经发动，事情在公门；朱雀重叠，或口形重叠，主事情重重。",
+      "plainText": "朱雀临到字头，主文书已经发动，事情在公门；朱雀重叠，或口形重叠，主事情重重。",
+      "evaluable": false,
+      "evaluableNote": "朱雀需配六神；口重叠可由字形判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-067",
+      "category": "通用拆字法",
+      "title": "水冷金寒主亲戚无缘，谋事迁延",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "水冷",
+          "金寒"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "水冷金寒親戚無緣犯謀未遂作事遷延",
+      "text": "水冷、金寒，主亲戚缘分薄，谋事不成，做事拖延。",
+      "plainText": "水冷、金寒，主亲戚缘分薄，谋事不成，做事拖延。",
+      "evaluable": false,
+      "evaluableNote": "寒暖要结合时令。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-068",
+      "category": "求财",
+      "title": "五行正旺主财利可求",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "五行正旺",
+          "吉神相助"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "五行正旺財利可求吉神相助萬事無憂",
+      "text": "五行正当旺时，财利可以求得；再有吉神相助，万事少忧。",
+      "plainText": "五行正当旺时，财利可以求得；再有吉神相助，万事少忧。",
+      "evaluable": false,
+      "evaluableNote": "旺衰与吉神不能只凭字形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-069",
+      "category": "功名",
+      "title": "土内埋金主功名未遂",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "土内埋金"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "土內埋金功名未遂",
+      "text": "金被埋在土内，主功名还没有成就。",
+      "plainText": "金被埋在土内，主功名还没有成就。",
+      "evaluable": true,
+      "evaluableNote": "可由土、金部件的包含关系判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-070",
+      "category": "疾病",
+      "title": "病在木而被金伤，六神不动则无妨",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "木被金伤",
+          "六神不动"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "人病在林木被金傷六神不動畢竟無妨",
+      "text": "问病而木被金伤，若六神不动，终究无大妨碍。只作病情倾向，宜调养。",
+      "plainText": "问病而木被金伤，若六神不动，终究无大妨碍。只作病情倾向，宜调养。",
+      "evaluable": false,
+      "evaluableNote": "六神是否动需要另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-071",
+      "category": "通用拆字法",
+      "title": "字不出头主踌躇未定",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "字不出头"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 77,
+      "quote": "字不出頭躊躇未定",
+      "text": "字形没有出头，主事情犹豫未定。",
+      "plainText": "字形没有出头，主事情犹豫未定。",
+      "evaluable": true,
+      "evaluableNote": "可由字是否出头判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第77页"
+    },
+    {
+      "id": "MH-REN-P-072",
+      "category": "通用拆字法",
+      "title": "字无勾勒主平安，凶神乱动则好转成难",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "无勾勒",
+          "凶神乱动"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "字無勾勒人必平安凶神亂動好處成難",
+      "text": "字没有勾勒牵绊，主平安；凶神乱动，则好处也会变成难处。",
+      "plainText": "字没有勾勒牵绊，主平安；凶神乱动，则好处也会变成难处。",
+      "evaluable": true,
+      "evaluableNote": "勾勒可由字形判断；凶神需配六神。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-073",
+      "category": "家宅",
+      "title": "一字联络主骨肉同门，孤悬一点主游子飘蓬",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "笔画联络",
+          "孤悬一点"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "一字聯絡骨肉同門孤懸一點遊子飄蓬",
+      "text": "字的笔画互相联络，主骨肉同在一门；一点孤零零悬着，主游子漂泊。",
+      "plainText": "字的笔画互相联络，主骨肉同在一门；一点孤零零悬着，主游子漂泊。",
+      "evaluable": true,
+      "evaluableNote": "可由笔画连接与孤立点判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-074",
+      "category": "通用拆字法",
+      "title": "笔端熟润主书记，字体龙蛇主仕途",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "笔端熟润",
+          "字体龙蛇"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "筆端熟潤書記傭工字體龍蛇仕途已往",
+      "text": "笔迹熟练圆润，主从事书记一类工作；字体如龙蛇飞动，主仕途已经走过。",
+      "plainText": "笔迹熟练圆润，主从事书记一类工作；字体如龙蛇飞动，主仕途已经走过。",
+      "evaluable": false,
+      "evaluableNote": "笔势风格难以稳定程序化。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-075",
+      "category": "家宅",
+      "title": "字无倚靠主不利六亲",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "字无倚靠"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "字無倚靠不利六親",
+      "text": "字形没有倚靠、缺少支撑，主六亲助力不足。",
+      "plainText": "字形没有倚靠、缺少支撑，主六亲助力不足。",
+      "evaluable": true,
+      "evaluableNote": "可由结构是否有支撑判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-076",
+      "category": "通用拆字法",
+      "title": "问日期，看丁、日一类部件",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "丁",
+          "日"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "字問日期切勿忌許有丁有日類可說與",
+      "text": "问日期时，字中有「丁」「日」一类部件，可以据此说明日期。",
+      "plainText": "问日期时，字中有「丁」「日」一类部件，可以据此说明日期。",
+      "evaluable": true,
+      "evaluableNote": "可由丁、日部件判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-077",
+      "category": "通用拆字法",
+      "title": "笔法未全主作事多难，行人不到",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "笔法未全"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 78,
+      "quote": "筆法未全作事多難行人不至音信杳然",
+      "text": "笔法不完整，主做事多难；问行人则不到，音信也没有。",
+      "plainText": "笔法不完整，主做事多难；问行人则不到，音信也没有。",
+      "evaluable": true,
+      "evaluableNote": "需与完整字形比较。",
+      "sourceNote": "《梅花易数》人卷，PDF 第78页"
+    },
+    {
+      "id": "MH-REN-P-078",
+      "category": "通用拆字法",
+      "title": "生我者吉，克我者凶",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "生用神",
+          "克用神"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 79,
+      "quote": "生我者吉剋我者凶",
+      "text": "与用神相生的为吉，克用神的为凶。同页前后涉及年龄推算，已排除。",
+      "plainText": "与用神相生的为吉，克用神的为凶。同页前后涉及年龄推算，已排除。",
+      "evaluable": false,
+      "evaluableNote": "需要先确定用神及其五行。",
+      "sourceNote": "《梅花易数》人卷，PDF 第79页"
+    },
+    {
+      "id": "MH-REN-P-079",
+      "category": "通用拆字法",
+      "title": "断事不可拘泥，要能变通",
+      "when": {
+        "topic": "通用",
+        "features": []
+      },
+      "level": "SUPPLEMENTARY",
+      "source": "《梅花易数》（邵雍）",
+      "page": 79,
+      "quote": "斷事不可泥變通方是道",
+      "text": "判断事情不可拘泥成法，能够变通才是正道。",
+      "plainText": "判断事情不可拘泥成法，能够变通才是正道。",
+      "evaluable": false,
+      "evaluableNote": "方法论，不是字形条件。",
+      "sourceNote": "《梅花易数》人卷，PDF 第79页"
+    },
+    {
+      "id": "MH-REN-P-080",
+      "category": "通用拆字法",
+      "title": "草木看时节，日月察晦明",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "草木",
+          "日月"
+        ],
+        "requires": [
+          "时节"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 79,
+      "quote": "草木看時節日月察晦明",
+      "text": "字中有草木，要看时节是否当令；有日月，要看明暗圆缺。",
+      "plainText": "字中有草木，要看时节是否当令；有日月，要看明暗圆缺。",
+      "evaluable": false,
+      "evaluableNote": "需要时节。",
+      "sourceNote": "《梅花易数》人卷，PDF 第79页"
+    },
+    {
+      "id": "MH-REN-P-081",
+      "category": "通用拆字法",
+      "title": "青龙值用神主万事无阻",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "青龙值用神"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 79,
+      "quote": "青龍值用神萬事皆無阻",
+      "text": "青龙正当用神，主万事没有阻碍。",
+      "plainText": "青龙正当用神，主万事没有阻碍。",
+      "evaluable": false,
+      "evaluableNote": "需要六神与用神配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第79页"
+    },
+    {
+      "id": "MH-REN-P-082",
+      "category": "通用拆字法",
+      "title": "白虎值用神主吉事变凶",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "白虎值用神"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "白虎值用神吉事反成凶",
+      "text": "白虎正当用神，即使原本是吉事，也会转为不利。",
+      "plainText": "白虎正当用神，即使原本是吉事，也会转为不利。",
+      "evaluable": false,
+      "evaluableNote": "需要六神与用神配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-083",
+      "category": "通用拆字法",
+      "title": "末笔是青龙主名利如意、行人在路",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "末笔青龙"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是青龍萬事不成凶名利皆如意行人在路中",
+      "text": "末笔属青龙，主事情不至于凶，名利如意，行人已在路上。",
+      "plainText": "末笔属青龙，主事情不至于凶，名利如意，行人已在路上。",
+      "evaluable": false,
+      "evaluableNote": "末笔所属六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-084",
+      "category": "词讼",
+      "title": "末笔是朱雀主公事有着落",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "末笔朱雀"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是朱雀公事有着落",
+      "text": "末笔属朱雀，主公事有着落。后文提到闺门疾病，只作谨慎提示。",
+      "plainText": "末笔属朱雀，主公事有着落。后文提到闺门疾病，只作谨慎提示。",
+      "evaluable": false,
+      "evaluableNote": "末笔六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-085",
+      "category": "词讼",
+      "title": "末笔是勾陈主淹留，行人音信杳",
+      "when": {
+        "topic": "词讼",
+        "features": [
+          "末笔勾陈"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是勾陳淹留費苦心行人音信杳官訟混如塵",
+      "text": "末笔属勾陈，主事情拖延费心；行人音信全无，官讼纠缠不清。",
+      "plainText": "末笔属勾陈，主事情拖延费心；行人音信全无，官讼纠缠不清。",
+      "evaluable": false,
+      "evaluableNote": "末笔六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-086",
+      "category": "行人",
+      "title": "末笔是腾蛇主远客即来，忧疑不免",
+      "when": {
+        "topic": "行人",
+        "features": [
+          "末笔腾蛇"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是騰蛇遠客即來家憂疑終不免官訟苦嗟吁",
+      "text": "末笔属腾蛇，主远客即将回家，但忧疑难免，官讼也多嗟叹。",
+      "plainText": "末笔属腾蛇，主远客即将回家，但忧疑难免，官讼也多嗟叹。",
+      "evaluable": false,
+      "evaluableNote": "末笔六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-087",
+      "category": "疾病",
+      "title": "末笔是白虎主疾病忧虑、出入多阻",
+      "when": {
+        "topic": "疾病",
+        "features": [
+          "末笔白虎"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是白虎疾病須憂慮獄訟必牽纏出入多攔阻",
+      "text": "末笔属白虎，问病宜多加调养和留意；狱讼容易牵缠，出入多有阻拦。",
+      "plainText": "末笔属白虎，问病宜多加调养和留意；狱讼容易牵缠，出入多有阻拦。",
+      "evaluable": false,
+      "evaluableNote": "末笔六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-088",
+      "category": "家宅",
+      "title": "末笔是玄武主防盗，六畜安康",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "末笔玄武"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆是玄武盜賊須提防水土上行人不吉家中六畜康",
+      "text": "末笔属玄武，要提防盗贼；水土上的行人不利，家中六畜则安康。",
+      "plainText": "末笔属玄武，要提防盗贼；水土上的行人不利，家中六畜则安康。",
+      "evaluable": false,
+      "evaluableNote": "末笔六神需另行配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-089",
+      "category": "通用拆字法",
+      "title": "先定吉凶之主，再向字中寻求",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "末笔",
+          "五行",
+          "六神"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "末筆明五行所用有六神先定吉凶主然後字中尋",
+      "text": "末笔可以辨明五行，所用的还有六神。先确定判断吉凶的主体，然后再到字中去寻找。",
+      "plainText": "末笔可以辨明五行，所用的还有六神。先确定判断吉凶的主体，然后再到字中去寻找。",
+      "evaluable": false,
+      "evaluableNote": "是断法顺序，不是单一字形条件。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-090",
+      "category": "通用拆字法",
+      "title": "字同而事不同，不可一概而论",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "同字异事"
+        ]
+      },
+      "level": "SUPPLEMENTARY",
+      "source": "《梅花易数》（邵雍）",
+      "page": 80,
+      "quote": "字同事不同不宜此而宜彼此事同字亦同",
+      "text": "同一个字而所问的事不同，适合这件事的断法不一定适合那件事；事情相同而字也相同，才可以沿用。",
+      "plainText": "同一个字而所问的事不同，适合这件事的断法不一定适合那件事；事情相同而字也相同，才可以沿用。",
+      "evaluable": false,
+      "evaluableNote": "方法论。",
+      "sourceNote": "《梅花易数》人卷，PDF 第80页"
+    },
+    {
+      "id": "MH-REN-P-091",
+      "category": "通用拆字法",
+      "title": "笔画散乱为衰，清秀为旺",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "笔画散乱",
+          "笔画清秀"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 84,
+      "quote": "散亂則為衰清秀即為旺",
+      "text": "笔画散乱为衰，清秀为旺。要结合用神来看，吉凶自然分明。",
+      "plainText": "笔画散乱为衰，清秀为旺。要结合用神来看，吉凶自然分明。",
+      "evaluable": true,
+      "evaluableNote": "散乱与清秀可由字形近似判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第84页；「則」「即」二字按文意校读，见存疑点"
+    },
+    {
+      "id": "MH-REN-P-092",
+      "category": "通用拆字法",
+      "title": "笔法圆活主为人平和",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "笔法圆活"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 84,
+      "quote": "寫來筆法圓活為人處世謙和",
+      "text": "写来笔法圆活，主为人处世谦和。",
+      "plainText": "写来笔法圆活，主为人处世谦和。",
+      "evaluable": false,
+      "evaluableNote": "笔势圆活难以稳定程序化。",
+      "sourceNote": "《梅花易数》人卷，PDF 第84页"
+    },
+    {
+      "id": "MH-REN-P-093",
+      "category": "家宅",
+      "title": "占妻先看妻，占子先看子，并察旺衰",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "妻",
+          "子",
+          "旺衰"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 84,
+      "quote": "占妻先看其妻占子先看其子妻子察其旺衰",
+      "text": "占妻室先看代表妻的部分，占子女先看代表子的部分，再看妻、子所对应部分的旺衰。",
+      "plainText": "占妻室先看代表妻的部分，占子女先看代表子的部分，再看妻、子所对应部分的旺衰。",
+      "evaluable": false,
+      "evaluableNote": "旺衰需要时令配合。",
+      "sourceNote": "《梅花易数》人卷，PDF 第84页"
+    },
+    {
+      "id": "MH-REN-P-094",
+      "category": "求谋",
+      "title": "谋望要察虚实，有物可见为实",
+      "when": {
+        "topic": "求谋",
+        "features": [
+          "有声无物",
+          "有物可见"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 85,
+      "quote": "一切謀望營求字要察其虛實有聲無物為虛有物可見是實",
+      "text": "凡谋望营求，要看字的虚实：只有声音而没有实物为虚，有物可见为实。",
+      "plainText": "凡谋望营求，要看字的虚实：只有声音而没有实物为虚，有物可见为实。",
+      "evaluable": false,
+      "evaluableNote": "虚实要结合字义，不能只看笔画。",
+      "sourceNote": "《梅花易数》人卷，PDF 第85页"
+    },
+    {
+      "id": "MH-REN-P-095",
+      "category": "婚姻",
+      "title": "子女、婚姻用字要看字义配合",
+      "when": {
+        "topic": "婚姻",
+        "features": [
+          "子字",
+          "女字"
+        ]
+      },
+      "level": "REFERENCE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 85,
+      "quote": "假如子字求子須防日建逢女子",
+      "text": "例如用「子」字求子，要防日建逢女。后半「女字婚姻」一句字形未完全确认，未并入引文。",
+      "plainText": "例如用「子」字求子，要防日建逢女。后半「女字婚姻」一句字形未完全确认，未并入引文。",
+      "evaluable": false,
+      "evaluableNote": "涉及日建，且字义判断不完全是字形。",
+      "sourceNote": "《梅花易数》人卷，PDF 第85页；后半句存疑，未收录"
+    },
+    {
+      "id": "MH-REN-P-096",
+      "category": "通用拆字法",
+      "title": "先用五行，后看字的增减",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "五行",
+          "字增减"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 85,
+      "quote": "先用五行功夫後看字增減",
+      "text": "先用五行去推，然后再看字形的增减变化。",
+      "plainText": "先用五行去推，然后再看字形的增减变化。",
+      "evaluable": false,
+      "evaluableNote": "是步骤说明。",
+      "sourceNote": "《梅花易数》人卷，PDF 第85页"
+    },
+    {
+      "id": "MH-REN-P-097",
+      "category": "通用拆字法",
+      "title": "先以五行为主，再详六神",
+      "when": {
+        "topic": "通用",
+        "features": [
+          "五行",
+          "六神"
+        ]
+      },
+      "level": "CORE",
+      "source": "《梅花易数》（邵雍）",
+      "page": 91,
+      "quote": "先以五行為主次向字中詳推福德將六神作用方觀察",
+      "text": "先以五行为主，再在字中仔细推求，配合六神的作用来观察。",
+      "plainText": "先以五行为主，再在字中仔细推求，配合六神的作用来观察。",
+      "evaluable": false,
+      "evaluableNote": "是步骤说明。",
+      "sourceNote": "《梅花易数》人卷，PDF 第91页"
+    },
+    {
+      "id": "MH-REN-P-098",
+      "category": "功名",
+      "title": "青龙与白虎同行，求功名相宜",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "青龙",
+          "白虎"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 91,
+      "quote": "假如青龍與白虎同行求功名大得其宜",
+      "text": "例如青龙与白虎同行，求功名大为相宜。",
+      "plainText": "例如青龙与白虎同行，求功名大为相宜。",
+      "evaluable": false,
+      "evaluableNote": "需要六神配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第91页"
+    },
+    {
+      "id": "MH-REN-P-099",
+      "category": "求财",
+      "title": "土多则财厚",
+      "when": {
+        "topic": "求财",
+        "features": [
+          "土多"
+        ]
+      },
+      "level": "GOOD",
+      "source": "《梅花易数》（邵雍）",
+      "page": 92,
+      "quote": "土多財厚無人不生",
+      "text": "土多则财厚，人亦赖土而生。上下文有残缺，只取这一可确认的短句。",
+      "plainText": "土多则财厚，人亦赖土而生。上下文有残缺，只取这一可确认的短句。",
+      "evaluable": true,
+      "evaluableNote": "可由土性部件多少判断。",
+      "sourceNote": "《梅花易数》人卷，PDF 第92页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-100",
+      "category": "家宅",
+      "title": "水冷木孤、土薄则祖业漂零",
+      "when": {
+        "topic": "家宅",
+        "features": [
+          "水冷",
+          "木孤",
+          "土薄"
+        ]
+      },
+      "level": "CAUTION",
+      "source": "《梅花易数》（邵雍）",
+      "page": 92,
+      "quote": "水冷木孤土薄祖業凋零",
+      "text": "水冷、木孤、土薄，主祖业凋零。",
+      "plainText": "水冷、木孤、土薄，主祖业凋零。",
+      "evaluable": false,
+      "evaluableNote": "寒暖孤薄要结合时令与配置。",
+      "sourceNote": "《梅花易数》人卷，PDF 第92页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    },
+    {
+      "id": "MH-REN-P-101",
+      "category": "功名",
+      "title": "问功名而文书不动，不利",
+      "when": {
+        "topic": "功名",
+        "features": [
+          "文书动",
+          "文书不动"
+        ]
+      },
+      "level": "MIXED",
+      "source": "《梅花易数》（邵雍）",
+      "page": 93,
+      "quote": "問功名必登黃甲文書不動赴選無功",
+      "text": "问功名，文书发动则有登第之望；文书不动，赴选无功。",
+      "plainText": "问功名，文书发动则有登第之望；文书不动，赴选无功。",
+      "evaluable": false,
+      "evaluableNote": "文书是否发动需结合六神。",
+      "sourceNote": "《梅花易数》人卷，PDF 第93页；个别字形未完全确认，见 ren-practice-check.md 存疑点"
+    }
+  ]
+}
