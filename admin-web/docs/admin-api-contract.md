@@ -255,3 +255,16 @@ proposal 补充：
 mock 开关：`VITE_FEEDBACK_MOCK`，只管留言反馈这一组接口，默认开启；构建时设置 `VITE_FEEDBACK_MOCK=false` 改为请求真实后端。
 
 参考：`/workspace/retention` 中 `feature/retention` 分支尚未提交的留言反馈代码（只读查看）与本节建议有差异——响应字段为 `adminNote`（驼峰），用户信息合并为 `submitter`（登录用户为用户名，游客为「游客」加前 3 后 3 位脱敏设备号），另有 `handledBy`、`handledByName`、`ip`；PUT 请求体同样是 `adminNote`；`from` / `to` 参数名一致；备注上限 1000 字。接口定稿后前端需要按最终契约调整。
+
+## 12. 签到配置（留存功能，feature/retention 7f8b130 契约 7.6）
+
+需 ADMIN。放在站点配置页（`/site-config`）底部单独一块。
+
+| 方法 | 路径 | 请求 | 响应 |
+|---|---|---|---|
+| GET | `/admin/checkin-config` | — | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
+| PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 为 0–1000 的整数 | 保存后的配置 |
+
+错误码：参数无效 400 / 40001（如「签到奖励次数须在 0–1000 之间」「checkinReward 取值不合法」「请提供要修改的配置」）。签到本身的错误码 409 / 40907 今天已经签到过了、403 / 40308 签到功能暂未开放，与本配置页无关。
+
+当前联调后端 7d24573 没有该接口，GET 返回 404 / 40401。前端对此不弹错误提示，卡片显示「需留存功能后端合并后生效」，展示默认值并禁用表单。

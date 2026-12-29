@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox, type UploadFile, type UploadRawFile } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { DEFAULT_QUOTA_CONFIG, quotaApi, type QuotaConfig } from '@/api/quota'
+import CheckinConfigCard from '@/components/CheckinConfigCard.vue'
 import { QR_ALLOWED_TYPES, QR_MAX_BYTES, contactQrApi, type ContactQr } from '@/api/contactQr'
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
@@ -220,6 +221,7 @@ onMounted(() => {
         </div>
       </div>
     </el-card>
+    <CheckinConfigCard />
   </div>
 </template>
 
