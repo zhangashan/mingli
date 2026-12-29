@@ -117,12 +117,11 @@ main { outline: none; }
   margin: 8px 24px 18px; padding: 10px 12px 12px;
   border-top: 1px dashed var(--line); letter-spacing: 0.06em; text-align: center;
 }
-.site-foot .foot-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-foot .dot { opacity: 0.55; }
 @media (max-width: 860px) {
   .site-foot { margin: 4px 14px calc(18px + env(safe-area-inset-bottom)); padding-bottom: 10px; font-size: 12px; }
   /* 移动端页脚链接避开悬浮按钮与固定底栏 */
-  .site-foot .foot-links { padding: 0 48px; gap: 0 10px; }
+  .site-foot .foot-links { padding: 0 58px; gap: 0 10px; }
   /* 页面内有固定底部操作栏时，页脚位于内容区之后，需要额外留出栏高，否则滚到底页脚会被栏盖住 */
   body:has(.bottom-bar) .site-foot { margin-bottom: calc(var(--bottom-bar-space) + 18px); }
 }
