@@ -54,7 +54,6 @@ watch(mobile, () => (ui.drawerOpen = false))
         <ModeSwitch v-if="ModeSwitch" />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
         <template v-else>
-          <RouterLink v-if="auth.user?.role === 'ADMIN'" to="/admin" class="btn admin-entry" exact-active-class="on">管理后台</RouterLink>
           <RouterLink to="/profile" class="icon-btn" aria-label="个人中心"><Icon name="user" /></RouterLink>
         </template>
       </header>
@@ -83,8 +82,6 @@ main { outline: none; }
 .topbar { position: sticky; top: 0; z-index: 15; height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 32px;
   background: rgba(246, 242, 233, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .crumb { font-size: 17px; letter-spacing: 0.12em; }
-.admin-entry { min-height: 34px; padding: 0 12px; font-size: 13px; border-color: rgba(184, 139, 74, 0.5); color: #8f6a33; }
-.admin-entry.on { background: var(--gold-bg); }
 .login { min-height: 34px; padding: 0 14px; }
 .quicknav { display: flex; gap: 4px; margin-left: 18px; }
 .quicknav a { font-family: var(--serif); font-size: 14px; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; color: var(--muted); border: 1px solid transparent; white-space: nowrap; transition: all 0.2s; }
@@ -99,7 +96,6 @@ main { outline: none; }
 @media (max-width: 860px) {
   .topbar { height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; gap: 4px; }
   .login { min-height: 44px; }
-  .admin-entry { min-height: 40px; padding: 0 10px; }
 }
 
 .site-foot {

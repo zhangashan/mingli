@@ -7,7 +7,7 @@ import { useSiteConfigStore } from '@/stores/siteConfig'
 const route = useRoute()
 const site = useSiteConfigStore()
 const maintenanceVisible = computed(
-  () => site.config.maintenanceMode && route.path !== '/admin' && !route.path.startsWith('/admin/') && route.path !== '/auth',
+  () => site.config.maintenanceMode && route.path !== '/auth',
 )
 const maintenanceText = computed(() => site.config.maintenanceMessage.trim() || '站点正在维护中，部分功能可能暂时不可用，敬请谅解。')
 </script>

@@ -1,7 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
-import { session } from '@/api/session'
-import { useAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -22,7 +20,6 @@ const router = createRouter({
         { path: 'invite', name: 'invite', component: () => import('@/views/InviteView.vue'), meta: { title: '我的邀请' } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
         { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },
-        { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: '管理后台', requiresAuth: true } },
       ],
     },
     { path: '/register', redirect: (to) => ({ path: '/auth', query: { ...to.query, mode: 'register' } }) },
@@ -30,16 +27,6 @@ const router = createRouter({
     { path: '/share/:shareCode', name: 'share', component: () => import('@/views/ShareView.vue'), meta: { title: '分享报告' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-})
-
-// 仅 /admin 需要登录：未登录跳转登录页并带上回跳地址；角色校验在页面内完成（展示无权限提示）
-router.beforeEach(async (to) => {
-  if (!to.meta.requiresAuth) return true
-  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
-  const auth = useAuthStore()
-  if (!auth.user) await auth.fetchMe().catch(() => null)
-  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
-  return true
 })
 
 router.afterEach((to) => {
