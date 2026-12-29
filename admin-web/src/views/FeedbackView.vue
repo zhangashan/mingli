@@ -13,7 +13,6 @@ import {
   type FeedbackStatus,
   type FeedbackType,
 } from '@/api/feedback'
-import { FEEDBACK_MOCK_ENABLED } from '@/api/feedbackMockFlag'
 import { useFeedbackBadgeStore } from '@/stores/feedbackBadge'
 
 const SIZE = 20
@@ -86,11 +85,11 @@ async function openDetail(row: Feedback) {
   detailLoading.value = true
   detailError.value = ''
   detail.value = row
-  note.value = row.admin_note || ''
+  note.value = row.adminNote || ''
   try {
     const d = await feedbackApi.get(row.id)
     detail.value = d
-    note.value = d.admin_note || ''
+    note.value = d.adminNote || ''
   } catch (e) {
     detailError.value = errText(e)
   } finally {
@@ -100,7 +99,7 @@ async function openDetail(row: Feedback) {
 
 async function afterChange(d: Feedback, msg: string) {
   detail.value = d
-  note.value = d.admin_note || ''
+  note.value = d.adminNote || ''
   ElMessage.success(msg)
   await Promise.all([load(), badge.refresh()])
 }
@@ -113,7 +112,7 @@ async function saveNote() {
   }
   saving.value = true
   try {
-    await afterChange(await feedbackApi.update(detail.value.id, { admin_note: note.value.trim() }), '内部备注已保存')
+    await afterChange(await feedbackApi.update(detail.value.id, { adminNote: note.value.trim() }), '内部备注已保存')
   } catch (e) {
     ElMessage.error(errText(e))
   } finally {
@@ -130,7 +129,7 @@ async function setStatus(status: FeedbackStatus) {
   saving.value = true
   try {
     // 同时保存当前备注，避免改状态时丢失未保存的备注
-    await afterChange(await feedbackApi.update(detail.value.id, { status, admin_note: note.value.trim() }), status === 'HANDLED' ? '已标记为已处理' : '已重新标为未处理')
+    await afterChange(await feedbackApi.update(detail.value.id, { status, adminNote: note.value.trim() }), status === 'HANDLED' ? '已标记为已处理' : '已重新标为未处理')
   } catch (e) {
     ElMessage.error(errText(e))
   } finally {
@@ -146,8 +145,6 @@ onMounted(() => {
 
 <template>
   <div>
-    <el-alert v-if="FEEDBACK_MOCK_ENABLED" type="warning" show-icon :closable="false" class="mb"
-      title="接口未就绪（mock）：本页留言数据来自前端本地模拟数据，仅用于界面联调，不代表真实数据。" />
     <el-card shadow="never">
       <template #header>
         <div class="card-head">
@@ -207,6 +204,8 @@ onMounted(() => {
             <el-descriptions-item label="类型"><el-tag :type="typeTag(detail.type)" size="small">{{ FEEDBACK_TYPE_NAMES[detail.type] || detail.type }}</el-tag></el-descriptions-item>
             <el-descriptions-item label="状态"><el-tag :type="statusTag(detail.status)" size="small">{{ FEEDBACK_STATUS_NAMES[detail.status] || detail.status }}</el-tag></el-descriptions-item>
             <el-descriptions-item label="处理时间">{{ fmtTime(detail.handledAt) }}</el-descriptions-item>
+            <el-descriptions-item label="处理人"><span class="plain">{{ detail.handledByName || '—' }}</span></el-descriptions-item>
+            <el-descriptions-item label="提交 IP"><span class="plain">{{ detail.ip || '—' }}</span></el-descriptions-item>
             <el-descriptions-item label="联系方式"><span class="plain">{{ detail.contact || '—' }}</span></el-descriptions-item>
             <el-descriptions-item label="留言内容"><div class="plain content">{{ detail.content }}</div></el-descriptions-item>
           </el-descriptions>

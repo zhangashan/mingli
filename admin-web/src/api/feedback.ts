@@ -1,7 +1,5 @@
 import { request } from './http'
 import { toPageData, type PageData, type PageQuery } from './quota'
-import { FEEDBACK_MOCK_ENABLED } from './feedbackMockFlag'
-import { feedbackMock } from './mock/feedbackMock'
 
 export type FeedbackType = 'SUGGESTION' | 'BUG' | 'OTHER'
 export type FeedbackStatus = 'NEW' | 'HANDLED'
@@ -9,41 +7,42 @@ export type FeedbackStatus = 'NEW' | 'HANDLED'
 export const FEEDBACK_TYPE_NAMES: Record<FeedbackType, string> = { SUGGESTION: '建议', BUG: '问题', OTHER: '其他' }
 export const FEEDBACK_STATUS_NAMES: Record<FeedbackStatus, string> = { NEW: '未处理', HANDLED: '已处理' }
 
-/** 内部备注长度上限（前端限制 500 字） */
-export const FEEDBACK_NOTE_MAX = 500
+/** 内部备注长度上限：1148115 契约第 8 节为最多 1000 字 */
+export const FEEDBACK_NOTE_MAX = 1000
 
-/** 推测，待契约 */
+/** 后台留言，字段按 1148115 契约第 8 节 */
 export interface Feedback {
   id: number
-  /** 登录用户 ID；游客为 null（推测，待契约） */
+  /** 登录用户 ID；游客为 null */
   userId: number | null
-  username?: string | null
-  nickname?: string | null
-  /** 游客设备号（推测，待契约） */
-  deviceId?: string | null
+  /** 登录用户为用户名；游客为「游客」+ 脱敏设备号（前 3 位 + *** + 后 3 位），由后端生成 */
+  submitter: string
   type: FeedbackType
   content: string
   contact: string | null
   status: FeedbackStatus
-  /** 内部备注。契约指定字段名为下划线写法 admin_note */
-  admin_note: string | null
-  createdAt: string
+  /** 内部备注 */
+  adminNote: string | null
+  handledBy: number | null
+  handledByName: string | null
   handledAt: string | null
+  ip: string | null
+  createdAt: string
 }
 
-/** PUT 请求体。字段名按契约使用 admin_note */
+/** PUT /admin/feedback/{id} 请求体 { status?, adminNote? }；adminNote 传空串表示清空 */
 export interface FeedbackUpdate {
   status?: FeedbackStatus
-  admin_note?: string
+  adminNote?: string
 }
 
 export interface FeedbackQuery extends PageQuery {
   status?: '' | FeedbackStatus
   type?: '' | FeedbackType
+  /** 匹配内容、联系方式、用户名，最长 64 字符 */
   keyword?: string
-  /** 时间段开始，YYYY-MM-DD（参数名暂定 from，待确认） */
+  /** YYYY-MM-DD 或 ISO 日期时间，按北京时间，日期含当天 */
   from?: string
-  /** 时间段结束，YYYY-MM-DD（参数名暂定 to，待确认） */
   to?: string
 }
 
@@ -60,16 +59,11 @@ function clean(params: FeedbackQuery): Record<string, unknown> {
 
 export const feedbackApi = {
   list: (params: FeedbackQuery): Promise<PageData<Feedback>> =>
-    FEEDBACK_MOCK_ENABLED
-      ? feedbackMock.list(params)
-      : request<unknown>({ method: 'GET', url: BASE, params: clean(params) }).then((r) => toPageData<Feedback>(r, params.page, params.size)),
-  get: (id: number): Promise<Feedback> =>
-    FEEDBACK_MOCK_ENABLED ? feedbackMock.get(id) : request<Feedback>({ method: 'GET', url: BASE + '/' + id }),
-  update: (id: number, data: FeedbackUpdate): Promise<Feedback> =>
-    FEEDBACK_MOCK_ENABLED ? feedbackMock.update(id, data) : request<Feedback>({ method: 'PUT', url: BASE + '/' + id, data }),
+    request<unknown>({ method: 'GET', url: BASE, params: clean(params) }).then((r) => toPageData<Feedback>(r, params.page, params.size)),
+  get: (id: number): Promise<Feedback> => request<Feedback>({ method: 'GET', url: BASE + '/' + id }),
+  update: (id: number, data: FeedbackUpdate): Promise<Feedback> => request<Feedback>({ method: 'PUT', url: BASE + '/' + id, data }),
   /**
-   * 未处理数（侧边栏角标）。契约没有单独的计数接口，先用 GET /admin/feedback?status=NEW&size=1 取 total。
-   * 待确认：后端可能会另给一个 count 接口。
+   * 未处理数（侧边栏角标）。契约没有单独的 count 接口，用 GET /admin/feedback?status=NEW&size=1 取 total。
    */
   newCount: async (): Promise<number> => {
     const res = await feedbackApi.list({ status: 'NEW', page: 0, size: 1 })
@@ -77,18 +71,9 @@ export const feedbackApi = {
   },
 }
 
-/** 游客设备号脱敏：保留前 4 位和后 4 位 */
-export function maskDevice(d: string | null | undefined): string {
-  if (!d) return ''
-  if (d.length <= 8) return d.slice(0, 2) + '****'
-  return d.slice(0, 4) + '****' + d.slice(-4)
-}
-
-/** 用户列文字：登录用户显示昵称或用户名；游客显示「游客」加脱敏设备号 */
-export function feedbackUserLabel(f: Pick<Feedback, 'userId' | 'username' | 'nickname' | 'deviceId'>): string {
-  if (f.userId != null) return f.nickname || f.username || '用户 #' + f.userId
-  const m = maskDevice(f.deviceId)
-  return m ? '游客 ' + m : '游客'
+/** 用户列：直接使用后端返回的 submitter */
+export function feedbackUserLabel(f: Pick<Feedback, 'submitter' | 'userId'>): string {
+  return f.submitter || (f.userId != null ? '用户 #' + f.userId : '游客')
 }
 
 /** 内容摘要：前 50 字，超出加省略号（按 Unicode 字符计） */

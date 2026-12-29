@@ -209,4 +209,4 @@ server {
 - 用户站用户侧的次数与邀请功能（剩余次数、邀请码、我的邀请等）原样保留。
 - 「次数与邀请」后台功能在 `admin-web` 的 `/quota` 与用户详情抽屉中实现，并已接入真实接口。
 
-留言反馈（`/feedback`）：接口尚未就绪，由 `VITE_FEEDBACK_MOCK` 单独控制，默认开启 mock，页面标注「接口未就绪（mock）」；接口上线后构建时设置 `VITE_FEEDBACK_MOCK=false` 改为真实接口。契约见 docs/admin-api-contract.md 第 11 节。
+留言反馈（`/feedback`）和签到配置（站点配置页）已接入留存后端 1148115 的真实接口，mock 已删除。契约见 docs/admin-api-contract.md 第 11、12 节。

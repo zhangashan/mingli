@@ -238,38 +238,36 @@ proposal 补充：
 
 页面 `/announcements`：按钮按状态启用——发布仅 DRAFT / OFFLINE，下线仅 PUBLISHED，删除仅 DRAFT。`/content` 页去掉旧的单条公告开关和文案，改为跳转 `/announcements` 的提示；保存站点配置时不再提交 `announcementEnabled` / `announcementText`（后端对未传字段保持原值），维护模式和开放注册不变。旧字段在 `GET /site/public-config` 中继续返回，兼容一个版本。
 
-## 11. 留言反馈（建议，接口未就绪，前端使用 mock）
+## 11. 留言反馈（已上线，留存后端 1148115 契约第 8 节）
 
-前缀 `/api/v1`，由留存工程师在 `feature/retention` 分支开发。全部要求 ADMIN。
+前缀 `/api/v1`，后台接口需 ADMIN。用户站提交接口 `POST /feedback`，请求 `{ type, content, contact? }`。
 
 | 状态 | 方法 | 路径 | 请求 | 响应 |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/feedback` | query：`page`（从 0 开始）、`size`、`status?`（`NEW` / `HANDLED`）、`type?`（`SUGGESTION` / `BUG` / `OTHER`）、`keyword?`、`from?`、`to?`（时间段参数名暂定 `from`、`to`，格式 `YYYY-MM-DD`，待确认） | `{ list, ... }`，前端统一读 `list` |
-| 建议 | GET | `/admin/feedback/{id}` | — | 单条留言 |
-| 建议 | PUT | `/admin/feedback/{id}` | `{ status, admin_note }`，字段名按契约使用下划线写法 `admin_note` | 修改后的留言 |
+| 已上线 | GET | `/admin/feedback` | query：`status?`（`NEW` / `HANDLED`）、`type?`（`SUGGESTION` / `BUG` / `OTHER`）、`keyword?`（匹配内容、联系方式、用户名，最长 64 字符）、`from?`、`to?`（`YYYY-MM-DD` 或 ISO 日期时间，按北京时间，日期含当天）、`page`（从 0 开始）、`size`（默认 20，最大 100） | `{ list, items, total, page, size }`，前端读 `list` |
+| 已上线 | GET | `/admin/feedback/{id}` | — | 单条详情；不存在返回 404 / 40401 |
+| 已上线 | PUT | `/admin/feedback/{id}` | `{ status?, adminNote? }`；改为 `HANDLED` 时写入处理人和处理时间，改回 `NEW` 时清空；`adminNote` 传空串表示清空，最多 1000 字 | 修改后的留言 |
 
-字段（推测，待契约）：`id`、`userId`（游客为 null）、`username` / `nickname`、`deviceId`（游客设备号）、`type`、`content`、`contact`、`status`、`admin_note`、`createdAt`、`handledAt`。
+字段：`id`、`userId`（游客为 null）、`submitter`（登录用户为用户名，游客为「游客」+ 脱敏设备号，前 3 位 + `***` + 后 3 位）、`type`、`content`、`contact`、`status`、`adminNote`、`handledBy`、`handledByName`、`handledAt`、`ip`、`createdAt`。
 
-未处理数角标：契约没有单独的计数接口，前端先用 `GET /admin/feedback?status=NEW&size=1` 取 `total`（待确认，后端可能会另给一个 count 接口）。
+未处理数角标：契约没有单独的 count 接口，前端用 `GET /admin/feedback?status=NEW&size=1` 取 `total`。
 
-前端约定：用户列中登录用户显示昵称或用户名，游客显示「游客」加脱敏设备号（保留前 4 位和后 4 位）；内容只按纯文本显示，保留换行；内部备注前端限制 500 字。
+提交超限返回 429 / 42902；校验失败返回 400 / 40001。
 
-mock 开关：`VITE_FEEDBACK_MOCK`，只管留言反馈这一组接口，默认开启；构建时设置 `VITE_FEEDBACK_MOCK=false` 改为请求真实后端。
+与最初需求的差异：备注字段是驼峰 `adminNote`，不是 `admin_note`；用户信息由后端合并为 `submitter`，前端直接显示，不再自行脱敏设备号；备注上限按契约为 1000 字，不是最初的 500 字。mock 开关 `VITE_FEEDBACK_MOCK` 和 mock 层已删除。
 
-参考：`/workspace/retention` 中 `feature/retention` 分支尚未提交的留言反馈代码（只读查看）与本节建议有差异——响应字段为 `adminNote`（驼峰），用户信息合并为 `submitter`（登录用户为用户名，游客为「游客」加前 3 后 3 位脱敏设备号），另有 `handledBy`、`handledByName`、`ip`；PUT 请求体同样是 `adminNote`；`from` / `to` 参数名一致；备注上限 1000 字。接口定稿后前端需要按最终契约调整。
-
-## 12. 签到配置（留存功能，feature/retention 7f8b130 契约 7.6）
+## 12. 签到配置（已上线，留存后端 1148115 契约 7.6）
 
 需 ADMIN。放在站点配置页（`/site-config`）底部单独一块。
 
-| 方法 | 路径 | 请求 | 响应 |
-|---|---|---|---|
-| GET | `/admin/checkin-config` | — | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
-| PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 为 0–1000 的整数 | 保存后的配置 |
+| 状态 | 方法 | 路径 | 请求 | 响应 |
+|---|---|---|---|---|
+| 已上线 | GET | `/admin/checkin-config` | — | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
+| 已上线 | PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 为 0–1000 的整数 | 保存后的配置 |
 
-错误码：参数无效 400 / 40001（如「签到奖励次数须在 0–1000 之间」「checkinReward 取值不合法」「请提供要修改的配置」）。签到本身的错误码 409 / 40907 今天已经签到过了、403 / 40308 签到功能暂未开放，与本配置页无关。
+错误码：参数无效 400 / 40001。用户端签到：`GET /checkin` 返回 `{ enabled, reward, ... }`，`POST /checkin` 返回 `{ date, reward, streak, remaining }`；今日已签到 409 / 40907，签到关闭 403 / 40308。
 
-当前联调后端 7d24573 没有该接口，GET 返回 404 / 40401。前端对此不弹错误提示，卡片显示「需留存功能后端合并后生效」，展示默认值并禁用表单。
+没有该接口的后端（如 2d41a5d）GET 返回 404 / 40401。前端对此不弹错误提示，卡片显示「需留存功能后端合并后生效」，展示默认值并禁用表单。
 
 ## 13. 安全复测修复适配（已上线，后端 2d41a5d 契约第 10 节）
 
