@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import LegalText from '@/components/legal/LegalText.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { LEGAL_DOCS } from '@/legal/docs'
 import { LEGAL_LINKS, type LegalKey } from '@/legal/links'
 
 const route = useRoute()
 const doc = computed(() => LEGAL_DOCS[route.name as LegalKey] ?? LEGAL_DOCS.terms)
-const hasPending = computed(() => JSON.stringify(doc.value).includes('【待确认：'))
 </script>
 
 <template>
@@ -20,16 +18,15 @@ const hasPending = computed(() => JSON.stringify(doc.value).includes('【待确�
       <header class="doc-head">
         <span class="seal solid">{{ doc.seal }}</span>
         <h1>知微札记{{ doc.title }}</h1>
-        <p class="muted small">生效日期：<LegalText :text="doc.effective" /></p>
+        <p class="muted small">{{ doc.effective }}</p>
         <CloudDivider />
       </header>
-      <p v-if="hasPending" class="notice small" role="note">本文为草案，标有「待确认」的内容尚待核实补充。</p>
-      <p v-for="(p, i) in doc.intro" :key="'i' + i" class="para"><LegalText :text="p" /></p>
+      <p v-for="(p, i) in doc.intro" :key="'i' + i" class="para">{{ p }}</p>
       <section v-for="s in doc.sections" :key="s.title" class="sec">
         <h2>{{ s.title }}</h2>
-        <p v-for="(p, i) in s.paras ?? []" :key="'p' + i" class="para"><LegalText :text="p" /></p>
+        <p v-for="(p, i) in s.paras ?? []" :key="'p' + i" class="para">{{ p }}</p>
         <ul v-if="s.items" class="items">
-          <li v-for="(it, i) in s.items" :key="i"><LegalText :text="it" /></li>
+          <li v-for="(it, i) in s.items" :key="i">{{ it }}</li>
         </ul>
       </section>
     </article>

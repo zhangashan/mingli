@@ -15,7 +15,7 @@ const auth = useAuthStore()
 const reading = useReadingStore()
 const ui = useUiStore()
 
-const CONSEQUENCES = ['账号将被立即停用，无法再次登录，您也无法查看其中的档案与记录。', '剩余使用次数全部作废。', '原手机号和本设备不能再次注册新账号。']
+const CONSEQUENCES = ['账号将被立即停用，无法再次登录，您也无法查看其中的档案与记录。', '剩余使用次数全部作废。', '原手机号和本设备不能再次注册新账号。', '注销后账号标记为已注销，相关数据继续保存，管理人员可查看，保存期限为长期保存。']
 const CONFIRM_WORD = '确认注销'
 
 const step = shallowRef<'closed' | 'verify' | 'confirm'>('closed')
@@ -85,7 +85,7 @@ async function submit() {
   <section class="card danger-zone">
     <div class="intro">
       <h2 class="card-title"><span class="seal">危险操作</span>注销账号</h2>
-      <p class="muted small">注销后账号无法再登录，剩余次数作废，原手机号和本设备不能再次注册。</p>
+      <p class="muted small">注销后账号无法再登录，剩余次数作废，原手机号和本设备不能再次注册。注销后账号标记为已注销，相关数据继续保存，管理人员可查看，保存期限为长期保存。</p>
     </div>
     <button type="button" class="btn danger-line" @click="start">注销账号</button>
 
