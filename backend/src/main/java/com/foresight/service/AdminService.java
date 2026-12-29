@@ -213,6 +213,11 @@ public class AdminService {
         recordAudit(adminId, "UPDATE_SITE_CONFIG", "SITE_CONFIG", "global", clientIp, String.join(",", changed));
     }
 
+    @Transactional
+    public void audit(Long adminId, String action, String targetType, String targetId, String clientIp, String detail) {
+        recordAudit(adminId, action, targetType, targetId, clientIp, detail);
+    }
+
     private void recordAudit(Long adminId, String action, String targetType, String targetId, String clientIp, String detail) {
         AdminAuditLog entry = new AdminAuditLog();
         entry.setAdminId(adminId);

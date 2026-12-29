@@ -30,9 +30,14 @@ public class AuthService {
     private final SiteConfigService site;
     private final SecurityRateLimiter rateLimiter;
     private final CaptchaVerifier captchaVerifier;
+    private final com.foresight.quota.QuotaService quota;
+    private final com.foresight.quota.InviteService invites;
 
     public AuthService(UserRepository users, PasswordEncoder encoder, JwtService jwt, GuestService guests,
-                       SiteConfigService site, SecurityRateLimiter rateLimiter, CaptchaVerifier captchaVerifier) {
+                       SiteConfigService site, SecurityRateLimiter rateLimiter, CaptchaVerifier captchaVerifier,
+                       com.foresight.quota.QuotaService quota, com.foresight.quota.InviteService invites) {
+        this.quota = quota;
+        this.invites = invites;
         this.users = users;
         this.encoder = encoder;
         this.jwt = jwt;
@@ -56,6 +61,8 @@ public class AuthService {
         String deviceId = req.deviceId().trim();
         if (users.existsByPhone(phone)) throw new ApiException(ErrorCode.PHONE_EXISTS);
         if (users.existsByRegisterDeviceId(deviceId)) throw new ApiException(ErrorCode.DEVICE_REGISTERED);
+        if (req.inviteCode() != null && !req.inviteCode().isBlank()) rateLimiter.checkInviteLookup(clientIp, "/api/v1/auth/register");
+        var inviter = invites.resolveForRegister(req.inviteCode());
         rateLimiter.checkRegisterDaily(clientIp);
 
         LocalDateTime now = Times.now();
@@ -71,7 +78,11 @@ public class AuthService {
         u.setUpdatedAt(now);
         try { users.saveAndFlush(u); }
         catch (DataIntegrityViolationException e) { throw duplicateOf(e); }
-        return issue(u, guestToken);
+        quota.openAccount(u.getId());
+        String invite = invites.onRegistered(u, inviter, clientIp);
+        Responses.Auth a = issue(u, guestToken);
+        return invite == null ? a : new Responses.Auth(a.accessToken(), a.expiresAt(), a.user(), a.claimed(),
+                com.foresight.quota.InviteService.REWARDED.equals(invite));
     }
 
     /** 并发注册撞上唯一索引时，按冲突的索引给出对应的 409 提示。 */

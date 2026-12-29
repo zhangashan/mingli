@@ -39,10 +39,13 @@
 | 400 | 40003 | 八字非法（干支组合不存在，如“甲丑”） |
 | 400 | 40004 | 开启真太阳时但未提供出生地 |
 | 400 | 40005 | 直接输入八字时缺少性别 |
+| 400 | 40006 | 邀请码无效 |
 | 401 | 40101 | 未登录或 JWT 无效/过期 |
 | 401 | 40102 | 用户名或密码错误 |
 | 401 | 40103 | 游客令牌无效或过期 |
 | 403 | 40301 | 无权访问该资源（属于他人） |
+| 403 | 40304 | 登录用户测算次数不足 |
+| 403 | 40305 | 游客当日测算次数已用完 |
 | 404 | 40401 | 资源不存在 |
 | 409 | 40901 | 用户名已存在 |
 | 422 | 42201 | 该专项暂不支持（如传入十二宫、迁移等范围外主题） |
@@ -331,6 +334,7 @@
 ```
 - `username`：4–32 位字母、数字、下划线；`password`：6–64 位；`nickname` 可选，默认同用户名。
 - 用户名已存在：409 / 40901。
+- 可选 `inviteCode`，响应含 `inviteApplied`，详见第 6 节。
 
 响应：
 ```json
@@ -664,3 +668,72 @@ CREATE TABLE birthplaces (
 - 响应拦截器：`code === 0` 返回 `data`；`40101` 清除 JWT 并跳转登录；`40103` 清除游客令牌并重新申请；其他错误用 `message` 提示。
 - 游客首次需要保存记录前调用 `POST /guest/session`。
 - 登录或注册成功后，如果本地有游客令牌，后端已自动归档；前端清除游客令牌并刷新档案与记录列表。
+
+
+## 6. 测算次数与邀请
+
+### 6.1 扣次规则
+
+- 计次接口：`POST /readings`、`POST /readings/batch`、`POST /readings/sanming`（未带 `chartId` 时）、`POST /xiaoliuren/divine`、`POST /meihua/divine`、`POST /liuyao/divine`。每次新提交扣 1 次，一次 batch 只扣 1 次。
+- 不计次：`/charts/calculate` 排盘预览、meta 与参考接口、查看已保存记录、带 `chartId` 的三命查询（须为本人记录）。
+- 先计算结果，成功后才扣次；参数错误或计算失败不扣。八字记录落库与扣次在同一事务内。
+- 管理员与普通用户一样计次。
+- 游客：设备标识与 IP（IPv6 按 /64）各自计数，任一用尽即停止；未带设备标识时只按 IP。因此同一出口 IP 下的游客共享当日额度。按 Asia/Shanghai 自然日 0 点重置。
+
+`POST /xiaoliuren/divine` 现在也校验携带的凭证，无效凭证返回 401。
+
+| 头 | 方向 | 说明 |
+|---|---|---|
+| `X-Device-Id` | 请求 | 16–128 位可见 ASCII；游客计数与邀请防刷使用 |
+| `X-Quota-Remaining` | 响应 | 本次扣次后的剩余次数，未扣次时不返回 |
+| `X-Reading-Pass` | 双向 | 八字续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming` 及 `GET /readings/{id}` 返回 |
+
+续看凭证为 HMAC 签名，绑定调用者（用户或游客设备）与命盘（四柱、性别、出生时间）。在同一结果内切换专题、大运、流年、子女流派时携带则免扣，余额为 0 也可用。新提交的测算不要携带。凭证无效或命盘不同时按新测算处理。
+
+### 6.2 用户接口
+
+用户身份只取自 JWT，这些接口不接受用户 ID。
+
+- `GET /quota`：`{ kind: "USER"|"GUEST", enabled, remaining, guestDailyLimit, resetAt, initialQuota, inviteReward }`。
+- `GET /quota/ledger?page=1&size=20`（需登录）：分页 `{ id, delta, balanceAfter, reason, reasonText, ref, note, createdAt }`。reason 为 `INITIAL_GRANT` / `READING` / `INVITE_REWARD` / `ADMIN_ADJUST`。后台调整的备注与操作人只对管理员可见。
+- `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。只统计成功发放的邀请，用户名脱敏，最多返回最近 100 条。
+- `GET /invites/check?code=`（公开）：`{ valid }`，不透露邀请人信息。超限返回 429 / 42901。
+- `POST /auth/register` 新增可选 `inviteCode`。响应 `inviteApplied`：`null` 未填写，`true` 邀请生效，`false` 已注册但不满足奖励条件。
+
+### 6.3 邀请规则
+
+- 邀请码为 10 位 SecureRandom 字符，大小写不敏感，注册时生成；存量用户在服务启动时补发。
+- 邀请链接形如 `https://zhiweizj.site/register?invite=CODE`。
+- **无效邀请码（含邀请人已被禁用）拒绝本次注册**（400 / 40006），用户修改或清空后可重新提交。这样可避免笔误导致邀请关系丢失。
+- 同手机号、同设备的重复注册沿用既有 409 拒绝。若注册本身成功但不满足奖励条件，账号照常创建，邀请关系记为未发放，不给奖励。原因：`SELF_INVITE`、`SAME_DEVICE`（与邀请人注册或登录使用过的设备相同）、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`。后台解绑设备不会清除设备历史。
+
+### 6.4 后台接口
+
+均需 ADMIN。分页与其他后台接口一致，从 0 开始，返回 `{ items, total, page, size }`。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, inviteReward }` |
+| PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
+| GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
+| GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
+| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason }`，delta 为 ±100000 内非零整数，reason 必填且不超过 200 字，调整后不得为负。写审计 `ADJUST_QUOTA` |
+| GET | `/admin/users/{id}/invites?keyword=` | 该用户邀请的人，含注册时间与发放结果 |
+| GET | `/admin/invites?keyword=` | 全站邀请关系搜索 |
+
+### 6.5 配置
+
+| 配置键 | 默认 | 范围 | 生效范围 |
+|---|---|---|---|
+| `quota_initial`（API `initialQuota`） | 99 | 0–100000 | 新注册用户的初始次数，不回溯已有用户 |
+| `quota_guest_daily`（API `guestDailyQuota`） | 3 | 0–1000 | 游客每日次数，立即生效；0 表示游客不能测算 |
+| `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
+
+| 环境变量 | 配置项 | 默认 | 说明 |
+|---|---|---|---|
+| `QUOTA_ENABLED` | `app.quota.enabled` | true | 扣次总开关，关闭后所有测算不扣次（主要供测试） |
+| `QUOTA_PASS_TTL` | `app.quota.pass-ttl` | 24h | 八字续看凭证有效期 |
+| `INVITE_BASE_URL` | `app.quota.invite-base-url` | 生产 `https://zhiweizj.site`，开发为空 | 邀请链接前缀；为空时前端用当前域名拼接 |
+| `RATE_LIMIT_INVITE_CHECK_PER_MIN` | `app.security.rate-limit.invite-check-per-minute` | 10 | 每 IP 每分钟邀请码校验次数（含带邀请码的注册） |
+
+表结构见迁移 `V6__quota_and_invites.sql`。

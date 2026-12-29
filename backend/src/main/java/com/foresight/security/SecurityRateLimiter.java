@@ -39,6 +39,9 @@ public class SecurityRateLimiter {
     private final int guestSessionsPerIpPerDay;
     private final int registerPerIpPerDay;
 
+    @Value("${app.security.rate-limit.invite-check-per-minute:10}")
+    private int inviteCheckPerMinute = 10;
+
     private Clock clock = Clock.system(Times.BEIJING);
 
     private final ConcurrentHashMap<String, WindowBucket> minuteBuckets = new ConcurrentHashMap<>();
@@ -63,13 +66,21 @@ public class SecurityRateLimiter {
         this.registerPerIpPerDay = Math.max(1, registerPerIpPerDay);
     }
 
-    public enum Group { AUTH, GUEST, API }
+    public enum Group { AUTH, GUEST, API, INVITE }
+
+    /** 邀请码校验限流（含注册时提交的邀请码），防止枚举。在调用点检查，不受 URL 编码影响。 */
+    public void checkInviteLookup(String ip, String path) {
+        if (allowRequest(Group.INVITE, ip)) return;
+        SecurityAuditLogger.log("RATE_LIMIT_EXCEEDED", ip, null, null, path, "group=INVITE");
+        throw new ApiException(ErrorCode.TOO_MANY_REQUESTS, "邀请码校验过于频繁，请稍后再试");
+    }
 
     public boolean allowRequest(Group group, String ip) {
         int limit = switch (group) {
             case AUTH -> authPerMinute;
             case GUEST -> guestPerMinute;
             case API -> apiPerMinute;
+            case INVITE -> Math.max(1, inviteCheckPerMinute);
         };
         if (minuteBuckets.size() > MAX_ENTRIES) pruneMinuteBuckets();
         String key = group.name() + "|" + safeIp(ip);

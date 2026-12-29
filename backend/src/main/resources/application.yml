@@ -50,6 +50,13 @@ foresight:
     location: ${TIAO_HOU_LOCATION:classpath:rules/qiongtong/}
 
 app:
+  quota:
+    # 扣次总开关；关闭仅建议用于测试。三项次数默认值存在 site_configs，由后台修改。
+    enabled: ${QUOTA_ENABLED:true}
+    # 同一八字结果内切换专题/大运免重复扣次的凭证有效期
+    pass-ttl: ${QUOTA_PASS_TTL:24h}
+    # 邀请链接前缀；留空时前端使用当前访问域名
+    invite-base-url: ${INVITE_BASE_URL:}
   jwt:
     admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
@@ -60,6 +67,7 @@ app:
       auth-per-minute: ${RATE_LIMIT_AUTH_PER_MIN:20}
       guest-per-minute: ${RATE_LIMIT_GUEST_PER_MIN:20}
       api-per-minute: ${RATE_LIMIT_API_PER_MIN:60}
+      invite-check-per-minute: ${RATE_LIMIT_INVITE_CHECK_PER_MIN:10}
       login-max-failures: ${LOGIN_MAX_FAILURES:5}
       login-lockout-minutes: ${LOGIN_LOCKOUT_MINUTES:15}
       guest-sessions-per-ip-per-day: ${GUEST_SESSIONS_PER_IP_PER_DAY:20}

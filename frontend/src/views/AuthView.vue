@@ -3,6 +3,10 @@ import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError, profileApi, readingApi, type AuthResult } from '@/api'
 import { session } from '@/api/session'
+import InviteCodeField from '@/components/quota/InviteCodeField.vue'
+import { useQuotaStore } from '@/stores/quota'
+import { sanitizeInvite } from '@/utils/quota'
+import { toast } from '@/composables/useToast'
 import MorphButton from '@/components/ui/MorphButton.vue'
 import Taiji from '@/components/ui/Taiji.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -21,7 +25,10 @@ const auth = useAuthStore()
 const ui = useUiStore()
 const site = useSiteConfigStore()
 const registrationClosed = computed(() => site.loaded && !site.config.registrationEnabled)
-const mode = ref<'login' | 'register'>(route.query.mode === 'register' ? 'register' : 'login')
+const quota = useQuotaStore()
+const invitedBy = sanitizeInvite(route.query.invite)
+const inviteCode = ref(invitedBy)
+const mode = ref<'login' | 'register'>(route.query.mode === 'register' || invitedBy ? 'register' : 'login')
 watch(registrationClosed, (closed) => {
   if (closed && mode.value === 'register') mode.value = 'login'
 })
@@ -39,7 +46,10 @@ const next = computed(() => safeRedirect(route.query.redirect, '/profile'))
 
 onMounted(async () => {
   site.load()
-  if (auth.isLoggedIn) return router.replace(next.value)
+  if (auth.isLoggedIn) {
+    if (invitedBy) toast('您已登录，邀请链接仅用于新用户注册')
+    return router.replace(next.value)
+  }
   if (!session.guestToken) return
   try {
     const [p, r] = await Promise.all([profileApi.list({ size: 1 }), readingApi.list({ size: 1 })])
@@ -61,7 +71,7 @@ async function submit() {
   else error.value = ''
   if (error.value) return false
   try {
-    const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim(), phone.value.trim())
+    const res = mode.value === 'login' ? await auth.login(u, password.value) : await auth.register(u, password.value, nickname.value.trim(), phone.value.trim(), undefined, inviteCode.value.trim())
     ui.bump()
     window.setTimeout(() => (result.value = res), 500)
     return true
@@ -104,6 +114,8 @@ function fillDemo(account: { username: string; password: string }) {
             游客数据已归档：{{ result.claimed.claimedProfiles }} 份命盘档案、{{ result.claimed.claimedRecords }} 条测算记录已转入您的账号。
           </div>
           <div v-else class="notice" role="status">本次没有需要归档的游客数据。</div>
+          <div v-if="result.inviteApplied === false" class="notice" role="status">账号已注册成功，但本次注册不满足邀请奖励条件（如设备重复），邀请人不会获得奖励次数。</div>
+          <div v-if="mode === 'register' && quota.visible && quota.status?.kind === 'USER'" class="notice ok" role="status">您当前有 {{ quota.status.remaining }} 次免费测算。<template v-if="quota.status.inviteReward > 0">邀请好友注册，每人再得 {{ quota.status.inviteReward }} 次。</template></div>
           <button type="button" class="btn btn-primary" @click="router.replace(next)">继续</button>
         </template>
         <form v-else class="stack" @submit.prevent="btn?.run()">
@@ -135,6 +147,8 @@ function fillDemo(account: { username: string; password: string }) {
             <input id="au-pass" v-model="password" class="input" type="password" maxlength="64" :autocomplete="mode === 'login' ? 'current-password' : 'new-password'" :placeholder="mode === 'login' ? '请输入密码' : PASSWORD_HINT" :aria-describedby="mode === 'register' ? 'au-pass-hint' : undefined" />
             <p v-if="mode === 'register'" id="au-pass-hint" class="hint">{{ PASSWORD_HINT }}</p>
           </div>
+          <InviteCodeField v-if="mode === 'register' && !mock" v-model="inviteCode" />
+          <p v-if="mode === 'register' && quota.visible && quota.status?.initialQuota" class="notice ok"><span>注册即得 {{ quota.status.initialQuota }} 次免费测算</span></p>
           <p v-if="error" class="notice error" role="alert">{{ error }}</p>
           <MorphButton ref="btn" :label="mode === 'login' ? '登录' : '注册并登录'" :action="submit" block />
           <button type="submit" class="sr-only" tabindex="-1">提交</button>

@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig } from 'axios'
 import { toast } from '@/composables/useToast'
+import { getOrCreateDeviceId } from '@/utils/device'
 import { isMockMode } from '@/utils/storage'
 import { session } from './session'
 import type { ApiEnvelope, FieldError, GuestSession } from './types'
@@ -12,6 +13,10 @@ declare module 'axios' {
     anonymous?: boolean
     silent?: boolean
     retried?: boolean
+    /** 同一八字结果内的续看凭证；新提交不带。 */
+    readingPass?: string | null
+    /** 接收响应头中的续看凭证。 */
+    onReadingPass?: (pass: string) => void
   }
 }
 
@@ -76,7 +81,24 @@ function handleAccountDisabled(): void {
   }
 }
 
+export type QuotaOwner = 'USER' | 'GUEST'
+const QUOTA_ERRORS: Record<number, QuotaOwner> = { 40304: 'USER', 40305: 'GUEST' }
+export function quotaExhaustedOwner(code: number): QuotaOwner | null {
+  return QUOTA_ERRORS[code] ?? null
+}
+interface QuotaHandlers {
+  remaining: (left: number) => void
+  exhausted: (owner: QuotaOwner) => void
+}
+let quotaHandlers: QuotaHandlers | null = null
+export function setQuotaHandlers(handlers: QuotaHandlers): void {
+  quotaHandlers = handlers
+}
+
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  config.headers.set('X-Device-Id', getOrCreateDeviceId())
+  if (config.readingPass) config.headers.set('X-Reading-Pass', config.readingPass)
+  else config.headers.delete('X-Reading-Pass')
   if (config.anonymous) return config
   const jwt = session.accessToken
   const guest = session.guestToken
@@ -156,6 +178,10 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
       const data = body.data as { errors?: FieldError[] } | null
       throw new ApiError(body.code, friendlyStatusMessage(response.status, body.message) || body.message || '请求失败', response.status, data?.errors ?? [])
     }
+    const left = response.headers?.['x-quota-remaining']
+    if (left != null && Number.isFinite(Number(left))) quotaHandlers?.remaining(Number(left))
+    const pass = response.headers?.['x-reading-pass']
+    if (typeof pass === 'string' && pass) config.onReadingPass?.(pass)
     return body.data
   } catch (raw) {
     const err = toApiError(raw)
@@ -171,7 +197,9 @@ export async function request<T>(config: AxiosRequestConfig): Promise<T> {
       session.accessToken = null
       onUnauthorized()
     }
-    if (!config.silent && !disabled) {
+    const owner = quotaExhaustedOwner(err.code)
+    if (owner) quotaHandlers?.exhausted(owner)
+    if (!config.silent && !disabled && !(owner && quotaHandlers)) {
       const detail = err.errors.map((e) => e.reason).join('；')
       toast(detail ? `${err.message}：${detail}` : err.message, 'error')
     }

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { profileApi, type BirthInput, type ChartOptions, type Profile, type Topic } from '@/api'
+import { ApiError, profileApi, type BirthInput, type ChartOptions, type Profile, type Topic } from '@/api'
 import BirthForm from '@/components/form/BirthForm.vue'
 import OptionsFields from '@/components/form/OptionsFields.vue'
 import PillarPreview from '@/components/form/PillarPreview.vue'
+import { quotaExhaustedOwner } from '@/api/http'
 import SanmingPanel from '@/components/report/SanmingPanel.vue'
 import JellySwitch from '@/components/ui/JellySwitch.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
@@ -108,7 +109,7 @@ async function submit() {
       recordId = res.recordId
     } catch (e) {
       // 记录未能保存时退回 profileId / birth 方式（后端允许 chartId 缺省时二选一）
-      if (!pid) {
+      if (!pid || (e instanceof ApiError && quotaExhaustedOwner(e.code))) {
         error.value = e instanceof Error ? e.message : '排盘失败'
         return false
       }

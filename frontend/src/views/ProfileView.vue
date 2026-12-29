@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AccountPanel from '@/components/profile/AccountPanel.vue'
 import ProfileList from '@/components/profile/ProfileList.vue'
 import RecordList from '@/components/profile/RecordList.vue'
+import QuotaSummary from '@/components/quota/QuotaSummary.vue'
 import Icon from '@/components/ui/Icon.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
@@ -37,7 +38,10 @@ onMounted(() => {
     <div class="tabs" role="tablist" aria-label="个人中心">
       <button v-for="t in TABS" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" @click="go(t.key)">{{ t.label }}</button>
     </div>
-    <AccountPanel v-if="tab === 'account'" />
+    <template v-if="tab === 'account'">
+      <QuotaSummary />
+      <AccountPanel />
+    </template>
     <ProfileList v-else-if="tab === 'profiles'" />
     <RecordList v-else :key="tab" :favorites-only="tab === 'favorites'" />
   </div>

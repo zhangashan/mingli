@@ -313,6 +313,8 @@ export interface AuthResult {
   expiresAt: string
   user: UserBrief
   claimed: ClaimResult | null
+  /** 仅带邀请码注册时有值；false 表示该邀请不满足奖励条件 */
+  inviteApplied?: boolean | null
 }
 
 export interface DefaultProfile {
@@ -573,6 +575,7 @@ export interface RegisterPayload {
   phone: string
   deviceId: string
   captchaToken?: string
+  inviteCode?: string
 }
 
 /* 《三命通会》（engine-spec §6） */

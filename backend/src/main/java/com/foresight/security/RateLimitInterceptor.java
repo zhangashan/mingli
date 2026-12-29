@@ -43,6 +43,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
     private static SecurityRateLimiter.Group resolveGroup(String path) {
         if (path == null) return null;
         if (path.startsWith("/api/v1/auth/")) return SecurityRateLimiter.Group.AUTH;
+        if (path.startsWith("/api/v1/quota")) return SecurityRateLimiter.Group.API;
         if (path.startsWith("/api/v1/guest/")) return SecurityRateLimiter.Group.GUEST;
         if (path.startsWith("/api/v1/charts/")
                 || path.startsWith("/api/v1/bazi/")

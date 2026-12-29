@@ -1,0 +1,73 @@
+package com.foresight.quota;
+
+import com.foresight.domain.Times;
+import com.foresight.entity.SiteConfig;
+import com.foresight.exception.ApiException;
+import com.foresight.repository.SiteConfigRepository;
+import com.foresight.service.AdminService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** 次数相关的站点配置，存放在 site_configs。 */
+@Service
+public class QuotaConfigService {
+    public static final String INITIAL = "quota_initial";
+    public static final String GUEST_DAILY = "quota_guest_daily";
+    public static final String INVITE_REWARD = "quota_invite_reward";
+    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 10);
+    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_REWARD = 10_000;
+
+    private final SiteConfigRepository repo;
+    private final AdminService admin;
+
+    public QuotaConfigService(SiteConfigRepository repo, AdminService admin) { this.repo = repo; this.admin = admin; }
+
+    @Transactional(readOnly = true)
+    public QuotaDtos.Config get() {
+        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), r = DEFAULTS.inviteReward();
+        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, INVITE_REWARD))) {
+            switch (c.getKey()) {
+                case INITIAL -> a = parse(c.getValue(), a, MAX_INITIAL);
+                case GUEST_DAILY -> g = parse(c.getValue(), g, MAX_GUEST);
+                case INVITE_REWARD -> r = parse(c.getValue(), r, MAX_REWARD);
+                default -> {}
+            }
+        }
+        return new QuotaDtos.Config(a, g, r);
+    }
+
+    @Transactional
+    public QuotaDtos.Config update(Long adminId, QuotaDtos.ConfigUpdate u, String ip) {
+        if (u == null) throw ApiException.invalid("config", "请提供要修改的配置");
+        check("initialQuota", u.initialQuota(), MAX_INITIAL);
+        check("guestDailyQuota", u.guestDailyQuota(), MAX_GUEST);
+        check("inviteReward", u.inviteReward(), MAX_REWARD);
+        QuotaDtos.Config before = get();
+        put(INITIAL, u.initialQuota());
+        put(GUEST_DAILY, u.guestDailyQuota());
+        put(INVITE_REWARD, u.inviteReward());
+        repo.flush();
+        QuotaDtos.Config after = get();
+        admin.audit(adminId, "UPDATE_QUOTA_CONFIG", "SITE_CONFIG", "quota", ip, "before=" + before + ",after=" + after);
+        return after;
+    }
+
+    private static void check(String field, Integer v, int max) {
+        if (v != null && (v < 0 || v > max)) throw ApiException.invalid(field, "次数须在 0–" + max + " 之间");
+    }
+
+    private static int parse(String v, int def, int max) {
+        try {
+            int n = Integer.parseInt(v.trim());
+            return n < 0 || n > max ? def : n;
+        } catch (RuntimeException e) { return def; }
+    }
+
+    private void put(String key, Integer v) {
+        if (v == null) return;
+        SiteConfig c = repo.findById(key).orElseGet(() -> new SiteConfig(key, null, null));
+        c.setValue(v.toString());
+        c.setUpdatedAt(Times.now());
+        repo.save(c);
+    }
+}

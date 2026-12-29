@@ -224,7 +224,7 @@ function recalc() {
 
       <div v-if="sanmingView" class="content">
         <ChartBoard :chart="detail.chart" />
-        <SanmingPanel :record-id="detail.recordId" :profile-id="store.context?.profileId ?? null" :birth="store.context?.birth ?? detail.birth ?? null" :options="store.context?.options ?? detail.options ?? null" :chart="detail.chart" />
+        <SanmingPanel in-reading :record-id="detail.recordId" :profile-id="store.context?.profileId ?? null" :birth="store.context?.birth ?? detail.birth ?? null" :options="store.context?.options ?? detail.options ?? null" :chart="detail.chart" />
       </div>
       <div v-else class="content" :class="{ busy: loading }" :aria-busy="loading">
         <section v-if="topic !== 'TIAO_HOU'" class="card ctrl">

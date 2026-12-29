@@ -47,7 +47,8 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/**")
                 .allowedOriginPatterns(props.cors().allowedOrigins().toArray(String[]::new))
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("Authorization", "Content-Type", "X-Guest-Token")
+                .allowedHeaders("Authorization", "Content-Type", "X-Guest-Token", "X-Device-Id", "X-Reading-Pass")
+                .exposedHeaders("X-Reading-Pass", "X-Quota-Remaining")
                 .maxAge(3600);
     }
 }

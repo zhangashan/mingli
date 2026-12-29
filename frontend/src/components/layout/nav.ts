@@ -20,6 +20,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'readings', label: '专项推算', icon: 'folder', to: '/reading/overall' },
   { id: 'history', label: '历史与收藏', icon: 'history', to: '/history' },
   { id: 'profiles', label: '命盘档案', icon: 'user', to: { path: '/profile', query: { tab: 'profiles' } } },
+  { id: 'invite', label: '我的邀请', icon: 'share', to: '/invite' },
   { id: 'about', label: '典籍依据', icon: 'info', to: '/about' },
 ]
 
@@ -40,5 +41,6 @@ export function activeNav(path: string, query: LocationQuery): string {
     return 'profiles'
   }
   if (path === '/about') return 'about'
+  if (path === '/invite') return 'invite'
   return ''
 }

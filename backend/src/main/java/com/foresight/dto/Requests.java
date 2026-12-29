@@ -14,11 +14,16 @@ public final class Requests {
             @Size(max = 32, message = "昵称不能超过32个字符") String nickname,
             @NotBlank(message = "请填写手机号") @Pattern(regexp = "^1[3-9]\\d{9}$", message = "请输入有效的11位中国大陆手机号") String phone,
             @NotBlank(message = "缺少设备标识") @Size(min = 16, max = 128, message = "设备标识长度须为16–128位") String deviceId,
-            @Size(max = 2048, message = "人机验证令牌过长") String captchaToken) {
+            @Size(max = 2048, message = "人机验证令牌过长") String captchaToken,
+            @Size(max = 64, message = "邀请码过长") String inviteCode) {
         public Register {
             phone = phone == null ? null : phone.trim();
             deviceId = deviceId == null ? null : deviceId.trim();
             captchaToken = captchaToken == null ? null : captchaToken.trim();
+            inviteCode = inviteCode == null ? null : inviteCode.trim();
+        }
+        public Register(String username, String password, String nickname, String phone, String deviceId, String captchaToken) {
+            this(username, password, nickname, phone, deviceId, captchaToken, null);
         }
         public Register(String username, String password, String nickname, String phone, String deviceId) {
             this(username, password, nickname, phone, deviceId, null);

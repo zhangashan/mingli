@@ -34,9 +34,9 @@ export const useAuthStore = defineStore('auth', () => {
     return finishAuth(await authApi.login({ username, password }), hadGuest)
   }
 
-  async function register(username: string, password: string, nickname: string | undefined, phone: string, captchaToken?: string) {
+  async function register(username: string, password: string, nickname: string | undefined, phone: string, captchaToken?: string, inviteCode?: string) {
     const hadGuest = !!session.guestToken
-    const data = { username, password, nickname: nickname || undefined, phone, deviceId: getOrCreateDeviceId(), captchaToken: captchaToken || undefined }
+    const data = { username, password, nickname: nickname || undefined, phone, deviceId: getOrCreateDeviceId(), captchaToken: captchaToken || undefined, inviteCode: inviteCode || undefined }
     return finishAuth(await authApi.register(data), hadGuest)
   }
 

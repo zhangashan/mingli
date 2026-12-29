@@ -31,6 +31,10 @@ CREATE DATABASE IF NOT EXISTS foresight DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 | CORS_ALLOWED_ORIGINS | http://localhost:*,http://127.0.0.1:* |
 | RULES_LOAD_DRAFT | true（第二阶段 407 条规则均为 reviewed） |
 | BAZI_LATE_ZI_CHANGES_DAY | false |
+| QUOTA_ENABLED | true（测算扣次开关） |
+| QUOTA_PASS_TTL | 24h |
+| INVITE_BASE_URL | 空；prod 为 https://zhiweizj.site |
+| RATE_LIMIT_INVITE_CHECK_PER_MIN | 10 |
 
 ## 测试
 

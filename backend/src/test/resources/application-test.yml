@@ -13,6 +13,10 @@ foresight:
     secret: test-only-high-entropy-jwt-secret-key-for-unit-tests-0123456789abcdef
 
 app:
+  quota:
+    # 既有用例会大量匿名推算，默认不扣次；QuotaInviteApiTest 中打开。
+    enabled: false
+    invite-base-url: https://zhiweizj.site
   jwt:
     admin-ttl-hours: 4
   admin:
@@ -23,6 +27,7 @@ app:
       auth-per-minute: 1000
       guest-per-minute: 1000
       api-per-minute: 1000
+      invite-check-per-minute: 20
       login-max-failures: 5
       login-lockout-minutes: 15
       guest-sessions-per-ip-per-day: 1000

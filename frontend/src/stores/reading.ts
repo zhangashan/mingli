@@ -1,8 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { ApiError, profileApi, readingApi, type BirthInput, type Chart, type ChartOptions, type ChildrenSchool, type ReadingDetail, type ReadingResult, type Topic } from '@/api'
+import { useQuotaStore } from './quota'
+import { session } from '@/api/session'
 import { currentYear, normalizeBirth, normalizeOptions } from '@/utils/bazi'
-import { readStore, scopedKey, writeStore } from '@/utils/storage'
+import { isMockMode, readStore, scopedKey, writeStore } from '@/utils/storage'
 
 export interface ReadingContext {
   profileId: number | null
@@ -14,6 +16,20 @@ export interface ReadingContext {
   lastRecordId: number | null
   /** 是否附加《三命通会》专题增强（旧缓存无此字段时视为开启） */
   includeSanming?: boolean
+  /** 后端签发的同一命盘续看凭证，切换专题、大运时不重复扣次 */
+  pass?: string | null
+  /** 凭证所属身份；登录身份变化后旧凭证作废 */
+  passOwner?: string
+}
+
+const passOwner = () => (session.accessToken ? 'u:' + session.accessToken.slice(-16) : 'g')
+function hasFreshPass(ctx: ReadingContext): boolean {
+  if (!ctx.pass || ctx.passOwner !== passOwner()) return false
+  return Number(ctx.pass.split('.')[0]) * 1000 > Date.now() + 60_000
+}
+const keepPass = (ctx: ReadingContext) => (pass: string) => {
+  ctx.pass = pass
+  ctx.passOwner = passOwner()
 }
 
 const CTX = scopedKey('readingContext')
@@ -69,6 +85,7 @@ export const useReadingStore = defineStore('reading', () => {
       lastRecordId: null,
       includeSanming: input.includeSanming ?? true,
     }
+    // 新提交测算：此处 ctx 不带凭证，必定按新测算计次
     const detail = await create(ctx, topic, topic === 'YEAR' ? currentYear() : null, ctx.options.childrenSchool)
     context.value = ctx
     current.value = detail
@@ -76,18 +93,19 @@ export const useReadingStore = defineStore('reading', () => {
     return detail
   }
 
-  async function create(ctx: ReadingContext, topic: Topic, year: number | null, school: ChildrenSchool, save = true, decadeIndex?: number | null) {
+  async function create(ctx: ReadingContext, topic: Topic, year: number | null, school: ChildrenSchool, save = true, decadeIndex?: number | null, silent = false) {
+    const passOpts = { readingPass: hasFreshPass(ctx) ? ctx.pass : null, onReadingPass: keepPass(ctx), silent }
     const options = { ...ctx.options, childrenSchool: school }
     const payload: { profileId: number | null; birth: BirthInput; options: ChartOptions; topic: Topic; targetYear: number | null; decadeIndex?: number; save: boolean; includeSanming: boolean } =
       { profileId: ctx.profileId, birth: ctx.birth, options, topic, targetYear: topic === 'YEAR' || (topic === 'TIAO_HOU' && year != null) ? year : null, save, includeSanming: ctx.includeSanming ?? true }
     if (topic === 'DECADE' && decadeIndex != null) payload.decadeIndex = decadeIndex
     let result: ReadingResult
     try {
-      result = await readingApi.create(payload)
+      result = await readingApi.create(payload, passOpts)
     } catch (e) {
       if (!(ctx.profileId && e instanceof ApiError && e.code === 40401)) throw e
       ctx.profileId = null
-      result = await readingApi.create({ ...payload, profileId: null })
+      result = await readingApi.create({ ...payload, profileId: null }, passOpts)
     }
     if (result.recordId !== null) {
       const di = topic === 'DECADE' ? decadeIndex ?? result.report.decadeInfo?.index ?? null : null
@@ -99,8 +117,21 @@ export const useReadingStore = defineStore('reading', () => {
     return toDetail(result)
   }
 
+  /** 凭证过期或缺失时，借已保存的记录重新领取。 */
+  async function refreshPass(ctx: ReadingContext) {
+    if (hasFreshPass(ctx) || ctx.lastRecordId == null || isMockMode()) return
+    if (useQuotaStore().status?.enabled === false) return
+    await readingApi.get(ctx.lastRecordId, { onReadingPass: keepPass(ctx), silent: true }).catch(() => null)
+  }
+
+  /** 供未保存结果的三命面板续看使用 */
+  function currentPass(): string | null {
+    return context.value && hasFreshPass(context.value) ? context.value.pass ?? null : null
+  }
+
   async function open(recordId: number): Promise<ReadingDetail> {
-    const detail = await readingApi.get(recordId)
+    let pass: string | null = null
+    const detail = await readingApi.get(recordId, { onReadingPass: (p) => (pass = p) })
     const { topic, targetYear, childrenSchool } = detail.report
     let ctx = context.value
     const saved = readStore<Record<string, Omit<ReadingContext, 'records' | 'lastRecordId'>>>(INDEX, {})[recordId]
@@ -132,6 +163,7 @@ export const useReadingStore = defineStore('reading', () => {
       ctx.records[keyOf(topic, targetYear, childrenSchool, detail.report.decadeInfo?.index, ctx.includeSanming ?? true)] ??= recordId
     }
     ctx.lastRecordId = recordId
+    if (pass) keepPass(ctx)(pass)
     current.value = detail
     persist()
     return detail
@@ -161,6 +193,7 @@ export const useReadingStore = defineStore('reading', () => {
         delete ctx.records[key]
       }
     }
+    await refreshPass(ctx)
     const detail = await create(ctx, topic, year, school, true, decadeIndex)
     current.value = detail
     persist()
@@ -175,7 +208,11 @@ export const useReadingStore = defineStore('reading', () => {
   async function previewYear(year: number) {
     const ctx = context.value
     if (!ctx) return null
-    return (await create(ctx, 'YEAR', year, ctx.options.childrenSchool, false)).report
+    // 后台预取不得悄悄扣次：没有可用凭证时跳过
+    await refreshPass(ctx)
+    const free = isMockMode() || useQuotaStore().status?.enabled === false
+    if (!free && !hasFreshPass(ctx)) return null
+    return (await create(ctx, 'YEAR', year, ctx.options.childrenSchool, false, null, true)).report
   }
 
   async function refreshFavorites() {
@@ -204,5 +241,5 @@ export const useReadingStore = defineStore('reading', () => {
     writeStore(CTX, null)
   }
 
-  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset }
+  return { context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass }
 })

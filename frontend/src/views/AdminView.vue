@@ -9,6 +9,7 @@ import {
   type UserStatus,
 } from '@/api/admin'
 import type { SitePublicConfig } from '@/api/types'
+import AdminQuotaPanel from '@/components/admin/AdminQuotaPanel.vue'
 import Icon from '@/components/ui/Icon.vue'
 import JellySwitch from '@/components/ui/JellySwitch.vue'
 import Loader from '@/components/ui/Loader.vue'
@@ -18,10 +19,11 @@ import { useAuthStore } from '@/stores/auth'
 import { useSiteConfigStore } from '@/stores/siteConfig'
 import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 
-type Tab = 'stats' | 'users' | 'content'
+type Tab = 'stats' | 'users' | 'quota' | 'content'
 const TABS: { id: Tab; label: string; glyph: string }[] = [
   { id: 'stats', label: '流量看板', glyph: '览' },
   { id: 'users', label: '用户与防刷', glyph: '户' },
+  { id: 'quota', label: '次数与邀请', glyph: '邀' },
   { id: 'content', label: '公告与分享', glyph: '告' },
 ]
 
@@ -492,6 +494,7 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
       </section>
 
       <!-- 公告与分享 -->
+      <AdminQuotaPanel v-else-if="tab === 'quota'" />
       <section v-else class="stack-lg" role="tabpanel">
         <section class="card">
           <h2 class="card-title">站点配置</h2>

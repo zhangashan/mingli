@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import QuotaBadge from '@/components/quota/QuotaBadge.vue'
+import { useQuotaStore } from '@/stores/quota'
 import Icon from '@/components/ui/Icon.vue'
 import { useIsMobile } from '@/composables/useMedia'
 import { useAuthStore } from '@/stores/auth'
@@ -18,7 +20,11 @@ const mobile = useIsMobile()
 const title = computed(() => String(route.meta.title ?? '知微札记'))
 const isTiaoHou = computed(() => route.path === '/bazi' && String(route.query.topic ?? '').toUpperCase() === 'TIAO_HOU')
 const isBazi = computed(() => route.path === '/bazi' && !isTiaoHou.value)
-watch(() => route.fullPath, () => (ui.drawerOpen = false))
+const quota = useQuotaStore()
+watch(() => route.fullPath, () => {
+  ui.drawerOpen = false
+  quota.refreshIfStale()
+})
 watch(mobile, () => (ui.drawerOpen = false))
 </script>
 
@@ -44,6 +50,7 @@ watch(mobile, () => (ui.drawerOpen = false))
           <RouterLink to="/liuyao" exact-active-class="on">六爻</RouterLink>
         </nav>
         <span class="spacer" />
+        <QuotaBadge />
         <ModeSwitch v-if="ModeSwitch" />
         <RouterLink v-if="!auth.isLoggedIn" to="/auth" class="btn btn-ink login">登录</RouterLink>
         <template v-else>

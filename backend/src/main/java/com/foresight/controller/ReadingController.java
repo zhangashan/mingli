@@ -3,6 +3,9 @@ package com.foresight.controller;
 import com.foresight.dto.*;
 import com.foresight.security.*;
 import com.foresight.service.*;
+import com.foresight.quota.ReadingGate;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,16 +13,29 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1")
 public class ReadingController {
     private final ReadingService readings;
-    public ReadingController(ReadingService readings) { this.readings = readings; }
+    private final ReadingGate gate;
+    public ReadingController(ReadingService readings, ReadingGate gate) { this.readings = readings; this.gate = gate; }
 
     @PostMapping("/readings")
-    public ApiResponse<Responses.ReadingResult> create(Caller c, @Valid @RequestBody Requests.Reading req) { return ApiResponse.ok(readings.create(c, req)); }
+    public ApiResponse<Responses.ReadingResult> create(Caller c, @Valid @RequestBody Requests.Reading req,
+            HttpServletRequest hr, HttpServletResponse hs) {
+        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.create(c, req), Responses.ReadingResult::chart,
+                r -> r.recordId() == null ? "bazi" : "bazi:" + r.recordId()));
+    }
 
     @PostMapping("/readings/sanming")
-    public ApiResponse<Sanming> sanming(Caller c, @Valid @RequestBody Requests.SanmingReading req) { return ApiResponse.ok(readings.sanming(c, req)); }
+    public ApiResponse<Sanming> sanming(Caller c, @Valid @RequestBody Requests.SanmingReading req,
+            HttpServletRequest hr, HttpServletResponse hs) {
+        // chartId 指向本人已扣次并保存的记录（服务层校验归属），视为同一结果内查看，不再扣次
+        if (!gate.enabled() || req.chartId() != null) return ApiResponse.ok(readings.sanming(c, req));
+        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.sanming(c, req), r -> readings.sanmingChart(c, req), r -> "sanming"));
+    }
 
     @PostMapping("/readings/batch")
-    public ApiResponse<Responses.BatchResult> batch(Caller c, @Valid @RequestBody Requests.BatchReading req) { return ApiResponse.ok(readings.batch(c, req)); }
+    public ApiResponse<Responses.BatchResult> batch(Caller c, @Valid @RequestBody Requests.BatchReading req,
+            HttpServletRequest hr, HttpServletResponse hs) {
+        return ApiResponse.ok(gate.bazi(c, hr, hs, () -> readings.batch(c, req), Responses.BatchResult::chart, r -> "bazi:batch"));
+    }
 
     @GetMapping("/readings")
     public ApiResponse<PageResult<Responses.ReadingItem>> list(Caller c,
@@ -31,7 +47,11 @@ public class ReadingController {
     }
 
     @GetMapping("/readings/{id}")
-    public ApiResponse<Responses.ReadingDetail> get(Caller c, @PathVariable Long id) { return ApiResponse.ok(readings.get(c, id)); }
+    public ApiResponse<Responses.ReadingDetail> get(Caller c, @PathVariable Long id, HttpServletRequest hr, HttpServletResponse hs) {
+        Responses.ReadingDetail d = readings.get(c, id);
+        gate.grantFor(c, hr, hs, () -> readings.chartFor(d));
+        return ApiResponse.ok(d);
+    }
 
     @DeleteMapping("/readings/{id}")
     public ApiResponse<Void> delete(Caller c, @PathVariable Long id) { readings.delete(c, id); return ApiResponse.ok(); }

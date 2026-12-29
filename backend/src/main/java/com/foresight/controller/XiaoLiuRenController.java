@@ -3,6 +3,11 @@ package com.foresight.controller;
 import com.foresight.dto.ApiResponse;
 import com.foresight.dto.XiaoLiuRen.*;
 import com.foresight.engine.xiaoliuren.XiaoLiuRenEngine;
+import com.foresight.quota.ReadingGate;
+import com.foresight.security.Caller;
+import com.foresight.security.ReadOnlyCaller;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,7 +17,8 @@ import org.springframework.web.bind.annotation.*;
 public class XiaoLiuRenController {
     private final XiaoLiuRenEngine engine;
 
-    public XiaoLiuRenController(XiaoLiuRenEngine engine) { this.engine = engine; }
+    private final ReadingGate gate;
+    public XiaoLiuRenController(XiaoLiuRenEngine engine, ReadingGate gate) { this.engine = engine; this.gate = gate; }
 
     @GetMapping("/meta")
     public ApiResponse<Meta> meta() { return ApiResponse.ok(engine.meta()); }
@@ -21,5 +27,8 @@ public class XiaoLiuRenController {
     public ApiResponse<Strokes> strokes(@RequestParam String text) { return ApiResponse.ok(engine.strokes(text)); }
 
     @PostMapping("/divine")
-    public ApiResponse<DivineResult> divine(@Valid @RequestBody DivineRequest req) { return ApiResponse.ok(engine.divine(req)); }
+    public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
+            HttpServletRequest hr, HttpServletResponse hs) {
+        return ApiResponse.ok(gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req)));
+    }
 }

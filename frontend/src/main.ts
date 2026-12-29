@@ -2,7 +2,8 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
-import { setAccountDisabledHandler, setUnauthorizedHandler } from './api/http'
+import { setAccountDisabledHandler, setQuotaHandlers, setUnauthorizedHandler } from './api/http'
+import { useQuotaStore } from './stores/quota'
 import { toast } from './composables/useToast'
 import { useAuthStore } from './stores/auth'
 import './styles/main.css'
@@ -25,5 +26,8 @@ setAccountDisabledHandler(() => {
   toast('账号已被停用或封禁，请联系管理员', 'error')
   router.replace({ path: '/auth', query: { redirect: current.fullPath } })
 })
+
+const quota = useQuotaStore()
+setQuotaHandlers({ remaining: quota.setRemaining, exhausted: quota.showExhausted })
 
 app.mount('#app')

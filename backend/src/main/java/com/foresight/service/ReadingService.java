@@ -207,6 +207,20 @@ public class ReadingService {
                 Times.format(r.getCreatedAt()), r.getFavorite(), r.getShareToken(), in.birth(), in.options(), r.getProfileId());
     }
 
+    /** 按原输入重排命盘，用于校验同一命盘；历史输入无法重排时退回快照。 */
+    public Chart chartFor(Responses.ReadingDetail d) {
+        try {
+            if (d.birth() != null && d.options() != null) return charts.compute(d.birth(), d.options()).chart();
+        } catch (RuntimeException e) { /* 退回快照 */ }
+        return d.chart();
+    }
+
+    /** 本次三命请求对应的命盘。 */
+    @Transactional(readOnly = true)
+    public Chart sanmingChart(Caller c, Requests.SanmingReading req) {
+        return input(c, req.profileId(), req.birth(), req.options()).chart();
+    }
+
     @Transactional
     public void delete(Caller c, Long id) { repo.delete(owned(c, id)); }
 

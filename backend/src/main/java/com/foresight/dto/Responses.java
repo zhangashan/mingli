@@ -10,7 +10,10 @@ public final class Responses {
     public record GuestSession(String guestToken, String expiresAt) {}
     public record Claim(int claimedProfiles, int claimedRecords) {}
     public record UserBrief(Long id, String username, String nickname, String role, String status) {}
-    public record Auth(String accessToken, String expiresAt, UserBrief user, Claim claimed) {}
+    /** inviteApplied：null 未填邀请码，true 邀请已生效，false 已注册但该邀请不符合奖励条件。 */
+    public record Auth(String accessToken, String expiresAt, UserBrief user, Claim claimed, Boolean inviteApplied) {
+        public Auth(String accessToken, String expiresAt, UserBrief user, Claim claimed) { this(accessToken, expiresAt, user, claimed, null); }
+    }
     public record DefaultProfile(Long id, String name, Gender gender, String pillarsText, String birthText) {}
     /** phone 为脱敏后的手机号（如 138****1234），未填写时为 null。 */
     public record Me(Long id, String username, String nickname, String createdAt, ChartOptions preferences, DefaultProfile defaultProfile, String phone, String role, String status) {}
