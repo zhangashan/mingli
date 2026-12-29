@@ -11,7 +11,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 /** 在 HTTP 输出边界统一匿名化，历史记录与分享页同样生效。 */
 @RestControllerAdvice(assignableTypes = {ReadingController.class, MetaController.class, ChartController.class,
-        MeihuaController.class, XiaoLiuRenController.class})
+        MeihuaController.class, XiaoLiuRenController.class, DeepReportController.class})
 public class OutputAnonymizeAdvice implements ResponseBodyAdvice<Object> {
     private final OutputRewriter rewriter = OutputRewriter.INSTANCE;
 

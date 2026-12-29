@@ -48,7 +48,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowedOriginPatterns(props.cors().allowedOrigins().toArray(String[]::new))
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("Authorization", "Content-Type", "X-Guest-Token", "X-Device-Id", "X-Reading-Pass")
-                .exposedHeaders("X-Reading-Pass", "X-Quota-Remaining")
+                .exposedHeaders("X-Reading-Pass", "X-Quota-Remaining", "X-Report-Charged", "X-Report-Free-Until", "Content-Disposition")
                 .maxAge(3600);
     }
 }

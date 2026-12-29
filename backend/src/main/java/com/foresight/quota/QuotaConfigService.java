@@ -15,8 +15,9 @@ public class QuotaConfigService {
     public static final String GUEST_DAILY = "quota_guest_daily";
     public static final String GUEST_IP_DAILY = "quota_guest_ip_daily";
     public static final String INVITE_REWARD = "quota_invite_reward";
-    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 30, 10);
-    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_GUEST_IP = 100_000, MAX_REWARD = 10_000;
+    public static final String REPORT_PDF_COST = "report_pdf_cost";
+    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 30, 10, 1);
+    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_GUEST_IP = 100_000, MAX_REWARD = 10_000, MAX_REPORT_PDF_COST = 1_000;
 
     private final SiteConfigRepository repo;
     private final AdminService admin;
@@ -25,17 +26,18 @@ public class QuotaConfigService {
 
     @Transactional(readOnly = true)
     public QuotaDtos.Config get() {
-        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), gi = DEFAULTS.guestIpDailyQuota(), r = DEFAULTS.inviteReward();
-        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, GUEST_IP_DAILY, INVITE_REWARD))) {
+        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), gi = DEFAULTS.guestIpDailyQuota(), r = DEFAULTS.inviteReward(), pdf = DEFAULTS.reportPdfCost();
+        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, GUEST_IP_DAILY, INVITE_REWARD, REPORT_PDF_COST))) {
             switch (c.getKey()) {
                 case INITIAL -> a = parse(c.getValue(), a, MAX_INITIAL);
                 case GUEST_DAILY -> g = parse(c.getValue(), g, MAX_GUEST);
                 case GUEST_IP_DAILY -> gi = parse(c.getValue(), gi, MAX_GUEST_IP);
                 case INVITE_REWARD -> r = parse(c.getValue(), r, MAX_REWARD);
+                case REPORT_PDF_COST -> pdf = parse(c.getValue(), pdf, MAX_REPORT_PDF_COST);
                 default -> {}
             }
         }
-        return new QuotaDtos.Config(a, g, gi, r);
+        return new QuotaDtos.Config(a, g, gi, r, pdf);
     }
 
     @Transactional
@@ -45,11 +47,13 @@ public class QuotaConfigService {
         check("guestDailyQuota", u.guestDailyQuota(), MAX_GUEST);
         check("guestIpDailyQuota", u.guestIpDailyQuota(), MAX_GUEST_IP);
         check("inviteReward", u.inviteReward(), MAX_REWARD);
+        check("reportPdfCost", u.reportPdfCost(), MAX_REPORT_PDF_COST);
         QuotaDtos.Config before = get();
         put(INITIAL, u.initialQuota());
         put(GUEST_DAILY, u.guestDailyQuota());
         put(GUEST_IP_DAILY, u.guestIpDailyQuota());
         put(INVITE_REWARD, u.inviteReward());
+        put(REPORT_PDF_COST, u.reportPdfCost());
         repo.flush();
         QuotaDtos.Config after = get();
         admin.audit(adminId, "UPDATE_QUOTA_CONFIG", "SITE_CONFIG", "quota", ip, "before=" + before + ",after=" + after);

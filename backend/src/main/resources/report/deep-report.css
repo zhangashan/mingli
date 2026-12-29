@@ -1,0 +1,61 @@
+@page {
+  size: A4;
+  margin: 20mm 18mm 24mm 18mm;
+  @top-right { content: "知微札记 · 八字深度报告"; font-family: "ReportSerif"; font-size: 8pt; color: #9a8f80; }
+  @bottom-left { content: "免责声明：本报告仅供文化研究与研习参考，不构成任何决策建议。"; font-family: "ReportSerif"; font-size: 7.5pt; color: #8a7f70; width: 75%; }
+  @bottom-right { content: "第 " counter(page) " 页 / 共 " counter(pages) " 页"; font-family: "ReportSerif"; font-size: 8pt; color: #6b6155; }
+}
+@page cover { @top-right { content: none; } }
+body { font-family: "ReportSerif"; font-size: 10.5pt; line-height: 1.7; color: #2f2a24; margin: 0; }
+p { margin: 0 0 2mm 0; orphans: 2; widows: 2; }
+h1, h2, h3, h4 { font-weight: normal; margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.cover { page: cover; text-align: center; border: 1.5pt solid #a63429; padding: 2mm; height: 246mm; }
+.cover-in { border: 0.5pt solid #c9a66b; height: 241mm; background: #fbf6ec; }
+.brand { padding-top: 38mm; font-size: 15pt; letter-spacing: 6pt; color: #8f6a33; }
+.seal { margin: 14mm auto 10mm auto; width: 18mm; height: 18mm; line-height: 18mm; background: #a63429; color: #fff8ec; font-size: 26pt; }
+.cover h1 { font-size: 34pt; letter-spacing: 8pt; color: #2f2a24; margin-bottom: 8mm; }
+.rule { width: 40mm; margin: 0 auto 10mm auto; border-top: 1pt solid #c9a66b; }
+.who { font-size: 18pt; color: #a63429; margin-bottom: 6mm; }
+.cover-sub { font-size: 11pt; color: #6b6155; }
+.cover-foot { margin-top: 52mm; font-size: 9.5pt; color: #8a7f70; }
+
+.page { page-break-before: always; }
+h2.ch { font-size: 20pt; color: #a63429; border-bottom: 1pt solid #c9a66b; padding-bottom: 2mm; margin-bottom: 6mm; page-break-after: avoid; }
+h3.part { font-size: 15pt; color: #5b4a35; margin: 6mm 0 3mm 0; page-break-after: avoid; }
+h3.sec { font-size: 13pt; color: #5b4a35; border-left: 3pt solid #c9a66b; padding-left: 2.5mm; margin: 6mm 0 3mm 0; page-break-after: avoid; }
+
+table.toc { width: 100%; border-collapse: collapse; }
+table.toc td { padding: 2.6mm 0; border-bottom: 0.5pt dotted #c9bba5; font-size: 12.5pt; }
+table.toc td.no { width: 14mm; color: #a63429; }
+table.toc td.pg { width: 16mm; text-align: right; color: #6b6155; }
+table.toc td.pg a::after { content: target-counter(attr(href), page); }
+.toc-note { margin-top: 10mm; font-size: 9pt; color: #8a7f70; }
+
+table.grid { width: 100%; border-collapse: collapse; margin-bottom: 4mm; table-layout: fixed; }
+table.grid th, table.grid td { border: 0.5pt solid #e0d5c2; padding: 1.2mm 1.5mm; text-align: center; font-weight: normal; font-size: 9.5pt; line-height: 1.5; vertical-align: middle; }
+table.grid th { background: #f5eedf; color: #6b6155; }
+table.grid td.k { background: #f8f3e9; color: #6b6155; }
+table.grid td.l { text-align: left; }
+table.grid td.big { font-size: 22pt; line-height: 1.3; }
+table.grid td.mid { font-size: 13pt; }
+table.grid tr { page-break-inside: avoid; }
+.wood { color: #2f7d4f; } .fire { color: #b8402f; } .earth { color: #9a6b2f; } .metal { color: #a8861c; } .water { color: #2c5f8a; }
+
+.summary { background: #f8f3e9; border-top: 1.5pt solid #a63429; padding: 3mm 4mm 1.5mm 4mm; margin-bottom: 4mm; }
+.notice { font-size: 9pt; color: #8f6a33; }
+.muted { color: #8a7f70; font-size: 9pt; }
+.concl { border-left: 2pt solid #d8ccb8; padding: 0.5mm 0 0.5mm 4mm; margin-bottom: 5mm; }
+.p-POSITIVE { border-left-color: #3d7a68; } .p-NEUTRAL { border-left-color: #c9a66b; }
+.p-NEGATIVE { border-left-color: #a63429; } .p-CAUTION { border-left-color: #c0712c; }
+h4 { font-size: 12pt; margin-bottom: 1.5mm; page-break-after: avoid; }
+.pol { display: inline-block; width: 5.5mm; text-align: center; color: #fff8ec; background: #8f6a33; font-size: 9.5pt; margin-right: 2mm; }
+.p-POSITIVE .pol { background: #3d7a68; } .p-NEGATIVE .pol { background: #a63429; } .p-CAUTION .pol { background: #b0642a; }
+.tag { font-size: 8.5pt; color: #8f6a33; margin-left: 2mm; }
+.lbl { font-size: 8.5pt; color: #8a7f70; margin-bottom: 0.5mm; page-break-after: avoid; }
+.plain { page-break-inside: avoid; background: #f1f5f1; padding: 2mm 3mm 0.5mm 3mm; margin-bottom: 2.5mm; }
+.plain .lbl { color: #3d7a68; }
+.cites { margin-top: 1mm; }
+.cite { background: #faf7f1; border: 0.5pt solid #ebe2d2; padding: 1.8mm 3mm 0.3mm 3mm; margin-bottom: 1.8mm; font-size: 9.5pt; page-break-inside: avoid; }
+.src { font-size: 8.5pt; color: #7a6a55; }

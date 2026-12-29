@@ -24,7 +24,8 @@ public enum ErrorCode {
     TOO_MANY_REQUESTS(429, 42901, "请求过于频繁"),
     INTERNAL(500, 50001, "服务器内部错误"),
     RULE_LOAD(500, 50002, "规则库加载或校验失败"),
-    MAINTENANCE_MODE(503, 50301, "系统正在维护中，请稍后再试。");
+    MAINTENANCE_MODE(503, 50301, "系统正在维护中，请稍后再试。"),
+    REPORT_TIMEOUT(504, 50401, "报告生成超时，本次未扣次数，请稍后重试");
 
     public final int http;
     public final int code;
