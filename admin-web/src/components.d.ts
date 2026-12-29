@@ -53,8 +53,6 @@ declare module 'vue' {
     ElTabs: typeof import('element-plus/es')['ElTabs']
     ElTag: typeof import('element-plus/es')['ElTag']
     ElUpload: typeof import('element-plus/es')['ElUpload']
-    MockAlert: typeof import('./components/MockAlert.vue')['default']
-    MockTag: typeof import('./components/MockTag.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     UserDetailDrawer: typeof import('./components/UserDetailDrawer.vue')['default']

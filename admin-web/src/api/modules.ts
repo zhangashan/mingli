@@ -1,7 +1,5 @@
-/** 功能开关（板块启停）：后端尚无接口，默认 mock。 */
+/** 功能开关（板块启停）：按 docs/api-contract.md 7.6 真实接口实现。 */
 import { request } from './http'
-import { ADMIN_MOCK_ENABLED } from './mockFlag'
-import { modulesMock } from './mock/modulesMock'
 
 export const MODULE_ENDPOINTS = {
   list: '/admin/modules',
@@ -40,7 +38,7 @@ export function isModuleKey(v: unknown): v is ModuleKey {
 
 export const modulesApi = {
   list: (): Promise<ModuleSwitch[]> =>
-    ADMIN_MOCK_ENABLED ? modulesMock.list() : request<ModuleSwitch[]>({ method: 'GET', url: MODULE_ENDPOINTS.list }),
+    request<ModuleSwitch[]>({ method: 'GET', url: MODULE_ENDPOINTS.list }),
   update: (key: ModuleKey, data: ModuleUpdateRequest): Promise<ModuleSwitch> =>
-    ADMIN_MOCK_ENABLED ? modulesMock.update(key, data) : request<ModuleSwitch>({ method: 'PUT', url: MODULE_ENDPOINTS.update(key), data }),
+    request<ModuleSwitch>({ method: 'PUT', url: MODULE_ENDPOINTS.update(key), data }),
 }

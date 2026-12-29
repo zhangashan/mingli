@@ -10,6 +10,7 @@ export const QUOTA_ENDPOINTS = {
   userQuota: (id: number) => `/admin/users/${id}/quota`,
   adjustUserQuota: (id: number) => `/admin/users/${id}/quota/adjust`,
   userInvites: (id: number) => `/admin/users/${id}/invites`,
+  userLedger: (id: number) => `/admin/users/${id}/quota/ledger`,
   invites: '/admin/invites',
 } as const
 
@@ -50,6 +51,29 @@ export interface AdminUserQuota {
   inviteCode: string | null
   invitedCount: number
   invitedBy: UserRef | null
+  createdAt: string
+}
+
+/** GET /admin/users/{id}/quota/ledger 流水来源（7.7） */
+export type LedgerSource = 'REGISTER' | 'CONSUME' | 'INVITE_REWARD' | 'GIFT_CODE' | 'ADMIN_ADJUST'
+
+export const LEDGER_SOURCE_NAMES: Record<LedgerSource, string> = {
+  REGISTER: '初始赠送',
+  CONSUME: '测算消耗',
+  INVITE_REWARD: '邀请奖励',
+  GIFT_CODE: '礼品码兑换',
+  ADMIN_ADJUST: '后台调整',
+}
+
+/** 后台流水分页项（7.7）：reason 为中文说明（后台调整时附备注），operator 为管理员用户名，系统行为 null */
+export interface AdminLedgerItem {
+  id: number
+  userId: number
+  change: number
+  balanceAfter: number
+  source: LedgerSource
+  reason: string
+  operator: string | null
   createdAt: string
 }
 
@@ -113,12 +137,22 @@ export interface AdminPage<T> {
   size: number
 }
 
-/** 前端 mock 模块使用的分页结构 */
+/**
+ * 后台列表分页：从 0 开始。新增后台接口（第 7 节）返回 { list, items, page, size, total }，list 与 items 相同；
+ * 既有后台接口只返回 { items, total, page, size }。统一优先读取 list，没有 list 时读 items。
+ */
 export interface PageData<T> {
   list: T[]
   page: number
   size: number
   total: number
+}
+
+export function toPageData<T>(raw: unknown, page: number, size: number): PageData<T> {
+  if (Array.isArray(raw)) return { list: raw as T[], total: raw.length, page, size }
+  const o = (raw ?? {}) as { list?: unknown; items?: unknown; total?: unknown; page?: unknown; size?: unknown }
+  const list = (Array.isArray(o.list) ? o.list : Array.isArray(o.items) ? o.items : []) as T[]
+  return { list, total: Number(o.total ?? list.length), page: Number(o.page ?? page), size: Number(o.size ?? size) }
 }
 
 export interface PageQuery {
@@ -130,7 +164,7 @@ type Raw = Partial<AdminPage<unknown>> & { list?: unknown }
 function toAdminPage<T>(raw: unknown, page: number, size: number): AdminPage<T> {
   if (Array.isArray(raw)) return { items: raw as T[], total: raw.length, page, size }
   const o = (raw ?? {}) as Raw
-  const items = (Array.isArray(o.items) ? o.items : Array.isArray(o.list) ? o.list : []) as T[]
+  const items = (Array.isArray(o.list) ? o.list : Array.isArray(o.items) ? o.items : []) as T[]
   return { items, total: Number(o.total ?? items.length), page: Number(o.page ?? page), size: Number(o.size ?? size) }
 }
 
@@ -158,4 +192,13 @@ export const quotaApi = {
       params.page,
       params.size,
     ),
+}
+
+/** 用户次数流水分页（7.7），page 从 0 开始 */
+export async function listUserLedger(id: number, params: PageQuery): Promise<PageData<AdminLedgerItem>> {
+  return toPageData<AdminLedgerItem>(
+    await request<unknown>({ method: 'GET', url: QUOTA_ENDPOINTS.userLedger(id), params: { page: params.page, size: params.size } }),
+    params.page,
+    params.size,
+  )
 }

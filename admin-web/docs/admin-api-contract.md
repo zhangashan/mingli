@@ -1,22 +1,20 @@
 # 知微札记后台管理接口契约汇总（admin-web）
 
-本文汇总独立后台 `admin-web/` 用到的全部管理接口，供项目经理转交后端。
+本文汇总独立后台 `admin-web/` 用到的全部管理接口。后端 `feature/admin-backend`（7bba143，基于 ea90d2c）已实现全部接口，admin-web 已全部改为调用真实接口，mock 层已删除。
 
 - 前缀：`/api/v1`。后台接口实际路径为 `/api/v1/admin/**`。
 - 响应统一包装：`{ "code": 0, "message": "ok", "data": ... }`。
 - 鉴权：请求头 `Authorization: Bearer <accessToken>`；`/admin/**` 由后端校验登录且 `role === 'ADMIN'`。
 - 时间格式：`YYYY-MM-DDTHH:mm:ss+08:00`。
 
-> 依据说明：建议类接口以项目经理提供的 `admin-api-proposal.md` 为准；本文与该 proposal 不一致时，以 proposal 为准。
-> 次数与邀请以 `docs/api-contract.md` 第 6 节的真实契约为准。
+> 依据说明：以 7bba143 中的 `docs/api-contract.md` 第 6、7 节真实契约为准。此前的建议契约（含 `admin-api-proposal.md`）与真实契约不一致时，以真实契约为准，差异见第 9 节。
 
 状态说明：
 
 | 状态 | 含义 |
 |---|---|
-| 已上线 | 当前 main（ea90d2c）后端已实现，admin-web 直接调用真实接口 |
+| 已上线 | 后端已实现，admin-web 直接调用真实接口 |
 | 已上线（quota-invite） | 由 `feature/quota-invite` 提供，已合入 main（ea90d2c），按 `docs/api-contract.md` 第 6 节实现 |
-| 建议 | 后端尚无，admin-web 当前使用 mock（`VITE_ADMIN_MOCK`，默认开启），字段为前端建议 |
 
 ## 0. 登录与当前用户（已上线）
 
@@ -74,34 +72,34 @@ AdminLedgerEntry = { id, delta, balanceAfter, reason, reasonText, ref, note, ope
 - `POST .../quota/adjust` 返回调整后的用户详情。
 - `GET /admin/users/{id}/invites` 是分页的「该用户邀请的人」列表，不包含「被谁邀请」；「被谁邀请」来自详情中的 `inviter` 或列表项的 `invitedBy`。
 - 邀请记录字段为 `reward`、`registeredAt`，并带 `inviteCode`、`status`、`statusText`。
-- 没有独立的后台流水分页接口；流水使用详情接口返回的最近 50 条，因此不需要建议中的 `/admin/users/{id}/quota/ledger`。
+- 后台流水分页接口 `GET /admin/users/{id}/quota/ledger` 已上线，见第 3 节。
 
-## 3. 用户详情扩展（建议）
+## 3. 用户详情扩展（已上线）
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/users/{id}/cancellation` | — | `{ userId, cancelled, cancelledAt, reason, operator }` |
-| 建议 | PUT | `/admin/users/{id}/cancellation` | `{ cancelled: boolean, reason }`，`reason` 必填 | 更新后的注销标记 |
+| 已上线 | GET | `/admin/users/{id}/cancellation` | — | `{ userId, cancelled, cancelledAt, reason, operator }` |
+| 已上线 | PUT | `/admin/users/{id}/cancellation` | `{ cancelled: boolean, reason }`，`reason` 必填 | 更新后的注销标记 |
 
-- 次数流水：第二步曾建议 `GET /admin/users/{id}/quota/ledger`。第 6.4 节的 `GET /admin/users/{id}/quota` 已返回最近 50 条流水，admin-web 改为使用该真实接口；如后端仍需分页流水，可再提供该建议接口。
+- 次数流水：`GET /admin/users/{id}/quota/ledger?page=&size=`（7.7），page 从 0 开始，返回 `{ list, items, total, page, size }`。列表项 `{ id, userId, change, balanceAfter, source, reason, operator, createdAt }`；`source` 为 `REGISTER` / `CONSUME` / `INVITE_REWARD` / `GIFT_CODE` / `ADMIN_ADJUST`；`reason` 为中文说明（后台调整时附备注）；`operator` 为管理员用户名，系统行为 null。admin-web 用户详情的流水改为该分页接口，不再使用详情里最近 50 条。
 - 注销标记仅作运营记录。proposal 中用户自助注销为 `POST /api/v1/users/me/cancel { password, reason? }`，会标记 `users.cancelled`、吊销 token、不删除数据；后台注销标记接口可与之共用同一标记字段，由后端确定。
 
-## 4. 联系作者微信二维码（建议）
+## 4. 联系作者微信二维码（已上线）
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/site-config/contact-qr` | — | `{ url: string \| null, updatedAt: string \| null }` |
-| 建议 | POST | `/admin/site-config/contact-qr` | `multipart/form-data`，字段 `file`；PNG / JPG / WebP，≤ 2 MB | `{ url, updatedAt }` |
-| 建议 | DELETE | `/admin/site-config/contact-qr` | — | `{ url: null, updatedAt }` |
+| 已上线 | GET | `/admin/site-config/contact-qr` | — | `{ url: string \| null, updatedAt: string \| null }` |
+| 已上线 | POST | `/admin/site-config/contact-qr` | `multipart/form-data`，字段 `file`；PNG / JPG / WebP，≤ 2 MB | `{ url, updatedAt }` |
+| 已上线 | DELETE | `/admin/site-config/contact-qr` | — | `{ url: null, updatedAt }` |
 
-## 5. 礼品码（建议）
+## 5. 礼品码（已上线）
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/gift-codes` | query：`keyword?`、`type?`、`status?`、`page`、`size` | `Page<GiftCode>` |
-| 建议 | POST | `/admin/gift-codes` | `{ type, code?, grantQuota, maxRedemptions, validFrom, validTo, remark?, quantity? }` | `GiftCode[]` |
-| 建议 | POST | `/admin/gift-codes/{id}/disable` | — | 停用后的 `GiftCode` |
-| 建议 | GET | `/admin/gift-codes/{id}/redemptions` | query：`page`、`size` | `Page<{ id, giftCodeId, code, userId, username, nickname, grantQuota, redeemedAt }>` |
+| 已上线 | GET | `/admin/gift-codes` | query：`keyword?`、`type?`、`status?`、`page`、`size` | `Page<GiftCode>` |
+| 已上线 | POST | `/admin/gift-codes` | `{ type, code?, grantQuota, maxRedemptions, validFrom, validTo, remark?, quantity? }` | `GiftCode[]` |
+| 已上线 | POST | `/admin/gift-codes/{id}/disable` | — | 停用后的 `GiftCode` |
+| 已上线 | GET | `/admin/gift-codes/{id}/redemptions` | query：`page`、`size` | `Page<{ id, giftCodeId, code, userId, username, nickname, grantQuota, redeemedAt }>` |
 
 - `GiftCode = { id, code, type, grantQuota, maxRedemptions, redeemedCount, validFrom, validTo, status, remark, createdBy, createdAt }`
 - `type`：`UNIVERSAL` 通用（多人可兑，每人一次）/ `SINGLE` 一次性（总共一次）/ `MULTI` 多次（限定总次数，每人一次）。
@@ -110,11 +108,11 @@ AdminLedgerEntry = { id, delta, balanceAfter, reason, reasonText, ref, note, ope
 - `code` 留空由后端生成；`quantity` 为一次生成数量（默认 1）。
 - `validFrom` / `validTo` 为 `null` 表示不限制。
 
-## 6. 数据报表（建议）
+## 6. 数据报表（已上线）
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/reports/overview` | query：`from`、`to`（`YYYY-MM-DD`，含当天） | `ReportOverview` |
+| 已上线 | GET | `/admin/reports/overview` | query：`from`、`to`（`YYYY-MM-DD`，含当天） | `ReportOverview` |
 
 ```ts
 ReportOverview = {
@@ -131,12 +129,12 @@ ReportOverview = {
 }
 ```
 
-## 7. 功能开关（建议）
+## 7. 功能开关（已上线）
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 建议 | GET | `/admin/modules` | — | `ModuleSwitch[]` |
-| 建议 | PUT | `/admin/modules/{key}` | `{ enabled: boolean }` | 更新后的 `ModuleSwitch` |
+| 已上线 | GET | `/admin/modules` | — | `ModuleSwitch[]` |
+| 已上线 | PUT | `/admin/modules/{key}` | `{ enabled: boolean }` | 更新后的 `ModuleSwitch` |
 
 ```ts
 type ModuleKey = 'BAZI' | 'MEIHUA' | 'QIONGTONG' | 'LIUYAO' | 'XIAOLIUREN' | 'SANMING'
@@ -161,11 +159,20 @@ interface ModuleSwitch {
 
 | 状态 | 方法 | 路径 | 需要新增的响应字段 |
 |---|---|---|---|
-| 建议 | GET | `/site/public-config` | `modules: { BAZI: true, MEIHUA: true, QIONGTONG: true, LIUYAO: true, XIAOLIUREN: true, SANMING: true }`，表示各板块是否开启 |
-| 建议 | GET | `/site/public-config` | `contactQrUrl: string \| null`，联系作者微信二维码地址 |
+| 已上线 | GET | `/site/public-config` | `modules: { BAZI: true, MEIHUA: true, QIONGTONG: true, LIUYAO: true, XIAOLIUREN: true, SANMING: true }`，表示各板块是否开启 |
+| 已上线 | GET | `/site/public-config` | `contactQrUrl: string \| null`，联系作者微信二维码地址 |
 
 现有 `/site/public-config` 已返回 `announcementEnabled`、`announcementText`、`maintenanceMode`、`maintenanceMessage`、`registrationEnabled`，以上字段在此基础上追加。
 
 proposal 补充：
 - 二维码图片上传后存到服务器目录（配置 `UPLOAD_DIR`），只允许 PNG / JPG / WebP 且 ≤ 2 MB，重新编码去除 EXIF，文件名随机；公开读取为 `GET /api/v1/site/contact-qr`。
 - 用户站礼品码兑换：`POST /api/v1/gift-codes/redeem { code }` → `{ grantQuota, remaining }`，成功写流水（`GIFT_CODE`）。
+
+## 9. 与此前建议契约的差异（以 7bba143 真实契约为准）
+
+- 新增后台列表（礼品码、兑换记录、流水分页）返回 `{ list, items, page, size, total }`，`list` 与 `items` 内容相同；既有后台接口（用户、分享、次数列表、邀请）仍只返回 `{ items, total, page, size }`。admin-web 统一优先读 `list`，没有 `list` 时读 `items`。
+- 流水分页字段为 `change`、`source`、`reason`（中文说明）、`operator`（管理员用户名），没有建议中的 `operatorId`、`note`。`source` 取值与建议一致。
+- `/admin/quotas` 与用户详情中的 `user` 包含 `status`、`createdAt`。
+- 礼品码、二维码、注销、板块开关、报表的路径与字段与建议契约一致。二维码返回的 `url` 形如 `/api/v1/site/contact-qr?v=<版本>`；公开读取未上传时返回 404 / 40401。
+- 新增错误码：40007 礼品码无效或不可用；40306 板块已关闭；40307 账号已注销。
+- 注销标记会使该账号无法登录（403 / 40307），取消标记后恢复。

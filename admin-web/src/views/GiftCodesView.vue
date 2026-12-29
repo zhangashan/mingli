@@ -11,7 +11,6 @@ import {
   type GiftCodeStatus,
   type GiftCodeType,
 } from '@/api/giftCodes'
-import MockAlert from '@/components/MockAlert.vue'
 
 const SIZE = 20
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
@@ -190,7 +189,6 @@ onMounted(load)
 
 <template>
   <div>
-    <MockAlert scope="礼品码与兑换记录" />
     <el-card shadow="never" class="filters">
       <el-form inline @submit.prevent="search">
         <el-form-item><el-input v-model="keyword" clearable placeholder="搜索礼品码 / 备注" style="width: 220px" /></el-form-item>

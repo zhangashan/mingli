@@ -3,7 +3,6 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Refresh } from '@element-plus/icons-vue'
 import { modulesApi, type ModuleKey, type ModuleSwitch } from '@/api/modules'
-import MockAlert from '@/components/MockAlert.vue'
 
 const list = ref<ModuleSwitch[]>([])
 const loading = ref(false)
@@ -58,7 +57,6 @@ onMounted(load)
 
 <template>
   <div>
-    <MockAlert scope="功能开关数据" />
     <el-card shadow="never" v-loading="loading">
       <template #header>
         <div class="card-head">

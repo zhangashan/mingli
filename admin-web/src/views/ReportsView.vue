@@ -2,7 +2,6 @@
 import { computed, onMounted, ref } from 'vue'
 import { reportsApi, type ReportOverview } from '@/api/reports'
 import EChart, { type ChartOption } from '@/components/EChart.vue'
-import MockAlert from '@/components/MockAlert.vue'
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -117,7 +116,6 @@ onMounted(load)
 
 <template>
   <div v-loading="loading">
-    <MockAlert scope="报表数据" />
     <el-card shadow="never" class="mb">
       <el-form inline @submit.prevent="load">
         <el-form-item label="日期范围">

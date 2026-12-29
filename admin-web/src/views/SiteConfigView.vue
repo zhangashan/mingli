@@ -4,8 +4,6 @@ import { ElMessage, ElMessageBox, type UploadFile, type UploadRawFile } from 'el
 import { Plus } from '@element-plus/icons-vue'
 import { DEFAULT_QUOTA_CONFIG, quotaApi, type QuotaConfig } from '@/api/quota'
 import { QR_ALLOWED_TYPES, QR_MAX_BYTES, contactQrApi, type ContactQr } from '@/api/contactQr'
-import MockAlert from '@/components/MockAlert.vue'
-import MockTag from '@/components/MockTag.vue'
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const fmtTime = (s: string | null | undefined) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
@@ -134,7 +132,6 @@ onMounted(() => {
 
 <template>
   <div>
-    <MockAlert scope="微信二维码" />
     <el-card shadow="never" v-loading="cfgLoading">
       <template #header><div class="card-head"><b>次数配置</b></div></template>
       <el-alert v-if="cfgError" :title="cfgError" type="error" show-icon :closable="false" class="mb" />
@@ -163,7 +160,7 @@ onMounted(() => {
     </el-card>
 
     <el-card shadow="never" class="mt" v-loading="qrLoading">
-      <template #header><div class="card-head"><b>联系作者微信二维码</b><MockTag /></div></template>
+      <template #header><div class="card-head"><b>联系作者微信二维码</b></div></template>
       <div class="qr-wrap">
         <div class="qr-box">
           <div class="muted small mb">当前二维码</div>

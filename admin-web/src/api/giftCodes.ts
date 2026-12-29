@@ -1,8 +1,6 @@
-/** 礼品码管理：后端尚无接口，默认 mock。 */
+/** 礼品码管理：按 docs/api-contract.md 7.2 真实接口实现。 */
 import { request } from './http'
-import { ADMIN_MOCK_ENABLED } from './mockFlag'
-import { giftCodeMock } from './mock/giftCodeMock'
-import type { PageData, PageQuery } from './quota'
+import { toPageData, type PageData, type PageQuery } from './quota'
 
 export const GIFT_CODE_ENDPOINTS = {
   list: '/admin/gift-codes',
@@ -77,11 +75,11 @@ export interface GiftCodeRedemption {
 
 export const giftCodeApi = {
   list: (params: GiftCodeQuery): Promise<PageData<GiftCode>> =>
-    ADMIN_MOCK_ENABLED ? giftCodeMock.list(params) : request<PageData<GiftCode>>({ method: 'GET', url: GIFT_CODE_ENDPOINTS.list, params }),
+    request<unknown>({ method: 'GET', url: GIFT_CODE_ENDPOINTS.list, params }).then((r) => toPageData<GiftCode>(r, params.page, params.size)),
   create: (data: GiftCodeCreateRequest): Promise<GiftCode[]> =>
-    ADMIN_MOCK_ENABLED ? giftCodeMock.create(data) : request<GiftCode[]>({ method: 'POST', url: GIFT_CODE_ENDPOINTS.create, data }),
+    request<GiftCode[]>({ method: 'POST', url: GIFT_CODE_ENDPOINTS.create, data }),
   disable: (id: number): Promise<GiftCode> =>
-    ADMIN_MOCK_ENABLED ? giftCodeMock.disable(id) : request<GiftCode>({ method: 'POST', url: GIFT_CODE_ENDPOINTS.disable(id) }),
+    request<GiftCode>({ method: 'POST', url: GIFT_CODE_ENDPOINTS.disable(id) }),
   redemptions: (id: number, params: PageQuery): Promise<PageData<GiftCodeRedemption>> =>
-    ADMIN_MOCK_ENABLED ? giftCodeMock.redemptions(id, params) : request<PageData<GiftCodeRedemption>>({ method: 'GET', url: GIFT_CODE_ENDPOINTS.redemptions(id), params }),
+    request<unknown>({ method: 'GET', url: GIFT_CODE_ENDPOINTS.redemptions(id), params }).then((r) => toPageData<GiftCodeRedemption>(r, params.page, params.size)),
 }

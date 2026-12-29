@@ -1,10 +1,8 @@
 /**
- * 用户详情扩展：注销标记。后端尚无接口，默认 mock（契约见 docs/admin-api-contract.md）。
- * 次数流水已改为使用真实接口 GET /admin/users/{id}/quota 返回的 ledger（最近 50 条），见 quota.ts。
+ * 用户详情扩展：注销标记。按 docs/api-contract.md 7.5 真实接口实现。
+ * 次数流水使用 GET /admin/users/{id}/quota/ledger 分页接口，见 quota.ts 的 listUserLedger。
  */
 import { request } from './http'
-import { ADMIN_MOCK_ENABLED } from './mockFlag'
-import { userExtrasMock } from './mock/userExtrasMock'
 
 export const USER_EXTRA_ENDPOINTS = {
   cancellation: (id: number) => `/admin/users/${id}/cancellation`,
@@ -16,17 +14,19 @@ export interface UserCancellation {
   cancelled: boolean
   cancelledAt: string | null
   reason: string | null
+  /** 操作人：管理员用户名，或用户本人注销时的标识 */
   operator: string | null
 }
 
 export interface CancellationUpdate {
   cancelled: boolean
+  /** 必填 */
   reason: string
 }
 
 export const userExtrasApi = {
   getCancellation: (id: number): Promise<UserCancellation> =>
-    ADMIN_MOCK_ENABLED ? userExtrasMock.getCancellation(id) : request<UserCancellation>({ method: 'GET', url: USER_EXTRA_ENDPOINTS.cancellation(id) }),
+    request<UserCancellation>({ method: 'GET', url: USER_EXTRA_ENDPOINTS.cancellation(id) }),
   setCancellation: (id: number, data: CancellationUpdate): Promise<UserCancellation> =>
-    ADMIN_MOCK_ENABLED ? userExtrasMock.setCancellation(id, data) : request<UserCancellation>({ method: 'PUT', url: USER_EXTRA_ENDPOINTS.cancellation(id), data }),
+    request<UserCancellation>({ method: 'PUT', url: USER_EXTRA_ENDPOINTS.cancellation(id), data }),
 }

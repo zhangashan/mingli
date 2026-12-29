@@ -1,7 +1,5 @@
-/** 数据报表：后端尚无接口，默认 mock。 */
+/** 数据报表：按 docs/api-contract.md 7.3 真实接口实现。 */
 import { request } from './http'
-import { ADMIN_MOCK_ENABLED } from './mockFlag'
-import { reportsMock } from './mock/reportsMock'
 
 export const REPORT_ENDPOINTS = {
   overview: '/admin/reports/overview',
@@ -64,5 +62,5 @@ export interface ReportOverview {
 
 export const reportsApi = {
   overview: (params: ReportQuery): Promise<ReportOverview> =>
-    ADMIN_MOCK_ENABLED ? reportsMock.overview(params) : request<ReportOverview>({ method: 'GET', url: REPORT_ENDPOINTS.overview, params }),
+    request<ReportOverview>({ method: 'GET', url: REPORT_ENDPOINTS.overview, params }),
 }

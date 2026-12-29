@@ -23,7 +23,6 @@ npm run preview    # http://localhost:4175
 |---|---|---|
 | `VITE_API_PROXY_TARGET` | 开发/预览代理的后端地址 | `http://localhost:8080` |
 | `VITE_SITE_ORIGIN` | 用户站地址，用于「公开分享」列表的查看链接 | `https://zhiweizj.site` |
-| `VITE_ADMIN_MOCK` | 后端尚未提供的接口是否使用本地 mock；`false` 时改为请求真实后端 | `true` |
 
 
 ## 页面
@@ -50,15 +49,11 @@ npm run preview    # http://localhost:4175
 - 前端路由守卫：无 token 跳 `/login`；`/users/me` 返回的角色不是 `ADMIN` 时清除登录态并回到登录页。接口返回 40101 时清除 token 并跳登录页。
 - 前端校验只用于界面控制，真正的权限控制在后端。
 
-## Mock 开关
+## 接口
 
-- `src/api/mockFlag.ts` 中的 `ADMIN_MOCK_ENABLED` 统一控制后端尚未提供的接口：默认 `true` 走 `src/api/mock/` 下的本地 mock，构建时设置 `VITE_ADMIN_MOCK=false` 则请求真实后端。
-- 已上线的接口（登录、流量看板、用户列表、重置密码、解绑、封禁、公告配置、分享，以及 quota-invite 合入后的次数与邀请、次数配置）始终走真实后端。
-- mock 数据保存在浏览器 localStorage（键前缀 `zhiwei.admin.mock.`），刷新后保留；清除这些键即可恢复初始样本。
-- 使用 mock 的页面和区块在界面上标注「接口未就绪（mock）」；顶部栏的 mock 标记只在当前页实际用到 mock 接口时显示。
-- api 层按下面的契约定义了路径与 TS 类型，真实接口就绪后只需关闭开关（若字段不同，只需调整对应 api 文件）。
+所有接口均调用真实后端（后端 `feature/admin-backend` 7bba143 已实现礼品码、报表、二维码、注销、板块开关与流水分页）。原先的本地 mock 层（`src/api/mock/`、`VITE_ADMIN_MOCK`）和「接口未就绪（mock）」标记已删除。接口清单见 [docs/admin-api-contract.md](docs/admin-api-contract.md)。
 
-## 待后端提供的接口（建议契约）
+## 接口契约说明（已全部上线）
 
 通用约定沿用 `docs/api-contract.md`：前缀 `/api/v1`，响应 `{ code, message, data }`，管理员 JWT 鉴权；分页请求 `page` 从 0 开始（与现有 `/admin/users` 一致）、`size` 默认 20，分页响应 `{ list, page, size, total }`（下文记为 `Page<T>`）；时间格式 `YYYY-MM-DDTHH:mm:ss+08:00`。
 

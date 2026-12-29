@@ -2,9 +2,8 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { AdminUser } from '@/api/admin'
-import { LEDGER_REASON_NAMES, quotaApi, type AdminInvite, type AdminLedgerEntry, type AdminUserQuotaDetail } from '@/api/quota'
+import { LEDGER_SOURCE_NAMES, listUserLedger, quotaApi, type AdminInvite, type AdminLedgerItem, type AdminUserQuotaDetail } from '@/api/quota'
 import { userExtrasApi, type UserCancellation } from '@/api/userExtras'
-import MockTag from './MockTag.vue'
 
 const props = defineProps<{ user: AdminUser | null }>()
 const emit = defineEmits<{ close: [] }>()
@@ -19,10 +18,28 @@ const error = ref('')
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const fmtTime = (s: string | null | undefined) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
 
-const ledger = computed<AdminLedgerEntry[]>(() => detail.value?.ledger ?? [])
+/* 次数流水：服务端分页 GET /admin/users/{id}/quota/ledger，page 从 0 开始 */
+const ledger = ref<AdminLedgerItem[]>([])
+const ledgerTotal = ref(0)
 const ledgerPage = ref(1)
+const ledgerLoading = ref(false)
 const LEDGER_SIZE = 10
-const ledgerShown = computed(() => ledger.value.slice((ledgerPage.value - 1) * LEDGER_SIZE, ledgerPage.value * LEDGER_SIZE))
+
+async function loadLedger() {
+  if (!props.user) return
+  ledgerLoading.value = true
+  try {
+    const res = await listUserLedger(props.user.id, { page: ledgerPage.value - 1, size: LEDGER_SIZE })
+    ledger.value = res.list
+    ledgerTotal.value = res.total
+  } catch (e) {
+    error.value = errText(e)
+  } finally {
+    ledgerLoading.value = false
+  }
+}
+
+watch(ledgerPage, () => loadLedger())
 
 async function loadAll() {
   if (!props.user) return
@@ -37,6 +54,7 @@ async function loadAll() {
       userExtrasApi.getCancellation(id),
     ])
     detail.value = d
+    await loadLedger()
     invitees.value = inv.items
     inviteeTotal.value = inv.total
     cancellation.value = c
@@ -80,7 +98,8 @@ async function submitAdjust() {
     ElMessage.success('次数已调整')
     adjust.delta = 1
     adjust.reason = ''
-    ledgerPage.value = 1
+    if (ledgerPage.value === 1) await loadLedger()
+    else ledgerPage.value = 1
   } catch {
     /* 错误已由请求层提示 */
   } finally {
@@ -121,7 +140,7 @@ async function toggleCancellation() {
   }
 }
 
-const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_REASON_NAMES] ?? r
+const sourceName = (r: string) => LEDGER_SOURCE_NAMES[r as keyof typeof LEDGER_SOURCE_NAMES] ?? r
 </script>
 
 <template>
@@ -138,7 +157,6 @@ const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_R
           <el-descriptions-item label="邀请码">{{ detail?.user.inviteCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="注销标记">
             <el-tag :type="cancellation?.cancelled ? 'danger' : 'info'" size="small">{{ cancellation?.cancelled ? '已注销' : '未注销' }}</el-tag>
-            <MockTag class="ml" />
           </el-descriptions-item>
         </el-descriptions>
 
@@ -165,19 +183,19 @@ const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_R
         </el-card>
 
         <el-card shadow="never" class="mb">
-          <template #header><div class="card-head"><b>次数流水</b><small class="muted">最近 {{ ledger.length }} 条（最多 50 条）</small></div></template>
-          <el-table :data="ledgerShown" size="small" empty-text="暂无流水" stripe>
+          <template #header><div class="card-head"><b>次数流水</b><small class="muted">共 {{ ledgerTotal }} 条</small></div></template>
+          <el-table v-loading="ledgerLoading" :data="ledger" size="small" empty-text="暂无流水" stripe>
             <el-table-column label="时间" width="140"><template #default="{ row }">{{ fmtTime(row.createdAt) }}</template></el-table-column>
             <el-table-column label="变动" width="80">
-              <template #default="{ row }"><span :class="row.delta >= 0 ? 'plus' : 'minus'">{{ row.delta > 0 ? '+' + row.delta : row.delta }}</span></template>
+              <template #default="{ row }"><span :class="row.change >= 0 ? 'plus' : 'minus'">{{ row.change > 0 ? '+' + row.change : row.change }}</span></template>
             </el-table-column>
             <el-table-column prop="balanceAfter" label="余额" width="70" />
-            <el-table-column label="类型" width="100"><template #default="{ row }">{{ row.reasonText || reasonName(row.reason) }}</template></el-table-column>
-            <el-table-column label="备注" min-width="140" show-overflow-tooltip><template #default="{ row }">{{ row.note || row.ref || '—' }}</template></el-table-column>
-            <el-table-column label="操作人 ID" width="90"><template #default="{ row }">{{ row.operatorId ?? '—' }}</template></el-table-column>
+            <el-table-column label="类型" width="100"><template #default="{ row }">{{ sourceName(row.source) }}</template></el-table-column>
+            <el-table-column label="备注" min-width="140" show-overflow-tooltip><template #default="{ row }">{{ row.reason || '—' }}</template></el-table-column>
+            <el-table-column label="操作人" width="90"><template #default="{ row }">{{ row.operator ?? '—' }}</template></el-table-column>
           </el-table>
-          <div v-if="ledger.length > LEDGER_SIZE" class="pager">
-            <el-pagination v-model:current-page="ledgerPage" :page-size="LEDGER_SIZE" :total="ledger.length" layout="total, prev, pager, next" small background />
+          <div v-if="ledgerTotal > LEDGER_SIZE" class="pager">
+            <el-pagination v-model:current-page="ledgerPage" :page-size="LEDGER_SIZE" :total="ledgerTotal" layout="total, prev, pager, next" small background />
           </div>
         </el-card>
 
@@ -204,7 +222,7 @@ const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_R
         </el-card>
 
         <el-card shadow="never">
-          <template #header><div class="card-head"><b>注销标记</b><MockTag /></div></template>
+          <template #header><div class="card-head"><b>注销标记</b></div></template>
           <p v-if="cancellation?.cancelled">
             已于 {{ fmtTime(cancellation.cancelledAt) }} 由 {{ cancellation.operator || '—' }} 标记注销<span v-if="cancellation.reason">，原因：{{ cancellation.reason }}</span>
           </p>
@@ -219,7 +237,7 @@ const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_R
               </el-button>
             </el-form-item>
           </el-form>
-          <div class="muted small">注销标记仅作运营记录，不会删除用户数据，也不等同于封禁。</div>
+          <div class="muted small">注销标记后该账号不能登录，数据不会删除；取消标记后可恢复登录。</div>
         </el-card>
       </template>
     </div>
