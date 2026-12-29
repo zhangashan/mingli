@@ -28,9 +28,17 @@ const LIST: Announcement[] = [
   ...FILLER.map((t, i) => mk(16 - i, 25 - i, i === 6 ? 'MAINTENANCE' : 'NORMAL', false, t, (i === 6 ? '本次维护已结束，服务恢复正常。' : t + '。\n\n本次整理已完成，相关页面即时生效。感谢各位读者的耐心与指正。'))),
 ].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.publishedAt.localeCompare(a.publishedAt))
 
+const BY_TIME = [...LIST].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.id - a.id)
+
 export function mockNoticeSummary() {
   if (mockNoticeCfg().fail) return null
-  return { activeCount: LIST.length, latest: LIST.slice(0, 3).map(({ id, title, type, pinned, publishedAt }) => ({ id, title, type, pinned, publishedAt })) }
+  return {
+    activeCount: LIST.length,
+    latest: LIST.slice(0, 3).map(({ id, title, type, pinned, publishedAt }) => ({ id, title, type, pinned, publishedAt })),
+    latestPublishedAt: BY_TIME[0]?.publishedAt ?? null,
+    recentIds: BY_TIME.slice(0, 20).map((a) => a.id),
+    latestImportantId: BY_TIME.find((a) => a.type === 'IMPORTANT')?.id ?? null,
+  }
 }
 
 export function handleNotices(path: string, q: Record<string, unknown>, fail: (code: number, msg: string) => never): unknown {
@@ -38,7 +46,10 @@ export function handleNotices(path: string, q: Record<string, unknown>, fail: (c
   if (path === '/announcements') {
     const page = Math.max(1, Number(q.page) || 1)
     const size = Math.min(100, Math.max(1, Number(q.size) || 20))
-    return { list: LIST.slice((page - 1) * size, page * size), page, size, total: LIST.length }
+    const type = String(q.type ?? '').trim().toUpperCase()
+    if (type && !['NORMAL', 'IMPORTANT', 'MAINTENANCE'].includes(type)) fail(40001, 'type 须为 NORMAL、IMPORTANT 或 MAINTENANCE')
+    const all = type ? LIST.filter((a) => a.type === type) : LIST
+    return { list: all.slice((page - 1) * size, page * size), page, size, total: all.length }
   }
   const id = Number(path.split('/')[2])
   return LIST.find((a) => a.id === id) ?? fail(40401, '公告不存在')

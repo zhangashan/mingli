@@ -22,15 +22,17 @@ export interface LedgerEntry {
   createdAt: string
   operatorId?: number | null
 }
+/** REWARDED 已发放；PENDING 待好友首次测算；DAILY_CAP 当日奖励已达上限而顺延 */
+export type InviteStatus = 'REWARDED' | 'PENDING' | 'DAILY_CAP'
 export interface MyInvites {
   inviteCode: string
   inviteUrl: string | null
   invitePath: string
   rewardPerInvite: number
+  /** invitedCount、rewardsEarned 只统计已发放的邀请 */
   invitedCount: number
   rewardsEarned: number
-  /** status：REWARDED 已发放；PENDING、DAILY_CAP 待发放 */
-  invitees: { name: string; status: string; reward: number; registeredAt: string }[]
+  invitees: { name: string; status: InviteStatus; reward: number; registeredAt: string }[]
 }
 export interface UserRef { userId: number; username: string; nickname: string }
 export interface AdminUserQuota {

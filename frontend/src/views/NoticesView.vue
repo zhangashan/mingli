@@ -66,7 +66,7 @@ async function load() {
     const err = e instanceof ApiError ? e : null
     missing.value = !!id.value && !!err && (err.code === 40401 || err.code === 40001 || err.status === 404)
     // 摘要里还留着已下线的公告时，顺手刷新
-    if (missing.value && store.recent.some((n) => String(n.id) === id.value)) void site.load(true)
+    if (missing.value && store.inSummary(String(id.value))) void site.load(true)
     error.value = missing.value ? '该公告已下线' : err?.code === 50301 ? '站点维护中，公告暂时无法查看' : '公告暂时无法加载，请稍后再试'
   } finally {
     if (mine === seq) loading.value = false

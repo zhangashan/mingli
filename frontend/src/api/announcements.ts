@@ -18,8 +18,21 @@ export interface Announcement extends AnnouncementBrief {
   endAt: string | null
 }
 
-/** public-config.announcements：生效条数与按列表顺序的前 3 条摘要 */
-export interface AnnouncementSummary { activeCount: number; latest: AnnouncementBrief[] }
+/** public-config.announcements */
+export interface AnnouncementSummary {
+  activeCount: number
+  /** 按列表顺序的前 3 条摘要 */
+  latest: AnnouncementBrief[]
+  /** 最近发布的 20 条 id，不区分是否置顶 */
+  recentIds: number[]
+  /** 最新发布的生效重要公告，不区分是否置顶 */
+  latestImportantId: number | null
+}
+
+const toId = (v: unknown) => {
+  const id = typeof v === 'number' || (typeof v === 'string' && v) ? Number(v) : NaN
+  return Number.isSafeInteger(id) && id > 0 ? id : null
+}
 
 const TYPES: AnnouncementType[] = ['NORMAL', 'IMPORTANT', 'MAINTENANCE']
 
@@ -40,13 +53,14 @@ export function normalizeSummary(raw: unknown): AnnouncementSummary | null {
   const s = (raw as { announcements?: Partial<AnnouncementSummary> } | null)?.announcements
   if (!s || !Array.isArray(s.latest)) return null
   const latest = s.latest.filter((x) => x && Number.isFinite(Number(x.id))).slice(0, 3).map(brief)
-  return { activeCount: Number(s.activeCount) || 0, latest }
+  const recentIds = Array.isArray(s.recentIds) ? s.recentIds.map(toId).filter((id): id is number => id !== null) : []
+  return { activeCount: Number(s.activeCount) || 0, latest, recentIds, latestImportantId: toId(s.latestImportantId) }
 }
 
 /** 公开接口。分页沿用用户站约定：page 从 1 开始，返回 { list, page, size, total }。 */
 export const announcementApi = {
-  list: async (page: number, size: number): Promise<Page<Announcement>> => {
-    const res = await request<Page<Announcement>>({ method: 'GET', url: '/announcements', params: { page, size }, anonymous: true, silent: true })
+  list: async (page: number, size: number, type?: AnnouncementType): Promise<Page<Announcement>> => {
+    const res = await request<Page<Announcement>>({ method: 'GET', url: '/announcements', params: type ? { page, size, type } : { page, size }, anonymous: true, silent: true })
     if (!res || !Array.isArray(res.list)) throw new Error('公告列表格式异常')
     return { ...res, list: res.list.map(normalize), total: Number(res.total) || 0 }
   },

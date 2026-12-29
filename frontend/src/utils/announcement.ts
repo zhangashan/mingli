@@ -1,4 +1,4 @@
-import type { AnnouncementBrief, AnnouncementType } from '@/api/announcements'
+import type { AnnouncementType } from '@/api/announcements'
 
 export const NOTICE_TYPES: Record<AnnouncementType, { seal: string; label: string }> = {
   IMPORTANT: { seal: '要', label: '重要' },
@@ -53,8 +53,3 @@ export function splitLinks(text: string): TextPart[] {
 export const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim()
 export const noticeDate = (t: string) => t.slice(0, 10) || '—'
 export const noticeTime = (t: string) => t.slice(0, 16).replace('T', ' ') || '—'
-
-const stamp = (a: AnnouncementBrief) => Date.parse(a.publishedAt) || 0
-export function newest<T extends AnnouncementBrief>(list: T[]): T | null {
-  return list.reduce<T | null>((best, a) => (!best || stamp(a) > stamp(best) || (stamp(a) === stamp(best) && a.id > best.id) ? a : best), null)
-}

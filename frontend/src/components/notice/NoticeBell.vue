@@ -73,13 +73,13 @@ onBeforeUnmount(unbind)
     </button>
     <Modal v-if="mobile" :open="open" title="公告" variant="sheet" @close="hide()">
       <div class="sheet-list"><NoticeList :items="store.recent" @pick="hide()" /></div>
-      <template #footer><RouterLink to="/notices" class="btn" @click="hide()">查看全部</RouterLink></template>
+      <template #footer><RouterLink to="/notices" class="btn" @click="hide()">查看全部{{ store.hiddenUnread ? '（另有 ' + store.hiddenUnread + ' 条未读）' : '' }}</RouterLink></template>
     </Modal>
     <Transition v-else name="fade">
       <section v-if="open" ref="panel" class="panel bell-panel" aria-label="最近公告">
         <header><b>公告</b><span class="muted small">{{ store.unreadCount ? store.unreadCount + ' 条未读' : '已全部读过' }}</span></header>
         <NoticeList :items="store.recent" @pick="hide()" />
-        <RouterLink to="/notices" class="all" @click="hide()">查看全部<Icon name="chevron" :size="14" /></RouterLink>
+        <RouterLink to="/notices" class="all" @click="hide()">查看全部{{ store.hiddenUnread ? '（另有 ' + store.hiddenUnread + ' 条未读）' : '' }}<Icon name="chevron" :size="14" /></RouterLink>
       </section>
     </Transition>
   </div>
