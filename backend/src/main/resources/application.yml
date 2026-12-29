@@ -25,6 +25,11 @@ spring:
     enabled: true
     locations: classpath:db/migration
     encoding: UTF-8
+  servlet:
+    multipart:
+      # 容器上限略高于业务上限 2MB，超过 2MB 的图片由业务校验返回 40001，超过容器上限返回同样的错误。
+      max-file-size: 3MB
+      max-request-size: 4MB
   jackson:
     default-property-inclusion: always
     time-zone: Asia/Shanghai
@@ -90,3 +95,7 @@ bazi:
     strong: 58
     weak: 42
     very-weak: 20
+
+  upload:
+    # 联系作者二维码等上传文件的存储目录（环境变量 UPLOAD_DIR）
+    dir: ${UPLOAD_DIR:./uploads}

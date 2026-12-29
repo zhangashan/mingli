@@ -453,7 +453,7 @@ class SecurityHardeningTest {
         UserRepository mockUsers = mock(UserRepository.class);
         when(mockUsers.findById(42L)).thenReturn(Optional.of(u));
 
-        DisabledAccountInterceptor interceptor = new DisabledAccountInterceptor(jwtService, mockUsers, om);
+        DisabledAccountInterceptor interceptor = new DisabledAccountInterceptor(jwtService, mockUsers, om, mock(com.foresight.admin.ActivityTracker.class));
         CallerResolver resolver = new CallerResolver(jwtService, mockUsers, guestService);
 
         MockHttpServletRequest req = new MockHttpServletRequest("GET", "/api/v1/users/me");

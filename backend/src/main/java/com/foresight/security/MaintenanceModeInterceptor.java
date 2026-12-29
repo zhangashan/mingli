@@ -50,6 +50,7 @@ public class MaintenanceModeInterceptor implements HandlerInterceptor {
     static boolean isAllowedDuringMaintenance(String path) {
         if (path == null) return true;
         return path.equals("/api/v1/site/public-config")
+                || path.equals("/api/v1/site/contact-qr")
                 || path.equals("/api/v1/auth/login")
                 || path.equals("/api/v1/auth/logout")
                 || path.equals("/api/v1/admin")

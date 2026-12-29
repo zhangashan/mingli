@@ -111,6 +111,10 @@ public class AuthService {
             SecurityAuditLogger.log("ACCOUNT_DISABLED", clientIp, u.getId(), u.getUsername(), "/api/v1/auth/login", "account_disabled");
             throw new ApiException(ErrorCode.ACCOUNT_DISABLED);
         }
+        if (u.isCancelled()) {
+            SecurityAuditLogger.log("ACCOUNT_CANCELLED", clientIp, u.getId(), u.getUsername(), "/api/v1/auth/login", "account_cancelled");
+            throw new ApiException(ErrorCode.ACCOUNT_CANCELLED);
+        }
         rateLimiter.clearLoginFailures(clientIp, req.username());
         return issue(u, guestToken);
     }

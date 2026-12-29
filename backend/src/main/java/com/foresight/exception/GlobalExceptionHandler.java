@@ -86,6 +86,21 @@ public class GlobalExceptionHandler {
         return validation(List.of(new FieldError("request", "不支持的请求方式或内容类型")));
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiResponse<Object>> tooLarge(Exception ex) {
+        return validation(List.of(new FieldError("file", "图片不能超过 2MB")));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MultipartException.class)
+    public ResponseEntity<ApiResponse<Object>> multipart(Exception ex) {
+        return validation(List.of(new FieldError("file", "上传内容格式错误，请使用 multipart/form-data 并提供 file 字段")));
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException.class)
+    public ResponseEntity<ApiResponse<Object>> missingPart(Exception ex) {
+        return validation(List.of(new FieldError("file", "请选择要上传的图片")));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> other(Exception ex) {
         log.error("Unhandled error", ex);

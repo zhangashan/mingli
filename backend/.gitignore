@@ -17,3 +17,7 @@ application-prod*.yml
 .env.*
 !.env.prod.example
 backend-backup-*
+
+# Uploaded files (contact QR etc.)
+uploads/
+backend/uploads/

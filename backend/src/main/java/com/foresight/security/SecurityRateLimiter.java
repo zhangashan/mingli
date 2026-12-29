@@ -66,7 +66,23 @@ public class SecurityRateLimiter {
         this.registerPerIpPerDay = Math.max(1, registerPerIpPerDay);
     }
 
+    @Value("${app.security.rate-limit.gift-redeem-user-per-minute:5}")
+    private int giftRedeemUserPerMinute = 5;
+    @Value("${app.security.rate-limit.gift-redeem-ip-per-minute:10}")
+    private int giftRedeemIpPerMinute = 10;
+
     public enum Group { AUTH, GUEST, API, INVITE }
+
+    /** 礼品码兑换限流：同一用户与同一 IP 各自按分钟计数，防止枚举礼品码。 */
+    public boolean allowGiftRedeem(long userId, String ip) {
+        if (minuteBuckets.size() > MAX_ENTRIES) pruneMinuteBuckets();
+        long now = clock.millis();
+        boolean user = minuteBuckets.computeIfAbsent("GIFT_USER|" + userId, k -> new WindowBucket())
+                .tryAcquire(now, MINUTE_MS, Math.max(1, giftRedeemUserPerMinute));
+        boolean addr = minuteBuckets.computeIfAbsent("GIFT_IP|" + safeIp(ip), k -> new WindowBucket())
+                .tryAcquire(now, MINUTE_MS, Math.max(1, giftRedeemIpPerMinute));
+        return user && addr;
+    }
 
     /** 邀请码校验限流（含注册时提交的邀请码），防止枚举。在调用点检查，不受 URL 编码影响。 */
     public void checkInviteLookup(String ip, String path) {

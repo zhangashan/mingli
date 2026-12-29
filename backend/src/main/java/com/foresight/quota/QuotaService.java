@@ -42,7 +42,8 @@ public class QuotaService {
             "INITIAL_GRANT", "初始赠送",
             "READING", "测算消耗",
             "INVITE_REWARD", "邀请奖励",
-            "ADMIN_ADJUST", "后台调整");
+            "ADMIN_ADJUST", "后台调整",
+            "GIFT_CODE", "礼品码兑换");
 
     public record Subject(String type, String hash) {}
 
@@ -147,6 +148,11 @@ public class QuotaService {
             ledger(userId, delta, after, reason, ref, note, operator);
             return after;
         });
+    }
+
+    /** 礼品码兑换入账，须在兑换事务内调用；超过余额上限时抛出异常使整个兑换回滚。 */
+    public int grantGift(long userId, int amount, String ref) {
+        return credit(userId, amount, "GIFT_CODE", ref, null, null);
     }
 
     /** 奖励入账；账户已达上限时不入账并返回 false，不阻断注册。 */
