@@ -27,7 +27,7 @@ export function demoQr(): string {
 
 export function mockExtras(fail: Fail) {
   const c = cfg()
-  if (c.configFail) fail(50001, 'Mock public-config 失败')
+  if (c.configFail) fail(50001, '服务暂不可用')
   return { contactQrUrl: c.contactQr === false ? null : demoQr(), modules: normalizeModules(c.modules) }
 }
 

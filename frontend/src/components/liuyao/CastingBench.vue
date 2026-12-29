@@ -173,7 +173,7 @@ function lineClass(v: number | null) {
             </template>
             <template v-else>
               <button type="button" class="btn btn-ink" :disabled="autoRunning" @click="runAuto">{{ autoRunning ? '摇卦中…' : autoDone ? '重新摇卦' : '开始摇卦' }}</button>
-              <span class="muted small">自动摇卦由服务端生成铜钱结果，排盘以服务端结果为准。</span>
+              <span class="muted small">自动摇卦由系统随机生成铜钱结果并据此排盘。</span>
             </template>
           </div>
         </div>

@@ -41,10 +41,10 @@ function load(): Db {
     return db
   }
   const fresh: Db = { seq: 100, users: [], guests: {}, profiles: [], records: [] }
-  const demo: MockUser = { id: 1, username: 'demo', password: '123456', nickname: '演示用户', createdAt: now(), preferences: defaultOptions(), defaultProfile: null, defaultProfileId: null }
+  const demo: MockUser = { id: 1, username: 'demo', password: '123456', nickname: '知微读者', createdAt: now(), preferences: defaultOptions(), defaultProfile: null, defaultProfileId: null }
   fresh.users.push(demo)
   const birth = normalizeBirth({ calendarType: 'LUNAR', gender: 'MALE', lunarYear: 1998, lunarMonth: 11, lunarDay: 5, birthTime: '20:30' })
-  const p = buildProfile(fresh, { name: '本人', relation: 'SELF', birth, options: defaultOptions(), remark: '演示档案' })
+  const p = buildProfile(fresh, { name: '本人', relation: 'SELF', birth, options: defaultOptions(), remark: '' })
   p.isDefault = true
   demo.defaultProfileId = p.id
   fresh.profiles.push({ owner: 'u:1', value: p })
@@ -159,7 +159,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/announcements' || path.startsWith('/announcements/')) return handleNotices(path, q, fail)
   if (path === '/site/public-config') return { ...mockSiteConfig(db as unknown as Parameters<typeof mockSiteConfig>[0]), ...mockExtras(fail), announcements: mockNoticeSummary() }
   // 后台次数与邀请管理依赖后端，Mock 模式不模拟
-  if (/^\/(quota|invites)(\/|$)|^\/admin\/(quota|invites|users\/\d+\/(quota|invites))/.test(path)) fail(40401, 'Mock 模式不支持次数与邀请功能，请切换到真实后端')
+  if (/^\/(quota|invites)(\/|$)|^\/admin\/(quota|invites|users\/\d+\/(quota|invites))/.test(path)) fail(40401, '该功能暂不可用')
 
   const adminResult = handleAdmin(db as unknown as Parameters<typeof handleAdmin>[0], method, path, body ?? {}, q, user, fail)
   if (adminResult !== undefined || path.startsWith('/admin/') || path === '/site/public-config') return adminResult
