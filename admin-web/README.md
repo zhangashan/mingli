@@ -208,3 +208,5 @@ server {
 - quota-invite 在用户站新增、只给后台使用的代码已删除：`frontend/src/components/admin/*`、`frontend/src/composables/useAdminList.ts`，以及 `frontend/src/api/quota.ts` 中的 `adminQuotaApi` 与后台专用类型。
 - 用户站用户侧的次数与邀请功能（剩余次数、邀请码、我的邀请等）原样保留。
 - 「次数与邀请」后台功能在 `admin-web` 的 `/quota` 与用户详情抽屉中实现，并已接入真实接口。
+
+留言反馈（`/feedback`）：接口尚未就绪，由 `VITE_FEEDBACK_MOCK` 单独控制，默认开启 mock，页面标注「接口未就绪（mock）」；接口上线后构建时设置 `VITE_FEEDBACK_MOCK=false` 改为真实接口。契约见 docs/admin-api-contract.md 第 11 节。

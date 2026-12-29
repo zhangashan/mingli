@@ -235,3 +235,23 @@ proposal 补充：
 | 409 | 40906 | 当前公告状态不允许该操作（草稿下线） | 「草稿尚未发布，不能下线」 |
 
 页面 `/announcements`：按钮按状态启用——发布仅 DRAFT / OFFLINE，下线仅 PUBLISHED，删除仅 DRAFT。`/content` 页去掉旧的单条公告开关和文案，改为跳转 `/announcements` 的提示；保存站点配置时不再提交 `announcementEnabled` / `announcementText`（后端对未传字段保持原值），维护模式和开放注册不变。旧字段在 `GET /site/public-config` 中继续返回，兼容一个版本。
+
+## 11. 留言反馈（建议，接口未就绪，前端使用 mock）
+
+前缀 `/api/v1`，由留存工程师在 `feature/retention` 分支开发。全部要求 ADMIN。
+
+| 状态 | 方法 | 路径 | 请求 | 响应 |
+|---|---|---|---|---|
+| 建议 | GET | `/admin/feedback` | query：`page`（从 0 开始）、`size`、`status?`（`NEW` / `HANDLED`）、`type?`（`SUGGESTION` / `BUG` / `OTHER`）、`keyword?`、`from?`、`to?`（时间段参数名暂定 `from`、`to`，格式 `YYYY-MM-DD`，待确认） | `{ list, ... }`，前端统一读 `list` |
+| 建议 | GET | `/admin/feedback/{id}` | — | 单条留言 |
+| 建议 | PUT | `/admin/feedback/{id}` | `{ status, admin_note }`，字段名按契约使用下划线写法 `admin_note` | 修改后的留言 |
+
+字段（推测，待契约）：`id`、`userId`（游客为 null）、`username` / `nickname`、`deviceId`（游客设备号）、`type`、`content`、`contact`、`status`、`admin_note`、`createdAt`、`handledAt`。
+
+未处理数角标：契约没有单独的计数接口，前端先用 `GET /admin/feedback?status=NEW&size=1` 取 `total`（待确认，后端可能会另给一个 count 接口）。
+
+前端约定：用户列中登录用户显示昵称或用户名，游客显示「游客」加脱敏设备号（保留前 4 位和后 4 位）；内容只按纯文本显示，保留换行；内部备注前端限制 500 字。
+
+mock 开关：`VITE_FEEDBACK_MOCK`，只管留言反馈这一组接口，默认开启；构建时设置 `VITE_FEEDBACK_MOCK=false` 改为请求真实后端。
+
+参考：`/workspace/retention` 中 `feature/retention` 分支尚未提交的留言反馈代码（只读查看）与本节建议有差异——响应字段为 `adminNote`（驼峰），用户信息合并为 `submitter`（登录用户为用户名，游客为「游客」加前 3 后 3 位脱敏设备号），另有 `handledBy`、`handledByName`、`ip`；PUT 请求体同样是 `adminNote`；`from` / `to` 参数名一致；备注上限 1000 字。接口定稿后前端需要按最终契约调整。
