@@ -25,6 +25,7 @@ public final class Liuyao {
      * hexagramKey 接受「上卦数-下卦数」（与梅花易数一致）、H01–H64、卦名或自下而上的六位爻串。
      * yongshenOverride 接受父母、兄弟、子孙、妻财、官鬼、世爻、应爻及其拼音或英文代码。
      * gender 为可选辅助字段（MALE/FEMALE），仅用于婚姻专题的默认取用。
+     * subscene 为可选细分场景，缺省时按专题推断；dominantValue、isMajorMatter、horizon 缺省时依赖它们的第三批规则不触发。
      */
     public record DivineRequest(
             @NotNull(message = "请选择起卦方式") Method method,
@@ -42,16 +43,26 @@ public final class Liuyao {
             School school,
             @Size(max = 100, message = "所问事项不能超过100个字") String question,
             @Pattern(regexp = "MALE|FEMALE|M|F|男|女", message = "性别应为 MALE 或 FEMALE")
-            @JsonAlias({"askerGender", "sex"}) String gender) {}
+            @JsonAlias({"askerGender", "sex"}) String gender,
+            @Size(max = 20, message = "细分场景无效") String subscene,
+            @Pattern(regexp = "年|月|日|时", message = "主事四值应为年、月、日或时") String dominantValue,
+            Boolean isMajorMatter,
+            @Pattern(regexp = "一日内|数日|一日至一月|一月至一年|一年以上|近期|远期", message = "不支持的时间跨度") String horizon) {}
 
     /**
      * level 统一为 GOOD/FAIR/MIXED/CAUTION；sourceLevel 保留规则库原值。
      * positions 为命中的爻位；section 为该条所属分区（另说中可据此归位）。
+     * book 起为第三批条目附加字段，基线条目省略。page 原样为「12」「12-13」或「L5-18」，pageType 为 PDF / LINE；
+     * quote 保留识别原文，text 用规范字；boardSide 为 MAIN / CHANGED。
      */
     public record Conclusion(String ruleId, String title, String level, String text, String plainText,
                              String source, String quote, String category, String section, String school,
                              String schoolLabel, String sourceLevel, List<Integer> positions, List<String> timing,
-                             String timingRule, String condition) {}
+                             String timingRule, String condition,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String book, @JsonInclude(JsonInclude.Include.NON_NULL) String page, @JsonInclude(JsonInclude.Include.NON_NULL) String pageType, @JsonInclude(JsonInclude.Include.NON_NULL) String chapter,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) Boolean ocr, @JsonInclude(JsonInclude.Include.NON_NULL) String ocrNotice, @JsonInclude(JsonInclude.Include.NON_NULL) String lineage,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) String relation, @JsonInclude(JsonInclude.Include.NON_NULL) List<String> relatedTo, @JsonInclude(JsonInclude.Include.NON_NULL) String note,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) List<String> conflicts, @JsonInclude(JsonInclude.Include.NON_NULL) String boardSide) {}
 
     public record Ganzhi(String year, String month, String day, String hour,
                          String yearGanZhi, String monthGanZhi, String dayGanZhi, String hourGanZhi,
@@ -116,12 +127,16 @@ public final class Liuyao {
     public record DivineResult(String ruleSetVersion, Method method, String methodName, String topic, String topicTitle,
                                String question, String castTime, School school, String schoolName, Ganzhi ganzhi,
                                List<Integer> coins, Hexagram benGua, Hexagram bianGua, GuaShen guaShen, Yongshen yongshen,
-                               Sections sections, Patterns patterns, List<String> castingNotes, String disclaimer) {}
+                               Sections sections, Patterns patterns, List<String> castingNotes, String disclaimer, AskContext context) {}
+
+    /** 本卦实际采用的问事情境；subsceneSource 为 REQUEST / QUESTION / TOPIC / NONE。 */
+    public record AskContext(List<String> subscenes, String subsceneSource, String dominantValue,
+                             Boolean isMajorMatter, String horizon) {}
 
     public record TopicInfo(String code, String title, String defaultYongshen, String defaultYongshenCode,
                             String defaultYongshenText, String description, String topic, String name,
                             String yuanshen, String jishen, String choushen, List<String> auxSignals,
-                            String notes, int order, int ruleCount) {}
+                            String notes, int order, int ruleCount, List<String> subscenes) {}
 
     public record HexagramInfo(String key, String id, String name, String fullName, String binary, String upper,
                                String lower, String palace, String palaceElement, String palaceRole, int shiYao,
@@ -130,10 +145,21 @@ public final class Liuyao {
     public record Reference(String ruleSetVersion, JsonNode liushenOverview, JsonNode liushenLiuqin, JsonNode yaowei,
                             JsonNode dizhi, JsonNode wuxingIndustries, JsonNode industryCrossReference,
                             JsonNode zodiacInference, JsonNode numbers, JsonNode guashen, JsonNode trigrams,
-                            List<HexagramInfo> hexagrams, List<Conclusion> methodNotes, Map<String, String> levels) {}
+                            List<HexagramInfo> hexagrams, List<Conclusion> methodNotes, Map<String, String> levels,
+                            List<SystemConflict> conflicts) {}
+
+    /** 各家体系冲突点；组内规则均列入另说。 */
+    public record SystemConflict(String point, String note, List<String> ruleIds) {}
 
     public record Version(String ruleSetVersion, String version, int ruleCount, int totalRules, int hexagramCount,
                           int trigramCount, int topicCount, int documentCount, int sourceCount, int citationCount,
                           int ruleQuoteCount, int evaluatedRuleCount, int descriptiveRuleCount, int divergentRuleCount,
-                          Map<String, Integer> modules, Map<String, Integer> xiang, String loadedAt) {}
+                          Map<String, Integer> modules, Map<String, Integer> xiang, String loadedAt,
+                          Map<String, ModuleStat> moduleStats, TriggerMapping triggerMapping) {}
+
+    public record ModuleStat(int total, int evaluable, int reference) {}
+
+    /** D2 触发词映射统计。 */
+    public record TriggerMapping(int rules, int mapped, int degraded, int exactOccurrences, int recombinedOccurrences,
+                                 Map<String, String> degradedReasons) {}
 }

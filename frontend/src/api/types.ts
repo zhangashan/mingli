@@ -909,6 +909,10 @@ export type LiuyaoMethod = 'COIN' | 'AUTO' | 'TIME' | 'NUMBER' | 'MANUAL'
 export type LiuyaoSchool = 'STANDARD' | 'ZHU_CHENBIN'
 export type LiuyaoGender = 'MALE' | 'FEMALE'
 export type LiuyaoLevel = 'GOOD' | 'FAIR' | 'MIXED' | 'CAUTION'
+export type LiuyaoDominantValue = '年' | '月' | '日' | '时'
+export type LiuyaoHorizon = '一日内' | '数日' | '一日至一月' | '一月至一年' | '一年以上' | '近期' | '远期'
+export type LiuyaoSubsceneSource = 'REQUEST' | 'QUESTION' | 'TOPIC' | 'NONE'
+export type LiuyaoBoardSide = 'MAIN' | 'CHANGED'
 
 export interface LiuyaoRequest {
   method: LiuyaoMethod
@@ -929,6 +933,20 @@ export interface LiuyaoRequest {
   question?: string | null
   /** 仅婚姻专题用于默认取用 */
   gender?: LiuyaoGender | null
+  /** 以下为细化问事可选项（liuyao-1.1.0），缺省时不发送 */
+  subscene?: string
+  dominantValue?: LiuyaoDominantValue
+  isMajorMatter?: boolean
+  horizon?: LiuyaoHorizon
+}
+
+/** 本卦实际采用的问事情境 */
+export interface LiuyaoAskContext {
+  subscenes: string[]
+  subsceneSource: LiuyaoSubsceneSource
+  dominantValue: LiuyaoDominantValue | null
+  isMajorMatter: boolean | null
+  horizon: LiuyaoHorizon | null
 }
 
 export interface LiuyaoConclusion {
@@ -948,6 +966,43 @@ export interface LiuyaoConclusion {
   timing: string[] | null
   timingRule: string | null
   condition: string | null
+  /* 以下仅第三批条目返回，空值省略 */
+  book?: string
+  /** 「12」「12-13」或「L5-18」 */
+  page?: string
+  pageType?: 'PDF' | 'LINE'
+  chapter?: string
+  ocr?: boolean
+  ocrNotice?: string
+  lineage?: string
+  relation?: 'new' | 'variant' | 'alternative'
+  relatedTo?: string[]
+  note?: string
+  /** 分歧点名称，对应 LiuyaoSystemConflict.point */
+  conflicts?: string[]
+  /** CHANGED 时 positions 指变卦爻位 */
+  boardSide?: LiuyaoBoardSide
+}
+
+export interface LiuyaoSystemConflict {
+  point: string
+  note: string
+  ruleIds: string[]
+}
+
+export interface LiuyaoModuleStat {
+  total: number
+  evaluable: number
+  reference: number
+}
+
+export interface LiuyaoTriggerMapping {
+  rules: number
+  mapped: number
+  degraded: number
+  exactOccurrences: number
+  recombinedOccurrences: number
+  degradedReasons: Record<string, string>
 }
 
 export interface LiuyaoGanZhi {
@@ -1161,6 +1216,7 @@ export interface LiuyaoResult {
   patterns: LiuyaoPatterns
   castingNotes: string[]
   disclaimer: string
+  context?: LiuyaoAskContext | null
 }
 
 export interface LiuyaoTopicInfo {
@@ -1179,6 +1235,7 @@ export interface LiuyaoTopicInfo {
   notes: string
   order: number
   ruleCount: number
+  subscenes?: string[]
 }
 
 export interface LiuyaoHexagramInfo {
@@ -1215,6 +1272,7 @@ export interface LiuyaoReference {
   hexagrams: LiuyaoHexagramInfo[]
   methodNotes: LiuyaoConclusion[]
   levels: Record<string, string>
+  conflicts?: LiuyaoSystemConflict[]
 }
 
 export interface LiuyaoVersion {
@@ -1235,4 +1293,6 @@ export interface LiuyaoVersion {
   modules: Record<string, number>
   xiang: Record<string, number>
   loadedAt: string
+  moduleStats?: Record<string, LiuyaoModuleStat>
+  triggerMapping?: LiuyaoTriggerMapping
 }

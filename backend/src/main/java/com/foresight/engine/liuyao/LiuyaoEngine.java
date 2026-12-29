@@ -51,7 +51,16 @@ public class LiuyaoEngine {
                 dv = (int) set.rules.stream().filter(r -> r.side() != Side.SHARED).count();
         return new Version(set.version(), set.version(), n, n, set.ordered.size(), 8, set.topics.size(), set.documents,
                 set.documents, set.quotes, set.ruleQuotes, ev, n - ev, dv, Collections.unmodifiableMap(set.modules),
-                Collections.unmodifiableMap(set.xiangCounts), Times.format(set.loadedAt));
+                Collections.unmodifiableMap(set.xiangCounts), Times.format(set.loadedAt), stats(), set.mapping);
+    }
+
+    private Map<String, ModuleStat> stats() {
+        Map<String, ModuleStat> o = new LinkedHashMap<>();
+        for (var e : set.modules.entrySet()) {
+            int ev = (int) set.rules.stream().filter(r -> r.module().equals(e.getKey()) && r.when() != null).count();
+            o.put(e.getKey(), new ModuleStat(e.getValue(), ev, e.getValue() - ev));
+        }
+        return o;
     }
     public List<TopicInfo> topics() { return List.copyOf(set.topics.values()); }
     public Reference reference() { return set.reference; }
@@ -108,8 +117,15 @@ public class LiuyaoEngine {
         boolean edge = Math.abs(mod - 23 * 60) <= 15 || Duration.between(ldt(prev.getSolar()), time).toMinutes() <= 30
                 || Duration.between(time, ldt(lu.getNextJie(false).getSolar())).toMinutes() <= 30;
         int yb = ZHI.indexOf(ygz.charAt(1));
-        Analysis main = new Analysis(b, new Analysis.Ctx(topic, target, ov != null, zhu, gender, question, yb, edge));
-        Analysis alt = new Analysis(b, new Analysis.Ctx(topic, target, ov != null, !zhu, gender, question, yb, edge));
+        String sub = clean(req.subscene()), dom = clean(req.dominantValue()), hz = clean(req.horizon());
+        if (sub != null && !set.subscenes.known(sub)) throw ApiException.invalid("subscene", "不支持的细分场景");
+        if (dom != null && !List.of("年", "月", "日", "时").contains(dom)) throw ApiException.invalid("dominantValue", "主事四值应为年、月、日或时");
+        if (hz != null && !List.of("一日内", "数日", "一日至一月", "一月至一年", "一年以上", "近期", "远期").contains(hz))
+            throw ApiException.invalid("horizon", "不支持的时间跨度");
+        Subscenes.Resolved ss = set.subscenes.resolve(sub, topic, question, ov != null && target != Analysis.SHI);
+        var ask = new Analysis.Ask(ZHI.indexOf(hgz.charAt(1)), ss.values(), dom, req.isMajorMatter(), hz);
+        Analysis main = new Analysis(b, new Analysis.Ctx(topic, target, ov != null, zhu, gender, question, yb, edge, ask));
+        Analysis alt = new Analysis(b, new Analysis.Ctx(topic, target, ov != null, !zhu, gender, question, yb, edge, ask));
 
         Ganzhi gz = new Ganzhi(ygz, mgz, dgz, hgz, ygz, mgz, dgz, hgz, zhi(b.m), dgz, List.of(zhi(b.k1), zhi(b.k2)),
                 zhi(yb), zhi(b.m), gan(b.dg), zhi(b.d), hgz.substring(1), wx(elem(b.m)), wx(elem(b.d)),
@@ -123,7 +139,7 @@ public class LiuyaoEngine {
         if (ov == null && topic.equals("auspicious_date")) notes.add("择吉用神随所择之事而定，未指定时暂以世爻为用神。");
         return new DivineResult(set.version(), req.method(), METHOD_NAMES.get(req.method()), info.code(), info.title(), question,
                 Times.format(time), school, zhu ? "朱辰彬古卜体系" : "通行口径", gz, Arrays.stream(v).boxed().toList(),
-                view(b, false), b.c == null ? null : view(b, true), gs, yongshen(main, info, def), sections(main, alt), pt, notes, LiuyaoRuleSet.DISCLAIMER);
+                view(b, false), b.c == null ? null : view(b, true), gs, yongshen(main, info, def), sections(main, alt), pt, notes, LiuyaoRuleSet.DISCLAIMER, new AskContext(ss.values(), ss.source(), dom, req.isMajorMatter(), hz));
     }
 
     Board board(int[] v, String month, String day) {
@@ -289,14 +305,25 @@ public class LiuyaoEngine {
             if (p == null) continue;
             hits.computeIfAbsent(r.side() == Side.SHARED || r.side() == mine ? r.section() : "alt", k -> new ArrayList<>()).add(new Hit(r, p));
         }
+        List<Conclusion> more = take(hits, "xiangInsights", mine);
         List<Conclusion> xi = insights(main);
-        xi.addAll(take(hits, "xiangInsights"));
-        return new Sections(take(hits, "wangshuai"), take(hits, "dongbian"), take(hits, "topicReadings"), take(hits, "yingqi"),
-                take(hits, "advanced"), xi, take(hits, "alt"));
+        xi.addAll(more.subList(0, Math.min(more.size(), LIMIT - xi.size())));
+        return new Sections(take(hits, "wangshuai", mine), take(hits, "dongbian", mine), take(hits, "topicReadings", mine),
+                take(hits, "yingqi", mine), take(hits, "advanced", mine), xi, take(hits, "alt", theirs));
     }
 
-    private static List<Conclusion> take(Map<String, List<Hit>> hits, String k) {
-        return hits.getOrDefault(k, List.of()).stream().sorted(Comparator.comparingInt(h -> h.r().order())).limit(LIMIT)
+    static final int FILLER = 3;
+
+    /** 具体卦象命中 → 所选主体系（另说中为其相对的主体系）→ 古籍原典 → 指向具体角色者。 */
+    static Comparator<Rule> ranking(Side primary) {
+        return Comparator.<Rule>comparingInt(r -> r.order() >= FILLER ? 1 : 0)
+                .thenComparingInt(r -> r.side() == primary ? 0 : 1)
+                .thenComparingInt(r -> r.classic() ? 0 : 1)
+                .thenComparingInt(Rule::order);
+    }
+
+    private static List<Conclusion> take(Map<String, List<Hit>> hits, String k, Side primary) {
+        return hits.getOrDefault(k, List.of()).stream().sorted(Comparator.comparing(Hit::r, ranking(primary))).limit(LIMIT)
                 .map(h -> h.r().view(h.pos())).toList();
     }
 

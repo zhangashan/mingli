@@ -8,7 +8,7 @@ import java.util.*;
 
 /** 已校验的六爻规则库。 */
 public final class LiuyaoRuleSet {
-    public static final String VERSION = "liuyao-1.0.0";
+    public static final String VERSION = "liuyao-1.1.0";
     static final String DISCLAIMER = "本结果依据「知微札记」整理的传统历法与六爻古籍研习资料生成，仅供文化参考与方法研习，"
             + "不构成对现实事项的预测或建议，也不替代医疗、法律或财务等专业意见。";
 
@@ -16,7 +16,8 @@ public final class LiuyaoRuleSet {
 
     record Rule(String id, String module, String category, String section, String topic, String title, String level,
                 String sourceLevel, String text, String plain, String source, String sourceFile, String quote,
-                Condition when, String descriptive, Side side, int order, List<String> timing, String timingRule) {
+                Condition when, String descriptive, Side side, int order, List<String> timing, String timingRule, Extra x) {
+        boolean classic() { return x != null && x.classic(); }
         Conclusion view(List<Integer> pos) {
             String[] sc = switch (side) {
                 case SHARED -> new String[]{"COMMON", "通行"};
@@ -24,14 +25,28 @@ public final class LiuyaoRuleSet {
                 case ZHU -> new String[]{"ZHU_CHENBIN", "朱辰彬古卜体系"};
                 case OTHER -> new String[]{"OTHER", "一家之说"};
             };
-            return new Conclusion(id, title, level, text, plain, source, quote, category, section, sc[0], sc[1],
+            if (x == null) return plainView(id, title, level, text, plain, source, quote, category, section, sc[0], sc[1],
                     sourceLevel, pos, timing, timingRule, descriptive);
+            return new Conclusion(id, title, level, text, plain, source, quote, category, section, sc[0], sc[1],
+                    sourceLevel, pos, timing, timingRule, descriptive, x.book(), x.page(), x.pageType(), x.chapter(),
+                    x.ocrNotice() != null, x.ocrNotice(), x.lineage(), x.relation(), x.relatedTo(), x.note(),
+                    x.conflicts().isEmpty() ? null : x.conflicts(), x.changed() ? "CHANGED" : "MAIN");
         }
+    }
+
+    record Extra(boolean classic, String book, String page, String pageType, String chapter, String ocrNotice,
+                 String lineage, String relation, List<String> relatedTo, String note, List<String> conflicts, boolean changed) {}
+
+    private static Conclusion plainView(String id, String title, String level, String text, String plain, String source, String quote,
+                                        String category, String section, String school, String label, String sourceLevel,
+                                        List<Integer> pos, List<String> timing, String timingRule, String condition) {
+        return new Conclusion(id, title, level, text, plain, source, quote, category, section, school, label, sourceLevel,
+                pos, timing, timingRule, condition, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     record Xiang(String id, String category, String title, String text, String plain, String source, String quote) {
         Conclusion view(int pos) {
-            return new Conclusion(id, title, "FAIR", text, plain, source, quote, category, "xiangInsights", "COMMON", "通行",
+            return plainView(id, title, "FAIR", text, plain, source, quote, category, "xiangInsights", "COMMON", "通行",
                     null, pos > 0 ? List.of(pos) : List.of(), null, null, null);
         }
     }
@@ -48,6 +63,9 @@ public final class LiuyaoRuleSet {
     final Map<String, Xiang> xiang = new HashMap<>();
     final Map<String, Integer> modules = new LinkedHashMap<>(), xiangCounts = new LinkedHashMap<>();
     Reference reference;
+    final List<SystemConflict> conflicts = new ArrayList<>();
+    Subscenes subscenes;
+    TriggerMapping mapping;
     int quotes, ruleQuotes, documents, tolerantQuotes;
 
     public String version() { return VERSION; }

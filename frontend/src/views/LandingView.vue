@@ -6,6 +6,7 @@ import PillarsText from '@/components/profile/PillarsText.vue'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import Icon from '@/components/ui/Icon.vue'
 import Taiji from '@/components/ui/Taiji.vue'
+import { fmtCount, useLiuyaoStats } from '@/composables/useLiuyaoStats'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 import { GENDER_TEXT, RELATION_TEXT, TOPIC_GLYPH, formatDateTime, profilePillarsText } from '@/utils/bazi'
@@ -71,7 +72,6 @@ const SYSTEMS: SystemCard[] = [
   {
     seal: '梅花',
     tone: '',
-    badge: '新增',
     title: '梅花易数',
     subtitle: '《梅花易数》 · 本卦 · 互卦 · 变卦',
     desc: '宋·邵雍所传，以先天八卦数起卦，分时间、数字、字占、方位物象与手动排卦 5 种起卦方式，观三卦演变、辨体用生克与卦气旺衰，覆盖 18 类专题与综合研习。',
@@ -82,7 +82,6 @@ const SYSTEMS: SystemCard[] = [
   {
     seal: '六爻',
     tone: 'jade',
-    badge: '新增',
     title: '六爻纳甲',
     subtitle: '京房八宫 · 纳甲世应 · 用神旺衰',
     desc: '支持三钱摇卦、自动摇卦、时间起卦、数字起卦与手动排卦 5 种方式，按八宫装纳甲、世应、六亲、六神与伏神，对照月建日辰、旬空动变与 12 类专题条文。',
@@ -236,6 +235,19 @@ async function loadPersonal() {
 }
 
 onMounted(loadPersonal)
+
+/* 六爻统计取自 /meta/liuyao/version，未取到时保持不带数字的原文案 */
+const { stats: liuyaoStats } = useLiuyaoStats()
+const systemCards = computed<SystemCard[]>(() => {
+  const s = liuyaoStats.value
+  if (!s) return SYSTEMS
+  return SYSTEMS.map((c) => (c.to === '/liuyao' ? { ...c, highlights: [...c.highlights.slice(0, 2), `${fmtCount(s.rules)} 条规则 · ${s.topics} 类专题`] } : c))
+})
+const classicBooks = computed<ClassicBook[]>(() => {
+  const s = liuyaoStats.value
+  if (!s) return CLASSICS
+  return CLASSICS.map((b) => (b.seal === '六爻' ? { ...b, summary: `已接入 ${fmtCount(s.documents)} 份文献、${fmtCount(s.rules)} 条规则、${fmtCount(s.citations)} 处引文：用神旺衰、动变、专题断法、应期与类象，逐条标注出处。` } : b))
+})
 watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 </script>
 
@@ -295,7 +307,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
         </div>
       </header>
       <div class="systems-grid">
-        <RouterLink v-for="sys in SYSTEMS" :key="sys.title" :to="sys.to" class="card system-card">
+        <RouterLink v-for="sys in systemCards" :key="sys.title" :to="sys.to" class="card system-card">
           <div class="system-top">
             <span class="seal" :class="sys.tone">{{ sys.seal }}</span>
             <span v-if="sys.badge" class="system-badge">{{ sys.badge }}</span>
@@ -345,7 +357,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
       </header>
 
       <div class="classics-grid">
-        <article v-for="b in CLASSICS" :key="b.title" class="classic-book" :class="{ upcoming: b.upcoming }">
+        <article v-for="b in classicBooks" :key="b.title" class="classic-book" :class="{ upcoming: b.upcoming }">
           <span class="book-spine" aria-hidden="true"><i v-for="n in 3" :key="n" /></span>
           <div class="classic-head">
             <span class="seal" :class="b.tone">{{ b.seal }}</span>

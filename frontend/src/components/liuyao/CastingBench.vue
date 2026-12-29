@@ -2,7 +2,8 @@
 import { computed, onBeforeUnmount, reactive, shallowRef } from 'vue'
 import type { LiuyaoGender, LiuyaoMethod, LiuyaoRequest, LiuyaoSchool } from '@/api'
 import Icon from '@/components/ui/Icon.vue'
-import { COIN_VALUE_NAME, LINE_NAMES, METHODS, YONGSHEN_OVERRIDES, nowLocalInput, type TopicOption } from './liuyao'
+import AskDetailFields from './AskDetailFields.vue'
+import { askDetailParams, emptyAskDetail, type AskDetail, COIN_VALUE_NAME, LINE_NAMES, METHODS, YONGSHEN_OVERRIDES, nowLocalInput, type TopicOption } from './liuyao'
 import { HEXAGRAM_OPTIONS } from './hexagrams'
 
 const props = defineProps<{ topics: TopicOption[]; busy: boolean }>()
@@ -15,6 +16,8 @@ const school = shallowRef<LiuyaoSchool>('STANDARD')
 const yongshenOverride = shallowRef('')
 const datetime = shallowRef(nowLocalInput())
 const f = reactive({ num1: '', num2: '', num3: '', hexagramKey: '1-1', question: '' })
+const detail = shallowRef<AskDetail>(emptyAskDetail())
+const NO_SUBSCENES: string[] = []
 const manualMoving = shallowRef<number[]>([])
 const error = shallowRef('')
 
@@ -133,7 +136,7 @@ function build(): LiuyaoRequest | string {
   const q = f.question.trim()
   if ([...q].length > 100) return '备忘问题不能超过 100 字'
   if (q) req.question = q
-  return req
+  return { ...req, ...askDetailParams(detail.value) }
 }
 
 function submit() {
@@ -292,6 +295,8 @@ function lineClass(v: number | null) {
           <span class="counter small" :class="{ over: qLen > 100 }">{{ qLen }}/100</span>
         </div>
       </div>
+
+      <AskDetailFields v-model="detail" :subscenes="topicInfo?.subscenes ?? NO_SUBSCENES" :topic-title="topicInfo?.title ?? ''" />
 
       <p v-if="error" class="notice error" role="alert">{{ error }}</p>
       <div class="actions">

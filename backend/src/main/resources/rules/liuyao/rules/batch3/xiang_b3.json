@@ -1,0 +1,3714 @@
+{
+  "meta": {
+    "title": "知微札记·六爻类象、取象与一卦多断规则增量补强（第三批 Group B）",
+    "version": "1.0.0",
+    "batch": "batch3",
+    "group": "B",
+    "generatedAt": "2026-12-28T23:23:22-06:00",
+    "tone": "「知微札记」传统历法与古籍研习笔记，所述为传统术数的内部推演规则，仅供文化研习。",
+    "disclaimer": "本文为「知微札记」传统古籍研习笔记，整理六爻类象、取象方法与一卦多断的文献规则，仅供文化研习与方法对照，不作宿命论断，不替代医疗、法律、财务等专业意见。",
+    "sourceRoot": "sourceFile 相对 docs/liuyao/extracted/；page 为 OCR 文本【第N页】中的 PDF 页序，无页码的 txt 记作 L起-止 行号；sourceQuote 为 OCR 原文逐字摘录，多段之间以“……”连接。",
+    "ocrNote": "OCR 原文中“爻”多被识别为“芝、区、交、艾、受、文”等字，“卦”常作“封”“填”。sourceQuote 照录不改；text 与 plainText 使用规范字，无法确认之字标作 □。",
+    "count": 137,
+    "supplements": [
+      "rules/xiang/liushen_liuqin.json",
+      "rules/xiang/yaowei_and_dizhi.json",
+      "rules/xiang/wuxing_industries.json",
+      "rules/xiang/numbers_and_guashan.json",
+      "rules/batch2/xiang_supplement.json",
+      "rules/batch2/core_supplement.json",
+      "rules/batch2/topics_supplement.json",
+      "rules/core/wangshuai_and_dongbian.json",
+      "rules/topics/advanced_techniques.json",
+      "rules/topics/topics_rules.json",
+      "rules/topics/yingqi_rules.json"
+    ],
+    "supplementNote": "本文件为第三批 Group B（类象、取象与一卦多断）的增量补强，仅收录基线尚未覆盖或明确有别的规则。id 以 LY-B3B- 为前缀。基线爻位、地支、五行行业条目没有 id，凡只是补充这些条目而未对照某条带 id 规则的，记为 new。",
+    "categories": {
+      "quxiang_fangfa": "取象原理与多重取象",
+      "duoduan": "一卦多断与多样取用",
+      "shikong_dingwei": "时空、方位与卦宫定位",
+      "yaowei": "爻位与分占爻位",
+      "liuqin_xiang": "六亲与六神类象",
+      "ganzhi_wuxing": "五行干支类象",
+      "guaxiang": "卦象与卦名类象",
+      "yili_xiang": "易理状态取象",
+      "zhuanti_xiang": "专题取象：事业、财运、婚恋、天气、失物、诉讼、出行",
+      "zhaiju_xiang": "家宅取象",
+      "guagong_pingheng": "卦宫平衡法（另说）",
+      "sizhi_duangua": "四值断卦与能量流通（另说）"
+    },
+    "topics": {
+      "GENERAL": "综合",
+      "WEALTH": "求财",
+      "CAREER": "事业功名",
+      "MARRIAGE": "婚姻感情",
+      "HOUSING": "家宅阳宅",
+      "TRAVEL": "出行",
+      "LOST_ITEM": "失物",
+      "STUDY": "学业考试",
+      "COOPERATION": "合作谋事",
+      "HEALTH": "健康参考",
+      "AUSPICIOUS_DATE": "择吉",
+      "ANNUAL": "流年"
+    },
+    "levels": {
+      "GOOD": "象意或断法对所问之事偏有利",
+      "FAIR": "中性的定义、方法、类象对照或体系介绍；另说类体系规则统一记为 FAIR",
+      "MIXED": "利弊并存，或吉凶随所附条件而定",
+      "CAUTION": "象意偏于阻力或不顺，宜审慎"
+    },
+    "relations": {
+      "new": "基线未覆盖的新增规则",
+      "variant": "与 relatedTo 所列规则同源或主题相近，但补充或改变了条件、场景或步骤",
+      "alternative": "与 relatedTo 所列规则体系不同或结论相反的另一说法"
+    },
+    "whenSchema": {
+      "scope": "yao 逐爻求值；gua 整卦求值。每条规则隐含限定于其顶层 topic。conditions 为空数组时，表示在该专题内通用。",
+      "match": "all 表示全部满足",
+      "ops": [
+        "eq",
+        "ne",
+        "in",
+        "contains",
+        "gte"
+      ],
+      "scenario": "不能程序求值的规则，when 仅含 scenario。",
+      "evaluable": "每条规则均显式标注布尔值；true 对应条件对象，false 对应 scenario。条件只表示触发阅读该条的常见情形，细节以 text 为准。"
+    },
+    "conflictPolicy": "各家体系并存。《笑傲千年六爻》的卦宫平衡法与四值断卦整体属一家之说，一律标 alternative；李计忠、张鼎、贾秉然等家的特有技法标有 school。同一卦宜选用同一体系，不宜跨体系混算。《一卦多斷卦例技法精解》后段问答归属不定，不标 school。",
+    "sources": [
+      {
+        "file": "第3批/一卦多斷卦例技法精解..txt",
+        "school": "李计忠",
+        "pages": "1-384"
+      },
+      {
+        "file": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+        "school": "李计忠",
+        "pages": "1-26"
+      },
+      {
+        "file": "第3批/六爻面授课堂笔记 张鼎..txt",
+        "school": "张鼎",
+        "pages": "1-113"
+      },
+      {
+        "file": "第3批/六爻秘法点窍 贾秉然著.txt",
+        "school": "贾秉然",
+        "pages": "1-57"
+      },
+      {
+        "file": "第3批/笑傲千年六爻(1)  ..txt",
+        "school": "笑傲千年",
+        "pages": "1-137"
+      },
+      {
+        "file": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+        "pages": "1-96,209-319"
+      },
+      {
+        "file": "第3批/六爻地支六亲属性.txt",
+        "pages": "L1-440,L1524-1533,L3093-3290"
+      }
+    ],
+    "relationNote": "relatedTo 一律为已有规则 id 的非空数组，单个 id 也写成数组；new 不写此字段。"
+  },
+  "categories": {
+    "quxiang_fangfa": "取象原理与多重取象",
+    "duoduan": "一卦多断与多样取用",
+    "shikong_dingwei": "时空、方位与卦宫定位",
+    "yaowei": "爻位与分占爻位",
+    "liuqin_xiang": "六亲与六神类象",
+    "ganzhi_wuxing": "五行干支类象",
+    "guaxiang": "卦象与卦名类象",
+    "yili_xiang": "易理状态取象",
+    "zhuanti_xiang": "专题取象：事业、财运、婚恋、天气、失物、诉讼、出行",
+    "zhaiju_xiang": "家宅取象",
+    "guagong_pingheng": "卦宫平衡法（另说）",
+    "sizhi_duangua": "四值断卦与能量流通（另说）"
+  },
+  "fields": {
+    "rules[].topic": "规则字段，必填字符串。所适用的专题，取值为后端枚举：GENERAL、WEALTH、CAREER、MARRIAGE、HOUSING、TRAVEL、LOST_ITEM、STUDY、COOPERATION、HEALTH、AUSPICIOUS_DATE、ANNUAL。不针对专题的规则写 GENERAL。",
+    "rules[].evaluable": "规则字段，布尔。true 表示 when 为可程序求值的条件对象；false 表示 when 仅含 scenario。",
+    "rules[].page": "规则字段。单个 PDF 页用整数；跨页用字符串“起-止”；无页码的 txt 用字符串“L起-止”（行号自 1 起，含两端）。所述引文均在此范围内。",
+    "rules[].relation": "规则字段。与已有规则的关系：new / variant / alternative，含义见 meta.relations。",
+    "rules[].relatedTo": "规则字段，非空字符串数组。variant 与 alternative 必填，每项为基线规则的一个 id，单个 id 也写成数组；new 不填。",
+    "rules[].school": "规则字段，可选字符串。提出该说法的作者或体系；泛论内容或归属不定者不填。",
+    "rules[].when.scenario": "when 子字段。evaluable 为 false 时的适用情境说明，供人工或检索匹配。",
+    "isMoving": "明动。",
+    "isDayHe": "与日辰六合。",
+    "strength": "综合旺衰：旺 / 中和 / 衰。建议：月建生扶 +1、月克或月破 −1；日辰生扶 +1、日克 −1；合计>0 为旺，=0 为中和，<0 为衰。",
+    "role": "该爻相对所问之事的角色：用神、原神、忌神、仇神；世爻、应爻按爻位判定，可与前者并存。 心态卦中以子孙为用神。",
+    "isMonthHe": "与月建六合：爻支与月支六合。",
+    "isDayChong": "与日辰六冲。",
+    "isRareMotion": "独静或全动：明动爻数为 5 或 6。",
+    "duplicateCount": "同类六亲现数。",
+    "step": "当前分析阶段。方法类规则在进入该阶段时适用。本文件取值：取用、取象、总览、一卦多断、来意、卦意。取象＝推断具体事象，总览＝全卦总览，来意＝推测所问。",
+    "relationToHouse": "与二爻关系：该爻地支与二爻（宅爻）地支的关系：合 / 冲。",
+    "chongheTransition": "本变卦冲合转换。",
+    "shiLiuqin": "持世六亲：世爻所临六亲。",
+    "position": "爻位：1–6，自下而上。",
+    "element": "爻五行。",
+    "liushen": "六神：该爻所临六神：青龙 / 朱雀 / 勾陈 / 腾蛇 / 白虎 / 玄武。",
+    "palaceScope": "宫位内外：该爻所在单卦与总卦宫的关系及内外：本宫内卦 / 本宫外卦 / 他宫内卦 / 他宫外卦。",
+    "isTombBranch": "爻支为辰戌丑未。",
+    "isYuepo": "月破。",
+    "liuqin": "六亲：该爻的六亲（父母、兄弟、子孙、妻财、官鬼）。",
+    "guaName": "卦名：本卦卦名（六十四卦简称）。",
+    "inTomb": "存在入墓标记。",
+    "sanheFormed": "三合成局（虚一待用除外）。",
+    "sanheLiuqin": "成局六亲：已成三合局对应的六亲。",
+    "isJinTui": "含化进神或化退神。",
+    "monthDaySupport": "both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）。",
+    "caiInMainOnly": "财现位置：主卦与变卦现财情况：有主无变 / 无主有变。",
+    "yongToShi": "用神对世爻关系：用神对世爻的单向关系：生、克、同爻、无直接生克。",
+    "isXunkong": "旬空。",
+    "isBetween": "间爻：该爻位于世应之间（间爻）。",
+    "branch": "地支：该爻地支。",
+    "subscene": "细分场景：由提问方或意图识别给出的场景标签，用于限定落在近似专题下的规则。本文件取值：纠纷调解（诉讼纠纷，归 COOPERATION）、托人办事（归 COOPERATION）、天时占（天气，归 GENERAL）。"
+  },
+  "rules": [
+    {
+      "id": "LY-B3B-001",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "动爻衰弱方可被日合住",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isDayHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "动爻衰弱方可被日合住（适用：发动＝是；与日六合＝是；旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "书中问答：动爻在何种情况下才被日辰合住？答谓必是动爻衰弱之时。若动爻得月令而有力，日合只作加力，合不住。",
+      "plainText": "通常动爻被日辰合住算暂时受绊。这里加了一个条件，认为只有力量偏弱的动爻才会被绊住。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 333,
+      "sourceQuote": "那一定是动驻衰弱之时。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_013"
+      ]
+    },
+    {
+      "id": "LY-B3B-002",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "先合后冲须分事之已行未行",
+      "when": {
+        "scenario": "用爻逢合而动变化冲，需区分事情是否已在进行时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "用爻合而变冲，一般指将成而败，但非绝对：事未成而占，逢合为有阻，变冲为转而活动；事已在进行中，逢合为顺助，化冲则成而后败。吉凶仍在用爻。",
+      "plainText": "同样是先合后冲，要看事情开始了没有：还没办成时可能是障碍被冲开，已经在进行时则可能是先顺后散。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 334,
+      "sourceQuote": "答 :对 ! 但不是绝对的公式。……各此事已在运作之中, 用文厦合为顺助， 但\n因化症，成而合败。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_010"
+      ]
+    },
+    {
+      "id": "LY-B3B-003",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "月合日冲分作月内与月外",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isMonthHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月合日冲分作月内与月外（适用：角色＝用神；与月六合＝是；日冲＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "古法见月合日冲或月冲日合，多作日月影响相抵。此问答谓月合用爻表示本月事可成，但有日冲，出月后即应冲象。卦中与三传的每个信息都或多或少起作用，不可混为一谈。",
+      "plainText": "常见看法是月、日作用相反就互相抵消。这里改成按先后理解，本月看月令，过了这个月再看日冲的影响。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 334,
+      "sourceQuote": "其实，月合用文，表示此月事必\n成",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_WS_011"
+      ]
+    },
+    {
+      "id": "LY-B3B-004",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "月克日生先论月、后论日",
+      "when": {
+        "scenario": "用神受月克而得日生时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "月克日生为克处逢生，不利中有转机，占谋事为先阻后顺。次序上先看月克，卦中有通关则克力减轻；再看日生，卦中无仇神发动方见好转。月克日生之用爻，出月方解。",
+      "plainText": "这条把月克日生理解为先难后易，并给出先查月令、再查日辰的顺序。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 384,
+      "sourceQuote": "如占病得之，莉\n危有救 ; 占谋事得之，阻人后见顺。……月克日生用葡，出月方解。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_WS_010"
+      ]
+    },
+    {
+      "id": "LY-B3B-005",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "独静、全动仍以用爻为核心",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isRareMotion",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "独静、全动仍以用爻为核心（适用：独静或全动＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "六爻乱动或独静之卦多主事不顺，具体仍看用爻。古法以独静之爻为用神，问答作者称实践中应验甚少，应以用爻为核心，分析其上下之爻的作用与旺衰。",
+      "plainText": "遇到只有一爻不动的卦，这里主张不要改看那一爻，仍围绕本来的用爻分析。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 338,
+      "sourceQuote": "可是在许多实践中 ，\n应验甚少。理应以用文为核心",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-042"
+      ]
+    },
+    {
+      "id": "LY-B3B-006",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "用神两现取不空不破之旺者",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "用神两现取不空不破之旺者（适用：角色＝用神；同类现数≥2；分析阶段＝取用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "用神两现时，取不逢空、不逢破、不休囚而临日月旺相者为用。",
+      "plainText": "有一种通行取法偏向选逢空、逢破等异常的爻，这里恰好相反，优先选状态完好而有力的一爻。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 345,
+      "sourceQuote": "如用神两现时 ， 取不空或不破或不休办 '临日、\n月旺相者为用。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-002"
+      ]
+    },
+    {
+      "id": "LY-B3B-007",
+      "category": "zhuanti_xiang",
+      "topic": "WEALTH",
+      "title": "工薪重月令，店主重日辰",
+      "when": {
+        "scenario": "按工薪或店铺经营区分财运看法时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "上班族按月领薪，以财爻为工资，重月令对财爻的作用，官爻为上司或职位；店主注重每日生意，以子孙为用、兼看财爻，重日辰作用，应爻为顾客，官爻多作耗费是非。",
+      "plainText": "按月领薪的侧重月令，天天营业的侧重日辰，同一卦里的官爻在两种身份下含义也不同。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 334,
+      "sourceQuote": "上班族以财文移工资，月令对财文的作用很重要……同时，应文\n为顾客",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-008",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "合二爻为门，冲二爻为路",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relationToHouse",
+            "op": "in",
+            "value": [
+              "合",
+              "冲"
+            ]
+          }
+        ],
+        "summary": "合二爻为门，冲二爻为路（专题 HOUSING；适用：与二爻关系属合、冲）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "“合者为门，冲者为路”：与二爻相冲之爻多指宅外之路，依其卦支定方位，旺则路大热闹，休囚则路小清冷；与二爻相合之爻为门，初、三爻来合多为宅内门，四至六爻或三传来合多为宅外之门。",
+      "plainText": "除了固定用五爻看路，这套办法在全卦里找与第二爻相冲的爻当路、相合的爻当门。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 336,
+      "sourceQuote": "溃二文为路多指宅\n外之路……如初文、三文来合为所内门，四五六文或三传\n来全为近宅外之门。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-HOUSING-009"
+      ]
+    },
+    {
+      "id": "LY-B3B-009",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "分占爻位的多义随所问切换",
+      "when": {
+        "scenario": "同一宅爻位兼有多种含义、需择义时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "六爻如变色龙，针对不同之事即成占此事之卦。如二爻取母，则五爻相应为父，看二者生克冲合；二爻亦可随所问取书房、厨灶或房屋。同一爻信息繁多，宜分清主次。",
+      "plainText": "分占表里一个爻位列了很多对象，用法是按当前问题选定一种，并把其他爻位配套对应。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 335,
+      "sourceQuote": "八卦六文是变色龙， 针对不同的事，卦即变为占\n此事的卦了。……如二文为母对， 相应的五驻为父亲",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-052"
+      ]
+    },
+    {
+      "id": "LY-B3B-010",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "占宅冲合互变主改造前后之变",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "chongheTransition",
+            "op": "in",
+            "value": [
+              "六合变六冲",
+              "六冲变六合"
+            ]
+          }
+        ],
+        "summary": "占宅冲合互变主改造前后之变（专题 HOUSING；适用：冲合转换属六合变六冲、六冲变六合）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "占宅得六合为吉、六冲为不利。六合化六冲，指因入住或修造使环境转差；六冲化六合，指原先不佳，经改动修造而转好。",
+      "plainText": "这条把宅卦冲合的变化和装修、改建前后的变化联系起来。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 338,
+      "sourceQuote": "占风水得六合卦为吉，六冲卦为凶。……六合化\n六症是指因入宅或修造等事",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-HOUSING-005"
+      ]
+    },
+    {
+      "id": "LY-B3B-011",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "看阳宅的爻位次序",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "看阳宅的爻位次序（专题 HOUSING；适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "以六爻看阳宅，依次为：先看初爻，为房屋根基；次看上爻，为风气出入之口；再看二爻（宅）与五爻（人），宜相生相辅；最后看三爻（卧室）与四爻（窗）。",
+      "plainText": "这是问答中给出的看住宅卦顺序，从地基和外口看到人和内部房间。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": "360-361",
+      "sourceQuote": "首先看的是初文。因为初驻为房之根基……其次看六文。……再次看二文和五文",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-012",
+      "category": "ganzhi_wuxing",
+      "topic": "HOUSING",
+      "title": "阳宅中的地支形态取象",
+      "when": {
+        "scenario": "占阳宅以地支推断周边景物形态时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "问答所载：子水为长流水、细长河流；亥水为池塘湖水，形多圆大；寅木为有主干的树木；卯木为花草一类；戌土临阴爻为坑，临阳爻为穴。",
+      "plainText": "原文给几个地支补充了外形特征，火爻部分扫描残损较多，未予收录。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 345,
+      "sourceQuote": "子水为长流忆水，河流主细长……主圆大，袖木为树木 ， 有木杆的木……戌土史险文为坑，临阳文则为穴。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-062"
+      ]
+    },
+    {
+      "id": "LY-B3B-013",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "静墓只称有墓，透出方入",
+      "when": {
+        "scenario": "卦中用神之墓库安静不动时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "问答列出入墓诸式：墓神发动、三传见墓、动而化墓、用神伏于墓爻之下。卦中墓爻安静，只表示用神“有墓”，待该墓透于三传方称入墓。",
+      "plainText": "这里把伏在墓爻下面也算入墓，同时强调静止的墓爻只是潜在状态。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 365,
+      "sourceQuote": "只表示用文有莫",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-029"
+      ]
+    },
+    {
+      "id": "LY-B3B-014",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "四正逢合入库之象",
+      "when": {
+        "scenario": "子午卯酉与丑未戌辰相合、取收藏或分隔之象时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "子丑合入辰库、卯戌合入未库、辰酉合入丑库、午未合入戌库。四正所合者皆与库相关，亦有人直接作合库、入库论。文中在婚姻占里以此取分隔之象。",
+      "plainText": "四组六合恰好各自对应本三合局的库，有人把这种合当作收进仓库来理解。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 257,
+      "sourceQuote": "也有人把它\n直接归合库人库论。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-015",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "同一人诸卦信息相通之说",
+      "when": {
+        "scenario": "研习同一人多次起卦的看法时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "书中称同一人所起诸卦，卦虽不同，所反映的信息相通，关键在于断卦者如何提取。",
+      "plainText": "这是“同卦异而信息相同”一类经验观点，与一事一占的常规主张不同，仅供对照。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 262,
+      "sourceQuote": "反映出来的资讯都是相同的。关键在於断卦者如何提取资讯",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_002"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-016",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "取数以主数配变卦尾数",
+      "when": {
+        "scenario": "以卦例方式估算数额尾数时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "卦例问答示范：数额主体取用神或原神的五行数，并依旺衰取舍；尾数参看变爻或变卦上下卦数之和。作者同时提醒须看卦中具体组合，不可套用断语。",
+      "plainText": "这是个别卦例里的估数办法，整数看五行，零头看变卦，没有固定公式。",
+      "sourceFile": "第3批/一卦多斷卦例技法精解..txt",
+      "page": 353,
+      "sourceQuote": "那麻尾数如何看呢 ? 看变卦",
+      "relation": "variant",
+      "relatedTo": [
+        "num-07"
+      ]
+    },
+    {
+      "id": "LY-B3B-017",
+      "category": "liuqin_xiang",
+      "topic": "CAREER",
+      "title": "子孙持世一说主执法、武职",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          }
+        ],
+        "summary": "子孙持世一说主执法、武职（专题 CAREER；适用：持世六亲＝子孙）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李氏一说：子孙爻可代表公检法、部队等执法部门，子孙持世而旺，未必无职，反可取执法、武职之象。",
+      "plainText": "通常认为子孙持世不利于求职升迁，李计忠则提出另一看法，认为它也可能对应执法、军警一类岗位。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 13,
+      "sourceQuote": "子孙区代表公检法、\n  部队",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-CAREER-002"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-018",
+      "category": "liuqin_xiang",
+      "topic": "WEALTH",
+      "title": "子孙持世求财反主投入风险",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          }
+        ],
+        "summary": "子孙持世求财反主投入风险（专题 WEALTH；适用：持世六亲＝子孙）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "李氏一说：古书谓子孙持世旺相易得财，其实未必。子孙生财如拿现金投入，风险较大，又受兄弟、官爻牵制，故求财不以子孙持世为必然有利。",
+      "plainText": "通行看法把子孙持世当财源在手，作者却从“需要先投入本钱”的角度提醒风险。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 13,
+      "sourceQuote": "子孙生财是拿现金投资，风险大",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-011"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-019",
+      "category": "liuqin_xiang",
+      "topic": "WEALTH",
+      "title": "兄弟持世求财一说利合伙",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "兄弟"
+          }
+        ],
+        "summary": "兄弟持世求财一说利合伙（专题 WEALTH；适用：持世六亲＝兄弟）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李氏一说：兄弟持世并非无财，尤以兄弟、子孙俱旺为利求财，主投入较少、借助合作伙伴；其人多自尊心强、喜自由、好交友、求财心切。又谓兄弟临土者不取此论。",
+      "plainText": "常规断法认为兄弟持世不利求财。李计忠主张反过来看，认为这类组合可能擅长合作求财，但多带有合伙和竞争意味。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 18,
+      "sourceQuote": "兄弟旺相，子孙区也旺，利于求财……兄弟受持世不是没有财，是利于求财。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-045"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-020",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "断卦次序：卦象、六亲、爻位、动爻、世应",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总览"
+          }
+        ],
+        "summary": "断卦次序：卦象、六亲、爻位、动爻、世应（适用：分析阶段＝总览）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "断卦先看卦象及其旺衰；其次看六亲以知事；第三看爻位以定高低；第四看动爻，上下皆动则先看内卦动爻、后看外卦动爻，从内卦找根源；最后看世应所坐之宫及动爻与世应的关系。",
+      "plainText": "这是李计忠讲的看卦顺序：先整体卦象，再六亲、位置、变化，最后落到双方关系。内外都动时先从内卦找原因。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 14,
+      "sourceQuote": "断卦首先看卦象。卦象是万事的根本。……其\n次看六亲，万事六亲定……第四看动芝。动芝是卦的中心点。……看卦先看内卦找",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-042"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-021",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "二爻、五爻为一卦主体",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "position",
+            "op": "in",
+            "value": [
+              2,
+              5
+            ]
+          }
+        ],
+        "summary": "二爻、五爻为一卦主体（适用：爻位属2、5）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "二爻、五爻为一卦主体：二爻代表自身内部力量，五爻代表扶助之力与办事主体。断事先看二、五爻与世爻或用神的关系，相合为顺，休囚则难。",
+      "plainText": "李计忠把第二爻和第五爻放在首位，一个看作自身底子，一个看作外部助力。这与常用的“先看用神”的次序不同。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 15,
+      "sourceQuote": "是主人，\n    是办事的主体，特别关键。……无论断什么，\n  首先看二、五区，这是断卦根本方法。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-GENERAL-001"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-022",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "二、五爻临土多作阻力之象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "position",
+            "op": "in",
+            "value": [
+              2,
+              5
+            ]
+          },
+          {
+            "field": "element",
+            "op": "eq",
+            "value": "土"
+          }
+        ],
+        "summary": "二、五爻临土多作阻力之象（适用：爻位属2、5；五行＝土）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "李氏谓二、五爻临金木水火较好，尤以金水为佳；临土则多主阻力。土在五爻主不对路，宜另作打算。",
+      "plainText": "这是作者的经验说法：中位的两爻属土时，被认为办事阻力偏大。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 15,
+      "sourceQuote": "若是土就不好，阻力就大了。",
+      "relation": "new",
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-023",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "用神与二、五爻连续相生为顺",
+      "when": {
+        "scenario": "评估用神与二爻、五爻之间的生合关系时"
+      },
+      "evaluable": false,
+      "level": "GOOD",
+      "text": "用神与二爻、五爻连续相生最好，如五爻为金、二爻为水、用神为木。二、五爻可成三合而缺一支者，可选所缺之支的日子办事。",
+      "plainText": "作者看重用神和第二、五爻之间能否接力相生，并提到可借三合所缺的地支择时。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 15,
+      "sourceQuote": "用神与二莹五芝连续相生最好。",
+      "relation": "new",
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-024",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "六爻皆可作用，无闲神废神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总览"
+          }
+        ],
+        "summary": "六爻皆可作用，无闲神废神（适用：分析阶段＝总览）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "六个爻位是一个整体，都可用，不存在闲神、废神。第一看二五爻，第二看动爻，第三看最旺与最衰之爻。",
+      "plainText": "作者认为每一爻都有信息，并给出二五爻、动爻、最旺最衰爻三层重点。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 17,
+      "sourceQuote": "六个受位是个整体都是用神，不存在闲神……第二用神是动芝。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-037"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-025",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "合中带生主长久，合中带克主暂时",
+      "when": {
+        "scenario": "地支相合而兼有生或克，需判断关系久暂时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "凡合中带克多指暂时，如巳申合，宜一次办成；合中带生多指长久。作者又细分：午未合最稳，子丑合为土护水，不作克合论。",
+      "plainText": "通常合中带生只表示力量增强。这里进一步用生合、克合来区分关系能维持多久，并单列了子丑合的例外。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 16,
+      "sourceQuote": "凡是合中带克是指暂时的,合中带生的是长久的",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_012"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-026",
+      "category": "liuqin_xiang",
+      "topic": "COOPERATION",
+      "title": "办事占中六神的办事风格",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "托人办事"
+          },
+          {
+            "field": "position",
+            "op": "eq",
+            "value": 5
+          },
+          {
+            "field": "liushen",
+            "op": "in",
+            "value": [
+              "青龙",
+              "白虎",
+              "腾蛇"
+            ]
+          }
+        ],
+        "summary": "办事占中六神的办事风格（专题 COOPERATION；适用：细分场景＝托人办事；爻位＝5；六神属青龙、白虎、腾蛇）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "占办事，五爻临白虎非必主不利，多主当即拍板、直爽快速；临腾蛇多主绕弯、耗时；临青龙多主清高，一是一、二是二，未必通融。故曰吉星未必吉，凶神未必凶。",
+      "plainText": "问托人办事时，作者用六神描述对方的处事节奏，并提醒所谓吉神、凶神都要看具体场合。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 16,
+      "sourceQuote": "白虎是立即拍板……膳蛇是绕圈，时间长，要有思\n\n想准备。……青龙人清高，一是一",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-037"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-027",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "同一六亲重叠时按作用变通取用",
+      "when": {
+        "scenario": "所涉多人共用同一六亲、需要区分时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "如代问丈夫能否升迁，丈夫、职位、领导本皆属官。作者变通为以官为丈夫，本地者取内卦之官，以生官的财爻为领导，另以父母爻代表权威。",
+      "plainText": "几个人物都对应同一种六亲时，可以按内外卦和相互支撑的关系另找对应点。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 18,
+      "sourceQuote": "老公是官,升官也是官，……老公领导也是官，老公取官，在本地取内卦，取财芝为领导, 财旺\n官则旺，这就变通了",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-048"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-028",
+      "category": "guaxiang",
+      "topic": "CAREER",
+      "title": "卦宫对应行业大类",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "卦宫对应行业大类（专题 CAREER；适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "测来意或行业，看用神在何宫：服务行业以兑、离为主；事业单位以□卦、艮卦为主；执法部门以乾、震为主；坤、坎一般代表交通运输、公路行业。",
+      "plainText": "这是作者按卦宫粗分行业的经验对照，其中事业单位对应的一个卦名因扫描残损无法确认。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 19,
+      "sourceQuote": "一般说，服务行业以兑赴、离卦为主……公检法执法部门以乾卦、震卦为主……交通运输、公路行业等。",
+      "relation": "new",
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-029",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "冲合力看远近，紧贴者力大",
+      "when": {
+        "scenario": "比较两爻冲合作用大小时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "冲合之力与位置有关：紧贴者力大，相隔者力小。一爻既合冲神又生受冲之爻，可一身两用，但须发动方能救。",
+      "plainText": "作者认为两爻挨得越近，冲或合的影响越明显。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 19,
+      "sourceQuote": "冲也好，合也好，紧贴者力大，相隔就力小。",
+      "relation": "new",
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-030",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "自身旺衰决定生扶是否有益",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "原神"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "自身旺衰决定生扶是否有益（适用：角色＝原神；旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "本身旺方能生，本身休囚则有心无力。相生者多有一方条件较好，相合者不一定强，而多志趣相投。",
+      "plainText": "去帮助别人的一方自己要有力量，否则只是有心无力。这里特别用相生和相合区分“实力互补”与“志趣相投”。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 20,
+      "sourceQuote": "本身旺才能生，如本身弱休办是生\n\n不了的。……身衰生者",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-GENERAL-009"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-031",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "内卦主旧交，外卦主新识",
+      "when": {
+        "scenario": "同类两爻分处内外卦、需作取舍时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "相生之分内外：在内卦多主长久相助、老交情，在外卦较易变动。两种选择并存时，以内卦之爻为准，取其知根知底。",
+      "plainText": "作者在两个候选之间偏向内卦，把内卦理解为熟悉、长久的关系。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 20,
+      "sourceQuote": "内主老朋友，外主新朋友。……两个选择，以内芝为准。",
+      "relation": "new",
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-032",
+      "category": "zhuanti_xiang",
+      "topic": "MARRIAGE",
+      "title": "占婚间爻不动亦可通关",
+      "when": {
+        "scenario": "占婚姻世应相克，而间爻五行可通关时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "占婚姻，世应相克而中间有可通关之爻，亦可成；间爻不动亦能通关，但难称理想。作者又谓相克尚可调和，相冲较难。",
+      "plainText": "一般通关要求中间环节发动，这里作者放宽到静止的间爻也算有人斡旋。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 21,
+      "sourceQuote": "世应中间有通关，可成。……不动也一样，也能通关。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-073"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-033",
+      "category": "zhuanti_xiang",
+      "topic": "MARRIAGE",
+      "title": "婚姻先冲后合多作另结良缘",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "chongheTransition",
+            "op": "eq",
+            "value": "六冲变六合"
+          }
+        ],
+        "summary": "婚姻先冲后合多作另结良缘（专题 MARRIAGE；适用：冲合转换＝六冲变六合）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "占婚姻得先冲后合，作者解为先经历分离、后另觅合适对象，而非原配复合。",
+      "plainText": "通行说法把先冲后合读作先散后聚。作者在婚姻占里更倾向理解为换了一段新的关系。",
+      "sourceFile": "第3批/周易一卦多断点窍_李计忠着 页数297.txt",
+      "page": 21,
+      "sourceQuote": "不是俩人又复婚了，\n而是又找个上等婚姻。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-018"
+      ],
+      "school": "李计忠"
+    },
+    {
+      "id": "LY-B3B-034",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "一卦多断是一事一断的总和",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "一卦多断"
+          }
+        ],
+        "summary": "一卦多断是一事一断的总和（适用：分析阶段＝一卦多断）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张氏认为不论何卦都能反映自身的全部信息，一卦多断是一事一断的总和。一爻多用、卦内每爻都可看作某事的用爻，是一卦多断的精神所在。具体仍以各事用爻为主题展开。",
+      "plainText": "张鼎主张一卦可以拆成许多个单事来看，每一爻按不同事项充当用爻。这比只围绕所问之事展开的看法更宽。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 70,
+      "sourceQuote": "一封多断是一\n事一斯的总和……这是一封多断之精神所在。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-041"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-035",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "飞数取用：按五行数上下飞位",
+      "when": {
+        "scenario": "本宫无相应亲爻又无伏神，需以飞数定位六亲时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "以世爻或用神为起点，按所求六亲的五行数（水一、火二、木三、金四、土五）上下轮飞。上飞为小，下飞为大：如求父亲之位下飞，求子女、妻子之位上飞，并可连环递推。卦中已直接有此六亲者不用。已知本人排行时，亦可直接以世下一爻为兄、世上一爻为弟。",
+      "plainText": "飞数法从某一爻出发，按要找的人对应的五行数字移动几格来定位。既有规则只提到名称，这里补出具体算法。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "71-76",
+      "sourceQuote": "上飞为小,下飞为大。……均以一水二火三木四金五土上下轮飞。……封中直接\n有者,不用飞数",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-056"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-036",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "飞宫取用与连环推亲",
+      "when": {
+        "scenario": "需以某爻五行为坐标推及相关人事时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "飞宫以世爻或用爻五行为坐标，依生克重定六亲，含义同六亲，作辅助信息。又可连环推衍，如男占以生我者为父、父所克者为母、生父者为祖父。飞宫之爻不上卦可看伏神；卦中已有此六亲时不必再用。",
+      "plainText": "飞宫和六亲转换原理相同。张鼎补充了逐层推亲属的做法，并强调常规六亲已经出现时就不用这套办法。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "14-75",
+      "sourceQuote": "飞宫用丈与六亲取用的含义相同 ,以辅助信息。……当卦中有此\n六亲时,就不必用飞官丈了。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-044"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-037",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "六神取用：以所临之爻为用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "六神取用：以所临之爻为用（适用：分析阶段＝取用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "依六神所代表的人事物性质，以其临爻为用：占喜庆婚恋看青龙，占音信口舌看朱雀，占田产看勾陈，占惊扰之事看腾蛇，占伤病看白虎，占失窃看玄武，再以此爻展开分析。",
+      "plainText": "常规上六神只作修饰，张鼎在特定事项里直接把某个六神所在的爻当作分析中心。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "14-71",
+      "sourceQuote": "从六神所代表人事物的性质,以临芝取用。……以此区为用,展开分析。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-036"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-038",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "爻位与六亲重合取用",
+      "when": {
+        "scenario": "以爻位配合六亲定位家庭成员时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "爻位取用有重复，宜结合六亲与阴阳区别：财临二爻为妻，父临二爻为母，父临五爻为父，兄临三爻为兄长。排行可依爻位顺推，如三爻为兄长，则四爻、五爻依次次之。",
+      "plainText": "一个爻位可能对应好几个人，要看上面是什么六亲来确定。既有规则讲以爻位定六亲，这里补上爻位与六亲配合及排行顺延。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "71-76",
+      "sourceQuote": "如财临二区为妻子,父临二区为母亲……此应妆、交位与\n六亲结合取用之法。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-036"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-039",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "张氏爻位层级：二爻为次尊",
+      "when": {
+        "scenario": "以爻位比较地位层级时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "张氏分爻位层级：五爻为尊位，二爻为次尊之位，初爻为下位，上爻为高位、极位；三四爻为人位，四爻偏上，三爻偏下。",
+      "plainText": "这套排法把下卦中位的第二爻看作次一等的重要位置，和把二爻视为低位的说法不同。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "70-71",
+      "sourceQuote": "二区为次尊之位,初有卑位。……四区为人上人之位,三受为床、人下人之位",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-030"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-040",
+      "category": "duoduan",
+      "topic": "ANNUAL",
+      "title": "八卦配十二宫法",
+      "when": {
+        "scenario": "已知出生月支与时支，以终身卦作多方面参看时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "此法由紫微斗数演变。从出生月支（依节气）起子时，逆数至生时，所得之支为命宫。十二宫依次为命宫、兄弟、夫妻、子女、财帛、疾厄、迁移、交友、官禄、田宅、福德、父母，按世爻阴阳分布于主卦与变卦；静卦可以互卦代变卦。各宫宜结合与世爻的关系参看，仅作辅助。",
+      "plainText": "这是把紫微斗数的十二宫借到六爻上的一种辅助技法，用来把不同人生事项分配到各爻。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "17-76",
+      "sourceQuote": "以出生月(看交节) 为主,从此月上起子时,逆数到生……命宫一兄弟一夫妻……用互卦当成变封来排十二宫",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-041",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "用爻三维结构：天时、地利、人和",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总览"
+          }
+        ],
+        "summary": "用爻三维结构：天时、地利、人和（适用：分析阶段＝总览）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "以用爻为坐标点：年月日三传为天时，代表时运；所坐卦象为地利，代表生存环境；上下左右之爻象为人和，代表人事吉凶。三者是分析每个用爻所处状态的基本思路，其中爻象间的相互作用是断卦关键。",
+      "plainText": "分析一个爻时分三层：起卦时间看时运，所在卦看环境，爻与爻的互动看人事，其中爻间关系最重要。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "66-67",
+      "sourceQuote": "在用区的三维立体结构中,三传代表天时……是分析\n每个用交所处状态的基本思路。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-042",
+      "category": "guaxiang",
+      "topic": "GENERAL",
+      "title": "卦生用爻为卦气好",
+      "when": {
+        "scenario": "考察用爻与其所坐单卦的五行关系时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "论地利看所坐之卦旺衰及其与用爻的生克。卦旺则环境较好，卦衰则较差。用爻喜卦来生、不喜卦来克，比和有益；用爻生卦为泄气，用旺无妨、用衰不利。方位上以生用爻之卦方为有利。",
+      "plainText": "把用爻和它所在的单卦比较五行，用来描述处境是否顺遂。已有规则说卦宫是环境，这里给出了具体的生克看法。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 67,
+      "sourceQuote": "用居喜欢封之生,不喜欢封之克。……生用区的封方有利,克用区的卦方不利。……用与卦比和则益。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-045"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-043",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "卦位对应：主右变左、上前下后",
+      "when": {
+        "scenario": "以卦位判断空间左右前后时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "空间取象：内卦为下、为内，外卦为上、为外；主卦为右，变卦为左；上卦为前，下卦为后。",
+      "plainText": "除了常见的内外上下，这套讲法还把主卦、变卦对应到右和左。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 67,
+      "sourceQuote": "外封为上为外; 主卦为右,变封为左;上封为前,下封为\n\n后",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-025"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-044",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "年月日三传的层级取象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "年月日三传的层级取象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "用爻临太岁为近年之事，临月为近月之事，临日为眼下之事。年为远、月为近、日更近；层级上年为中央省级、月为区县级、日为乡镇级；辈分上年为长辈、月为同辈、日为晚辈；职场上年为总负责人、月为经理、日为同事。",
+      "plainText": "张鼎把年、月、日从大到小排成三个层级，分别对应时间、距离、行政级别和辈分。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 67,
+      "sourceQuote": "年为远,月为近,日为更近。……年为长辈,月为同辈,日为晚辈。……年为老板 ,老总,月为经理,日为同事。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-031"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-045",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "本宫他宫配内外卦分四级远近",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "palaceScope",
+            "op": "in",
+            "value": [
+              "本宫内卦",
+              "他宫内卦",
+              "本宫外卦",
+              "他宫外卦"
+            ]
+          }
+        ],
+        "summary": "本宫他宫配内外卦分四级远近（适用：角色＝用神；宫位内外属本宫内卦、他宫内卦、本宫外卦、他宫外卦）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "主事爻在本宫内卦为本地，他宫内卦为本地区，本宫外卦为本地区以外的本省内，他宫外卦为省外远方。动变由本宫入他宫为由近及远，反之由远及近。同书论财方时又作本宫外卦为本地区、他宫内卦为本省，次序略异。",
+      "plainText": "这里把宫位亲疏和内外卦组合成由近到远的四档。原书两处对中间两档的说法不完全一致，宜作粗略参考。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 53,
+      "sourceQuote": "主事芝在本宫内卦为本地,他宫内卦为本地区",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-067"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-046",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "卦象定大方向，爻象定小方向",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "卦象定大方向，爻象定小方向（适用：角色＝用神；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "以自家或某地为中心排八方：卦象代表大方向，地支爻象代表大方向中的小方向。主事爻发动而未被日月合住，看变爻定方位；逢合则以所合之支定。",
+      "plainText": "定方位时先用卦看大方向，再用地支在这个范围内细分。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "12-54",
+      "sourceQuote": "赴象代表大方向 ,芝象代表大方向中的小方向。……以自家为中心坐标点分八个方位。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-047",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "区分过去与未来的多种标志",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "区分过去与未来的多种标志（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "以占时年支或月支为基准，主事爻地支已过者为过去，未到者为将来。又阳动主过去、阴动主未来；飞神断过去，伏神断将来；主卦主现在或过去，变卦主未来；旬空、月破、入墓多断将来。",
+      "plainText": "作者汇总了几种判断事情发生在过去还是将来的线索，比单看阴阳发动更全。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 53,
+      "sourceQuote": "看卦中支神\n 是先来还是后到。……飞神断过去,伏神断将来。……主卦主现在或过去之事,变卦主未来之机",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-014"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-048",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "广义暗动：冲合刑害皆可引动",
+      "when": {
+        "scenario": "静爻受年月日或动爻的冲、合、刑、害时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "张氏取广义之动，含明动、暗动、动破、动散。静爻逢年月日冲、合、刑、害均可视为暗动，冲、刑力大，合、害力小；卦中动爻来引动者力量又次之。",
+      "plainText": "通行说法只把旺相静爻被日冲算作暗动。张鼎把合、刑、害也算作引动，只是力量有大小。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "24-55",
+      "sourceQuote": "其中以冲、刑的力量最大,合害的量力较小。……合毅区为全动,合动之力小于\n冲动",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-017"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-049",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "库爻逢月冲论库门开",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTombBranch",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "库爻逢月冲论库门开（适用：临库支＝是；月破＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "辰戌、丑未互冲，不论真破无用，论冲动、墓开。若日月同冲一库爻，则论墓被冲破。",
+      "plainText": "作者认为土爻被月令冲开时，通常看作仓库开门，而不是力量全失；日月一起冲才算冲破。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 56,
+      "sourceQuote": "库区\n逢月冲不论月破,论库门开。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_PA_001"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-050",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "临库六亲的场所类象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTombBranch",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "临库六亲的场所类象（适用：临库支＝是；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "临库表示是什么库，入库表示入谁的库。财临库为银行、存折、钱包；父临库为房子、仓库、车库；子孙临库为商店、学校；官临库为办公室；兄弟临库为出租屋或他人之房。库爻旺为大库，休囚为小库；库受克或逢刑，表示库中之物有问题。",
+      "plainText": "地支本身是辰戌丑未时，按上面的六亲来推断是哪类储藏或聚集场所。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 20,
+      "sourceQuote": "财临库表示银行、存折、钱包……孙临库表示商店、学校,官临库表示办公\n室,兄临库表示出租宅、别人的房子。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-009"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-051",
+      "category": "duoduan",
+      "topic": "GENERAL",
+      "title": "测来意兼看初爻心事与多现六亲",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "来意"
+          }
+        ],
+        "summary": "测来意兼看初爻心事与多现六亲（适用：分析阶段＝来意）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "测来意参看：初爻为心事；应爻为所问之事；世爻所带六亲六神及其所合；动爻、伏神、逢空月破之爻；卦中多现的六亲。综合比较，于理胜处取之。作者亦言测来意似是而非者多，一般不宜主动去测。",
+      "plainText": "在常见的几处线索之外，又加上第一爻代表心事、出现最多的六亲两项，并提醒这类推断容易出错。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "20-74",
+      "sourceQuote": "封中出现多的六亲。……理胜处取之。……一般情况下最\n好不要都测来意。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-054"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-052",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "卦身为事体，生卦身者可察来意",
+      "when": {
+        "scenario": "以卦身辅助占来意时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "入卦之卦身可看作卦主形貌，配六神察性格。不论卦身上卦与否，可依其所带六亲测来意，如临财为求财、临官父为工作事业。又可看生卦身之爻相对世爻为何亲，以推所问。",
+      "plainText": "除了看卦身本身，作者还看生助卦身的五行对世爻是什么关系，借此推测来意。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 28,
+      "sourceQuote": "配合六神可以判断卦主的性格特征。……从其带六亲上\n看是何事。",
+      "relation": "variant",
+      "relatedTo": [
+        "gs-13"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-053",
+      "category": "duoduan",
+      "topic": "ANNUAL",
+      "title": "终身卦大小限：每爻十年",
+      "when": {
+        "scenario": "研习终身卦行限之法时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "张氏大限主卦管六十年，每爻十年，自世爻起，阳顺阴逆；变卦亦管六十年，自变卦世爻起。小限每爻一年。限爻宜旺而与世生合，大限与小限同临一爻时作用较显。",
+      "plainText": "常见行限以每爻五年计，这里是每爻十年、主变两卦接续。仅作为方法对照。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 22,
+      "sourceQuote": "每受管 10 年,均从世丈起……变卦管 60 年,从变封世交起,顺逆同主封。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-048"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-054",
+      "category": "liuqin_xiang",
+      "topic": "WEALTH",
+      "title": "区分破财与耗财、求财与财运",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [],
+        "summary": "区分破财与耗财、求财与财运（专题 WEALTH，该专题内通用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "破财指经营亏损、受骗、纠纷等意外损失；耗财指购物、置房、婚庆及日常开支。求财问某一笔的得失，多为短期；财运问个人财气起伏，须结合流年流月。",
+      "plainText": "作者提醒先分清是意外损失还是正常开销，以及问的是一笔钱还是一段时间的收入状况。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 29,
+      "sourceQuote": "求财指求某财,讲的是得与失。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-055",
+      "category": "zhuanti_xiang",
+      "topic": "WEALTH",
+      "title": "工薪与生意财运取用不同",
+      "when": {
+        "scenario": "按求测者身份为工薪或经商来看财运时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "工薪族逢财、官或父母旺相之年月为顺，兄弟、子孙多指竞争者；经商者逢财、子孙或世爻旺相之年月为顺。兄弟爻若有旺相子孙通关，反不劫财。",
+      "plainText": "领工资的人看财、职位和单位，做生意的人看财、货源和自身。两种身份的取用重点不同。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 30,
+      "sourceQuote": "对于工薪族,运气上,行财、官或印旺相的流年.月为",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-056",
+      "category": "zhuanti_xiang",
+      "topic": "CAREER",
+      "title": "调动以内外宫辨内调外调",
+      "when": {
+        "scenario": "占工作调动，看官爻动变后所在之宫时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "占调动，世爻为本人，父母为调令、单位，官爻为职务。动变后在本宫卦为内调，在他宫卦为外调。找人相助看生合世爻之爻。",
+      "plainText": "问调动时，作者用调动后落在本宫还是他宫，区分内部调动和对外调动。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 31,
+      "sourceQuote": "他\n富卦者,为外调。……一般以父芝为调令",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-057",
+      "category": "zhuanti_xiang",
+      "topic": "COOPERATION",
+      "title": "推断主诉一方",
+      "when": {
+        "scenario": "占诉讼需分辨哪一方主动时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "辨诉讼主动方看世应与动爻：世动、世克冲应或动爻在世方，多为世方主动；应方同理；动爻较多的一方亦多为主动方。",
+      "plainText": "传统上用哪边发动、哪边去克冲对方，来推测是谁先提出争议。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "34-35",
+      "sourceQuote": "世动为原告,应动为原告。……动区在世方,世为原告……动区多之方为原告。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-058",
+      "category": "zhuanti_xiang",
+      "topic": "COOPERATION",
+      "title": "诉讼卦六亲与八卦类象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "诉讼卦六亲与八卦类象（专题 COOPERATION；适用：细分场景＝纠纷调解；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "占讼：父母为诉状、文书、法院与判决；官鬼为裁判者，多现主升级；妻财为理，亦为诉讼费用；兄弟为阻碍破费；子孙为和解之神，在何方动即何方想和解。卦象上□为公司之讼，震为冲突，兑为口舌，坎为险陷，坤为牵涉众人，艮为难解，□为生意纠纷，离为侵权与名义之争。",
+      "plainText": "这是诉讼类问题里各种角色和争议性质的传统对照，仅供了解古法，实际事务应以法律意见为准。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 35,
+      "sourceQuote": "财芝为理,也代表经济诉讼费。……震为冲突,兑为官司口舌是非……孙交旺动,此官司易解。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-059",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "内卦为宅外卦为人，参二五爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [],
+        "summary": "内卦为宅外卦为人，参二五爻（专题 HOUSING，该专题内通用）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "占宅以内卦为宅、外卦为人：内生外吉，内外比和吉，外生内平平，内克外不利。又参二爻（宅）与五爻（人）：内克外而二生五则不至太差，内生外而二克五则为顺中藏阻。",
+      "plainText": "先从上下卦看宅与人的大关系，再用第二、五爻核对，两层不一致时取折中。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 39,
+      "sourceQuote": "又内封为宅,外卦为人,内生外吉……外生内平平,内克外凶,此从大象\n\n上看。……内克外,二生\n五",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-060",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "以子孙爻为路的形态取象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "子孙"
+          }
+        ],
+        "summary": "以子孙爻为路的形态取象（专题 HOUSING；适用：六亲＝子孙）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "子孙在外卦为宅外之路，在内卦为宅内走道。旺为大路，休囚为小路；临子午卯酉为正路，临寅申巳亥为偏斜路；与二、世、五爻成三合为环形路；临勾陈为分叉路。",
+      "plainText": "作者以子孙爻描述道路的大小和走向，是对“子孙为走廊”的扩展。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "40-41",
+      "sourceQuote": "孙妆在外卦时 ,为宅外之路;在内卦时为宅内走道。……孙临子午卯西交为正路",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-034"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-061",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "父母所临定坐向",
+      "when": {
+        "scenario": "占宅需推断坐向时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "定坐向可以父母爻地支结合三四爻门户，或以父母、世爻坐卦与应方参定。父母在内卦为坐、在外卦为向，如内卦父临午为坐南朝北。作者强调法无定法。",
+      "plainText": "常见做法以世爻定坐向，这里另外提供以父母爻所在内外卦来判断的办法。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 41,
+      "sourceQuote": "父在内封为坐,外封为向,父临午区,为坐南朝北……法无定法,灵活取舍。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-HOUSING-011"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-062",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "宅临应或化兄弟主他人产权",
+      "when": {
+        "scenario": "占房屋或店铺是否自有时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "卦例中二爻或内卦为宅，临应方、动而化兄弟，多取租用或产权属他人之象；内卦非本宫，多为非祖居。",
+      "plainText": "在作者的卦例里，代表房屋的爻落在应方或变成兄弟爻，常被解释为租来的或属于别人。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "26-42",
+      "sourceQuote": "内封为宅,临应方主别人,表示\n餐馆的房产权是别人的。……因内封为宅,非本宫卦,故非祖居。",
+      "relation": "new",
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-063",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "先自设问题，再于卦中求答",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "一卦多断"
+          }
+        ],
+        "summary": "先自设问题，再于卦中求答（适用：分析阶段＝一卦多断）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "断卦宜善于自提问题，再从卦爻中找答案。如占开店，依次问附近有无竞争、店面是租是买、外部环境如何、是否合作等。",
+      "plainText": "围绕一件事先列出几个具体小问题，再逐个到卦里找对应信息。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 26,
+      "sourceQuote": "在断卦时要善于给\n自己提问题 ,然后从封艾里找答案",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-039"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-064",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "一事有一证即可下断",
+      "when": {
+        "scenario": "同一事项有多条线索可选时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "张氏认为，为证明一事而刻意凑足两三条依据并无必要，有一条明确依据即可判断。",
+      "plainText": "这和“至少两种信息相合才下结论”的通行建议相反，属于作者的个人经验。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": 27,
+      "sourceQuote": "其中只要能看出一条就\n足够证明此事。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2B-002"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-065",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "因地因时因人取象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "因地因时因人取象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张氏称理为“易理加事理”。诸象可单用或两象合用，须结合常理、季节、地域与时代：如冬占震卦无雷则以风动代之，古占难产之说亦须随医学进步而调整。",
+      "plainText": "解读卦象要放回具体时代和现实环境，不能照搬古代的结论。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "63-64",
+      "sourceQuote": "所以断圭上要结合时代的发展。……在断卦中,对于各种象,有单独使使用,有两象综合\n使用,要结合常理去沦述",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_026"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-066",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "以变爻作用他爻论后续影响",
+      "when": {
+        "scenario": "占事结果已定，再看其对其他方面的影响时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "动爻为起因，内外卦及主变卦生克为发展大象，变卦为结果。再以变爻对主卦其他爻的生克冲合刑害，论此结果带来的其他影响。",
+      "plainText": "通行规则认为变爻只作用于本位。这里把它对其他爻的关系用来观察事情的连带影响。",
+      "sourceFile": "第3批/六爻面授课堂笔记 张鼎..txt",
+      "page": "56-57",
+      "sourceQuote": "从变卦看事情的结果。……以论结\n果的其它影响。……论开店后他事的影响。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-063"
+      ],
+      "school": "张鼎"
+    },
+    {
+      "id": "LY-B3B-067",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "易理为常、易象为变，随所问活取",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "易理为常、易象为变，随所问活取（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "易学有常有变，易理为常，易象为变。“活变”主要指易象。如乾卦类象众多，占亲人取父，占国事取君，占动物取马，须依所测之事取其一。五行、六亲、六神同理。",
+      "plainText": "同一符号往往有许多类象，传统研习主张按所问的事情挑选对应的一项，理解取象原理比硬背条目更重要。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 15,
+      "sourceQuote": "易理为常。 而易象为变。……这就需要“活变” 根据你预测的内容来进行取象，算亲人乾封就……代表父亲，算国家大事则代表君主，算动物则代表马等等，根据……不同的事情，取不同的象，灵活应用。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-001"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-068",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "八卦取象两途：依形与依性",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "八卦取象两途：依形与依性（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "八卦取象有两种原则：一依卦形，如离卦上下为阳、中间为阴，取外硬内软的甲壳类，类于汉字象形；二依卦性类比，如乾为天，天高在上，故类比为君、为首，类于汉字会意。",
+      "plainText": "卦象既可以按卦画的形状联想，也可以按卦的性质类推。作者把这两种思路分别比作汉字的象形和会意。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 16,
+      "sourceQuote": "八卦取象的原则有两种，一种是依据在的形象，……这种方法类似于汉字的象形结构。……是依据每个卦的性质，进行类比\n   取象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-003"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-069",
+      "category": "quxiang_fangfa",
+      "topic": "GENERAL",
+      "title": "阴阳取象的基本对照",
+      "when": {
+        "scenario": "以阴阳属性区分事物的表里、明暗、动静时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "阴阳有共生之性。取象上，时间以昼与春夏为阳、夜与秋冬为阴；空间以上、外为阳，下、内为阴；气候以暑热干燥为阳、寒凉湿润为阴；又以轻清、光明、上升为阳，重浊、幽暗、下降为阴。",
+      "plainText": "阴阳是一组相对的分类：通常明亮、在外、偏上、温暖、向上的一面归阳，相反的一面归阴。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 32,
+      "sourceQuote": "阳为上，阴为下，阳为外，阴为内。……阳为上升，阴为下降。",
+      "relation": "new",
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-070",
+      "category": "guaxiang",
+      "topic": "GENERAL",
+      "title": "本宫主自家、他宫主外人",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "本宫主自家、他宫主外人（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "此书所称卦宫多指上下单卦所在之宫，总卦宫另称“大象”。单卦与总卦宫相同为本宫，不同为他宫。本宫一般代表本人、自家，他宫一般代表他人、别家；如兄弟在本宫多取兄弟姐妹，在他宫多取朋友同事。可与内外卦合看。",
+      "plainText": "这是一种辅助分辨亲疏的办法：落在与总卦宫相同的单卦里偏向自家人，落在其他单卦里偏向外人。它主要用来区分同一六亲的不同所指。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 43,
+      "sourceQuote": "卦宫的用法一般是取“本宫”……本宫，就是……指单卦和总的卦宫是相同的……如果是在他宫，则代表是外人，\n   所以断为朋友同事。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-050"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-071",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "爻位以高低远近为总则，五爻为尊位",
+      "when": {
+        "scenario": "按爻位推断位置、距离或层级时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "此书认为《周易》本经的三才、当位等法在六爻中大多不用，常用者为五爻尊位：占事业为领导，占学业为老师，占家庭为父亲。其余爻位取象的总则是自下而上，空间由低到高，距离由近到远。",
+      "plainText": "作者主张把爻位简化理解：越往上越高、越远，第五爻常代表做主的人。这与重视三才、当位的讲法有所不同。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 44,
+      "sourceQuote": "取象的原则是从下到上，依次代表空间上下\n   分布从低到高，以及距离分布从近到远。……比如算事业官运，五芝代\n   表领导，算学业五区代表老师，算家庭五芝代表父亲",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-026"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-072",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "十二地支取象一说，多依五行",
+      "when": {
+        "scenario": "以十二地支辅助取象时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "此书认为十二地支取象主要依据五行，与五行取象大体重复，故六爻应用一般只用五行，地支类象略作了解即可，如卯为花草繁茂之地、桥梁、道路，未为院子、田地、库房。",
+      "plainText": "作者对逐支细分的地支类象持保留态度，认为多数情况下看五行就够了，可作为与重视地支细分一派对照的观点。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 47,
+      "sourceQuote": "十二地支取\n   象主要的依据就是五行，和五行取象基本上是重复的",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2B-063"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-073",
+      "category": "guaxiang",
+      "topic": "GENERAL",
+      "title": "卦名须与所问明显相关方可取用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "卦意"
+          }
+        ],
+        "summary": "卦名须与所问明显相关方可取用（适用：分析阶段＝卦意）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "卦名取象一依卦的名称，二依《周易》卦辞爻辞。唯卦名与所测之事明显相关方可为用，无关者一般不用；且须在用神吉利的前提下，若用神不吉，卦名再好也不能断吉。",
+      "plainText": "只有卦名含义和所问的事确实搭得上，才拿来补充细节；成败仍以用神为准。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 49,
+      "sourceQuote": "卦名取象的依据，一是封的名称……明显和要算的事情有联系，才能为用，如果没有关……联，一般来说不用卦名。……如果用神不吉，再好的卦名也不能断吉。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-004"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-074",
+      "category": "guaxiang",
+      "topic": "GENERAL",
+      "title": "常用卦名取象举要",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaName",
+            "op": "in",
+            "value": [
+              "观",
+              "剥",
+              "大有",
+              "节",
+              "既济",
+              "革",
+              "师",
+              "贲",
+              "大畜",
+              "损",
+              "渐",
+              "解",
+              "恒",
+              "随",
+              "旅",
+              "未济",
+              "蒙",
+              "复",
+              "临",
+              "大壮",
+              "需",
+              "比",
+              "萃",
+              "蹇",
+              "小过"
+            ]
+          }
+        ],
+        "summary": "常用卦名取象举要（适用：卦名属观、剥、大有、节、既济、革、师、贲、大畜、损、渐、解、恒、随、旅、未济、蒙、复、临、大壮、需、比、萃、蹇、小过）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "观主观光、可见；剥主剥落；大有主收获；节主节制；既济主已成或将成，未济主未成；革主变革；师主兴师动众；贲主修饰；大畜主积蓄，占行人有挽留之象；损主损失；渐主渐进需时；解主问题得解；恒主恒久；随主跟随；旅主出行；蒙主不明；复主回复；临主临近；大壮主壮大；需主需求；比主亲密；萃主汇集；蹇主阻碍；小过主小过失。",
+      "plainText": "这是一组常见卦名字义的类象，只用来体会事情的大致倾向和细节，不单独决定结果。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": "50-51",
+      "sourceQuote": "有兴师动众之象……有修饰、装饰，喜欢打扮的象。……占行人主有人挽留。……是一种渐变的象。……有跟随的意思，占人失踪时跟随他人走了。……地雷复卦，复合、回复之象。……汇集、聚集的含义 。",
+      "relation": "new",
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-075",
+      "category": "liuqin_xiang",
+      "topic": "GENERAL",
+      "title": "六亲按人事与功能归纳取象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "六亲按人事与功能归纳取象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "凡能庇护我之人、物、事属父母，如房屋、衣服、契约、签合同、升学；制约我者属官鬼，如上级、官运；同伴及争利者属兄弟，物项如假肢、假牙；受我支配者属妻财，如货物、食物、报酬、获奖；受我庇护者属子孙，如药物、医疗器械、娱乐、技艺。",
+      "plainText": "六亲可以按和自己的关系来归类：保护我的、约束我的、与我并列竞争的、由我支配的、由我照顾的。作者又补充了兄弟对应假肢假牙等替代性器物。这里把取用归纳为庇护、制约、竞争、支配几类关系，并补充了现代器物。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": "40-41",
+      "sourceQuote": "几是能庇护我的人、物、事都是以父母区为用神。……凡是受我支配的人、物、事都是属于妻财芝的……凡是受我庇护的人、物、事都是以子孙区为用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-GENERAL-002"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-076",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "用神五行的形体取象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "用神五行的形体取象（适用：角色＝用神；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "用神临木旺相，多取身材修长之象；火色赤、形尖，旺相多取言语急速之象；土旺多取背圆、鼻大口方之象；金旺多取面方白净之象；水旺多取面色偏深、言语清和之象。太过不及则另看。",
+      "plainText": "传统文献会用五行的性质比拟人的外形特征，这里只作为类象知识保存，不能据此判断真实外貌。既有规则按地支分，这里按五行归纳。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 37,
+      "sourceQuote": "代表此\n   人身材修长……其人背圆腰……金旺相之时，其人面方白净……水旺相，其人面黑光彩……语言急",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-063"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-077",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "用神五行的性情取象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "用神五行的性情取象（适用：角色＝用神；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "木为仁，旺相主正直和顺、有上进心，过旺则固执；火为礼，主热情、喜修饰、多文采，不及则急躁；土主稳重、有耐心，过与不及则迟缓；金为义，主果断重义，过旺则冲动；水为智，主聪明缜密。",
+      "plainText": "这套说法把五行旺衰对应到性格倾向，旺相取长处、失衡取短处，属于传统性情类象。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 38,
+      "sourceQuote": "火为礼，旺相为人热情，喜修饰打扮……金为义，旺相则果断、重情义……水为智，旺相则聪明有心机，有经济头脑",
+      "relation": "new",
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-078",
+      "category": "shikong_dingwei",
+      "topic": "GENERAL",
+      "title": "四值为共同大环境，并分规模层级",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "四值为共同大环境，并分规模层级（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "卦象为空间因素，四值为时间因素。四值总体代表众人共有的大环境，类似“天时”：年如古代岁君，主最高层；月建主主管的大领导。引申到规模上，财爻临日辰为小富，临月建为中富，临太岁为大富。",
+      "plainText": "作者把四值看作所有人共处的外部环境，并按日、月、年的层级估计地位和规模。既有规则侧重职场上下级，这里扩展到了财的规模。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": "52-53",
+      "sourceQuote": "年月日时四值，代表的是一种大环境的因素……临月建为中富级别，临太岁为大富级别。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-048"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-079",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "旺衰为内因、生克为外因的取象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "旺衰为内因、生克为外因的取象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "贾氏以旺衰为内因、生克为外因：用神旺衰表示自身基础强弱；得生助为外来有利条件，受克为外来不利条件，内外因共同决定成败。",
+      "plainText": "这一派把卦爻自身的强弱看作内在条件，把其他爻的生克看作外部帮助或阻力。它和“卦内为内因、日月为外因”的划分角度不同。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 53,
+      "sourceQuote": "那就是生克为外因，而旺衰是内因。……内因和外因共同决定\n    事情的成败吉凶。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-055"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-080",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "入墓之象随有无克制而异",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "入墓之象随有无克制而异（适用：角色＝用神；入墓＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "入墓取象重在隐藏。卦中无克而用神入墓，如金玉藏于土中，不能出而为用；卦中有克，入墓又如藏于室中，有避克之功。",
+      "plainText": "同样是入墓，没有威胁时偏向才能被埋没，有威胁时偏向暂时躲避。已有规则偏重收藏保护和按旺衰区分，这里改以有无克制来区别。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 53,
+      "sourceQuote": "入墓的取象重点是隐藏。……而如果是卦中有克制，入墓又如同人藏于房子中……有避克的功能。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-009"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-081",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "月破取破损、冲突之象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "月破取破损、冲突之象（适用：月破＝是；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "月破取象为破坏、破损：占房屋有破漏之象，占物件有损坏之象；又主冲突、冲撞，亦有争执之象。",
+      "plainText": "除了表示力量受损，月破在取象时也常被理解为物件破损或双方冲突。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 54,
+      "sourceQuote": "月破的取象是破坏、破损，占房子代表房子有破漏，占物件\n  代表物件有损坏",
+      "relation": "new",
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-082",
+      "category": "yili_xiang",
+      "topic": "WEALTH",
+      "title": "三合成财局为聚众之财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheLiuqin",
+            "op": "eq",
+            "value": "妻财"
+          }
+        ],
+        "summary": "三合成财局为聚众之财（专题 WEALTH；适用：三合成局＝是；三合局六亲＝妻财）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "三合有聚众之意。三合成财局为聚众之财，如众人皆用其产品，故有财源较广之象。",
+      "plainText": "在求财问题里，三合财局被理解为来自多方、受众较广的收入。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 55,
+      "sourceQuote": "三合的意思是聚众……就是因为三合财局是聚众之财",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_SH_012"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-083",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "进神如初生待长，退神如盛极而衰",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isJinTui",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "进神如初生待长，退神如盛极而衰（适用：化进化退＝是；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "进神是久远长进之象，代表事物刚刚产生而可发展壮大；退神相反，指事物已至顶点、正处衰退之时。化吉者源源不断，化凶者目前虽好，稍后转弱。",
+      "plainText": "从取象看，化进像刚起步而有后劲，化退像高峰已过。已有规则只说进退都表示变动，这里补充了发展阶段的含义。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 56,
+      "sourceQuote": "进神是久远长进的象，代表事物刚刚产生，一定可以发展壮",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_JT_012"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-084",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "用神多现取事分两头之象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "用神多现取事分两头之象（适用：角色＝用神；同类现数≥2；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "用神两现或多现，除择一以断吉凶外，在取象上往往代表事分两头，两者都可作为定位的依据。",
+      "plainText": "同一用神出现不止一次时，可以留意事情是否同时牵涉两个方面。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 57,
+      "sourceQuote": "其实当用神两现的时候，往往代表事分两头的情况",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-004"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-085",
+      "category": "yili_xiang",
+      "topic": "TRAVEL",
+      "title": "归魂而用神动，只作心意不想出门",
+      "when": {
+        "scenario": "占出行得归魂卦而用神发动时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "归魂卦主归来，占行人来得快，占出行不想出门。但主要仍看用神：卦虽归魂而用神发动，仍有出门之象，归魂只表示自己不想出门。",
+      "plainText": "卦体类型只补充心态或背景，实际动向以用神为准。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 57,
+      "sourceQuote": "虽然卦是归屠，但是用神改动，就有出门的象，这个时候归……魂只是代表自己不想出门而已。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-023"
+      ],
+      "school": "贾秉然"
+    },
+    {
+      "id": "LY-B3B-086",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "以卦宫是否趋向平衡定吉凶",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、总览其体系时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "卦宫平衡法先在正反卦中选准有用爻之卦为用卦，再看卦爻对卦宫平衡的影响以定吉凶与应期。用爻主要用于选卦，判定吉凶时不再论用神强弱。诸爻能量汇集于世爻，只有世爻直接作用于卦宫。全书不用化进、化退、月破、原神、六神等，取象亦依五行生克。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行做法围绕用神是否得旺来判断，这里改为看整卦的能量经世爻传到卦宫后，卦宫是否趋向平衡。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 9,
+      "sourceQuote": "卦宫平衡法第一步，首先在正反封里选准有用受的卦作为用封……在以后判定吉凶上无需考虑用神的强弱",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-016"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-087",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "世应分辖三爻，间不作用",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、分析爻与爻的作用范围时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻、应爻各管本单卦三爻及其伏爻、变爻。同一辖区内隔爻一般不直接作用，须逐爻传递；伏爻优先作用于飞爻，变爻优先作用于动爻。两辖区各自作用完毕后由应爻传给世爻。应辖之爻够强时可经三四爻跨辖向前作用；所隔之字若在四值中已有关联，则可变通为间隔亦可作用。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行规则里动爻可以生克卦中任一爻，这里把作用路线限制在相邻的爻之间，并分出世、应两块辖区。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "11-12",
+      "sourceQuote": "伏芝优先向前作用于飞区。……关系遵循“间不作用”规则。……三区与四区是上下封宫交接处……变成“闻也作用”。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-015"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-088",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "三梯队与向前作用",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、确定能量传递方向时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻及其伏爻、变爻为第一梯队，同辖区内依与世爻的距离排第二、第三梯队；应辖内同样以应爻为第一梯队。后一梯队作用前一梯队、伏爻作用飞爻、变爻作用动爻，皆称向前作用，反之为向后作用。一般情况下能量只向前流动；四值中相关两支有直接或间接关系时，才可向后作用。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。这套体系要求能量一层层汇向世爻，只有特定条件出现时才往回走。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 14,
+      "sourceQuote": "必须先了解区的三个梯队理论。……应区对世艾优先作用……三梯\n挫对二梯队的作用也叫向前作用,反之叫向后作用。……变区对动区的运动叫向前运动",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-058"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-089",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "虚变爻及其作用限制",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、处理变卦中非本位发动所出之爻时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "主卦爻、伏爻及动爻真变出之爻为实爻；因同卦他爻发动而随变卦排出之爻为虚变爻。虚爻之间不作用，虚变爻可作用于实爻，实爻不作用虚变爻。虚实之间一般按反常关系论；若四值中两支紧邻或飞伏间已有同样关系，则转按实论。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行做法通常不计变卦中静位所对应的爻，作者则给这类爻另立“虚变爻”的名目和作用限制。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 14,
+      "sourceQuote": "虚变区跟实变区之间可以发生作用关系。……实芝与实芝之间可以作用。(实实可作用)\n               实变区不可以作用虚变艾。(实不作用虚)",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-056"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-090",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "干土不生金而论脆",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、处理土与金及两土宫的关系时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "未、戌为干土，不生申酉金，此关系称为“脆”；反之，申酉金对戌未则称耗。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行规则四土一律生金，这里认为干燥的未土、戌土反而损伤金。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 10,
+      "sourceQuote": "8、脆，……是干土，不生申金",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_016"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-091",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "刑只取未辰、丑戌两组",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、论刑时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "本书论刑，只限未土与辰土、丑土与戌土两组。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行的子卯刑、寅巳申刑、自刑等在这套体系里都不用，只保留两组燥湿土之间的刑。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 10,
+      "sourceQuote": "9、刑，本书局限于未土与",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-032"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-092",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "按阴阳同异分正偏六亲",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、区分同一六亲的正偏时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "以卦宫与爻支的阴阳同异分正偏：同为阳或同为阴为偏，一阴一阳为正。如某宫为阳，寅木为偏财，卯木为正财，其余六亲类推。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行六爻一般只分五种六亲。作者借四柱命理的正偏之分，把同类六亲再细分为两种。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 10,
+      "sourceQuote": "阳阳为偏, 寅木是偏财。……阴阳为正, 卯木为正财。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2B-052"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-093",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "世辖主家内六亲、应辖主外在人事",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、确定六亲所指时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻辖内之爻代表家内六亲及自身，如父母、兄弟、妻子、子女；应爻辖内之爻代表外在的人和物，如财物、文书车辆、朋友同事、工作。震宫所属八卦与此相反，理由是长子代父而称谓不可相混。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。常见的真假六亲按本宫、他宫来分，这里改按爻在世爻一侧还是应爻一侧来区分家内和家外。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "15-16",
+      "sourceQuote": "理解六亲含义时必须坚持: 内外有别， 世应有别的原则……属下八个卦世应宫……《震为雷》世区宫辖内之区代表外在六亲。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2B-050"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-094",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "正反卦中择一为用卦",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、选取用卦时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "每得一卦，并列出其阴阳全反的反卦（书称“反卦”，通常称错卦），从中选所需宫辖内有用爻者为用卦。两卦皆有时依次比较：用爻已上卦者；用爻与四值同字（“天人感应”，由时辰向年推算）；用爻在动或在变（“动必有因”）；动变信息切合所问者；再比世爻、应爻有无“天人感应”；最后取用爻与月令同性者。次序不可颠倒。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行做法只在所得之卦里找用神。作者另排出一个阴阳全部相反的卦，两相比较后选定一个来分析。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "17-19",
+      "sourceQuote": "我们应把正反两……假如两卦用芝均有“天人感应”信息，从时辰往年推……三、取用莹有“动必有因”信息之卦。……四、根据求测者所求的信息取封。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-001"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-095",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "以年月日定卦宫四种格局",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、判定格局时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "格局是卦宫在起卦时间下的强弱状态，分强、弱、从强、从弱四种。月令约占能量一半，年支、日支各占四分之一，时支通过日支起补充作用。年月支皆生扶卦宫为从强，皆不生扶为从弱。月令生扶而受年日两次制约时，占比不足一半，可转为弱格。原文该处识别有缺，月令占比据其余两项推知。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。已有的从象、专旺说法针对用神，这里把类似四柱的扶抑、从格思路用在卦宫上，并把月令的权重定为日辰的两倍。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 27,
+      "sourceQuote": "以不同的时间确定卦的格局……日支和年支各占百分之二十五",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-004"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-096",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "依格局定世爻喜恶",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、判定喜爻与恶爻时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "利于卦宫平衡者为喜爻，不利者为恶爻。先定世爻：强格、从弱格喜世爻克泄耗卦宫；弱格、从强格喜世爻生扶卦宫。其余各爻按其使世爻增力或减力来定喜恶。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。常规的原神、忌神依用神而定；这里的有利与不利依卦宫格局而定，判断思路接近四柱取用。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 31,
+      "sourceQuote": "强卦: 世区克浊耗卦宫为喜艾，生扶封宫为恶艾。……弱卦: 世芝生扶卦富为喜艾，克泄耗卦宫为恶艾。……从强卦: 卦宫亢旺，不能抑之，只能顺其势扶之。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_012"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-097",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "爻的能量三个来源",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、判断单爻强弱时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "爻的能量来自三处：四值同字并临、卦宫生扶、四值感应。变爻强弱仍依主卦卦宫而定。四值可直接影响卦宫，一般只通过同字并临影响卦爻。得卦宫生扶或四值并临者为强爻，两者皆无为弱爻。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行做法用月建、日辰对各爻的生克来定旺衰。这里看的是卦宫是否生扶该爻，以及起卦的年月日时里有没有同一个地支。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 30,
+      "sourceQuote": "一、来自四值进艾并临。……二、来自于卦宫影响。\n三、来自于四值能量感应。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-045"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-098",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "旬空三分与真空反断",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、处理旬空时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "旬空分三种：强爻逢空为假空，仍作强爻；弱爻逢空而得邻爻向前生扶，为“绝处逢生”之假空（邻爻受两次以上制约则不论）；弱爻逢空又无邻爻生扶为真空。真空之爻喜恶反断，世爻为喜而真空则不顺，为恶而真空则顺。出现在年、月、时三值上的爻不论真空。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行说法认为真空几乎不起作用，作者却让它以相反的性质起作用，喜恶随之对调。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "32-33",
+      "sourceQuote": "弱芝逢旬空且不得到邻艾生扶，此艾就为真空。……隐性能量将以反能量的形式出现。……世区为喜芝遇真空，所测事情应凶。……强芝不为空，强区本身的能量充足",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_XK_004"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-099",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "弱极反断三条件",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、判断是否弱极反断时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻弱极反断须同时满足：一、世爻为弱爻，即不得卦宫生扶且无四值并临；二、邻爻（上下爻、伏神、变爻及应爻）皆无生扶；三、制约世爻之力累计达两次强以上。三者缺一不可。作者又提醒，用能量流通法时世爻无论多弱都不按此反断。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。这是给“物极必反”定了一个量化门槛，同时满足三条才把喜恶对调。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 35,
+      "sourceQuote": "世受反断必须同时满足如下三个条件……必须是弱艾……(三) 制约世交的力量累计起来要达到两次强以上。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-005"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-100",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "逆作用与强极反断",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、遇前方之爻过强时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "能量向前作用时，若前方之爻太强、后方之爻太弱，能量反而后退，称逆作用，也叫强极反断，可致喜恶反转。其理类似“木多金缺”一类生克反常。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行的生克方向是固定的。作者认为一方过强时力量会倒流，书中只给了概括说明和卦例。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 36,
+      "sourceQuote": "能量在向前作用过程中……后面的艾太弱",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-YINGQI-008"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-101",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "化泄与化空反断",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、遇动爻生变爻或飞爻生伏爻时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "能量不向世爻汇集而外流向变爻或伏爻，称化泄，只在动爻生变爻、飞爻生伏爻时成立，双方都不能真空。按病药法，世爻喜而化泄则不顺，恶而化泄则顺。动变或飞伏同一五行，内者不空而外者真空等情形，能量外移，称化空，亦引起反断。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行规则认为动爻不生变爻。这里正是把动爻生出变爻看作能量外流，结论也随之反转。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "39-42",
+      "sourceQuote": "去生变区才叫化泄……区也不能是真空，否则化泄也不成立……都是能量向外转移的一种表现形式。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_008"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-102",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "病药法与能量流通法两种模式",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、选择断卦模式时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "问结果兼问应期，用病药法：找出卦中有利与不利因素。病药皆须是内外因中不受牵制的强爻；恶爻为病，能制恶或助喜者为药。限定了时间只问结果，用能量流通法：定好格局与世爻喜恶后，看四值能量流入后使世爻增力还是减力。卦爻为内因，四值为外因。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行的寻病求药同样先找症结；作者把病药限定为不受牵制的强爻，并给限定时段的问题另设一套看能量增减的流程。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 43,
+      "sourceQuote": "根据“病药” 断定吉凶和应期……同时加上了时间，最后只需求证结果，不再需要确定应期。……“病药”定义: 内外因中不受牵制的强艾。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-038"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-103",
+      "category": "sizhi_duangua",
+      "topic": "GENERAL",
+      "title": "两式四值断卦",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法的四值用法、世爻出现在四值时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "病药法下，用爻与世爻同现于四值，只看四值中用爻对世爻的增减即可定吉凶，不再找卦中病药。能量流通法下，世爻或其变爻、虚变爻、有动状态下的伏爻现于四值，可直接从四值看该字增减，不再考虑进爻。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通常四值主要用来衡量卦爻旺衰。这个方法在特定条件下直接在年月日时四个地支之间推算结果。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": "45-46",
+      "sourceQuote": "不少卦通过四值关系 即可得出吉凶和应期……如果四值上出现了用区， 同时四值上也出现世将……此时不需要再找封中的 “病药”……可以直接从四值上得出吉凶",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-034"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-104",
+      "category": "sizhi_duangua",
+      "topic": "GENERAL",
+      "title": "四值进爻的选取次序",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法的四值用法、选择由哪个四值进入卦中时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "能量流通法须在四值中选一个与卦爻同字或相合者进入卦中。动卦大略次序：先查世爻是否真空；次看能否四值直断；再看年月日与卦爻的三合、三会等；然后按时支、日支、月令、年支的顺序，依次查变爻、虚变爻、动爻，合绊限于巳申、子丑、卯戌。只有轮到年支才可进静爻并用生合。原书此处文字有残缺，细节从略。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行做法让日月同时作用全部爻。这里按固定顺序只挑一个入口，让时间上的能量从这一点流进卦里。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 49,
+      "sourceQuote": "判定四值进区有一套完整的规律……一、首查世区是否为真空。……作用到年支方可进静区",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-059"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-105",
+      "category": "sizhi_duangua",
+      "topic": "GENERAL",
+      "title": "四值增减的推算方向",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法的四值用法、计算进爻一字的增减时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻或其变爻、虚变爻、伏爻出现于四值，一般从年支往下推到该字；其他情况下，时支进爻只看日支对它的影响，日支、月令、年支进爻则从时支往上推到该字。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。常规认为月建和日辰互不生克。这套方法让四值依次互相作用，推算的方向随入口不同而变。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 57,
+      "sourceQuote": "不必从年支作用到时支, 只观察日支对时支的影响……一般情况下,月令进区能量增减从时支作用到月令……年支进区能量增减从时支作用到年支。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_013"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-106",
+      "category": "sizhi_duangua",
+      "topic": "GENERAL",
+      "title": "隔天预测：换入目标日地支",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法的四值用法、预测起卦之后某一天时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "隔天预测指所起之卦测次日或之后几天的事。格局和喜恶仍按原起卦四值确定，只把目标日、月或年的地支替换进去重新选进爻；测次日的卦例去掉原日支与时支，在三值中选取。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。作者用一卦推算随后某一天时，保留原来的格局判断，只替换对应的时间地支。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 58,
+      "sourceQuote": "格局依然按照当时起封四值来确定……只是把预测的日子或月令、年支替换进区。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-047"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-107",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "四值能量聚于一行则为矛盾点转移",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、起卦四值的力量集中到某一五行时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "起卦四值为时间系统，先于卦爻这一空间系统。用病药法时，若四值的五行能量全部汇聚到某一五行，该五行便盖过卦宫平衡，成为最大矛盾点，称矛盾点转移。此时只看它在卦中属喜爻还是恶爻：是喜则顺，是恶则不顺。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。作者认为起卦时间本身的力量若全部集中在一个五行上，就可以直接按它对卦的影响下结论。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 73,
+      "sourceQuote": "此五行能量掩盖了封宫平衡, 它成为封中最大的矛盾点……笔者把此种绝招称之为“矛盾点转移”。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-051"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-108",
+      "category": "guagong_pingheng",
+      "topic": "GENERAL",
+      "title": "以实现或破坏卦宫平衡为应期",
+      "when": {
+        "scenario": "研习《笑傲千年六爻》卦宫平衡法、推断应期时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "只有病药法才需推应期，总原则是以实现或破坏卦宫平衡之时为应期。所列途径包括以旬空定应期、逆作用取受制方转强或出空填实之时、矛盾点转移则取转移点能量最大之时。",
+      "plainText": "这是《笑傲千年六爻》一家的主张，与通行六爻体系不同，仅供比较研习。通行应期多取解除用神阻碍的时间，这里改以卦宫平衡被实现或被打破的时间为准。",
+      "sourceFile": "第3批/笑傲千年六爻(1)  ..txt",
+      "page": 68,
+      "sourceQuote": "使用“病药法”断封时才需要预测应期，总的\n原则是实现或破坏卦宫平衡为应期。……三、逆作用以报复或出空填实为应期。",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-YINGQI-003"
+      ],
+      "school": "笑傲千年"
+    },
+    {
+      "id": "LY-B3B-109",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "二多誉、四多惧、三多凶、五多功",
+      "when": {
+        "scenario": "参照《系辞》爻位通义时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "《系辞》云：“二与四同功而异位，其善不同，二多誉，四多惧，近也。”“三与五同功而异位，三多凶，五多功。”二居下卦之中故多誉，四近于五故多惧，三处下卦之上故多险，五居尊位故多功。",
+      "plainText": "这是《易传》对各爻位处境的概括，比如靠近最高位的第四爻容易谨慎不安。六爻研习中只作背景参考。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 90,
+      "sourceQuote": "《系辞》中说 :“二与四，同功而异位",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-110",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "承、乘、比、应四种爻间关系",
+      "when": {
+        "scenario": "参照《周易》本经的爻间关系时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "承为下爻紧承上爻，多指阴承阳，有顺承辅佐之意；乘为上爻居下爻之上，多指阴乘阳；比为相邻两爻的亲近关系；应为初四、二五、三上的呼应。比、应皆以阴阳相异为相应，同性者为失比或“敌应”。",
+      "plainText": "《周易》用这四种关系描述爻与爻的位置配合，书中只作简介。相比只讲同位对应的规则，这里补充了阴阳相配的要求和承、乘、比。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": "92-94",
+      "sourceQuote": "比为比邻、比肩……“比”指比邻，有亲近之意。……同性相斥，异性相感。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-029"
+      ]
+    },
+    {
+      "id": "LY-B3B-111",
+      "category": "zhuanti_xiang",
+      "topic": "GENERAL",
+      "title": "天气占的六亲分类",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "天时占"
+          }
+        ],
+        "summary": "天气占的六亲分类（专题 GENERAL；适用：细分场景＝天时占）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "占天气：父母为阴雨（霜雪冰雹亦属之），官鬼为雷电，子孙、妻财为晴，兄弟为风云。父母与官鬼同属阴雨一类，妻财与子孙同属晴天一类，兄弟居其间，以两类之间的作用为重点。",
+      "plainText": "传统天气占把六亲对应成雨、雷、晴、风几类天象，只作文化研习，实际安排以气象预报为准。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 212,
+      "sourceQuote": "父母受与生它的官鬼芝同为阴雨天的类型……兄弟区处于其间。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-112",
+      "category": "zhuanti_xiang",
+      "topic": "GENERAL",
+      "title": "天气占以动变看天象转换",
+      "when": {
+        "scenario": "天气占中观察六亲动变及同动时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "父母化子孙为阴转晴；财化兄弟为晴转多云；兄弟化父母先风后雨，反之先雨后风；兄弟、父母同动为风雨交加；官鬼、父母同动为雷雨交加或先雷后雨；官鬼化子孙为阴转晴，化父母为阴转雨。",
+      "plainText": "动爻代表先出现的天气，变爻代表随后转变的天气，两爻一起动则两种天气同时出现。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": "214-220",
+      "sourceQuote": "父母受发动化子孙科，为阴转晴。……财芝发动化兄弟区，为上晴转多云。……兄弟芝动化父母乏，则先风后雨，反之则先雨后风。……官芝和父母莹同时发动，为雷雨交加。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-113",
+      "category": "zhuanti_xiang",
+      "topic": "GENERAL",
+      "title": "天气强弱随旺衰进退",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "天时占"
+          },
+          {
+            "field": "isJinTui",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "天气强弱随旺衰进退（专题 GENERAL；适用：细分场景＝天时占；化进化退＝是）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "所主天气之爻旺相则盛、休囚则微，化进则渐增、化退则渐减。如兄弟动化进神则风云渐大，化退神则渐小；财爻化退神则乌云渐增。",
+      "plainText": "传统天气占用爻的强弱和进退来比拟风雨的大小变化。既有规则只举了旺衰看雨量，这里加上进退变化。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 218,
+      "sourceQuote": "兄弟受发动化进神，风云逐渐变大 , 化退神则风云逐渐减小。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-005"
+      ]
+    },
+    {
+      "id": "LY-B3B-114",
+      "category": "zhuanti_xiang",
+      "topic": "GENERAL",
+      "title": "财爻过旺为旱象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "天时占"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "monthDaySupport",
+            "op": "eq",
+            "value": "both"
+          }
+        ],
+        "summary": "财爻过旺为旱象（专题 GENERAL；适用：细分场景＝天时占；六亲＝妻财；旺衰＝旺；日月生扶格局＝both）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "财爻克父母，故主晴。财爻旺相又受日月动爻生助，为晴之太过，取旱象。",
+      "plainText": "晴的一方力量过盛，传统天气占把它看作干旱的象。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 216,
+      "sourceQuote": "如果财芝旺相又受日月动区生，\n则晴得太过,为旱。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-115",
+      "category": "zhuanti_xiang",
+      "topic": "STUDY",
+      "title": "财爻发动的升学取象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "财爻发动的升学取象（专题 STUDY；适用：六亲＝妻财；发动＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "占升学，财爻发动多为自费或勉强升学之象。",
+      "plainText": "财爻克父母，在升学问题上通常不利。书中给出的具体取象是可能需要多付费用或勉强录取。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 234,
+      "sourceQuote": "财芝发动, 多为自费或勉强升学。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-005"
+      ]
+    },
+    {
+      "id": "LY-B3B-116",
+      "category": "zhuanti_xiang",
+      "topic": "CAREER",
+      "title": "工作卦两现为兼职两处",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "in",
+            "value": [
+              "父母",
+              "官鬼"
+            ]
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "summary": "工作卦两现为兼职两处（专题 CAREER；适用：六亲属父母、官鬼；同类现数≥2）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "占工作，卦中父母或官鬼两现，有兼职两处之象。",
+      "plainText": "已有规则区分现职与离职后的新职，这里另一种读法是同时兼任两处工作。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 236,
+      "sourceQuote": "卦中有两个父母\n过或两个官芝，是兼职两处。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-020"
+      ]
+    },
+    {
+      "id": "LY-B3B-117",
+      "category": "zhuanti_xiang",
+      "topic": "WEALTH",
+      "title": "主变卦有财无财看前后",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "caiInMainOnly",
+            "op": "in",
+            "value": [
+              "有主无变",
+              "无主有变"
+            ]
+          }
+        ],
+        "summary": "主变卦有财无财看前后（专题 WEALTH；适用：财现位置属有主无变、无主有变）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "主卦有财而变卦无财，日后财渐减；主卦无财而变卦有财，眼前较为艰难。",
+      "plainText": "比较前后两个卦里有没有财爻，用来粗看收入的前后变化。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 244,
+      "sourceQuote": "主卦有财而变卦无财,日后财会减少。主卦无财而变卦有财,眼前艰难。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-118",
+      "category": "zhuanti_xiang",
+      "topic": "WEALTH",
+      "title": "积货财宜静，财合月宜售",
+      "when": {
+        "scenario": "经营中考虑出货或存货时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "占经营，财爻与月建相合宜售货；若为囤积货物，财爻宜静不宜动。",
+      "plainText": "这是传统生意占里关于出货和存货的两条经验。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 250,
+      "sourceQuote": "财芝与月建相合，适合卖货。如果是积货，则财芝宜静不宜动",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-119",
+      "category": "zhuanti_xiang",
+      "topic": "MARRIAGE",
+      "title": "占婚以世应兼看双方家庭",
+      "when": {
+        "scenario": "婚恋占中兼看双方家庭态度时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "书中以男测婚姻为例：用神财爻代表女方个人；应爻旺而生世、合世，代表女方家庭支持；应爻冲克世爻，则有对方家庭不赞同之象。研习中可类推为应爻兼看对方家庭态度。",
+      "plainText": "通常应爻表示对方本人或意愿，书中在这一例里把应爻看作对方家庭的态度。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 258,
+      "sourceQuote": "用神财芝代表女方个人。……如果应芝旺而生世` 合世，\n代表女方家庭支持这个婚姻。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-036"
+      ]
+    },
+    {
+      "id": "LY-B3B-120",
+      "category": "zhuanti_xiang",
+      "topic": "LOST_ITEM",
+      "title": "用神克世失物易寻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "克"
+          }
+        ],
+        "summary": "用神克世失物易寻（专题 LOST_ITEM；适用：用神对世爻＝克）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "寻失物，用神克世爻为易于找回之象；反之世克用神则较难。",
+      "plainText": "在寻物占中，代表物品的爻主动作用于自己，被认为比较容易寻回。这与通行例外之一“问行人用克世主速归”同理，延伸到寻物。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 268,
+      "sourceQuote": "用神克世芝则易找回。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-021"
+      ]
+    },
+    {
+      "id": "LY-B3B-121",
+      "category": "zhuanti_xiang",
+      "topic": "COOPERATION",
+      "title": "诉讼占世应旬空与和解",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "role",
+            "op": "in",
+            "value": [
+              "世爻",
+              "应爻"
+            ]
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "诉讼占世应旬空与和解（专题 COOPERATION；适用：细分场景＝纠纷调解；角色属世爻、应爻；旬空＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "诉讼占中，世空为己方欲和解，应空为对方欲和解，双方俱空则事易平息。若空而发动或动化旬空，则为假和。",
+      "plainText": "在纠纷类问题里，旬空常被读作某一方有退让、和解的意向。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 270,
+      "sourceQuote": "世\n莹旬空为自己要和解，应芝旬空为对方要和解。……则为假和。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-122",
+      "category": "zhuanti_xiang",
+      "topic": "COOPERATION",
+      "title": "诉讼中卦身为事由",
+      "when": {
+        "scenario": "诉讼占中以卦身参看事由大小缓急时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "卦身为诉讼缘由：旺则事大，衰则事小，动则事急，静则事缓。",
+      "plainText": "这里把卦身具体用在纠纷问题上，表示起因的大小和缓急。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 270,
+      "sourceQuote": "卦身是诉讼的缘由，卦身旺则事大、衰则事小，动则事急，静则事缓。",
+      "relation": "variant",
+      "relatedTo": [
+        "gs-01"
+      ]
+    },
+    {
+      "id": "LY-B3B-123",
+      "category": "zhuanti_xiang",
+      "topic": "TRAVEL",
+      "title": "出行之阻按六神分类",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "liushen",
+            "op": "in",
+            "value": [
+              "白虎",
+              "朱雀",
+              "腾蛇",
+              "勾陈",
+              "玄武"
+            ]
+          }
+        ],
+        "summary": "出行之阻按六神分类（专题 TRAVEL；适用：六亲＝官鬼；旺衰＝旺；六神属白虎、朱雀、腾蛇、勾陈、玄武）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "出行占官鬼旺相受生为阻滞之象：临白虎主病患争执，临朱雀主讼争，临腾蛇主烦恼缠身，临勾陈主有事牵绊，临玄武主财物失窃。",
+      "plainText": "传统上借官鬼所临六神，给旅途中可能的麻烦分个类。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 276,
+      "sourceQuote": "勾陈为有事绊住，玄武为盗贼出没。",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-124",
+      "category": "zhuanti_xiang",
+      "topic": "TRAVEL",
+      "title": "间爻为出行伴侣",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isBetween",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "间爻为出行伴侣（专题 TRAVEL；适用：间爻＝是；发动＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "出行占以间爻为同行伴侣：动而克世易受其牵连，动而生世则得其助。",
+      "plainText": "已有规则把间爻泛看作助力或阻隔，这里在出行场景中具体指同行的人。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 280,
+      "sourceQuote": "间过为出行的伴侣",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-026"
+      ]
+    },
+    {
+      "id": "LY-B3B-125",
+      "category": "zhuanti_xiang",
+      "topic": "TRAVEL",
+      "title": "按合住之爻辨出行受阻缘由",
+      "when": {
+        "scenario": "出行或行人占中用神发动而被他爻合住时"
+      },
+      "evaluable": false,
+      "level": "CAUTION",
+      "text": "用神动而逢合，为有事牵绊：合父母，因忙碌、手续、车房；合官鬼，因工作、病患或纠纷；合财，因钱财或家人；合子孙，因子女、牲畜或宴饮；合兄弟，因兄弟朋友或破耗。用神被五爻合住，为耽搁在路上。",
+      "plainText": "通行规则只说行人被合住暂时不动，这里进一步按合住它的那一爻是哪种六亲，推测耽搁的原因。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 278,
+      "sourceQuote": "用神动而逢合，\n代表有事情绊住:与父母交合, 因忙碌或书、手续、 车房等事去不成……与兄弟交合，因兄弟朋友或破\n财之事去不成。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-TRAVEL-003"
+      ]
+    },
+    {
+      "id": "LY-B3B-126",
+      "category": "zhaiju_xiang",
+      "topic": "HOUSING",
+      "title": "家宅部件的复合取用",
+      "when": {
+        "scenario": "占家宅需定位具体部位或设施时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "宅基取卦身；水与下水道取初爻、白虎或子孙申金；床取三爻或动爻；三爻阳爻为正门，四爻或兄弟、财为外大门；卫生间取四爻、玄武或子水；道路取五爻、腾蛇、子孙；墙壁取五爻、土兄弟；窗户取间爻；仓库看财伏父下、财化财或财化父。宅之新旧亦可依卦身旺衰。",
+      "plainText": "这份资料为住宅的各个部分同时列出爻位、六亲、六神几种对应，其中窗户取间爻、仓库看财父组合等是较少见的补充。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L5-18",
+      "sourceQuote": "宅基：以卦身为用。……大门：以三爻阳爻为正门，四爻或兄、财为外大门。……墙壁：以五爻、土兄为用。……窗户：以间爻为用。……仓库：财伏父下，财化财，财化父者。……宅的新旧：以卦身旺衰或以父母旺衰而定。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-034"
+      ]
+    },
+    {
+      "id": "LY-B3B-127",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "家庭成员爻位的另一排法",
+      "when": {
+        "scenario": "研习家庭成员爻位的不同排法时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "一说：初爻为子女，二爻为妻，三爻为兄弟，四爻为母，五爻为父，上爻为祖辈。",
+      "plainText": "既有资料记载了以二爻为母、五爻为父等爻位用神排法，这里则把二爻定为配偶、四爻定为母亲，是另一种按辈分排列的分法。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L1-1",
+      "sourceQuote": "一爻为小儿；二爻为妻子；三爻为兄弟；四爻为母亲；五爻为父亲；六爻为祖辈。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-036"
+      ]
+    },
+    {
+      "id": "LY-B3B-128",
+      "category": "yaowei",
+      "topic": "GENERAL",
+      "title": "寻人与追查的分段爻位",
+      "when": {
+        "scenario": "失物或寻人占中以爻位估计远近时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "占行人：初爻为足，二爻为身，三四爻为门户，五爻为道路，上爻为远处。占失窃：初爻为家中之人，二三爻为邻里之人，四至六爻为远处之人。",
+      "plainText": "爻位越往上，表示人或物离得越远。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L32-177",
+      "sourceQuote": "行人：初爻为足二爻为身．三、四爻为门户．五爻为道路六爻为远处。……二、三爻为邻里贼。四、五、六爻为远处贼。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-028"
+      ]
+    },
+    {
+      "id": "LY-B3B-129",
+      "category": "guaxiang",
+      "topic": "GENERAL",
+      "title": "八卦在天气占中的本象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "天时占"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "八卦在天气占中的本象（专题 GENERAL；适用：细分场景＝天时占；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "八卦天气属象：乾为晴，坤为阴，坎为雨雪冰雹，离为日、霞、电，震为雷，巽为风，兑为星、月、雾、露。冬季坎巽互变，有风雪之象。原文艮卦一项缺字。",
+      "plainText": "除了六亲，八卦本身也各有对应的天气。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L36-36",
+      "sourceQuote": "震为雷，巽为风，兑为星、月、雾、露类。若冬月卜卦遇坎化巽，或巽变坎，必有风雪飘扬之象",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-130",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "燥土与湿土的场所类象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "branch",
+            "op": "in",
+            "value": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ]
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "燥土与湿土的场所类象（适用：地支属辰、戌、丑、未；分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "未戌为燥土，取庙宇、锅炉房、煤窑、高温储体、山地高坡、暖气、养殖场、粮库等象；辰丑为湿土，取坑塘、洼地、水库、湖泊、岛屿、井、水厂、暗坑等象。",
+      "plainText": "同属土的四支按干湿分成两组，一组偏高温干燥，一组偏潮湿近水。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L120-121",
+      "sourceQuote": "未戌属燥土：庙宇 锅炉房 煤窑……高温储体 高坡 房屋……辰丑属湿土：坑塘 洼地 垃圾池",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-131",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "地支五行分组的补充器物类象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "地支五行分组的补充器物类象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "寅卯木：可弯曲之物、绳索、网络、中草药、细长之物、骨架；巳午火：新、圆的物品、可视媒体、广告、光、照相；申酉金：结实硬化之物、机械模具、金属塔架、修理、收藏；亥子水：潮湿之物、液体、冷饮、浴所。",
+      "plainText": "常见的五行行业已有专表，这里只摘出表中较少见的器物和形态类象，供现代场景对照。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L118-123",
+      "sourceQuote": "可弯曲的 绳子 网络 中草药……可视的家用及公用媒体……结实 硬化的……金属塔架 收藏 出租车业 修理……冷饮 水利 旅游 服务业 浴所",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-132",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "地支的人物与职事类象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "地支的人物与职事类象（适用：分析阶段＝取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "地支人物类象举要：子为公职、军警；丑为尊长；寅为公职人员、廉洁的领导；卯为手工业者；辰为医生、药品经营者；午为文秘；未为牧羊人；申为军人、公安、行人；酉为卖酒人；戌为农民、清洁工、年长者。",
+      "plainText": "既有地支表收录了器物和性情，这里补上部分职事人物类象，已略去不合时宜的旧称。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L221-231",
+      "sourceQuote": "子：少男、公门人、公务员、军警……在政府部门工作的人……卯：手工业者……医生、药品经营者……军人、公安……农民、清洁工、年长人",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-133",
+      "category": "ganzhi_wuxing",
+      "topic": "GENERAL",
+      "title": "纳甲天干类象参考",
+      "when": {
+        "scenario": "卦中配有纳甲天干、需扩展取象时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "甲为道路、塔、树木、桌；乙为花草、楼梯、椅；丙为电信、电线、阳光；丁为灯、烛、火；戊为土地、房屋、厨房；庚辛为装饰品、防盗门、金属器械；壬为江河湖海、水池；癸为小溪、水沟、流水。",
+      "plainText": "六爻一般以地支为主。这份汇编收了天干类象，可在卦中列出纳甲天干时作旁参。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L261-276",
+      "sourceQuote": "甲代表的事物：道路、路灯、窗、塔、烟囱……花草、梯子、楼梯、椅子……丙代表的事物：电信、电线、阳光、客厅、视野……庚代表的事物：装饰品、防盗门、金属……小溪",
+      "relation": "new"
+    },
+    {
+      "id": "LY-B3B-134",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "合化须所化五行旺",
+      "when": {
+        "scenario": "判断六合能否论合化时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "合化为真，须所化之五行旺。如子丑合土，丑土旺方论化成，否则本质仍是土克水。三合局或因力大，可不拘得令。",
+      "plainText": "这条认为六合要真的“化”成另一五行，得看那种五行是否当旺。一般认为六合只论牵绊，这条承认在特定条件下可以合化。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L148-148",
+      "sourceQuote": "合化则需所化物旺方真。如子丑合化土，若丑土旺则化成．否则本质仍是土克水。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-030"
+      ]
+    },
+    {
+      "id": "LY-B3B-135",
+      "category": "yili_xiang",
+      "topic": "GENERAL",
+      "title": "化出之爻的意向取象",
+      "when": {
+        "scenario": "以变爻观察当事人意向变化时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "化进、化长生示意志坚定、向前发展；化退、化衰病示退缩；化回头克可视为反悔；化空视为不实；所化六亲示将变之性质。",
+      "plainText": "把变爻读作当事人接下来的态度变化。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L157-163",
+      "sourceQuote": "化长生地均表示化者意志坚定、向前发展。……化退化衰病地均表示化者退缩、力量减少。……具体以六亲属性来判断。",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-013"
+      ]
+    },
+    {
+      "id": "LY-B3B-136",
+      "category": "yili_xiang",
+      "topic": "COOPERATION",
+      "title": "应爻旬空分旺衰取象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "应爻"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "应爻旬空分旺衰取象（专题 COOPERATION；适用：角色＝应爻；旬空＝是）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "测合作以应为用。应爻旺而旬空，多为犹疑未定；衰而旬空，多示实力不足或有虚。",
+      "plainText": "已有规则只说应爻逢空表示对方未定，这里再按强弱分成犹豫和实力不够两种。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L3107-3107",
+      "sourceQuote": "若旺空，可断其多忧虑皆无定准；若衰弱空，可断其不具实力",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_018"
+      ]
+    },
+    {
+      "id": "LY-B3B-137",
+      "category": "zhuanti_xiang",
+      "topic": "ANNUAL",
+      "title": "年时占以太岁参看",
+      "when": {
+        "scenario": "以团体或区域为单位研习年时占时"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "年时预测一般以太岁为用神，太岁临财、子孙而生合世爻为安宁之象。又以内卦世爻为地、外卦应爻为天，应生世主和顺，应克世主不顺。",
+      "plainText": "古代有用卦观察一个地区全年景况的做法，这里只保留其基本取用结构。",
+      "sourceFile": "第3批/六爻地支六亲属性.txt",
+      "page": "L1528-1531",
+      "sourceQuote": "预测年时，一般以太岁为用神……内卦世爻为地，外卦应爻为天……如应生世，主上下和顺，天时不错。",
+      "relation": "new"
+    }
+  ]
+}

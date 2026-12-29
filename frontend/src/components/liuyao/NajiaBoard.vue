@@ -1,9 +1,26 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, useTemplateRef, watch } from 'vue'
 import type { LiuyaoHexagram, LiuyaoResult, LiuyaoShenRole, LiuyaoYao } from '@/api'
-import { isYang, lineName } from './liuyao'
+import { contextTags, isYang, lineName, sideText } from './liuyao'
+import { useReadingFocus } from './readingFocus'
+import { useMedia } from '@/composables/useMedia'
 
 const props = defineProps<{ result: LiuyaoResult }>()
+const reading = useReadingFocus()
+const focus = computed(() => reading?.focus.value ?? null)
+const isHit = (side: 'MAIN' | 'CHANGED', pos: number) => focus.value?.side === side && focus.value.positions.includes(pos)
+const stacked = useMedia('(max-width: 980px)')
+const barEl = useTemplateRef<HTMLElement>('barEl')
+const changedSlot = useTemplateRef<HTMLElement>('changedSlot')
+/** 上下堆叠时，变卦侧的标注条紧贴变卦表 */
+const barNearChanged = computed(() => stacked.value && focus.value?.side === 'CHANGED' && !!changedSlot.value)
+watch(focus, async (f) => {
+  if (!f) return
+  await nextTick()
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  barEl.value?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+})
+const askTags = computed(() => contextTags(props.result.context))
 
 const ben = computed(() => props.result.benGua)
 const bian = computed(() => props.result.bianGua)
@@ -111,6 +128,18 @@ const yongWhere = computed(() => {
       <div><dt>动爻</dt><dd>{{ movingText }}</dd></div>
     </dl>
 
+    <ul v-if="askTags.length" class="ctx-tags" aria-label="问事情境">
+      <li v-for="t in askTags" :key="t.label" class="ctx-tag"><span>{{ t.label }}：</span>{{ t.value }}</li>
+    </ul>
+
+    <Teleport :to="changedSlot" :disabled="!barNearChanged">
+    <div v-if="focus" ref="barEl" class="focus-bar" role="status">
+      <p>已标注{{ sideText(focus.side) }}{{ focus.positions.map(lineName).join('、') }} · {{ focus.title }}</p>
+      <button type="button" class="btn" @click="reading?.clear(true)">返回条文</button>
+      <button type="button" class="btn btn-ghost" @click="reading?.clear()">取消</button>
+    </div>
+    </Teleport>
+
     <div class="gua-heads" :class="{ single: !bian }">
       <div class="gua-head">
         <span class="gh-label">本卦</span>
@@ -132,12 +161,13 @@ const yongWhere = computed(() => {
             <tr><th scope="col">六神</th><th scope="col">伏神</th><th scope="col">六亲 · 纳甲</th><th scope="col">爻画</th><th scope="col">世应</th><th scope="col">变爻</th></tr>
           </thead>
           <tbody>
-            <tr v-for="y in benRows" :key="y.position" :class="[roleClass(y), { moving: y.isMoving }]" :data-pos="y.position">
+            <tr v-for="y in benRows" :key="y.position" :class="[roleClass(y), { moving: y.isMoving, hit: isHit('MAIN', y.position) }]" :data-pos="y.position">
               <th scope="row" class="liushen serif">{{ y.liushen || '—' }}<small>{{ lineName(y.position) }}</small></th>
               <td class="fushen"><span v-if="fuText(y)">{{ fuText(y) }}</span><span v-else class="none">—</span></td>
               <td class="qin">
                 <span class="qin-main serif"><b>{{ y.liuqin }}</b> {{ najiaText(y) }}</span>
                 <span class="qin-tags">
+                  <span v-if="isHit('MAIN', y.position)" class="st s-hit">条文所涉</span>
                   <span v-if="roleOf(y)" class="role" :class="roleOf(y) === '用神' ? 'r-yong' : ''">{{ roleOf(y) }}</span>
                   <span v-for="t in tags(y)" :key="t.t" class="st" :class="'s-' + t.k">{{ t.t }}</span>
                 </span>
@@ -157,17 +187,19 @@ const yongWhere = computed(() => {
       </div>
 
       <!-- 变卦 -->
+      <div v-if="bian" ref="changedSlot" class="changed-slot" />
       <div v-if="bian" class="tbl-wrap">
         <table class="najia bian" aria-label="变卦排盘">
           <thead>
             <tr><th scope="col">爻位</th><th scope="col">六亲 · 纳甲</th><th scope="col">爻画</th><th scope="col">世应</th></tr>
           </thead>
           <tbody>
-            <tr v-for="y in bianRows" :key="y.position" :class="{ moving: y.changedFrom }" :data-pos="y.position">
+            <tr v-for="y in bianRows" :key="y.position" :class="{ moving: y.changedFrom, hit: isHit('CHANGED', y.position) }" :data-pos="y.position">
               <th scope="row" class="liushen serif">{{ lineName(y.position) }}</th>
               <td class="qin">
                 <span class="qin-main serif"><b>{{ y.liuqin }}</b> {{ najiaText(y) }}</span>
                 <span class="qin-tags">
+                  <span v-if="isHit('CHANGED', y.position)" class="st s-hit">条文所涉</span>
                   <span v-if="y.isKong" class="st s-kong">空</span>
                   <span v-if="y.isYuePo" class="st s-po">月破</span>
                 </span>
@@ -273,6 +305,18 @@ tbody tr.yuan .qin-main, tbody tr.ji .qin-main, tbody tr.chou .qin-main { opacit
 tbody tr.ji .qin-main b::after, tbody tr.yuan .qin-main b::after { font-size: 10px; margin-left: 3px; font-family: var(--sans); color: #8a7352; }
 tbody tr.yuan .qin-main b::after { content: "原神"; }
 tbody tr.ji .qin-main b::after { content: "忌神"; }
+
+.ctx-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.ctx-tag { max-width: 100%; padding: 2px 10px; border: 1px solid #e0c99c; border-radius: 4px; background: var(--gold-bg); color: #6b4a10; font-size: 13px; overflow-wrap: anywhere; }
+.ctx-tag span { color: #8a7352; }
+.focus-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; border: 1px solid #a9c7bd; border-radius: var(--r-s); background: var(--jade-bg); color: var(--jade); font-size: 14px; scroll-margin-top: 90px; }
+.focus-bar p { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.focus-bar .btn { min-height: 36px; font-size: 13px; }
+.changed-slot:empty { display: none; }
+.s-hit { color: #f7f3e8; background: var(--jade); }
+tbody tr.hit > *, tbody tr.hit > th.liushen { background: #d7e8e1; box-shadow: inset 0 2px 0 var(--jade), inset 0 -2px 0 var(--jade); }
+tbody tr.hit > th.liushen { box-shadow: inset 4px 0 0 var(--jade), inset 0 2px 0 var(--jade), inset 0 -2px 0 var(--jade); }
+tbody tr.hit > :last-child { box-shadow: inset -3px 0 0 var(--jade), inset 0 2px 0 var(--jade), inset 0 -2px 0 var(--jade); }
 
 .static-note { text-align: center; }
 .summary { display: flex; flex-wrap: wrap; gap: 10px; }

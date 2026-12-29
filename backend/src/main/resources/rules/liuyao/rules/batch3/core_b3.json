@@ -1,0 +1,4992 @@
+{
+  "meta": {
+    "title": "知微札记·六爻装卦、旺衰与动变基础规则增量补强（第三批 Group A）",
+    "version": "1.0.0",
+    "batch": "batch3",
+    "group": "A",
+    "generatedAt": "2026-12-28T23:32:14-06:00",
+    "tone": "「知微札记」传统历法与古籍研习笔记，所述为传统术数的内部推演规则，仅供文化研习。",
+    "disclaimer": "本文为「知微札记」传统古籍研习笔记，整理六爻基础推演规则的各家说法，仅供文化研习与方法对照，不作宿命论断，不替代医疗、法律、财务等专业意见。",
+    "sourceRoot": "sourceFile 相对 docs/liuyao/extracted/；page 为 OCR 文本【第N页】中的 PDF 页序；sourceQuote 为 OCR 原文逐字摘录。",
+    "ocrNote": "OCR 原文中“爻”多被识别为“芝、区、交、艾、受、文”等字，“卦”常作“封”“填”，干支亦有讹字（如“成”为戌、“展”为辰、“已”为巳）。sourceQuote 照录不改；text 与 plainText 使用规范字，无法确认之字标作 □。卦画与排盘乱码不引用。",
+    "count": 135,
+    "scope": "第 3 批 A 组：装卦、旺衰、动变基础规则，共 9 个文本文件、683201 个汉字，范围见 sources。",
+    "supplements": [
+      "rules/batch2/core_supplement.json",
+      "rules/batch2/topics_supplement.json",
+      "rules/batch2/xiang_supplement.json",
+      "rules/batch3/classics_d1.json",
+      "rules/batch3/topics_b3.json",
+      "rules/batch3/xiang_b3.json",
+      "rules/core/wangshuai_and_dongbian.json",
+      "rules/core/zhuanggua_spec.json",
+      "rules/topics/advanced_techniques.json",
+      "rules/topics/topics_rules.json",
+      "rules/topics/yingqi_rules.json",
+      "rules/xiang/liushen_liuqin.json",
+      "rules/xiang/numbers_and_guashan.json",
+      "rules/xiang/wuxing_industries.json",
+      "rules/xiang/yaowei_and_dizhi.json"
+    ],
+    "supplementNote": "本文件为第三批 Group A 增量补强，仅收录基线尚未覆盖或明确有别的规则。id 以 LY-B3A- 为前缀。每条均为通用规则，不设 topic。",
+    "categories": {
+      "yuejian_richen": "月建日辰旺衰",
+      "xunkong": "旬空与出空",
+      "yuepo_ripo_andong": "月破、日破与暗动",
+      "dongbian_shengke": "动爻变爻生克",
+      "jintuishen": "化进神与化退神",
+      "sanhe": "三合局",
+      "liuhe_liuchong": "六合与六冲",
+      "fanyin_fuyin": "反吟与伏吟",
+      "rumu_chumu": "入墓与出墓",
+      "core_methodology": "断卦步骤与思维纠偏",
+      "quyong": "用神选取与取用次序",
+      "shiyong_guanxi": "世爻与用神关系",
+      "jinggua_dufa": "静卦断法",
+      "feifu": "飞神与伏神",
+      "yingqi": "应期推算",
+      "yinan_bianxi": "疑难辨析与占问规范",
+      "zhuanggua_qiyi": "装卦起例与卦体辅助",
+      "shengke_cengci": "爻的层次与生克权",
+      "sizhi_nian_shi": "太岁、时辰与四值取用"
+    },
+    "levels": {
+      "GOOD": "对所问之事偏有利",
+      "FAIR": "中性定义、方法或一般参考",
+      "MIXED": "利弊并存或有待条件转化",
+      "CAUTION": "存在阻力，宜审慎"
+    },
+    "relations": {
+      "new": "基线未覆盖的新增规则",
+      "variant": "与 relatedTo 所指规则同源或主题相近，但补充、收窄或改变了条件、场景或步骤",
+      "alternative": "与 relatedTo 所指规则体系不同、结论相反或属一家之说"
+    },
+    "stats": {
+      "relation": {
+        "variant": 72,
+        "alternative": 56,
+        "new": 7
+      },
+      "level": {
+        "FAIR": 94,
+        "MIXED": 27,
+        "CAUTION": 7,
+        "GOOD": 7
+      },
+      "evaluable": 125
+    },
+    "whenSchema": {
+      "scope": "yao 逐爻求值；gua 整卦求值。含 isTrueBian、changedInMoverTomb、yongStaticBianHas 或 zhangLayer=2 的规则对变卦一侧求值。yao 作用域内可引用全卦字段。",
+      "match": "all 表示全部满足；any 表示任一满足",
+      "ops": [
+        "eq",
+        "ne",
+        "in",
+        "contains",
+        "gte"
+      ],
+      "fields": "顶层 fields 中带 rules[]. 前缀的是规则自身字段说明，其余是 when.conditions 的求值字段。字段未定义时条件不命中。",
+      "timing": "可选，候选应期类型。新增 冲来合之支（冲开合住该爻之支）与 月内（当月之内）。",
+      "scenario": "不能程序求值的规则，when 仅含 scenario。",
+      "note": "一条规则常含几个分句，conditions 只刻画其中一个有代表性的触发情形，其余分句以 text 为准。"
+    },
+    "newFields": [
+      "liLayer",
+      "generatesMover",
+      "hasCompetingHe",
+      "hurtInGua",
+      "riyueHurt",
+      "bianHurt",
+      "multiMoverControls",
+      "isTwoOnOneClash",
+      "riyueKeHe",
+      "riyueShengHeGen",
+      "sanheElement",
+      "heChongOrder",
+      "hasRiyueRoot",
+      "fuEmerge",
+      "andonBorder",
+      "kongRescue",
+      "heTransforms",
+      "zhangLayer",
+      "riyueCombo",
+      "benefitCount",
+      "monthDayPattern",
+      "monthHeKind",
+      "extremeStrength",
+      "yuanStrength",
+      "yongHeShi",
+      "isHaoHu",
+      "isHuaHuai",
+      "hasAndong",
+      "sanheHasRiyue",
+      "sanheCoreDown",
+      "sanheKind",
+      "isLinYear",
+      "chongCoreWeak",
+      "isTrueBian",
+      "sideHeChong",
+      "bianRiyueControlled",
+      "bianRole",
+      "jiMoving",
+      "bondByRiyue",
+      "clashAttackers",
+      "sanhuiState",
+      "isLinRiyue",
+      "weakMoverControls",
+      "strongStaticControls",
+      "hasXing",
+      "isMajorMatter",
+      "tombShut",
+      "changedInMoverTomb",
+      "isLinSizhi",
+      "inTombByMover",
+      "yuepoUsable",
+      "bothDupMoving",
+      "isSuiPo",
+      "dominantValue",
+      "sideCutOff",
+      "sizhiHold",
+      "guaHeChongBroken",
+      "sanheClashedBySizhi",
+      "inFanyinOrFuyin",
+      "sizhiBianhuai",
+      "dayMonthHe",
+      "yongStaticBianHas",
+      "tuTombLc",
+      "fuTombOpen"
+    ],
+    "conflictPolicy": "各家体系并存。按 school 或 sources 中的同一部书整套选用，不宜跨体系混算。标了某家口径的新字段只在启用该体系时计算；未选体系时建议只启用基线，并把本文件 alternative 类规则作为对照展示。吕文艺体系整体弃用旺衰，不可与 strength 类结论叠加。",
+    "conflicts": [
+      {
+        "point": "爻的层次",
+        "note": "李洪成三层（日月／动变暗动／静伏）；张成武四层（日月／变爻／动爻／静爻）；吕文艺三层且年时与日月同列第一层。",
+        "rules": [
+          "LY-B3A-008",
+          "LY-B3A-007",
+          "LY-B3A-045",
+          "LY-B3A-109"
+        ]
+      },
+      {
+        "point": "变爻作用范围",
+        "note": "王炳中：对旁爻只论冲合；吕文艺：可生克合冲旁爻。",
+        "rules": [
+          "LY-B3A-073",
+          "LY-B3A-111"
+        ]
+      },
+      {
+        "point": "旬空",
+        "note": "李洪成：旬内皆空、出空有用为假空；王炳中：一般不定性；吕文艺：径作没有。",
+        "rules": [
+          "LY-B3A-024",
+          "LY-B3A-080",
+          "LY-B3A-112"
+        ]
+      },
+      {
+        "point": "金遇巳",
+        "note": "李洪成论克；张成武唯金很旺时论长生。",
+        "rules": [
+          "LY-B3A-030",
+          "LY-B3A-038"
+        ]
+      },
+      {
+        "point": "三合成局",
+        "note": "王炳中必有日月参与且认伏局；吕文艺认两动一静；基线古卜不借日月与静爻。",
+        "rules": [
+          "LY-B3A-065",
+          "LY-B3A-064",
+          "LY-B3A-126"
+        ]
+      },
+      {
+        "point": "入墓",
+        "note": "月墓是否计入、旺衰是否影响入墓、土墓取辰或兼取戌，各家不一。",
+        "rules": [
+          "LY-B3A-025",
+          "LY-B3A-042",
+          "LY-B3A-110",
+          "LY-B3A-135"
+        ]
+      },
+      {
+        "point": "日月间作用与先后",
+        "note": "李洪成后续日月可改变组合，王炳中主张定性只看起卦日月；张成武、吕文艺在特定条件下论日月之间冲合。",
+        "rules": [
+          "LY-B3A-017",
+          "LY-B3A-070",
+          "LY-B3A-052",
+          "LY-B3A-130"
+        ]
+      },
+      {
+        "point": "太岁与时辰",
+        "note": "由基本不论到远事必参、四值同层，差别很大。",
+        "rules": [
+          "LY-B3A-068",
+          "LY-B3A-106",
+          "LY-B3A-003",
+          "LY-B3A-069",
+          "LY-B3A-109"
+        ]
+      },
+      {
+        "point": "暗动与日破",
+        "note": "吕文艺不立日破，且暗动过当日方起效。",
+        "rules": [
+          "LY-B3A-116",
+          "LY-B3A-123",
+          "LY-B3A-039"
+        ]
+      },
+      {
+        "point": "忌神化用神",
+        "note": "王炳中反作成象，与基线相反。",
+        "rules": [
+          "LY-B3A-076"
+        ]
+      },
+      {
+        "point": "同书内部张力",
+        "note": "吕文艺一处称用神动爻逢冲更速，另一处称动爻被四值合冲即无权作用他爻；李洪成上下两册对动而月破的表述侧重不同。",
+        "rules": [
+          "LY-B3A-118",
+          "LY-B3A-133",
+          "LY-B3A-032"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "file": "第3批/李洪成-具体断六爻讲义上册.txt",
+        "school": "李洪成",
+        "pages": "1-130",
+        "hanChars": 87117,
+        "ruleCount": 23
+      },
+      {
+        "file": "第3批/李洪成-具体断六爻讲义下册.txt",
+        "school": "李洪成",
+        "pages": "1-128",
+        "hanChars": 77868,
+        "ruleCount": 9
+      },
+      {
+        "file": "第3批/《四柱六爻应用透解》_12618219.txt",
+        "school": "张成武",
+        "pages": "293-422",
+        "hanChars": 46342,
+        "ruleCount": 20
+      },
+      {
+        "file": "第3批/黎光－六爻预测学.txt",
+        "school": "黎光",
+        "pages": "15-212",
+        "hanChars": 42980,
+        "ruleCount": 4
+      },
+      {
+        "file": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+        "school": "王炳中",
+        "pages": "1-340",
+        "hanChars": 150257,
+        "ruleCount": 34
+      },
+      {
+        "file": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+        "school": "李顺祥",
+        "pages": "93-215",
+        "hanChars": 44552,
+        "ruleCount": 9
+      },
+      {
+        "file": "第3批/周易预测学讲义邵大师著作..txt",
+        "school": "邵伟华",
+        "pages": "188-274",
+        "hanChars": 28398,
+        "ruleCount": 0
+      },
+      {
+        "file": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+        "school": "",
+        "pages": "97-208",
+        "hanChars": 46643,
+        "ruleCount": 8
+      },
+      {
+        "file": "第3批/六爻预测学理论全集（吕文艺）.txt",
+        "school": "吕文艺",
+        "pages": "1-275",
+        "hanChars": 159044,
+        "ruleCount": 28
+      }
+    ]
+  },
+  "categories": {
+    "yuejian_richen": "月建日辰旺衰",
+    "xunkong": "旬空与出空",
+    "yuepo_ripo_andong": "月破、日破与暗动",
+    "dongbian_shengke": "动爻变爻生克",
+    "jintuishen": "化进神与化退神",
+    "sanhe": "三合局",
+    "liuhe_liuchong": "六合与六冲",
+    "fanyin_fuyin": "反吟与伏吟",
+    "rumu_chumu": "入墓与出墓",
+    "core_methodology": "断卦步骤与思维纠偏",
+    "quyong": "用神选取与取用次序",
+    "shiyong_guanxi": "世爻与用神关系",
+    "jinggua_dufa": "静卦断法",
+    "feifu": "飞神与伏神",
+    "yingqi": "应期推算",
+    "yinan_bianxi": "疑难辨析与占问规范",
+    "zhuanggua_qiyi": "装卦起例与卦体辅助",
+    "shengke_cengci": "爻的层次与生克权",
+    "sizhi_nian_shi": "太岁、时辰与四值取用"
+  },
+  "fields": {
+    "rules[].id": "规则唯一编号，格式 LY-B3A-NNN。",
+    "rules[].category": "规则类别，取值见顶层 categories。",
+    "rules[].topic": "可选。涉及专题时填写后端大写 12 类之一：GENERAL、WEALTH、CAREER、MARRIAGE、HOUSING、TRAVEL、LOST_ITEM、STUDY、COOPERATION、HEALTH、AUSPICIOUS_DATE、ANNUAL。本文件均为通用基础规则，未填写。",
+    "rules[].title": "规则标题。",
+    "rules[].when": "适用条件对象。可求值为 {scope, match, conditions:[{field, op, value}], summary}，可选 timing；不可求值为 {scenario}。",
+    "rules[].evaluable": "是否可由程序求值，布尔值，每条显式写出。false 时 when 仅含 scenario。",
+    "rules[].level": "倾向：GOOD、FAIR、MIXED、CAUTION，含义见 meta.levels。",
+    "rules[].text": "原书表述，已改为规范用字。",
+    "rules[].plainText": "白话解读。",
+    "rules[].sourceFile": "来源文件，相对 docs/liuyao/extracted/，带 第3批/ 前缀。",
+    "rules[].page": "PDF 页序，取自【第N页】标记。单页为整数；跨页为字符串“起-止”。",
+    "rules[].sourceQuote": "OCR 原文逐字摘录，不改字，保留原有换行。",
+    "rules[].relation": "与已有规则的关系：new、variant、alternative，含义见 meta.relations。",
+    "rules[].relatedTo": "关联的已有规则 id 数组；variant 与 alternative 必填，单个 id 也写成数组；new 不填。",
+    "rules[].school": "可选。作者或体系名；作者未能从 OCR 文本确认者不填。",
+    "liLayer": "爻层次（李洪成三层次口径）：该爻所属层次，整数。1=月令、日辰（以及按事取用的太岁、时辰）与日月入卦之爻；2=明动爻、本位变爻、暗动爻；3=静爻与伏神。注意与 LY-B2C-064 把暗动列为第三层次的分法不同，须整套选用。",
+    "generatesMover": "静生动态：布尔。该静爻五行生卦中某明动或暗动爻时为 true。",
+    "hasCompetingHe": "同层争合：布尔。某一支配对出现两个及以上候选合支，且这些候选同属一个 liLayer（如两动爻争合一支，或月日同为一支而合一动爻）时为 true；候选分属不同层次时只取最高层者为合，记 false。",
+    "horizon": "所问时间跨度。 本文件细化值：数日（数日内可决）；以及一年以上、一月至一年、一日至一月、一日内。 本文件所用值：一日内、远期、近期。一日内=当日之内的事；近期一般为十数日或一月内之事；远期为跨月、跨年之事。由问事输入给定。",
+    "inTomb": "存在入墓标记。",
+    "isXunkong": "旬空。",
+    "hurtInGua": "爻受伤（李洪成口径）：布尔。该爻受上一 liLayer 旺相之爻克制，或受同层次多方合力克制时为 true。",
+    "strength": "综合旺衰：旺 / 中和 / 衰。建议：月建生扶 +1、月克或月破 −1；日辰生扶 +1、日克 −1；合计>0 为旺，=0 为中和，<0 为衰。",
+    "riyueHurt": "日月致伤（李洪成口径）：布尔。月、日一方使该爻休囚而另一方克制该爻，或日月同克该爻时为 true。日月只令其休囚而不克者记 false。",
+    "isMoving": "明动。",
+    "hasHuitou": "含回头生或回头克。",
+    "bianHurt": "本位变爻受日月之伤：布尔。对本位动爻求值，其变爻满足 riyueHurt 时为 true。",
+    "multiMoverControls": "多方夹克：布尔。有两个及以上同五行的爻发动克该爻，而该爻无救应（无他爻或回头生扶、无他爻制克来者）、无通关（无他动爻受来者之生而生该爻）且无日月帮扶时为 true。",
+    "step": "当前分析阶段。方法类规则在进入该阶段时适用。 本文件新增值：旬空、卦意、刑害、一卦多断、变卦。 本文件所用值：生克权、进行时、生克顺序、应期、流月流日、日月取象、旺衰、互卦、四值、变卦、取用。新增取值：生克权=判定各爻有无施力资格；进行时=代入起卦后推移的日月观察；生克顺序=确定各类关系的处理次序；流月流日=区分起卦日月与其后日月；日月取象=据日月推人事来源；互卦=由二三四、三四五爻组互卦；四值=确定年月日时的参与范围。",
+    "role": "该爻相对所问之事的角色：用神、原神、忌神、仇神；世爻、应爻按爻位判定，可与前者并存。 心态卦中以子孙为用神。 角色可并存，eq 与 in 按该爻任一角色命中判定。",
+    "relations": "本位动变标签集合。 化临旺＝变爻临日月或合月，且无回头生克冲合墓。化破沿用第一批。 本文件补充值：化泄=本位动爻五行生变爻；回头合=本位动爻与变爻地支六合。",
+    "isTwoOnOneClash": "同层两冲一：布尔。同一 liLayer 内有两支同冲该爻（如动爻来冲且本位变爻回头冲）时为 true。",
+    "riyueKeHe": "日月克合：布尔。爻支与月支或日支构成卯戌、巳申、子丑三组克合之一，且不满足成化条件（与日合而月令恰为该组化神）时为 true。",
+    "riyueShengHeGen": "爻生日月之生合：布尔。爻支与月支或日支构成生合，且由爻去生日月，即午爻合未、辰爻合酉、亥爻合寅时为 true。",
+    "sanheFormed": "三合成局（虚一待用除外）。",
+    "sanheElement": "三合局五行：字符串，金/木/水/火，取中神所属五行。",
+    "heChongOrder": "冲合先后：字符串。同一爻兼见冲与合时，按主卦→变卦→月令→日辰→进行时日辰的顺序排列，先出现者为合、其后有冲记“先合后冲”，先出现者为冲、其后有合记“先冲后合”；未兼见为空串。",
+    "hasRiyueRoot": "日月有根有气：布尔。该爻五行与月支或日支相同，或得二者之一相生时为 true。",
+    "stageConflict": "生旺墓绝与卦理冲突：同一关系既可论生旺墓绝，又可论生克冲合或进退。",
+    "isMonthTomb": "月支为该爻墓库。",
+    "tombTypes": "日墓、动墓、化墓集合。",
+    "isFushen": "该爻为伏神。",
+    "feiDisabled": "飞神空破：飞神旬空、月破或日破。",
+    "element": "爻五行。",
+    "stage": "十二长生态：十二长生位置，如绝。 本文件所用值 长生：与该爻发生关系的日月、动爻或本位变爻之支为该爻长生位（木亥、火寅、金巳、水土申）。",
+    "isYuepo": "月破。",
+    "fuEmerge": "出伏形式（张成武口径）：字符串。以伏神旺相、飞神无力为前提。自动出伏=飞神、日月、动变爻均不冲克伏神；强行出伏=月或日冲飞神之支；否则为未出伏。",
+    "monthDaySupport": "both=日月皆生扶，split=一方生扶一方克（含月旺日克、月克日生）。",
+    "branch": "地支：字符串，该爻所纳地支，取值子至亥。 沿用第 3 批 B 组定义。",
+    "facesJue": "逢绝地。",
+    "andonBorder": "暗动临界：布尔。静爻在日月两处皆处休囚而不受克，且日支对该爻只冲不克（如子被午冲）时为 true。",
+    "kongRescue": "解空来源：集合。生或帮扶该旬空爻者所属类别，取值 日月（适用于一切爻）、变爻（仅对本位动爻）、动爻（仅对静爻）、飞神（仅对伏神）。",
+    "hasLiuhe": "涉及六合。",
+    "heTransforms": "合局成化（张成武口径）：全卦布尔。卦中存在这样的合局：六合须两动爻或动爻与本位变爻；三合须三支皆动或其一为日月、变爻；且月日之一的五行等于该合局的化神五行（子丑土、寅亥木、卯戌火、辰酉金、巳申水、午未火或土），另一方不克化神。满足为 true。",
+    "zhangLayer": "爻层次（张成武四层次口径）：整数。1=月日；2=本位变爻；3=动爻、暗动、已出伏之伏神；4=静爻、未出伏之伏神。取值为 2 时对变卦一侧的真变爻求值。",
+    "riyueCombo": "日月组合（张成武口径）：字符串。对月、日分别判为 助（生扶临值）、休（休囚不受克）、克；合成为 双助、一助一休、一助一克、双休、一克一休、双克。",
+    "movingGeneratesMe": "得有效动爻之生。",
+    "benefitCount": "四处受益数：整数 0–4。月令、日令、卦中动爻（或自身发动）、本位变爻四处中对该爻生扶或加力的处数。",
+    "monthDayPattern": "合冲特格：字符串。卦爻同时牵涉月、日的冲合：月合爻而日冲爻=月合日冲；月冲爻而日合爻=月冲日合；月合（冲）爻而日冲（合）月=日解月；否则为空串。",
+    "monthHeKind": "月合性质：字符串。月支生爻支之六合（亥月寅、辰月酉、午月未）=生合；月支克爻支（丑月子、卯月戌、巳月申）=克合；其余月合=绊合；不合为空串。",
+    "isDayChong": "与日辰六冲。",
+    "extremeStrength": "旺极弱极（黎光口径）：字符串。该爻在月、日及卦中动变处只有扶生而无一处损耗为 旺极；只有克泄耗而无一处生扶为 弱极；否则为 无。",
+    "yuanStrength": "原神旺衰：字符串 旺/中和/衰，口径同 strength，取生用神之原神爻。无原神现卦时取伏神。",
+    "shiRole": "持世之爻角色：持世之爻相对用神的角色：用神、原神、忌神、仇神。 本文件补充值：泄神=持世之爻五行受用神所生（黎光口径）。",
+    "yongStrength": "用神综合旺衰：全卦字段，口径同 strength。",
+    "shiStrength": "世爻旺衰：全卦字段，口径同 strength。 沿用第 3 批 C 组定义。",
+    "yongIsMoving": "用神发动：用神为有用动爻，或经连动形成作用。",
+    "yongHeShi": "用动合世：全卦布尔。用神发动且与世爻地支六合。",
+    "isHaoHu": "耗护神：布尔。该爻五行为用神所生（同时克忌神）时为 true。",
+    "isHuaHuai": "化坏（王炳中口径）：对本位动爻求值的布尔字段。变爻旬空、变爻月破，或变爻之支为动爻五行的绝地时为 true。",
+    "guaKind": "卦型：动卦（有明动）/ 静卦（无明动，可含暗动）。",
+    "hasAndong": "含暗动：全卦布尔，卦中至少一爻为暗动时为 true。",
+    "monthState": "月令旺相休囚死。",
+    "dayControls": "日辰克该爻。",
+    "isDayHe": "与日辰六合。",
+    "hasSanhe": "检出三合候选。",
+    "sanheHasRiyue": "三合含日月：全卦布尔。候选三合局三支中至少一支与月支或日支相同时为 true。",
+    "sanheCoreDown": "中神倒（王炳中口径）：全卦布尔。候选三合局的中神日月俱克、自化回头克、自化空破绝，或不临日月而受旺动之爻冲克时为 true。",
+    "sanheKind": "三合局型（王炳中口径）：字符串。动局=三支为动爻、暗动或日月；变局=动爻、其变爻加另一动爻；伏局=飞神、其下伏神加另一动爻；否则为 无。",
+    "isLinYear": "临太岁：布尔。爻支与起卦年支（以立春换年）相同时为 true。",
+    "chongCoreWeak": "冲中神者无力：全卦布尔。有动爻来冲三合中神，且该动爻衰弱、被合绊或自化回头克时为 true。",
+    "isMonthHe": "与月建六合：爻支与月支六合。",
+    "isTrueBian": "真变爻：仅在动卦中、对变卦一侧的六个爻求值的布尔字段。同位主卦爻明动者为真变爻，记 true；同位为静爻或暗动者为假变爻（随变之爻），记 false。对主卦一侧与静卦不计算，不得当作 false 命中。",
+    "sideHeChong": "变爻旁作用：布尔。真变爻与主卦中非本位爻存在六合或六冲关系时为 true。",
+    "bianRiyueControlled": "变爻日月俱克：对本位动爻求值的布尔字段，其变爻受月、日同时克制时为 true。",
+    "bianRole": "变爻角色：字符串，本位变爻相对用神的角色（用神/原神/忌神/仇神/耗护神），不论是否回头作用。",
+    "jiMoving": "忌神发动：全卦布尔，卦中有忌神爻发动时为 true。",
+    "duplicateCount": "同类六亲现数。",
+    "zhanType": "占问方式：自占 / 主动代占（出于本人关心而问他人）/ 被动代占（受嘱代摇）/ 心态卦（忧虑、疑虑、喜恶之问）/ 应期卦（结局已定，只问时间）。",
+    "isBound": "被动爻、本位变爻或日月合住。",
+    "bondByRiyue": "被日月合住：字符串。无=不由日月合住；入卦=合住该爻的日支或月支同时出现在本卦；未入卦=该日支或月支不现于本卦。",
+    "isLinDay": "临日辰。",
+    "movingCount": "全卦明动爻数。",
+    "yongTrend": "用神趋势：趋旺 / 趋弱 / 不旺。趋旺指有用动爻生扶或自化趋旺；静时按日月综合判定。",
+    "clashAttackers": "同冲支数：整数，卦中及日月里同时冲该爻的地支个数。",
+    "sanhuiState": "三会局（李顺祥口径）：字符串。三会为寅卯辰木、巳午未火、申酉戌金、亥子丑水。三支由月建、日辰与动爻凑齐（至少一动爻）时：中神（卯午酉子）旺于月建或日辰记 成化，否则记 会而不化；未凑齐记 无。",
+    "isLinRiyue": "临日月：布尔，isLinMonth 或 isLinDay 为真。",
+    "weakMoverControls": "弱动克我：布尔。发动来克该爻的动爻自身月破，或处墓绝之地而衰弱时为 true。",
+    "strongStaticControls": "旺静克衰静（李顺祥口径）：布尔。该爻为衰弱静爻，而卦中有旺相静爻五行克之时为 true。",
+    "isRipo": "日破。",
+    "isAndong": "暗动。",
+    "hasXing": "逢刑：布尔。该爻与日月或动爻构成寅巳申、丑戌未三支见全，子卯相刑，或辰、午、酉、亥自刑之一时为 true。",
+    "isMajorMatter": "重大事项：全卦布尔，由问事输入标注所问是否属重大事件，默认 false。",
+    "tombShut": "墓支被合：布尔。该爻对应的墓支（卦内动墓或化墓之支）被日辰或他爻六合时为 true。",
+    "changedInMoverTomb": "变爻值动墓之支：对真变爻求值的布尔字段。主卦有明动爻之地支恰为该变爻五行的墓库时为 true。命中只表示出现形似入动墓的组合，本条据此提示不计入墓。",
+    "isLinSizhi": "四值入卦：布尔。爻支与起卦年、月、日、时四支中任一支相同时为 true。",
+    "inTombByMover": "动墓牵连（吕文艺口径）：布尔。卦中有墓支明动（非该爻自身），而该爻五行属此墓时为 true。墓库取水辰、火戌、金丑、木未，土兼辰戌；本字段不预先排除临四值者，由规则条件表达。",
+    "yuepoUsable": "月破可用（吕文艺口径）：布尔。爻逢月破，且自身发动或与日支相同时为 true。",
+    "bothDupMoving": "两现俱动：布尔。两个用神候选都发动时为 true。",
+    "isSuiPo": "岁破：布尔。爻支与起卦年支相冲时为 true。",
+    "dominantValue": "主事四值（吕文艺口径）：全卦字符串。持续一年以上或流年之事=年；一年内或一月内之事=月；短期或只问一次结果之事=日；一日内之事=时。由问事输入确定。",
+    "isClashed": "受日月或动爻之冲。",
+    "sideCutOff": "单边截断（吕文艺口径）：对既非用神、又非中心用神的动爻求值的布尔字段。该动爻与用神有合、冲、墓关系，而与中心用神全无此类关系时为 true。中心用神自占取世爻。",
+    "sizhiHold": "动爻受四值合冲：布尔。该爻明动，且与年月日时任一支六合或六冲时为 true。",
+    "guaHeChongBroken": "卦体合冲被解：全卦布尔。六合卦中任一爻被四值相冲，或六冲卦中任一爻被四值相合时为 true。",
+    "sanheStaticOne": "两动一静。",
+    "sanheClashedBySizhi": "三合受四值冲：全卦布尔。由卦爻组成的三合局中任一支被年月日时相冲时为 true。",
+    "inFanyinOrFuyin": "身处反伏吟：布尔。该爻本身为反伏吟之爻，或位于反伏吟的经卦内时为 true。",
+    "sizhiBianhuai": "四值变坏（吕文艺口径）：布尔。与主事四值 dominantValue 所指地支相同的爻发动，化出回头冲、回头克或化墓时为 true。",
+    "dayMonthHe": "日月相合：全卦布尔，月支与日支六合时为 true。",
+    "yongStaticBianHas": "静本动变取用：对变卦一侧求值的布尔字段。主卦用神候选为静爻，而另一爻变出的该爻为同类用神时为 true。",
+    "tuTombLc": "土爻逢辰戌（吕文艺口径）：布尔。该爻五行属土，且四值之一、他动爻或本位变爻之支为辰或戌时为 true。",
+    "fuTombOpen": "伏神归墓（吕文艺口径）：对伏神求值的布尔字段。四值之一或某动爻为其墓支，且飞神安静、旬空或月破时为 true。"
+  },
+  "rules": [
+    {
+      "id": "LY-B3A-001",
+      "category": "quyong",
+      "title": "喜忌阵营随组合转化",
+      "when": {
+        "scenario": "梳理一卦中各神的喜忌阵营时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "原书分诸神为两方：用神、原神为有利一方，忌神、仇神为不利一方；因卦中动变配合，各神可由喜变忌、由忌变喜，或转为中立的闲神。",
+      "plainText": "哪个爻帮忙、哪个爻添阻并不固定，卦里的组合一变，彼此的角色也可能对调。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 31,
+      "sourceQuote": "原神忌神仇神闲神各神可互相转化",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_006",
+        "LY-ADV-011"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-002",
+      "category": "shengke_cengci",
+      "title": "静爻可向动爻输生而不能克动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liLayer",
+            "op": "eq",
+            "value": 3
+          },
+          {
+            "field": "generatesMover",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静爻可向动爻输生而不能克动（适用：爻层次（李洪成三层次口径）＝3；静生动态）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：第三层次静爻能生第二层次发动之爻，此生属被动，实为动爻化泄静爻之气；静爻则克不动发动之爻。",
+      "plainText": "静的爻可以被动地把力量输送给发动的爻，却压不住发动的爻。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 34,
+      "sourceQuote": "能生第二层次发动之交(此生是不情愿\n\n之生,是被动称所化也",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_DB_011"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-003",
+      "category": "sizhi_nian_shi",
+      "title": "片时之事参看时辰",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "一日内"
+          }
+        ],
+        "summary": "片时之事参看时辰（适用：时间跨度＝一日内）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书以太岁、时辰并入第一层次：断长远之事参看流年太岁，测当日赛事等片时之事则参考时辰，用法与月令日辰同理。",
+      "plainText": "问的是遥远的事，可以参看当年的地支；问的是当天很短时间里的事，可以参看当时的时辰。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 34,
+      "sourceQuote": "如果测比赛如足球排球赛,则要参考时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-034",
+        "LY-B2C-056"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-004",
+      "category": "liuhe_liuchong",
+      "title": "争合只在同一层次内论",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasCompetingHe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "争合只在同一层次内论（适用：同层争合）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：同一层次出现两个相同之字争合一字，方可论争合；候选分属不同层次者，以高层相合，不论争合。如动爻与日月相合时，同支之静爻不参与争合。",
+      "plainText": "几个爻争着去合同一个地支，这一派只在它们地位相同时才算争合；地位不同就让高的一方先合。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 38,
+      "sourceQuote": "如在同一层次中出现两个相\n同的字就可论争合",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_SH_011",
+        "LY-B2C-085"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-005",
+      "category": "rumu_chumu",
+      "title": "入墓旬空期间暂不受生",
+      "when": {
+        "scope": "yao",
+        "match": "any",
+        "conditions": [
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "入墓旬空期间暂不受生（适用：入墓；或 旬空）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书列不受生之条件：卦爻处入墓或旬空期间，暂时不受生；另有在卦中受伤而不受生者。",
+      "plainText": "爻处在入墓或旬空期间，外来的生扶暂时用不上，要等这段状态过去。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 45,
+      "sourceQuote": "这里说卦区暂时不受生的特殊规定,指的是封芝在\n起封断事特定时间内遇有人幕之象,旬空",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_RM_009"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-006",
+      "category": "shengke_cengci",
+      "title": "受伤之爻既难施力亦不受生",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hurtInGua",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "受伤之爻既难施力亦不受生（适用：爻受伤（李洪成口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：爻受上一层次旺相之爻所制，或受同层次多方围克，则为受伤。受伤之爻不再有权去生克他爻，同时也不受生。",
+      "plainText": "一个爻被压得太重时，既影响不了别的爻，别人来帮它也帮不上。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 47,
+      "sourceQuote": "受伤之交不再有权力去生克他区",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-049"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-007",
+      "category": "shengke_cengci",
+      "title": "动变之爻只休囚不受克仍有权",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liLayer",
+            "op": "eq",
+            "value": 2
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          },
+          {
+            "field": "riyueHurt",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "动变之爻只休囚不受克仍有权（适用：爻层次（李洪成三层次口径）＝2；综合旺衰＝衰；非日月致伤（李洪成口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成分爻为三层：日月为第一层，动、变、暗动为第二层，静爻伏藏为第三层。动变之爻在月日只休囚而不受克，仍有生克权。",
+      "plainText": "发动或变出的爻只要没被月日克住，即使不得时令，仍有发挥作用的资格。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 57,
+      "sourceQuote": "如果在月日只休囚,不受克,仍有生克权",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-054"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-008",
+      "category": "shengke_cengci",
+      "title": "一方休囚一方制克，动爻受伤无权",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "riyueHurt",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "一方休囚一方制克，动爻受伤无权（适用：明动；日月致伤（李洪成口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：动爻在月或日一方休囚，而受另一方制克，或月日同克，则为受伤，无生克权。此与古卜“有用动爻虽衰亦能作用”之说相异。",
+      "plainText": "动爻被月日两头压制时，这一派认为它暂时失去作用力。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 57,
+      "sourceQuote": "或者月日同克,动艾受伤,无生克权",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-049",
+        "LY-B2A-054"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-009",
+      "category": "shengke_cengci",
+      "title": "变爻受日月之伤不能回头生克",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasHuitou",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "bianHurt",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "变爻受日月之伤不能回头生克（适用：有回头生克；本位变爻受日月之伤）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：变爻在月日一方休囚而受另一方制克，或月日同克，为受伤，不能回头生克动爻。",
+      "plainText": "变出来的爻本身被月日压制，就难以回过头来帮助或牵制动爻。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 57,
+      "sourceQuote": "或者月日同克,为受伤,则不能回头生克动",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_DB_005",
+        "LY_CORE_DB_006"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-010",
+      "category": "shengke_cengci",
+      "title": "多方同克而无援则失权",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "multiMoverControls",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "多方同克而无援则失权（适用：多方夹克）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：两个以上同五行爻发动，被克一方虽发动而无救应、通关，又无月日帮扶，则被克之爻无生克权。",
+      "plainText": "几股同样的力量一起来克一个爻，又没有援助和调解，这个爻即使在动也使不上力。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 57,
+      "sourceQuote": "两个以上同五行区发动,被克一方虽发动但无救\n应,通关,又无月日帮扶",
+      "relation": "new",
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-011",
+      "category": "shengke_cengci",
+      "title": "克为牵制，制为制服",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "生克权"
+          }
+        ],
+        "summary": "克为牵制，制为制服（适用：当前分析阶段＝生克权）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书分克与制：克主要是牵制，主克一方不能使受克一方完全屈服；制是在克的基础上再加力，使受克一方受伤而不能正常发挥力量。",
+      "plainText": "“克”偏重牵制，对方还有余地；“制”是在克的基础上加码，让对方难以正常发挥。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 58,
+      "sourceQuote": "牵制的实质,是主克_方\n并不能使受克一方完全被制服",
+      "relation": "new",
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-012",
+      "category": "dongbian_shengke",
+      "title": "用神化泄主渐退避",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化泄"
+          }
+        ],
+        "summary": "用神化泄主渐退避（适用：爻角色＝用神；动变关系含化泄）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "原书论化泄：动爻化出所生之爻，主生者被盗泄减力。用神化泄，表示事情渐渐退避；忌神化泄则忌神减力，反而有利。",
+      "plainText": "用神变出要靠自己去生的爻，好比力量慢慢外流，传统看法是事情渐有退意。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 63,
+      "sourceQuote": "这就是卦象中的主要化泄方式。在具体断六区中,化\n\n泄往往对用神影响很大",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3B-101"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-013",
+      "category": "liuhe_liuchong",
+      "title": "同层两冲一易致冲伤",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTwoOnOneClash",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "同层两冲一易致冲伤（适用：同层两冲一）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书论冲掉：受冲者受伤而暂失生克权，称为冲掉。其形式有高层冲低层、同层次两个冲一个（如主卦动爻来冲又化回头冲）、同层次旺而无伤之变爻回头冲。",
+      "plainText": "同一层次上有两股力量同时冲一个爻，这个爻容易被冲伤，暂时失去作用。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 69,
+      "sourceQuote": "同层次芝两个冲一个,如主封中有西冲匈,印又化 |\n回头冲,构成同层次两冲一",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_017"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-014",
+      "category": "liuhe_liuchong",
+      "title": "日月生合分施受两方",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "riyueShengHeGen",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "日月生合分施受两方（适用：爻生日月之生合）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "李洪成以午未、辰酉、寅亥为生合：主生一方为日月，被合之爻因合而旺；受生一方为日月，卦爻虽因合减力，日月却成为其救应。",
+      "plainText": "爻和月日相合又相生时要分清方向：月日生爻最直接；反过来爻去生月日，虽稍耗力，月日也能替它挡一挡。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 78,
+      "sourceQuote": "被合之区就是受生,就是因合而旺相且受益",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_012",
+        "LY-ADV-035"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-015",
+      "category": "liuhe_liuchong",
+      "title": "爻与日月克合，因合减力",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "riyueKeHe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "爻与日月克合，因合减力（适用：日月克合）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：卯戌、巳申、子丑三组克合，无论主克或受克一方为日月，卦中参合之爻都不受益，只论因合减力。唯合支为日辰而月令恰为其化神时，方有成化之可能。",
+      "plainText": "卯戌、巳申、子丑这类合里带着克。这一派认为爻和月日这样相合多半是减力，只有少数情况才可能合化。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 79,
+      "sourceQuote": "对这种克合的合局,只论克不论合化",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-011",
+        "LY-ADV-035",
+        "LY-B2A-057"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-016",
+      "category": "sanhe",
+      "title": "三合局内连生，落处随局而异",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheElement",
+            "op": "in",
+            "value": [
+              "火",
+              "金"
+            ]
+          }
+        ],
+        "summary": "三合局内连生，落处随局而异（适用：三合成局；三合局五行∈火/金）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：三合局内三者皆动，构成连续相生。寅午戌局由寅生午、午生戌，形成火土两旺；巳酉丑局由巳生丑、丑生酉，形成土金两旺。各局力量因组合不同而不尽相同。",
+      "plainText": "这一派把三合局内部看成接力相生，所以不同的局最终增强的五行不完全一样。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 79,
+      "sourceQuote": "者都为动交而结合成的连生局面",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_SH_001"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-017",
+      "category": "yingqi",
+      "title": "进行时中组合随日月更替而变",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "进行时"
+          }
+        ],
+        "summary": "进行时中组合随日月更替而变（适用：当前分析阶段＝进行时）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成所谓进行时，指时间向前推移而日月不断更换。卦中诸爻旺衰随之改变，从而出现新的组合，可用来观察事情发展中的曲折。",
+      "plainText": "把往后的月份和日子逐个代进卦里，看各爻强弱和组合怎么变化，借此观察过程中的起伏。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 86,
+      "sourceQuote": "就是时间向前推移的不断更换",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-032"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-018",
+      "category": "liuhe_liuchong",
+      "title": "冲合无大小，依成卦顺序分先后",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "heChongOrder",
+            "op": "in",
+            "value": [
+              "先合后冲",
+              "先冲后合"
+            ]
+          }
+        ],
+        "summary": "冲合无大小，依成卦顺序分先后（适用：冲合先后∈先合后冲/先冲后合）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：冲与合在卦中并列，无大小之分，只有先后。顺序为主卦、变卦、月令、日辰，再到进行时逐日更换的日辰；先成立者为主，后来者可解之。",
+      "plainText": "合与冲同时出现时，这一派按本卦、变卦、月、日以及往后推移的日子排出先后，看后出现的一方怎样改变先出现的一方。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 87,
+      "sourceQuote": "冲与合无大小,只有在顺序上\n\n     的先与后",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-085",
+        "LY_CORE_HC_010"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-019",
+      "category": "core_methodology",
+      "title": "先察特殊规定，次合冲，再生克",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "生克顺序"
+          }
+        ],
+        "summary": "先察特殊规定，次合冲，再生克（适用：当前分析阶段＝生克顺序）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书定相生相克顺序：首先注意旬空、入墓、伏藏、化进化退、反伏吟等特殊规定，其次处理合与冲，再次看爻间生克，最后注意相刑。",
+      "plainText": "分析卦内关系有先后：先处理旬空、入墓这类特殊状态，再看合与冲，然后看生克，最后才顾及刑。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 95,
+      "sourceQuote": "在注意到整个卦象中的特殊规定后，\n就要注意卦中的合与冲了",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_009",
+        "LY-B2C-062"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-020",
+      "category": "dongbian_shengke",
+      "title": "回头克能伤日月旺相之爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头克"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "回头克能伤日月旺相之爻（适用：动变关系含回头克；综合旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：动爻化回头克，等于失去两处有利条件，故回头克能伤在日月旺相之爻；反之，该爻即便在月日俱休囚，得回头生亦为旺相。",
+      "plainText": "变爻回头来克的分量很重，得时令的爻也会受影响；回头来生时，不得时令的爻也能振作。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 99,
+      "sourceQuote": "回头再生克原动区,就显得特别有力",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-147",
+        "LY_CORE_DB_003",
+        "LY-B2A-052"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-021",
+      "category": "yuejian_richen",
+      "title": "以四时旺衰参验十二宫的真假受益",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "stageConflict",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "以四时旺衰参验十二宫的真假受益（适用：长生与生克冲突）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成主张卦爻旺衰应与自然四时及不断更替的月建日辰同步，并将十二宫与四时月令逐项对照，辨卦爻实际是受益还是受损。",
+      "plainText": "这一派以月令日辰为主判断强弱，十二长生的说法要拿来和时令对照检验。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 109,
+      "sourceQuote": "应与时间更换之月建日压同步",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_017",
+        "LY-B2A-133"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-022",
+      "category": "yuejian_richen",
+      "title": "与日月同气或得生为有气有根",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "hasRiyueRoot",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "与日月同气或得生为有气有根（适用：明动；非日月有根有气）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书说：卦爻五行与月日同类或得月日生，称有气有根。动爻虽因动而有生克之权，若在月日无根无气，则生克他爻之力不大，也易被月日制住。",
+      "plainText": "爻和月日同类或得到月日生扶，叫有根有气。动爻缺了这份根基，作用力就不大。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 116,
+      "sourceQuote": "这种封受与月日同步旺的情况,就称为卦区有",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_WS_008"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-023",
+      "category": "quyong",
+      "title": "一事牵涉多方可用多用神",
+      "when": {
+        "scenario": "所问之事同时涉及与求测者相关的多人多物时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "原书提出一卦多用神：所测之事若同时涉及与求测人有关的多人多物，就用多个爻分别代表，这些爻都是断此事的有用之神。",
+      "plainText": "一件事牵涉好几个人或好几样东西时，可以各找一个爻来代表，合在一起看。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义上册.txt",
+      "page": 121,
+      "sourceQuote": "要同时\n涉及到与播填求测人有关的人或事物,这就要用多个区",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-003",
+        "LY-B2A-138"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-024",
+      "category": "xunkong",
+      "title": "旬内皆空，出空有用方称假空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "旬内皆空，出空有用方称假空（适用：旬空；综合旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：所谓旺不为空、冲不为空，实际上在旬空期间毕竟是空的，暂时无用；只有旺相之爻在出空或冲起之日能发挥作用，才称假空。",
+      "plainText": "在旬空这几天里，强弱的爻都暂时使不上劲；强的爻出了旬就能用，这才叫假空。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 11,
+      "sourceQuote": "实际上在旬空期间毕竟\n-     是空的,只有在出旬之日因旺而有用才不为空",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-007",
+        "LY_CORE_XK_002",
+        "LY-B2A-065",
+        "LY_CORE_XK_001"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-025",
+      "category": "rumu_chumu",
+      "title": "逢月日变飞之墓，不分旺衰皆入",
+      "when": {
+        "scope": "yao",
+        "match": "any",
+        "conditions": [
+          {
+            "field": "isMonthTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "逢月日变飞之墓，不分旺衰皆入（适用：月支为墓；或 入墓）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：不论卦爻旺相休囚，凡逢月、日、变爻、飞爻为其墓库者，都算入墓，期间不能正常发挥生克权。出墓之时，旺相者可施生克，休囚者反而受制。",
+      "plainText": "这一派不论爻强爻弱，碰上月、日、变爻或飞爻作墓都算入墓，强弱要到出墓时才显出差别。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 16,
+      "sourceQuote": "卦区人幕,不管卦区是旺相还是体办,凡逢月.日",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-037",
+        "LY_CORE_RM_006",
+        "LY_CORE_RM_016"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-026",
+      "category": "rumu_chumu",
+      "title": "合化墓支可破卦内之墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombTypes",
+            "op": "contains",
+            "value": "化墓"
+          }
+        ],
+        "summary": "合化墓支可破卦内之墓（适用：入墓类型含化墓）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：三合、六合凡能合住墓支并成化者，墓支由土转为其他五行，即可破墓；此法只适用于卦内之墓（如变爻之墓）。",
+      "plainText": "卦里的墓若被合住并化成别的五行，墓的作用就被解除了。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 21,
+      "sourceQuote": "封中三合.六合,凡能合住草库成化时,均可破获",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_RM_014",
+        "LY_CORE_RM_013"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-027",
+      "category": "rumu_chumu",
+      "title": "日月之墓过时自解，化墓须待冲合",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombTypes",
+            "op": "contains",
+            "value": "日墓"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          }
+        ],
+        "summary": "日月之墓过时自解，化墓须待冲合（适用：入墓类型含日墓；时间跨度＝远期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：入日墓者过当日即出墓，入月墓者过当月自解；长远之事用神旺相入日墓，影响有限。动爻自化之墓是事情自带之墓，须待月日去冲去合方可解开。",
+      "plainText": "日辰造成的入墓，按这一派说法过了当天就解除；爻自己变出来的墓，则要等月日来冲或来合。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 22,
+      "sourceQuote": "如果莫库是日展,相关之区是当日人莫",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_RM_014",
+        "LY-B2A-109"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-028",
+      "category": "jintuishen",
+      "title": "近期事化进而休囚受伤，进亦无用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化进神"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "近期"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "近期事化进而休囚受伤，进亦无用（适用：爻角色＝用神；动变关系含化进神；时间跨度＝近期；综合旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "原书称进神无用：所问为近期之事，化进之爻又休囚或受伤受阻，在事情进行期间来不及摆脱，虽有渐增之象而无实用。",
+      "plainText": "问的是眼前的事，化进神的爻眼下又弱或受阻，来不及长起来，这个进神就帮不上忙。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 52,
+      "sourceQuote": "但断的是近期事同时又休办,或者受伤受阻",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_JT_004",
+        "LY-B2A-079"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-029",
+      "category": "feifu",
+      "title": "伏神自身旺相为得出之首要",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "feiDisabled",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "伏神自身旺相为得出之首要（适用：为伏神；飞神空破；综合旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李洪成说：伏神要想透出而有用，本身旺相是第一要素；若伏神不旺，即使飞神休囚而伏神得出，也易被卦中旺爻制住。",
+      "plainText": "伏藏的爻想出来并且顶用，首先要自己有力；自身太弱，出来了也容易被压住。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 55,
+      "sourceQuote": "要想冲出而有用,本身必须旺相,这旺相是伏神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-006",
+        "LY-B2A-121"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-030",
+      "category": "yuejian_richen",
+      "title": "金遇巳以受克论，不论长生",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "element",
+            "op": "eq",
+            "value": "金"
+          },
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "长生"
+          }
+        ],
+        "summary": "金遇巳以受克论，不论长生（适用：爻五行＝金；十二长生态＝长生）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：金长生在巳，按十二宫为旺，按四时五行为金受克。诸书说法不一，其主张卦爻旺衰应与四时同步，故从受克论。",
+      "plainText": "金遇到巳火，十二长生说是长生，五行说是火克金。这一派取后者，按受克看。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 75,
+      "sourceQuote": "笔者认为,封区的旺误应与自然四时旺训同步",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-132",
+        "LY_CORE_WS_015"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-031",
+      "category": "yuejian_richen",
+      "title": "土爻旺衰全依四时，不从寄宫",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "element",
+            "op": "eq",
+            "value": "土"
+          },
+          {
+            "field": "stageConflict",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "土爻旺衰全依四时，不从寄宫（适用：爻五行＝土；长生与生克冲突）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李洪成说：土寄水宫只是十二宫的一种论法；土遇申实为泄气，遇子实为耗力，土爻旺衰完全应以四时旺相休囚为准，土入墓则可兼取其象。",
+      "plainText": "按十二长生，土借用水的长生位；这一派认为土的强弱完全看时令。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 78,
+      "sourceQuote": "土也是五行的一种,也应该随自然四时变",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_018",
+        "LY-B2C-065"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-032",
+      "category": "yuepo_ripo_andong",
+      "title": "月破须自动且无克伤方可补救",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "月破须自动且无克伤方可补救（适用：月破；非明动）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "李洪成说：月破之爻若为静爻，一般无法补救；须本身发动且无日辰、动爻、变爻克伤，才可补救，并待出月方为不破。其上册另称动而月破得日生扶或回头生者有生克权。",
+      "plainText": "月破的爻如果静止不动，这一派认为一般难以补救；自己发动又没再受克，才有等过了当月再用的余地。",
+      "sourceFile": "第3批/李洪成-具体断六爻讲义下册.txt",
+      "page": 79,
+      "sourceQuote": "这就是所说的“月破之交,逢生不起,逢伤更伤\"之理",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_004",
+        "LY_CORE_PA_005",
+        "LY-B3D1-030"
+      ],
+      "school": "李洪成"
+    },
+    {
+      "id": "LY-B3A-033",
+      "category": "quyong",
+      "title": "两现取用依常理、六神与纳支",
+      "when": {
+        "scenario": "用神两现、需择一而断时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "张成武不取古法“舍休囚用旺相、舍空破用无伤”的定式，主张两现时依社会常理、实际情况、六神提示、纳支信息及其阴阳属性，选取与实情最吻合的一爻。",
+      "plainText": "同类的爻出现两个时，这一派不套固定口诀，而是结合实际情况和爻的信息，挑最贴合的一个。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 316,
+      "sourceQuote": "依据社会常理来取用神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-001",
+        "LY-ADV-002"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-034",
+      "category": "quyong",
+      "title": "于四神外另列护神与闲神",
+      "when": {
+        "scenario": "梳理用神周围的原神、忌神、仇神时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "原书于用、原、忌、仇之外，另列闲神与护神：闲神是与所测之事关系不大或本身无力之爻；护神是克制忌神之爻。",
+      "plainText": "除了常用的四个角色，这本书还单列了牵制不利因素的“护神”和关系不大的“闲神”。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 318,
+      "sourceQuote": "护神，是指克制忌神的卦受",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_006"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-035",
+      "category": "feifu",
+      "title": "伏神出伏分自动与强行",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "fuEmerge",
+            "op": "in",
+            "value": [
+              "自动出伏",
+              "强行出伏"
+            ]
+          }
+        ],
+        "summary": "伏神出伏分自动与强行（适用：为伏神；出伏形式（张成武口径）∈自动出伏/强行出伏）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：伏神旺相、飞神无力是出伏前提。飞神、日月与动变爻都不冲克伏神，为自动出伏；日月冲走飞神，为强行出伏。伏神一旦出伏，即作动爻论。",
+      "plainText": "没有力量压制伏神时，它自然出现；遮挡它的飞神被月日冲开时，它借外力出现。出现之后按发动的爻看待。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 325,
+      "sourceQuote": "伏神一旦出伏即以动芝而论",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_021",
+        "LY-B2C-052"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-036",
+      "category": "yuejian_richen",
+      "title": "近事月力约七分、日力约十分",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "近期"
+          },
+          {
+            "field": "monthDaySupport",
+            "op": "eq",
+            "value": "split"
+          }
+        ],
+        "summary": "近事月力约七分、日力约十分（适用：时间跨度＝近期；日月扶抑＝一扶一抑）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：预测月内短期之事，日令比月令稍显重要。月克日生，一般论七分克、十分生；月生日克，论七分生、十分克。",
+      "plainText": "问近期的事，这一派估量月令的分量约为七分、日辰为十分，日辰略重一些。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 331,
+      "sourceQuote": "在测近期事时，一般论七分克，十分生",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_011",
+        "LY-B2A-061"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-037",
+      "category": "yuejian_richen",
+      "title": "论绝以酉绝寅、子绝巳为常用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "branch",
+            "op": "in",
+            "value": [
+              "酉",
+              "子"
+            ]
+          },
+          {
+            "field": "facesJue",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "论绝以酉绝寅、子绝巳为常用（适用：爻支∈酉/子；逢绝地）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：申寅、亥巳、子午论冲，寅卯遇申论冲克，午遇亥论克；日常最常用之绝是酉绝在寅、子绝在巳。绝可用生来解。",
+      "plainText": "很多“绝”其实可以归到冲或克里，这本书认为日常真正按绝来论的，主要是酉遇寅、子遇巳。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 331,
+      "sourceQuote": "最常用的是酉绝在寅，子绝\n在已",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-132",
+        "LY_CORE_FF_017"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-038",
+      "category": "yuejian_richen",
+      "title": "金遇巳唯很旺时论长生",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "element",
+            "op": "eq",
+            "value": "金"
+          },
+          {
+            "field": "stage",
+            "op": "eq",
+            "value": "长生"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "金遇巳唯很旺时论长生（适用：爻五行＝金；十二长生态＝长生；综合旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：金长生在巳是假长生，只有金很旺时论长生；一般情况下巳申论克合，巳酉论克。",
+      "plainText": "金遇巳火，这一派只在金本身很旺时才算长生，平常多按克来看。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 332,
+      "sourceQuote": "是假长生，当金很旺时论长生",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-132",
+        "LY-B2A-133"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-039",
+      "category": "yuepo_ripo_andong",
+      "title": "暗动与日破之临界看动变",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "andonBorder",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "暗动与日破之临界看动变（适用：暗动临界）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书说：静爻在日月皆休囚而不受克，日令对其只冲不克，处暗动与日破的临界。动变爻生扶之则论暗动，克泄耗之则论日破。",
+      "plainText": "静爻不强不弱时被日辰冲，算暗动还是日破，要看卦里的动变爻是在帮它还是在耗它。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 335,
+      "sourceQuote": "此静芝处于暗动与日破的临界状态",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-072"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-040",
+      "category": "liuhe_liuchong",
+      "title": "回头合为绊，唯日月能解",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头合"
+          }
+        ],
+        "summary": "回头合为绊，唯日月能解（适用：动变关系含回头合）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书说：动爻化回头合有合绊之意，只有月日令才能破此合。",
+      "plainText": "动爻被自己变出的爻合住，像被牵绊住，这本书认为只有月令或日辰解得开。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 336,
+      "sourceQuote": "动芝化回头合，有合绊之意，只有月日令才能破合",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_013"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-041",
+      "category": "xunkong",
+      "title": "解空按层级施以生扶",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "kongRescue",
+            "op": "contains",
+            "value": "变爻"
+          }
+        ],
+        "summary": "解空按层级施以生扶（适用：旬空；解空来源含变爻）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：解空即对旬空之爻生扶。日月可解一切爻之空，变爻解本位动爻之空，动爻解静爻之空，飞神解伏神之空。解空可增力，但终不如不空。",
+      "plainText": "这一派把生扶旬空之爻叫解空，而且讲究层级：月日能解所有爻，变爻解本位动爻，依此类推。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 342,
+      "sourceQuote": "变芝可以对旬空动芝解空",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_006"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-042",
+      "category": "rumu_chumu",
+      "title": "短期事主论日墓而轻月墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMonthTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "近期"
+          }
+        ],
+        "summary": "短期事主论日墓而轻月墓（适用：月支为墓；时间跨度＝近期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书认月墓，但谓测短期事时入月墓作用不大，主要以入日墓为主。",
+      "plainText": "这本书承认入月墓，但问短期的事时不太看重，主要看入日墓。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 344,
+      "sourceQuote": "一般测短期事人月墓的作用不大",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_RM_006"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-043",
+      "category": "rumu_chumu",
+      "title": "入月日之墓以冲爻解之",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "isMonthTomb",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "入月日之墓以冲爻解之（适用：非明动；月支为墓）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：静爻入月墓，日令冲入墓之爻可解；入日墓，进行时日令冲入墓之爻可解；入卦中动墓、变墓，则冲墓、合墓、冲爻皆可。",
+      "plainText": "入的是月日之墓，就等冲这个爻本身的日子来解；入的是卦里的墓，冲墓、合墓或冲爻都可以。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 346,
+      "sourceQuote": "静交人月草，逢日令冲人幕之交可解曹",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_RM_014"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-044",
+      "category": "liuhe_liuchong",
+      "title": "合局成化须月日有化神且不克",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasLiuhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "heTransforms",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "合局成化须月日有化神且不克（适用：涉及六合；合局成化（张成武口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武分合局为成化与合而不化。成化条件：六合须两动爻或动爻与其变爻，三合须三支皆动或一方为日月、变爻；且月日令上有化神而不克化神。成化则汇成一股力量作用他爻；不化则较弱一方因绊减力。",
+      "plainText": "相合之后能不能真化成新的五行，这一派要求月日上有这种五行、并且不克它。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 351,
+      "sourceQuote": "必须月日令上\n有化神，且月日令上不克化神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3B-134",
+        "LY-B2A-087",
+        "LY_CORE_HC_013"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-045",
+      "category": "shengke_cengci",
+      "title": "四层次之分与静爻同层作用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhangLayer",
+            "op": "eq",
+            "value": 4
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "四层次之分与静爻同层作用（适用：爻层次（张成武四层次口径）＝4；综合旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武分四层：月日第一，变爻第二，动爻、暗动与出伏之伏神第三（动爻略强），静爻与未出伏之伏神第四。同层内旺相静爻可生克冲合衰弱静爻。",
+      "plainText": "这一派把日月、变爻、动爻、静爻分成四层，并认为有力的静爻也能作用于衰弱的静爻。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 355,
+      "sourceQuote": "旺相之静\n受可以生克冲合衰弱静莹",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-064",
+        "LY-B2C-063"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-046",
+      "category": "liuhe_liuchong",
+      "title": "冲合互解依次递进",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "heChongOrder",
+            "op": "in",
+            "value": [
+              "先合后冲",
+              "先冲后合"
+            ]
+          }
+        ],
+        "summary": "冲合互解依次递进（适用：冲合先后∈先合后冲/先冲后合）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书说：主卦之合冲，变爻与月日可解；变爻对动爻之合冲，月日可解；月令对动变之合冲，日令可解；日令之合冲，待进行时的月日来解。",
+      "plainText": "冲和合可以一层层解开：本卦里的由变爻或月日来解，变爻造成的由月日来解，日令造成的要等以后的日子来解。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 356,
+      "sourceQuote": "月日令可解; 变区对动芝的合冲月日令可解",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-085"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-047",
+      "category": "shengke_cengci",
+      "title": "静爻生克权以双休为临界",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhangLayer",
+            "op": "eq",
+            "value": 4
+          },
+          {
+            "field": "riyueCombo",
+            "op": "eq",
+            "value": "双休"
+          },
+          {
+            "field": "movingGeneratesMe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静爻生克权以双休为临界（适用：爻层次（张成武四层次口径）＝4；日月组合（张成武口径）＝双休；得动爻生）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武以静爻在月日俱休囚为临界：一方受克一方休囚或俱受克则无生克权；一受生一受克、一受克一临值则有权；虽休囚而得动爻生扶亦有权；入墓旬空暂无权。",
+      "plainText": "静爻在月日两边都不得时，是有没有作用力的分界；这时若有动爻来生扶，仍算有力。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 369,
+      "sourceQuote": "在卦中得动受生扶，有生克权",
+      "relation": "new",
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-048",
+      "category": "shengke_cengci",
+      "title": "临界动爻之权取决于回头与旁动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "riyueCombo",
+            "op": "eq",
+            "value": "双休"
+          }
+        ],
+        "summary": "临界动爻之权取决于回头与旁动（适用：明动；日月组合（张成武口径）＝双休）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书以动爻在日月俱休囚不受克为临界。此时化回头生或得他动生助则有生克权，化回头冲克或受他动冲克则无权。被日月克合而不化者亦无权。",
+      "plainText": "动爻在月日都不旺也不受克时，有没有作用力就看变爻和旁边的动爻是帮还是阻。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 372,
+      "sourceQuote": "化出变受回头生，有生克权",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-054"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-049",
+      "category": "shengke_cengci",
+      "title": "变爻生克权门槛低于动爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhangLayer",
+            "op": "eq",
+            "value": 2
+          }
+        ],
+        "summary": "变爻生克权门槛低于动爻（适用：爻层次（张成武四层次口径）＝2）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武说：变爻层次较高，门槛较低。月日俱休囚仍有生克权，一方受克一方休囚为临界而略有权，俱受克则无权；受月克合或月破者，日令能解则有权，不能解则无权。",
+      "plainText": "这一派给变爻定的门槛更低，月日都不旺时它仍有作用力。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 375,
+      "sourceQuote": "因为变交的权力较大层次较高，它的临界状态的门槛较低",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_006"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-050",
+      "category": "yuejian_richen",
+      "title": "以月日动变四处受益数衡旺衰",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "benefitCount",
+            "op": "eq",
+            "value": 2
+          }
+        ],
+        "summary": "以月日动变四处受益数衡旺衰（适用：爻角色＝用神；四处受益数＝2）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书以月、日、动、变四处计用神得失：三处以上受益则有利条件多；两处受益两处受克则参半，最难判断，须看变爻有无权、能否通关及进行时的变化。",
+      "plainText": "从月、日、动爻、变爻四处数一数用神得了几处帮助；两边各半时最难下判断。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 391,
+      "sourceQuote": "只两处相生受益，而在另二处受克",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_WS_016",
+        "LY-ADV-050"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-051",
+      "category": "yuepo_ripo_andong",
+      "title": "动爻得月生合复被日冲为冲脱",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "monthHeKind",
+            "op": "eq",
+            "value": "生合"
+          },
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻得月生合复被日冲为冲脱（适用：明动；月合性质＝生合；逢日冲）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "张成武说：日冲旺动之爻称冲脱。动爻得月令生合而又被日冲脱，以弱论；同一结构若为静爻，则日冲动之，使静爻得活力。",
+      "plainText": "同样是月令合生、日辰来冲，这一派分动静看：动爻被冲散而转弱，静爻反而被激活。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 405,
+      "sourceQuote": "动受寅旺动被申冲脱，实以弱论",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-075"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-052",
+      "category": "yuejian_richen",
+      "title": "合冲特格中日令可冲合月令",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "monthDayPattern",
+            "op": "eq",
+            "value": "日解月"
+          }
+        ],
+        "summary": "合冲特格中日令可冲合月令（适用：合冲特格＝日解月）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "张成武称月、日与卦爻交相冲合的结构为合冲特格。在此格中日令可以冲合月令，如月冲爻为先冲，日合月为后合，日令即成为该爻的救应。",
+      "plainText": "通常月日之间不论生克；这一派在特定的冲合组合里，允许日辰去冲合月令。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 412,
+      "sourceQuote": "在合冲特格中，日令可以对月令冲合，这是特殊规定",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_013"
+      ],
+      "school": "张成武"
+    },
+    {
+      "id": "LY-B3A-053",
+      "category": "yuejian_richen",
+      "title": "四处皆扶无耗为旺极",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "extremeStrength",
+            "op": "eq",
+            "value": "旺极"
+          }
+        ],
+        "summary": "四处皆扶无耗为旺极（适用：爻角色＝用神；旺极弱极（黎光口径）＝旺极）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "黎光说：用爻在月日变动均得扶生、无一处损耗，称用爻旺极；均受克泄耗、无一处生扶，称用爻弱极。处此两极者不能按常法论。",
+      "plainText": "用爻处处得助或处处受损，走到两个极端时，就不能照平常的办法判断。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 48,
+      "sourceQuote": "用受在月日变动芝均得相扶相生, 无一处损耗之处",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-005",
+        "LY-ADV-004"
+      ],
+      "school": "黎光"
+    },
+    {
+      "id": "LY-B3A-054",
+      "category": "shiyong_guanxi",
+      "title": "成象再观原神以定久暂",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "yuanStrength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "成象再观原神以定久暂（适用：爻角色＝用神；综合旺衰＝旺；原神旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "黎光于用神持世章说：断得成象之后再观原神。原神旺而有气，其事能成且持久；原神休囚无气，近期之事仍可成，久远之事则后继不足。",
+      "plainText": "看出事情能成之后，再看支援用神的原神：原神有力，成果较能持久。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 139,
+      "sourceQuote": "其事为成象, 再观原神, 原神旺检有气者,其事不但能\n\n成, 而且渊源流长",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-058",
+        "LY-B2C-033",
+        "LY-TOPIC-GENERAL-009"
+      ],
+      "school": "黎光"
+    },
+    {
+      "id": "LY-B3A-055",
+      "category": "shiyong_guanxi",
+      "title": "泄神持世而用静须自力",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "泄神"
+          },
+          {
+            "field": "yongStrength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "shiStrength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "yongIsMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "泄神持世而用静须自力（适用：持世角色＝泄神；用神旺衰＝旺；世爻旺衰＝旺；非用神发动）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "黎光说：泄神持世，用神动而生世为事来找我；若世用俱静或仅世爻动，即使世用旺相，也须自身多加努力方能成功。",
+      "plainText": "世爻接受用神的生扶，但用神安静不动，即便双方都有力，事情也多半要靠自己主动争取。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 152,
+      "sourceQuote": "即使世用妥旺相,此事也须自身多\n加努力方能成功",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-011",
+        "LY-B2A-036"
+      ],
+      "school": "黎光"
+    },
+    {
+      "id": "LY-B3A-056",
+      "category": "shiyong_guanxi",
+      "title": "原神持世得用动合世较省力",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "原神"
+          },
+          {
+            "field": "yongHeShi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongStrength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "原神持世得用动合世较省力（适用：持世角色＝原神；用动合世；用神旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "黎光说：原神持世时，世爻动而生用，主须先期投入本钱与精力方成；若用爻动而合世，则事来就我，较为省力。",
+      "plainText": "由自己去生扶用神，通常要先投入；如果是用神主动来合世爻，就比较省力。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 159,
+      "sourceQuote": "用莹动而相含世芝者,说明其事为货主上门",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-011"
+      ],
+      "school": "黎光"
+    },
+    {
+      "id": "LY-B3A-057",
+      "category": "quyong",
+      "title": "用爻泛指所论之爻，不限于用神",
+      "when": {
+        "scenario": "阅读古籍或讲义中“用爻”“主事爻”等称谓时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "王炳中区分用爻与用神：用爻（主事爻）泛指断卦时所论及之爻，世、应、原、忌、仇皆可称用爻，一卦可有多个用爻；古籍《易冒》所称用爻即非单指用神。",
+      "plainText": "有些书里的“用爻”只是指眼下正在分析的那一爻，不一定就是用神，读的时候要分清。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 154,
+      "sourceQuote": "世受、应芝、原神、忌神、仇神等都可称为用受",
+      "relation": "new",
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-058",
+      "category": "quyong",
+      "title": "耗护神一神二功",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isHaoHu",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "耗护神一神二功（适用：耗护神；明动）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "王炳中称用神所生之爻为耗护神：它一面消耗用神之力，一面克制忌神而守护用神，一神兼具二功。忌神作梗时其护之功较显。",
+      "plainText": "用神生出的那一爻有两面：既消耗用神的力量，又能牵制妨碍用神的因素。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 160,
+      "sourceQuote": "凡是用神所生的受就为耗护神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-011"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-059",
+      "category": "dongbian_shengke",
+      "title": "化空、化绝、化破统称化坏",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isHuaHuai",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "化空、化绝、化破统称化坏（适用：化坏（王炳中口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "王炳中把变爻旬空、月破或为动爻绝地统称化坏，认为三者都使动爻无力。化空使动爻后劲不足，但仍须再看所化之爻旺衰、六亲及其与动爻的关系。",
+      "plainText": "变出的爻落在旬空、月破或绝地，这一派统称“化坏”，表示动爻后劲不足。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 191,
+      "sourceQuote": "这三种状况都是使卦受无力的情形，因此称为化坏",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_010",
+        "LY_CORE_DB_017"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-060",
+      "category": "jinggua_dufa",
+      "title": "静卦含暗动即破静局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "静卦"
+          },
+          {
+            "field": "hasAndong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静卦含暗动即破静局（适用：卦型＝静卦；含暗动）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：六爻皆静主事不易大变；但须察有无暗动，若有暗动，则打破静卦之局。",
+      "plainText": "六爻都没发动，一般表示局面平稳；可要是其中有暗动，这一派就不再按静卦看。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 206,
+      "sourceQuote": "卦受是\n香有了瞳动，如有暗动，则打破了此",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-028"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-061",
+      "category": "yuejian_richen",
+      "title": "四季旺衰与月建生克分论",
+      "when": {
+        "scenario": "同时用四季旺衰与月建生克判断卦爻时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "王炳中说：卦爻的四季旺衰与月建生克是两个概念。旺衰如气候，月建则对爻直接生克冲合；同在春季，木在寅卯月旺，在辰月只余气，状态一般。旺衰以节气月建为准，不按各地实际气温改动。",
+      "plainText": "季节带来的整体强弱和月令地支对某一爻的直接作用，是两回事，要分开看。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 214,
+      "sourceQuote": "旺衰与月建生克是两个概念，不可混为一",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_WS_004"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-062",
+      "category": "xunkong",
+      "title": "旺空逢日克日泄仍属假空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "monthState",
+            "op": "in",
+            "value": [
+              "旺",
+              "相"
+            ]
+          },
+          {
+            "field": "dayControls",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "旺空逢日克日泄仍属假空（适用：旬空；月令状态∈旺/相；受日克）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书述旬空名目：月建临空为建空；月建入卦之爻逢空，作假空论。旺相之爻逢空，即使日辰来克（古称克空）或来泄（古称半空），也不以真空论。",
+      "plainText": "得月令的爻逢旬空，就算日辰来克或来泄，这本书仍算作假空。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 221,
+      "sourceQuote": "古代称之为克空; 日辰来泄，古代称之为半空",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_002",
+        "LY-B3D1-007"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-063",
+      "category": "liuhe_liuchong",
+      "title": "静爻得日合为发起",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "isDayHe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静爻得日合为发起（适用：非明动；逢日合）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "原书说：日辰合静爻，使静爻得利而有发起之象，旺者更强；日辰合动爻则为绊。",
+      "plainText": "日辰来合静爻，这本书看成得到扶助、有起来的势头；合的若是动爻才算牵绊。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 234,
+      "sourceQuote": "日辰合静受，使静受受利，得合有发起之象",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-ADV-017",
+        "LY-B2A-057"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-064",
+      "category": "sanhe",
+      "title": "飞伏加动爻可成伏局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheKind",
+            "op": "eq",
+            "value": "伏局"
+          }
+        ],
+        "summary": "飞伏加动爻可成伏局（适用：三合局型（王炳中口径）＝伏局）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中列三合为动局、变局、伏局。伏局由一个飞神、其下伏神再加一个动爻构成，条件具备亦可成局；应期在伏神出现或飞伏逢冲之时。",
+      "plainText": "这一派还认可一种“伏局”：由飞神、伏神再加一个动爻凑成三合。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 243,
+      "sourceQuote": "所谓伏局，就是一个飞神、一个伏神，再加一个动受",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-085"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-065",
+      "category": "sanhe",
+      "title": "三合成局须有日月参与",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasSanhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheHasRiyue",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "三合成局须有日月参与（适用：有三合候选；非三合含日月）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：参与三合的三支中必须有日辰或月建参与，方可作真成局论；日月可居中神、生爻或库爻。一日、一月加一个动爻亦可成局。此与古卜不容日月补齐之说正相反。",
+      "plainText": "这一派要求三合局的三个地支里至少有一个出现在月或日上，否则局不牢固。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 244,
+      "sourceQuote": "日辰或月建的参与，是成局的必要条件",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-085",
+        "LY_CORE_SH_002"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-066",
+      "category": "sanhe",
+      "title": "中神倒则三合不成",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasSanhe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheCoreDown",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "中神倒则三合不成（适用：有三合候选；中神倒（王炳中口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书引《易冒》“中神主也，失其主则不能会”：中神受日月俱克、自化回头克、自化空破绝，或不占日月而受旺动冲克，皆为中神倒，合局不成。",
+      "plainText": "三合局里居中的那个地支是主心骨，它被压垮了，整个局就成不了。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 244,
+      "sourceQuote": "中神不倒，是成局的又一必要条件",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-087",
+        "LY_CORE_SH_009"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-067",
+      "category": "sanhe",
+      "title": "冲局者无力则不作合处逢冲",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "chongCoreWeak",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "冲局者无力则不作合处逢冲（适用：三合成局；冲中神者无力）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书以三合中神被冲为合处逢冲；若来冲中神之爻本身衰弱、被绊或自化回头克，则虽冲不冲，不以合处逢冲论。",
+      "plainText": "来冲散三合局的那个爻自己都没力气，就冲不散这个局。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 246,
+      "sourceQuote": "如果冲中神之肌体衰无力，或被拌、自化回头克等",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_HC_010",
+        "LY_CORE_SH_010"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-068",
+      "category": "sizhi_nian_shi",
+      "title": "太岁不参与平衡旺衰",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isLinYear",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "太岁不参与平衡旺衰（适用：临太岁）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：太岁作用远小于日月，不决定卦爻旺衰。测一年或多年之事太岁方起作用，并用于定年份应期；短期、小事则不论太岁。",
+      "plainText": "当年的地支通常不参与强弱计算，作用比月日小得多，多在问长期的事或推年份时才用。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 248,
+      "sourceQuote": "太岁的作用远小于月建和日展",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-040",
+        "LY-B3C-039",
+        "LY-YINGQI-036"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-069",
+      "category": "sizhi_nian_shi",
+      "title": "时辰不定旺衰，主定一日内应期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "一日内"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "时辰不定旺衰，主定一日内应期（适用：时间跨度＝一日内；当前分析阶段＝应期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：时辰在四值中作用最小，不定卦爻旺衰；测一日内之事可在极端状况下参与作用，主要用来定一日之内的应期。",
+      "plainText": "时辰的作用最小，一般不影响强弱，主要用来推算当天之内的时间点。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 249,
+      "sourceQuote": "在年、月、日、时中时辰的作用是最小的",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-056"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-070",
+      "category": "yingqi",
+      "title": "月建日辰定性，流月流日只系应期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "流月流日"
+          }
+        ],
+        "summary": "月建日辰定性，流月流日只系应期（适用：当前分析阶段＝流月流日）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中严分月建与流月、日辰与流日：起卦时的月建日辰决定卦爻旺衰与成败；其后的流月流日只属应期范畴。所测之事已定为不成，便不存在等到流月转旺可成之说。",
+      "plainText": "起卦时的月日用来定事情成不成，以后的月日只用来推算什么时候发生。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 275,
+      "sourceQuote": "月建是一卦定性的尺度，流月则是一卦应期所系",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-032",
+        "LY_CORE_FF_022"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-071",
+      "category": "yuejian_richen",
+      "title": "日月取象为外部力量",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "日月取象"
+          }
+        ],
+        "summary": "日月取象为外部力量（适用：当前分析阶段＝日月取象）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中谓月建日辰兼表外部力量与高层级行为：如同问助力，得日月生合多指外部之人，得卦中动爻生合多指内部之人；卦中有官而日月亦临官，日月之官层级较高。",
+      "plainText": "从月令日辰来的帮助多看作外部力量，从卦内动爻来的多看作身边或内部的力量。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 279,
+      "sourceQuote": "如得月日来\n生合，则为单位外的人; 如得动受来生合，则为单位内的人",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3B-078",
+        "LY-TOPIC-GENERAL-012",
+        "LY-B2C-048"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-072",
+      "category": "yuejian_richen",
+      "title": "以日月六亲释合冲之由",
+      "when": {
+        "scope": "yao",
+        "match": "any",
+        "conditions": [
+          {
+            "field": "isDayHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMonthHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "以日月六亲释合冲之由（适用：逢日合；或 逢日冲；或 逢月合；或 月破）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书说：日月合卦爻，除合旺合起外，兼表被合之爻所主人事与日月所属六亲相连；日月冲卦爻，除月破暗动外，可据日月六亲推断因何而破、因何而动。",
+      "plainText": "月日来合或来冲某个爻时，可以借月日所代表的六亲，推想这件事和哪类人、哪类事有关。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 280,
+      "sourceQuote": "还有着特殊意义。即\n日月合卦中之芝，表示各种类型的相连之意",
+      "relation": "new",
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-073",
+      "category": "dongbian_shengke",
+      "title": "真变爻对旁爻只论冲合",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTrueBian",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sideHeChong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "真变爻对旁爻只论冲合（适用：真变爻；变爻旁作用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中称动爻变出者为真变爻。真变爻的生克只施于本位动爻，但与主卦其他各爻可发生冲合（并及刑害）关系，不影响其旺衰。",
+      "plainText": "这一派的折中看法是：变爻不生克旁边的爻，却可以和它们论合、论冲。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 283,
+      "sourceQuote": "也就是对主卦其他各受的旺\n训没有影响，而只能发生冲合的关系",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-047",
+        "LY-B3B-089",
+        "LY_CORE_DB_009",
+        "LY-B2C-063"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-074",
+      "category": "dongbian_shengke",
+      "title": "假变爻只作关联参考",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          },
+          {
+            "field": "isTrueBian",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "假变爻只作关联参考（适用：卦型＝动卦；非真变爻）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中称主卦未动之爻（含暗动）在变卦中的同位爻为假变爻。假变爻与主卦各爻绝无生克，但与同位爻相连、与旁爻有合，可借以联想相关之事。",
+      "plainText": "没发动的爻在变卦里对应的那一爻叫假变爻，不参与生克，只用来联想相关的事。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 283,
+      "sourceQuote": "主卦未动之受相对的变卦之芝，笔者将其定义为假变芝",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3B-089",
+        "LY-B2A-056"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-075",
+      "category": "dongbian_shengke",
+      "title": "日月难绝真变爻之根",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头克"
+          },
+          {
+            "field": "bianRiyueControlled",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "日月难绝真变爻之根（适用：动变关系含回头克；变爻日月俱克）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "王炳中说：真变爻力量只源于起卦之时，但日月对其影响与对主卦爻不同，很难绝其根；真变爻即使日月俱克，照样可以应事，故回头克不可轻视。原书自承此说或有争议。",
+      "plainText": "这一派认为月日很难拔掉变爻的根，变爻受克仍可能起作用，所以回头克不可轻忽。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 286,
+      "sourceQuote": "所以，真变区即使日月俱克，也照样可以应事之吉凶",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_006",
+        "LY_CORE_DB_005"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-076",
+      "category": "dongbian_shengke",
+      "title": "忌神动而化出用神反作成象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "忌神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "bianRole",
+            "op": "eq",
+            "value": "用神"
+          }
+        ],
+        "summary": "忌神动而化出用神反作成象（适用：爻角色＝忌神；明动；变爻角色＝用神）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "王炳中论喜忌转化：忌神发动本克用神，若化出用神，反为成事之征；仇神化用神或化原神，亦有转喜之意。",
+      "plainText": "原本不利的忌神发动后变出了用神，这一派反而看作事情有转机、可以办成。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 294,
+      "sourceQuote": "动本克用神，但现在鼠神发动，却变出了用神 ，为成事之征",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-081"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-077",
+      "category": "quyong",
+      "title": "忌神静而耗护神独动为耗",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isHaoHu",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "jiMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "忌神静而耗护神独动为耗（适用：耗护神；明动；非忌神发动）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "王炳中说：忌神发动时，耗护神发动克忌为护；忌神不动而耗护神无故发动，则专泄用神之气，转为耗神。",
+      "plainText": "没有不利因素需要牵制时，耗护神自己发动，就只剩下消耗用神的一面。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 297,
+      "sourceQuote": "鼠神若不动，耗护神就成了耗神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-011"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-078",
+      "category": "quyong",
+      "title": "多现定性取无病，应期取有病",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "summary": "多现定性取无病，应期取有病（适用：爻角色＝用神；同类现数≥2）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：用神多现时诸爻都要参看。古法舍空破而用不空不破，是针对定性而言；定应期恰恰相反，应取空破受伤之爻。即定性取无病之爻，应期取有病之爻。",
+      "plainText": "用神有好几个时，判断成败看状态完好的那个，推算时间则看有空缺、受制的那个。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 307,
+      "sourceQuote": "选用神有两个方面的用途，其一，用于定性，即看所测之事能否成; 其\n二，用于定应期，所谓应期，就是指所测之事发生的时间。而上述的论断，\n是针对第一条而言的，即针对定性而言",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-039",
+        "LY-B3B-006",
+        "LY-B2A-001"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-079",
+      "category": "quyong",
+      "title": "代测与合伙须多用神同参",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "in",
+            "value": [
+              "主动代占",
+              "被动代占"
+            ]
+          }
+        ],
+        "summary": "代测与合伙须多用神同参（适用：占问方式∈主动代占/被动代占）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：代测之卦皆属多用神范畴，须把代表其人的六亲与代表其事的六亲合看；合伙谋事亦须同参财爻与代表伙伴的兄弟爻。",
+      "plainText": "替别人问事，要同时看代表这个人和代表这件事的爻；问合伙做事也要兼顾双方。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 309,
+      "sourceQuote": "妻财受为生意的标\n的，而兄弟受是合作伙伴 ，也是很重要的，所以必同参方可",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-007",
+        "LY-B2C-015"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-080",
+      "category": "xunkong",
+      "title": "旬空一般不定性，用衰逢空乃计",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "旬空一般不定性，用衰逢空乃计（适用：爻角色＝用神；旬空；综合旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "原书说：旬空一般不参与一卦的定性；唯用神较衰又逢旬空，才计入不利。",
+      "plainText": "旬空一般不决定成败，只有用神本身偏弱又逢空时才算作不利。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 318,
+      "sourceQuote": "旬空一般不参与\n一填的定性，但当用神较衰时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_004"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-081",
+      "category": "xunkong",
+      "title": "旬空可反映既往信息",
+      "when": {
+        "scenario": "借旬空之爻追溯既往情况时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "王炳中说：旬空亦可反映过去曾经发生之事，其时间多取该爻填实之年月。",
+      "plainText": "旬空的爻有时也指向以前发生过的事，时间多落在这个地支曾经当值的年月。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 323,
+      "sourceQuote": "旬空还有一项功能，就是反映过去的信息",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3B-047"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-082",
+      "category": "yuejian_richen",
+      "title": "十二长生定状态而不定旺衰",
+      "when": {
+        "scenario": "以十二长生参看卦爻状态时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "王炳中说：长生十二神不决定卦爻旺衰，旺衰仍由正五行生克定；十二神用于描述状态。如长生主初兴渐长，古籍有“长生迟”之说，占行人临长生主归迟。",
+      "plainText": "这一派不拿十二长生算强弱，而用它描述事物所处的阶段。比如长生像刚起步，往往来得慢一些。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 324,
+      "sourceQuote": "十二神的作用在于决定卦芝的某种状态",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-104",
+        "LY_CORE_WS_015",
+        "LY_CORE_FF_017"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-083",
+      "category": "yingqi",
+      "title": "动爻强者应合、平者应值",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "monthDaySupport",
+            "op": "eq",
+            "value": "both"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "动爻强者应合、平者应值（适用：明动；日月扶抑＝皆扶；当前分析阶段＝应期）",
+        "timing": [
+          "逢合"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中分辨动爻逢合逢值：旺度很强者多应于逢合之时；旺度不强者多应于逢值之时；旺衰适中者多应在先出现的一个。",
+      "plainText": "动爻推时间有当值和相合两种，力量强的多取相合，不强的多取当值。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 335,
+      "sourceQuote": "当动芝旺度很强时，多应\n于逢合之时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-124",
+        "LY-YINGQI-035"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-084",
+      "category": "yingqi",
+      "title": "出墓应期视强弱择冲墓或冲爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "出墓应期视强弱择冲墓或冲爻（适用：入墓；综合旺衰＝衰）",
+        "timing": [
+          "冲墓"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：入墓而爻旺，冲墓或冲该爻皆可应，取先到者；爻弱则一般只应在冲墓之时，弱爻难堪冲击。",
+      "plainText": "入墓的爻如果偏弱，推算时间时多取冲开墓库的日子，而不取冲它本身的日子。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 336,
+      "sourceQuote": "如果用区旺，冲墓或冲用受均可应验，具体就看哪个应期先轮到; 如果\n用奖训，一般只能应在墓受和估闻之时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3C-007",
+        "LY-YINGQI-019",
+        "LY_CORE_RM_014"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-085",
+      "category": "yingqi",
+      "title": "解合应期弱者冲来合之神",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isBound",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "in",
+            "value": [
+              "中和",
+              "衰"
+            ]
+          },
+          {
+            "field": "bondByRiyue",
+            "op": "in",
+            "value": [
+              "无",
+              "入卦"
+            ]
+          }
+        ],
+        "summary": "解合应期弱者冲来合之神（适用：被合住；综合旺衰∈中和/衰；被日月合住∈无/入卦）",
+        "timing": [
+          "冲来合之支"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：被合而爻旺，冲该爻或冲来合之神皆可；不够旺则多应在冲来合之神。来合者为日月时，须该支并入卦中方可应在冲它之日。",
+      "plainText": "被合住的爻不够强时，推算解开的时间多取冲开“合住它的那一方”的日子。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 336,
+      "sourceQuote": "如果用受不够旺，人勉强具备\n成事的条件，则不宜冲用尼，多应在冲来合之神上",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-010",
+        "LY_CORE_HC_018"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-086",
+      "category": "yingqi",
+      "title": "月破有力者可不出月而应",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isLinDay",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingGeneratesMe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月破有力者可不出月而应（适用：月破；临日辰；得动爻生）",
+        "timing": [
+          "月内"
+        ]
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "王炳中说：月破之爻临日辰又得动爻生等，旺度较高，可不出月便应；勉强可成者须待出月方应。",
+      "plainText": "月破的爻如果得到日辰和动爻的有力支持，不必等出了当月就可能有结果。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 336,
+      "sourceQuote": "当用区临日展，又得动区生等旺度较高的情况时，可不出月便可以应\n事",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-017",
+        "LY_CORE_PA_010"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-087",
+      "category": "yingqi",
+      "title": "旬空强者可提前应冲，弱者待出空",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "中和"
+          }
+        ],
+        "summary": "旬空强者可提前应冲，弱者待出空（适用：旬空；综合旺衰＝中和）",
+        "timing": [
+          "填实"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：旬空之爻旺度不是很强，须出空填实方应；旺度较强且逢冲之期未过者，可提前应在逢冲之时。阳支出空即填实，阴支于出空次日填实。",
+      "plainText": "旬空的爻不算很强时，要等出了这一旬、该地支当值才应。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 337,
+      "sourceQuote": "如果用受的旺度不是很强，则必须出空\n填实方应",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_019",
+        "LY_CORE_XK_012"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-088",
+      "category": "yingqi",
+      "title": "化进应期弱者只取逢值",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "化进神"
+          },
+          {
+            "field": "strength",
+            "op": "in",
+            "value": [
+              "中和",
+              "衰"
+            ]
+          }
+        ],
+        "summary": "化进应期弱者只取逢值（适用：动变关系含化进神；综合旺衰∈中和/衰）",
+        "timing": [
+          "逢值"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：化进之爻旺度高，逢值逢合皆可，先到者应；旺度不高则只应在逢值之时。",
+      "plainText": "化进神的时间，力量强的在当值和相合里取先到的，不强的只取当值。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 337,
+      "sourceQuote": "但当用区\n的旺度不是很高时，则只能应在估值之时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_JT_010",
+        "LY-YINGQI-023"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-089",
+      "category": "yingqi",
+      "title": "独发应期择动变：回头者取变",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "field": "hasHuitou",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "独发应期择动变：回头者取变（适用：明动爻数＝1；有回头生克；当前分析阶段＝应期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "王炳中说：一爻独发，多应在动爻逢值逢合；若为回头生克，则多应在变爻上。又须兼看动变旺衰，往往应在二者中较衰或毛病较大的一爻。",
+      "plainText": "只有一个动爻时，若是回头生克，时间多按变爻推；否则多看动爻。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 337,
+      "sourceQuote": "如果是回头生克的\n关系，则多应在变芝上",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-025",
+        "LY-B2A-126"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-090",
+      "category": "yingqi",
+      "title": "原神动助，应于原神值合",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "原神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongTrend",
+            "op": "eq",
+            "value": "趋旺"
+          }
+        ],
+        "summary": "原神动助，应于原神值合（适用：爻角色＝原神；明动；用神趋势＝趋旺）",
+        "timing": [
+          "逢值",
+          "逢合"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书说：原神发动来生扶，成事多应在原神逢值逢合之时。原神强旺取先到者，不强则多取逢值。",
+      "plainText": "靠发动的原神促成的事，时间多落在原神当值或相合的日子。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 338,
+      "sourceQuote": "测事原神动而来生扶，成事多应在原神逢值逢合之时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-026"
+      ],
+      "school": "王炳中"
+    },
+    {
+      "id": "LY-B3A-091",
+      "category": "zhuanggua_qiyi",
+      "title": "纳甲之天干不宜尽弃",
+      "when": {
+        "scenario": "研读纳甲装卦中天干的取舍时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "李顺祥说：纳甲法以地支为主、天干为辅，后世只用地支不用天干，未免舍弃天干部分的精华。纳干法为乾内甲外壬、坤内乙外癸，余卦各纳一干；其具体用法原书未在此展开。",
+      "plainText": "装卦时本来天干地支都配上了，后来大多只用地支。作者认为天干这一部分不该完全丢掉。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 113,
+      "sourceQuote": "这种“去法”未免制昏了纳甲法中天干部\n分的精华",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3B-133",
+        "LY-B3C-096",
+        "LY_CORE_FF_014"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-092",
+      "category": "dongbian_shengke",
+      "title": "弱动难克临日月之静爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "isLinRiyue",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "weakMoverControls",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "弱动难克临日月之静爻（适用：非明动；临日月；弱动克我）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李顺祥说：动强于静是相对的。静爻临月日建，而动爻处月破或墓绝之地，则动爻也不能冲克此静爻。",
+      "plainText": "动爻通常强过静爻，但如果静爻当值于月日、动爻自己又弱，动爻也压不住它。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 152,
+      "sourceQuote": "也是相对的，有条件的，首先得取决\n于本身具有的内在力量，如果静区临月日建",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-127",
+        "LY_CORE_DB_010",
+        "LY-B2C-060"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-093",
+      "category": "dongbian_shengke",
+      "title": "静爻之间旺可克衰、衰不克旺",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "strongStaticControls",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "静爻之间旺可克衰、衰不克旺（适用：旺静克衰静（李顺祥口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "原书说：静爻之间亦有生克。旺静可生合冲克弱静，亦可生合另一有力之静；衰静则不能冲克旺静。",
+      "plainText": "这本书认为静爻之间也有往来：有力的静爻能克衰弱的，反过来则不行。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 153,
+      "sourceQuote": "旺相之静交可以生人台另一有力之静芝.但衰弱之\n静艾却不能冲克旺相之静芝",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-124",
+        "LY-B2A-029"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-094",
+      "category": "yuepo_ripo_andong",
+      "title": "日破得动生或有根可待时",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isRipo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingGeneratesMe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "日破得动生或有根可待时（适用：日破；得动爻生）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "李顺祥说：日破之爻若有根气，则出日不破、填实之日不破；得动爻之生不为真破，可待时发用。",
+      "plainText": "被日辰冲破的爻若还有根气或得到动爻生扶，不算全无用处，可以等时机。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 156,
+      "sourceQuote": "得动芝之生不为直\n破，可待时发用",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_PA_018",
+        "LY-B2A-072"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-095",
+      "category": "feifu",
+      "title": "伏神暗动易出",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "伏神暗动易出（适用：为伏神；暗动）"
+      },
+      "evaluable": true,
+      "level": "GOOD",
+      "text": "原书说：伏神暗动则易于得出；飞神暗动若克制伏神，则对伏神不利。",
+      "plainText": "伏藏的爻被日辰冲动，比较容易显出来。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 156,
+      "sourceQuote": "伏神暗动易出，飞神频动\n若克制伏神则不吉",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_021"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-096",
+      "category": "liuhe_liuchong",
+      "title": "多冲一其力更大",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "clashAttackers",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "summary": "多冲一其力更大（适用：同冲支数≥2）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李顺祥不取“两子不冲一午”之说，认为二冲一、三冲一之力更大，如众水冲火更为彻底。",
+      "plainText": "有说法认为两方冲一方反而不冲；这一派不同意，认为几方一起冲，力量更大。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 164,
+      "sourceQuote": "通常认为六冲是一对一之冲",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_HC_017"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-097",
+      "category": "sanhe",
+      "title": "三会局之力大于三合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanhuiState",
+            "op": "eq",
+            "value": "成化"
+          }
+        ],
+        "summary": "三会局之力大于三合（适用：三会局（李顺祥口径）＝成化）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李顺祥说：三会亦是地支力量的汇聚，同一时令下其力大于三合，同样以中神为核心。月建、日辰与动爻可构成三会局，但中神须旺于月建或日辰方能成化；否则会而不化，长远之事可待时令见中神。",
+      "plainText": "寅卯辰这类同方位的三个地支聚在一起叫三会。这一派认真看待三会局，认为它比三合局更有力。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 169,
+      "sourceQuote": "在同一时令状态\n下，三会局的力量比三合局的力量更大",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-076"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-098",
+      "category": "liuhe_liuchong",
+      "title": "三刑以生克为先，冲合可解",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "hasXing",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "三刑以生克为先，冲合可解（适用：爻角色＝用神；逢刑；综合旺衰＝衰）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "原书称刑为克的一种特殊形式。用神有力而刑者无力则不能为害；刑支逢冲合，或刑者之爻受制、贪生贪合，则刑解。相刑仍以生克为先。",
+      "plainText": "相刑的影响要排在生克之后看；用神本身偏弱时才更需留意，冲合也能把刑解开。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 182,
+      "sourceQuote": "三刑之支，有\n冲、合而破其刑",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-012",
+        "LY-ADV-032",
+        "LY-B2A-134"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-099",
+      "category": "yuejian_richen",
+      "title": "旺衰与强弱分称",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          }
+        ],
+        "summary": "旺衰与强弱分称（适用：当前分析阶段＝旺衰）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "李顺祥区分旺衰与强弱：旺衰指得月日之气的多少，强弱指经日月与卦爻生克制化后的实际力量。旺不完全等于强，衰亦不完全等于弱，判断依据在强弱及其趋势。",
+      "plainText": "得时令叫旺，算上各方生克之后手里实有的力量才叫强。旺不一定强，判断要看强弱。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 208,
+      "sourceQuote": "强弱是指日月卦芝对用神进行\n   生克制化后用神所拥有的实际力量",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3C-095",
+        "LY_CORE_WS_016"
+      ],
+      "school": "李顺祥"
+    },
+    {
+      "id": "LY-B3A-100",
+      "category": "zhuanggua_qiyi",
+      "title": "互卦示起卦至应期之中间状态",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "互卦"
+          },
+          {
+            "field": "guaKind",
+            "op": "eq",
+            "value": "动卦"
+          }
+        ],
+        "summary": "互卦示起卦至应期之中间状态（适用：当前分析阶段＝互卦；卦型＝动卦）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：以主卦二三四爻为下卦、三四五爻为上卦组成互卦。主卦为事之初，互卦为事之中，变卦为事之终；并注明互卦之法多用于梅花易数。",
+      "plainText": "从原卦中间四爻另组一个互卦，用来看事情从开始到结果之间的过程。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 170,
+      "sourceQuote": "互卦所\n示之象，为预测开始后到应期这段时间中的人、事、物所处的状态",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_015"
+      ]
+    },
+    {
+      "id": "LY-B3A-101",
+      "category": "yuepo_ripo_andong",
+      "title": "暗动非完整动爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "暗动非完整动爻（适用：暗动）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：暗动之爻具有明动爻的一些性质，但不是完整的动爻，只能在条件适当时发生作用。邻页列暗动四条件：静爻临月或得月生扶、卦中有动爻生助、与月相合、长生于月，具其一而逢日冲即为暗动。",
+      "plainText": "暗动的爻被日辰引动了，但不如明明白白发动的爻，要条件合适才起作用。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 171,
+      "sourceQuote": "暗动之交不是完整的动乏，只能在条件适当时才能发生作用，这与明动之莹有\n区别",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_012",
+        "LY-B2C-064"
+      ]
+    },
+    {
+      "id": "LY-B3A-102",
+      "category": "zhuanggua_qiyi",
+      "title": "有力暗动可另列变爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isAndong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "有力暗动可另列变爻（适用：暗动；综合旺衰＝旺）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：暗动之爻力量足够大时，可以写出它的变爻和变卦，但仍具隐而不显之义。",
+      "plainText": "通常只有明动才排变卦。这本书说暗动力量够大时，也可以给它排出变爻。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 171,
+      "sourceQuote": "如果暗动之区力量够大，可以写出它的变芝和变卦",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-028",
+        "LY-B2A-056"
+      ]
+    },
+    {
+      "id": "LY-B3A-103",
+      "category": "sanhe",
+      "title": "三合之力甚于单支六合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheFormed",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "三合之力甚于单支六合（适用：三合成局）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：三合局之力远大于单支，也大于六合，对卦爻的生克力度甚至可超过日月。日月、动爻、暗动、变爻可成局，静爻、伏神、衰爻不能入局。",
+      "plainText": "三个地支结成的局比单独一个、也比两两相合更有力，有时连月日都比不过。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 182,
+      "sourceQuote": "对卦受的生克力度甚至可超过日月",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_SH_012",
+        "LY-B2A-044"
+      ]
+    },
+    {
+      "id": "LY-B3A-104",
+      "category": "rumu_chumu",
+      "title": "闭墓待冲开其合方可复入",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tombShut",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "闭墓待冲开其合方可复入（适用：墓支被合）",
+        "timing": [
+          "冲来合之支"
+        ]
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：墓爻逢合则闭，即使有相应五行的爻也不再入此墓；待冲开此合，方可入墓。",
+      "plainText": "当墓用的那个地支先被别的爻合住，墓门就像关上了，其他爻进不去。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 184,
+      "sourceQuote": "与成土合，则成幕关闭，即使有\n火受也不再入成幕",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_RM_013",
+        "LY-B2A-110"
+      ]
+    },
+    {
+      "id": "LY-B3A-105",
+      "category": "rumu_chumu",
+      "title": "变爻不入动爻之墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTrueBian",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "changedInMoverTomb",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "变爻不入动爻之墓（适用：真变爻；变爻值动墓之支）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：动爻可入本位变爻之墓，不入他位变爻之墓；变爻不入动爻之墓；静爻可入动爻之墓。",
+      "plainText": "入墓有方向：动爻可以进入自己变出的墓，变爻却不进入动爻的墓。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 184,
+      "sourceQuote": "动芝可入本位变区之\n幕，但不入其他过的变区之幕。变区不入动受之幕",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-108"
+      ]
+    },
+    {
+      "id": "LY-B3A-106",
+      "category": "sizhi_nian_shi",
+      "title": "远事重太岁，大事不论远近皆参",
+      "when": {
+        "scope": "gua",
+        "match": "any",
+        "conditions": [
+          {
+            "field": "isMajorMatter",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          }
+        ],
+        "summary": "远事重太岁，大事不论远近皆参（适用：重大事项；或 时间跨度＝远期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书说：太岁一般可忽略，但测较远之事时太岁比日月重要；测重大事件，不论时间长短，太岁都不可忽略。太岁用法与月建相似。",
+      "plainText": "平时可以不太管当年的地支，但这本书主张问远期或重大的事时都要把它考虑进去。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 186,
+      "sourceQuote": "若预测重大事件，不论其涉及时间长短，太岁都不可忽略",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-040",
+        "LY-YINGQI-031",
+        "LY-ADV-034"
+      ]
+    },
+    {
+      "id": "LY-B3A-107",
+      "category": "yuejian_richen",
+      "title": "月建影响不限于当月",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          }
+        ],
+        "summary": "月建影响不限于当月（适用：当前分析阶段＝旺衰；时间跨度＝远期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "该书不取“月建只司一月之权”的严格说法，喻卦爻如种子、月建如萌发时的天气，认为起卦月建对卦爻的影响是持续的。",
+      "plainText": "通常说月令只管当月；这本书认为起卦那个月对卦爻的影响会一直延续下去。",
+      "sourceFile": "第3批/图解周易预测学  六爻占断真的很容易  第一....txt",
+      "page": 186,
+      "sourceQuote": "种子萌发当天的\n环境对它而后的影响是永久性的",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_003",
+        "LY-B2C-061"
+      ]
+    },
+    {
+      "id": "LY-B3A-108",
+      "category": "yuejian_richen",
+      "title": "舍旺衰而专论爻间关系",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          }
+        ],
+        "summary": "舍旺衰而专论爻间关系（适用：当前分析阶段＝旺衰）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺体系主张弃用传统旺衰理论，专以四值与卦爻之间的生克合冲刑害关系推演。此为与通行体系差别极大的一家之说。",
+      "plainText": "这一派完全不用旺衰强弱来判断，只看年月日时和各爻之间有没有生克冲合之类的联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 63,
+      "sourceQuote": "无须研学“旺衰”理论",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_011",
+        "LY_CORE_WS_004"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-109",
+      "category": "sizhi_nian_shi",
+      "title": "四值同列第一层次",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "四值"
+          }
+        ],
+        "summary": "四值同列第一层次（适用：当前分析阶段＝四值）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺分三个能量层次：年月日时四值为第一层，可生克合冲刑害墓库任何卦爻；动变爻为第二层，可作用于静爻而无权作用于四值；静爻为第三层。",
+      "plainText": "这一派把年、月、日、时四个地支都放在最高一层，一起参与对卦爻的作用。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 216,
+      "sourceQuote": "“年月日时”这“四值”是第一层次的能量级别",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-058",
+        "LY-ADV-034"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-110",
+      "category": "rumu_chumu",
+      "title": "四值及入卦之四值不论入墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isLinSizhi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "inTombByMover",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "四值及入卦之四值不论入墓（适用：四值入卦；动墓牵连（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：四值不入卦爻之墓库；即使四值入主卦，该爻被他爻之墓所收，也不论入墓。反之墓支发动，除临四值者外，主变卦中属此墓的爻不论动静皆归库。",
+      "plainText": "这一派认为，和年月日时同地支的爻不会被收进卦里的墓。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 223,
+      "sourceQuote": "即使是“四值”入了主封，入主封的“四访”封受叉入其它封芝之募库\n的信息出现了，也不论“四值",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_RM_004",
+        "LY_CORE_RM_005"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-111",
+      "category": "dongbian_shengke",
+      "title": "真变爻可作用主卦旁爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isTrueBian",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "真变爻可作用主卦旁爻（适用：真变爻）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：只有主卦动爻直接变出的变爻，才有权生克合冲刑害墓库主卦其他爻；非直接变出而随变之爻等同静爻，无此权力。",
+      "plainText": "通行看法多让变爻只管自己的动爻；这一派让它也能作用于主卦里的其他爻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 223,
+      "sourceQuote": "只有主封中动区直接变化出来的变攻才当有权力去“ 芋克合冲刑害莫库”其它主变\n，   封中的卦受",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_009",
+        "LY-B2C-063"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-112",
+      "category": "xunkong",
+      "title": "空则径作没有论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "空则径作没有论（适用：爻角色＝用神；旬空）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "吕文艺说：在其体系中，旬空之意就是没有。用神逢空一般等于所问之事没有，具体定性仍须结合其他因素。",
+      "plainText": "这一派把旬空直接理解成“没有”，用神逢空一般视为所问之事落空，但仍要结合别的因素。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 224,
+      "sourceQuote": "等于没有用神，也就候说卦主问的事情没有",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_XK_001",
+        "LY_CORE_XK_002"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-113",
+      "category": "yuepo_ripo_andong",
+      "title": "月破之爻发动或逢日填即有用",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yuepoUsable",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "月破之爻发动或逢日填即有用（适用：月破可用（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：月破之爻未得补破之前，无生克合冲刑害墓库他爻之权，虽有如无；但若发动或逢日辰填破，即为月破有用。",
+      "plainText": "月破的爻本来不起作用；这一派认为它只要发动，或者当天正好是这个地支，就算有用。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 225,
+      "sourceQuote": "但如果“月破之区发训、月破之受逢日度填破”时，\n则为“月破有用”",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_005",
+        "LY_CORE_PA_002"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-114",
+      "category": "xunkong",
+      "title": "用神又空又破作无事论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神又空又破作无事论（适用：爻角色＝用神；旬空；月破）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "吕文艺说：又空又破之爻为用神时，测所愿之事无其事，测所忧之事亦无其事，是什么也没有的意思。",
+      "plainText": "用神既旬空又月破，这一派理解为所问的事不会出现：盼的等不到，担心的也不会来。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 228,
+      "sourceQuote": "测凶事也无凶事，是“什么也没有”的意思",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_XK_008"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-115",
+      "category": "quyong",
+      "title": "两现分主次，俱动则兼论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "bothDupMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "两现分主次，俱动则兼论（适用：爻角色＝用神；两现俱动）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：用神两现，两者都是用神而分主次。为中心用神者或发动者为主要用神，另一个次要用神一般忽略；两个都发动则都作主要用神，并分析二者之间的关系。",
+      "plainText": "用神出现两个时分主次；两个都发动，就都当作主要用神来看。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 230,
+      "sourceQuote": "但当两个用神都发动时，则两个用神都是主\n要用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-004",
+        "LY-B2A-002"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-116",
+      "category": "yuepo_ripo_andong",
+      "title": "不论日破，日冲皆作暗动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "不论日破，日冲皆作暗动（适用：逢日冲；非明动）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：其体系不论日破。日冲实为冲动静爻，被日辰所冲之爻直接当作动爻看待。",
+      "plainText": "这一派没有“日破”的概念，静爻被日辰冲，一律当作发动。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 236,
+      "sourceQuote": "在预测中，我们把日度相神之交直接当做“动\n        芝”看待",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_016",
+        "LY_CORE_PA_011"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-117",
+      "category": "sizhi_nian_shi",
+      "title": "岁破只用于流年之问",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isSuiPo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "dominantValue",
+            "op": "ne",
+            "value": "年"
+          }
+        ],
+        "summary": "岁破只用于流年之问（适用：岁破；主事四值（吕文艺口径）≠年）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：若非求测流年运气之卦，本无岁破之说（原书涉及全年之事的卦例亦用岁破）。",
+      "plainText": "和当年地支相冲叫岁破。作者原则上只在问整年运势时才用它。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 236,
+      "sourceQuote": "如果不是求测流年运气封，根本就没和全“岁破”之说",
+      "relation": "new",
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-118",
+      "category": "dongbian_shengke",
+      "title": "用神动爻逢冲则行动更速",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isClashed",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神动爻逢冲则行动更速（适用：爻角色＝用神；明动；受冲）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：用神动爻被四值、动爻或变爻相冲，则该动爻更迅速地去作用于他爻。",
+      "plainText": "发动中的用神再被冲一下，这一派认为它的动作反而更快。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 237,
+      "sourceQuote": "在六区预测中，用神动艾被“四值、动受、变艾”相冲，则该动芝动的更加迅速的去“生\n克合冲募库”其它卦芝",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-075"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-119",
+      "category": "dongbian_shengke",
+      "title": "变爻之间互不作用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "变卦"
+          }
+        ],
+        "summary": "变爻之间互不作用（适用：明动爻数≥2；当前分析阶段＝变卦）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：动爻与他爻化出的变爻之间有生克合冲墓库刑害关系；变爻与变爻之间则无此类关系，不能相生、相克、相冲或互相入墓。",
+      "plainText": "变爻可以和别的动爻发生作用，但变爻和变爻之间互不影响。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 239,
+      "sourceQuote": "变区与变芝之间没有“生克合冲漠害莫库”的关系",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_DB_009"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-120",
+      "category": "shiyong_guanxi",
+      "title": "动爻单边牵住用神则联系中断",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sideCutOff",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻单边牵住用神则联系中断（适用：单边截断（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "吕文艺说：动爻与用神之间有合冲墓库关系，而与中心用神之间没有合冲墓库关系，则用神失去与中心用神的联系，变成用神无用。",
+      "plainText": "旁边的动爻只牵住用神一头、和代表本人的爻毫无关系，这一派认为联系就此中断。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 251,
+      "sourceQuote": "失去了与“中心用神”之间的关系就变成“用神无用”了",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_DB_012"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-121",
+      "category": "sizhi_nian_shi",
+      "title": "按时间跨度择一主事四值",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "dominantValue",
+            "op": "in",
+            "value": [
+              "年",
+              "月",
+              "日",
+              "时"
+            ]
+          }
+        ],
+        "summary": "按时间跨度择一主事四值（适用：主事四值（吕文艺口径）∈年/月/日/时）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：一年以上之事以年支为主、月支为辅；一年内或一月内之事以月建为主、日辰为辅（主要看空）；短期或一次结果之事以日辰为主、月建为辅（主要看月破）；一日内之事以时辰为主、日辰为辅。",
+      "plainText": "按事情的时间长短，从年月日时里挑一个为主、一个为辅。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 255,
+      "sourceQuote": "测一年之内的事情或一月之内的事情时，以月建为主",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3C-058",
+        "LY-B3C-059",
+        "LY_CORE_WS_014"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-122",
+      "category": "yinan_bianxi",
+      "title": "不用猜来意，须先明求测点",
+      "when": {
+        "scenario": "起卦前与求测者确认所问之事时"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "吕文艺不取单凭卦象测来意之法，主张起卦前先引导求测者明确求测点，并把注意力集中于此。",
+      "plainText": "作者不主张凭卦去猜对方想问什么，而要求起卦前把问题说清楚。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 257,
+      "sourceQuote": "预测师一定要引导求测者把注意力集中在所求测人\n事的求测点上，并且要引导求测者明确“求测点”是什么",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B3D1-062",
+        "LY-B2B-054"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-123",
+      "category": "yuepo_ripo_andong",
+      "title": "暗动之力过当日起效",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "暗动之力过当日起效（适用：逢日冲；非明动；当前分析阶段＝应期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：暗动之爻作动爻看，有权作用于他爻，但这种作用不在求测当日，出了当日之后才有权。",
+      "plainText": "通行说法多认为暗动应事快；这一派却说暗动要过了当天才开始起作用。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 258,
+      "sourceQuote": "但这种作用关系不是在求测当日，\n而是出了求测当日之后才有权力",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_013"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-124",
+      "category": "quyong",
+      "title": "不立原忌仇，只论用神与中心用神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "不立原忌仇，只论用神与中心用神（适用：当前分析阶段＝取用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺体系不另立原神、忌神、仇神，只讲用神与中心用神，以二者之间的关系定性。",
+      "plainText": "这一派不另分原神、忌神、仇神，只看代表事情的爻和代表本人的爻之间有什么联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 259,
+      "sourceQuote": "只讲“用神”和“下心用神”，只要分析清楚了\n“用神和中心用神之间的关系”",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_006",
+        "LY-TOPIC-GENERAL-009"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-125",
+      "category": "liuhe_liuchong",
+      "title": "不论六合六冲卦体之名",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaHeChongBroken",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "不论六合六冲卦体之名（适用：卦体合冲被解）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺主张不必关注六合、六冲卦之名：六合卦中只要一爻被四值冲即不为六合，六冲卦中只要一爻被四值合即不为六冲，仍以用神与中心用神的关系为准。",
+      "plainText": "这一派不看重六合卦、六冲卦的名目，因为只要有一爻被年月日时冲开或合住，这个格局就不成立了。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 259,
+      "sourceQuote": "只要有一个卦艾被“四值”相种，其封即不为“六合封”了",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_HC_003",
+        "LY_CORE_HC_007"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-126",
+      "category": "sanhe",
+      "title": "两动可合一静成局，受四值冲即破",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheStaticOne",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "sanheClashedBySizhi",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "两动可合一静成局，受四值冲即破（适用：三合两动一静；非三合受四值冲）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：两个动爻可合住主卦一个静爻而成三合局，四值亦可与卦中用神或中心用神合成三合局；卦爻所成之局任一支受四值冲，局即破。",
+      "plainText": "两个动爻带动一个静爻也能成三合局；局中任何一个地支被年月日时冲，局就破了。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 260,
+      "sourceQuote": "两个动芝发动可以合住一个主卦中的静芝而成三全局",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_SH_006",
+        "LY-B2A-085"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-127",
+      "category": "fanyin_fuyin",
+      "title": "用神身在反伏吟先作迟滞看",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "in",
+            "value": [
+              "用神",
+              "世爻"
+            ]
+          },
+          {
+            "field": "inFanyinOrFuyin",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神身在反伏吟先作迟滞看（适用：爻角色∈用神/世爻；身处反伏吟）"
+      },
+      "evaluable": true,
+      "level": "CAUTION",
+      "text": "吕文艺说：用神或中心用神本身为反伏吟之爻，或处在反伏吟之卦内，无论有无解救，首先视为不顺之信息，求遂之事多迟滞难速。",
+      "plainText": "用神落在反吟或伏吟的位置上，这一派先把它看成事情拖沓、难很快办成。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 261,
+      "sourceQuote": "首\n先是不吉利的信息，测吉事则吉事迟滞难以速成",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FY_002",
+        "LY-B2C-074"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-128",
+      "category": "yingqi",
+      "title": "专问应期方推应期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "应期卦"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "专问应期方推应期（适用：占问方式＝应期卦；当前分析阶段＝应期）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：应期多误，原因之一在于求测点不明。只有求测者所问本身就是应期时，才宜推应期，并按远期、中期、近期三阶段结合事项性质推定。",
+      "plainText": "只有对方专门来问“什么时候”的时候，这一派才认为推算时间有准头。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 263,
+      "sourceQuote": "只有\n当求测者求测的“求测点”是应期时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-004",
+        "LY-B2A-130"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-129",
+      "category": "sizhi_nian_shi",
+      "title": "主事四值入卦化坏则失权",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sizhiBianhuai",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "主事四值入卦化坏则失权（适用：四值变坏（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "吕文艺称四值变坏：主事四值入卦后发动，化回头冲、回头墓、回头克，则该四值无权再作用于他爻。向背取决于此四值原本是成全还是破坏用神与中心用神的关系。",
+      "plainText": "主事的年月日时落进卦里又变坏了，就失去作用力；是好是坏，要看它原先是帮还是阻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 265,
+      "sourceQuote": "入填受后发动变化成回头冲，回头莫库，回头克这些情况",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B3D1-125",
+        "LY-B2C-059"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-130",
+      "category": "liuhe_liuchong",
+      "title": "日合月则月破不破、暗动不起",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "dayMonthHe",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "日合月则月破不破、暗动不起（适用：日月相合；月破）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺认为月建日辰之间的合冲对卦爻有实际影响：日月相合，则月破之爻不破，暗动之爻该日动不起来；日月相冲，则暗动之爻动得更急。",
+      "plainText": "这一派认为月和日互相牵制：日辰合住月令时，被月冲的爻就不算破。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 265,
+      "sourceQuote": "封受中的“月破之受”因日辰合月建而\n不破",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_013"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-131",
+      "category": "liuhe_liuchong",
+      "title": "日月一合一冲只论主事之一方",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "monthDayPattern",
+            "op": "in",
+            "value": [
+              "月合日冲",
+              "月冲日合"
+            ]
+          },
+          {
+            "field": "dominantValue",
+            "op": "in",
+            "value": [
+              "月",
+              "日"
+            ]
+          }
+        ],
+        "summary": "日月一合一冲只论主事之一方（适用：合冲特格∈月合日冲/月冲日合；主事四值（吕文艺口径）∈月/日）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺说：用神同时受日冲月合或月冲日合，日辰主事者只论日之冲合，月令主事者只论月之冲合；太岁、时辰主事亦同此例。",
+      "plainText": "月和日一个来合、一个来冲时，只听这一卦里主事的那一方。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 267,
+      "sourceQuote": "则论月建与坪神之间的相合或相冲，而\n不论日度与用神之间的相冲或相合",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_PA_007",
+        "LY-B3B-003"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-132",
+      "category": "quyong",
+      "title": "主卦用神静而另有变出者先取变爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongStaticBianHas",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "主卦用神静而另有变出者先取变爻（适用：静本动变取用）"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺分主卦用神、变爻用神、月日用神。主卦用神为静爻而变爻亦为用神时，首先取变爻。",
+      "plainText": "本卦里的用神静着不动，而别处又变出一个同类的用神，这一派先取变出来的那个。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 267,
+      "sourceQuote": "主卦用神是静芝，变区是用神时，首先取变区",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-003",
+        "LY-B2A-002"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-133",
+      "category": "shengke_cengci",
+      "title": "动爻被四值合冲即失作用之权",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sizhiHold",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "动爻被四值合冲即失作用之权（适用：动爻受四值合冲）"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "吕文艺说：生克合冲有层级。动爻被四值合冲时，即无权去生克其他动爻静爻；未被四值合冲的动爻，才有权按先合后冲、先刑后害的次序作用于他爻。",
+      "plainText": "这一派在这里主张：动爻一旦被年月日时合住或冲动，就不能再去作用其他爻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 268,
+      "sourceQuote": "而当动芝被“四值” 合冲时，则动\n芝也无权力去生克其它静区和动芝",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-093",
+        "LY-B2A-054"
+      ],
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-134",
+      "category": "feifu",
+      "title": "伏神可归四值与动爻之墓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "fuTombOpen",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "伏神可归四值与动爻之墓（适用：为伏神；伏神归墓（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "MIXED",
+      "text": "吕文艺说：四值或动爻为伏神的墓库，而飞神为静爻、逢空或逢破时，伏神归入墓库。",
+      "plainText": "飞神安静、旬空或月破时，伏神也可能被年月日时或动爻上的墓收进去。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 273,
+      "sourceQuote": "“四值” 或动区是伏神的墓库，飞神是静区或逢空或估破时，伏神归墓库",
+      "relation": "new",
+      "school": "吕文艺"
+    },
+    {
+      "id": "LY-B3A-135",
+      "category": "rumu_chumu",
+      "title": "土墓并取辰戌",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "tuTombLc",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "土墓并取辰戌（适用：土爻逢辰戌（吕文艺口径））"
+      },
+      "evaluable": true,
+      "level": "FAIR",
+      "text": "吕文艺定墓库：水墓在辰、火墓在戌、金墓在丑、木墓在未，土墓既在辰也在戌。凡归墓库之爻，即视为失去作用。",
+      "plainText": "通行做法土的墓只取一处，这一派把辰和戌都算作土的墓库。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 274,
+      "sourceQuote": "土墓既在展也在成。\n在六交预测实践中，凡是归了墓库的封艾，就视该瑚芝没有了意义",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_RM_001",
+        "LY-B2C-065"
+      ],
+      "school": "吕文艺"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import CastingBench from '@/components/liuyao/CastingBench.vue'
 import NajiaBoard from '@/components/liuyao/NajiaBoard.vue'
 import ReadingTabs from '@/components/liuyao/ReadingTabs.vue'
 import ReferencePanel from '@/components/liuyao/ReferencePanel.vue'
+import { provideReadingFocus } from '@/components/liuyao/readingFocus'
 import { FALLBACK_TOPICS, normalizeTopics, type TopicOption } from '@/components/liuyao/liuyao'
 
 const topics = shallowRef<TopicOption[]>(FALLBACK_TOPICS)
@@ -17,6 +18,7 @@ const ruleCount = shallowRef<number | null>(null)
 const ready = shallowRef(false)
 const metaNote = shallowRef('')
 const result = shallowRef<LiuyaoResult | null>(null)
+const { ruleTitles } = provideReadingFocus(result, reference)
 const busy = shallowRef(false)
 const error = shallowRef('')
 const anchor = useTemplateRef<HTMLElement>('anchor')
@@ -62,7 +64,7 @@ const schoolLabel = computed(() => result.value?.schoolName ?? '')
       <div class="hero-text">
         <div class="row"><span class="seal solid">六爻</span><span class="seal gold book">京房纳甲 · 八宫世应</span></div>
         <h1>六爻纳甲</h1>
-        <p>以三钱摇卦、时间、数字或手动排卦成卦，按京房八宫装纳甲、世应、六亲、六神与伏神，参看月建、日辰、旬空与动变。古文原典与白话解读并呈，逐条标注文献出处。<template v-if="ruleCount">规则库现收录 {{ ruleCount }} 条规则。</template></p>
+        <p>以三钱摇卦、时间、数字或手动排卦成卦，按京房八宫装纳甲、世应、六亲、六神与伏神，参看月建、日辰、旬空与动变。古文原典与白话解读并呈，逐条标注文献出处。<template v-if="ruleCount">规则库现收录 {{ ruleCount.toLocaleString('en-US') }} 条规则。</template></p>
       </div>
       <div class="hero-side serif" aria-hidden="true"><span>纳</span><span>甲</span><span>装</span><span>卦</span></div>
     </section>
@@ -90,7 +92,7 @@ const schoolLabel = computed(() => result.value?.schoolName ?? '')
         <ReadingTabs :result="result" />
       </div>
 
-      <ReferencePanel :reference="reference" />
+      <ReferencePanel :reference="reference" :rule-titles="ruleTitles" />
       <CloudDivider />
       <p class="muted small disclaim">{{ result?.disclaimer || '以上为六爻纳甲古法文献参考，仅供传统历法与古籍研习，不构成对现实事项的预测或建议。' }}</p>
       <p class="muted small disclaim">知微札记 · 六爻纳甲古籍研习笔记<template v-if="version"> · 规则库 v{{ version }}</template> · 传统历法与古籍研习笔记</p>

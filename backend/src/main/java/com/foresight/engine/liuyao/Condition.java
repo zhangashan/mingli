@@ -46,6 +46,66 @@ sealed interface Condition {
         }
     }
 
+    /** 三值求值：未定义的字段既不满足也不否定。 */
+    enum Tri3 { TRUE, FALSE, UNKNOWN }
+
+    /**
+     * 第三批规则的结构化条件，在独立的特征视图上求值。
+     * @param changed 是否在变卦一侧求值
+     * @param scan 参与逐爻求值的范围
+     */
+    record Batch(boolean perLine, boolean any, boolean changed, Scan scan, List<Leaf> leaves, String[] keys, boolean fu) implements Condition {
+        Tri3 leaf(int i, Map<String, Object> f) {
+            Object v = f.get(keys[i]);
+            if (v == null) return Tri3.UNKNOWN;
+            Leaf l = leaves.get(i);
+            boolean ok;
+            if (v == LiuyaoLoader.ANY) ok = true;
+            else if (v instanceof Collection<?> c) ok = switch (l.op()) {
+                case "eq", "contains" -> c.contains(l.value());
+                case "ne" -> !c.contains(l.value());
+                case "in" -> c.stream().anyMatch(((List<?>) l.value())::contains);
+                default -> false;
+            };
+            else ok = switch (l.op()) {
+                case "eq" -> v.equals(l.value());
+                case "ne" -> !v.equals(l.value());
+                case "in" -> ((List<?>) l.value()).contains(v);
+                case "gte" -> v instanceof Integer n && n >= (Integer) l.value();
+                default -> false;
+            };
+            return ok ? Tri3.TRUE : Tri3.FALSE;
+        }
+
+        Tri3 eval(Map<String, Object> f) {
+            Tri3 out = any ? Tri3.FALSE : Tri3.TRUE;
+            for (int i = 0; i < keys.length; i++) {
+                Tri3 t = leaf(i, f);
+                if (any) {
+                    if (t == Tri3.TRUE) return t;
+                } else if (t == Tri3.FALSE) return t;
+                if (t == Tri3.UNKNOWN) out = t;
+            }
+            return out;
+        }
+
+        public List<Integer> match(Analysis a) { return match(a.ext(), changed); }
+
+        List<Integer> match(Ext e, boolean onChanged) {
+            if (!perLine) return !onChanged && eval(e.g) == Tri3.TRUE ? List.of() : null;
+            List<Integer> out = new ArrayList<>();
+            (onChanged ? e.changed : e.lines).forEach((x, f) -> {
+                if (eval(f) == Tri3.TRUE && (onChanged || e.inScan(x, scan, fu)) && !out.contains(x.pos)) out.add(x.pos);
+            });
+            return out.isEmpty() ? null : out;
+        }
+    }
+
+    enum Scan { FOCUS, RELEVANT, WIDE, SELECTED }
+
+    /** 仅在变卦一侧有定义的字段。 */
+    static final Set<String> CHANGED_ONLY = Set.of("isTrueBian", "changedInMoverTomb", "yongStaticBianHas");
+
     /** 由 engine-map.json 转写的条件。 */
     record Mapped(List<List<String>> clauses) implements Condition {
         public List<Integer> match(Analysis a) {
@@ -118,6 +178,46 @@ sealed interface Condition {
         }
         if (ls.isEmpty()) throw new IllegalArgumentException("条件为空");
         return new Structured(scope.equals("yao"), broad, List.copyOf(ls));
+    }
+
+    static boolean onChangedSide(JsonNode c) {
+        String f = c.path("field").asText();
+        return CHANGED_ONLY.contains(f) || (f.equals("zhangLayer") && c.path("value").asInt(-1) == 2);
+    }
+
+    Set<String> SELECTORS = Set.of("role", "liuqin", "position", "isFushen", "isBetween", "relationToHouse", "isHomeAnchor");
+    Set<String> WIDE = Set.of("movingControlsMe", "movingGeneratesMe", "isXunkong", "moveClashPure", "movePullPure",
+            "hurtInGua", "multiMoverControls", "isTwoOnOneClash", "clashAttackers", "strongStaticControls", "weakMoverControls",
+            "generatesMover", "inTombByMover", "fuEmerge", "hiddenUnderShi", "feifuRelation", "tombShut", "liushen");
+    Set<String> FOCUS = Set.of("stage", "branch", "hasXing", "tuTombLc", "zhangLayer");
+
+    static Batch batch(JsonNode w, Set<String> fields, boolean broadBase) {
+        String scope = w.path("scope").asText(), match = w.path("match").asText();
+        if (!scope.equals("yao") && !scope.equals("gua")) throw new IllegalArgumentException("scope 无效 " + scope);
+        if (!match.equals("all") && !match.equals("any")) throw new IllegalArgumentException("match 无效");
+        List<Leaf> ls = new ArrayList<>();
+        Set<String> used = new HashSet<>();
+        boolean changed = false, any = match.equals("any");
+        for (JsonNode c : w.path("conditions")) {
+            String f = c.path("field").asText(), op = c.path("op").asText();
+            if (!fields.contains(f)) throw new IllegalArgumentException("未定义字段 " + f);
+            if (!Set.of("eq", "ne", "in", "contains", "gte").contains(op) || !c.has("value")) throw new IllegalArgumentException("条件无效 " + c);
+            if (op.equals("in") != c.get("value").isArray() || (op.equals("gte") && !c.get("value").isInt())) throw new IllegalArgumentException("取值无效 " + c);
+            changed |= onChangedSide(c);
+            used.add(f);
+            ls.add(new Leaf(f, op, val(c.get("value"))));
+        }
+        if (any && ls.isEmpty()) throw new IllegalArgumentException("条件为空");
+        if (changed && !scope.equals("yao")) throw new IllegalArgumentException("变卦侧字段只能逐爻求值");
+        Scan scan = !any && used.stream().anyMatch(SELECTORS::contains) ? Scan.SELECTED
+                : used.stream().anyMatch(WIDE::contains) ? Scan.WIDE
+                : any || broadBase || used.stream().anyMatch(FOCUS::contains) ? Scan.FOCUS : Scan.RELEVANT;
+        String[] keys = ls.stream().map(l -> l.field().equals("duplicateCount") && used.contains("liuqin") ? Ext.LINE_DUP : l.field())
+                .toArray(String[]::new);
+        boolean bare = ls.stream().allMatch(l -> Set.of("step", "subscene", "zhanType", "dominantValue").contains(l.field()));
+        if (bare && scope.equals("yao") && !changed) scan = Scan.FOCUS;
+        boolean fu = used.stream().anyMatch(f -> Set.of("isFushen", "isKongPoFu", "hiddenUnderShi", "fuEmerge", "feifuRelation").contains(f));
+        return new Batch(scope.equals("yao"), any, changed, scan, List.copyOf(ls), keys, fu);
     }
 
     static Mapped mapped(String expr) {

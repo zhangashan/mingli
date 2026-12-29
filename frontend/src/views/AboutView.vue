@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef } from 'vue'
-import { liuyaoApi, type LiuyaoVersion } from '@/api'
+import { computed, onMounted } from 'vue'
+import { fmtCount, useLiuyaoStats } from '@/composables/useLiuyaoStats'
 import CloudDivider from '@/components/ui/CloudDivider.vue'
 import { useMetaStore } from '@/stores/meta'
 import { formatDateTime } from '@/utils/bazi'
 const meta = useMetaStore()
-const liuyaoVersion = shallowRef<LiuyaoVersion | null>(null)
-onMounted(() => {
-  meta.loadRules()
-  liuyaoApi.version().then((v) => { liuyaoVersion.value = v }).catch(() => { liuyaoVersion.value = null })
-})
+onMounted(() => { meta.loadRules() })
+const { stats: ly } = useLiuyaoStats()
 const liuyaoStats = computed(() => {
-  const v = liuyaoVersion.value
-  const rules = v?.ruleCount ?? 681
-  const hex = v?.hexagramCount ?? 64
-  const docs = v?.documentCount ?? 62
-  const cites = v?.citationCount ?? 815
-  return `${rules} 条规则 · ${hex} 卦 / ${hex * 6} 爻 · ${docs} 份文献 · ${cites} 处原文引文`
+  const s = ly.value
+  return s ? `${fmtCount(s.rules)} 条规则 · ${s.hexagrams} 卦 / ${s.hexagrams * 6} 爻 · ${fmtCount(s.documents)} 份文献 · ${fmtCount(s.citations)} 处原文引文` : '64 卦 / 384 爻'
 })
+/** 前七部典籍的固定统计，加上动态取得的六爻文献统计 */
+const BASE_RULES = 3431
+const BASE_CITATIONS = 4475
+const totalRules = computed(() => fmtCount(BASE_RULES + (ly.value?.rules ?? 0)))
+const totalCitations = computed(() => fmtCount(BASE_CITATIONS + (ly.value?.citations ?? 0)))
 
 const books = [
   {
@@ -120,11 +118,11 @@ const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
       <h2 class="card-title">所据典籍</h2>
       <div class="overview" aria-label="规则库概览">
         <div class="stat"><b class="serif">7</b><span>部典籍</span></div>
-        <div class="stat"><b class="serif">3,431</b><span>条规则</span></div>
-        <div class="stat"><b class="serif">4,475</b><span>处原文引文</span></div>
+        <div class="stat"><b class="serif">{{ totalRules }}</b><span>条规则</span></div>
+        <div class="stat"><b class="serif">{{ totalCitations }}</b><span>处原文引文</span></div>
         <div class="stat wide"><b class="serif">6</b><span>大研习体系</span></div>
       </div>
-      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。另收录《梅花易数》（宋·邵雍）401 条规则，含起卦法、体用生克、18 类专题断语与应期外应参考，并附八卦万物类象与六十四卦辞典，合计 857 处原文引文。全站共 7 部典籍、3,431 条规则、4,475 处原文引文。每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
+      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录《小六壬马前课》（6 种起课法、31 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。另收录《梅花易数》（宋·邵雍）401 条规则，含起卦法、体用生克、18 类专题断语与应期外应参考，并附八卦万物类象与六十四卦辞典，合计 857 处原文引文。<template v-if="ly">又汇集六爻纳甲文献 {{ fmtCount(ly.documents) }} 份、{{ fmtCount(ly.rules) }} 条规则、{{ fmtCount(ly.citations) }} 处原文引文。连同上述 7 部典籍，全站合计 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文。</template><template v-else>上述 7 部典籍共 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文（未含六爻文献）。</template>每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
       <ol class="books">
         <li v-for="(b, i) in books" :key="b.title" class="book">
           <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>
@@ -146,10 +144,10 @@ const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
             <span class="seal" :class="liuyaoBook.tone">{{ liuyaoBook.seal }}</span>
             <b class="serif book-title">{{ liuyaoBook.title }}</b>
             <span class="author">{{ liuyaoBook.author }}</span>
-            <span class="count serif small ly-count">{{ liuyaoStats }}<small v-if="liuyaoVersion?.ruleSetVersion"> · v{{ liuyaoVersion?.ruleSetVersion }}</small></span>
+            <span class="count serif small ly-count">{{ liuyaoStats }}<small v-if="ly?.version"> · v{{ ly.version }}</small></span>
           </header>
           <p class="role"><span class="idx serif">{{ CN_IDX[books.length] }}</span>{{ liuyaoBook.role }}</p>
-          <p class="scope">{{ liuyaoBook.scope }}</p>
+          <p class="scope">{{ liuyaoBook.scope }}<template v-if="ly?.evaluable && ly.reference">其中 {{ fmtCount(ly.evaluable) }} 条参与排盘对照，{{ fmtCount(ly.reference) }} 条列为方法参考，可在速查面板中检索。</template></p>
           <p class="limit"><span>{{ liuyaoBook.note }}</span></p>
         </li>
       </ol>

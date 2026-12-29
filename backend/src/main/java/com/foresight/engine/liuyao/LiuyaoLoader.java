@@ -44,7 +44,14 @@ public class LiuyaoLoader {
         MODULES.put("coreSupplement", Map.entry("batch2/core_supplement.json", 141));
         MODULES.put("xiangSupplement", Map.entry("batch2/xiang_supplement.json", 68));
         MODULES.put("topicsSupplement", Map.entry("batch2/topics_supplement.json", 85));
+        MODULES.put("coreB3", Map.entry("batch3/core_b3.json", 135));
+        MODULES.put("xiangB3", Map.entry("batch3/xiang_b3.json", 137));
+        MODULES.put("topicsB3", Map.entry("batch3/topics_b3.json", 182));
+        MODULES.put("classicsB3D1", Map.entry("batch3/classics_d1.json", 254));
+        MODULES.put("classicsB3D2", Map.entry("batch3/classics_d2.json", 356));
     }
+    static final Map<String, String> B3_PREFIX = Map.of("coreB3", "LY-B3A-", "xiangB3", "LY-B3B-", "topicsB3", "LY-B3C-",
+            "classicsB3D1", "LY-B3D1-", "classicsB3D2", "LY-B3D2-");
     /** Gua 级字段，启动时确认每个结构化条件字段都有实现。 */
     private static final Set<String> CONTEXT_ONLY = Set.of("withinMonth", "reZhan", "singleCandidate");
     /** 请求中无法得知的占问情境。 */
@@ -106,7 +113,7 @@ public class LiuyaoLoader {
             check(n != null && n.isObject(), rel + " 不是 JSON 对象");
             if (rel.startsWith("rules/")) {
                 String v = n.has("schemaVersion") ? n.path("schemaVersion").asText() : n.at("/meta/version").asText();
-                check("1.0.0".equals(v), rel + " 版本不符: " + v);
+                check("1.0.0".equals(v) || (rel.equals("rules/batch3/classics_d1.json") && "1.1.0".equals(v)), rel + " 版本不符: " + v);
             }
             return n;
         } catch (IOException e) {
@@ -186,14 +193,24 @@ public class LiuyaoLoader {
                     new Analysis.Ctx("wealth", 2, false, false, null, null, 0, false));
             provided.addAll(probe.g.keySet());
             probe.lines.values().forEach(v -> provided.addAll(v.keySet()));
+            Set<String> extFields = new HashSet<>(provided);
+            extFields.addAll(Ext.FIELDS);
+            set.subscenes = new Subscenes();
+            xiangIds();
             for (var e : MODULES.entrySet()) {
                 String mod = e.getKey(), file = e.getValue().getKey();
                 JsonNode d = json("rules/" + file);
                 if (mod.equals("topics")) topicDoc = d;
+                if (B3_PREFIX.containsKey(mod)) {
+                    loadBatch3(d, mod, file, ids, e.getValue().getValue(), extFields);
+                    set.modules.put(mod, e.getValue().getValue());
+                    continue;
+                }
                 boolean structured = mod.equals("wangshuaiDongbian") || mod.equals("coreSupplement");
                 Set<String> fields = new HashSet<>();
                 if (structured) {
                     d.path("fields").fieldNames().forEachRemaining(fields::add);
+                    if (mod.equals("coreSupplement")) coreFields.addAll(fields);
                     for (String k : fields) check(provided.contains(k), file + " 的条件字段未实现: " + k);
                 }
                 for (JsonNode r : arr(d.get("rules"), e.getValue().getValue(), file)) {
@@ -205,6 +222,14 @@ public class LiuyaoLoader {
                 }
                 set.modules.put(mod, e.getValue().getValue());
             }
+            set.subscenes.configure(map.path("batch3"));
+            for (Rule r : set.rules) if (r.x() != null) for (String to : r.x().relatedTo())
+                check(ids.contains(to) || relatedExtra.contains(to), r.id() + " relatedTo 引用未知规则 " + to);
+            for (SystemConflict c : set.conflicts) for (String id : c.ruleIds()) check(ids.contains(id), "conflicts 引用未知规则 " + id);
+            JsonNode st = map.at("/batch3/triggerStats");
+            set.mapping = new TriggerMapping(mapped + degraded.size(), mapped, degraded.size(),
+                    st.path("exactInBaseline").asInt(), st.path("recombined").asInt(), Map.copyOf(degraded));
+            paged.clear();
             for (var s : sides.values()) for (String id : s) check(ids.contains(id), "engine-map 引用未知规则 " + id);
             map.path("triggers").fieldNames().forEachRemaining(id -> check(used.contains(id), "engine-map 引用未知规则 " + id));
             for (String id : referenceOnly) check(ids.contains(id), "engine-map 引用未知规则 " + id);
@@ -216,7 +241,7 @@ public class LiuyaoLoader {
                 int cnt = (int) set.rules.stream().filter(r -> code.equals(r.topic())).count();
                 set.topics.put(code, new TopicInfo(code.toUpperCase(Locale.ROOT), name, dt, LiuyaoEngine.TARGET_CODES.get(target),
                         def, str(t, "description", code), code, name, t.path("yuanshen").asText(), t.path("jishen").asText(),
-                        t.path("choushen").asText(), strs(t.path("auxSignals")), t.path("dialecticalNotes").asText(), i++, cnt));
+                        t.path("choushen").asText(), strs(t.path("auxSignals")), t.path("dialecticalNotes").asText(), i++, cnt, set.subscenes.of(code)));
             }
             for (Rule r : set.rules) check(r.topic() == null || set.topics.containsKey(r.topic()), r.id() + " 专题未知 " + r.topic());
             loadXiang();
@@ -376,7 +401,180 @@ public class LiuyaoLoader {
             throw fail("规则 " + id + " 条件无效: " + e.getMessage());
         }
         return new Rule(id, mod, cat, section(mod, cat, id), topic, str(r, "title", id), level, raw, str(r, "text", id),
-                str(r, "plainText", id), title(file), file, quote, c, desc, side, order, timing, r.path("timingRule").asText(null));
+                str(r, "plainText", id), title(file), file, quote, c, desc, side, order, timing, r.path("timingRule").asText(null), null);
+    }
+
+    // ------------------------------------------------------------ batch 3
+    private final Set<String> coreFields = new HashSet<>(), relatedExtra = new HashSet<>();
+    private final Map<String, PagedSource> paged = new HashMap<>();
+    private final Map<String, List<String>> conflictOf = new HashMap<>();
+    private final Map<String, String> degraded = new LinkedHashMap<>();
+    private int mapped;
+
+    private void xiangIds() {
+        JsonNode n = json("rules/xiang/numbers_and_guashan.json");
+        for (String p : List.of("/guashen/rules", "/numbers/rules")) n.at(p).forEach(x -> relatedExtra.add(x.path("id").asText()));
+    }
+
+    private static final Set<String> TOPICS = Set.of("GENERAL WEALTH CAREER MARRIAGE HOUSING TRAVEL LOST_ITEM STUDY COOPERATION HEALTH AUSPICIOUS_DATE ANNUAL".split(" "));
+
+    private static String section3(String mod, String cat, String topic) {
+        if (mod.equals("xiangB3")) return "xiangInsights";
+        if (cat.equals("yingqi")) return "yingqi";
+        if (cat.equals("topic") || (mod.equals("topicsB3") && topic != null)
+                || (mod.startsWith("classics") && topic != null && !topic.equals("general"))) return "topicReadings";
+        return switch (cat) {
+            case "wangshuai", "yuejian", "riyue", "yuepo", "andong", "rumu", "shengwang", "taishui", "sizhi_nian_shi",
+                 "yuejian_richen", "xunkong", "yuepo_ripo_andong", "rumu_chumu" -> "wangshuai";
+            case "yongshen", "quyong", "shiyong_guanxi", "jinggua_dufa", "feifu", "yinan_bianxi", "jianyao", "guashen",
+                 "zhanguifa", "core_methodology", "general", "zhuanggua_qiyi" -> "advanced";
+            case "liushen" -> "xiangInsights";
+            default -> "dongbian";
+        };
+    }
+
+    /** 文档名到规范书名。 */
+    private String book3(JsonNode r, String file, boolean classic, String id) {
+        if (classic) return str(r, "book", id);
+        String name = file.substring(file.indexOf('/') + 1).replaceFirst("\\.txt$", "");
+        String b = map.at("/batch3/books").path(name).asText(null);
+        if (b != null) return b;
+        String t = title(file);
+        return t.substring(1, t.length() - 1);
+    }
+
+    private void loadBatch3(JsonNode d, String mod, String file, Set<String> ids, int count, Set<String> extFields) {
+        for (String k : List.of("meta", "categories", "fields", "rules")) check(d.has(k), file + " 缺少 " + k);
+        boolean classic = mod.startsWith("classics"), triggerCapable = mod.equals("classicsB3D2");
+        JsonNode meta = d.get("meta"), cfg = map.path("batch3");
+        Set<String> noStrength = new HashSet<>(strs(cfg.path("lineageWithoutStrength")));
+        if (mod.equals("coreB3")) {
+            for (String f : strs(arr(meta.get("newFields"), 64, "meta.newFields"))) check(Ext.FIELDS.contains(f), file + " 新字段未实现: " + f);
+            for (JsonNode c : arr(meta.get("conflicts"), 11, "meta.conflicts")) {
+                SystemConflict sc = new SystemConflict(str(c, "point", "conflicts"), str(c, "note", "conflicts"), strs(arr(c.get("rules"), -1, "conflicts")));
+                set.conflicts.add(sc);
+                for (String id : sc.ruleIds()) conflictOf.computeIfAbsent(id, k -> new ArrayList<>()).add(sc.point());
+            }
+        }
+        Set<String> fields = new HashSet<>();
+        d.get("fields").fieldNames().forEachRemaining(f -> {
+            if (f.startsWith("rules[].")) return;
+            fields.add(f);
+            if (!triggerCapable || coreFields.contains(f)) check(extFields.contains(f), file + " 的条件字段未实现: " + f);
+        });
+        String notice = str(cfg, "ocrNotice", "engine-map.batch3");
+        for (JsonNode r : arr(d.get("rules"), count, file)) {
+            String id = str(r, "id", file);
+            check(id.startsWith(B3_PREFIX.get(mod)) && ids.add(id), "规则 id 无效或重复: " + id);
+            String cat = str(r, "category", id), level = str(r, "level", id), rel = str(r, "relation", id);
+            check(Set.of("GOOD", "FAIR", "MIXED", "CAUTION").contains(level), id + " level 无效: " + level);
+            check(Set.of("new", "variant", "alternative").contains(rel), id + " relation 无效: " + rel);
+            JsonNode rt = r.get("relatedTo");
+            check(rt == null ? rel.equals("new") : rt.isArray(), id + " relatedTo 应为数组");
+            List<String> related = rt == null ? List.of() : strs(rt);
+            String topic = null;
+            if (!mod.equals("coreB3") || r.has("topic")) {
+                String t = str(r, "topic", id);
+                check(TOPICS.contains(t), id + " topic 无效: " + t);
+                topic = t.toLowerCase(Locale.ROOT);
+            }
+            JsonNode w = r.get("when"), ev = r.get("evaluable");
+            check(w != null && w.isObject(), id + " when 应为对象");
+            check(ev != null && ev.isBoolean(), id + " 缺少 evaluable");
+
+            String quote = str(r, "sourceQuote", id), f = normalizeFile(str(r, "sourceFile", id));
+            check(f.startsWith("第3批/"), id + " 文献不在第3批: " + f);
+            PagedSource.Loc loc = PagedSource.loc(r.get("page"));
+            check(loc != null, id + " page 格式无效: " + r.get("page"));
+            String src = sources.computeIfAbsent(f, k -> read("sources/" + k));
+            check(paged.computeIfAbsent(f, k -> new PagedSource(src)).contains(loc, quote, triggerCapable),
+                    id + " 的引文在 " + f + " " + loc.text() + " 中找不到: " + quote);
+            set.quotes++;
+            set.ruleQuotes++;
+
+            String lineage = r.path("school").asText(null);
+            if (lineage != null) {
+                lineage = lineage.replaceFirst("《.*》", "");
+                if (lineage.isEmpty()) lineage = map.at("/batch3/lineageByBook").path(book3(r, f, classic, id)).asText(null);
+            }
+            List<String> conflicts = List.copyOf(conflictOf.getOrDefault(id, List.of()));
+            boolean avoid = lineage != null && noStrength.contains(lineage);
+            Side side = rel.equals("alternative") || avoid || !conflicts.isEmpty() ? Side.OTHER : Side.SHARED;
+
+            Condition c = null;
+            String desc;
+            List<String> timing = w.has("timing") ? strs(w.get("timing")) : null;
+            int order = 1;
+            boolean changed = false, scoped = false;
+            if (ev.asBoolean()) {
+                desc = str(w, "summary", id);
+                JsonNode cs = w.get("conditions");
+                check(cs != null && cs.isArray(), id + " 缺少 conditions");
+                boolean factual = false, role = false, broad = false;
+                for (JsonNode x : cs) {
+                    String k = x.path("field").asText(), v = x.path("value").asText("");
+                    check(!(avoid && Ext.STRENGTH_FIELDS.contains(k)), id + " 所属体系不用旺衰，却引用 " + k);
+                    if (k.equals("subscene")) { set.subscenes.add(topic, v); scoped = true; }
+                    role |= k.equals("role") || k.equals("subscene");
+                    broad |= BROAD.contains(k);
+                    boolean constant = !x.path("op").asText().equals("ne") && (k.equals("position") || k.equals("liuqin"))
+                            || (k.equals("palaceScope") && x.path("value").size() == 4);
+                    factual |= !constant && !(k.equals("step") || k.equals("topic") || (k.equals("role") && v.equals("用神")) || (k.equals("zhanType") && v.equals("自占")));
+                }
+                if (triggerCapable && !cs.isEmpty() && !coreFields.contains(cs.get(0).path("field").asText())) {
+                    c = trigger3(id, cs, fields);
+                } else {
+                    try {
+                        Condition.Batch bt = Condition.batch(w, fields, broad);
+                        c = bt;
+                        changed = bt.changed();
+                    } catch (IllegalArgumentException e) {
+                        throw fail("规则 " + id + " 条件无效: " + e.getMessage());
+                    }
+                }
+                order = !factual ? LiuyaoEngine.FILLER : role ? 0 : broad ? 2 : 1;
+            } else {
+                desc = str(w, "scenario", id);
+            }
+            String sec = section3(mod, cat, topic);
+            // 通则在各专题通用；专门归于综合占的专题断法与细分场景仍限 GENERAL
+            if ("general".equals(topic) && !scoped && !cat.equals("topic") && !cat.equals("zhuanti_xiang")) topic = null;
+            // 与 1.0.0 一致：每卦皆真的通用方法只作参考
+            if (topic == null && order == LiuyaoEngine.FILLER) c = null;
+            String book = book3(r, f, classic, id);
+            Extra x = new Extra(classic, book, loc.text(), loc.lines() ? "LINE" : "PDF", r.path("chapter").asText(null),
+                    notice, lineage, rel, related, r.path("note").asText(null), conflicts, changed);
+            set.rules.add(new Rule(id, mod, cat, sec, topic, str(r, "title", id), level, level, str(r, "text", id),
+                    str(r, "plainText", id), "《" + book + "》", f, quote, c, desc, side, order, timing, null, x));
+        }
+    }
+
+    /** D2 的 {field:"G.move", op:"eq", value:bool} 转为 engine-map 触发词；无法映射者降为参考。 */
+    private Condition trigger3(String id, JsonNode cs, Set<String> fields) {
+        JsonNode mappedExpr = map.path("triggers").get(id);
+        if (mappedExpr != null) used.add(id);
+        StringJoiner j = new StringJoiner(" ");
+        try {
+            for (JsonNode x : cs) {
+                String k = x.path("field").asText();
+                check(fields.contains(k), id + " 未登记字段 " + k);
+                check(!coreFields.contains(k), id + " 混用两套条件词表");
+                JsonNode v = x.path("value");
+                if (!"eq".equals(x.path("op").asText()) || !v.isBoolean()) throw new IllegalArgumentException("触发词须为布尔 eq: " + k);
+                if (!v.asBoolean() && (!k.contains(".") || k.matches("^[qt]:.*"))) throw new IllegalArgumentException("不支持取反: " + k);
+                j.add((v.asBoolean() ? "" : "!") + k);
+            }
+            String own = j.toString();
+            Condition.mapped(mappedExpr != null ? mappedExpr.asText() : own);
+            if (mappedExpr == null) throw new IllegalArgumentException("engine-map 未登记");
+        } catch (IllegalArgumentException e) {
+            degraded.put(id, e.getMessage());
+            log.warn("liuyao_trigger_degraded rule={} reason={}", id, e.getMessage());
+            return null;
+        }
+        check(mappedExpr.asText().equals(j.toString()), id + " 在 engine-map 中的触发词与规则条件不一致");
+        mapped++;
+        return Condition.mapped(j.toString());
     }
 
     private void xiang(String key, String cat, String title, JsonNode n) {
@@ -427,6 +625,6 @@ public class LiuyaoLoader {
                 named(yw.get("yaowei")), named(yw.get("dizhi")), named(ind.get("elements")), ind.get("crossReference"),
                 named(yw.get("zodiacInference")), named(num.get("numbers")), named(num.get("guashen")), tris,
                 set.ordered.stream().map(Gua::info).toList(),
-                set.rules.stream().filter(x -> x.when() == null).map(x -> x.view(List.of())).toList(), lv);
+                set.rules.stream().filter(x -> x.when() == null).map(x -> x.view(List.of())).toList(), lv, List.copyOf(set.conflicts));
     }
 }

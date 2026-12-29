@@ -266,7 +266,129 @@
   "LY-B2B-062": "t:housing Y.water",
   "LY-B2B-067": "t:marriage",
   "LY-B2B-068": "t:health",
-  "LY-B2C-063": "neutralChange"
+  "LY-B2C-063": "neutralChange",
+  "LY-B3D2-001": "G.hidden C.wang",
+  "LY-B3D2-004": "C.jue C.dgen",
+  "LY-B3D2-009": "q:托人|办事|帮忙|请人|聘请|求人 R.move",
+  "LY-B3D2-011": "Y.linM G.isY",
+  "LY-B3D2-012": "pure Y.dctl",
+  "LY-B3D2-015": "S.move R.move",
+  "LY-B3D2-017": "Z.shi !S.isJ",
+  "LY-B3D2-018": "G.shi !G.isY",
+  "LY-B3D2-019": "srSame",
+  "LY-B3D2-022": "Y.hidden U.wang U.visible",
+  "LY-B3D2-024": "many Y.ruo Y.dctl",
+  "LY-B3D2-027": "Y.truekong",
+  "LY-B3D2-028": "q:生意|经营|开店|买卖|店铺 F.move",
+  "LY-B3D2-029": "traveler F.move",
+  "LY-B3D2-030": "Z.move",
+  "LY-B3D2-031": "q:诉讼|官司|争执|纠纷|打官司 Z.move",
+  "LY-B3D2-032": "G.move",
+  "LY-B3D2-033": "traveler C.move",
+  "LY-B3D2-034": "C.move",
+  "LY-B3D2-035": "F.shi F.wang",
+  "LY-B3D2-042": "F.dup",
+  "LY-B3D2-046": "C.hidden Z.move",
+  "LY-B3D2-048": "selfAsk sCtlR",
+  "LY-B3D2-049": "selfAsk R.toSCtl",
+  "LY-B3D2-050": "selfAsk F.move",
+  "LY-B3D2-051": "traveler Y.move U.move",
+  "LY-B3D2-054": "guihun",
+  "LY-B3D2-057": "q:诉讼|官司|争执|纠纷|打官司 Z.wangmove",
+  "LY-B3D2-058": "C.isY swapYJ",
+  "LY-B3D2-059": "C.tomb",
+  "LY-B3D2-060": "G.kong",
+  "LY-B3D2-063": "pure",
+  "LY-B3D2-065": "F.wang G.ruo",
+  "LY-B3D2-069": "G.move X.move",
+  "LY-B3D2-072": "selfAsk sCtlR",
+  "LY-B3D2-074": "traveler !S.move !R.move rGenS",
+  "LY-B3D2-075": "traveler F.move F.moveToSCtl",
+  "LY-B3D2-076": "traveler F.move F.kong",
+  "LY-B3D2-077": "traveler X.wangmove",
+  "LY-B3D2-078": "traveler R.move !S.move",
+  "LY-B3D2-084": "Y.ctl Y.noc",
+  "LY-B3D2-085": "S.kong !S.ctl",
+  "LY-B3D2-093": "S.isJ S.ctl",
+  "LY-B3D2-103": "Y.bound",
+  "LY-B3D2-104": "F.hidden !F.isY",
+  "LY-B3D2-107": "G.wang G.move",
+  "LY-B3D2-108": "C.hidden X.move",
+  "LY-B3D2-109": "C.visible Z.hidden G.move",
+  "LY-B3D2-114": "G.shi G.kong",
+  "LY-B3D2-115": "C.ruo Z.move",
+  "LY-B3D2-116": "S.move R.move",
+  "LY-B3D2-119": "q:生意|经营|开店|买卖|店铺 C.hidden S.dgen",
+  "LY-B3D2-122": "R.at2",
+  "LY-B3D2-126": "q:诉讼|官司|争执|纠纷|打官司 rGenS",
+  "LY-B3D2-127": "q:诉讼|官司|争执|纠纷|打官司 srHe G.move",
+  "LY-B3D2-134": "pure",
+  "LY-B3D2-141": "Y.hidden U.wang !J.move",
+  "LY-B3D2-142": "Y.ruo !Y.support !J.move",
+  "LY-B3D2-146": "M.linD M.hctl",
+  "LY-B3D2-154": "q:托人|办事|帮忙|请人|聘请|求人 N.kong",
+  "LY-B3D2-156": "liuhe S.chongD",
+  "LY-B3D2-161": "M.linM M.chongD",
+  "LY-B3D2-166": "G.kong !G.isY",
+  "LY-B3D2-168": "G.still !G.toSCtl",
+  "LY-B3D2-169": "J.wangmove",
+  "LY-B3D2-171": "q:托人|办事|帮忙|请人|聘请|求人 R.kong",
+  "LY-B3D2-179": "traveler S.move R.move",
+  "LY-B3D2-180": "traveler S.kong",
+  "LY-B3D2-185": "q:生意|经营|开店|买卖|店铺 C.linM",
+  "LY-B3D2-187": "q:借钱|贷款|借款|借贷 C.hidden G.visible !S.kong !R.kong !X.move",
+  "LY-B3D2-191": "q:诉讼|官司|争执|纠纷|打官司 F.kong",
+  "LY-B3D2-192": "q:诉讼|官司|争执|纠纷|打官司 G.move F.move",
+  "LY-B3D2-193": "q:诉讼|官司|争执|纠纷|打官司 liuchong",
+  "LY-B3D2-197": "S.kong S.inSanhe",
+  "LY-B3D2-202": "N.isJ N.move",
+  "LY-B3D2-212": "Y.feiS",
+  "LY-B3D2-217": "Y.hidden Y.lin",
+  "LY-B3D2-222": "travel selfAsk guihun",
+  "LY-B3D2-224": "M.lin M.tui M.hpo",
+  "LY-B3D2-227": "Y.visible Y.dead !Y.has",
+  "LY-B3D2-232": "Y.yearClash",
+  "LY-B3D2-233": "Y.linM",
+  "LY-B3D2-234": "J.linM J.move",
+  "LY-B3D2-242": "Y.kong !Y.ctl",
+  "LY-B3D2-243": "Y.truekong",
+  "LY-B3D2-247": "M.chongD !M.linM",
+  "LY-B3D2-256": "G.move !G.isY",
+  "LY-B3D2-257": "G.feiS",
+  "LY-B3D2-258": "G.hidden !G.isY",
+  "LY-B3D2-259": "Y.dctl Y.hgen",
+  "LY-B3D2-265": "G.shi G.hmu",
+  "LY-B3D2-269": "Y.xing",
+  "LY-B3D2-273": "selfAsk S.kong !S.isY",
+  "LY-B3D2-275": "Y.dctl Y.support",
+  "LY-B3D2-285": "J.move U.move chain",
+  "LY-B3D2-288": "F.jt",
+  "LY-B3D2-289": "F.isY G.visible !S.kong",
+  "LY-B3D2-291": "G.wang F.wang",
+  "LY-B3D2-292": "F.dup",
+  "LY-B3D2-293": "F.wang G.ruo G.visible",
+  "LY-B3D2-296": "G.shi",
+  "LY-B3D2-298": "C.wang liuchong",
+  "LY-B3D2-300": "C.isY C.jt",
+  "LY-B3D2-301": "C.shi",
+  "LY-B3D2-310": "q:诉讼|官司|争执|纠纷|打官司 G.toSGen S.kong",
+  "LY-B3D2-323": "M.toSCtl",
+  "LY-B3D2-329": "srChong Y.inSanhe",
+  "LY-B3D2-331": "F.toSCtl !F.isY",
+  "LY-B3D2-332": "F.boundRD",
+  "LY-B3D2-333": "rGenS",
+  "LY-B3D2-334": "G.isY C.move Z.move",
+  "LY-B3D2-336": "guihun G.wang G.still",
+  "LY-B3D2-337": "Z.wangmove F.kong G.tomb",
+  "LY-B3D2-342": "M.any",
+  "LY-B3D2-343": "C.wang Z.kong",
+  "LY-B3D2-345": "F.wang C.ruo",
+  "LY-B3D2-347": "q:生意|经营|开店|买卖|店铺 X.wang X.still",
+  "LY-B3D2-348": "q:生意|经营|开店|买卖|店铺 C.visible F.hidden",
+  "LY-B3D2-349": "q:生意|经营|开店|买卖|店铺 F.wang C.ruo",
+  "LY-B3D2-350": "q:生意|经营|开店|买卖|店铺 P6.genHeS",
+  "LY-B3D2-354": "C.isY C.hidden",
+  "LY-B3D2-356": "Z.move"
  },
  "school": {
   "zhu": [
@@ -378,6 +500,339 @@
   "timeAndNumber": "六爻文献未给出时间、数字起卦公式，沿用梅花易数：时间以年支数+农历月+日除八取上卦，加时支数除八取下卦、除六取动爻；一数 n1 取上、时支取下、和取动；二数分别取上下卦、两数加时支取动；三数依次取上、下、动爻。",
   "stringWhen": "Group B 的字符串 when 原样保留为说明（condition）；其中有明确卦象或专题触发点的条目由 triggers 转写求值，其余列入 reference.methodNotes，不参与自动求值。",
   "evaluation": "step、motionLayer 视为相容；只含这两类条件或情境无法从请求得知的规则仅作参考。未限定角色的逐爻规则只对用神、世应、动爻、原神、忌神求值。每个分区至多 24 条。",
-  "school": "排盘标记（月破、日破、暗动、三合等）两种体系均按 zhuanggua_spec 输出；古卜口径只作用于取用次序、综合旺衰、有效动爻、合绊与三合的解读层。用神不现时两种体系都定位到伏神，古卜「先取日月」作为规则呈现。"
+  "school": "排盘标记（月破、日破、暗动、三合等）两种体系均按 zhuanggua_spec 输出；古卜口径只作用于取用次序、综合旺衰、有效动爻、合绊与三合的解读层。用神不现时两种体系都定位到伏神，古卜「先取日月」作为规则呈现。",
+  "batch3": "第三批：alternative、A 组 meta.conflicts 所列规则及不用旺衰的吕文艺体系一律列入另说；horizon、dominantValue、isMajorMatter 只取请求显式输入；subscene 缺省时先按所属专题内的问句关键词及取用推断，未给问句时取 subsceneDefaults；通用通则（GENERAL 且非 topic 类、非 subscene 类）在各专题适用；与 1.0.0 一致，跨专题且每卦皆真（只含 step、用神角色、六亲、爻位等）的方法类条目列入 reference.methodNotes，限定于某专题的恒定条目保留并排在具体命中之后；sourceQuote 保留原样，sources/第3批 存被引用的页段，按行号引用的文献保留全文。"
+ },
+ "batch3": {
+  "ocrNotice": "据扫描本识别，个别字或有讹误",
+  "triggerStats": {
+   "rules": 122,
+   "occurrences": 248,
+   "exactInBaseline": 182,
+   "recombined": 66
+  },
+  "lineageWithoutStrength": [
+   "吕文艺"
+  ],
+  "books": {
+   "李洪成-具体断六爻讲义上册": "具体断六爻讲义上册",
+   "李洪成-具体断六爻讲义下册": "具体断六爻讲义下册",
+   "《四柱六爻应用透解》_12618219": "四柱六爻应用透解",
+   "黎光－六爻预测学": "六爻预测学",
+   "《还本归宗：六爻预测指南》_12618218": "还本归宗：六爻预测指南",
+   "（李顺祥）六爻玄机-八卦推断详解": "六爻玄机-八卦推断详解",
+   "图解周易预测学  六爻占断真的很容易  第一...": "图解周易预测学：六爻占断真的很容易",
+   "六爻预测学理论全集（吕文艺）": "六爻预测学理论全集",
+   "一卦多斷卦例技法精解.": "一卦多断卦例技法精解",
+   "周易一卦多断点窍_李计忠着 页数297": "周易一卦多断点窍",
+   "六爻面授课堂笔记 张鼎.": "六爻面授课堂笔记",
+   "六爻秘法点窍 贾秉然著": "六爻秘法点窍",
+   "笑傲千年六爻(1)  .": "笑傲千年六爻",
+   "六爻地支六亲属性": "六爻地支六亲属性",
+   "六爻详解_0912233420": "六爻详解",
+   "周易预测学讲义邵大师著作.": "周易预测学讲义"
+  },
+  "subsceneDefaults": {
+   "general": [
+    "天时占"
+   ],
+   "cooperation": [
+    "纠纷调解",
+    "托人办事"
+   ],
+   "career": [
+    "求职升迁"
+   ],
+   "lost_item": [
+    "遗失"
+   ]
+  },
+  "subsceneStable": [
+   "遗失"
+  ],
+  "subsceneKeywords": {
+   "托人办事": [
+    "托人",
+    "办事",
+    "帮忙",
+    "请人",
+    "求人",
+    "托办",
+    "委托"
+   ],
+   "纠纷调解": [
+    "纠纷",
+    "调解",
+    "诉讼",
+    "官司",
+    "争执",
+    "起诉",
+    "仲裁",
+    "维权",
+    "和解"
+   ],
+   "签订合同": [
+    "合同",
+    "签约",
+    "协议"
+   ],
+   "聘用人员": [
+    "聘用",
+    "招聘",
+    "用人",
+    "雇"
+   ],
+   "受理申诉": [
+    "申诉",
+    "受理"
+   ],
+   "约见": [
+    "约见",
+    "见面",
+    "拜访",
+    "会见"
+   ],
+   "退货": [
+    "退货",
+    "退款",
+    "退换"
+   ],
+   "竞争比赛": [
+    "比赛",
+    "竞争",
+    "竞赛",
+    "竞标"
+   ],
+   "借贷讨债": [
+    "借",
+    "贷",
+    "债",
+    "讨账",
+    "要账",
+    "还款",
+    "欠",
+    "讨账"
+   ],
+   "天时占": [
+    "天气",
+    "天时",
+    "下雨",
+    "晴",
+    "阴天",
+    "刮风",
+    "下雪",
+    "雨"
+   ],
+   "辨别消息": [
+    "真假",
+    "真伪",
+    "辨别",
+    "消息可靠",
+    "谣言"
+   ],
+   "等候消息": [
+    "消息",
+    "回信",
+    "音信",
+    "回复",
+    "来信"
+   ],
+   "一般求职": [
+    "求职",
+    "找工作",
+    "应聘",
+    "面试"
+   ],
+   "职称评定": [
+    "职称"
+   ],
+   "求职升迁": [
+    "升迁",
+    "升职",
+    "晋升",
+    "提拔",
+    "升官"
+   ],
+   "应聘指定单位": [
+    "这家公司",
+    "该单位",
+    "这个单位",
+    "该公司",
+    "这家单位"
+   ],
+   "留任": [
+    "留任",
+    "转正",
+    "续聘"
+   ],
+   "表彰举荐": [
+    "表彰",
+    "举荐",
+    "推荐",
+    "评优"
+   ],
+   "换单位不换职业": [
+    "跳槽",
+    "换单位",
+    "换公司"
+   ],
+   "在职求稳": [
+    "在职",
+    "稳定",
+    "稳固"
+   ],
+   "竞争上岗": [
+    "竞聘",
+    "竞争上岗",
+    "竞选"
+   ],
+   "近病": [
+    "近病",
+    "新病",
+    "刚病",
+    "发烧",
+    "感冒",
+    "急病"
+   ],
+   "签证办理": [
+    "签证"
+   ],
+   "远行后状况": [
+    "远行后",
+    "出国后",
+    "在外状况"
+   ],
+   "行人": [
+    "行人",
+    "回来",
+    "归来",
+    "归期",
+    "回家",
+    "何时归"
+   ],
+   "承包项目": [
+    "承包",
+    "项目",
+    "中标"
+   ],
+   "讨账": [
+    "讨账",
+    "要账",
+    "讨债",
+    "追债",
+    "追款"
+   ],
+   "客流": [
+    "客流",
+    "顾客",
+    "客户来",
+    "客人"
+   ],
+   "出售货物": [
+    "卖货",
+    "出售",
+    "售出",
+    "卖掉",
+    "出货"
+   ],
+   "店铺经营": [
+    "店铺",
+    "开店",
+    "经营",
+    "生意",
+    "门店"
+   ],
+   "报考指定学校": [
+    "报考",
+    "这所",
+    "该校"
+   ],
+   "学习进步": [
+    "进步",
+    "成绩提高"
+   ],
+   "选择考学年份": [
+    "哪年",
+    "哪一年",
+    "何年"
+   ],
+   "出国考试": [
+    "出国",
+    "留学",
+    "雅思",
+    "托福"
+   ],
+   "公务员考试": [
+    "公务员",
+    "考公",
+    "公考",
+    "国考",
+    "省考"
+   ],
+   "复合": [
+    "复合",
+    "和好",
+    "挽回"
+   ],
+   "已婚": [
+    "已婚",
+    "婚后",
+    "婚姻",
+    "老婆",
+    "老公",
+    "丈夫",
+    "妻子"
+   ],
+   "流月": [
+    "流月",
+    "月运",
+    "这个月"
+   ],
+   "终身运": [
+    "终身",
+    "一生"
+   ],
+   "非公职": [
+    "非公职",
+    "自由职业",
+    "个体"
+   ],
+   "出租出售": [
+    "出租",
+    "出售",
+    "卖房",
+    "租出"
+   ],
+   "购房": [
+    "买房",
+    "购房",
+    "置业"
+   ],
+   "恢复供水供电": [
+    "停水",
+    "停电",
+    "来水",
+    "来电",
+    "供水",
+    "供电"
+   ],
+   "车船衣物": [
+    "车",
+    "船",
+    "衣",
+    "裤",
+    "鞋"
+   ],
+   "遗失": [
+    "遗失",
+    "丢失",
+    "丢了",
+    "找回",
+    "寻物"
+   ]
+  },
+  "lineageByBook": {
+   "四柱六爻应用透解": "张成武"
+  }
  }
 }

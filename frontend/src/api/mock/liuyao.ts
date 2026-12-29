@@ -6,6 +6,7 @@ import ruleData from './liuyao/rules.json'
 import refWrap from './liuyao/backend-reference.json'
 import topicsWrap from './liuyao/backend-topics.json'
 import versionWrap from './liuyao/backend-version.json'
+import b3Sample from './liuyao/b3-sample.json'
 
 /**
  * 六爻纳甲开发环境 Mock。响应字段对齐 backend dto/Liuyao.java。
@@ -468,6 +469,57 @@ export function mockLiuyaoReference() {
   return LIVE_REF
 }
 
+const B3 = b3Sample as unknown as {
+  subsceneKeywords: Record<string, string[]>
+  subsceneDefaults: Record<string, string[]>
+  subsceneStable: string[]
+  rules: T.LiuyaoConclusion[]
+}
+const DOMINANT = ['年', '月', '日', '时']
+const HORIZONS = ['一日内', '数日', '一日至一月', '一月至一年', '一年以上', '近期', '远期']
+
+function askContext(req: T.LiuyaoRequest, topic: T.LiuyaoTopicInfo, question: string | null): T.LiuyaoAskContext {
+  const given = req.subscene?.trim() || null
+  const dom = req.dominantValue || null
+  const hz = req.horizon || null
+  if (given && !LIVE_TOPICS.some((t) => t.subscenes?.includes(given))) return bad('不支持的细分场景')
+  if (dom && !DOMINANT.includes(dom)) return bad('主事四值应为年、月、日或时')
+  if (hz && !HORIZONS.includes(hz)) return bad('不支持的时间跨度')
+  const own = topic.subscenes ?? []
+  const base = { dominantValue: dom, isMajorMatter: req.isMajorMatter ?? null, horizon: hz }
+  if (given) return { subscenes: [given], subsceneSource: 'REQUEST', ...base }
+  if (req.yongshenOverride && req.yongshenOverride !== '世爻' && own.includes('行人')) return { subscenes: ['行人'], subsceneSource: 'TOPIC', ...base }
+  if (question) {
+    const pairs = own.flatMap((v) => (B3.subsceneKeywords[v] ?? []).map((k) => [k, v] as const)).sort((a, b) => b[0].length - a[0].length)
+    const hit: string[] = []
+    let rest = question
+    for (const [k, v] of pairs) {
+      if (!rest.includes(k)) continue
+      if (!hit.includes(v)) hit.push(v)
+      rest = rest.split(k).join(' ')
+    }
+    if (hit.length) return { subscenes: hit, subsceneSource: 'QUESTION', ...base }
+  }
+  const def = (B3.subsceneDefaults[topic.topic.toLowerCase()] ?? []).filter((v) => !question || B3.subsceneStable.includes(v))
+  return { subscenes: def, subsceneSource: def.length ? 'TOPIC' : 'NONE', ...base }
+}
+
+/** 第三批示例条目：覆盖页码、行号、篇章、互参、另说、分歧与变卦侧爻位 */
+function attachB3(sections: T.LiuyaoSections, seed: number, yongPos: number, moving: number[]) {
+  const main: Record<string, T.LiuyaoConclusion[]> = {}
+  for (const c of B3.rules) {
+    if (c.boardSide === 'CHANGED' && !moving.length) continue
+    const item = { ...c, positions: c.boardSide === 'CHANGED' ? moving.slice(0, 2) : [yongPos] }
+    const key = c.school === 'OTHER' ? 'alternatives' : c.section ?? 'advanced'
+    ;(main[key] ??= []).push(item)
+  }
+  for (const [key, list] of Object.entries(main)) {
+    const k = key as keyof T.LiuyaoSections
+    const take = k === 'alternatives' ? list : [list[seed % list.length]]
+    sections[k] = [...take, ...sections[k]].slice(0, 24)
+  }
+}
+
 export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
   if (!req || typeof req !== 'object') return bad('请求体不能为空')
   const method = String(req.method ?? '').toUpperCase() as T.LiuyaoMethod
@@ -478,6 +530,7 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
   const question = req.question == null ? null : String(req.question).trim()
   if (question && [...question].length > 100) return bad('备忘问题不能超过 100 字')
   const gender = genderOf(req.gender)
+  const context = askContext(req, topic, question || null)
 
   const dt = parseDatetime(req.datetime)
   const lateZi = Number(dt.clock.slice(0, 2)) === 23
@@ -544,6 +597,8 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
     alternatives: school === 'ZHU_CHENBIN' ? wangshuai.map((c) => ({ ...c, section: 'alternatives' })) : alternatives,
   }
 
+  attachB3(sections, seed, ys.position, moving)
+
   const patterns: T.LiuyaoPatterns = {
     movingLines: moving,
     kongPositions: ben.gua.yaos.filter((y) => y.isKong).map((y) => y.position),
@@ -580,5 +635,6 @@ export function mockLiuyaoDivine(req: T.LiuyaoRequest): T.LiuyaoResult {
     patterns,
     castingNotes: notes,
     disclaimer: DISCLAIMER,
+    context,
   }
 }

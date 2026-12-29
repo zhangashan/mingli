@@ -13,7 +13,23 @@ final class Analysis {
     static final int SHI = -1, YING = -2;
 
     record Ctx(String topic, int target, boolean overridden, boolean zhu, String gender, String question,
-               int yearBranch, boolean boundary) {}
+               int yearBranch, boolean boundary, Ask ask) {
+        Ctx(String topic, int target, boolean overridden, boolean zhu, String gender, String question, int yearBranch, boolean boundary) {
+            this(topic, target, overridden, zhu, gender, question, yearBranch, boundary, Ask.NONE);
+        }
+    }
+
+    /** 问事人补充的情境；null 表示未提供。 */
+    record Ask(int hourBranch, List<String> subscenes, String dominantValue, Boolean major, String horizon) {
+        static final Ask NONE = new Ask(-1, List.of(), null, null, null);
+    }
+
+    private Ext ext;
+
+    Ext ext() {
+        if (ext == null) ext = new Ext(this);
+        return ext;
+    }
 
     final Board b;
     final Ctx ctx;
@@ -168,7 +184,7 @@ final class Analysis {
     boolean over(Line t) { return score(t) == 2 && (dGen(t) || of(t.q).size() > 1) && !dCtl(t); }
     boolean vweak(Line t) { return score(t) == -2 && !support(t); }
     boolean inGroup(Line t) { return !t.hidden && (!t.hidden && groups.stream().anyMatch(x -> x.formed() && member(x, t))); }
-    private boolean member(Group x, Line t) { return t.moving ? x.has(t.b) || x.has(t.to.b) : x.has(t.b); }
+    boolean member(Group x, Line t) { return t.moving ? x.has(t.b) || x.has(t.to.b) : x.has(t.b); }
     private boolean strictSanhe(Group x) { return x.view().status().equals("全动三合") || pattern(x) != null; }
     private String pattern(Group x) {
         for (int[] p : new int[][]{{1, 3}, {4, 6}}) {
@@ -202,10 +218,11 @@ final class Analysis {
         return t != null || s.inSeason() || s.dayHelps() ? "有兴" : "无扶";
     }
 
-    boolean traveler() { return ctx.topic().equals("travel") && ctx.overridden() && y != s; }
+    boolean traveler() { return ctx.topic().equals("travel") && (ctx.ask().subscenes().contains("行人") || (ctx.overridden() && y != s)); }
     boolean selfAsk() { return !traveler(); }
 
     List<String> horizons() {
+        if (ctx.ask().horizon() != null) return Ext.horizons(ctx.ask().horizon());
         return switch (ctx.topic()) {
             case "lost_item" -> List.of("近期", "数日", "一日至一月");
             case "travel", "auspicious_date", "cooperation" -> List.of("近期", "一日至一月");

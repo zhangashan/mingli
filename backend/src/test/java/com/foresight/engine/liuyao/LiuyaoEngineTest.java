@@ -109,13 +109,13 @@ class LiuyaoEngineTest {
     @Test
     void loadedCounts() {
         Version v = E.version();
-        assertEquals("liuyao-1.0.0", v.ruleSetVersion());
+        assertEquals("liuyao-1.1.0", v.ruleSetVersion());
         assertEquals(12, SET.testCases.size());
         assertEquals(64, v.hexagramCount());
-        assertEquals(681, v.ruleCount());
-        assertEquals(List.of(174, 120, 36, 57, 141, 68, 85), List.copyOf(v.modules().values()));
-        assertEquals(681, v.ruleQuoteCount());
-        assertTrue(v.citationCount() > 681);
+        assertEquals(1745, v.ruleCount());
+        assertEquals(List.of(174, 120, 36, 57, 141, 68, 85, 135, 137, 182, 254, 356), List.copyOf(v.modules().values()));
+        assertEquals(1745, v.ruleQuoteCount());
+        assertTrue(v.citationCount() > 1745);
         assertEquals(151, v.xiang().get("industries"));
         assertEquals(30, E.reference().liushenLiuqin().size());
         assertEquals(v.descriptiveRuleCount(), E.reference().methodNotes().size());
@@ -142,11 +142,11 @@ class LiuyaoEngineTest {
         Path src = Path.of("src/main/resources/rules/liuyao").toAbsolutePath();
         Files.copy(src.resolve("engine-map.json"), dir.resolve("engine-map.json"));
         Files.createSymbolicLink(dir.resolve("sources"), src.resolve("sources"));
-        for (String d : List.of("core", "topics", "xiang", "batch2")) {
+        for (String d : List.of("core", "topics", "xiang", "batch2", "batch3")) {
             Files.createDirectories(dir.resolve("rules/" + d));
             try (var fs = Files.list(src.resolve("rules/" + d))) { for (Path f : fs.toList()) Files.createSymbolicLink(dir.resolve("rules/" + d).resolve(f.getFileName()), f); }
         }
-        for (String f : List.of("batch2/xiang_supplement.json", "core/wangshuai_and_dongbian.json")) {
+        for (String f : List.of("batch3/core_b3.json", "batch2/xiang_supplement.json", "core/wangshuai_and_dongbian.json")) {
             Path p = dir.resolve("rules/" + f);
             ObjectNode n = (ObjectNode) OM.readTree(p.toFile());
             Files.delete(p);

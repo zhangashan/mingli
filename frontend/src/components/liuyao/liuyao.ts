@@ -1,4 +1,4 @@
-import type { Citation, LiuyaoConclusion, LiuyaoHexagramInfo, LiuyaoMethod, LiuyaoReference, LiuyaoTopicInfo } from '@/api'
+import type { Citation, LiuyaoAskContext, LiuyaoBoardSide, LiuyaoConclusion, LiuyaoDominantValue, LiuyaoHexagramInfo, LiuyaoHorizon, LiuyaoMethod, LiuyaoReference, LiuyaoRequest, LiuyaoSubsceneSource, LiuyaoTopicInfo } from '@/api'
 
 /** 六爻页面共用的展示常量与工具（字段以 backend dto/Liuyao.java 为准） */
 
@@ -15,22 +15,22 @@ export const METHODS: { id: LiuyaoMethod; label: string; hint: string }[] = [
 
 export const COIN_VALUE_NAME: Record<number, string> = { 6: '老阴', 7: '少阳', 8: '少阴', 9: '老阳' }
 
-export interface TopicOption { code: string; title: string; defaultYongshen: string; description: string }
+export interface TopicOption { code: string; title: string; defaultYongshen: string; description: string; subscenes: string[] }
 
 /** 兜底专题（code 大写，与 GET /meta/liuyao/topics 一致） */
 export const FALLBACK_TOPICS: TopicOption[] = [
-  { code: 'GENERAL', title: '综合', defaultYongshen: '世爻（按所问之事另取用神）', description: '' },
-  { code: 'WEALTH', title: '求财', defaultYongshen: '妻财', description: '' },
-  { code: 'CAREER', title: '事业功名', defaultYongshen: '官鬼', description: '' },
-  { code: 'MARRIAGE', title: '婚姻感情', defaultYongshen: '男占妻财，女占官鬼；关系未明时兼看世应', description: '' },
-  { code: 'HOUSING', title: '家宅阳宅', defaultYongshen: '父母（兼看二爻、世爻）', description: '' },
-  { code: 'TRAVEL', title: '出行', defaultYongshen: '世爻（自占出行）', description: '' },
-  { code: 'LOST_ITEM', title: '失物', defaultYongshen: '妻财（一般财物）；文书契券取父母', description: '' },
-  { code: 'STUDY', title: '学业考试', defaultYongshen: '父母', description: '' },
-  { code: 'COOPERATION', title: '合作谋事', defaultYongshen: '应爻（对方）', description: '' },
-  { code: 'HEALTH', title: '健康参考', defaultYongshen: '世爻（自占）', description: '' },
-  { code: 'AUSPICIOUS_DATE', title: '择吉', defaultYongshen: '随所择之事而定', description: '' },
-  { code: 'ANNUAL', title: '流年', defaultYongshen: '世爻', description: '' },
+  { code: 'GENERAL', title: '综合', defaultYongshen: '世爻（按所问之事另取用神）', description: '', subscenes: [] },
+  { code: 'WEALTH', title: '求财', defaultYongshen: '妻财', description: '', subscenes: [] },
+  { code: 'CAREER', title: '事业功名', defaultYongshen: '官鬼', description: '', subscenes: [] },
+  { code: 'MARRIAGE', title: '婚姻感情', defaultYongshen: '男占妻财，女占官鬼；关系未明时兼看世应', description: '', subscenes: [] },
+  { code: 'HOUSING', title: '家宅阳宅', defaultYongshen: '父母（兼看二爻、世爻）', description: '', subscenes: [] },
+  { code: 'TRAVEL', title: '出行', defaultYongshen: '世爻（自占出行）', description: '', subscenes: [] },
+  { code: 'LOST_ITEM', title: '失物', defaultYongshen: '妻财（一般财物）；文书契券取父母', description: '', subscenes: [] },
+  { code: 'STUDY', title: '学业考试', defaultYongshen: '父母', description: '', subscenes: [] },
+  { code: 'COOPERATION', title: '合作谋事', defaultYongshen: '应爻（对方）', description: '', subscenes: [] },
+  { code: 'HEALTH', title: '健康参考', defaultYongshen: '世爻（自占）', description: '', subscenes: [] },
+  { code: 'AUSPICIOUS_DATE', title: '择吉', defaultYongshen: '随所择之事而定', description: '', subscenes: [] },
+  { code: 'ANNUAL', title: '流年', defaultYongshen: '世爻', description: '', subscenes: [] },
 ]
 
 export const YONGSHEN_OVERRIDES = ['世爻', '应爻', '父母', '兄弟', '子孙', '妻财', '官鬼']
@@ -40,7 +40,7 @@ export function normalizeTopics(list: LiuyaoTopicInfo[] | null | undefined): Top
   const out = list
     .filter((t) => t && t.code && t.title)
     .sort((a, b) => a.order - b.order)
-    .map((t) => ({ code: t.code.toUpperCase(), title: t.title, defaultYongshen: t.defaultYongshenText || t.defaultYongshen, description: t.description ?? '' }))
+    .map((t) => ({ code: t.code.toUpperCase(), title: t.title, defaultYongshen: t.defaultYongshenText || t.defaultYongshen, description: t.description ?? '', subscenes: Array.isArray(t.subscenes) ? t.subscenes : [] }))
   return out.length ? out : FALLBACK_TOPICS
 }
 
@@ -73,6 +73,77 @@ export function citationsOf(c: LiuyaoConclusion): Citation[] {
   return [{ book, chapter: '六爻文献', lineStart: 0, lineEnd: 0, quote: quote || c.text, note: null, source: src || null }]
 }
 
+/* ---------- 细化问事 ---------- */
+export const DOMINANT_VALUES: LiuyaoDominantValue[] = ['年', '月', '日', '时']
+export const DOMINANT_HINT: Record<LiuyaoDominantValue, string> = {
+  年: '宜持续一年以上之事', 月: '宜一年内或一月内之事', 日: '宜短期或只问一次结果之事', 时: '宜一日内之事',
+}
+export const HORIZONS: LiuyaoHorizon[] = ['一日内', '数日', '一日至一月', '一月至一年', '一年以上', '近期', '远期']
+
+export interface AskDetail { subscene: string; dominantValue: LiuyaoDominantValue | ''; isMajorMatter: boolean; horizon: LiuyaoHorizon | '' }
+export const emptyAskDetail = (): AskDetail => ({ subscene: '', dominantValue: '', isMajorMatter: false, horizon: '' })
+
+/** 只带出已填写的细化字段 */
+export function askDetailParams(d: AskDetail): Pick<LiuyaoRequest, 'subscene' | 'dominantValue' | 'isMajorMatter' | 'horizon'> {
+  const out: Pick<LiuyaoRequest, 'subscene' | 'dominantValue' | 'isMajorMatter' | 'horizon'> = {}
+  if (d.subscene) out.subscene = d.subscene
+  if (d.dominantValue) out.dominantValue = d.dominantValue
+  if (d.isMajorMatter) out.isMajorMatter = true
+  if (d.horizon) out.horizon = d.horizon
+  return out
+}
+
+const SOURCE_TEXT: Record<LiuyaoSubsceneSource, string> = { REQUEST: '据所选', QUESTION: '据问题推断', TOPIC: '据专题', NONE: '' }
+export function contextTags(ctx: LiuyaoAskContext | null | undefined): { label: string; value: string }[] {
+  if (!ctx) return []
+  const out: { label: string; value: string }[] = []
+  const src = SOURCE_TEXT[ctx.subsceneSource]
+  if (src && ctx.subscenes?.length) out.push({ label: '细分场景', value: ctx.subscenes.join('、') + '（' + src + '）' })
+  if (ctx.dominantValue) out.push({ label: '主事四值', value: ctx.dominantValue })
+  if (ctx.isMajorMatter != null) out.push({ label: '重大事项', value: ctx.isMajorMatter ? '是' : '否' })
+  if (ctx.horizon) out.push({ label: '时间跨度', value: ctx.horizon })
+  return out
+}
+
+/* ---------- 第三批条目 ---------- */
+export const DEFAULT_OCR_NOTICE = '据扫描本识别，个别字或有讹误'
+export const hasPagedSource = (c: LiuyaoConclusion) => Boolean(c.book || c.page)
+export const bookName = (c: LiuyaoConclusion) => (c.book || c.source || '').trim().replace(/^《|》$/g, '') || '六爻古籍文献'
+
+/** 「12」→ 第 12 页；「12-13」→ 第 12–13 页；「L5-18」→ 第 5–18 行 */
+export function formatPage(page: string | number | null | undefined, pageType?: string | null): string {
+  const raw = page == null ? '' : String(page).trim()
+  if (!raw) return ''
+  const unit = pageType === 'LINE' || (pageType !== 'PDF' && /^L/i.test(raw)) ? '行' : '页'
+  const m = /^L?(\d+)(?:\s*[-–—~至]\s*L?(\d+))?$/i.exec(raw)
+  if (!m) return raw
+  const span = m[2] && m[2] !== m[1] ? m[1] + '–' + m[2] : m[1]
+  return '第 ' + span + ' ' + unit
+}
+
+export function pagedSourceText(c: LiuyaoConclusion): string {
+  return ['《' + bookName(c) + '》', c.chapter?.trim() ?? '', formatPage(c.page, c.pageType)].filter(Boolean).join(' · ')
+}
+
+const CLASSIC_SEALS: [string, string, string][] = [
+  ['增删卜易', '增删', ''], ['卜筮正宗', '正宗', 'ink'], ['卜筮全书', '卜筮', ''], ['火珠林', '火珠', ''],
+  ['易冒', '易冒', 'jade'], ['易隐', '易隐', 'ink'], ['易林补遗', '易林', 'jade'],
+]
+export function sealOf(book: string): { text: string; tone: string; classic: boolean } {
+  const hit = CLASSIC_SEALS.find(([name]) => book.includes(name))
+  return hit ? { text: hit[1], tone: hit[2], classic: true } : { text: '六爻', tone: 'gold', classic: false }
+}
+/** 古籍两组（D1、D2）保留「古文原典」，其余讲义类条目正文为整理文字 */
+export const textLabel = (c: LiuyaoConclusion) => (hasPagedSource(c) && !c.ruleId?.startsWith('LY-B3D') && !sealOf(bookName(c)).classic ? '条文要义' : '古文原典')
+
+export const RELATIONS: Record<string, { badge: string; desc: string }> = {
+  variant: { badge: '互参', desc: '与已有条文同源或相近，另有补充、收窄或调整' },
+  alternative: { badge: '另说', desc: '与已有条文说法不同，并列以供对照' },
+}
+
+export const boardSideOf = (c: LiuyaoConclusion): LiuyaoBoardSide => (c.boardSide === 'CHANGED' ? 'CHANGED' : 'MAIN')
+export const sideText = (side: LiuyaoBoardSide) => (side === 'CHANGED' ? '变卦' : '本卦')
+
 export function nowLocalInput(): string {
   const d = new Date()
   const p = (n: number) => String(n).padStart(2, '0')
@@ -80,8 +151,8 @@ export function nowLocalInput(): string {
 }
 
 /* ---------- 速查面板 ---------- */
-export interface RefItem { title: string; meta: string[]; text: string; plainText: string; source: string; quote: string; group?: string }
-export interface RefGroup { key: string; label: string; items: RefItem[]; searchable?: boolean; grouped?: boolean }
+export interface RefItem { title: string; meta: string[]; text: string; plainText: string; source: string; quote: string; group?: string; label?: string; category?: string; id?: string; links?: { id: string; title: string }[] }
+export interface RefGroup { key: string; label: string; items: RefItem[]; searchable?: boolean; grouped?: boolean; categorized?: boolean; paged?: boolean }
 
 const str = (v: unknown) => (v == null ? '' : String(v))
 const arr = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : [])
@@ -93,6 +164,24 @@ const SECTION_LABEL: Record<string, string> = {
   wangshuai: '用神与旺衰', dongbian: '动变分析', topicReadings: '专题断语', yingqi: '应期参考', advanced: '高层要诀', xiangInsights: '类象取象',
 }
 export const sectionLabel = (s: string | null | undefined) => (s ? SECTION_LABEL[s] ?? s : '')
+
+/** methodNotes.category 多为规则库的拼音代码，译为中文；近义者合并 */
+const CATEGORY_LABEL: Record<string, string> = {
+  advanced: '进阶要诀', andong: '月破日破与暗动', yuepo_ripo_andong: '月破日破与暗动', career: '专题断法', topic: '专题断法', chengbai: '专题断法',
+  core_methodology: '断卦步骤与通则', general: '断卦步骤与通则', dongbian: '动变生克', dongbian_shengke: '动变生克', duoduan: '一卦多断',
+  feifu: '飞神伏神', ganzhi_wuxing: '五行干支类象', guagong_pingheng: '卦宫平衡法', guashen: '卦身', guashen_gua: '卦体卦象', guaxiang: '卦体卦象',
+  jinggua_dufa: '静卦断法', jintuishen: '进退神', liuhe: '六合六冲', liuhe_liuchong: '六合六冲', liuqin_xiang: '六亲类象', liushen: '六神',
+  quxiang_fangfa: '取象方法', quyong: '用神选取', yongshen: '用神选取', riyue: '月建日辰', yuejian: '月建日辰', yuejian_richen: '月建日辰',
+  rumu_chumu: '入墓出墓', sanhe: '三合局', shengke_cengci: '旺衰与生克', wangshuai: '旺衰与生克', shengwang: '生旺墓绝', shikong_dingwei: '时空方位',
+  shiying: '世应与世用', shiyong_guanxi: '世应与世用', sizhi_duangua: '太岁与四值', sizhi_nian_shi: '太岁与四值', taishui: '太岁与四值',
+  tedian: '专题断法', xifen_zhishi: '细分场景', xinghai: '三刑', xunkong: '旬空', yaowei: '爻位', yili_xiang: '易理状态取象',
+  yinan_bianxi: '疑难辨析', yingqi: '应期推算', zhaiju_xiang: '家宅取象', zhanguifa: '占问规范', zhuanggua_qiyi: '装卦起例', zhuanti_xiang: '专题取象',
+  伏神飞伏: '飞神伏神', 世应关系: '世应与世用', 四值: '太岁与四值', 总纲: '断卦步骤与通则',
+}
+function categoryLabel(cat: string | null | undefined): string {
+  if (!cat) return '其他'
+  return CATEGORY_LABEL[cat] ?? (/^[a-z_]+$/i.test(cat) ? '其他' : cat)
+}
 
 function numbersItems(n: Record<string, unknown>): RefItem[] {
   const out: RefItem[] = []
@@ -133,8 +222,10 @@ function hexagramItems(list: LiuyaoHexagramInfo[]): RefItem[] {
   }))
 }
 
-export function referenceGroups(ref: LiuyaoReference | null | undefined): RefGroup[] {
+export function referenceGroups(ref: LiuyaoReference | null | undefined, known?: Map<string, string>): RefGroup[] {
   if (!ref) return []
+  const notes = Array.isArray(ref.methodNotes) ? ref.methodNotes : []
+  const titles = new Map([...notes.map((c): [string, string] => [c.ruleId, c.title]), ...(known ?? [])])
   return [
     { key: 'liushen', label: '六神临六亲', items: rows(ref.liushenLiuqin).map((x) => ({ title: `${str(x.liushen)}临${str(x.liuqin)}`, meta: arr(x.keywords), text: str(x.text), plainText: str(x.plainText), source: srcOf(x), quote: str(x.sourceQuote) })) },
     { key: 'yaowei', label: '爻位取象', items: rows(ref.yaowei).map((x) => ({ title: str(x.name) || lineName(Number(x.position)), meta: [str(x.trigramLevel), str(x.yinYangPosition), ...arr(x.keywords)].filter(Boolean), text: str(x.text), plainText: str(x.plainText), source: srcOf(x), quote: str(x.sourceQuote) })) },
@@ -144,9 +235,18 @@ export function referenceGroups(ref: LiuyaoReference | null | undefined): RefGro
     { key: 'guashen', label: '卦身', items: guashenItems(obj(ref.guashen)), grouped: true },
     { key: 'hexagrams', label: '六十四卦', items: hexagramItems(Array.isArray(ref.hexagrams) ? ref.hexagrams : []), grouped: true, searchable: true },
     {
-      key: 'methodNotes', label: '方法参考', searchable: true, grouped: true,
-      items: (Array.isArray(ref.methodNotes) ? ref.methodNotes : []).map((c) => ({
-        title: c.title, meta: [sectionLabel(c.section), c.schoolLabel ?? ''].filter(Boolean), text: c.text, plainText: c.plainText ?? '', source: c.source ?? '', quote: c.quote ?? '', group: sectionLabel(c.section) || '其他',
+      key: 'methodNotes', label: '方法参考', searchable: true, grouped: true, categorized: true, paged: true,
+      items: notes.map((c) => ({
+        id: c.ruleId, title: c.title, category: categoryLabel(c.category),
+        meta: [sectionLabel(c.section), categoryLabel(c.category), c.lineage || c.schoolLabel || ''].filter(Boolean),
+        label: textLabel(c) === '条文要义' ? '要义' : '古文', text: c.text, plainText: c.plainText ?? '', source: hasPagedSource(c) ? pagedSourceText(c) : c.source ?? '', quote: c.quote ?? '', group: sectionLabel(c.section) || '其他',
+      })),
+    },
+    {
+      key: 'conflicts', label: '诸家分歧',
+      items: (Array.isArray(ref.conflicts) ? ref.conflicts : []).map((x) => ({
+        title: x.point, meta: x.ruleIds?.length ? ['关联条文 ' + x.ruleIds.length + ' 条'] : [], text: '', plainText: x.note ?? '', source: '', quote: '',
+        links: (x.ruleIds ?? []).map((id) => ({ id, title: titles.get(id) ?? '' })),
       })),
     },
   ]

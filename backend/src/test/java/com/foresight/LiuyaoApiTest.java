@@ -59,12 +59,12 @@ class LiuyaoApiTest {
     @Test
     void metaEndpoints() throws Exception {
         JsonNode v = call(get("/api/v1/meta/liuyao/version"), 200).get("data");
-        assertEquals("liuyao-1.0.0", v.get("ruleSetVersion").asText());
-        assertEquals(681, v.get("ruleCount").asInt());
+        assertEquals("liuyao-1.1.0", v.get("ruleSetVersion").asText());
+        assertEquals(1745, v.get("ruleCount").asInt());
         assertEquals(64, v.get("hexagramCount").asInt());
-        assertEquals(62, v.get("documentCount").asInt());
+        assertEquals(78, v.get("documentCount").asInt());
         assertEquals(174, v.at("/modules/wangshuaiDongbian").asInt());
-        assertEquals(7, v.get("modules").size());
+        assertEquals(12, v.get("modules").size());
 
         JsonNode t = call(get("/api/v1/meta/liuyao/topics"), 200).get("data");
         assertEquals(12, t.size());
@@ -130,6 +130,43 @@ class LiuyaoApiTest {
         JsonNode d = ok(with("school", "ZHU_CHENBIN", "yongshenOverride", "父母"));
         assertEquals("ZHU_CHENBIN", d.get("school").asText());
         assertEquals("父母", d.at("/yongshen/liuqin").asText());
+    }
+
+    @Test
+    void methodTopicSchoolMatrix() throws Exception {
+        List<Map<String, Object>> bases = List.of(Map.of("method", "COIN", "coins", List.of(9, 8, 7, 6, 7, 8)), Map.of("method", "AUTO"),
+                Map.of("method", "TIME"), Map.of("method", "NUMBER", "num1", 8, "num2", 3, "num3", 5),
+                Map.of("method", "MANUAL", "hexagramKey", "1-8", "movingLines", List.of(1, 5)));
+        for (var base : bases) for (String t : TOPICS) for (String s : List.of("STANDARD", "ZHU_CHENBIN")) {
+            Map<String, Object> q = new HashMap<>(base);
+            q.putAll(Map.of("topic", t, "school", s, "datetime", DT));
+            JsonNode d = call(divine(q).with(r -> { r.setRemoteAddr("203.0.113.93"); return r; }), 200).get("data");
+            assertEquals(s, d.get("school").asText());
+            d.get("sections").forEach(l -> assertTrue(l.size() <= 24));
+        }
+    }
+
+    @Test
+    void batch3Contract() throws Exception {
+        JsonNode v = call(get("/api/v1/meta/liuyao/version"), 200).get("data");
+        assertEquals(1879, v.get("citationCount").asInt());
+        assertEquals(1745, v.get("ruleQuoteCount").asInt());
+        has(v.at("/moduleStats/coreB3"), "total", "evaluable", "reference");
+        assertEquals(122, v.at("/triggerMapping/mapped").asInt());
+        JsonNode d = ok(with("topic", "COOPERATION", "subscene", "纠纷调解", "dominantValue", "日", "isMajorMatter", true, "horizon", "近期"));
+        assertEquals("纠纷调解", d.at("/context/subscenes/0").asText());
+        assertEquals("REQUEST", d.at("/context/subsceneSource").asText());
+        assertTrue(d.at("/context/isMajorMatter").asBoolean());
+        int n = 0;
+        for (JsonNode c : d.at("/sections/wangshuai")) {
+            if (!c.get("ruleId").asText().startsWith("LY-B3")) { assertFalse(c.has("ocr")); continue; }
+            has(c, "text", "quote", "book", "page", "pageType", "ocr", "ocrNotice", "relation", "relatedTo", "boardSide");
+            assertTrue(c.get("ocr").asBoolean() && c.get("page").isTextual());
+            n++;
+        }
+        assertTrue(n > 0);
+        for (var c : List.of(with("subscene", "不存在"), with("dominantValue", "周"), with("horizon", "很久")))
+            assertEquals(40001, call(divine(c), 400).get("code").asInt());
     }
 
     @Test

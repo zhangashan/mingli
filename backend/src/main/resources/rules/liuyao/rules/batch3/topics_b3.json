@@ -1,0 +1,6136 @@
+{
+  "meta": {
+    "title": "知微札记·六爻专题断法与应期规则增量补强（第三批 Group C）",
+    "version": "1.0.0",
+    "batch": "batch3",
+    "group": "C",
+    "generatedAt": "2026-12-28T23:21:59-06:00",
+    "tone": "「知微札记」传统历法与古籍研习笔记，所述为传统术数的内部推演规则，仅供文化研习。",
+    "disclaimer": "本文为「知微札记」传统古籍研习笔记，整理六爻专题断法、应期与高层技法的文献规则，仅供文化研习与方法对照，不作宿命论断，不替代医疗、法律或财务等专业意见。宜结合现实情况综合参考。",
+    "sourceRoot": "sourceFile 相对 docs/liuyao/extracted/；page 为 OCR 文本【第N页】中的 PDF 页序；sourceQuote 为 OCR 原文逐字摘录，保留原有识别字形。",
+    "ocrNote": "OCR 原文中“爻”多被识别为“芝、区、交、艾、受”等字，“卦”常作“封”。sourceQuote 照录不改；text 与 plainText 使用规范字，无法确认之字标作 □，括号内为整理者补足的大意。",
+    "count": 182,
+    "supplements": [
+      "rules/topics/topics_rules.json",
+      "rules/topics/yingqi_rules.json",
+      "rules/topics/advanced_techniques.json",
+      "rules/batch2/topics_supplement.json",
+      "rules/batch2/core_supplement.json",
+      "rules/batch2/xiang_supplement.json",
+      "rules/core/wangshuai_and_dongbian.json"
+    ],
+    "supplementNote": "本文件为第三批 Group C（专题断法与应期）的增量补强，仅收录基线尚未覆盖或明确有别的规则。id 以 LY-B3C- 为前缀。",
+    "categories": {
+      "quyong": "用神选取与取用次序",
+      "shiyong_guanxi": "世爻与用神关系",
+      "jinggua_dufa": "静卦断法",
+      "dufa_duodong": "独发与多爻连动",
+      "dongbian_shengke": "动爻变爻生克",
+      "yuejian_richen": "月建日辰旺衰",
+      "xunkong": "旬空与出空",
+      "yuepo_ripo_andong": "月破、日破与暗动",
+      "sanhe": "三合局",
+      "liuhe_liuchong": "六合与六冲",
+      "feifu": "飞神与伏神",
+      "yingqi": "应期推算",
+      "yinan_bianxi": "疑难辨析与占问规范",
+      "chengbai": "专题成败吉凶判断",
+      "xifen_zhishi": "细分场景与六亲分工",
+      "shiying": "世应关系与间爻",
+      "guaxiang": "卦体卦象与起卦方式",
+      "tedian": "事情状态与变动征兆"
+    },
+    "topics": {
+      "GENERAL": "综合",
+      "WEALTH": "求财",
+      "CAREER": "事业功名",
+      "MARRIAGE": "婚姻感情",
+      "HOUSING": "家宅阳宅",
+      "TRAVEL": "出行",
+      "LOST_ITEM": "失物",
+      "STUDY": "学业考试",
+      "COOPERATION": "合作谋事",
+      "HEALTH": "健康参考",
+      "AUSPICIOUS_DATE": "择吉",
+      "ANNUAL": "流年"
+    },
+    "levels": {
+      "GOOD": "对所问之事偏有利",
+      "FAIR": "中性定义、方法或一般参考",
+      "MIXED": "利弊并存或有待条件转化",
+      "CAUTION": "存在阻力，宜审慎"
+    },
+    "relations": {
+      "new": "基线未覆盖的新增规则",
+      "variant": "与已有规则同源或相近，但补充了条件、场景或步骤",
+      "alternative": "与已有规则明显不同或相反的另一说法"
+    },
+    "whenSchema": {
+      "scope": "yao 逐爻求值；gua 整卦求值。每条规则隐含限定于其顶层 topic。",
+      "match": "all 表示全部满足",
+      "ops": [
+        "eq",
+        "contains",
+        "in",
+        "gte"
+      ],
+      "timing": "可选，候选应期类型",
+      "scenario": "不能程序求值的规则，when 仅含 scenario，并设 evaluable 为 false；未写 evaluable 者即可求值。"
+    },
+    "conflictPolicy": "各家体系并存。alternative 及标有 school 的一家之说宜在同一体系内使用，不宜跨体系混算。",
+    "sources": [
+      {
+        "file": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+        "school": "王炳中《还本归宗》",
+        "pages": "341-545"
+      },
+      {
+        "file": "第3批/六爻预测学理论全集（吕文艺）.txt",
+        "school": "吕文艺《六爻预测学理论全集》",
+        "pages": "276-529"
+      },
+      {
+        "file": "第3批/六爻详解_0912233420.txt",
+        "school": "李顺祥《六爻详解》",
+        "pages": "1-169"
+      },
+      {
+        "file": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+        "school": "李顺祥《六爻玄机》",
+        "pages": "216-346"
+      },
+      {
+        "file": "第3批/周易预测学讲义邵大师著作..txt",
+        "school": "邵伟华《周易预测学讲义》",
+        "pages": "275-491"
+      },
+      {
+        "file": "第3批/《四柱六爻应用透解》_12618219.txt",
+        "school": "《四柱六爻应用透解》",
+        "pages": "423-550"
+      },
+      {
+        "file": "第3批/六爻秘法点窍 贾秉然著.txt",
+        "school": "贾秉然《六爻秘法点窍》",
+        "pages": "58-339"
+      },
+      {
+        "file": "第3批/黎光－六爻预测学.txt",
+        "school": "黎光《六爻预测学》",
+        "pages": "213-480"
+      }
+    ]
+  },
+  "categories": {
+    "quyong": "用神选取与取用次序",
+    "shiyong_guanxi": "世爻与用神关系",
+    "jinggua_dufa": "静卦断法",
+    "dufa_duodong": "独发与多爻连动",
+    "dongbian_shengke": "动爻变爻生克",
+    "yuejian_richen": "月建日辰旺衰",
+    "xunkong": "旬空与出空",
+    "yuepo_ripo_andong": "月破、日破与暗动",
+    "sanhe": "三合局",
+    "liuhe_liuchong": "六合与六冲",
+    "feifu": "飞神与伏神",
+    "yingqi": "应期推算",
+    "yinan_bianxi": "疑难辨析与占问规范",
+    "chengbai": "专题成败吉凶判断",
+    "xifen_zhishi": "细分场景与六亲分工",
+    "shiying": "世应关系与间爻",
+    "guaxiang": "卦体卦象与起卦方式",
+    "tedian": "事情状态与变动征兆"
+  },
+  "fields": {
+    "liuqin": "六亲：该爻的六亲（父母、兄弟、子孙、妻财、官鬼）。",
+    "bothMoving": "六亲同动对：全卦中同时明动的两种六亲组合集合，本文件写法为兄弟子孙、父母兄弟、官鬼父母。",
+    "fumuMoving": "父母发动：卦中有父母爻明动。",
+    "changedLiuqin": "变爻六亲：本位变爻的六亲。",
+    "shiLiuqin": "持世六亲：世爻所临六亲。",
+    "horizon": "所问时间跨度。 本文件细化值：数日（数日内可决）；以及一年以上、一月至一年、一日至一月、一日内。",
+    "yongHasRiyueSupport": "用神得日月之一生扶：用神得日或月至少一方生扶。",
+    "role": "该爻相对所问之事的角色：用神、原神、忌神、仇神；世爻、应爻按爻位判定，可与前者并存。 心态卦中以子孙为用神。",
+    "isXunkong": "旬空。",
+    "jishenActive": "忌神施克：日月或发动的忌神正在克该爻。",
+    "inTomb": "存在入墓标记。",
+    "strength": "综合旺衰：旺 / 中和 / 衰。建议：月建生扶 +1、月克或月破 −1；日辰生扶 +1、日克 −1；合计>0 为旺，=0 为中和，<0 为衰。",
+    "hasSupport": "得日辰生、动爻生或回头生。 本文件该用法兼含值临日月。",
+    "step": "当前分析阶段。本文件新增：择吉。",
+    "subscene": "细分场景：由提问方或意图识别给出的场景标签。本文件取值：签订合同、聘用人员、一般求职、职称评定、求职升迁、近病、签证办理、远行后状况、承包项目、讨账、报考指定学校、应聘指定单位、留任、表彰举荐、复合、受理申诉、流月、约见、退货、客流、出租出售、购房、出售货物、辨别消息、恢复供水供电、等候消息、学习进步、选择考学年份、竞争比赛、换单位不换职业、在职求稳、终身运、车船衣物、已婚、竞争上岗、纠纷调解、行人、出国考试、公务员考试、遗失、借贷讨债、非公职、店铺经营。",
+    "relations": "本位动变标签集合。 化临旺＝变爻临日月或合月，且无回头生克冲合墓。化破沿用第一批。",
+    "movingLiuqinSet": "发动六亲集合：全卦明动爻的六亲集合。",
+    "fumuAbsentOrKong": "父母不现或旬空：本卦无父母爻，或父母爻旬空。",
+    "isMoving": "明动。",
+    "combinesWith": "所合对象：该爻与之六合的对象（应爻或某六亲）。",
+    "shiStrength": "世爻旺衰：全卦字段，口径同 strength。",
+    "guanFuBothStrong": "官父两旺：官鬼与父母爻 strength 均为旺。",
+    "dupHasOneKongPo": "两现一好一坏：用神两现，一旺而无伤、一旬空或月破。",
+    "yongDuplicateCount": "用神现数：全卦字段，用神同类现数。",
+    "yingRole": "应爻角色：应爻相对用神的角色。",
+    "yongClashesShi": "用神冲世：用神与世爻地支相冲。",
+    "zhanType": "占问方式：自占 / 主动代占（出于本人关心而问他人）/ 被动代占（受嘱代摇）/ 心态卦（忧虑、疑虑、喜恶之问）/ 应期卦（结局已定，只问时间）。",
+    "isBound": "被动爻、本位变爻或日月合住。",
+    "jianyaoMoving": "间爻发动：世应之间有爻明动。",
+    "shiyingRelation": "世应关系。本文件取值：生、克、应克世（应爻克世爻）、冲、比和。",
+    "movingCount": "全卦明动爻数。",
+    "guaOutlook": "卦况总评：前置成败判断结论为良好或不利。",
+    "shiRole": "持世之爻角色：持世之爻相对用神的角色：用神、原神、忌神、仇神。",
+    "yongLinkedToOther": "用神联对方：用神与代表对方之爻有生、合、入墓或飞伏关系。",
+    "linksOtherThanShi": "联他爻：该爻与世爻以外的卦爻发生生、合、入墓或飞伏关系。",
+    "yongStrength": "用神综合旺衰：全卦字段，口径同 strength。",
+    "shiYongBalanced": "世用相称：世爻与用神旺衰档位相同。",
+    "yingLiuqin": "临应六亲：应爻所临六亲。",
+    "isOverStrong": "用神多现或过旺。",
+    "guanStatic": "官鬼安静：卦中官鬼爻不发动。",
+    "yongLiuqin": "用神六亲：全卦所取用神的六亲。",
+    "caiStrength": "财爻旺衰：全卦字段，口径同 strength。",
+    "zisunStrength": "子孙旺衰：全卦字段，口径同 strength。",
+    "yingMovesToHelpShi": "应动助世：应爻发动生或合世爻。",
+    "fumuKong": "父母旬空：父母爻旬空。",
+    "changedToShi": "变爻对世关系：本位变爻对世爻的关系。",
+    "hasGuaFuyin": "有卦伏吟。",
+    "shiWithCaiSunSanhe": "世与财福成局：世爻与财爻、子孙爻同入三合局，或子孙局生世。",
+    "yongInBenGua": "本卦现用神：本卦六爻中出现所取六亲（或存在可用的变出之爻）。",
+    "position": "爻位：1–6，自下而上。",
+    "toShi": "对世关系：该爻对世爻的关系（生、克、冲、合）。",
+    "shiyingClose": "世应势均：世爻与应爻旺衰档位相同。",
+    "isLiuHe": "本卦为六合卦。",
+    "isKongPoFu": "空破或伏藏：该爻旬空、月破或伏藏。",
+    "relativeUnknown": "非六亲：所问之人无六亲可配。",
+    "yongIsMoving": "用神发动：用神为有用动爻，或经连动形成作用。",
+    "yongToShi": "用神对世爻关系。本文件新增：被克（世爻克用神）。",
+    "isActive": "发动或暗动：该爻明动或暗动。",
+    "isYuepo": "月破。",
+    "shiImmobile": "世爻无动象：世爻安静未受冲，或被合住、入墓。",
+    "caiWeakOrLost": "财爻失陷：财爻休衰无气、旬空月破或伏而不出。",
+    "shiyingTongguan": "世应间通关：有动爻居间连续相生或生合世应。",
+    "isHomeAnchor": "归所之爻：该爻为二爻、三爻或世爻。",
+    "inBenGong": "居本宫：该爻所在经卦为本宫卦。",
+    "isKongOrPo": "旬空或月破：该爻旬空或月破。",
+    "caiInYingTrigram": "应卦有财：应爻所在经卦内出现财爻。",
+    "caiSupportsShi": "财助世：日月或动爻以财星身份生合世爻。",
+    "sanheLiuqin": "成局六亲：已成三合局对应的六亲。",
+    "isDayChong": "与日辰六冲。",
+    "dayControls": "日辰克该爻。",
+    "yongHidden": "用神藏伏：全卦取伏神为用神。",
+    "guanFuBothDup": "官父俱重：官鬼与父母均两现。",
+    "isFushen": "该爻为伏神。",
+    "hiddenUnderShi": "伏于世下：该伏神的飞神是世爻。",
+    "shiWeakSigns": "示弱迹象：该爻化退、旬空、月破或受刑冲之一。",
+    "duplicateCount": "同类六亲现数。",
+    "fumuAbsent": "父母不现：本卦无父母爻。",
+    "yongKong": "用神旬空：全卦字段。",
+    "trigram": "所在内外卦：内卦（1–3 爻）/ 外卦（4–6 爻）。",
+    "rules[].id": "规则唯一编号，前缀 LY-B3C-。",
+    "rules[].category": "规则类别，取值见 categories；应期规则为 yingqi。",
+    "rules[].topic": "专题，后端大写 12 类：GENERAL、WEALTH、CAREER、MARRIAGE、HOUSING、TRAVEL、LOST_ITEM、STUDY、COOPERATION、HEALTH、AUSPICIOUS_DATE、ANNUAL。",
+    "rules[].title": "规则标题。",
+    "rules[].when": "适用条件对象：可求值为 {scope, match, conditions:[{field, op, value}], summary}；不可求值为 {scenario}。",
+    "rules[].evaluable": "是否可由程序求值，布尔值；每条显式写出。false 时 when 为 {scenario}。",
+    "rules[].subscene": "细分场景。本文件作为 when.conditions 的条件字段使用（field: subscene），规则对象本身不单设此键。",
+    "rules[].level": "吉凶倾向：GOOD、FAIR、MIXED、CAUTION。",
+    "rules[].text": "古文或原书表述（规范字）。",
+    "rules[].plainText": "白话解读。",
+    "rules[].sourceFile": "来源文件，相对 extracted/，带 第3批/ 前缀。",
+    "rules[].page": "PDF 页序，整数，取自【第N页】标记。",
+    "rules[].sourceQuote": "OCR 原文逐字引用，不改字。",
+    "rules[].relation": "与已有规则关系：new、variant、alternative。",
+    "rules[].relatedTo": "关联的已有规则 id 数组；relation 为 variant 或 alternative 时必填，单个 id 也写成数组。",
+    "rules[].school": "书名、作者或流派，可选。"
+  },
+  "rules": [
+    {
+      "id": "LY-B3C-001",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "求财卦中父母兼主合同项目",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "父母"
+          }
+        ],
+        "summary": "求财卦中父母兼主合同项目（适用：六亲＝父母）"
+      },
+      "level": "FAIR",
+      "text": "父母为仇神，又表示经济活动中的文书、合同，也表示项目、单位、场址，旺衰利害需结合卦中环境分析。",
+      "plainText": "在经营类问题里，父母爻既是克子孙的仇神，也可以代表合同、项目和场地，因此不能只按仇神一概而论。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 364,
+      "sourceQuote": "父母交又表示经济活动中的文书、合同",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-002",
+      "category": "chengbai",
+      "topic": "WEALTH",
+      "title": "兄弟子孙同动连续生财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bothMoving",
+            "op": "contains",
+            "value": "兄弟子孙"
+          },
+          {
+            "field": "fumuMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "兄弟子孙同动连续生财（适用：六亲同动对含兄弟子孙；父母发动＝否）"
+      },
+      "level": "GOOD",
+      "text": "求财最喜兄弟、子孙同动卦中，兄动生子孙，子孙生财，连续相生，财源更固。",
+      "plainText": "兄弟与子孙同时发动，兄弟转而生子孙、再生财，传统上视为财源较稳的组合。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 365,
+      "sourceQuote": "求财最喜兄弟 、子孙同动卦中",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-003",
+      "category": "chengbai",
+      "topic": "WEALTH",
+      "title": "父母兄弟同动不利求财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "bothMoving",
+            "op": "contains",
+            "value": "父母兄弟"
+          }
+        ],
+        "summary": "父母兄弟同动不利求财（适用：六亲同动对含父母兄弟）"
+      },
+      "level": "CAUTION",
+      "text": "求财最忌父母、兄弟同动卦中，父动克子，兄动劫财。",
+      "plainText": "父母克去财源、兄弟又克财，两者同动，传统上认为求财阻力较大。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 365,
+      "sourceQuote": "父动克子，兄动劫财。正所谓",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-004",
+      "category": "chengbai",
+      "topic": "WEALTH",
+      "title": "父母化财有得而难长久",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "父母"
+          },
+          {
+            "field": "changedLiuqin",
+            "op": "eq",
+            "value": "妻财"
+          }
+        ],
+        "summary": "父母化财有得而难长久（适用：六亲＝父母；变爻六亲＝妻财）"
+      },
+      "level": "MIXED",
+      "text": "仇神动而化财，即父母爻动而化财，为有财之象，但一般仅此一次，不易长久。",
+      "plainText": "该派把父母发动化出财爻看作可能有一笔收入，但认为来源难以持续。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 365,
+      "sourceQuote": "为有财之象，但一般仅此一次，\n不易长久",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-004"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-005",
+      "category": "yinan_bianxi",
+      "topic": "WEALTH",
+      "title": "长期经营兄弟持世而财有根不断无财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "horizon",
+            "op": "eq",
+            "value": "远期"
+          },
+          {
+            "field": "yongHasRiyueSupport",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "长期经营兄弟持世而财有根不断无财（适用：持世六亲＝兄弟；所问时间跨度＝远期；用神得日月之一生扶＝是）"
+      },
+      "level": "MIXED",
+      "text": "对于长期经营的项目，兄弟持世有力，财临日月有根，不能做无财断，只能说明该项目花销较大。",
+      "plainText": "问长期经营时，即使兄弟持世，只要财爻得日月之助，该派只解读为开支偏大。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 365,
+      "sourceQuote": "对于长期经营的项目，兄弟持世有力",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-003",
+        "LY-B2C-045"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-006",
+      "category": "xunkong",
+      "topic": "GENERAL",
+      "title": "忌神克用时用神旬空反可暂避",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "jishenActive",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "忌神克用时用神旬空反可暂避（适用：该爻相对所问之事的角色＝用神；旬空＝是；忌神施克＝是）"
+      },
+      "level": "MIXED",
+      "text": "日、月或卦中忌神发动伤克用神，此时用神旬空、伏藏则反为吉，而不受其克。",
+      "plainText": "忌神正盛时，用神处在旬空或伏藏状态，被解释为暂时避开了冲击。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 353,
+      "sourceQuote": "“避”即回避之意。避之法有二",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-007",
+      "category": "yingqi",
+      "topic": "GENERAL",
+      "title": "用神休衰无气入墓不推冲墓应期",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "inTomb",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "衰"
+          },
+          {
+            "field": "hasSupport",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "用神休衰无气入墓不推冲墓应期（适用：该爻相对所问之事的角色＝用神；存在入墓标记＝是；综合旺衰＝衰；得日辰生、动爻生或回头生＝否；当前分析阶段＝应期）"
+      },
+      "level": "FAIR",
+      "text": "用神旺相有助，事可成，则可应冲墓、冲爻之时；如用神休衰无气再入墓，则此事不成，更无应期可言。",
+      "plainText": "该派强调先判断用神有没有根气，衰而无助又入墓的，就不再按冲墓推算成功时间。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 352,
+      "sourceQuote": "用区之旺误程度是决定事情成败的关键",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-019"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-008",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "合作中兄弟爻代表合伙人宜适中",
+      "when": {
+        "scenario": "经济合作中兼看兄弟爻"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "兄弟爻也为合作方，故兄弟爻不可病重，同时兄弟爻又为劫财之神，旺动亦当谨慎视之。",
+      "plainText": "合作经营里兄弟爻兼指搭档，该派认为过弱或过旺发动都不理想。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 382,
+      "sourceQuote": "兄弟妥也为合作方，故兄弟受不可病重",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-016"
+      ],
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-009",
+      "category": "quyong",
+      "topic": "COOPERATION",
+      "title": "经济合同以父母为用、财爻看效益",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "签订合同"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "经济合同以父母为用、财爻看效益（适用：细分场景＝签订合同；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "合同预测以父母爻为用神；官鬼为原神，又为纠纷；财爻为合同的效益。",
+      "plainText": "问合同能否签成主要看父母爻，合同能带来的收益另看财爻，官鬼兼作原神和潜在纠纷。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 379,
+      "sourceQuote": "合同预测以父母芝为用神",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-010",
+      "category": "quyong",
+      "topic": "COOPERATION",
+      "title": "用人聘任兼看子孙妻财与应爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "聘用人员"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "用人聘任兼看子孙妻财与应爻（适用：细分场景＝聘用人员；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "企业用人预测实为多用神卦：以子孙爻或妻财爻为第一用神，以应爻为对方之位。",
+      "plainText": "聘用员工时，该派先看代表下属的子孙或妻财爻，再看代表对方的应爻。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 385,
+      "sourceQuote": "企业用人预测实为多用神卦",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-029"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-011",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "聘用时按岗位分看才干之爻",
+      "when": {
+        "scenario": "聘用人员，区分管理岗位与经营岗位"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "管理人员以官、父为才能，经营人员以财爻为经营能力，所以管理人员官、父不可有病，经营人员财爻不可受伤。",
+      "plainText": "该派把岗位能力再分一层：管理岗参看官鬼和父母，经营岗参看妻财。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 385,
+      "sourceQuote": "其三，管理人员以官、父为才能",
+      "relation": "new",
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-012",
+      "category": "dongbian_shengke",
+      "topic": "GENERAL",
+      "title": "化回头克虽化喜神亦难持久",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头克"
+          }
+        ],
+        "summary": "化回头克虽化喜神亦难持久（适用：本位动变标签集合含回头克）"
+      },
+      "level": "MIXED",
+      "text": "凡是爻化回头克的，即使化吉也不久。",
+      "plainText": "变出的即使是所喜的六亲，只要它回头克动爻，该派就认为好处难以维持。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 384,
+      "sourceQuote": "凡是受化回头克的，即使化吉也不久",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_DB_003"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-013",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "一般求职以父母为用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "一般求职"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "一般求职以父母为用（适用：细分场景＝一般求职；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "求职以父母爻为用神，以官鬼爻为原神，以妻财爻为忌神。",
+      "plainText": "这一派区分求官与求职：谋求职位以官鬼为主，一般找工作则以父母爻为主、官鬼为辅。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 398,
+      "sourceQuote": "求职以父母受为用神，以官鬼区为原神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-CAREER-009"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-014",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "评职称父母与官鬼并重",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "职称评定"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "评职称父母与官鬼并重（适用：细分场景＝职称评定；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "评职称父母爻为用神，官鬼爻为领导，官父同样重要。",
+      "plainText": "该派评职称取父母为用神，同时把代表评审方的官鬼放在同等位置。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "评职称父母芝为用神，官鬼区为领导",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-021"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-015",
+      "category": "chengbai",
+      "topic": "CAREER",
+      "title": "子孙持世动化官为变动中得职",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "子孙"
+          },
+          {
+            "field": "changedLiuqin",
+            "op": "eq",
+            "value": "官鬼"
+          }
+        ],
+        "summary": "子孙持世动化官为变动中得职（适用：该爻相对所问之事的角色＝世爻；六亲＝子孙；变爻六亲＝官鬼）"
+      },
+      "level": "MIXED",
+      "text": "子孙持世，动而化官，为有官之象，但当为变动中得官。",
+      "plainText": "子孙持世通常不利于职位，若发动化出官鬼，该派解释为可能经由变动获得职位。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "子孙持世，动而化官，为有官之象",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-016",
+      "category": "tedian",
+      "topic": "CAREER",
+      "title": "妻财持世动化父母为工作变动",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "changedLiuqin",
+            "op": "eq",
+            "value": "父母"
+          }
+        ],
+        "summary": "妻财持世动化父母为工作变动（适用：该爻相对所问之事的角色＝世爻；六亲＝妻财；变爻六亲＝父母）"
+      },
+      "level": "FAIR",
+      "text": "财爻持世，动而化父，为工作变动之征。",
+      "plainText": "该派把妻财持世化出父母爻，看作工作可能发生变动的信号。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "财受持世，动而化父，为工作变动之征",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-017",
+      "category": "yinan_bianxi",
+      "topic": "CAREER",
+      "title": "求官财动而父母伏藏或旬空反利",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "求职升迁"
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "妻财"
+          },
+          {
+            "field": "fumuAbsentOrKong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "求官财动而父母伏藏或旬空反利（适用：细分场景＝求职升迁；发动六亲集合含妻财；父母不现或旬空＝是）"
+      },
+      "level": "GOOD",
+      "text": "求官财动非吉象，因财破印之故。但若父母爻伏藏不现，或父母爻旬空，财动生官反为吉象。",
+      "plainText": "财爻发动可能伤父母，但父母爻不现或旬空时，财动主要起生助官鬼的作用。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "求官财动非吉象，因财破印之故",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-018",
+      "category": "chengbai",
+      "topic": "CAREER",
+      "title": "官动合应或合兄弟职位旁落",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "combinesWith",
+            "op": "in",
+            "value": [
+              "应爻",
+              "兄弟"
+            ]
+          }
+        ],
+        "summary": "官动合应或合兄弟职位旁落（适用：六亲＝官鬼；明动＝是；所合对象＝应爻/兄弟）"
+      },
+      "level": "CAUTION",
+      "text": "官动合应、合兄，皆为官为他得之象。",
+      "plainText": "发动的官鬼去与应爻或兄弟爻相合，传统上解读为职位更可能归于他人。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "兄弟又多为竞争之应。官动合应、合兄",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-019",
+      "category": "xifen_zhishi",
+      "topic": "STUDY",
+      "title": "官鬼旺衰参看学校层次",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "官鬼旺衰参看学校层次（适用：六亲＝官鬼；当前分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "考学父母爻为成绩、为学校，官鬼爻为名声，为学校的档次。",
+      "plainText": "除了用父母爻看成绩，该派还借官鬼的旺衰参看学校的层次。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "官鬼受为名声，为学校的档次",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-002"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-020",
+      "category": "yinan_bianxi",
+      "topic": "STUDY",
+      "title": "财爻持世不旺而官父两旺",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "shiStrength",
+            "op": "eq",
+            "value": "衰"
+          },
+          {
+            "field": "guanFuBothStrong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "财爻持世不旺而官父两旺（适用：持世六亲＝妻财；世爻旺衰＝衰；官父两旺＝是）"
+      },
+      "level": "MIXED",
+      "text": "求学、职称等，财爻持世，如果不旺，而官父两旺，子孙安静，求学、职称可成。",
+      "plainText": "忌神妻财持世但力量弱，同时官鬼、父母都旺而子孙安静，考试仍被看作有希望。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 399,
+      "sourceQuote": "求学”职称等，财受持世，如果不旺",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-008"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-021",
+      "category": "quyong",
+      "topic": "MARRIAGE",
+      "title": "婚恋不分婚否一律先取财官",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "婚恋不分婚否一律先取财官（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "一律以妻财或官鬼为用神较合情理……当首看妻财或官鬼，其次参考应爻的状态。",
+      "plainText": "这一说不按未婚、已婚区分取用，一律先看财爻或官爻，应爻只作参考。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 411,
+      "sourceQuote": "一律以妻财或官鬼为用神较合情理",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-MARRIAGE-001"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-022",
+      "category": "tedian",
+      "topic": "MARRIAGE",
+      "title": "财官两现一旺一空多主先后经历",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "dupHasOneKongPo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongDuplicateCount",
+            "op": "eq",
+            "value": 2
+          }
+        ],
+        "summary": "财官两现一旺一空多主先后经历（适用：两现一好一坏＝是；用神现数＝2）"
+      },
+      "level": "FAIR",
+      "text": "男测卦中两财，女测卦中两官……若一个旺而无病，一个旬空月破，则一般为过去曾经有过一个，但已终止。",
+      "plainText": "两个用神一旺一空破时，该派通常理解为先后两段经历，而不是同时存在。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 412,
+      "sourceQuote": "若一个旺而无病，一个旬空月破",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-023",
+      "category": "shiying",
+      "topic": "MARRIAGE",
+      "title": "应爻执财官主对方与家人意见一致",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yingRole",
+            "op": "eq",
+            "value": "用神"
+          }
+        ],
+        "summary": "应爻执财官主对方与家人意见一致（适用：应爻角色＝用神）"
+      },
+      "level": "GOOD",
+      "text": "男测财爻合世，女测官爻合世，双方关系、感情好。应执财官，对方与家长观点一致。",
+      "plainText": "财爻或官爻正好落在应位，该派解读为对方本人与其家人的看法比较一致。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 412,
+      "sourceQuote": "应执财官，对\n方与家长观点一致",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-024",
+      "category": "xifen_zhishi",
+      "topic": "MARRIAGE",
+      "title": "用神冲世为对方主动",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongClashesShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神冲世为对方主动（适用：用神冲世＝是）"
+      },
+      "level": "FAIR",
+      "text": "用神冲世，为对方主动之象。",
+      "plainText": "在婚恋问题中，该派把用神冲世解释为对方比较主动，而不是单纯的冲突。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 412,
+      "sourceQuote": "用神冲世，为对方主动之象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-030"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-025",
+      "category": "tedian",
+      "topic": "HEALTH",
+      "title": "自占健康子孙持世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          },
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          }
+        ],
+        "summary": "自占健康子孙持世（适用：持世六亲＝子孙；占问方式＝自占）"
+      },
+      "level": "GOOD",
+      "text": "测病喜子孙持世，病易治、易好。",
+      "plainText": "自己问身体状况时，传统断法把代表缓解的子孙爻持世视为较易好转的参考，不替代就医判断。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 418,
+      "sourceQuote": "测病喜子孙持世，病易治、易好",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-HEALTH-005"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-026",
+      "category": "chengbai",
+      "topic": "HEALTH",
+      "title": "自占健康父母发动",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "父母"
+          },
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          }
+        ],
+        "summary": "自占健康父母发动（适用：发动六亲集合含父母；占问方式＝自占）"
+      },
+      "level": "CAUTION",
+      "text": "父母克子孙，子孙为医药，所以，一般情况下，父母持世、发动不利。",
+      "plainText": "自占健康时父母爻克制代表缓解的子孙爻，旧说多视为恢复偏慢的参考，实际仍以医嘱为准。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 418,
+      "sourceQuote": "父母克子孙，子孙为医药",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-027",
+      "category": "yinan_bianxi",
+      "topic": "HEALTH",
+      "title": "近病久病的分界",
+      "when": {
+        "scenario": "问健康时区分近期不适与长期不适"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "所谓近病，一是指发病的时间不长，一般在一周左右之内……所谓久病，一是指发病的时间很长了，一般在一个月左右以上。",
+      "plainText": "该派大致以一周左右为“近病”、一个月左右以上为“久病”，这是旧说的划分，不作为医学判断。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 418,
+      "sourceQuote": "所谓近病，一是指发病\n的时间不长，一般在一周左右之内",
+      "relation": "new",
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-028",
+      "category": "yinan_bianxi",
+      "topic": "HEALTH",
+      "title": "近病逢空又逢合作拖延论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "近病"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isBound",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "近病逢空又逢合作拖延论（适用：细分场景＝近病；该爻相对所问之事的角色＝用神；旬空＝是；被动爻、本位变爻或日月合住＝是）"
+      },
+      "level": "CAUTION",
+      "text": "近病逢空又逢合，近病当成□病。",
+      "plainText": "旧说认为近期不适遇旬空较易缓解，但若同时被合住，则按拖延看待。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 419,
+      "sourceQuote": "近病逢空又逢合，近病当成入病",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-029",
+      "category": "yinan_bianxi",
+      "topic": "HEALTH",
+      "title": "官鬼旬空未必为利",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "官鬼旬空未必为利（适用：六亲＝官鬼；旬空＝是）"
+      },
+      "level": "MIXED",
+      "text": "官鬼为病，喜子孙医药克之，但如果旬空……所以，官鬼旬空，并非吉兆。",
+      "plainText": "病象落空，一方面可指状况不重，另一方面旧说也认为缓解之力暂时落不到实处，需结合全卦看。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 419,
+      "sourceQuote": "官鬼为病，喜子孙医药克之，但如果旬空",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-030",
+      "category": "shiying",
+      "topic": "TRAVEL",
+      "title": "出行间爻发动主途中有阻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "jianyaoMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "出行间爻发动主途中有阻（适用：间爻发动＝是）"
+      },
+      "level": "CAUTION",
+      "text": "间爻为同行者、伙伴。喜应生世，忌应克世；忌间爻发动，动则有阻。",
+      "plainText": "问出行时，间爻发动常被解读为途中有耽搁或同行方面的牵绊。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 441,
+      "sourceQuote": "间世\n为同行者、伙伴。喜应生世",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-031",
+      "category": "quyong",
+      "topic": "TRAVEL",
+      "title": "签证以父母为文书、官鬼为审批方",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "签证办理"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "签证以父母为文书、官鬼为审批方（适用：细分场景＝签证办理；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "父母爻为签证；官鬼爻为签证官。",
+      "plainText": "办理签证以父母爻代表证件本身，官鬼代表审批一方，二者也是原神与用神的关系。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 440,
+      "sourceQuote": "父母芝为签证; 官鬼芝为签证官",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-023"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-032",
+      "category": "quyong",
+      "topic": "TRAVEL",
+      "title": "能否出国先按出行目的取用",
+      "when": {
+        "scenario": "笼统询问能否出国或远行，且出行目的明确"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "这种情况主要是问能否出去，那就要看他出去是干什么，是赚钱，求学，还是其他什么，要从不同的角度来看。",
+      "plainText": "笼统问能否成行时，该派主张按出行目的取用：求财看财爻，求学看父母爻，再结合世爻状态。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 441,
+      "sourceQuote": "是赚钱，求\n学，还是其他什么，要从不同的角度来看",
+      "relation": "new",
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-033",
+      "category": "shiying",
+      "topic": "TRAVEL",
+      "title": "问远行后状况忌应克世",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "远行后状况"
+          },
+          {
+            "field": "shiyingRelation",
+            "op": "eq",
+            "value": "应克世"
+          }
+        ],
+        "summary": "问远行后状况忌应克世（适用：细分场景＝远行后状况；世应关系＝应克世）"
+      },
+      "level": "CAUTION",
+      "text": "应爻为所去之地，如果遇到应克世，官鬼克世，都是不吉之象。",
+      "plainText": "成行已定、只问到达后的情况时，应爻代表目的地，应克世被看作适应性或环境方面阻力较大。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 442,
+      "sourceQuote": "应受为所去之地，如果遇到应克世",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-034",
+      "category": "tedian",
+      "topic": "HOUSING",
+      "title": "父母化进或财化父主换房买房",
+      "when": {
+        "scenario": "家宅占问中父母爻化进，或财爻动而化出父母"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "父母为房子，父母爻动化进，换房之象。财动化父，买房之象。",
+      "plainText": "该派把父母化进解读为更换住所，把财爻化父母解读为出钱购房。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 458,
+      "sourceQuote": "父母为房子，父母交动化进，换房之象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-HOUSING-010"
+      ],
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-035",
+      "category": "quyong",
+      "topic": "HOUSING",
+      "title": "家宅占以应为对门",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "家宅占以应为对门（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "世爻为自己家，应爻为对门。",
+      "plainText": "家宅占中，该派以世爻代表自家、应爻代表对门。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 458,
+      "sourceQuote": "世受为自己家，应受为对门",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-036",
+      "category": "yinan_bianxi",
+      "topic": "ANNUAL",
+      "title": "年运占问宜在立春后寅月内",
+      "when": {
+        "scenario": "选择占问年运的时间"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "预测年运的最佳时间是新的一年的立春之后、寅月之内。",
+      "plainText": "该派建议在立春之后的寅月里占问当年运势。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 466,
+      "sourceQuote": "预测年运的最佳时间是新的一年的立春之后",
+      "relation": "new",
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-037",
+      "category": "jinggua_dufa",
+      "topic": "ANNUAL",
+      "title": "年运得六静卦主平稳",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "summary": "年运得六静卦主平稳（适用：全卦明动爻数＝0）"
+      },
+      "level": "FAIR",
+      "text": "以世爻为自己，不受重克，一年平顺；卦值六静，一年没有波澜。",
+      "plainText": "年运卦六爻安静且世爻未受重克，通常解读为一年较为平稳。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 466,
+      "sourceQuote": "以世受为自己，不受重克，一年平顺",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-038",
+      "category": "yinan_bianxi",
+      "topic": "ANNUAL",
+      "title": "面临急事时不宜占年运",
+      "when": {
+        "scenario": "求测者正面临重大或急迫的事情而想占年运"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "当求测者面临重大事情时，最好不测年运，否则，容易以偏盖全，测长应短。",
+      "plainText": "该派认为人正被急事牵动时，卦象容易只反映眼前的事，不适合用来看全年。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 467,
+      "sourceQuote": "当求测者面临重大事情时，最好不测年运",
+      "relation": "new",
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-039",
+      "category": "yuejian_richen",
+      "topic": "ANNUAL",
+      "title": "太岁难改世用极弱之局",
+      "when": {
+        "scenario": "年运卦中世爻或用神虽临太岁，但整体状态很差"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "测年运太岁当重点观之……如果世爻、用神状态极差，临太岁也没有用，不会起到本质的改变。",
+      "plainText": "太岁是年运的重点，但该派认为它补救不了本身很弱的世爻或用神。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 467,
+      "sourceQuote": "测年运太岁当重点观之",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-ANNUAL-011"
+      ],
+      "school": "王炳中《还本归宗》"
+    },
+    {
+      "id": "LY-B3C-040",
+      "category": "chengbai",
+      "topic": "AUSPICIOUS_DATE",
+      "title": "卦况良好择用神或原神之时",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guaOutlook",
+            "op": "eq",
+            "value": "良好"
+          }
+        ],
+        "summary": "卦况良好择用神或原神之时（适用：卦况总评＝良好）"
+      },
+      "level": "FAIR",
+      "text": "状况良好时，一般为用神持世，用神旺相，原神发动等，这种情况下，一般选用神或原神的时间。",
+      "plainText": "卦象本来顺利时，动态择吉法通常选用用神或原神所值的日子。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 513,
+      "sourceQuote": "这种情况下 ，\n一般选用神或原神的时间",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-041",
+      "category": "chengbai",
+      "topic": "AUSPICIOUS_DATE",
+      "title": "忌神发动择原神当令之时",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "忌神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "忌神发动择原神当令之时（适用：该爻相对所问之事的角色＝忌神；明动＝是）"
+      },
+      "level": "FAIR",
+      "text": "忌神发动的情况，一般选原神当令的时间。",
+      "plainText": "忌神发动时，该法选原神当令的时间，让原神起通关作用。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 514,
+      "sourceQuote": "忌神发动的情况，一般选原神当令的时间",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-DATE-008"
+      ],
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-042",
+      "category": "chengbai",
+      "topic": "AUSPICIOUS_DATE",
+      "title": "仇神发动择用神之时",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "仇神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "仇神发动择用神之时（适用：该爻相对所问之事的角色＝仇神；明动＝是）"
+      },
+      "level": "FAIR",
+      "text": "仇神发动的情况，一般选用神的时间。",
+      "plainText": "仇神发动克原神，该法建议选用神所值的时间。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 514,
+      "sourceQuote": "仇神发动的情况 ，一般选用神的时间",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-043",
+      "category": "chengbai",
+      "topic": "AUSPICIOUS_DATE",
+      "title": "忌神持世择制忌或原神之时",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "忌神"
+          }
+        ],
+        "summary": "忌神持世择制忌或原神之时（适用：持世之爻角色＝忌神）"
+      },
+      "level": "FAIR",
+      "text": "忌神持世的情况，一般选克制忌神的时间或原神当令的时间。",
+      "plainText": "持世的是忌神时，该法主张选能制约忌神、或让原神当令的日子。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 514,
+      "sourceQuote": "一般选克制鼠神的时间或原神当令的时间",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-044",
+      "category": "yinan_bianxi",
+      "topic": "AUSPICIOUS_DATE",
+      "title": "择吉先断事之成败",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "择吉"
+          }
+        ],
+        "summary": "择吉先断事之成败（适用：当前分析阶段＝择吉）"
+      },
+      "level": "FAIR",
+      "text": "六爻动态择吉首先要对所择之事的状况有一个基本的预测。",
+      "plainText": "动态择吉法要求先判断事情本身的趋势，再据此选择时间。",
+      "sourceFile": "第3批/《还本归宗：六爻预测指南》_12618218.txt",
+      "page": 512,
+      "sourceQuote": "六受动态择吉首先要对所择之事的状况有一个基本的预测",
+      "relation": "new",
+      "school": "王炳中《还本归宗》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-045",
+      "category": "shiyong_guanxi",
+      "topic": "GENERAL",
+      "title": "中心用神与主次用神的关系断法",
+      "when": {
+        "scenario": "采用吕氏体系判断事情得失"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "如果“主要用神生合墓库中心用神……”则借贷必能成功，□则借贷无果。",
+      "plainText": "该派把求测者一方叫“中心用神”（自测取世爻），把所求之事叫“主要用神”，主要看两者之间是否发生生、合、入墓或伏藏等联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 277,
+      "sourceQuote": "测借贷时，如果“主要用神生合墓库中心用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》"
+    },
+    {
+      "id": "LY-B3C-046",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "能否承包以父母为主要用神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "承包项目"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "能否承包以父母为主要用神（适用：细分场景＝承包项目；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "承包到承包不到是以合同为关键，所以测承包以父母为主要用神，官鬼为次要用神。",
+      "plainText": "问能不能承包到手，该派把合同看作关键，主取父母爻、辅看官鬼。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 283,
+      "sourceQuote": "承包到承包不到是以合同为关键，所以测承包以父母为主要用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-013"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-047",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "讨账以讨账对象为主要用神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "讨账"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "讨账以讨账对象为主要用神（适用：细分场景＝讨账；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "测讨帐，以讨帐对象为主要用神……向客户讨帐时以子孙为主要用神……妻财为次要用神。",
+      "plainText": "该派讨账先看欠款人是否愿意付：无亲缘的取应爻，客户取子孙，亲友按六亲；财爻退为次要。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 284,
+      "sourceQuote": "测讨帐，以讨帐对象为主要用神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-013"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-048",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "做某事之财先以所做之事取用",
+      "when": {
+        "scenario": "问做某一件具体事情能带来多少收益"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "以所做事情的性质确定六亲为主要用神，以妻财为次要用神。",
+      "plainText": "该派先按事情本身的性质取主要用神，判断事情成不成，再用财爻看收益。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 292,
+      "sourceQuote": "以所做事情的性质确定六亲为主要用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-002"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》"
+    },
+    {
+      "id": "LY-B3C-049",
+      "category": "quyong",
+      "topic": "STUDY",
+      "title": "有明确报考目标时以应爻为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "报考指定学校"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "有明确报考目标时以应爻为主（适用：细分场景＝报考指定学校；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "已有考学目标测能否考上：应爻是主要用神，官鬼是次要用神。",
+      "plainText": "已经锁定某所学校时，该派以应爻代表目标学校，作为主要用神，官鬼为辅。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 302,
+      "sourceQuote": "已有考学目标测能否考上: 应区是主要用神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-002"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-050",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "有明确应聘目标时以应爻为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "应聘指定单位"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "有明确应聘目标时以应爻为主（适用：细分场景＝应聘指定单位；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "已有应聘目标测应聘成功否，以应爻为主要用神、官鬼为次要用神。",
+      "plainText": "应聘一个明确的单位或岗位，该派先看代表目标的应爻，再看官鬼。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 307,
+      "sourceQuote": "以应芝为主要用祥、 官鬼为次要用神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-018"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-051",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "能否留任某单位以应爻为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "留任"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "能否留任某单位以应爻为主（适用：细分场景＝留任；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "测能否留在某地某单位工作，以应爻为主要用神，以官鬼为次要用神。",
+      "plainText": "问能否继续留在现单位，该派以应爻代表所在单位，官鬼作辅助。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 308,
+      "sourceQuote": "测能否留在某地某单位工作，以应受为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-052",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "表彰举荐以官鬼为主、父母为辅",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "表彰举荐"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "表彰举荐以官鬼为主、父母为辅（适用：细分场景＝表彰举荐；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "测能否受嘉奖，受表扬，受举荐：以官鬼为主要用神，以父母为次要用神。",
+      "plainText": "问能否获得表彰或推荐，该派主看官鬼，辅看代表文书的父母爻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 309,
+      "sourceQuote": "以官鬼为主要用神，以父母为次要用神，自测以世莹\n为中心用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-053",
+      "category": "yingqi",
+      "topic": "HEALTH",
+      "title": "合冲官鬼之时为缓解应期",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "合冲官鬼之时为缓解应期（适用：六亲＝官鬼；当前分析阶段＝应期）",
+        "timing": [
+          "逢合",
+          "逢冲"
+        ]
+      },
+      "level": "FAIR",
+      "text": "合官鬼冲官鬼且中心用神不与合官鬼冲官鬼之地支有任何关系之地支时病能治愈。",
+      "plainText": "该派取能合住或冲动官鬼、同时不牵动代表本人的爻的时间，作为状况缓解的参考。实际恢复以医生判断为准。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 311,
+      "sourceQuote": "合官鬼冲官鬼且中心用神不与合官抱冲官鬼之地支有任何关系",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-027"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-054",
+      "category": "quyong",
+      "topic": "MARRIAGE",
+      "title": "分手后能否复合取财官",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "复合"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "分手后能否复合取财官（适用：细分场景＝复合；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "测与丈夫……分手后能否复婚〈复好〉以官鬼为主要用神。",
+      "plainText": "问分手后能否和好，该派不论婚否都回到财官：问男方取官鬼，问女方取妻财。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 316,
+      "sourceQuote": "分手后，能否复婚〈复好) 以官鬼为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-055",
+      "category": "quyong",
+      "topic": "COOPERATION",
+      "title": "诉求能否受理看父母与官鬼关系",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "受理申诉"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "诉求能否受理看父母与官鬼关系（适用：细分场景＝受理申诉；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "测告状能否被受理以父母为主要用神，以官鬼为中心用神，如果父母与官鬼之间有关系，则状必受理。",
+      "plainText": "问提交的诉求能否被受理，该派直接看代表材料的父母爻与代表受理方的官鬼之间有无联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 319,
+      "sourceQuote": "测告状能否被受理以父母为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-056",
+      "category": "xifen_zhishi",
+      "topic": "LOST_ITEM",
+      "title": "失物方位看作用主要用神之方",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "失物方位看作用主要用神之方（适用：当前分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "主要用神墓库方被合方被冲方伏藏方都是失物所在方位。",
+      "plainText": "该派寻找方位时，不只看用神自身地支，也看将其收入墓库、合住、冲动或覆盖的那一方。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 326,
+      "sourceQuote": "主要用神墓库方被合方被冲方伏藏方都是失物所在方\n位",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-008"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-057",
+      "category": "yinan_bianxi",
+      "topic": "ANNUAL",
+      "title": "流年按事项分类起卦",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "起卦"
+          }
+        ],
+        "summary": "流年按事项分类起卦（适用：当前分析阶段＝起卦）"
+      },
+      "level": "FAIR",
+      "text": "测哪一项内容就单独起一卦进行求测。",
+      "plainText": "该派不赞成一卦总看全年各方面，主张财运、工作、学业等分开起卦。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 327,
+      "sourceQuote": "测哪一项内容就单独\n起一封进行求测",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-041",
+        "LY-ADV-047"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-058",
+      "category": "yuejian_richen",
+      "topic": "ANNUAL",
+      "title": "流年卦以太岁为主、流月为辅",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "旺衰"
+          }
+        ],
+        "summary": "流年卦以太岁为主、流月为辅（适用：当前分析阶段＝旺衰）"
+      },
+      "level": "FAIR",
+      "text": "流年预测时，以流年太岁为主，以流月为辅。",
+      "plainText": "该派断流年卦以所问年份的太岁为主导，流月只作辅助。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 327,
+      "sourceQuote": "流年预测时，以流年太岁为主，以流月为辅",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-041",
+        "LY-TOPIC-ANNUAL-009"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-059",
+      "category": "yuejian_richen",
+      "topic": "ANNUAL",
+      "title": "流月卦以流月为主、流日为辅",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "流月"
+          }
+        ],
+        "summary": "流月卦以流月为主、流日为辅（适用：细分场景＝流月）"
+      },
+      "level": "FAIR",
+      "text": "流月预测时，以流月为主，以流日为辅。",
+      "plainText": "专问某一个月的运势时，该派以该月为主、以日为辅。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 329,
+      "sourceQuote": "流月预测时，以流月为主，以流日为辅",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-031"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-060",
+      "category": "quyong",
+      "topic": "COOPERATION",
+      "title": "约见某人按对方关系取用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "约见"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "约见某人按对方关系取用（适用：细分场景＝约见；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "如果与上级见面取官鬼为主要用神。",
+      "plainText": "问能否见到某人，按对方与自己的关系取用：上级取官鬼，无特殊关系者取应爻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 332,
+      "sourceQuote": "如果与上级见面取官鬼为主要用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-029"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-061",
+      "category": "chengbai",
+      "topic": "COOPERATION",
+      "title": "退货看货物之爻与对方之爻相联",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "退货"
+          },
+          {
+            "field": "yongLinkedToOther",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "退货看货物之爻与对方之爻相联（适用：细分场景＝退货；用神联对方＝是）"
+      },
+      "level": "GOOD",
+      "text": "如果主要用神与对方之爻之间有生合墓库伏藏的关系，则退货成功，否则退货不成。",
+      "plainText": "退货是让物品回到对方，所以该派看代表物品的爻是否与代表对方的爻建立联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 342,
+      "sourceQuote": "如果主要用神与对方之受之间有生合墓库伏藏的关系，则退货成功",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-062",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "有无顾客来访以应爻为用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "客流"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "有无顾客来访以应爻为用（适用：细分场景＝客流；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "预测有无顾客光临时，应爻是主要用神……因为有顾客未必能获利。",
+      "plainText": "只问有没有客人上门，该派看应爻；问能否因此获益，再看财爻。与常见以子孙为顾客的取法不同。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 345,
+      "sourceQuote": "预测有无顾客光临时，应区是主要用神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-010"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-063",
+      "category": "chengbai",
+      "topic": "HOUSING",
+      "title": "房屋出租出售喜父母动而联他爻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "出租出售"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "父母"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "linksOtherThanShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "房屋出租出售喜父母动而联他爻（适用：细分场景＝出租出售；六亲＝父母；明动＝是；联他爻＝是）"
+      },
+      "level": "GOOD",
+      "text": "如果父母发动与其它卦爻〈自测世爻……除外〉有密切关系，则房屋能租卖出去。",
+      "plainText": "想把房子租出或卖出时，该派希望父母爻发动并与自己以外的爻发生联系。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 346,
+      "sourceQuote": "如果父母发动与其它封芝〈自测世\n\n芝",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-011"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-064",
+      "category": "yingqi",
+      "topic": "HOUSING",
+      "title": "购房应期取父母与己相联之时",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "购房"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "购房应期取父母与己相联之时（适用：细分场景＝购房；当前分析阶段＝应期）",
+        "timing": [
+          "相联之时"
+        ]
+      },
+      "level": "FAIR",
+      "text": "当父母与中心用神之间有密切关系之年月日之时，就是买上房子之时。",
+      "plainText": "该派把代表房屋的父母爻与代表自己的爻建立起联系的时间，作为购房应期。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 346,
+      "sourceQuote": "当父母与中心用神之间有密切关系之年月日之时，就是买上房子之时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-003"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-065",
+      "category": "yingqi",
+      "topic": "WEALTH",
+      "title": "售出应期取货物之爻联他爻之时",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "出售货物"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "售出应期取货物之爻联他爻之时（适用：细分场景＝出售货物；当前分析阶段＝应期）",
+        "timing": [
+          "相联之时"
+        ]
+      },
+      "level": "FAIR",
+      "text": "主要用神发动生合冲墓库除中心用神外的其它卦爻之年月日时，是货物卖出去的时间。",
+      "plainText": "推断货物何时卖出，该派看货物之爻与自己以外的爻发生联系的时间。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 347,
+      "sourceQuote": "主要用神发动生合冲募库\n除中心用神外的其它卦芝",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-066",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "出售货物按品类分取用神",
+      "when": {
+        "scenario": "问货物能否卖出，按货物品类取用"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "如果是农林类物品则以父母为主要用神，如果是工业类物品则以官鬼为主要用神……如果是其它产品则以妻财为主要用神。",
+      "plainText": "该派问货物能否脱手时按品类取用，问卖出后的收益才固定看财爻。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 347,
+      "sourceQuote": "如果是农林类物品则以父母为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》"
+    },
+    {
+      "id": "LY-B3C-067",
+      "category": "quyong",
+      "topic": "GENERAL",
+      "title": "消息真假以父母为用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "辨别消息"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "消息真假以父母为用（适用：细分场景＝辨别消息；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "信息为父母，信息真假的预测，以父母为主要用神，如果父母受伤受制则信息有假。",
+      "plainText": "旧法借父母爻看传闻消息：受制多存疑，完好且与自己相联多作可信。现实中仍应核实来源。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 348,
+      "sourceQuote": "信息为父母，信息真假的预测，以父母为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-068",
+      "category": "yingqi",
+      "topic": "HOUSING",
+      "title": "来水取水爻、来电取火爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "恢复供水供电"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "来水取水爻、来电取火爻（适用：细分场景＝恢复供水供电；当前分析阶段＝应期）",
+        "timing": [
+          "解除受制",
+          "逢值"
+        ]
+      },
+      "level": "FAIR",
+      "text": "预测何时来水以“水爻”为主要用神，预测何时来电以“火爻”为主要用神。",
+      "plainText": "该派按五行取用：供水看水爻，供电看火爻；受制者待解除，发动者待当值。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 353,
+      "sourceQuote": "预测何时来水以“水芝”为主要用神，预测何时来电以“火区”为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-069",
+      "category": "yingqi",
+      "topic": "GENERAL",
+      "title": "信件消息兼看父母与发信人",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "等候消息"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "信件消息兼看父母与发信人（适用：细分场景＝等候消息；当前分析阶段＝应期）",
+        "timing": [
+          "相联之时"
+        ]
+      },
+      "level": "FAIR",
+      "text": "书信邮件电话信息类以“父母”为主要用神……发出书信邮件电话信息之人……为次要用神。",
+      "plainText": "等信件或消息时主看父母爻，另按发信人的关系取次要用神，两者与自己发生联系时为收到的参考时间。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 354,
+      "sourceQuote": "书信地件电话信息类以“父母”为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-070",
+      "category": "quyong",
+      "topic": "STUDY",
+      "title": "学习进退以官鬼为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "学习进步"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "学习进退以官鬼为主（适用：细分场景＝学习进步；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "预测“学习的进步退步”以官鬼为主要用神，以父母为次要用神。",
+      "plainText": "问学习是进步还是退步，该派主看官鬼、辅看父母，与取生世爻的说法不同。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 355,
+      "sourceQuote": "以父母为次要用神，如果官鬼不伤不制，\n则学习进步",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-027"
+      ],
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-071",
+      "category": "yingqi",
+      "topic": "STUDY",
+      "title": "何年考学有利看官鬼",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "选择考学年份"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "何年考学有利看官鬼（适用：细分场景＝选择考学年份；当前分析阶段＝应期）"
+      },
+      "level": "FAIR",
+      "text": "预测“何年考学有利”以官鬼为主要用神，官鬼不受伤不受制且生合墓库中心用神之年考学最有利。",
+      "plainText": "该派把官鬼完好并与自己相联系的年份，视为较适合报考的年份。",
+      "sourceFile": "第3批/六爻预测学理论全集（吕文艺）.txt",
+      "page": 355,
+      "sourceQuote": "预测“何年考学有利”以官鬼为主要用神",
+      "relation": "new",
+      "school": "吕文艺《六爻预测学理论全集》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-072",
+      "category": "yinan_bianxi",
+      "topic": "WEALTH",
+      "title": "子孙持世生财须察财之归属",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          },
+          {
+            "field": "yongStrength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "子孙持世生财须察财之归属（适用：持世六亲＝子孙；用神综合旺衰＝旺）"
+      },
+      "level": "MIXED",
+      "text": "不要一见子孙持世临旺生财就断发财……关键要看卦爻的总体组合。",
+      "plainText": "子孙持世并生旺财爻，不等于财一定归自己，该派要求再看财爻最终流向世方还是应方。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 59,
+      "sourceQuote": "也不要一见子孙持世临旺生财就断发财",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-013"
+      ],
+      "school": "李顺祥《六爻详解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-073",
+      "category": "dufa_duodong",
+      "topic": "MARRIAGE",
+      "title": "感情卦多爻乱动抓世应财官",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "gte",
+            "value": 3
+          }
+        ],
+        "summary": "感情卦多爻乱动抓世应财官（适用：全卦明动爻数≥3）"
+      },
+      "level": "FAIR",
+      "text": "其实测感情无非是测婚姻一类的感情，我们只要紧紧抓住世应财官及卦中相合之爻来断就可以了。",
+      "plainText": "感情卦动爻很多时，该派建议只抓住世应、财官以及与它们相合的爻。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 67,
+      "sourceQuote": "我们只要紧紧抓住世应财官及卦中相合之区\n来断就可以了",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-043"
+      ],
+      "school": "李顺祥《六爻详解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-074",
+      "category": "chengbai",
+      "topic": "ANNUAL",
+      "title": "年运首看世爻次察六亲",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "年运首看世爻次察六亲（适用：当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "测年运首看世爻旺衰，次察六亲强弱，以明吉凶。",
+      "plainText": "看全年运势先评估世爻旺衰，然后逐一查看各六亲的强弱。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 75,
+      "sourceQuote": "测年运首看世受旺襄，次察六亲强弱，以明吉凶",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-047",
+        "LY-TOPIC-ANNUAL-001"
+      ],
+      "school": "李顺祥《六爻详解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-075",
+      "category": "chengbai",
+      "topic": "STUDY",
+      "title": "考试卦世爻与父官力量不宜悬殊",
+      "when": {
+        "scenario": "考试卦中世爻与父母、官鬼的力量相差过大"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "世爻或用神与卦中父母、官鬼均宜旺相为□，□者□的力量不宜过分悬殊。",
+      "plainText": "该派认为考试时世爻和父母、官鬼最好都旺，而且彼此力量不要差得太多。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 94,
+      "sourceQuote": "世受或用神与卦中父母、官鬼均宜旺相",
+      "relation": "new",
+      "school": "李顺祥《六爻详解》"
+    },
+    {
+      "id": "LY-B3C-076",
+      "category": "shiying",
+      "topic": "COOPERATION",
+      "title": "竞赛类以世应力量对比定胜负",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "竞争比赛"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "竞赛类以世应力量对比定胜负（适用：细分场景＝竞争比赛；当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "主要应考虑世应双方的力量对比，以此决定谁成谁败；另外再参考体用生克……其他项目的竞争，其预测推断方法大同小异。",
+      "plainText": "比赛、竞标一类的问题，该派以世应代表双方，先比较力量，再参考卦象体用。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 110,
+      "sourceQuote": "主要应考虑世应双\n方的力量对比",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-046"
+      ],
+      "school": "李顺祥《六爻详解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-077",
+      "category": "yinan_bianxi",
+      "topic": "GENERAL",
+      "title": "占来意依次看持世、动爻、伏爻",
+      "when": {
+        "scenario": "来人不明说所问之事，需推断来意"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "首先要着重考察持世之爻……其次要将动爻作为重点考察的对象……第三要将伏藏之□作为重点考察的对象。",
+      "plainText": "推断来意时，该派按持世之爻、发动之爻、伏藏之爻的顺序寻找线索。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 113,
+      "sourceQuote": "首先要着重考察持世之区，世为一卦之主",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2B-054"
+      ],
+      "school": "李顺祥《六爻详解》"
+    },
+    {
+      "id": "LY-B3C-078",
+      "category": "yuejian_richen",
+      "topic": "GENERAL",
+      "title": "以四柱作用后的最终五行力量衡量卦爻",
+      "when": {
+        "scenario": "采用该派四柱综合断卦法评估旺衰"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "分析年、月、日、时四柱干支通过生克制化刑冲合害后的最终五行力量，并以此为标准来衡量卦中各爻的旺衰强弱。",
+      "plainText": "该派先让年、月、日、时四柱相互作用，再用得出的五行力量去衡量卦爻，不同于只用月建日辰分别作用的通行做法。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 14,
+      "sourceQuote": "并以此为标准来衡量封中各区的旺衰强弱",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_013",
+        "LY_CORE_WS_011"
+      ],
+      "school": "李顺祥《六爻详解》"
+    },
+    {
+      "id": "LY-B3C-079",
+      "category": "yuejian_richen",
+      "topic": "GENERAL",
+      "title": "月支合化不改时令状态",
+      "when": {
+        "scenario": "该派体系下月支与他支合化"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "月支被合化后，不论生合克合，合来合去，只是月支的五行性质和力量的变化，而时令状态却不会因此而改变和消失。",
+      "plainText": "该派把“月令”和“月支”分开：月支被合化只改变五行力量，季节本身决定的旺衰底色不变。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 14,
+      "sourceQuote": "只是月支\n的五行性质和力量的变化，而时令状态却不会因此而改变和消\n失",
+      "relation": "new",
+      "school": "李顺祥《六爻详解》"
+    },
+    {
+      "id": "LY-B3C-080",
+      "category": "yinan_bianxi",
+      "topic": "GENERAL",
+      "title": "从格分真从与假从",
+      "when": {
+        "scenario": "该派体系下用神极弱而论从格"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "真从之象，是指用神在年、月、日、时四柱中及卦爻组合中一无生扶……假从之象，是指用神……略带根苗。",
+      "plainText": "该派把命理的从格引入六爻：毫无生扶为真从，略有根气为假从；作者也承认绝对真从极少。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 29,
+      "sourceQuote": "在纳甲得法中也不\n例外，也存在一个用神真从与假从的现象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-004"
+      ],
+      "school": "李顺祥《六爻详解》"
+    },
+    {
+      "id": "LY-B3C-081",
+      "category": "quyong",
+      "topic": "HEALTH",
+      "title": "不以官鬼固定代表病症之异说",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "不以官鬼固定代表病症之异说（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "以官鬼爻代表病症，这一立论是非常片面的……病理原因……无非是阴阳失衡，五行不和。",
+      "plainText": "该书反对固定用官鬼代表病症，改从全卦五行是否失衡入手。这只是术数内部的争论，不能用于判断具体疾病。",
+      "sourceFile": "第3批/六爻详解_0912233420.txt",
+      "page": 35,
+      "sourceQuote": "可见，以官鬼受代\n表病症，这一立论是非常片面的",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-HEALTH-002"
+      ],
+      "school": "李顺祥《六爻详解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-082",
+      "category": "yinan_bianxi",
+      "topic": "WEALTH",
+      "title": "求财宜身财两停",
+      "when": {
+        "scenario": "求财时比较世爻承受力与财爻力量是否相称"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "财多身弱或身强财弱都不利求财……必须身财两停方能求得财并保住财。",
+      "plainText": "该派借用四柱的平衡思路：世爻与财爻力量大致相当，才认为既能得财也能守住。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 228,
+      "sourceQuote": "必须身\n财曲停方能求得财并保住财",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-006",
+        "LY-ADV-005"
+      ],
+      "school": "李顺祥《六爻玄机》"
+    },
+    {
+      "id": "LY-B3C-083",
+      "category": "shiyong_guanxi",
+      "topic": "WEALTH",
+      "title": "财克世为先付出后得",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "父母"
+          }
+        ],
+        "summary": "财克世为先付出后得（适用：持世六亲＝父母）"
+      },
+      "level": "MIXED",
+      "text": "父母持世，财爻是克父母爻的。既然克世，说明□必须先能抗克……抗克就得付出力量。",
+      "plainText": "该派不把财克世直接当作“财来找我”，而解释为需要先付出努力才能取得。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 228,
+      "sourceQuote": "既然克世，说明人让莹必须先\n能抗克",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-002"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-084",
+      "category": "chengbai",
+      "topic": "WEALTH",
+      "title": "官鬼持世有力得财来生",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "shiStrength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "yongStrength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "官鬼持世有力得财来生（适用：持世六亲＝官鬼；世爻旺衰＝旺；用神综合旺衰＝旺）"
+      },
+      "level": "GOOD",
+      "text": "官鬼爻持世，财爻生官鬼，故为财生世……但世爻官鬼必须有□力，才能吸纳得了财的生气。",
+      "plainText": "该派认为官鬼持世时财来生世才算顺利得财，前提是世爻本身有力。与官鬼持世主耗费的说法相反。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 228,
+      "sourceQuote": "财生世，这种情况才呼财米\n找我，求财顺利",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-085",
+      "category": "yinan_bianxi",
+      "topic": "WEALTH",
+      "title": "兄弟持世与财相停可得财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "shiYongBalanced",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "兄弟持世与财相停可得财（适用：持世六亲＝兄弟；世用相称＝是）"
+      },
+      "level": "MIXED",
+      "text": "兄弟是克财的，克财表示用力□去夺取资财的意思……世爻（兄弟）与财爻相停，可获财。",
+      "plainText": "该派认为兄弟持世求财要靠自身努力并伴随耗费，只要世与财力量相当仍可得财。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 229,
+      "sourceQuote": "兄弟是克\n财的，克财表示用力基去夺取资财的意思",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-045",
+        "LY-TOPIC-WEALTH-003"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-086",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "子孙持世求财须兼看应爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          },
+          {
+            "field": "yingLiuqin",
+            "op": "eq",
+            "value": "父母"
+          }
+        ],
+        "summary": "子孙持世求财须兼看应爻（适用：持世六亲＝子孙；临应六亲＝父母）"
+      },
+      "level": "MIXED",
+      "text": "应爻为父母□时，子孙持世……则反会因求财□被对方所坑□、算计。",
+      "plainText": "该派认为子孙只是财源，子孙持世还要看应爻：应为父母而世弱时，容易在往来中吃亏。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 230,
+      "sourceQuote": "应英为父母蝇时,子孙持世误肛则反会因求财",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-087",
+      "category": "chengbai",
+      "topic": "WEALTH",
+      "title": "持世之财过旺反主耗散",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "isOverStrong",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "持世之财过旺反主耗散（适用：该爻相对所问之事的角色＝世爻；六亲＝妻财；用神多现或过旺＝是）"
+      },
+      "level": "CAUTION",
+      "text": "世持财星太旺，□到了□旺的程度，也是破财的象征。",
+      "plainText": "该派持中和观点，持世财爻旺到过头，反被看作容易有损耗。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 230,
+      "sourceQuote": "世将财星太旺，尖\n到了讽旺的程度，也是破财的象征",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-001",
+        "LY-ADV-005"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-088",
+      "category": "shiying",
+      "topic": "MARRIAGE",
+      "title": "婚姻之合兼论阴阳相应",
+      "when": {
+        "scenario": "婚恋占问中兼看世应双方的阴阳爻属性与爻位是否相应"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "推断婚姻的要点在于一个“合”字……这个合，不仅仅是狭义的卦爻地支相合，它包括世应男女阴阳属性相应。",
+      "plainText": "该派把婚姻中的“合”理解得更宽，除地支六合外，也包括世应阴阳属性是否相配。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 241,
+      "sourceQuote": "不\n仅仅是狭义的卦莹地支相合、 它包括世应男女阴阳属性相应",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》"
+    },
+    {
+      "id": "LY-B3C-089",
+      "category": "xifen_zhishi",
+      "topic": "CAREER",
+      "title": "欲调动单位而不改行宜父动官静",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "换单位不换职业"
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "父母"
+          },
+          {
+            "field": "guanStatic",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "欲调动单位而不改行宜父动官静（适用：细分场景＝换单位不换职业；发动六亲集合含父母；官鬼安静＝是）"
+      },
+      "level": "FAIR",
+      "text": "欲调动工作单位而不改变职业者则宜父母爻动，世爻动、官鬼爻静。",
+      "plainText": "只想换单位、不换行当时，该派以父母爻和世爻发动、官鬼安静为较合宜的组合。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 251,
+      "sourceQuote": "欲调动工作单位而不改变职业\n者则窒父母艾动",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-090",
+      "category": "xifen_zhishi",
+      "topic": "CAREER",
+      "title": "在职求稳宜官鬼安静",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "在职求稳"
+          },
+          {
+            "field": "guanStatic",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "妻财"
+          }
+        ],
+        "summary": "在职求稳宜官鬼安静（适用：细分场景＝在职求稳；官鬼安静＝是；发动六亲集合含妻财）"
+      },
+      "level": "GOOD",
+      "text": "在职而欲安定者则宜财动来生合世爻，官鬼爻安静为佳。",
+      "plainText": "在职者求稳定时，该派认为财爻发动生世、官鬼保持安静较为合适。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 251,
+      "sourceQuote": "在职而欲安定者则宜财\n动来生合世芝",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-091",
+      "category": "quyong",
+      "topic": "HEALTH",
+      "title": "代占父母健康以财爻为忌神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "主动代占"
+          },
+          {
+            "field": "yongLiuqin",
+            "op": "eq",
+            "value": "父母"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "代占父母健康以财爻为忌神（适用：占问方式＝主动代占；用神六亲＝父母；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "为父母测病，以父母爻为用神，官□为原神……这时不能将官鬼作忌神……克父母之爻就是致病的因素。",
+      "plainText": "替父母问健康时，该派认为官鬼是生父母的原神，应改以克父母的财爻作为阻碍因素。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 261,
+      "sourceQuote": "克父母之区就是致病的因素",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-038",
+        "LY-TOPIC-HEALTH-002"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-092",
+      "category": "quyong",
+      "topic": "STUDY",
+      "title": "自测考试以世爻为用神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "自测考试以世爻为用神（适用：占问方式＝自占；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "自测考试以世爻为用神，父母爻代表考试成绩，世□宜□相，父母宜旺而生世不宜克世。",
+      "plainText": "该派把世爻当作考试卦的用神，父母爻只代表成绩，再看父母对世爻是生是克。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 278,
+      "sourceQuote": "自测考试以世芝为用神，父苹芝代表考试成绩",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-001"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-093",
+      "category": "quyong",
+      "topic": "LOST_ITEM",
+      "title": "代人寻物按六亲定失主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "主动代占"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "代人寻物按六亲定失主（适用：占问方式＝主动代占；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "自己遗失物品而求测，以世爻为失主……代人求测以六亲关系定失主。",
+      "plainText": "替别人问失物时，失主不再取世爻，而取与失主关系相应的六亲。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 297,
+      "sourceQuote": "代人求测以六亲关系定和失主",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-094",
+      "category": "chengbai",
+      "topic": "LOST_ITEM",
+      "title": "失物得失看失物爻与失主爻关系",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "失物得失看失物爻与失主爻关系（适用：当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "根据卦中用神（失物）与失主之爻的生克制化关系，就可推断失物的最终得失。",
+      "plainText": "能否找回，主要看代表失物的爻与代表失主的爻之间是相生合还是相克冲。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 297,
+      "sourceQuote": "失主之区的牛克制化关系， 就可推断失物的最\n终得失",
+      "relation": "new",
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-095",
+      "category": "yinan_bianxi",
+      "topic": "GENERAL",
+      "title": "旺衰六档的划分",
+      "when": {
+        "scenario": "按该派口径细分用神旺衰层级"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "用神旺而克泄耗有力，是为“强”；克泄耗无力是为“亢旺”，全无□制泄耗是为“专旺”。",
+      "plainText": "该派用克泄耗与扶助的有无，把旺分成强、亢旺、专旺，把衰也分成三档，用来区分中和与从旺、从弱。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 318,
+      "sourceQuote": "克汇耗无力是为“亢上旺",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-ADV-004",
+        "LY-ADV-005"
+      ],
+      "school": "李顺祥《六爻玄机》"
+    },
+    {
+      "id": "LY-B3C-096",
+      "category": "yuejian_richen",
+      "topic": "GENERAL",
+      "title": "特殊卦例参用年时与天干",
+      "when": {
+        "scenario": "遇从格、专旺格等特殊卦例"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "实际上，有某些卦例（如八卦中的从格与专旺格……）是必须□考虑年柱和时柱包括各柱天干之作用的。",
+      "plainText": "通行断法只用月支、日支；该派主张在少数特殊卦中把年柱、时柱和天干一并纳入。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 319,
+      "sourceQuote": "实际上，有某些卦例〈如八卦中的从格与专旺格",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_WS_001",
+        "LY_CORE_WS_002"
+      ],
+      "school": "李顺祥《六爻玄机》"
+    },
+    {
+      "id": "LY-B3C-097",
+      "category": "yingqi",
+      "topic": "GENERAL",
+      "title": "应期先溯根源再逐级缩小范围",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "应期先溯根源再逐级缩小范围（适用：当前分析阶段＝应期）"
+      },
+      "level": "FAIR",
+      "text": "应期推断比较复杂，须首先找出吉凶的根源（原、□、□神），其次确定应期大致范围，再进一步结合用□缩小范围。",
+      "plainText": "先找决定成败的源头，圈出大致时段，再结合用神受益或受损最明显的时间来缩小。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 332,
+      "sourceQuote": "应期推断比较复杂，须首先找出吉凶的根源",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-003",
+        "LY-YINGQI-029"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-098",
+      "category": "yingqi",
+      "topic": "GENERAL",
+      "title": "恢复平衡之时为应期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "恢复平衡之时为应期（适用：当前分析阶段＝应期）",
+        "timing": [
+          "平衡之时"
+        ]
+      },
+      "level": "FAIR",
+      "text": "应全面分析，找出强弱的失衡点……再找出□恢复用神强弱平衡的时间，则应期也就找到了。",
+      "plainText": "该派先定位力量失衡在哪里，再把能让用神恢复平衡的时间当作应期。",
+      "sourceFile": "第3批/（李顺祥）六爻玄机-八卦推断详解.txt",
+      "page": 339,
+      "sourceQuote": "应全面分析 ，找出强弱的失衡点",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-003"
+      ],
+      "school": "李顺祥《六爻玄机》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-099",
+      "category": "guaxiang",
+      "topic": "ANNUAL",
+      "title": "终身卦以出生时间加年干数起卦",
+      "when": {
+        "scenario": "按出生年月日时起终身卦"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "测终生运气时，□加生年地支数不准，后研究出，起卦时采用加生年天干数的方法。",
+      "plainText": "该派用出生时间起终身卦，年份取天干序数而不是地支序数，作者也说原因尚不清楚。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 295,
+      "sourceQuote": "起卦时采用加生年天干数的方法",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-ANNUAL-010"
+      ],
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-100",
+      "category": "guaxiang",
+      "topic": "ANNUAL",
+      "title": "终身卦先观卦象再观卦爻",
+      "when": {
+        "scenario": "占终身运气，卦成之后"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "预测□生运气，卦成之后，□观卦象，细观卦爻……卦为大象。",
+      "plainText": "该派不认同“卦旺不如爻旺”，主张看终身运时先看整体卦象，再细看各爻。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 297,
+      "sourceQuote": "断易\n天机》 去“卦旺不如莹时”, 非也",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_014"
+      ],
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-101",
+      "category": "xifen_zhishi",
+      "topic": "ANNUAL",
+      "title": "世财两旺而子孙不旺",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "终身运"
+          },
+          {
+            "field": "shiStrength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "caiStrength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "zisunStrength",
+            "op": "eq",
+            "value": "衰"
+          }
+        ],
+        "summary": "世财两旺而子孙不旺（适用：细分场景＝终身运；世爻旺衰＝旺；财爻旺衰＝旺；子孙旺衰＝衰）"
+      },
+      "level": "MIXED",
+      "text": "□爻、财爻□旺，而子孙爻不旺者，必是先富后贫之人。",
+      "plainText": "该书把终身卦中世爻和财爻旺、子孙爻弱，解读为前期较宽裕而后续来源不足。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 298,
+      "sourceQuote": "而子孙受不旺者，必是先富后贫之人",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-102",
+      "category": "xifen_zhishi",
+      "topic": "ANNUAL",
+      "title": "世爻弱而有气、财福两旺",
+      "when": {
+        "scenario": "终身卦中世爻不旺但有气，财爻与子孙爻两旺"
+      },
+      "evaluable": false,
+      "level": "MIXED",
+      "text": "世爻不旺而有气，财福两旺，逢生旺之期必发，是先贫后富之□。",
+      "plainText": "世爻暂弱但有根气，财与子孙都旺，该书解释为等到世爻得助的时期才逐渐好转。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 298,
+      "sourceQuote": "世受不旺而有气，财福两旺",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-103",
+      "category": "chengbai",
+      "topic": "STUDY",
+      "title": "父官两旺而得应爻动来生合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guanFuBothStrong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "shiStrength",
+            "op": "eq",
+            "value": "衰"
+          },
+          {
+            "field": "yingMovesToHelpShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "父官两旺而得应爻动来生合（适用：官父两旺＝是；世爻旺衰＝衰；应动助世＝是）"
+      },
+      "level": "GOOD",
+      "text": "父官两旺，而世爻不旺，如得日月生助，又得应爻动而生合□□，必得人推荐之力。",
+      "plainText": "考学卦中官父旺而自己偏弱，若得日月扶助、应爻又来生合，旧说认为会得到他人推荐或帮助。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 303,
+      "sourceQuote": "必得推荐之力, 父官两旺，而世受不旺",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-104",
+      "category": "chengbai",
+      "topic": "STUDY",
+      "title": "父母旬空而财动生官",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "fumuKong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "妻财"
+          }
+        ],
+        "summary": "父母旬空而财动生官（适用：父母旬空＝是；发动六亲集合含妻财）"
+      },
+      "level": "MIXED",
+      "text": "财动助官，侥幸得□：父爻遇空，若财爻发动生官，可遇侥幸之名。",
+      "plainText": "代表成绩的父母爻落空，但财爻发动生助官鬼，旧说解读为有侥幸上榜的可能。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 303,
+      "sourceQuote": "财动助官, 侥幸得各 父区",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-105",
+      "category": "yinan_bianxi",
+      "topic": "STUDY",
+      "title": "父官两动喜兄弟持世制财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "bothMoving",
+            "op": "contains",
+            "value": "官鬼父母"
+          }
+        ],
+        "summary": "父官两动喜兄弟持世制财（适用：持世六亲＝兄弟；六亲同动对含官鬼父母）"
+      },
+      "level": "MIXED",
+      "text": "若卦中父官两动，又喜兄爻持世以制财。",
+      "plainText": "考学通常不喜兄弟持世，但官鬼、父母都发动时，兄弟可以牵制财爻，旧说反作有利。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 304,
+      "sourceQuote": "若卦中父官两动，又喜兄芝持世以制财",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-TOPIC-STUDY-008"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-106",
+      "category": "xifen_zhishi",
+      "topic": "STUDY",
+      "title": "以父世旺衰分考试等次",
+      "when": {
+        "scenario": "估算考试成绩的大致等次"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "父爻出现，不旺不衰，无生□亦无制，而世爻不被□克者，可保平等；父爻世爻同受克者，定考劣等。",
+      "plainText": "旧说按父母爻和世爻得助、受克的程度，把成绩粗分为上、中、下几档。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 304,
+      "sourceQuote": "不旺不衰, 无\n生著亦无制，而世爱不被症克者，可保平等",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-107",
+      "category": "yinan_bianxi",
+      "topic": "MARRIAGE",
+      "title": "婚占一卦可定不必分占",
+      "when": {
+        "scenario": "占婚姻时担心六亲生克相互牵制而想分占"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "古代为解此□盾，采用分测方法，权衡六亲生克关系，我认为无必要，只要一卦就可定。",
+      "plainText": "古人担心财旺克父母等矛盾而主张分项占问，作者认为婚姻占一卦就够。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 316,
+      "sourceQuote": "采用分测方法，权衡六亲生\n克关系，我认为无必要，只要一卦就可定",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY_CORE_FF_002"
+      ],
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-108",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "官鬼化财生世利公家之财",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "changedLiuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "changedToShi",
+            "op": "eq",
+            "value": "生"
+          }
+        ],
+        "summary": "官鬼化财生世利公家之财（适用：六亲＝官鬼；变爻六亲＝妻财；变爻对世关系＝生）"
+      },
+      "level": "GOOD",
+      "text": "官鬼化财而生世爻，最利公家官方求财。",
+      "plainText": "官鬼化出财爻来生世，旧说认为较适合与公家或官方相关的收入。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 350,
+      "sourceQuote": "官鬼化财而生坦芝, 最利公家官方求财",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-011"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-109",
+      "category": "xifen_zhishi",
+      "topic": "TRAVEL",
+      "title": "出行以父母为行李、财爻为路费",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "出行以父母为行李、财爻为路费（适用：占问方式＝自占；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "出行以父母爻为行李……□财爻为本钱，为路费，旺相者多。",
+      "plainText": "自占出行除看世爻外，旧说以父母爻参看行李车船，以财爻参看盘缠多少。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 375,
+      "sourceQuote": "父母行李过财费: 出行以父母莹为行李",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-110",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "世静旺者逢冲之日出行",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "世静旺者逢冲之日出行（适用：该爻相对所问之事的角色＝世爻；明动＝否；综合旺衰＝旺；当前分析阶段＝应期）",
+        "timing": [
+          "逢冲"
+        ]
+      },
+      "level": "FAIR",
+      "text": "去留看冲合……世爻安静，遇日辰动爻暗冲必去；世旺静，逢冲日去。",
+      "plainText": "问何时动身，世爻旺而安静的，旧说多以冲动世爻的日子作为启程时间。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 375,
+      "sourceQuote": "静，违冲日去。志闪动而化侣",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-005"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-111",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "伏吟卦动爻待冲开之日出行",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "hasGuaFuyin",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "伏吟卦动爻待冲开之日出行（适用：有卦伏吟＝是；当前分析阶段＝应期）",
+        "timing": [
+          "逢冲"
+        ]
+      },
+      "level": "FAIR",
+      "text": "卦□伏吟，□发动□，冲开日必行。",
+      "plainText": "出行遇伏吟卦，旧说认为要等到冲开的日子才能成行。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 376,
+      "sourceQuote": "冲开日必行. 封\n 遇反办中途必乒",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-022"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-112",
+      "category": "quyong",
+      "topic": "LOST_ITEM",
+      "title": "车船衣物布匹遗失以父母为用",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "车船衣物"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "车船衣物布匹遗失以父母为用（适用：细分场景＝车船衣物；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "用神总的分为三大类：一、车船、衣帽……文件、图纸……之类，□以父□□为用神。",
+      "plainText": "该书沿用古法，把车船、衣帽、布匹和文书都归入父母爻，作者也提醒现代物品需变通。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 384,
+      "sourceQuote": "用神总\n    的分为三大类: 一、车船、衣帽",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-002"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-113",
+      "category": "xifen_zhishi",
+      "topic": "LOST_ITEM",
+      "title": "估计失财多少兼看卦数与主体",
+      "when": {
+        "scenario": "估计丢失钱财的数额"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "卦数□，主卦和动卦数之和，□少，□多；□家多，个人少。",
+      "plainText": "作者估计数额时看主卦与动卦的卦数之和及旺衰，并结合失主是单位还是个人来放大或缩小量级。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 385,
+      "sourceQuote": "卦数睡，主卦和动卦数之和，误少，\n时多",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-114",
+      "category": "jinggua_dufa",
+      "topic": "LOST_ITEM",
+      "title": "六爻安静子孙持世多为主人自失",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "movingCount",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          }
+        ],
+        "summary": "六爻安静子孙持世多为主人自失（适用：全卦明动爻数＝0；持世六亲＝子孙）"
+      },
+      "level": "FAIR",
+      "text": "子孙持世自丢失：卦逢六爻安静，子孙持世，不是偷，是自己丢失。",
+      "plainText": "静卦中子孙持世，旧说多解释为自己遗失或放忘了。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 385,
+      "sourceQuote": "子孙持世自丢失:, 卦逢六及安静, 子孙持世,不是偷",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-003"
+      ],
+      "school": "邵伟华《周易预测学讲义》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-115",
+      "category": "xifen_zhishi",
+      "topic": "LOST_ITEM",
+      "title": "官鬼无力而财临应爻主借出遗忘",
+      "when": {
+        "scenario": "失物卦官鬼旬空、伏藏或无力，而财爻临应或伏于应下"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "（官鬼无力），而财爻临应爻，或者□于应下，是自己借给别人而忘记了。",
+      "plainText": "没有明显被取走的迹象，而财爻落在应方，旧说提示可能是借给别人后忘了。",
+      "sourceFile": "第3批/周易预测学讲义邵大师著作..txt",
+      "page": 385,
+      "sourceQuote": "而财受临\n应区，或者优于应下, 是自己借给别人而忘记了",
+      "relation": "new",
+      "school": "邵伟华《周易预测学讲义》"
+    },
+    {
+      "id": "LY-B3C-116",
+      "category": "sanhe",
+      "topic": "WEALTH",
+      "title": "世爻与财福成局",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiWithCaiSunSanhe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世爻与财福成局（适用：世与财福成局＝是）"
+      },
+      "level": "GOOD",
+      "text": "世爻与财爻、子孙爻成局者，或子孙局生世者，财运极佳。",
+      "plainText": "世爻与财爻、子孙爻同入三合局，或子孙局来生世爻，该书视为求财较有利的格局。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 423,
+      "sourceQuote": "世芝与财受、子孙芝成局者",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-117",
+      "category": "quyong",
+      "topic": "WEALTH",
+      "title": "财不现依次取变卦、日月、伏神",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "yongInBenGua",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "财不现依次取变卦、日月、伏神（适用：本卦现用神＝否；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "主卦无财看变卦，变卦亦无财看月日令，月日令亦无财看伏神。",
+      "plainText": "该书在主卦没有财爻时，依次查找变卦、日月和伏神，与先取日月或径取伏神的次序都不同。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 424,
+      "sourceQuote": "主卦无财看变卦，变卦亦无财看月日令，月日令亦无财看伏神",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2A-005",
+        "LY-B2C-005"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-118",
+      "category": "quyong",
+      "topic": "MARRIAGE",
+      "title": "已婚占婚以应爻为婚姻宫",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "已婚"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "已婚占婚以应爻为婚姻宫（适用：细分场景＝已婚；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "取世爻代表自己，官爻代表丈夫，应爻代表婚姻宫。男占则财爻代表妻子。",
+      "plainText": "已婚者问婚姻，该书以财官代表配偶，另把应爻看作婚姻本身的位置。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 465,
+      "sourceQuote": "取世受代表自己，官交代表丈夫，应受代表婚姻宫",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-036"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-119",
+      "category": "chengbai",
+      "topic": "MARRIAGE",
+      "title": "世爻化回头克主感情波折",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "relations",
+            "op": "contains",
+            "value": "回头克"
+          }
+        ],
+        "summary": "世爻化回头克主感情波折（适用：该爻相对所问之事的角色＝世爻；本位动变标签集合含回头克）"
+      },
+      "level": "CAUTION",
+      "text": "世化回头克，易有感情风波。",
+      "plainText": "婚恋卦中世爻发动化回头克，该书解读为自身处境或心态容易给感情带来波折。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 465,
+      "sourceQuote": "世化回头克，易有感情风波",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-120",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "事业占中应爻为环境或竞争者",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "事业占中应爻为环境或竞争者（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "以世爻代表求测人，取官爻代表官运、官职，取应爻为工作环境或竞争对手。",
+      "plainText": "问事业时，应爻在该书中既可代表工作环境，也可代表竞争对手。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 485,
+      "sourceQuote": "取官交代表官运、官职，取应受为工作环境或",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-018"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-121",
+      "category": "shiying",
+      "topic": "CAREER",
+      "title": "竞选升职比较世应旺衰",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "竞争上岗"
+          }
+        ],
+        "summary": "竞选升职比较世应旺衰（适用：细分场景＝竞争上岗）"
+      },
+      "level": "FAIR",
+      "text": "竞选升职，主要看世爻应爻旺衰，旺相者胜出。",
+      "plainText": "竞争性的升迁以世应为两方，该书主要比较哪一方更旺。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 485,
+      "sourceQuote": "竞选升职，主要看世交应区旺训，旺相者胜出",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-046"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-122",
+      "category": "chengbai",
+      "topic": "CAREER",
+      "title": "兄弟旺动主竞争激烈",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "兄弟旺动主竞争激烈（适用：六亲＝兄弟；明动＝是；综合旺衰＝旺）"
+      },
+      "level": "CAUTION",
+      "text": "兄弟爻旺相发动，竞争激烈，不利升职。",
+      "plainText": "兄弟爻在事业占中代表竞争者，旺而发动时竞争压力较大。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 485,
+      "sourceQuote": "兄弟脆旺相发动，竞争激烈，不利升职",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-123",
+      "category": "chengbai",
+      "topic": "CAREER",
+      "title": "五爻官星生合世",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "position",
+            "op": "eq",
+            "value": 5
+          },
+          {
+            "field": "toShi",
+            "op": "in",
+            "value": [
+              "生",
+              "合"
+            ]
+          }
+        ],
+        "summary": "五爻官星生合世（适用：六亲＝官鬼；爻位＝5；对世关系＝生/合）"
+      },
+      "level": "GOOD",
+      "text": "五君官爻生世合世，平步青云。",
+      "plainText": "五爻为尊位，居于五爻的官鬼生合世爻，旧说看作晋升机会较好。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 485,
+      "sourceQuote": "五君官芝生世合世，平步青云",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-CAREER-005"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-124",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "纠纷中以财爻定理屈直",
+      "when": {
+        "scenario": "调解纠纷或诉讼之问，观察财爻落在世还是应"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "凡测官司，财主理，财爻持世我方有理，财临应爻，对方有理。",
+      "plainText": "旧说把财爻当作“理”，落在世方则认为我方较占理，落在应方则反之；这只是古法说法，实际以事实和法律为准。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "凡测官司，财主理，财受持世我方有理",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》"
+    },
+    {
+      "id": "LY-B3C-125",
+      "category": "shiying",
+      "topic": "COOPERATION",
+      "title": "纠纷世应生比主可和解",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "shiyingRelation",
+            "op": "in",
+            "value": [
+              "生",
+              "比和"
+            ]
+          },
+          {
+            "field": "shiyingClose",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "纠纷世应生比主可和解（适用：细分场景＝纠纷调解；世应关系＝生/比和；世应势均＝是）"
+      },
+      "level": "MIXED",
+      "text": "世爻应爻比和或相生，旺度又接近，双方有和解之意。",
+      "plainText": "纠纷双方力量相近又相生或比和，旧说多解读为有协商和解的可能。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "世习应芝比和或相生，旺度又接近，双方有和解之意",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-126",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "势均力敌看官鬼向背",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "shiyingClose",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "官鬼"
+          }
+        ],
+        "summary": "势均力敌看官鬼向背（适用：细分场景＝纠纷调解；世应势均＝是；发动六亲集合含官鬼）"
+      },
+      "level": "FAIR",
+      "text": "卦中官鬼代表官方、法官，当卦中世应双方旺度接近时，如果官鬼爻旺相发动，则官鬼爻对谁有利，则谁就可胜。",
+      "plainText": "双方力量接近时，该书借发动的官鬼（代表裁决方）偏向哪一方作辅助判断。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "卦中官鬼代表官方、法官，当卦中世应双方旺度接近时",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-046"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-127",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "纠纷中父母主文书材料",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "父母"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "纠纷中父母主文书材料（适用：细分场景＝纠纷调解；六亲＝父母；明动＝是）"
+      },
+      "level": "FAIR",
+      "text": "卦中父母爻代表诉讼、证据材料等，父母爻发动生合哪一方，则材料证据对哪一方有利。",
+      "plainText": "纠纷占中父母爻代表文书与材料，其生合方向被用来参考材料对哪方有利。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "卦中父母芝代表诉讼、证据材料等",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-128",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "纠纷中间爻为见证方",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "jianyaoMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "纠纷中间爻为见证方（适用：细分场景＝纠纷调解；间爻发动＝是）"
+      },
+      "level": "FAIR",
+      "text": "卦中间爻代表证人，间爻发动生合哪一方，则对哪一方有利。",
+      "plainText": "纠纷占里间爻可对应见证或居间的人，生合哪一方就偏向哪一方。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "卦中间受代表证人，间受发动生合哪一方",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-129",
+      "category": "liuhe_liuchong",
+      "topic": "COOPERATION",
+      "title": "纠纷遇六合或和或拖",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "isLiuHe",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "纠纷遇六合或和或拖（适用：细分场景＝纠纷调解；本卦为六合卦＝是）"
+      },
+      "level": "MIXED",
+      "text": "测官司纠纷，遇六合卦而无破，一有双方和解之意，二有没完没了、纠缠不休之意。",
+      "plainText": "纠纷逢六合有两面：可能和解，也可能久拖不决。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "测官司纠纷，遇六合卦而无破",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-130",
+      "category": "chengbai",
+      "topic": "COOPERATION",
+      "title": "官鬼空破伏藏主受理迟缓",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "isKongPoFu",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "官鬼空破伏藏主受理迟缓（适用：细分场景＝纠纷调解；六亲＝官鬼；空破或伏藏＝是）"
+      },
+      "level": "CAUTION",
+      "text": "卦中官鬼旬空月破或伏藏不出，主官方不想管此事。",
+      "plainText": "代表受理方的官鬼处在旬空、月破或伏藏时，旧说解读为受理或处理进度迟缓。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 486,
+      "sourceQuote": "卦中官鬼旬空月破或伏藏不出",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-131",
+      "category": "quyong",
+      "topic": "TRAVEL",
+      "title": "非六亲行人取应爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "relativeUnknown",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "非六亲行人取应爻（适用：细分场景＝行人；非六亲＝是；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "预测行人取用神，按六亲取用，不在六亲者，取应爻为用神。",
+      "plainText": "问别人何时回来，亲属按六亲取用；不属于六亲的人，以应爻为用神。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 505,
+      "sourceQuote": "预测行人取用神，按六亲取用，不在六亲者",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-012"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-132",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "用动生世行人归缓",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "yongIsMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "生"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "用动生世行人归缓（适用：细分场景＝行人；用神发动＝是；用神对世爻关系＝生；当前分析阶段＝应期）",
+        "timing": [
+          "迟"
+        ]
+      },
+      "level": "FAIR",
+      "text": "用神动来克世人速归，用神动来生世归期缓。",
+      "plainText": "等对方回来时，用神发动来生世爻，该书认为归期偏慢。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 505,
+      "sourceQuote": "用神动来克世人速归，用神动来生世归期缓",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-021"
+      ],
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-133",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "三四爻用神旺动归期可候",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "position",
+            "op": "in",
+            "value": [
+              3,
+              4
+            ]
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "三四爻用神旺动归期可候（适用：细分场景＝行人；该爻相对所问之事的角色＝用神；爻位＝3/4；明动＝是；综合旺衰＝旺；当前分析阶段＝应期）",
+        "timing": [
+          "近期"
+        ]
+      },
+      "level": "GOOD",
+      "text": "用神在三爻四爻旺相发动，归期可候。",
+      "plainText": "三、四爻为门户之位，代表行人的用神在此旺动，被视为较快回来的信号。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 505,
+      "sourceQuote": "用神在三受四受旺相发动，归期可候",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-134",
+      "category": "tedian",
+      "topic": "TRAVEL",
+      "title": "用神动或暗动主行人已启程",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isActive",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神动或暗动主行人已启程（适用：细分场景＝行人；该爻相对所问之事的角色＝用神；发动或暗动＝是）"
+      },
+      "level": "FAIR",
+      "text": "用神发动或暗动，行人已动身。",
+      "plainText": "代表行人的爻发动或暗动，一般解读为对方已经动身。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 505,
+      "sourceQuote": "用神发动或暗动，行人已动身",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-135",
+      "category": "xifen_zhishi",
+      "topic": "TRAVEL",
+      "title": "行人方位看用神地支与卦宫",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "行人方位看用神地支与卦宫（适用：细分场景＝行人；该爻相对所问之事的角色＝用神；当前分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "行人在外方位，看用神所属方位及用神所在卦宫。",
+      "plainText": "推断行人去向时，参看用神地支对应的方位和所在卦宫。",
+      "sourceFile": "第3批/《四柱六爻应用透解》_12618219.txt",
+      "page": 505,
+      "sourceQuote": "行人在外方位，看用神所属方位及用神所在封官",
+      "relation": "new",
+      "school": "《四柱六爻应用透解》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-136",
+      "category": "yuejian_richen",
+      "topic": "CAREER",
+      "title": "升迁占月建冲世",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "求职升迁"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "isYuepo",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "升迁占月建冲世（适用：细分场景＝求职升迁；该爻相对所问之事的角色＝世爻；月破＝是）"
+      },
+      "level": "CAUTION",
+      "text": "月建在官运预测中也是非常重要的一个因素，因为月建代表的是上级领导……月建是和官爻是同等重要的因素。",
+      "plainText": "该派问升迁时把月建看得和官爻同样重要，月建冲世多被解读为上级不支持。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 146,
+      "sourceQuote": "月建为上级领导，月建冲克世有",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-048"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-137",
+      "category": "quyong",
+      "topic": "CAREER",
+      "title": "找工作以官爻财爻并列为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "一般求职"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "找工作以官爻财爻并列为主（适用：细分场景＝一般求职；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "找工作的预测，财爻取代官运预测中父母爻的位置，和官爻一起作为此项预测的主用神。",
+      "plainText": "该派认为找工作主要是为了收入，所以用财爻看待遇，与代表工作的官爻并列为主要用神。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 159,
+      "sourceQuote": "和官芝一起作为此项预测的主用神",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-CAREER-009",
+        "LY-B2C-019"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-138",
+      "category": "xifen_zhishi",
+      "topic": "STUDY",
+      "title": "出国考试兼看有无出行之象",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "出国考试"
+          },
+          {
+            "field": "shiImmobile",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "出国考试兼看有无出行之象（适用：细分场景＝出国考试；世爻无动象＝是）"
+      },
+      "level": "CAUTION",
+      "text": "（出国考试）还要看世爻的动静，看卦中有没有出门走动的象。",
+      "plainText": "该派认为为出国而参加的考试，除看官父外，还要看世爻等有没有出行的迹象。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 174,
+      "sourceQuote": "还要看世区的动静，看卦中有没有出门走动的象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-023"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-139",
+      "category": "chengbai",
+      "topic": "STUDY",
+      "title": "公务员考试兼看财爻",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "公务员考试"
+          },
+          {
+            "field": "caiWeakOrLost",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "公务员考试兼看财爻（适用：细分场景＝公务员考试；财爻失陷＝是）"
+      },
+      "level": "CAUTION",
+      "text": "需要在官爻、父母爻的基础上，另外加入财爻的分析……所以如果财爻失陷，或者是休囚无气，也主难以考上。",
+      "plainText": "该派把公务员考试类比古时科举，除官父外加看财爻，财爻很弱时认为难度增加。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 174,
+      "sourceQuote": "在官芝、父母区的基础上，另外加入财受的\n   分析",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-140",
+      "category": "quyong",
+      "topic": "MARRIAGE",
+      "title": "世应看相处、财官看成败",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "世应看相处、财官看成败（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "就是以世应来判断彼此的关系……同时又以用神财〈官〉爻来判断婚姻状况，也就是婚姻的成败吉凶。",
+      "plainText": "该派用世应看双方相处得如何，用财官判断关系能否成、是否稳固，分工与常见说法侧重不同。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 182,
+      "sourceQuote": "以用神财〈宫》芝来判断婚姻状况，也就是婚姻的成败吉凶",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-036"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-141",
+      "category": "shiying",
+      "topic": "MARRIAGE",
+      "title": "世应冲克而有动爻通关",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiyingRelation",
+            "op": "in",
+            "value": [
+              "冲",
+              "克"
+            ]
+          },
+          {
+            "field": "shiyingTongguan",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世应冲克而有动爻通关（适用：世应关系＝冲/克；世应间通关＝是）"
+      },
+      "level": "MIXED",
+      "text": "如果卦中有动爻通关，生合两边……则代表在双方有矛盾的时候，会有人□解劝。",
+      "plainText": "世应相冲克但另有动爻居中调和，旧说认为矛盾出现时会有人出面劝和。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 186,
+      "sourceQuote": "但是如果卦中有动芝通关，生合两边",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-MARRIAGE-003",
+        "LY-TOPIC-MARRIAGE-009"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-142",
+      "category": "yinan_bianxi",
+      "topic": "MARRIAGE",
+      "title": "应克世与财官克世轻重有别",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiyingRelation",
+            "op": "eq",
+            "value": "应克世"
+          },
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "已婚"
+          }
+        ],
+        "summary": "应克世与财官克世轻重有别（适用：世应关系＝应克世；细分场景＝已婚）"
+      },
+      "level": "FAIR",
+      "text": "应爻克世爻只是单纯的吵架……而主婚的财爻克世爻，就代表（对方对婚姻本身产生去意）。",
+      "plainText": "该派把应爻克世看作日常口角，把主婚的财官克世看作对关系本身更严重的动摇。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 194,
+      "sourceQuote": "应艾克世芝只是单纯的吵架",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-143",
+      "category": "xifen_zhishi",
+      "topic": "TRAVEL",
+      "title": "出行占三层分工",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "出行占三层分工（适用：占问方式＝自占；当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "以世爻的动静生合看能不能成行，以应爻看办事是否顺利，以世爻的生克看平安。",
+      "plainText": "该派把出行拆成三问：世爻动静看能否成行，应爻看事情顺不顺，世爻所受生克看行程是否稳妥。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 226,
+      "sourceQuote": "以世区的动静生合看能不能成行",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-TRAVEL-001"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-144",
+      "category": "xifen_zhishi",
+      "topic": "TRAVEL",
+      "title": "以冲世之爻看出行动因",
+      "when": {
+        "scenario": "问出行，世爻被某一六亲冲动"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "官爻冲世爻，是官派出差，兄弟爻冲世爻，是被朋友兄弟劝说出行……依次类推。",
+      "plainText": "该派根据冲动世爻的六亲推测出行动机：官鬼多为公派出差，兄弟多为朋友邀约。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 226,
+      "sourceQuote": "是官派出差，兄第受冲世芝，是被朋友兄弟劲说出行",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》"
+    },
+    {
+      "id": "LY-B3C-145",
+      "category": "xifen_zhishi",
+      "topic": "TRAVEL",
+      "title": "以世爻所生之爻看出行目的",
+      "when": {
+        "scenario": "占出行时推断出行目的"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "世爻生财爻，因为钱财之事而出行，世爻生官爻，是为工作上的□情而出差。",
+      "plainText": "看世爻所生的是哪一六亲：生财多为钱财事务，生官多为工作事务。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 229,
+      "sourceQuote": "世区生财区，\n      因为钱财之事而出行",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》"
+    },
+    {
+      "id": "LY-B3C-146",
+      "category": "quyong",
+      "topic": "TRAVEL",
+      "title": "行人占以应爻看心态、用神看人身",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "行人占以应爻看心态、用神看人身（适用：细分场景＝行人；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "行人预测也一样，以应爻为行人的心态，以用神为行人的身□。",
+      "plainText": "该派在按六亲取用之外，另以应爻参看行人的想法和心理状态。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 237,
+      "sourceQuote": "而行人预测也一样，以应区\n    为行人的心态",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-147",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "宅门世爻旬空待填实为归期",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isHomeAnchor",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "宅门世爻旬空待填实为归期（适用：细分场景＝行人；旬空＝是；归所之爻＝是；当前分析阶段＝应期）",
+        "timing": [
+          "填实"
+        ]
+      },
+      "level": "FAIR",
+      "text": "二爻为宅爻，三爻为门，世爻为自己……当这几个爻出现旬空的时候……所以一般是以填实之时为行人□。",
+      "plainText": "代表家、门或等待者的爻落空时，该派把这些爻填实的时间也作为归来的辅助应期。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 241,
+      "sourceQuote": "另外二受为宅芝，三演\n    为门",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-014"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-148",
+      "category": "xifen_zhishi",
+      "topic": "LOST_ITEM",
+      "title": "忌神官鬼发动先辨是否失窃",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "忌神"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "忌神官鬼发动先辨是否失窃（适用：该爻相对所问之事的角色＝忌神；明动＝是）"
+      },
+      "level": "CAUTION",
+      "text": "看卦中忌神、官鬼、玄武是否发动。失物预测，首先要确定是遗失还是被盗。",
+      "plainText": "找失物前先分清是自己弄丢还是被拿走。该派以忌神、官鬼或玄武发动作为后一种可能的参考，并结合现实情况。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 250,
+      "sourceQuote": "看卦中鼠神、官鬼、玄武是否发动",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-047"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-149",
+      "category": "chengbai",
+      "topic": "LOST_ITEM",
+      "title": "用神持世物多在身边",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "shiRole",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "遗失"
+          }
+        ],
+        "summary": "用神持世物多在身边（适用：持世之爻角色＝用神；细分场景＝遗失）"
+      },
+      "level": "GOOD",
+      "text": "用神持世东西没丢：另外看用神是否持世，用神持世，□西还在身边。",
+      "plainText": "排除失窃后，代表失物的爻正好持世，通常表示东西就在近处。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 254,
+      "sourceQuote": "用神持世东西没丢\n                       。\n     另外看用神是否持世",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-005"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-150",
+      "category": "yinan_bianxi",
+      "topic": "LOST_ITEM",
+      "title": "用神临本宫而空破作已失论",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "inBenGong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isKongOrPo",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "遗失"
+          }
+        ],
+        "summary": "用神临本宫而空破作已失论（适用：该爻相对所问之事的角色＝用神；居本宫＝是；旬空或月破＝是；细分场景＝遗失）"
+      },
+      "level": "CAUTION",
+      "text": "用神临本宫，本来代表东西在家中，但是遇到空破，就变成家中没有这个东西的意义了。",
+      "plainText": "本宫一般指自己家里，但如果用神又逢旬空或月破，该派反读为家里已经没有这件东西。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 255,
+      "sourceQuote": "用神临本\n   宫，本来代表东西在家中，但是过到空破",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-008"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-151",
+      "category": "quyong",
+      "topic": "COOPERATION",
+      "title": "纠纷结果以官爻对世应的生克为主",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "纠纷结果以官爻对世应的生克为主（适用：细分场景＝纠纷调解；当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "所以官司预测的根本方法，是看官爻与世应的关系来定输赢。",
+      "plainText": "该派不以世应强弱直接定胜负，而主要看代表裁决方的官爻生克哪一方；实际结果仍取决于事实与法律。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 298,
+      "sourceQuote": "所以官司预测的根本方法, 是看官艾与世应的关系来定输赢",
+      "relation": "alternative",
+      "relatedTo": [
+        "LY-B2C-046"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-152",
+      "category": "shiying",
+      "topic": "COOPERATION",
+      "title": "纠纷中克方多为主动方",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "shiyingRelation",
+            "op": "eq",
+            "value": "应克世"
+          }
+        ],
+        "summary": "纠纷中克方多为主动方（适用：细分场景＝纠纷调解；世应关系＝应克世）"
+      },
+      "level": "FAIR",
+      "text": "世爻克应爻，是……我方主动起诉，应爻克世爻，是……对方主动起诉。",
+      "plainText": "该派用世应相克的方向推测哪一方更主动地挑起争议。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 300,
+      "sourceQuote": "应芝克世艾，是对方数负我，或者是对方主动起诉",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-153",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "求他人之财分看意愿与财力",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "借贷讨债"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "总纲"
+          }
+        ],
+        "summary": "求他人之财分看意愿与财力（适用：细分场景＝借贷讨债；当前分析阶段＝总纲）"
+      },
+      "level": "FAIR",
+      "text": "应爻生世对方想给，卦宫无财手头没钱。",
+      "plainText": "向他人借款或催款，该派分开看两点：应爻对世爻的态度，以及应爻所在卦中有没有财。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 114,
+      "sourceQuote": "应艾生世对方想给，封宫无财手头没钱",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-012",
+        "LY-TOPIC-WEALTH-013"
+      ],
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-154",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "以应爻所在卦之财看对方财力",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "借贷讨债"
+          },
+          {
+            "field": "caiInYingTrigram",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "以应爻所在卦之财看对方财力（适用：细分场景＝借贷讨债；应卦有财＝是）"
+      },
+      "level": "MIXED",
+      "text": "主要是看应爻卦中是不是有财爻，应爻卦中有财爻，说明对方有钱，旺相钱多。",
+      "plainText": "除了应爻本身，该派还看应爻所处的那一卦里有没有财爻及其旺衰，用来估计对方手头是否宽裕；向银行贷款等情形不套用。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 117,
+      "sourceQuote": "这一条主要是看应区封中是不是有财芝",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-155",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "以应爻卦内父母看对方单位规模",
+      "when": {
+        "scenario": "合作或签约中估计对方单位的规模"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "应爻卦宫中父母爻旺，对方单位规模大。",
+      "plainText": "该派把应爻所在卦宫里的父母爻，当作对方单位规模的参考。",
+      "sourceFile": "第3批/六爻秘法点窍 贾秉然著.txt",
+      "page": 122,
+      "sourceQuote": "应区封富中父母芝旺，对方单位规模大",
+      "relation": "new",
+      "school": "贾秉然《六爻秘法点窍》"
+    },
+    {
+      "id": "LY-B3C-156",
+      "category": "yinan_bianxi",
+      "topic": "GENERAL",
+      "title": "公事看官父、私事看子财",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "公事看官父、私事看子财（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "占公事看官父，以官为用，以父□之；占私事用子财，以财为用，以子辅之。",
+      "plainText": "该书引《火珠林》总纲：公事类以官鬼为主、父母相辅，私事类以财爻为主、子孙相辅。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 214,
+      "sourceQuote": "占私事用子财, 以财为用, 以子辅之",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-GENERAL-002"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-157",
+      "category": "yinan_bianxi",
+      "topic": "GENERAL",
+      "title": "同象异情断法当变通",
+      "when": {
+        "scenario": "所问相同、卦象相近，但求测者年龄处境不同"
+      },
+      "evaluable": false,
+      "level": "FAIR",
+      "text": "占相同□的事，而卦象也相似，但占卦者实际情况不同，其真实断法也不相□同，学者当通变决之。",
+      "plainText": "同样的卦象落在处境不同的人身上，解读应随实际情况调整。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 215,
+      "sourceQuote": "的事, 而封象也相似, 但占封者实际情况不同",
+      "relation": "variant",
+      "relatedTo": [
+        "LY_CORE_FF_026"
+      ],
+      "school": "黎光《六爻预测学》"
+    },
+    {
+      "id": "LY-B3C-158",
+      "category": "chengbai",
+      "topic": "ANNUAL",
+      "title": "非公职者年运官鬼持世得财生合",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "非公职"
+          },
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "caiSupportsShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "非公职者年运官鬼持世得财生合（适用：细分场景＝非公职；持世六亲＝官鬼；财助世＝是）"
+      },
+      "level": "GOOD",
+      "text": "若遇官鬼持世，得日月、动爻作财星生合世爻者，更主吉利。",
+      "plainText": "普通经营者或平民占年运遇官鬼持世，若有财爻生合世爻，该书反作有利看；没有这种扶助才偏保守。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 221,
+      "sourceQuote": "得日月、动芝作财星生合世交者,更主吉利",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-ANNUAL-005"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-159",
+      "category": "xifen_zhishi",
+      "topic": "STUDY",
+      "title": "考试卦六亲分工",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "考试卦六亲分工（适用：当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "世爻为自己，应爻为考试场地，父母爻为考分文书，官鬼爻为考试名气，兄弟爻为对手，妻财爻为粗心破绽，子孙爻为□惰贪玩。",
+      "plainText": "该书给考试卦各爻分工：应爻看考场，兄弟看竞争者，妻财和子孙分别对应粗心和松懈。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 251,
+      "sourceQuote": "父母区为考分文\n   书,官哆区为考试名气, 兄弟交为对手",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-160",
+      "category": "sanhe",
+      "topic": "STUDY",
+      "title": "三合父局或官局利考试",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "sanheLiuqin",
+            "op": "in",
+            "value": [
+              "父母",
+              "官鬼"
+            ]
+          }
+        ],
+        "summary": "三合父局或官局利考试（适用：成局六亲＝父母/官鬼）"
+      },
+      "level": "GOOD",
+      "text": "卦中三合父母局或官鬼局，多主高中。",
+      "plainText": "考试卦合成父母局或官鬼局，旧说认为对录取较有利。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 251,
+      "sourceQuote": "卦中三合父母局或官呢局, 多主高中",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-161",
+      "category": "yuepo_ripo_andong",
+      "topic": "CAREER",
+      "title": "日辰冲克世爻主有人作梗",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "isDayChong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "dayControls",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "日辰冲克世爻主有人作梗（适用：该爻相对所问之事的角色＝世爻；与日辰六冲＝是；日辰克该爻＝是）"
+      },
+      "level": "CAUTION",
+      "text": "测事业、官运，见日辰冲克世爻，是有人不利于己之兆。",
+      "plainText": "事业卦中世爻被日辰冲克，旧说提示身边可能有不配合或非议的声音。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 269,
+      "sourceQuote": "测事业、官运,见日辰冲克世芝",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-162",
+      "category": "chengbai",
+      "topic": "CAREER",
+      "title": "官鬼不现升迁难期",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "求职升迁"
+          },
+          {
+            "field": "yongHidden",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "官鬼不现升迁难期（适用：细分场景＝求职升迁；用神藏伏＝是）"
+      },
+      "level": "CAUTION",
+      "text": "官爻隐伏，难期□位升迁。解：官爻是用神，不上卦而隐伏，当然是不吉之象。",
+      "plainText": "问升迁而官鬼伏藏不现，旧说认为机会暂时不明朗。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 269,
+      "sourceQuote": "官芝隐伏,难期历位升迁",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-120",
+        "LY-TOPIC-CAREER-008"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-163",
+      "category": "xifen_zhishi",
+      "topic": "CAREER",
+      "title": "兄官互化冲克世主同事不睦",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "changedLiuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "changedToShi",
+            "op": "in",
+            "value": [
+              "克",
+              "冲"
+            ]
+          }
+        ],
+        "summary": "兄官互化冲克世主同事不睦（适用：六亲＝官鬼；变爻六亲＝兄弟；变爻对世关系＝克/冲）"
+      },
+      "level": "CAUTION",
+      "text": "兄弟爻又为同事，卦中鬼动而化兄冲克世爻，（主同事不协）。",
+      "plainText": "官鬼发动化出兄弟并冲克世爻，旧说解读为与同事相处有摩擦。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 269,
+      "sourceQuote": "兄弟芝叉为同事,卦中鬼动而化兄冲克世受",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-164",
+      "category": "xifen_zhishi",
+      "topic": "WEALTH",
+      "title": "店铺经营兼以应爻与子孙为顾客",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "店铺经营"
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取用"
+          }
+        ],
+        "summary": "店铺经营兼以应爻与子孙为顾客（适用：细分场景＝店铺经营；当前分析阶段＝取用）"
+      },
+      "level": "FAIR",
+      "text": "如预测店铺经营，财爻为经济效益，为钱财，而子孙爻则为顾客，应爻也为顾客。兄弟发动劫财，为花销，也为同行竞争。",
+      "plainText": "店铺卦里兄弟爻还兼指同行竞争，顾客则由子孙爻和应爻一起代表。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 329,
+      "sourceQuote": "预测店铺经营, 财芝为经济效益, 为钱财, 而子孙尝则为顾\n客",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-010"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-165",
+      "category": "tedian",
+      "topic": "CAREER",
+      "title": "两官两父主舍旧图新",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "guanFuBothDup",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "两官两父主舍旧图新（适用：官父俱重＝是）"
+      },
+      "level": "FAIR",
+      "text": "卦中两官两□父，按《□易千金断》来讲是过客求仕之象，此为舍旧图新，有新的工作机遇之象。",
+      "plainText": "官鬼、父母同时两现，该书解读为可能离开原处、另有新的工作机会。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 335,
+      "sourceQuote": "此为舍旧图新, 有新的\n工作机遇之象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2C-020"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-166",
+      "category": "feifu",
+      "topic": "WEALTH",
+      "title": "世下伏财为存货之象",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "hiddenUnderShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世下伏财为存货之象（适用：六亲＝妻财；该爻为伏神＝是；伏于世下＝是）"
+      },
+      "level": "FAIR",
+      "text": "世下伏财者，是为存货之象，如果是占□对方还账，则说明对方会拿货抵债。",
+      "plainText": "财爻伏在世爻下，该书在商事中解读为手头有存货；问讨账时则可能以物抵款。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 354,
+      "sourceQuote": "世下伏财者,是为存货之象",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-WEALTH-005"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-167",
+      "category": "feifu",
+      "topic": "WEALTH",
+      "title": "以伏财卦宫地支看货品",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "妻财"
+          },
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "hiddenUnderShi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "以伏财卦宫地支看货品（适用：六亲＝妻财；该爻为伏神＝是；伏于世下＝是；当前分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "世下有伏财者，都是以伏财所居卦宫及地支类象断货物品种的。",
+      "plainText": "推测货物种类时，该书合看伏财所在卦宫和地支的类象，并需贴近现实。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 235,
+      "sourceQuote": "都是以伏财所居封宫及地支类象断货物品种\n的",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-168",
+      "category": "chengbai",
+      "topic": "COOPERATION",
+      "title": "世爻虚弱宜和解",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "shiWeakSigns",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世爻虚弱宜和解（适用：细分场景＝纠纷调解；该爻相对所问之事的角色＝世爻；示弱迹象＝是）"
+      },
+      "level": "MIXED",
+      "text": "世化退神、世空世破、世被刑冲者宜和，否则败讼破财。",
+      "plainText": "纠纷中世爻化退、空破或受刑冲，旧说倾向通过协商解决。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 387,
+      "sourceQuote": "世化退\n神、世空世玻、世被刑冲者宜和",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-169",
+      "category": "feifu",
+      "topic": "COOPERATION",
+      "title": "世下伏官鬼纠纷难了结",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "hiddenUnderShi",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "世下伏官鬼纠纷难了结（适用：细分场景＝纠纷调解；六亲＝官鬼；该爻为伏神＝是；伏于世下＝是）"
+      },
+      "level": "CAUTION",
+      "text": "如果世爻下伏官鬼，对诉讼也不利，说明案子不易了结，容易日后再起。",
+      "plainText": "官鬼伏在世爻之下，该书解读为纠纷不易彻底了结，日后可能再起。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 387,
+      "sourceQuote": "说明案子不易了结, 容易日后再起",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-170",
+      "category": "xifen_zhishi",
+      "topic": "COOPERATION",
+      "title": "世应相生而子孙发动更宜议和",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "shiyingRelation",
+            "op": "in",
+            "value": [
+              "生",
+              "比和"
+            ]
+          },
+          {
+            "field": "movingLiuqinSet",
+            "op": "contains",
+            "value": "子孙"
+          }
+        ],
+        "summary": "世应相生而子孙发动更宜议和（适用：细分场景＝纠纷调解；世应关系＝生/比和；发动六亲集合含子孙）"
+      },
+      "level": "MIXED",
+      "text": "世应两爻比合或相生，双方均有和解的意愿，如同时子孙发动，更宜私下议和。",
+      "plainText": "双方本有和解迹象，代表调停的子孙爻又发动，协商空间更大。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 387,
+      "sourceQuote": "世应两芝比合或相生, 双方均有和解的意愿",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-171",
+      "category": "tedian",
+      "topic": "COOPERATION",
+      "title": "官鬼两现主程序反复或涉及两处",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "官鬼"
+          },
+          {
+            "field": "duplicateCount",
+            "op": "gte",
+            "value": 2
+          }
+        ],
+        "summary": "官鬼两现主程序反复或涉及两处（适用：细分场景＝纠纷调解；六亲＝官鬼；同类六亲现数≥2）"
+      },
+      "level": "FAIR",
+      "text": "官鬼两现，主必经□审才能结案，或案情牵扯两地司法。",
+      "plainText": "代表裁决方的官鬼出现两个，旧说提示处理流程可能不止一轮，或牵涉不同地方。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 388,
+      "sourceQuote": "主必经一审才能结案, 或案情奉扯两地司法",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-172",
+      "category": "tedian",
+      "topic": "COOPERATION",
+      "title": "父母不上卦主材料不全",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "纠纷调解"
+          },
+          {
+            "field": "fumuAbsent",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "父母不上卦主材料不全（适用：细分场景＝纠纷调解；父母不现＝是）"
+      },
+      "level": "CAUTION",
+      "text": "父母爻为诉讼材料，父母爻不上卦，表示证据等材料不全，目前不能定案。",
+      "plainText": "代表文书材料的父母爻不在卦中，旧说认为材料尚不齐全。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 388,
+      "sourceQuote": "表示证据等材科不全，\n目前不能定案",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-173",
+      "category": "chengbai",
+      "topic": "TRAVEL",
+      "title": "出行父母持世主路途辛劳",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "父母"
+          }
+        ],
+        "summary": "出行父母持世主路途辛劳（适用：占问方式＝自占；持世六亲＝父母）"
+      },
+      "level": "CAUTION",
+      "text": "若遇父母持世或父母动于卦中，一路辛劳，或风雨有□，或车船延误，□主路途不顺。",
+      "plainText": "出行卦父母持世或发动，旧说多解读为奔波劳累或交通耽搁。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 397,
+      "sourceQuote": "若适父母持世或父母动于封中, 一路辛劳",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-174",
+      "category": "chengbai",
+      "topic": "TRAVEL",
+      "title": "出行子孙持世较顺",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "shiLiuqin",
+            "op": "eq",
+            "value": "子孙"
+          }
+        ],
+        "summary": "出行子孙持世较顺（适用：占问方式＝自占；持世六亲＝子孙）"
+      },
+      "level": "GOOD",
+      "text": "若遇子孙持世，或子孙动于卦中，必定一□风顺。",
+      "plainText": "出行卦子孙持世，旧说视为行程比较顺遂。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 397,
+      "sourceQuote": "若遇子孙持世, 或子孙动于卦中",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-TRAVEL-001"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-175",
+      "category": "shiyong_guanxi",
+      "topic": "TRAVEL",
+      "title": "世克用神行人少归意",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "yongToShi",
+            "op": "eq",
+            "value": "被克"
+          }
+        ],
+        "summary": "世克用神行人少归意（适用：细分场景＝行人；用神对世爻关系＝被克）"
+      },
+      "level": "CAUTION",
+      "text": "世克用神□无归志，用神克世近日□家。",
+      "plainText": "等待的一方克制代表行人的爻，旧说认为对方回来的意愿不强。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 397,
+      "sourceQuote": "世克用神且无归志, 用神克世近日问家",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-B2A-021"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-176",
+      "category": "yingqi",
+      "topic": "TRAVEL",
+      "title": "世爻旬空行人即至",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "世爻"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "yongKong",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "应期"
+          }
+        ],
+        "summary": "世爻旬空行人即至（适用：细分场景＝行人；该爻相对所问之事的角色＝世爻；旬空＝是；用神旬空＝否；当前分析阶段＝应期）",
+        "timing": [
+          "近期"
+        ]
+      },
+      "level": "FAIR",
+      "text": "世爻空者，行人即□。",
+      "plainText": "问行人何时到，等待方的世爻单独旬空，该书列为很快会到的一种信号。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 397,
+      "sourceQuote": "世区空者, 行人即主。用神静类",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-177",
+      "category": "yinan_bianxi",
+      "topic": "TRAVEL",
+      "title": "单问归期遇用神受克只作迟归",
+      "when": {
+        "scope": "gua",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "subscene",
+            "op": "eq",
+            "value": "行人"
+          },
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "应期卦"
+          }
+        ],
+        "summary": "单问归期遇用神受克只作迟归（适用：细分场景＝行人；占问方式＝应期卦）"
+      },
+      "level": "FAIR",
+      "text": "来人若单问行人归期，只可看卦象来与不来而断，即使用神有病受克，也只做暂时不回之论。",
+      "plainText": "只问哪天回来时，用神受克只理解为暂时不回，不据此推断对方的安危。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 397,
+      "sourceQuote": "来人若单问行人归期, 只可看卦象来与不来而断",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-YINGQI-004"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-178",
+      "category": "xifen_zhishi",
+      "topic": "HEALTH",
+      "title": "自占健康兄弟旺相",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "zhanType",
+            "op": "eq",
+            "value": "自占"
+          },
+          {
+            "field": "liuqin",
+            "op": "eq",
+            "value": "兄弟"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          }
+        ],
+        "summary": "自占健康兄弟旺相（适用：占问方式＝自占；六亲＝兄弟；综合旺衰＝旺）"
+      },
+      "level": "CAUTION",
+      "text": "妻财爻为饮食，兄弟爻为医药费……兄弟旺相者，病人没有食欲，花费钱财。",
+      "plainText": "旧说把兄弟爻看作花费，旺时解读为开销增加、饮食欠佳，仅作文献参考。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 411,
+      "sourceQuote": "兄弟旺相\n者,病人没有食欲,花费钱财",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-179",
+      "category": "chengbai",
+      "topic": "LOST_ITEM",
+      "title": "用神旺静物在原处",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "strength",
+            "op": "eq",
+            "value": "旺"
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": false
+          }
+        ],
+        "summary": "用神旺静物在原处（适用：该爻相对所问之事的角色＝用神；综合旺衰＝旺；明动＝否）"
+      },
+      "level": "GOOD",
+      "text": "用旺用静，物在原处，易寻。",
+      "plainText": "代表失物的爻旺而安静，通常解读为东西没被挪走，比较好找。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 423,
+      "sourceQuote": "失物简单断法:用旺用静,物在原处, 易寻",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-180",
+      "category": "chengbai",
+      "topic": "LOST_ITEM",
+      "title": "用神动空难寻",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isXunkong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "isMoving",
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "summary": "用神动空难寻（适用：该爻相对所问之事的角色＝用神；旬空＝是；明动＝是）"
+      },
+      "level": "CAUTION",
+      "text": "用空动空，物已不见，难寻。",
+      "plainText": "用神发动又落空，旧说认为东西已离开原处，较难找回。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 423,
+      "sourceQuote": "用空动空,物已不\n见,难寻",
+      "relation": "new",
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-181",
+      "category": "feifu",
+      "topic": "LOST_ITEM",
+      "title": "按覆盖伏神的飞神六亲寻物",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "isFushen",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "step",
+            "op": "eq",
+            "value": "取象"
+          }
+        ],
+        "summary": "按覆盖伏神的飞神六亲寻物（适用：该爻相对所问之事的角色＝用神；该爻为伏神＝是；当前分析阶段＝取象）"
+      },
+      "level": "FAIR",
+      "text": "用伏父母之下，在长辈或书本之处，其它所伏六亲仿此而断。",
+      "plainText": "用神伏藏时，按上面飞神的六亲推测存放处，例如伏在父母下可找长辈处或书本文书附近。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 423,
+      "sourceQuote": "用伏父母之下, 在长辈或书本之处",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-007"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    },
+    {
+      "id": "LY-B3C-182",
+      "category": "xifen_zhishi",
+      "topic": "LOST_ITEM",
+      "title": "用神在本宫内卦多在家中",
+      "when": {
+        "scope": "yao",
+        "match": "all",
+        "conditions": [
+          {
+            "field": "role",
+            "op": "eq",
+            "value": "用神"
+          },
+          {
+            "field": "inBenGong",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "trigram",
+            "op": "eq",
+            "value": "内卦"
+          }
+        ],
+        "summary": "用神在本宫内卦多在家中（适用：该爻相对所问之事的角色＝用神；居本宫＝是；所在内外卦＝内卦）"
+      },
+      "level": "FAIR",
+      "text": "用神在本宫内卦，可寻于家中。",
+      "plainText": "用神既在本宫又在内卦，旧说建议先在家里找。",
+      "sourceFile": "第3批/黎光－六爻预测学.txt",
+      "page": 423,
+      "sourceQuote": "用神在本宫内卦,可寻于家中",
+      "relation": "variant",
+      "relatedTo": [
+        "LY-TOPIC-LOST-008"
+      ],
+      "school": "黎光《六爻预测学》",
+      "evaluable": true
+    }
+  ]
+}
