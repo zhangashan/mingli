@@ -67,9 +67,13 @@ public class ContentSwitchService {
         ContentCatalog.Category c = catalog.category(key == null ? null : key.trim().toUpperCase(Locale.ROOT));
         if (c == null) throw new ApiException(ErrorCode.NOT_FOUND, "内容类别不存在");
         if (body == null || body.hidden() == null) throw ApiException.invalid("hidden", "请提供 hidden");
+        List<Boolean> cur = db.queryForList("select hidden from content_switches where category = ? for update", Boolean.class, c.key());
+        if (cur.isEmpty()) throw new ApiException(ErrorCode.NOT_FOUND, "内容类别不存在");
+        boolean old = cur.get(0), next = body.hidden();
+        if (old == next) return query(c.key()).get(0);
         db.update("update content_switches set hidden = ?, updated_by = ?, updated_at = ? where category = ?",
-                body.hidden(), adminUser.getUsername(), Timestamp.valueOf(Times.now()), c.key());
-        admin.audit(adminUser.getId(), "UPDATE_CONTENT", "CONTENT", c.key(), ip, "hidden=" + body.hidden());
+                next, adminUser.getUsername(), Timestamp.valueOf(Times.now()), c.key());
+        admin.audit(adminUser.getId(), "UPDATE_CONTENT", "CONTENT", c.key(), ip, "hidden=" + old + "->" + next);
         return query(c.key()).get(0);
     }
 }

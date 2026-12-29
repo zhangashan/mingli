@@ -165,7 +165,8 @@
  {
   "id": "SUP-SM-002",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "OTHER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -491,7 +492,8 @@
  {
   "id": "SUP-SM-004",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "OTHER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -666,7 +668,8 @@
   "id": "SUP-SM-005",
   "contentCategories": [
    "SHENSHA",
-   "GAMBLING_FINANCE"
+   "GAMBLING_FINANCE",
+   "OTHER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -4231,7 +4234,9 @@
  {
   "id": "SUP-SM-021",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "KIN_HARM",
+   "DISASTER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -4393,7 +4398,9 @@
  {
   "id": "SUP-SM-022",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "KIN_HARM",
+   "DISASTER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -6754,7 +6761,9 @@
   "id": "SUP-SM-027",
   "contentCategories": [
    "SHENSHA",
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH",
+   "DISASTER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -7448,7 +7457,8 @@
  {
   "id": "SUP-SM-030",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "KIN_HARM"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -7999,7 +8009,8 @@
   "id": "SUP-SM-035",
   "contentCategories": [
    "SHENSHA",
-   "KIN_HARM"
+   "KIN_HARM",
+   "FEMALE_NEGATIVE"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -8043,7 +8054,8 @@
  {
   "id": "SUP-SM-036",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "FEMALE_NEGATIVE"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -8309,7 +8321,8 @@
   "id": "SUP-SM-042",
   "contentCategories": [
    "SHENSHA",
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "KIN_HARM"
   ],
   "module": "special_patterns",
   "integration": "INDEPENDENT",
@@ -9474,7 +9487,8 @@
  {
   "id": "SUP-SM-058",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -10173,7 +10187,8 @@
  {
   "id": "SUP-SM-073",
   "contentCategories": [
-   "CHILD_SHA"
+   "CHILD_SHA",
+   "SHENSHA"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -10262,7 +10277,8 @@
   "id": "SUP-SM-075",
   "contentCategories": [
    "KIN_HARM",
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "SHENSHA"
   ],
   "module": "topics",
   "integration": "ENHANCE",
@@ -10798,7 +10814,8 @@
  {
   "id": "SUP-SM-088",
   "contentCategories": [
-   "HEALTH"
+   "HEALTH",
+   "OTHER"
   ],
   "module": "day_hour",
   "integration": "INDEPENDENT",
@@ -10938,7 +10955,8 @@
  {
   "id": "SUP-SM-092",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "OTHER"
   ],
   "module": "day_hour",
   "integration": "INDEPENDENT",
@@ -11078,7 +11096,8 @@
  {
   "id": "SUP-SM-096",
   "contentCategories": [
-   "HEALTH"
+   "HEALTH",
+   "KIN_HARM"
   ],
   "module": "day_hour",
   "integration": "INDEPENDENT",

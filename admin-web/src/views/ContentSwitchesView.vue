@@ -29,7 +29,7 @@ async function onToggle(row: ContentSwitch) {
   if (next) {
     try {
       await ElMessageBox.confirm(
-        '确定隐藏「' + row.name + '」吗？此后新生成的测算结果将不再包含这一类的 ' + row.count + ' 条内容。',
+        '确定隐藏「' + row.name + '」吗？此后新生成的测算结果将不再包含这一类的 ' + row.count + ' 条内容。SEO 静态古籍导读页不受影响，需另行重新构建。',
         '隐藏内容',
         { type: 'warning', confirmButtonText: '确认隐藏', cancelButtonText: '取消', confirmButtonClass: 'el-button--danger' },
       )
@@ -64,11 +64,15 @@ onMounted(load)
         </div>
       </template>
       <p class="muted small">每个类别一个隐藏开关，默认关闭（内容照常显示）。打开后立即对新生成的测算结果、深度报告和 PDF 生效，已保存的历史记录不变。同一条目可能属于多个类别，任一类别隐藏即不显示。</p>
+      <el-alert type="warning" show-icon :closable="false" class="mb" title="SEO 静态古籍导读页不受这里的开关控制">
+        6 个公开的古籍导读页默认收录 20 条「旧说摘录」，在这里隐藏后，这些页面仍会公开显示。如需隐藏，请在构建用户站前端时设置环境变量
+        SEO_HIDE_CONTENT（填逗号分隔的类别键，如 SEO_HIDE_CONTENT=SHENSHA,DEATH_DATE npm run build），重新构建并发布。
+      </el-alert>
       <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="mb" />
       <el-table :data="list" row-key="key" stripe empty-text="暂无内容类别">
         <el-table-column label="类别" min-width="240">
           <template #default="{ row }">
-            <b>{{ row.name }}</b>
+            <b>{{ row.name }}</b> <code class="muted small">{{ row.key }}</code>
             <div class="muted small">{{ row.description }}</div>
           </template>
         </el-table-column>

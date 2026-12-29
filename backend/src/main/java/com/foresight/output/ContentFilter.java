@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  */
 public final class ContentFilter {
     public static final String HIDDEN = "该内容暂不展示";
-    private static final Pattern SUMMARY = Pattern.compile("^(.*共命中)(\\d+)(条文档规则：)(.*)(。?)$", Pattern.DOTALL);
+    private static final Pattern SUMMARY = Pattern.compile("^(.*共命中)(\\d+)(条文档规则：)(.*?)(。?)$", Pattern.DOTALL);
     private static final Set<String> SKIP = Set.of("chart", "birth", "options", "question", "profileName", "input", "glyph",
             "classical", "benGua", "bianGua", "ganzhi", "shareToken", "hexagrams", "trigrams");
     private static final ContentCatalog CAT = ContentCatalog.INSTANCE;
@@ -227,8 +227,8 @@ public final class ContentFilter {
             titles.subList(at, at + parts.size()).clear();
             n--;
         }
-        if (titles.isEmpty()) return "本专项暂无匹配的文档规则";
-        return m.group(1) + Math.max(n, 1) + m.group(3) + String.join("、", titles) + m.group(5);
+        if (titles.isEmpty() || n <= 0) return "本专项暂无匹配的文档规则";
+        return m.group(1) + n + m.group(3) + String.join("、", titles) + m.group(5);
     }
 
     private boolean xlr(ObjectNode r) {

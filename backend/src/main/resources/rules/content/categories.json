@@ -101,7 +101,8 @@
   "DTSCW-FQ-029": {
    "module": "bazi",
    "contentCategories": [
-    "FEMALE_NEGATIVE"
+    "FEMALE_NEGATIVE",
+    "KIN_HARM"
    ]
   },
   "DTSCW-FQ-035": {
@@ -113,7 +114,8 @@
   "DTSCW-FQ-032": {
    "module": "bazi",
    "contentCategories": [
-    "DEATH_DATE"
+    "DEATH_DATE",
+    "KIN_HARM"
    ]
   },
   "DTS-HZ-YAO-008": {
@@ -162,7 +164,8 @@
   "LY-B3D1-081": {
    "module": "liuyao",
    "contentCategories": [
-    "DEATH_DATE"
+    "DEATH_DATE",
+    "HEALTH"
    ]
   },
   "LY-B3D1-109": {
@@ -483,6 +486,14 @@
    "module": "meihua",
    "contentCategories": [
     "FEMALE_NEGATIVE"
+   ],
+   "inline": true
+  },
+  {
+   "term": "寡妇之人",
+   "module": "meihua",
+   "contentCategories": [
+    "OTHER"
    ],
    "inline": true
   }

@@ -29,7 +29,8 @@
  {
   "id": "SUP-QT-002",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "dayStem": "甲",
   "monthBranch": "寅",
@@ -89,7 +90,8 @@
  {
   "id": "SUP-QT-004",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "dayStem": "甲",
   "monthBranch": "卯",
@@ -297,7 +299,8 @@
  {
   "id": "SUP-QT-011",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "dayStem": "甲",
   "monthBranch": "丑",
@@ -487,7 +490,8 @@
  {
   "id": "SUP-QT-017",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "OTHER"
   ],
   "dayStem": "丙",
   "monthBranch": "巳",
@@ -578,7 +582,8 @@
  {
   "id": "SUP-QT-020",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "dayStem": "丙",
   "monthBranch": "酉",
@@ -733,7 +738,8 @@
  {
   "id": "SUP-QT-025",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "dayStem": "丁",
   "monthBranch": "午",
@@ -793,7 +799,8 @@
  {
   "id": "SUP-QT-027",
   "contentCategories": [
-   "HEALTH"
+   "HEALTH",
+   "OTHER"
   ],
   "dayStem": "己",
   "monthBranch": "寅",
@@ -913,7 +920,8 @@
  {
   "id": "SUP-QT-031",
   "contentCategories": [
-   "HEALTH"
+   "HEALTH",
+   "DEATH_DATE"
   ],
   "dayStem": "庚",
   "monthBranch": "午",

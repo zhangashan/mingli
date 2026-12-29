@@ -215,7 +215,8 @@
    "topic": "GENERAL",
    "chapter": "指迷賦",
    "contentCategories": [
-    "DEATH_DATE"
+    "DEATH_DATE",
+    "KIN_HARM"
    ],
    "title": "乾坤笔破亏",
    "text": "旧说以乾笔、坤笔分指父母：坤笔破主母早亡，乾笔亏主父先逝。",
@@ -241,7 +242,8 @@
    "topic": "GENERAL",
    "chapter": "花押賦",
    "contentCategories": [
-    "DEATH_DATE"
+    "DEATH_DATE",
+    "KIN_HARM"
    ],
    "title": "无天有地与有天无地",
    "text": "旧说字的上部缺损主父早刑，下部缺损主母先化。",
@@ -280,7 +282,8 @@
    "topic": "HEALTH",
    "chapter": "筆畫長短",
    "contentCategories": [
-    "HEALTH"
+    "HEALTH",
+    "DISASTER"
    ],
    "title": "常字上部写作小",
    "text": "旧说「常」字上部写成「小」，只主家中小孩有灾，不算大害。",
@@ -306,7 +309,8 @@
    "topic": "HOUSEHOLD",
    "chapter": "字画断法",
    "contentCategories": [
-    "DISASTER"
+    "DISASTER",
+    "DEATH_DATE"
    ],
    "title": "破器添砚水",
    "text": "旧说写字时用破损的器具添砚水，主家破人亡。",

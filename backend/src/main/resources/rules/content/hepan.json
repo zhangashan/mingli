@@ -57,7 +57,8 @@
  {
   "id": "SUP-HP-003",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "FEMALE_NEGATIVE"
   ],
   "kind": "MAP",
   "gender": "ANY",
@@ -112,7 +113,8 @@
   "id": "SUP-HP-005",
   "contentCategories": [
    "SHENSHA",
-   "KIN_HARM"
+   "KIN_HARM",
+   "FEMALE_NEGATIVE"
   ],
   "kind": "DAY",
   "gender": "ANY",
@@ -143,7 +145,8 @@
   "id": "SUP-HP-006",
   "contentCategories": [
    "SHENSHA",
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "KIN_HARM"
   ],
   "kind": "DAY",
   "gender": "FEMALE",

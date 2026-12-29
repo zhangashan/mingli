@@ -2,7 +2,8 @@
  {
   "id": "SUP-XL-001",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "KIN_HARM"
   ],
   "anchor": 63,
   "title": "白虎临子孙·补充旧说",
@@ -59,7 +60,8 @@
  {
   "id": "SUP-XL-004",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "anchor": 58,
   "title": "腾蛇临妻财·补充旧说",
@@ -78,7 +80,8 @@
  {
   "id": "SUP-XL-005",
   "contentCategories": [
-   "DISASTER"
+   "DISASTER",
+   "HEALTH"
   ],
   "anchor": 60,
   "title": "腾蛇临自身·补充旧说",
@@ -97,7 +100,8 @@
  {
   "id": "SUP-XL-006",
   "contentCategories": [
-   "DISASTER"
+   "DISASTER",
+   "HEALTH"
   ],
   "anchor": 123,
   "title": "留连宫·补充旧说",
@@ -135,7 +139,8 @@
  {
   "id": "SUP-XL-008",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "DISASTER"
   ],
   "anchor": 311,
   "title": "凶灾·补充旧说",

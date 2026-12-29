@@ -125,13 +125,41 @@ class ContentControlApiTest {
         }
         assertEquals(404, call(HttpMethod.PUT, "/admin/content-switches/NOPE", a, Map.of("hidden", true), null).status());
         assertEquals(400, call(HttpMethod.PUT, "/admin/content-switches/SHENSHA", a, Map.of(), null).status());
+        int audits = audits();
+        ok(HttpMethod.PUT, "/admin/content-switches/SHENSHA", a, Map.of("hidden", false));
+        assertEquals(audits, audits());
         JsonNode on = ok(HttpMethod.PUT, "/admin/content-switches/SHENSHA", a, Map.of("hidden", true));
         assertTrue(on.get("hidden").asBoolean());
         assertEquals("admin", on.get("updatedBy").asText());
-        assertTrue(db.queryForObject("select count(*) from admin_audit_logs where action='UPDATE_CONTENT' and target_id='SHENSHA'", Integer.class) > 0);
+        assertEquals(audits + 1, audits());
+        assertEquals("hidden=false->true", lastAudit());
+        assertEquals(on, ok(HttpMethod.PUT, "/admin/content-switches/SHENSHA", a, Map.of("hidden", true)));
+        assertEquals(audits + 1, audits());
         assertFalse(ids(post("/readings", reading("2001-08-11", "07:30", "MALE", "OVERALL"))).contains("SUP-BZ-001"));
         ok(HttpMethod.PUT, "/admin/content-switches/SHENSHA", a, Map.of("hidden", false));
+        assertEquals(audits + 2, audits());
+        assertEquals("hidden=true->false", lastAudit());
         assertTrue(ids(post("/readings", reading("2001-08-11", "07:30", "MALE", "OVERALL"))).contains("SUP-BZ-001"));
+    }
+
+    int audits() { return db.queryForObject("select count(*) from admin_audit_logs where action='UPDATE_CONTENT' and target_id='SHENSHA'", Integer.class); }
+    String lastAudit() { return db.queryForObject("select detail from admin_audit_logs where action='UPDATE_CONTENT' and target_id='SHENSHA' order by id desc limit 1", String.class); }
+
+    @Test
+    void inlineTermIsStrippedFromCitation() throws Exception {
+        assertTrue(get("/meta/meihua/trigrams").toString().contains("寡妇之人"));
+        hide("OTHER");
+        String t = get("/meta/meihua/trigrams").toString();
+        assertFalse(t.contains("寡妇之人"));
+        assertTrue(t.contains("秀士、山林仙道之人"));
+    }
+
+    @Test
+    void summaryDropsOnlyHiddenRule() throws Exception {
+        var req = reading("2001-12-24", "00:30", "FEMALE", "MARRIAGE");
+        assertEquals("婚姻共命中1条文档规则：辛金冬月见丙。", post("/readings", req).at("/report/summary/text").asText());
+        hide("FEMALE_NEGATIVE");
+        assertEquals("本专项暂无匹配的文档规则", post("/readings", req).at("/report/summary/text").asText());
     }
 
     @Test

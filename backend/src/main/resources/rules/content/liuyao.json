@@ -262,7 +262,8 @@
  {
   "id": "SUP-LY-012",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "DISASTER"
   ],
   "topic": "*",
   "when": [
@@ -285,7 +286,8 @@
  {
   "id": "SUP-LY-013",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "OTHER"
   ],
   "topic": "*",
   "when": [
@@ -584,7 +586,8 @@
  {
   "id": "SUP-LY-024",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "topic": "health",
   "when": [
@@ -1031,7 +1034,8 @@
  {
   "id": "SUP-LY-043",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "KIN_HARM"
   ],
   "topic": "marriage",
   "when": [
@@ -1200,7 +1204,8 @@
  {
   "id": "SUP-LY-050",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "DEATH_DATE"
   ],
   "topic": "annual",
   "when": [
@@ -1292,7 +1297,8 @@
  {
   "id": "SUP-LY-054",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "HEALTH"
   ],
   "topic": "marriage",
   "when": [
@@ -1456,7 +1462,8 @@
  {
   "id": "SUP-LY-061",
   "contentCategories": [
-   "DISASTER"
+   "DISASTER",
+   "DEATH_DATE"
   ],
   "topic": "general",
   "when": [

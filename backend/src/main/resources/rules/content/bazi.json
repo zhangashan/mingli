@@ -829,7 +829,8 @@
  {
   "id": "SUP-BZ-010",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "DISASTER"
   ],
   "topics": [
    "OVERALL"
@@ -955,7 +956,8 @@
   "id": "SUP-BZ-013",
   "contentCategories": [
    "SHENSHA",
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "HEALTH"
   ],
   "topics": [
    "DECADE"
@@ -1075,7 +1077,8 @@
  {
   "id": "SUP-BZ-016",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "DISASTER"
   ],
   "topics": [
    "OVERALL"
@@ -1226,7 +1229,8 @@
  {
   "id": "SUP-BZ-020",
   "contentCategories": [
-   "SHENSHA"
+   "SHENSHA",
+   "DISASTER"
   ],
   "topics": [
    "OVERALL"
@@ -1308,7 +1312,8 @@
  {
   "id": "SUP-BZ-022",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "DEATH_DATE"
   ],
   "topics": [
    "YEAR"
@@ -1338,7 +1343,8 @@
  {
   "id": "SUP-BZ-023",
   "contentCategories": [
-   "DEATH_DATE"
+   "DEATH_DATE",
+   "DISASTER"
   ],
   "topics": [
    "DECADE"
@@ -1491,7 +1497,8 @@
  {
   "id": "SUP-BZ-027",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "FEMALE_NEGATIVE"
   ],
   "topics": [
    "PARENTS"
@@ -1533,7 +1540,8 @@
  {
   "id": "SUP-BZ-028",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "FEMALE_NEGATIVE"
   ],
   "topics": [
    "MARRIAGE"
@@ -1651,7 +1659,8 @@
  {
   "id": "SUP-BZ-031",
   "contentCategories": [
-   "KIN_HARM"
+   "KIN_HARM",
+   "SHENSHA"
   ],
   "topics": [
    "CHILDREN"
@@ -2287,7 +2296,8 @@
  {
   "id": "SUP-BZ-044",
   "contentCategories": [
-   "CHILD_SHA"
+   "CHILD_SHA",
+   "HEALTH"
   ],
   "topics": [
    "HEALTH"
@@ -2813,7 +2823,8 @@
  {
   "id": "SUP-BZ-058",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "DISASTER"
   ],
   "topics": [
    "OVERALL"
@@ -3124,7 +3135,8 @@
  {
   "id": "SUP-BZ-065",
   "contentCategories": [
-   "FEMALE_NEGATIVE"
+   "FEMALE_NEGATIVE",
+   "OTHER"
   ],
   "topics": [
    "MARRIAGE"

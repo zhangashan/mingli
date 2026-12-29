@@ -1333,7 +1333,7 @@ Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布�
 | Method | Path | 鉴权 | 说明 |
 |---|---|---|---|
 | GET | `/api/v1/admin/content-switches` | 管理员 | `[{ key, name, description, hidden, count, modules: [{ module, name, count }], updatedAt, updatedBy }]` |
-| PUT | `/api/v1/admin/content-switches/{key}` | 管理员 | `{ hidden }`，返回该项。缺少 `hidden` 返回 400 / 40001，未知 key 返回 404 / 40401。审计 `UPDATE_CONTENT` |
+| PUT | `/api/v1/admin/content-switches/{key}` | 管理员 | `{ hidden }`，返回该项。缺少 `hidden` 返回 400 / 40001，未知 key 返回 404 / 40401。审计 `UPDATE_CONTENT`，详情如 `hidden=false->true`；值未变化时原样返回，不写审计 |
 
 - 类别：`SHENSHA`、`CHILD_SHA`、`DEATH_DATE`、`FEMALE_NEGATIVE`、`KIN_HARM`、`GAMBLING_FINANCE`、`HEALTH`、`FETAL_SEX`、`MODERN_ANNOTATION`、`DISASTER`、`OTHER`。`hidden` 默认 false，即全部显示。一条可属多个类别，任一隐藏即不输出。
 - 补录条目的 `ruleId` 以 `SUP-` 开头，不参与评分。八字与穷通报告可能在末尾多出 `key` 为 `supplement` 的分节；合盘可能多出 `SUPPLEMENT` 分区；六爻补录的 `category` 为 `supplement`，不计入每区 24 条上限；三命、梅花、测字、小六壬的补录并入原有列表。
