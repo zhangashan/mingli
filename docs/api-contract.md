@@ -817,3 +817,31 @@ CREATE TABLE birthplaces (
 - 若游客会话已被现有过期清理删除但仍残留游客数据，则按数据自身最近时间判断（笔记取 `updated_at`，历史与收藏取 `created_at`）。
 - 只删除仍归属游客（`user_id` 为空）的数据；已登录账号的数据不受影响，游客登录后已转移到账号的数据也不会被清理。
 - 不需要新的数据库迁移。
+
+## 8. 留言反馈（私信式，不公开展示）
+
+数据库迁移 `V50__feedback.sql`：表 `feedback`（id、user_id 游客为空、guest_device_id、ip、type、content、contact、status、admin_note、handled_by、handled_at、created_at），索引 `(user_id, id)`、`(status, created_at)`、`(guest_device_id, created_at)`、`(ip, created_at)`、`(created_at)`；另有锁表 `feedback_rate_lock`（单行 `global`），提交事务先对该行 `SELECT ... FOR UPDATE`，再统计当日条数并写入，保证并发提交不会超出每日上限。
+
+`content`、`contact` 列宽为 VARCHAR(2000)、VARCHAR(200)：业务上限仍是 1000 / 100 个码点，放宽列宽是为了容纳 emoji 等补充平面字符（每个码点占 2 个 UTF-16 单元）。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/feedback` | 登录用户和游客都可用。请求 `{ type, content, contact? }`。`type` 为 `SUGGESTION` / `BUG` / `OTHER`。`content` 纯文本，去掉首尾空白后按码点计 1–1000 字；`contact` 选填，最多 100 字。两者都拒绝控制字符（换行、回车、制表除外）、零宽字符、双向控制符及其他不可见格式字符（含 BOM、软连字符）。HTML 按纯文本保存。返回 `{ id, type, status: "NEW", createdAt }` |
+| GET | `/feedback/mine` | 仅登录用户。返回自己最近 200 条留言 `[{ id, type, content, contact, status, createdAt, handledAt }]`，按 id 倒序，不返回 `admin_note`、`handled_by`。游客或未登录返回 401 |
+| GET | `/admin/feedback` | 需 ADMIN。参数 `status`（NEW/HANDLED）、`type`、`keyword`（匹配内容、联系方式、用户名，最长 64 字符）、`from`、`to`（`YYYY-MM-DD` 或 ISO 日期时间，按北京时间，日期含当天）、`page`（从 0 开始）、`size`（默认 20，最大 100）。返回 `{ list, items, total, page, size }`，每项含 `submitter`：登录用户为用户名，游客为「游客」+ 脱敏设备号（前 3 位 + `***` + 后 3 位） |
+| GET | `/admin/feedback/{id}` | 需 ADMIN。单条详情，含 `adminNote`、`handledBy`、`handledByName`、`handledAt`、`ip`。不存在返回 404 / 40401 |
+| PUT | `/admin/feedback/{id}` | 需 ADMIN。请求 `{ status?, adminNote? }`。改为 `HANDLED` 时写入 `handled_by`、`handled_at`；改回 `NEW` 时清空二者；`adminNote` 传空串表示清空，最多 1000 字并做同样的字符过滤。每次修改写审计日志 `UPDATE_FEEDBACK`（只记录状态变化和备注是否变化，不记录留言或备注原文） |
+
+后台接口鉴权与现有后台接口一致：普通登录用户返回 403 / 40301 并记安全审计 `ADMIN_DENIED`；游客或未登录返回 401 / 40101。
+
+限流（北京时间自然日）：
+
+- 同一登录用户每天最多 5 条。
+- 同一设备（`X-Device-Id`，登录用户和游客都计入）每天最多 5 条。
+- 同一 IP 每天最多 5 条；IPv6 按 /64 网段归并，与现有次数限流口径一致。
+- 全站每天最多 2000 条，可用 `app.feedback.global-daily-limit` 调整。取值说明：单 IP 每天 5 条，2000 条约相当于 400 个不同 IP 各自用满，足以覆盖正常反馈量；同时限制了刷库和后台被垃圾留言淹没的规模。
+- 超出任一上限返回 429 / 42902。
+
+日志只记录留言 ID、类型和提交者类别（user/guest），不记录 `content` 和 `contact` 原文。
+
+新增错误码：429 / 42902 留言提交超出每日上限。校验失败沿用 400 / 40001。已全仓核对，42902 未被本分支及同事分支使用。

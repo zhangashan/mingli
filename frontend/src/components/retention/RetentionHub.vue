@@ -46,6 +46,9 @@ const n = (v: number | null) => (v === null ? '—' : String(v))
       <RouterLink to="/almanac" class="tile">
         <span class="k">干支历与节气</span><span class="v small">今日干支</span><span class="d">年月日干支、农历、节气时刻</span>
       </RouterLink>
+      <RouterLink to="/feedback" class="tile" data-testid="profile-feedback-entry">
+        <span class="k">留言反馈</span><span class="v small">建议与问题</span><span class="d">私信站方，不会公开展示</span>
+      </RouterLink>
     </div>
   </section>
 </template>

@@ -472,7 +472,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 
     <footer class="landing-foot">
       <p class="foot-brand serif">知微札记 · zhiweizj.site</p>
-      <p class="foot-copy muted small">© 2026 知微札记 · zhiweizj.site · 传统历法与古籍研习笔记</p>
+      <p class="foot-copy muted small">© 2026 知微札记 · zhiweizj.site · 传统历法与古籍研习笔记 · <RouterLink to="/feedback" class="foot-link" data-testid="landing-feedback-entry">留言反馈</RouterLink></p>
       <!-- ICP 备案号预留：下号后在此填写，例如「闽ICP备xxxxxxxx号」 -->
       <p class="notice">免责声明：本站内容源自传统历法与古籍文献整理，仅供文化研究与研习参考，不构成医疗、投资、婚育或其他任何决策建议。</p>
     </footer>
@@ -850,6 +850,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 .landing-foot { margin-top: 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-bottom: 8px; }
 .foot-brand { margin: 0; font-size: 15px; letter-spacing: 0.18em; color: var(--ink-2); }
 .foot-copy { margin: 0; letter-spacing: 0.04em; }
+.landing-foot .foot-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .landing-foot .notice { margin: 8px 0 0; max-width: 52em; }
 
 /* Responsive */

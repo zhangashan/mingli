@@ -24,6 +24,7 @@ public enum ErrorCode {
     DEVICE_REGISTERED(409, 40903, "当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录"),
     UNSUPPORTED_TOPIC(422, 42201, "该专项暂不支持"),
     TOO_MANY_REQUESTS(429, 42901, "请求过于频繁"),
+    FEEDBACK_LIMIT(429, 42902, "今天已提交 5 条留言，请明天再试"),
     INTERNAL(500, 50001, "服务器内部错误"),
     RULE_LOAD(500, 50002, "规则库加载或校验失败"),
     MAINTENANCE_MODE(503, 50301, "系统正在维护中，请稍后再试。");

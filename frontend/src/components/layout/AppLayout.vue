@@ -67,6 +67,8 @@ watch(mobile, () => (ui.drawerOpen = false))
         <span>知微札记 · zhiweizj.site</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>传统历法与古籍研习笔记</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <RouterLink to="/feedback" class="foot-link" data-testid="footer-feedback-entry">留言反馈</RouterLink>
         <!-- ICP 备案号预留：下号后在此填写 -->
       </footer>
     </div>
@@ -107,6 +109,7 @@ main { outline: none; }
   margin: 8px 24px 18px; padding: 10px 12px 12px;
   border-top: 1px dashed var(--line); letter-spacing: 0.06em; text-align: center;
 }
+.site-foot .foot-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .site-foot .dot { opacity: 0.55; }
 @media (max-width: 860px) {
   .site-foot { margin: 4px 14px calc(18px + env(safe-area-inset-bottom)); padding-bottom: 10px; font-size: 12px; }

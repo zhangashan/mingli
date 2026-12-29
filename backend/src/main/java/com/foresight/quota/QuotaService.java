@@ -252,7 +252,7 @@ public class QuotaService {
     }
 
     /** IPv6 按 /64 归并，防止同一网段内轮换地址。 */
-    static String ipBucket(String ip) {
+    public static String ipBucket(String ip) {
         if (ip == null || ip.isBlank()) return "unknown";
         String s = ip.trim();
         if (s.indexOf(':') < 0 || !s.matches("^[0-9a-fA-F:.]{2,45}$")) return s;
