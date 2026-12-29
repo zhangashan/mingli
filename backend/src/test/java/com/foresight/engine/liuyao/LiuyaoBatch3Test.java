@@ -57,6 +57,7 @@ class LiuyaoBatch3Test {
             int declared = 0, i = 0;
             List<Rule> loaded = SET.rules.stream().filter(r -> r.module().equals(e.getKey())).toList();
             for (JsonNode r : d.get("rules")) {
+                if (com.foresight.output.ContentRedline.of("liuyao").registered().containsKey(r.get("id").asText())) { if (r.get("evaluable").asBoolean()) declared++; continue; }
                 Rule x = loaded.get(i++);
                 assertEquals(r.get("sourceQuote").asText(), x.quote());
                 assertEquals(r.get("text").asText(), x.text());
@@ -70,7 +71,7 @@ class LiuyaoBatch3Test {
             assertEquals(st.total(), st.evaluable() + st.reference());
             sum += st.total();
         }
-        assertEquals(1064, sum);
+        assertEquals(1060, sum);
         assertEquals(11, E.reference().conflicts().size());
     }
 

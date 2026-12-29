@@ -64,7 +64,7 @@ public class GuestService {
     }
 
     /** Explicit claim. A repeat by the same user succeeds without moving anything again. */
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.Claim claim(Long userId, String token) {
         if (token == null || token.isBlank()) throw new ApiException(ErrorCode.INVALID_GUEST);
         GuestSession g = guests.lockByToken(token).orElseThrow(() -> new ApiException(ErrorCode.INVALID_GUEST));
@@ -78,7 +78,7 @@ public class GuestService {
     }
 
     /** Automatic claim during register/login; invalid or used tokens are ignored. */
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.Claim autoClaim(Long userId, String token) {
         if (token == null || token.isBlank()) return null;
         GuestSession g = guests.lockByToken(token).orElse(null);

@@ -104,7 +104,7 @@ class ReportUnitTest {
             try (Stream<Path> s = Files.walk(root)) {
                 s.filter(Files::isRegularFile).filter(p -> {
                     String x = p.toString().replace('\\', '/');
-                    return !x.contains("/liuyao/") && !x.contains("/meihua/") && !x.contains("/xiaoliuren/") && !x.contains("/sources/");
+                    return !x.endsWith("/rules/redline.json") && !x.contains("/liuyao/") && !x.contains("/meihua/") && !x.contains("/xiaoliuren/") && !x.contains("/sources/");
                 }).forEach(files::add);
             }
         }

@@ -54,15 +54,18 @@ public class HepanEngine {
         return new Hepan.Party(code, rules.text("side." + code), profileId, profileName, chart);
     }
 
-    public Hepan.Result compare(Hepan.Party pa, Hepan.Party pb) {
+    public Hepan.Result compare(Hepan.Party pa, Hepan.Party pb) { return compare(pa, pb, true); }
+
+    /** withTiaoHou 为 false（穷通调候板块关闭）时不输出调候互补。 */
+    public Hepan.Result compare(Hepan.Party pa, Hepan.Party pb, boolean withTiaoHou) {
         Side a = side(pa), b = side(pb);
-        List<Hepan.Section> sections = List.of(
-                section("DAY_MASTER", List.of(dayMaster(a, b))),
-                section("RELATIONS", relations(a, b)),
-                section("TEN_GODS", List.of(tenGod(b, a), tenGod(a, b))),
-                section("TIAO_HOU", List.of(tiaoHou(a, b), tiaoHou(b, a))),
-                section("USEFUL_GOD", List.of(usefulGod(a, b), usefulGod(b, a))),
-                section("PALACE", List.of(palace(a, b))));
+        List<Hepan.Section> sections = new ArrayList<>();
+        sections.add(section("DAY_MASTER", List.of(dayMaster(a, b))));
+        sections.add(section("RELATIONS", relations(a, b)));
+        sections.add(section("TEN_GODS", List.of(tenGod(b, a), tenGod(a, b))));
+        if (withTiaoHou) sections.add(section("TIAO_HOU", List.of(tiaoHou(a, b), tiaoHou(b, a))));
+        sections.add(section("USEFUL_GOD", List.of(usefulGod(a, b), usefulGod(b, a))));
+        sections.add(section("PALACE", List.of(palace(a, b))));
         List<String> notices = new ArrayList<>();
         for (Side s : List.of(a, b)) if (s.pos().size() < 4) notices.add(rules.text("notice.noHour", Map.of("side", s.label())));
         notices.add(rules.text("notice.scope"));

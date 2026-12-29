@@ -186,6 +186,8 @@ public final class CeziRuleSet {
         if (withheld.containsKey(id)) return;
         for (String s : List.of(title, plain, label)) scan(id, s);
         for (Citation c : cs) { if (c.quote() != null) scan(id, c.quote()); scan(id, c.chapter()); }
+        com.foresight.output.ContentRedline redline = com.foresight.output.ContentRedline.of("cezi");
+        if (redline.withhold(id, com.foresight.output.ContentRedline.texts(cs, title, plain, label))) { withheld.put(id, redline.hidden().get(id)); return; }
         into.add(rule);
     }
 
@@ -384,7 +386,7 @@ public final class CeziRuleSet {
     }
 
     private void glyphs() {
-        String[] lines = text(GLYPHS).split("\n", -1);
+        String[] lines = text(GLYPHS).split("\\r?\\n", -1);
         check(lines.length == table.length + 1, "字形表行数不符");
         for (int i = 0; i < table.length; i++) {
             String[] f = lines[i].split("\t", -1);

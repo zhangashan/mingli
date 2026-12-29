@@ -219,7 +219,7 @@ function jump(id: string) {
     </section>
     <section v-else-if="confirmPreview" class="card empty">
       <h2>八字深度报告</h2>
-      <p>汇总总览、格局、穷通调候、大运流年、婚姻、子女、事业、财运与迁移。预览将按一次新测算消耗 1 次。</p>
+      <p>汇总总览、格局、{{ extras.isOn('QIONGTONG') ? '穷通调候、' : '' }}大运流年、婚姻、子女、事业、财运与迁移。预览将按一次新测算消耗 1 次。</p>
       <div class="row"><button type="button" class="btn btn-primary" @click="load(true)">生成预览</button><RouterLink to="/bazi" class="btn">返回排盘</RouterLink></div>
     </section>
     <section v-else-if="error" class="card empty">

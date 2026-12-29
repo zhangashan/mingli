@@ -83,6 +83,8 @@ app:
       guest-per-minute: ${RATE_LIMIT_GUEST_PER_MIN:20}
       api-per-minute: ${RATE_LIMIT_API_PER_MIN:60}
       invite-check-per-minute: ${RATE_LIMIT_INVITE_CHECK_PER_MIN:10}
+      gift-redeem-user-per-minute: ${RATE_LIMIT_GIFT_REDEEM_USER_PER_MIN:5}
+      gift-redeem-ip-per-minute: ${RATE_LIMIT_GIFT_REDEEM_IP_PER_MIN:10}
       login-max-failures: ${LOGIN_MAX_FAILURES:5}
       login-lockout-minutes: ${LOGIN_LOCKOUT_MINUTES:15}
       guest-sessions-per-ip-per-day: ${GUEST_SESSIONS_PER_IP_PER_DAY:20}

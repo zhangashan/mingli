@@ -137,7 +137,7 @@ class LiuyaoAnonymizerTest {
             assertEquals(c.relatedTo().stream().map(titles::get).toList(), c.relatedTitles());
             n += c.relatedTitles().size();
         }
-        assertEquals(825, n);
+        assertEquals(821, n);
         for (SystemConflict c : E.reference().conflicts()) assertEquals(c.ruleIds().stream().map(titles::get).toList(), c.ruleTitles());
         assertTrue(E.reference().conflicts().get(0).note().startsWith(WHO + "（甲）"));
         assertTrue(E.reference().conflicts().get(0).note().contains(WHO + "（丙）"));
@@ -145,7 +145,7 @@ class LiuyaoAnonymizerTest {
 
     @Test
     void allRulesClean() {
-        assertEquals(1745, SET.rules.size());
+        assertEquals(1738, SET.rules.size());
         Scan s = new Scan();
         for (Rule r : SET.rules) s.scan(r.view(List.of(1)));
         SET.xiang.values().forEach(x -> s.scan(x.view(1)));
@@ -161,6 +161,7 @@ class LiuyaoAnonymizerTest {
         Scan s = new Scan();
         for (var mod : LiuyaoLoader.MODULES.values()) {
             for (JsonNode r : OM.readTree(ROOT.resolve("rules/" + mod.getKey()).toFile()).get("rules")) {
+                if (com.foresight.output.ContentRedline.of("liuyao").registered().containsKey(r.get("id").asText())) continue;
                 Rule x = byId.get(r.get("id").asText());
                 String out = x.view(List.of()).condition();
                 for (String k : List.of("summary", "scenario")) {

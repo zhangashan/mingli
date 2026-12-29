@@ -33,13 +33,13 @@ public class DeepReportAssembler {
     private static final ChildrenSchool BASE = ChildrenSchool.ZHENQUAN_GUANSHA;
 
     /** 已校验并补齐默认值的请求。name 为最终展示的姓名。 */
-    public record Plan(Chart chart, String name, boolean hideName, int year, Integer decade, boolean sanming) {
+    public record Plan(Chart chart, String name, boolean hideName, int year, Integer decade, boolean sanming, boolean tiaoHou) {
         public String optionsKey() {
             Birthplace bp = chart.calendar() == null ? null : chart.calendar().birthplace();
             String place = bp == null ? "" : bp.code() + "," + bp.longitude() + "," + bp.name();
             String n = name == null ? "" : name;
             return "y=" + year + "|d=" + decade + "|s=" + sanming + "|h=" + hideName
-                    + "|n=" + n.length() + ":" + n + "|p=" + place.length() + ":" + place;
+                    + "|n=" + n.length() + ":" + n + "|p=" + place.length() + ":" + place + (tiaoHou ? "" : "|t=0");
         }
     }
 
@@ -47,7 +47,10 @@ public class DeepReportAssembler {
     private final ProfileService profiles;
     private final RuleEngine rules;
 
-    public DeepReportAssembler(ChartService charts, ProfileService profiles, RuleEngine rules) {
+    private final BaziModuleHook modules;
+
+    public DeepReportAssembler(ChartService charts, ProfileService profiles, RuleEngine rules, BaziModuleHook modules) {
+        this.modules = modules;
         this.charts = charts; this.profiles = profiles; this.rules = rules;
     }
 
@@ -75,7 +78,7 @@ public class DeepReportAssembler {
         // 姓名只取本次填写或档案名称，绝不回退到账号、昵称或手机号。
         String raw = req.name() != null && !req.name().isBlank() ? req.name() : p == null ? null : p.getName();
         return new Plan(chart, hide ? null : ReportPrivacy.userText(raw), hide, year, d == null ? null : d.index(),
-                Boolean.TRUE.equals(req.includeSanming()));
+                Boolean.TRUE.equals(req.includeSanming()), modules.tiaoHouEnabled());
     }
 
     /** 返回已经过匿名化与现代引文隐藏层的报告。 */
@@ -93,7 +96,7 @@ public class DeepReportAssembler {
         ch.add(one("overview", "总览", new Report(overall.topic(), overall.topicName(), overall.targetYear(), overall.childrenSchool(),
                 overall.ruleSetVersion(), overall.summary(), rest, overall.notices(), null, null, null, overall.sanming())));
         ch.add(one("pattern", "格局", patternReport));
-        ch.add(one("tiaohou", "穷通调候", run(p, Topic.TIAO_HOU, BASE, p.year())));
+        if (p.tiaoHou()) ch.add(one("tiaohou", "穷通调候", run(p, Topic.TIAO_HOU, BASE, p.year())));
         ch.add(new DeepReport.Chapter("luck", "十年大运与流年", List.of(
                 new DeepReport.Part(Topic.DECADE.label, run(p, Topic.DECADE, BASE, null)),
                 new DeepReport.Part(Topic.YEAR.label, run(p, Topic.YEAR, BASE, p.year())))));

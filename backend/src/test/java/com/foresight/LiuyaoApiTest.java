@@ -60,7 +60,7 @@ class LiuyaoApiTest {
     void metaEndpoints() throws Exception {
         JsonNode v = call(get("/api/v1/meta/liuyao/version"), 200).get("data");
         assertEquals("liuyao-1.1.0", v.get("ruleSetVersion").asText());
-        assertEquals(1745, v.get("ruleCount").asInt());
+        assertEquals(1738, v.get("ruleCount").asInt());
         assertEquals(64, v.get("hexagramCount").asInt());
         assertEquals(78, v.get("documentCount").asInt());
         assertEquals(174, v.at("/modules/wangshuaiDongbian").asInt());

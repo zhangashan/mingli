@@ -118,6 +118,12 @@ ReportOverview = {
 建议部署到独立二级域名，例如 `admin.zhiweizj.site`，构建产物 `admin-web/dist/` 放到服务器目录（示例 `/var/www/zhiweizj-admin`）。
 Nginx 只允许白名单 IP 访问；接口只放行 `/api/v1/admin/**`、`/api/v1/auth/**`、`/api/v1/users/me`（精确匹配）三类，其余 `/api/` 请求一律返回 404；放行的接口反向代理到同一后端 `127.0.0.1:8080`。
 
+后端环境文件中的 `CORS_ALLOWED_ORIGINS` 必须同时包含主站与后台域名，修改后重启后端：
+
+```bash
+CORS_ALLOWED_ORIGINS=https://zhiweizj.site,https://admin.zhiweizj.site
+```
+
 ```nginx
 server {
     listen 80;
@@ -139,6 +145,7 @@ server {
 
     root /var/www/zhiweizj-admin;
     index index.html;
+    client_max_body_size 4m;   # 二维码上传，Nginx 默认 1m 不够
 
     include snippets/zhiweizj-admin-security-headers.conf;
 
@@ -203,7 +210,8 @@ server {
 - 后台前端只会请求 `/api/v1/auth/login`、`/api/v1/auth/logout`、`/api/v1/users/me` 和 `/api/v1/admin/**`，另用 `/api/v1/site/contact-qr` 显示二维码图片。
 - 安全响应头（HSTS、CSP、防嵌入等）放在公共片段中。部署前把 `docs/nginx/snippets/zhiweizj-admin-security-headers.conf` 复制到 `/etc/nginx/snippets/`。`/assets/` 内设置了 `Cache-Control`，因此在该 location 内再次 `include`，避免静态资源丢失这些头。上线后在浏览器开发者工具确认无 CSP 报错。
 - 用户站 Nginx 必须对 `/api/v1/admin` 返回 404，否则可以绕过后台域名的 IP 白名单（见《后端交接与部署文档》6.3）。
-- 如后端依据 `X-Forwarded-For` 记录来源 IP，请确认后端只信任本机 Nginx。
+- `client_max_body_size` 设为 `4m`，否则上传超过 1MB 的二维码会被 Nginx 以 413 拒绝。
+- 后端只在请求来自 `TRUSTED_PROXIES`（默认同机回环地址）时采信 `X-Real-IP`、`X-Forwarded-For` 与 `X-Forwarded-Proto`。
 - 用户站 Nginx 可将旧地址 `/admin` 301 到 `https://admin.zhiweizj.site/`（由部署方决定）。
 
 ## 与 feature/quota-invite 的合并说明

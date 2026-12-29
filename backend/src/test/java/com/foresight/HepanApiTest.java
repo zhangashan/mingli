@@ -16,6 +16,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -48,7 +49,7 @@ class HepanApiTest {
 
     @BeforeEach void on() { gate.setEnabled(true); limiter.resetAll(); }
     @AfterEach void off() {
-        db.update("update site_configs set config_value='true' where config_key in ('module_enabled_BAZI','module_enabled_MEIHUA','module_enabled_SANMING')"); gate.setEnabled(false); limiter.resetAll(); }
+        db.update("update site_configs set config_value='true' where config_key in ('module_enabled_BAZI','module_enabled_MEIHUA','module_enabled_SANMING','module_enabled_QIONGTONG')"); gate.setEnabled(false); limiter.resetAll(); }
 
     Who guest() throws Exception {
         Who w = new Who(null, "hp-" + UUID.randomUUID(), "172.20." + SEQ.incrementAndGet() + ".9");
@@ -135,6 +136,21 @@ class HepanApiTest {
         MockHttpServletResponse r = mvc.perform(get("/api/v1" + path).header("X-Real-IP", w.ip()).header("X-Device-Id", w.device())
                 .header("X-Guest-Token", w.guest())).andReturn().getResponse();
         return new Res(r.getStatus(), om.readTree(r.getContentAsString(StandardCharsets.UTF_8)), r.getHeader("X-Quota-Remaining"), r.getHeader("X-Reading-Pass"));
+    }
+
+    static List<String> keys(JsonNode arr) { List<String> k = new ArrayList<>(); arr.forEach(n -> k.add(n.get("key").asText())); return k; }
+
+    @Test
+    void qiongtongOffHidesTiaoHouInHepanAndDeepReport() throws Exception {
+        Who w = guest();
+        assertTrue(keys(ok(call(w, "/readings/hepan", pair(A, B), null)).data().get("sections")).contains("TIAO_HOU"));
+        module("QIONGTONG", false);
+        JsonNode h = ok(call(w, "/readings/hepan", pair(A, B), null)).data();
+        assertEquals(List.of("DAY_MASTER", "RELATIONS", "TEN_GODS", "USEFUL_GOD", "PALACE"), keys(h.get("sections")));
+        assertFalse(h.get("sections").toString().contains("穷通"));
+        List<String> ch = keys(ok(call(w, "/readings/deep-report/preview", Map.of("birth", A), null)).data().get("chapters"));
+        assertEquals(8, ch.size());
+        assertFalse(ch.contains("tiaohou"));
     }
 
     @Test

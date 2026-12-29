@@ -85,6 +85,18 @@ class CeziEngineTest {
     }
 
     @Test
+    void loadsWithCrlf(@TempDir Path dir) throws Exception {
+        Path src = Path.of("src/main/resources/rules/meihua");
+        for (String f : List.of(CeziRuleSet.CORE, CeziRuleSet.DICT, CeziRuleSet.PRACTICE, CeziRuleSet.CONFIG, CeziRuleSet.GLYPHS)) {
+            Files.createDirectories(dir.resolve(f).getParent());
+            Files.writeString(dir.resolve(f), Files.readString(src.resolve(f)).replace("\r\n", "\n").replace("\n", "\r\n"));
+        }
+        CeziRuleSet s = CeziRuleSet.load(dir.toUri().toString());
+        assertEquals(SET.all.keySet(), s.all.keySet());
+        assertEquals(SET.withheld, s.withheld);
+    }
+
+    @Test
     void loaderValidates(@TempDir Path dir) throws Exception {
         String P = CeziRuleSet.PRACTICE, C = CeziRuleSet.CORE, D = CeziRuleSet.DICT;
         assertTrue(tamper(dir, P, n -> ((ObjectNode) n.at("/rules/1")).put("id", "MH-REN-P-001")).contains("重复"));

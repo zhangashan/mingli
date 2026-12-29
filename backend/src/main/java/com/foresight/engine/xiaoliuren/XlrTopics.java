@@ -97,8 +97,8 @@ final class XlrTopics {
         facts.add(new Fact("五星作用", starText(c, y)));
 
         Conclusion main = null;
-        JsonNode onP = t.path("onPalace").get(pn);
-        JsonNode onG = t.path("onGod").get(c.godName(y));
+        JsonNode onP = XlrRules.optional(t.path("onPalace"), pn);
+        JsonNode onG = XlrRules.optional(t.path("onGod"), c.godName(y));
         if (onP != null) { main = conclusion(yn + "临" + pn, onP, "专项"); list.add(main); }
         if (onG != null && !id.equals("LUCKY_DIRECTION")) {
             Conclusion gc = conclusion(c.godName(y) + "临" + (yn.equals(pn) ? pn + "宫" : yn), onG, "专项");
@@ -334,7 +334,8 @@ final class XlrTopics {
             list.add(conclusion(c.godName(y) + "临" + pn, rules.god(c.godName(y)).get("onPalace").get(pn), "六神"));
             if (onS == null && !id.equals("WEALTH")) list.add(starConclusion(c, y));
         }
-        if (main == null) main = list.get(0);
+        if (main == null || main.tags().contains("withheld"))
+            main = list.stream().filter(x -> !x.tags().contains("withheld")).findFirst().orElseGet(() -> palaceMeaning(y));
         if (polarity == null) {
             polarity = main.polarity();
             if (c.starRelation(y).equals("克") && polarity.equals("POSITIVE") && !id.equals("VILLAIN")) polarity = "CAUTION";

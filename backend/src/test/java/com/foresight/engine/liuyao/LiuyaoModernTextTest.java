@@ -39,8 +39,8 @@ class LiuyaoModernTextTest {
             for (String s : new String[]{r.title(), r.text(), r.plain(), r.descriptive(), r.x() == null ? null : r.x().note(), r.x() == null ? null : r.x().chapter()})
                 if (ModernRewrites.LIUYAO.find(s) != null || (s != null && LiuyaoRuleSet.REWRITTEN_DESC.containsKey(s))) { rewritten++; break; }
         }
-        assertEquals(1135, modern);
-        assertEquals(610, classic);
+        assertEquals(1132, modern);
+        assertEquals(606, classic);
         assertTrue(rewritten > 300, "改写条数 " + rewritten);
         SET.xiang.values().forEach(x -> o.scan(OM.valueToTree(x.view(1))));
         o.scan(OM.valueToTree(E.reference()));

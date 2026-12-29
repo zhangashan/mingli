@@ -51,7 +51,8 @@ public class AuthService {
         PasswordPolicy.validate(pw, field);
     }
 
-    @Transactional
+    // 自动认领游客数据要求 READ COMMITTED，见 RecordQuota.trimForClaim
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.Auth register(Requests.Register req, String guestToken, String clientIp) {
         if (!site.registrationEnabled()) throw new ApiException(ErrorCode.REGISTRATION_CLOSED);
         captchaVerifier.verify(req.captchaToken(), clientIp);
@@ -110,7 +111,7 @@ public class AuthService {
         return new ApiException(ErrorCode.USERNAME_EXISTS);
     }
 
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Responses.Auth login(Requests.Login req, String guestToken, String clientIp) {
         rateLimiter.checkLoginLockout(clientIp, req.username());
         User u = users.findByUsername(req.username()).orElse(null);

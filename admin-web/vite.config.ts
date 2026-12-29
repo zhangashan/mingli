@@ -5,7 +5,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-// 独立后台：部署在独立二级域名根路径（base '/'），开发端口 5175，不与用户站 5173 冲突
+// 独立后台：部署在独立二级域名根路径（base '/'），开发端口 5175，不与用户站 5174 冲突
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const proxy = {

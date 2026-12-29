@@ -1,8 +1,20 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { authApi, guestApi, userApi, type AuthResult, type ClaimResult, type UserMe } from '@/api'
+import { ApiError } from '@/api/http'
 import { session } from '@/api/session'
 import { getOrCreateDeviceId } from '@/utils/device'
+
+/** 认领遇到 5xx 或网络错误时重试一次；游客令牌失效等 4xx 不重试。 */
+async function claimWithRetry(): Promise<ClaimResult | null> {
+  try {
+    return await guestApi.claim()
+  } catch (e) {
+    if (e instanceof ApiError && e.status >= 400 && e.status < 500) return null
+    await new Promise((r) => setTimeout(r, 200 + Math.random() * 300))
+    return guestApi.claim().catch(() => null)
+  }
+}
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(session.accessToken)
@@ -21,7 +33,7 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = result.accessToken
     let claimed = result.claimed
     if (hadGuest && !claimed) {
-      claimed = await guestApi.claim().catch(() => null)
+      claimed = await claimWithRetry()
     }
     session.guestToken = null
     lastClaim.value = claimed

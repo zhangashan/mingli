@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const rules = path.resolve(here, '../../backend/src/main/resources/rules')
 const out = path.join(here, 'data/classics.json')
-const text = (f) => fs.readFileSync(path.join(rules, f), 'utf8')
+const readLf = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')
+const text = (f) => readLf(path.join(rules, f))
 const json = (f) => JSON.parse(text(f))
 
 // 原文件以「．」断句，这里统一为逗号与句号；个别卦辞省去了与卦名重合的首字，按通行本补回。
@@ -72,14 +73,17 @@ export function extract() {
   }
 }
 
+const serialize = () => JSON.stringify(extract(), null, 1) + '\n'
+/** 比较时忽略 CRLF 与 LF 的差异。 */
+export const classicsInSync = () => readLf(out) === serialize()
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const data = JSON.stringify(extract(), null, 1) + '\n'
   if (process.argv.includes('--check')) {
-    if (fs.readFileSync(out, 'utf8') !== data) { console.error('classics.json 与后端规则资源不一致，请运行 npm run seo:extract'); process.exit(1) }
+    if (!classicsInSync()) { console.error('classics.json 与后端规则资源不一致，请运行 npm run seo:extract'); process.exit(1) }
     console.log('classics.json 与后端规则资源一致')
   } else {
     fs.mkdirSync(path.dirname(out), { recursive: true })
-    fs.writeFileSync(out, data)
+    fs.writeFileSync(out, serialize())
     console.log('已写入 ' + out)
   }
 }

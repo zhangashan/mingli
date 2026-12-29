@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * fortune_records 的每人条数与字节上限。所有写入先锁住所有者行，再统计用量。
- * 调用方事务须为 READ COMMITTED，或在加锁后使用当前读，否则 MySQL 可重复读快照会低估用量。
+ * 调用方事务须为 READ COMMITTED，否则 MySQL 可重复读快照会低估用量。
  */
 @Component
 public class RecordQuota {
@@ -78,16 +78,17 @@ public class RecordQuota {
 
     /**
      * 游客记录并入账号前，删去超出账号上限的部分（保留较新的）。
-     * 认领事务可能已建立快照，这里用当前读。
+     * 调用方已锁住游客行，这里再锁用户行，同一所有者的写入因此串行。
+     * 调用方事务须为 READ COMMITTED；不对 fortune_records 做范围加锁，否则间隙锁会让不同用户的并发认领死锁。
      */
     void trimForClaim(long guestId, long userId) {
         List<Integer> guest = db.queryForList("select stored_bytes from fortune_records where guest_session_id = ?", Integer.class, guestId);
         if (guest.isEmpty()) return;
         db.queryForList("select id from users where id = ? for update", Long.class, userId);
         Limits l = limits;
-        List<Integer> mine = db.queryForList("select stored_bytes from fortune_records where user_id = ? for update", Integer.class, userId);
+        List<Integer> mine = db.queryForList("select stored_bytes from fortune_records where user_id = ?", Integer.class, userId);
         long rows = mine.size(), bytes = mine.stream().mapToLong(Integer::longValue).sum();
-        List<long[]> moving = db.query("select id, stored_bytes from fortune_records where guest_session_id = ? order by id desc for update",
+        List<long[]> moving = db.query("select id, stored_bytes from fortune_records where guest_session_id = ? order by id desc",
                 (rs, i) -> new long[]{rs.getLong(1), rs.getLong(2)}, guestId);
         for (long[] m : moving) {
             if (rows + 1 <= l.userRows() && bytes + m[1] <= l.userBytes()) { rows++; bytes += m[1]; continue; }

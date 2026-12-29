@@ -108,7 +108,7 @@ class ApiIntegrationTest {
         assertEquals(13, get("/meta/topics", Who.NONE).size());
         JsonNode v = get("/meta/rules/version", Who.NONE);
         assertEquals("2.1.0", v.get("version").asText());
-        assertEquals(482, v.get("ruleCount").asInt());
+        assertEquals(471, v.get("ruleCount").asInt());
     }
 
     @Test

@@ -12,8 +12,8 @@ const liuyaoStats = computed(() => {
   return s ? `${fmtCount(s.rules)} 条规则 · ${s.hexagrams} 卦 / ${s.hexagrams * 6} 爻 · ${fmtCount(s.documents)} 份文献 · ${fmtCount(s.citations)} 处原文引文` : '64 卦 / 384 爻'
 })
 /** 前七部典籍的固定统计，加上动态取得的六爻文献统计 */
-const BASE_RULES = 3431
-const BASE_CITATIONS = 4475
+const BASE_RULES = 3495
+const BASE_CITATIONS = 4580
 const totalRules = computed(() => fmtCount(BASE_RULES + (ly.value?.rules ?? 0)))
 const totalCitations = computed(() => fmtCount(BASE_CITATIONS + (ly.value?.citations ?? 0)))
 
@@ -24,7 +24,7 @@ const books = [
     title: '《子平真诠》',
     author: '清·沈孝瞻原著，某知名大师评注',
     role: '规则主干',
-    citations: 299,
+    citations: 362,
     scope: '覆盖月令用神、八格成败救应、相神喜忌、杂气调候与各格取运。',
     note: '',
     excluded: '',
@@ -35,7 +35,7 @@ const books = [
     title: '《原注滴天髓》',
     author: '',
     role: '旺衰气象与六亲',
-    citations: 175,
+    citations: 221,
     scope: '通神论（旺衰、中和、源流、通关、清浊、寒暖燥湿）与六亲论、何知章、岁运贞元。',
     note: '',
     excluded: '',
@@ -57,10 +57,10 @@ const books = [
     title: '《渊海子平》',
     author: '',
     role: '常规专项补充',
-    citations: 75,
+    citations: 71,
     scope: '仅纳入健康倾向（十干脏腑与五行病象，以“健康倾向/需留意”表述）、性情、父母、兄弟、妻妾、子息、女命与太岁岁运等常规专项。',
     note: '',
-    excluded: '已排除神煞、小儿关煞、死期断语及机械定子女数。',
+    excluded: '已排除神煞、小儿关煞、死期断语、贬损女性的断语及机械定子女数。',
   },
   {
     seal: '穷通',
@@ -122,7 +122,7 @@ const CN_IDX = ['一', '二', '三', '四', '五', '六', '七', '八']
         <div class="stat"><b class="serif">{{ totalCitations }}</b><span>处原文引文</span></div>
         <div class="stat wide"><b class="serif">6</b><span>大研习体系</span></div>
       </div>
-      <p class="muted">子平格局体系以四部典籍为据，共 407 条规则、637 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录小六壬相关文献（6 种起课法、31 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。另收录《梅花易数》（宋·邵雍）401 条规则，含起卦法、体用生克、18 类专题断语与应期外应参考，并附八卦万物类象与六十四卦辞典，合计 857 处原文引文。<template v-if="ly">又汇集六爻纳甲文献 {{ fmtCount(ly.documents) }} 份、{{ fmtCount(ly.rules) }} 条规则、{{ fmtCount(ly.citations) }} 处原文引文。连同上述 7 部典籍，全站合计 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文。</template><template v-else>上述 7 部典籍共 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文（未含六爻文献）。</template>每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。</p>
+      <p class="muted">子平格局体系以四部典籍为据，共 471 条规则、742 处原文引文，覆盖总览、流年、十年大运、婚姻、子女、事业、财运、父母、兄弟、健康、性情、迁移与外出十二项专项。《穷通宝鉴》（《栏江网》）另成独立调候取用，120 组、808 条规则、1166 处原文引文。另收录小六壬相关文献（6 种起课法、29 项生活占断）。《三命通会》（明·万民英）已接入 1,815 条规则、1,815 处原文引文，其中独立板块 1,651 条（六十甲子日时断、纳音五行、特殊外格），专题增强 164 条。另收录《梅花易数》（宋·邵雍）401 条规则，含起卦法、体用生克、18 类专题断语与应期外应参考，并附八卦万物类象与六十四卦辞典，合计 857 处原文引文。<template v-if="ly">又汇集六爻纳甲文献 {{ fmtCount(ly.documents) }} 份、{{ fmtCount(ly.rules) }} 条规则、{{ fmtCount(ly.citations) }} 处原文引文。连同上述 7 部典籍，全站合计 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文。</template><template v-else>上述 7 部典籍共 {{ totalRules }} 条规则、{{ totalCitations }} 处原文引文（未含六爻文献）。</template>每条结论均由规则模板生成，并附书名、篇章、行号与原文摘录。原文摘录保留原字。各规则库加载时统一筛查，不输出神煞、死期与寿夭断语、贬损女性的表述、胎儿性别预测、今人批注及股票彩票赌博内容；六爻与小六壬的六神、六爻旬空、小六壬空亡宫及八字中的羊刃格局等本法内容保留。</p>
       <ol class="books">
         <li v-for="(b, i) in books" :key="b.title" class="book">
           <span class="binding" aria-hidden="true"><i v-for="n in 4" :key="n" /></span>

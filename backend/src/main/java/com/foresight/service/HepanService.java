@@ -16,12 +16,16 @@ public class HepanService {
     private final ChartService charts;
     private final ProfileService profiles;
 
-    public HepanService(HepanEngine engine, ChartService charts, ProfileService profiles) {
+    private final com.foresight.admin.ModuleSwitchService modules;
+
+    public HepanService(HepanEngine engine, ChartService charts, ProfileService profiles, com.foresight.admin.ModuleSwitchService modules) {
+        this.modules = modules;
         this.engine = engine; this.charts = charts; this.profiles = profiles;
     }
 
     public Hepan.Result compare(Caller c, Hepan.Request req) {
-        return engine.compare(party(c, "A", "partyA", req.partyA()), party(c, "B", "partyB", req.partyB()));
+        return engine.compare(party(c, "A", "partyA", req.partyA()), party(c, "B", "partyB", req.partyB()),
+                modules.enabled(com.foresight.admin.ModuleSwitchService.Module.QIONGTONG));
     }
 
     private Hepan.Party party(Caller c, String side, String field, Hepan.PartyInput in) {

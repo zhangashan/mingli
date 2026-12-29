@@ -91,8 +91,8 @@ async function submitCreate() {
     ElMessage.error('可用总次数须为正整数，或选择不限')
     return
   }
-  if (form.code && !/^[A-Za-z0-9_-]{4,32}$/.test(form.code.trim())) {
-    ElMessage.error('自定义码须为 4–32 位字母、数字、下划线或短横线')
+  if (form.code && !/^[A-Za-z0-9_-]{8,32}$/.test(form.code.trim())) {
+    ElMessage.error('自定义码须为 8–32 位字母、数字、下划线或短横线')
     return
   }
   if (form.range && form.range[0] > form.range[1]) {
@@ -276,7 +276,7 @@ onMounted(load)
             <div class="muted small tip">留空表示长期有效</div>
           </el-form-item>
           <el-form-item label="自定义码">
-            <el-input v-model="form.code" maxlength="32" placeholder="留空则自动生成" style="width: 240px" />
+            <el-input v-model="form.code" maxlength="32" placeholder="8–32 位，留空则自动生成" style="width: 240px" />
           </el-form-item>
           <el-form-item v-if="!form.code.trim()" label="生成数量">
             <el-input-number v-model="form.quantity" :min="1" :max="500" :precision="0" />

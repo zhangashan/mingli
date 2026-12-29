@@ -997,6 +997,7 @@ CREATE TABLE birthplaces (
 | XIAOLIUREN | `POST /xiaoliuren/divine`、`GET /xiaoliuren/meta`、`GET /xiaoliuren/strokes` |
 
 - batch 中只要有一个非 TIAO_HOU 专项就要求 BAZI 开启，只要含 TIAO_HOU 就要求 QIONGTONG 开启。
+- QIONGTONG 关闭时，`POST /readings/hepan` 不返回 `TIAO_HOU` 分节，深度报告的预览与 PDF 不含 `tiaohou` 章，接口本身仍可用。
 - 不受开关影响：历史记录的列表、详情、分享查看，档案，`GET /meta/birthplaces`。
 - 专项名无法识别时仍按原有错误返回。
 
@@ -1206,7 +1207,7 @@ CREATE TABLE birthplaces (
 | GET | `/admin/feedback/{id}` | 需 ADMIN。单条详情，含 `adminNote`、`handledBy`、`handledByName`、`handledAt`、`ip`。不存在返回 404 / 40401 |
 | PUT | `/admin/feedback/{id}` | 需 ADMIN。请求 `{ status?, adminNote? }`。改为 `HANDLED` 时写入 `handled_by`、`handled_at`；改回 `NEW` 时清空二者；`adminNote` 传空串表示清空，最多 1000 字并做同样的字符过滤。每次修改写审计日志 `UPDATE_FEEDBACK`（只记录状态变化和备注是否变化，不记录留言或备注原文） |
 
-后台接口鉴权与现有后台接口一致：普通登录用户返回 403 / 40301 并记安全审计 `ADMIN_DENIED`；游客或未登录返回 401 / 40101。
+后台接口鉴权与现有后台接口一致：普通登录用户返回 403 / 40300 并记安全审计 `ADMIN_DENIED`；游客或未登录返回 401 / 40101。
 
 限流（北京时间自然日）：
 
@@ -1256,7 +1257,7 @@ CREATE TABLE birthplaces (
 }
 ```
 
-章节依次为 `overview` 总览、`pattern` 格局、`tiaohou` 穷通调候、`luck` 十年大运与流年（DECADE + YEAR）、`marriage`、`children`（官煞派 + 食伤派）、`career`、`wealth`、`migration`。`report` 即 2.6 的 `Report`。格局章取 `OVERALL` 中 key 为 `pattern` 的分节，总览章保留其余分节和原摘要。隐藏姓名或无姓名时 `profileName` 为 null。
+章节依次为 `overview` 总览、`pattern` 格局、`tiaohou` 穷通调候、`luck` 十年大运与流年（DECADE + YEAR）、`marriage`、`children`（官煞派 + 食伤派）、`career`、`wealth`、`migration`。QIONGTONG 板块关闭时省略 `tiaohou`。`report` 即 2.6 的 `Report`。格局章取 `OVERALL` 中 key 为 `pattern` 的分节，总览章保留其余分节和原摘要。隐藏姓名或无姓名时 `profileName` 为 null。
 
 **`POST /readings/deep-report/quote`**：`{ enabled, cost, remaining, freeUntil, freeHours }`。不扣次。`freeUntil` 非空表示处于免重复扣次期。
 
@@ -1326,3 +1327,9 @@ Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布�
 - S-01：免扣续看按凭证的命盘指纹加专题、目标年份、大运步序、是否含三命、流派去重，命中时返回库中已存的命盘与报告。真太阳时未生效（未开启、时辰不详或四柱输入）时，测算忽略出生地，入库的是去掉出生地后的输入。档案和偏好设置不受影响。
 - S-01：测算记录（`fortune_records`）每个登录用户最多 2000 条、32 MB，每个游客最多 300 条、8 MB。超出上限时，免扣请求照常返回结果但不保存（`recordId` 为 null，`saved` 为 false）。付费请求（以及关闭次数限制时的请求）淘汰最旧的未收藏、未分享记录后保存；没有可淘汰的记录时同样只返回结果、不保存。游客记录并入账号时，超出账号上限的较旧游客记录不再转移。
 - R-09 补充：路径中含分号（含 `%3B`、`%253B`）的请求一律返回 400 / 40001，查询串不受影响。
+
+## 17. 内容红线
+
+- 各规则库加载时按 `backend/src/main/resources/rules/redline.json` 隐藏命中红线的条目，响应结构不变，`ruleCount` 等计数为隐藏后的数量。
+- 八字对外 471 条，六爻对外 1738 条。小六壬对外 29 个占项，`FIRSTBORN`、`PREGNANCY` 不再出现在 `GET /xiaoliuren/meta`，请求这两个占项返回 400。
+- 已保存的历史记录不回改。

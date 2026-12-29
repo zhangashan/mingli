@@ -6,7 +6,7 @@ Vue 3 + TypeScript + Vite + Vue Router + Pinia + axios。
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
+npm run dev       # http://localhost:5174
 npm run build     # vue-tsc --noEmit + vite build
 npm run preview   # http://localhost:4173
 ```

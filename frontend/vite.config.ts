@@ -10,7 +10,8 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [vue()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-    server: { port: 5173, host: true, proxy },
+    // 固定 5174，不占用其他项目的 5173；端口被占时直接报错
+    server: { port: 5174, strictPort: true, host: true, proxy },
     preview: { port: 4173, proxy },
   }
 })

@@ -17,15 +17,15 @@ const PRIVATE = ['/api/', '/admin', '/profile', '/history', '/invite', '/auth', 
 
 if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('请先执行 vite build')
 if (fs.existsSync(rules)) {
-  const { extract } = await import('./extract.mjs')
-  if (fs.readFileSync(path.join(here, 'data/classics.json'), 'utf8') !== JSON.stringify(extract(), null, 1) + '\n')
+  const { classicsInSync } = await import('./extract.mjs')
+  if (!classicsInSync())
     throw new Error('seo/data/classics.json 与后端规则资源不一致，请运行 npm run seo:extract')
 }
 
 const pages = buildPages()
 const byPath = new Map(pages.map((p) => [p.path, p]))
 if (byPath.size !== pages.length) throw new Error('存在重复路径')
-const css = fs.readFileSync(path.join(here, 'style.css'), 'utf8').replace(/\n/g, '')
+const css = fs.readFileSync(path.join(here, 'style.css'), 'utf8').replace(/\r?\n/g, '')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const org = { '@type': 'Organization', name: SITE_NAME, url: SITE + '/' }
 

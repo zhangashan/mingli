@@ -45,7 +45,7 @@ class XiaoLiuRenApiTest {
         assertEquals("不知名著作", d.get("book").asText());
         assertEquals(6, d.get("palaces").size());
         assertEquals(6, d.get("modes").size());
-        assertEquals(31, d.get("topics").size());
+        assertEquals(29, d.get("topics").size());
     }
 
     @Test

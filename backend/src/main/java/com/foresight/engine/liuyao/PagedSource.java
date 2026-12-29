@@ -53,7 +53,7 @@ final class PagedSource {
     boolean contains(Loc l, String quote, boolean wildcard) {
         StringBuilder w = new StringBuilder();
         if (l.lines()) {
-            if (lines == null) lines = raw.split("\n", -1);
+            if (lines == null) lines = raw.split("\\r?\\n", -1);
             if (l.to() > lines.length) return false;
             for (int i = l.from(); i <= l.to(); i++) w.append(squeeze(lines[i - 1]));
         } else {
