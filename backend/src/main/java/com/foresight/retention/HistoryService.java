@@ -35,7 +35,7 @@ import java.util.*;
 public class HistoryService {
     private static final Logger log = LoggerFactory.getLogger(HistoryService.class);
     public static final int MAX_PER_OWNER = 500;
-    /** HEPAN（合盘）为预留板块：可筛选、可存储、可展示；自动记录与重新打开待与合盘分支合并后接通。 */
+    /** HEPAN（合盘）在历史中单独归类，开关跟随 BAZI 板块。 */
     public static final List<String> MODULES = List.of("BAZI", "SANMING", "QIONGTONG", "MEIHUA", "LIUYAO", "XIAOLIUREN", "HEPAN");
     public static final Map<String, String> MODULE_NAMES = Map.of(
             "BAZI", "八字", "SANMING", "三命通会", "QIONGTONG", "穷通调候",
@@ -79,7 +79,8 @@ public class HistoryService {
         if (!owned(c)) return null;
         try {
             GeneratedKeyHolder kh = new GeneratedKeyHolder();
-            String in = write(input), out = write(result);
+            // 引文隐藏、来源改写等规则依赖 DTO 类型，必须在序列化前按测算接口同一套规则改写
+            String in = write(input), out = write(OutputRewriter.INSTANCE.rewrite(result));
             db.update(con -> {
                 PreparedStatement ps = con.prepareStatement("insert into reading_history (user_id, guest_session_id, module, topic, title, "
                         + "input_summary, result_summary, record_id, input_json, result_json, created_at) values (?,?,?,?,?,?,?,?,?,?,?)",
@@ -88,9 +89,9 @@ public class HistoryService {
                 ps.setObject(2, c.guestId());
                 ps.setString(3, module);
                 ps.setString(4, cut(topic, 32));
-                ps.setString(5, cut(title, 120));
+                ps.setString(5, cut(OutputRewriter.INSTANCE.typed(title), 120));
                 ps.setString(6, cut(inputSummary, 500));
-                ps.setString(7, cut(resultSummary, 500));
+                ps.setString(7, cut(OutputRewriter.INSTANCE.typed(resultSummary), 500));
                 ps.setObject(8, recordId);
                 ps.setString(9, in);
                 ps.setString(10, out);
@@ -193,18 +194,32 @@ public class HistoryService {
         return join(" ", m.solarDate() == null ? null : "公历 " + m.solarDate(), lunar, m.hourName());
     }
 
-    public void recordXiaoliuren(Caller c, XiaoLiuRen.DivineRequest req, XiaoLiuRen.DivineResult r) {
-        if (!owned(c) || r == null) return;
+    public void recordXiaoliuren(Caller c, XiaoLiuRen.DivineRequest req, XiaoLiuRen.DivineResult raw) {
+        if (!owned(c) || raw == null) return;
+        XiaoLiuRen.DivineResult r = OutputRewriter.INSTANCE.typed(raw);
         String summary = r.summary() == null ? null : join("：", r.summary().title(), r.summary().verdict());
         insert(c, "XIAOLIUREN", r.topic(), join(" · ", r.modeName(), r.topicName()),
                 join(" · ", momentText(r.moment()), r.question()),
-                summary, null, req, r);
+                summary, null, req, raw);
     }
 
-    /**
-     * 预留：记录一次合盘。partyA / partyB 为甲乙两方的输入摘要。
-     * 合盘分支合并后由 POST /readings/hepan 调用；当前主线没有该接口，因此暂不自动记录。
-     */
+    /** 记录一次合盘：甲乙两方摘要、请求与结果快照。 */
+    public void recordHepan(Caller c, Hepan.Request req, Hepan.Result r) {
+        if (!owned(c) || r == null) return;
+        List<String> titles = new ArrayList<>();
+        if (r.sections() != null) for (Hepan.Section s : r.sections()) if (s.items() != null && !s.items().isEmpty()) titles.add(s.title());
+        recordHepan(c, partyText(req.partyA(), r.partyA()), partyText(req.partyB(), r.partyB()),
+                titles.isEmpty() ? "合盘对照" : "对照：" + String.join("、", titles), req, r);
+    }
+
+    private static String partyText(Hepan.PartyInput in, Hepan.Party p) {
+        Chart ch = p.chart();
+        String who = in.birth() != null ? birthText(in.birth(), null)
+                : join(" ", p.profileName(), ch.gender() == null ? null : "MALE".equals(ch.gender().name()) ? "男" : "女");
+        return join(" · ", who, ch.pillarsText());
+    }
+
+    /** partyA / partyB 为甲乙两方的输入摘要。 */
     public void recordHepan(Caller c, String partyA, String partyB, String resultSummary, Object input, Object result) {
         if (!owned(c)) return;
         String a = cut(partyA, 250), b = cut(partyB, 250);
@@ -276,7 +291,7 @@ public class HistoryService {
 
     /**
      * 重新打开：直接返回保存时的结果快照，不重新计算、不扣次数。
-     * 八字类（八字、穷通、三命）另按现有机制补发 X-Reading-Pass，便于继续切换专题而不重复扣次。
+     * 八字类（八字、穷通、三命）另按现有机制补发 X-Reading-Pass，便于继续切换专题而不重复扣次；合盘补发双盘凭证。
      */
     @Transactional(readOnly = true)
     public HistoryDetail open(Caller c, long id, HttpServletRequest req, HttpServletResponse res) {
@@ -290,7 +305,18 @@ public class HistoryService {
             Integer n = db.queryForObject("select count(*) from fortune_records where id = ?", Integer.class, recordId);
             recordAvailable = n != null && n > 0;
         }
-        // HEPAN 的续看凭证绑定甲乙两张盘（合盘分支的 pairFingerprint），待合并后接通，这里暂不补发凭证。
+        // 合盘补发绑定甲乙两张盘的凭证，与单盘凭证不通用。
+        if ("HEPAN".equals(module) && result != null) {
+            try {
+                JsonNode a = result.at("/partyA/chart"), b = result.at("/partyB/chart");
+                if (a.isObject() && b.isObject()) {
+                    gate.grantForHepan(c, req, res, om.treeToValue(a, Chart.class), om.treeToValue(b, Chart.class));
+                    pass = res.getHeader(ReadingGate.PASS_HEADER);
+                }
+            } catch (Exception e) {
+                log.debug("grant hepan pass failed: {}", e.toString());
+            }
+        }
         if (("BAZI".equals(module) || "QIONGTONG".equals(module) || "SANMING".equals(module)) && result != null) {
             try {
                 JsonNode chartNode = result.get("chart");
@@ -306,8 +332,8 @@ public class HistoryService {
         }
         Object created = row.get("created_at");
         LocalDateTime t = created instanceof Timestamp ts ? ts.toLocalDateTime() : (LocalDateTime) created;
-        // 与测算接口一致：输出前统一匿名化
-        JsonNode safeResult = result == null ? null : om.valueToTree(OutputRewriter.INSTANCE.rewrite(om.convertValue(result, Object.class)));
+        // 快照写入时已按测算接口的规则改写，这里原样返回，避免二次改写
+        JsonNode safeResult = result;
         return new HistoryDetail(id, module, MODULE_NAMES.get(module), str(row.get("topic")), str(row.get("title")),
                 str(row.get("input_summary")), str(row.get("result_summary")), recordId, recordAvailable,
                 str(row.get("party_a_summary")), str(row.get("party_b_summary")),

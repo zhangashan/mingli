@@ -242,6 +242,13 @@ public class ReadingGate {
         return out;
     }
 
+    /** 重新打开合盘历史时补发绑定甲乙两张盘的凭证。 */
+    public void grantForHepan(Caller c, HttpServletRequest req, HttpServletResponse res, Chart a, Chart b) {
+        if (!enabled) return;
+        String owner = c.isUser() ? "u:" + c.userId() : guestOwner(ClientIpResolver.resolve(req), device(req));
+        res.setHeader(PASS_HEADER, passes.issue(owner, ReadingPass.pairFingerprint(a, b)));
+    }
+
     /** 打开本人已保存的记录时补发凭证，便于从历史记录继续切换专题。 */
     public void grantFor(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<Chart> chart) {
         if (!enabled) return;

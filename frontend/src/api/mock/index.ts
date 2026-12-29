@@ -153,7 +153,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const m = (re: RegExp) => path.match(re)
   let r: RegExpMatchArray | null
 
-  if (path === '/readings/hepan') fail(40401, 'Mock 模式不支持八字合盘，请切换到真实后端')
+  if (path === '/readings/hepan') fail(40401, '该功能暂不可用')
   const t25 = handleT25(method, path, body ?? {}, q, user, fail)
   if (t25) return t25.value
   if (path === '/announcements' || path.startsWith('/announcements/')) return handleNotices(path, q, fail)

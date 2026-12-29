@@ -46,7 +46,7 @@ CREATE DATABASE IF NOT EXISTS foresight DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 
 ## 八字深度报告 PDF 导出
 
-接口与计费见 `docs/api-contract.md` 第 7 节。代码在 `com.foresight.report`，样式在 `src/main/resources/report/deep-report.css`，迁移为 `V20__report_pdf.sql`。
+接口与计费见 `docs/api-contract.md` 第 13 节。代码在 `com.foresight.report`，样式在 `src/main/resources/report/deep-report.css`，迁移为 `V20__report_pdf.sql`。
 
 ### 依赖与许可证
 
@@ -64,22 +64,22 @@ CREATE DATABASE IF NOT EXISTS foresight DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 
 ### 板块开关 BAZI 接入点
 
-`com.foresight.report.BaziModuleHook.require()` 是预留调用点，`DeepReportService` 的预览、报价、导出三个入口都会在计算和扣次前调用它。目前为空实现。与板块开关分支合并后，在该类注入开关服务，把方法体换成 `modules.require("BAZI")`（常量 `BaziModuleHook.MODULE`）。
+`com.foresight.report.BaziModuleHook` 调用 `ModuleSwitchService.require(BAZI)`，`DeepReportService` 的预览、报价、导出三个入口都会在计算和扣次前检查；`includeSanming = true` 时还要求 SANMING 开启。
 
 ### 运维
 
 - 限流与超时参数见 `application.yml` 的 `app.report-pdf`，计数在单实例内存中。Nginx `proxy_read_timeout` 应大于 `REPORT_PDF_TIMEOUT`。
 - 免扣记录存 MySQL，每天 03:45 清理过期行。
-- 迁移号为 V20。若并行分支的 V8–V19 晚于本迁移上线，Flyway 会因乱序拒绝启动，需先合并这些迁移再发布，或临时开启 `spring.flyway.out-of-order`。
+- 迁移号为 V20，排在 V8–V11 之后、V40 之前。
 
 
 ## 八字合盘
 
-接口 `POST /api/v1/readings/hepan`，契约见 `docs/api-contract.md` 第 3.9 节。结果不落库，无新增数据库迁移。
+接口 `POST /api/v1/readings/hepan`，契约见 `docs/api-contract.md` 第 3.9 节。结果不写入 `fortune_records`，新提交会记入测算历史；无新增数据库迁移。
 
 - 引擎：`com.foresight.engine.hepan.HepanEngine`
 - 扣次：`ReadingGate.hepan`，每次新提交扣 1 次，同一组合盘凭 `X-Reading-Pass` 免扣。
-- **BAZI 板块开关调用点**：`src/main/java/com/foresight/controller/HepanController.java` 的 `compare` 方法第一行 `modules.require(ModuleSwitch.BAZI)`，在扣次之前执行。开关目前尚未实现，预留在 `src/main/java/com/foresight/service/ModuleSwitch.java` 的 `enabled(String module)`（现固定返回 true）。接入全站开关时改这个方法即可。
+- **BAZI 板块开关**：`HepanController.compare` 在扣次之前调用 `ModuleSwitchService.require(BAZI)`，成功后记 BAZI 测算事件。
 - 模板与引文映射：`src/main/resources/rules/hepan/hepan-rules.json`。引文按现有规则 id 从已加载的规则库读取，`excerpt` 必须是原引文的连续片段；找不到、属于限定性别的规则或命中红线词时，该条降级为仅列事实。调候引文直接取穷通调候总表。
 - 红线词表：`src/main/resources/rules/hepan/redline.json`。
 - 仅列事实的项：婚姻宫（日支）全部、十神中的劫财与偏印、用神喜忌中的「不在喜忌之列」和「无喜忌结果」。

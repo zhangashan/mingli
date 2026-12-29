@@ -15,6 +15,7 @@ import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { useQuotaStore } from '@/stores/quota'
 import { useReadingStore } from '@/stores/reading'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { currentYear, formatDateTime } from '@/utils/bazi'
 import { isMockMode } from '@/utils/storage'
 
@@ -22,6 +23,7 @@ const route = useRoute()
 const auth = useAuthStore()
 const quota = useQuotaStore()
 const store = useReadingStore()
+const extras = useSiteExtrasStore()
 
 const validYear = (y: unknown): y is number => Number.isInteger(y) && (y as number) >= 1900 && (y as number) <= 2100
 const qy = Number(route.query.year)
@@ -56,7 +58,7 @@ function payload(): DeepReportRequest {
     hideName: hideName.value,
     targetYear: year.value,
     decadeIndex: decade.value,
-    includeSanming: includeSanming.value,
+    includeSanming: includeSanming.value && extras.isOn('SANMING'),
   }
 }
 
@@ -117,7 +119,7 @@ async function load(confirmed = false) {
 
 onMounted(async () => {
   if (isMockMode()) {
-    error.value = '深度报告需要连接后端，请切换到后端模式'
+    error.value = '该功能暂不可用'
     loading.value = false
     return
   }
@@ -260,7 +262,7 @@ function jump(id: string) {
         </div>
         <div class="switches">
           <label class="sw"><JellySwitch v-model="hideName" label="隐藏姓名" :disabled="exporting" /><span>隐藏姓名</span></label>
-          <label class="sw"><JellySwitch :model-value="includeSanming" label="附加《三命通会》专题增强" :disabled="loading || exporting" @update:model-value="toggleSanming" /><span>附加《三命通会》</span></label>
+          <label v-if="extras.isOn('SANMING')" class="sw"><JellySwitch :model-value="includeSanming" label="附加《三命通会》专题增强" :disabled="loading || exporting" @update:model-value="toggleSanming" /><span>附加《三命通会》</span></label>
         </div>
       </section>
 

@@ -56,6 +56,8 @@ export function modulesOfPath(fullPath: string, queryTopic?: unknown): ModuleKey
   const topic = queryTopic ?? new URLSearchParams(search).get('topic')
   switch (path) {
     case '/bazi': return [moduleOfTopic(topic)]
+    case '/hepan':
+    case '/deep-report': return ['BAZI']
     case '/meihua': return ['MEIHUA']
     case '/liuyao': return ['LIUYAO']
     case '/xiaoliuren': return ['XIAOLIUREN']
@@ -77,6 +79,7 @@ export function modulesOfRoute(to: RouteLocationRaw): ModuleKey[] {
 export function moduleOfApi(url: string, data: unknown): ModuleKey | null {
   const hinted = data && typeof data === 'object' ? String((data as { module?: unknown }).module ?? (data as { key?: unknown }).key ?? '').toUpperCase() : ''
   if (isModuleKey(hinted)) return hinted
+  if (/^\/readings\/(hepan|deep-report\/)/.test(url)) return 'BAZI'
   if (/^\/(meta\/)?meihua\//.test(url)) return 'MEIHUA'
   if (/^\/(meta\/)?liuyao\//.test(url)) return 'LIUYAO'
   if (/^\/xiaoliuren\//.test(url)) return 'XIAOLIUREN'

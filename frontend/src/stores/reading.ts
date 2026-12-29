@@ -271,6 +271,7 @@ export const useReadingStore = defineStore('reading', () => {
     reset()
     removeStore(CTX)
     removeStore(INDEX)
+    removeStore(scopedKey('hepan'))
   }
 
   return { purge, context, current, favoriteCount, start, open, show, setIncludeSanming, switchDecade, ensureContext, previewYear, refreshFavorites, toggleFavorite, reset, currentPass, passOptions }

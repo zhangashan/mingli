@@ -2,13 +2,8 @@ package com.foresight;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.foresight.controller.HepanController;
-import com.foresight.dto.Hepan;
-import com.foresight.exception.ApiException;
 import com.foresight.quota.ReadingGate;
-import com.foresight.security.Caller;
 import com.foresight.security.SecurityRateLimiter;
-import com.foresight.service.ModuleSwitch;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +16,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -39,6 +33,7 @@ class HepanApiTest {
     @Autowired ObjectMapper om;
     @Autowired ReadingGate gate;
     @Autowired SecurityRateLimiter limiter;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate db;
 
     static final Map<String, Object> A = Map.of("calendarType", "SOLAR", "gender", "FEMALE", "solarDate", "1992-03-08", "birthTime", "10:30");
     static final Map<String, Object> B = Map.of("calendarType", "SOLAR", "gender", "FEMALE", "solarDate", "1994-08-19", "birthTime", "16:00");
@@ -52,7 +47,8 @@ class HepanApiTest {
     }
 
     @BeforeEach void on() { gate.setEnabled(true); limiter.resetAll(); }
-    @AfterEach void off() { gate.setEnabled(false); limiter.resetAll(); }
+    @AfterEach void off() {
+        db.update("update site_configs set config_value='true' where config_key in ('module_enabled_BAZI','module_enabled_MEIHUA','module_enabled_SANMING')"); gate.setEnabled(false); limiter.resetAll(); }
 
     Who guest() throws Exception {
         Who w = new Who(null, "hp-" + UUID.randomUUID(), "172.20." + SEQ.incrementAndGet() + ".9");
@@ -129,14 +125,68 @@ class HepanApiTest {
         assertEquals(40301, call(guest(), "/readings/hepan", body, null).code());
     }
 
+    void module(String key, boolean on) {
+        db.update("update site_configs set config_value=? where config_key=?", String.valueOf(on), "module_enabled_" + key);
+    }
+
+    int events(String key) { return db.queryForObject("select count(*) from reading_events where module=?", Integer.class, key); }
+
+    Res fetch(Who w, String path) throws Exception {
+        MockHttpServletResponse r = mvc.perform(get("/api/v1" + path).header("X-Real-IP", w.ip()).header("X-Device-Id", w.device())
+                .header("X-Guest-Token", w.guest())).andReturn().getResponse();
+        return new Res(r.getStatus(), om.readTree(r.getContentAsString(StandardCharsets.UTF_8)), r.getHeader("X-Quota-Remaining"), r.getHeader("X-Reading-Pass"));
+    }
+
     @Test
-    void moduleSwitchIsCheckedBeforeCharging() {
-        List<String> asked = new ArrayList<>();
-        ModuleSwitch closed = new ModuleSwitch() {
-            @Override public boolean enabled(String m) { asked.add(m); return false; }
-        };
-        HepanController ctl = new HepanController(null, null, closed);
-        assertThrows(ApiException.class, () -> ctl.compare(Caller.ANONYMOUS, new Hepan.Request(null, null), null, null));
-        assertEquals(List.of("BAZI"), asked);
+    void moduleSwitchIsCheckedBeforeCharging() throws Exception {
+        Who w = guest();
+        module("BAZI", false);
+        Res r = call(w, "/readings/hepan", pair(A, B), null);
+        assertEquals(403, r.status());
+        assertEquals(40306, r.code());
+        for (String p : List.of("preview", "quote", "pdf")) assertEquals(40306, call(w, "/readings/deep-report/" + p, Map.of("birth", A), null).code());
+        assertEquals(3, left(w));
+        module("BAZI", true);
+        module("SANMING", false);
+        assertEquals(40306, call(w, "/readings/deep-report/quote", Map.of("birth", A, "includeSanming", true), null).code());
+        ok(call(w, "/readings/deep-report/quote", Map.of("birth", A, "includeSanming", false), null));
+        int before = events("BAZI");
+        ok(call(w, "/readings/hepan", pair(A, B), null));
+        assertEquals(before + 1, events("BAZI"));
+    }
+
+    @Test
+    void ceziFollowsMeihuaSwitch() throws Exception {
+        Who w = guest();
+        module("MEIHUA", false);
+        assertEquals(40306, fetch(w, "/meihua/cezi/meta").code());
+        assertEquals(40306, call(w, "/meihua/cezi", Map.of("text", "春"), null).code());
+        assertEquals(3, left(w));
+        module("MEIHUA", true);
+        int before = events("MEIHUA");
+        ok(call(w, "/meihua/cezi", Map.of("text", "春"), null));
+        assertEquals(before + 1, events("MEIHUA"));
+    }
+
+    @Test
+    void recordedInHistoryAndReopenedWithPairPass() throws Exception {
+        Who w = guest();
+        Res first = ok(call(w, "/readings/hepan", pair(A, B), null));
+        ok(call(w, "/readings/hepan", pair(A, B), first.pass()));
+        JsonNode list = ok(fetch(w, "/history?module=HEPAN")).data();
+        assertEquals(1, list.get("total").asInt());
+        JsonNode it = list.at("/list/0");
+        assertTrue(it.get("partyASummary").asText().contains("1992-03-08"));
+        assertTrue(it.get("partyBSummary").asText().contains("1994-08-19"));
+        Res d = ok(fetch(w, "/history/" + it.get("id").asLong()));
+        assertNotNull(d.pass());
+        assertEquals(d.pass(), d.data().get("readingPass").asText());
+        assertEquals(first.data(), d.data().get("result"));
+        assertNull(ok(call(w, "/readings/hepan", d.data().get("input"), d.pass())).left());
+        assertEquals(2, left(w));
+        Res single = ok(call(w, "/readings", Map.of("birth", A, "topic", "OVERALL"), d.pass()));
+        assertEquals("1", single.left());
+        long hid = ok(fetch(w, "/history?module=BAZI")).data().at("/list/0/id").asLong();
+        assertEquals(single.data(), ok(fetch(w, "/history/" + hid)).data().get("result"));
     }
 }

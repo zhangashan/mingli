@@ -396,7 +396,7 @@ class RetentionApiTest {
         assertEquals("女 农历 1990年五月初六", it.get("partyBSummary").asText());
         JsonNode d = get("/history/" + it.get("id").asLong(), u);
         assertEquals("女 农历 1990年五月初六", d.get("partyBSummary").asText());
-        assertTrue(d.get("readingPass") == null || d.get("readingPass").isNull(), "合盘续看凭证待合并后接通");
+        assertTrue(d.get("readingPass") == null || d.get("readingPass").isNull(), "快照中没有两张盘时不补发凭证");
         assertEquals(403, call(HttpMethod.GET, "/history/" + it.get("id").asLong(), other, null).status());
         ok(HttpMethod.POST, "/meihua/divine", u, MH);
         for (JsonNode x : get("/history?module=MEIHUA", u).get("list")) assertTrue(x.get("partyASummary").isNull());

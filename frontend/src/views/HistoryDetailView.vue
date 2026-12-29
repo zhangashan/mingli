@@ -2,6 +2,9 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { historyApi, formatTime, type HistoryDetail } from '@/api/retention'
+import type { HepanRequest, HepanResult } from '@/api/hepan'
+import { useHepanStore } from '@/stores/hepan'
+import { useSiteExtrasStore } from '@/stores/siteExtras'
 import NoteEditor from '@/components/retention/NoteEditor.vue'
 import SaveFavoriteButton from '@/components/retention/SaveFavoriteButton.vue'
 import { toast } from '@/composables/useToast'
@@ -51,6 +54,20 @@ const lines = computed(() => {
   return out
 })
 
+const hepan = useHepanStore()
+const extras = useSiteExtrasStore()
+const hepanResult = computed(() => {
+  const d = detail.value
+  const r = d?.module === 'HEPAN' ? (d.result as HepanResult | null) : null
+  return r?.partyA?.chart && r.partyB?.chart && Array.isArray(r.sections) && d?.input ? r : null
+})
+function openHepan() {
+  const d = detail.value
+  if (!d || !hepanResult.value) return
+  hepan.restore(d.input as HepanRequest, hepanResult.value, d.readingPass ?? null)
+  router.push('/hepan')
+}
+
 async function remove() {
   if (!detail.value) return
   if (!confirmDelete.value) { confirmDelete.value = true; return }
@@ -79,13 +96,13 @@ async function remove() {
         <div v-if="detail.module === 'HEPAN'" class="parties">
           <p><span class="side">甲方</span>{{ detail.partyASummary ?? '—' }}</p>
           <p><span class="side">乙方</span>{{ detail.partyBSummary ?? '—' }}</p>
-          <p class="muted small">合盘的重新打开与续看将在合盘功能合并后接通。</p>
         </div>
         <p v-else-if="detail.inputSummary" class="muted">输入：{{ detail.inputSummary }}</p>
         <p v-if="detail.resultSummary" class="sum">{{ detail.resultSummary }}</p>
         <p class="muted small">{{ formatTime(detail.createdAt) }}</p>
         <div class="acts">
           <RouterLink v-if="detail.recordId && detail.recordAvailable" class="btn btn-sm" :to="'/report/' + detail.recordId">打开完整报告</RouterLink>
+          <button v-if="hepanResult && extras.isOn('BAZI')" type="button" class="btn btn-sm" @click="openHepan">打开完整合盘</button>
           <SaveFavoriteButton v-if="detail.resultSummary" kind="CONCLUSION" :title="detail.title" :content="detail.resultSummary" :module="detail.module" />
           <button type="button" class="btn btn-sm danger" @click="remove">{{ confirmDelete ? '确认删除' : '删除' }}</button>
         </div>

@@ -64,13 +64,14 @@ export interface AdminUserQuota {
 }
 
 /** GET /admin/users/{id}/quota/ledger 流水来源（7.7） */
-export type LedgerSource = 'REGISTER' | 'CONSUME' | 'INVITE_REWARD' | 'GIFT_CODE' | 'ADMIN_ADJUST'
+export type LedgerSource = 'REGISTER' | 'CONSUME' | 'INVITE_REWARD' | 'GIFT_CODE' | 'ADMIN_ADJUST' | 'CHECKIN'
 
 export const LEDGER_SOURCE_NAMES: Record<LedgerSource, string> = {
   REGISTER: '初始赠送',
   CONSUME: '测算消耗',
   INVITE_REWARD: '邀请奖励',
   GIFT_CODE: '礼品码兑换',
+  CHECKIN: '每日签到',
   ADMIN_ADJUST: '后台调整',
 }
 
@@ -86,7 +87,7 @@ export interface AdminLedgerItem {
   createdAt: string
 }
 
-export type LedgerReason = 'INITIAL_GRANT' | 'READING' | 'INVITE_REWARD' | 'ADMIN_ADJUST' | 'GIFT_CODE'
+export type LedgerReason = 'INITIAL_GRANT' | 'READING' | 'INVITE_REWARD' | 'ADMIN_ADJUST' | 'GIFT_CODE' | 'CHECKIN'
 
 export const LEDGER_REASON_NAMES: Record<LedgerReason, string> = {
   INITIAL_GRANT: '注册赠送',
@@ -94,6 +95,7 @@ export const LEDGER_REASON_NAMES: Record<LedgerReason, string> = {
   INVITE_REWARD: '邀请奖励',
   ADMIN_ADJUST: '管理员调整',
   GIFT_CODE: '礼品码兑换',
+  CHECKIN: '每日签到',
 }
 
 /** 后台可见的流水（含备注与操作人） */
