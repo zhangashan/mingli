@@ -28,9 +28,10 @@ async function loadConfig() {
 }
 async function saveConfig() {
   const fields: [keyof QuotaConfig, string][] = [
-    ['initialFreeQuota', '注册初始免费次数'],
-    ['guestDailyQuota', '游客每日次数'],
-    ['inviteRewardQuota', '邀请奖励次数'],
+    ['initialQuota', '注册初始免费次数'],
+    ['guestDailyQuota', '游客每日次数（每设备）'],
+    ['guestIpDailyQuota', '游客每 IP 每日次数'],
+    ['inviteReward', '邀请奖励次数'],
   ]
   for (const [k, label] of fields) {
     if (!Number.isInteger(cfg[k]) || cfg[k] < 0) {
@@ -133,21 +134,25 @@ onMounted(() => {
 
 <template>
   <div>
-    <MockAlert scope="次数配置与微信二维码" />
+    <MockAlert scope="微信二维码" />
     <el-card shadow="never" v-loading="cfgLoading">
-      <template #header><div class="card-head"><b>次数配置</b><MockTag /></div></template>
+      <template #header><div class="card-head"><b>次数配置</b></div></template>
       <el-alert v-if="cfgError" :title="cfgError" type="error" show-icon :closable="false" class="mb" />
       <el-form label-width="160px" label-position="left" @submit.prevent="saveConfig" style="max-width: 560px">
         <el-form-item label="注册初始免费次数">
-          <el-input-number v-model="cfg.initialFreeQuota" :min="0" :max="100000" :precision="0" />
+          <el-input-number v-model="cfg.initialQuota" :min="0" :max="100000" :precision="0" />
           <span class="muted small ml">新用户注册时赠送，默认 99</span>
         </el-form-item>
         <el-form-item label="游客每日次数">
-          <el-input-number v-model="cfg.guestDailyQuota" :min="0" :max="100000" :precision="0" />
-          <span class="muted small ml">游客每天可用次数，默认 3</span>
+          <el-input-number v-model="cfg.guestDailyQuota" :min="0" :max="1000" :precision="0" />
+          <span class="muted small ml">游客每个设备每天可用次数，默认 3；0 表示游客不能测算</span>
+        </el-form-item>
+        <el-form-item label="游客每 IP 每日次数">
+          <el-input-number v-model="cfg.guestIpDailyQuota" :min="0" :max="100000" :precision="0" />
+          <span class="muted small ml">游客每个出口 IP（IPv6 按 /64）每天可用次数，默认 30；同一出口下的游客共用</span>
         </el-form-item>
         <el-form-item label="邀请奖励次数">
-          <el-input-number v-model="cfg.inviteRewardQuota" :min="0" :max="100000" :precision="0" />
+          <el-input-number v-model="cfg.inviteReward" :min="0" :max="100000" :precision="0" />
           <span class="muted small ml">每成功邀请一位新用户，邀请人获得的次数，默认 10</span>
         </el-form-item>
         <el-form-item>

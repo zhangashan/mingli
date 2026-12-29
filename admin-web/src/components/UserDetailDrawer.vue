@@ -2,8 +2,8 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { AdminUser } from '@/api/admin'
-import { quotaApi, type UserInvites, type UserQuota } from '@/api/quota'
-import { LEDGER_SOURCE_NAMES, userExtrasApi, type QuotaLedgerItem, type UserCancellation } from '@/api/userExtras'
+import { LEDGER_REASON_NAMES, quotaApi, type AdminInvite, type AdminLedgerEntry, type AdminUserQuotaDetail } from '@/api/quota'
+import { userExtrasApi, type UserCancellation } from '@/api/userExtras'
 import MockTag from './MockTag.vue'
 
 const props = defineProps<{ user: AdminUser | null }>()
@@ -11,43 +11,35 @@ const emit = defineEmits<{ close: [] }>()
 
 const open = computed(() => !!props.user)
 const loading = ref(false)
-const quota = ref<UserQuota | null>(null)
-const invites = ref<UserInvites | null>(null)
+const detail = ref<AdminUserQuotaDetail | null>(null)
+const invitees = ref<AdminInvite[]>([])
+const inviteeTotal = ref(0)
 const cancellation = ref<UserCancellation | null>(null)
-const ledger = ref<QuotaLedgerItem[]>([])
-const ledgerTotal = ref(0)
-const ledgerPage = ref(0)
-const LEDGER_SIZE = 10
 const error = ref('')
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const fmtTime = (s: string | null | undefined) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
 
-async function loadLedger() {
-  if (!props.user) return
-  const res = await userExtrasApi.ledger(props.user.id, { page: ledgerPage.value, size: LEDGER_SIZE })
-  ledger.value = res.list
-  ledgerTotal.value = res.total
-}
-const ledgerCurrent = computed({
-  get: () => ledgerPage.value + 1,
-  set: (p: number) => {
-    ledgerPage.value = Math.max(0, p - 1)
-    loadLedger().catch((e) => (error.value = errText(e)))
-  },
-})
+const ledger = computed<AdminLedgerEntry[]>(() => detail.value?.ledger ?? [])
+const ledgerPage = ref(1)
+const LEDGER_SIZE = 10
+const ledgerShown = computed(() => ledger.value.slice((ledgerPage.value - 1) * LEDGER_SIZE, ledgerPage.value * LEDGER_SIZE))
 
 async function loadAll() {
   if (!props.user) return
   const id = props.user.id
   loading.value = true
   error.value = ''
-  ledgerPage.value = 0
+  ledgerPage.value = 1
   try {
-    const [q, inv, c] = await Promise.all([quotaApi.getUserQuota(id), quotaApi.getUserInvites(id), userExtrasApi.getCancellation(id)])
-    quota.value = q
-    invites.value = inv
+    const [d, inv, c] = await Promise.all([
+      quotaApi.getUserQuota(id),
+      quotaApi.listUserInvites(id, { page: 0, size: 100 }),
+      userExtrasApi.getCancellation(id),
+    ])
+    detail.value = d
+    invitees.value = inv.items
+    inviteeTotal.value = inv.total
     cancellation.value = c
-    await loadLedger()
   } catch (e) {
     error.value = errText(e)
   } finally {
@@ -64,8 +56,8 @@ const adjust = reactive({ delta: 1, reason: '' })
 const adjusting = ref(false)
 async function submitAdjust() {
   if (!props.user) return
-  if (!Number.isInteger(adjust.delta) || adjust.delta === 0) {
-    ElMessage.error('调整次数须为非 0 整数，正数增加、负数扣减')
+  if (!Number.isInteger(adjust.delta) || adjust.delta === 0 || Math.abs(adjust.delta) > 100000) {
+    ElMessage.error('调整次数须为 ±100000 内的非 0 整数，正数增加、负数扣减')
     return
   }
   if (!adjust.reason.trim()) {
@@ -84,14 +76,13 @@ async function submitAdjust() {
   }
   adjusting.value = true
   try {
-    quota.value = await quotaApi.adjustUserQuota(props.user.id, { delta: adjust.delta, reason: adjust.reason.trim() })
+    detail.value = await quotaApi.adjustUserQuota(props.user.id, { delta: adjust.delta, reason: adjust.reason.trim() })
     ElMessage.success('次数已调整')
     adjust.delta = 1
     adjust.reason = ''
-    ledgerPage.value = 0
-    await loadLedger()
-  } catch (e) {
-    if (e instanceof Error && !(e as { code?: number }).code) ElMessage.error(e.message)
+    ledgerPage.value = 1
+  } catch {
+    /* 错误已由请求层提示 */
   } finally {
     adjusting.value = false
   }
@@ -129,19 +120,22 @@ async function toggleCancellation() {
     cancelling.value = false
   }
 }
+
+const reasonName = (r: string) => LEDGER_REASON_NAMES[r as keyof typeof LEDGER_REASON_NAMES] ?? r
 </script>
 
 <template>
-  <el-drawer :model-value="open" size="640px" :title="user ? '用户详情 · ' + user.nickname + '（' + user.username + '）' : '用户详情'" @close="emit('close')">
+  <el-drawer :model-value="open" size="680px" :title="user ? '用户详情 · ' + user.nickname + '（' + user.username + '）' : '用户详情'" @close="emit('close')">
     <div v-loading="loading">
       <el-alert v-if="error" :title="error" type="error" show-icon :closable="false" class="mb" />
       <template v-if="user">
         <el-descriptions :column="2" border size="small" class="mb">
           <el-descriptions-item label="ID">{{ user.id }}</el-descriptions-item>
-          <el-descriptions-item label="账号">{{ user.username }}</el-descriptions-item>
-          <el-descriptions-item label="昵称">{{ user.nickname }}</el-descriptions-item>
-          <el-descriptions-item label="状态">{{ user.status === 'DISABLED' ? '已封禁' : '正常' }}</el-descriptions-item>
-          <el-descriptions-item label="注册时间">{{ fmtTime(user.createdAt) }}</el-descriptions-item>
+          <el-descriptions-item label="账号">{{ detail?.user.username || user.username }}</el-descriptions-item>
+          <el-descriptions-item label="昵称">{{ detail?.user.nickname || user.nickname }}</el-descriptions-item>
+          <el-descriptions-item label="状态">{{ (detail?.user.status || user.status) === 'DISABLED' ? '已封禁' : '正常' }}</el-descriptions-item>
+          <el-descriptions-item label="注册时间">{{ fmtTime(detail?.user.createdAt || user.createdAt) }}</el-descriptions-item>
+          <el-descriptions-item label="邀请码">{{ detail?.user.inviteCode || '—' }}</el-descriptions-item>
           <el-descriptions-item label="注销标记">
             <el-tag :type="cancellation?.cancelled ? 'danger' : 'info'" size="small">{{ cancellation?.cancelled ? '已注销' : '未注销' }}</el-tag>
             <MockTag class="ml" />
@@ -149,16 +143,16 @@ async function toggleCancellation() {
         </el-descriptions>
 
         <el-card shadow="never" class="mb">
-          <template #header><div class="card-head"><b>剩余次数</b><MockTag /></div></template>
+          <template #header><div class="card-head"><b>剩余次数</b></div></template>
           <div class="quota-row">
-            <el-statistic title="剩余次数" :value="quota?.remaining ?? 0" />
-            <el-statistic title="累计获得" :value="quota?.totalGranted ?? 0" />
-            <el-statistic title="累计消耗" :value="quota?.totalUsed ?? 0" />
+            <el-statistic title="剩余次数" :value="detail?.user.remaining ?? 0" />
+            <el-statistic title="邀请奖励累计" :value="detail?.rewardsEarned ?? 0" />
+            <el-statistic title="邀请人数" :value="detail?.user.invitedCount ?? 0" />
           </div>
           <el-divider content-position="left">调整次数</el-divider>
           <el-form inline @submit.prevent="submitAdjust">
             <el-form-item label="调整">
-              <el-input-number v-model="adjust.delta" :step="1" :precision="0" :min="-99999" :max="99999" />
+              <el-input-number v-model="adjust.delta" :step="1" :precision="0" :min="-100000" :max="100000" />
             </el-form-item>
             <el-form-item label="原因" required>
               <el-input v-model="adjust.reason" maxlength="200" placeholder="必填，例如：客服补偿" style="width: 240px" />
@@ -167,40 +161,45 @@ async function toggleCancellation() {
               <el-button type="primary" native-type="submit" :loading="adjusting">提交调整</el-button>
             </el-form-item>
           </el-form>
-          <div class="muted small">正数增加、负数扣减；每次调整都会写入次数流水。</div>
+          <div class="muted small">正数增加、负数扣减；调整后剩余次数不能小于 0；每次调整都会写入次数流水。</div>
         </el-card>
 
         <el-card shadow="never" class="mb">
-          <template #header><div class="card-head"><b>次数流水</b><MockTag /></div></template>
-          <el-table :data="ledger" size="small" empty-text="暂无流水" stripe>
+          <template #header><div class="card-head"><b>次数流水</b><small class="muted">最近 {{ ledger.length }} 条（最多 50 条）</small></div></template>
+          <el-table :data="ledgerShown" size="small" empty-text="暂无流水" stripe>
             <el-table-column label="时间" width="140"><template #default="{ row }">{{ fmtTime(row.createdAt) }}</template></el-table-column>
             <el-table-column label="变动" width="80">
-              <template #default="{ row }"><span :class="row.change >= 0 ? 'plus' : 'minus'">{{ row.change > 0 ? '+' + row.change : row.change }}</span></template>
+              <template #default="{ row }"><span :class="row.delta >= 0 ? 'plus' : 'minus'">{{ row.delta > 0 ? '+' + row.delta : row.delta }}</span></template>
             </el-table-column>
             <el-table-column prop="balanceAfter" label="余额" width="70" />
-            <el-table-column label="来源" width="100"><template #default="{ row }">{{ LEDGER_SOURCE_NAMES[row.source as keyof typeof LEDGER_SOURCE_NAMES] ?? row.source }}</template></el-table-column>
-            <el-table-column prop="reason" label="原因 / 说明" min-width="140" show-overflow-tooltip />
-            <el-table-column label="操作人" width="80"><template #default="{ row }">{{ row.operator || '—' }}</template></el-table-column>
+            <el-table-column label="类型" width="100"><template #default="{ row }">{{ row.reasonText || reasonName(row.reason) }}</template></el-table-column>
+            <el-table-column label="备注" min-width="140" show-overflow-tooltip><template #default="{ row }">{{ row.note || row.ref || '—' }}</template></el-table-column>
+            <el-table-column label="操作人 ID" width="90"><template #default="{ row }">{{ row.operatorId ?? '—' }}</template></el-table-column>
           </el-table>
-          <div v-if="ledgerTotal > LEDGER_SIZE" class="pager">
-            <el-pagination v-model:current-page="ledgerCurrent" :page-size="LEDGER_SIZE" :total="ledgerTotal" layout="total, prev, pager, next" small background />
+          <div v-if="ledger.length > LEDGER_SIZE" class="pager">
+            <el-pagination v-model:current-page="ledgerPage" :page-size="LEDGER_SIZE" :total="ledger.length" layout="total, prev, pager, next" small background />
           </div>
         </el-card>
 
         <el-card shadow="never" class="mb">
-          <template #header><div class="card-head"><b>邀请关系</b><MockTag /></div></template>
+          <template #header><div class="card-head"><b>邀请关系</b></div></template>
           <p>
             被谁邀请：
-            <template v-if="invites?.invitedBy">{{ invites.invitedBy.nickname }}（{{ invites.invitedBy.username }}，ID {{ invites.invitedBy.userId }}） · {{ fmtTime(invites.invitedBy.invitedAt) }}</template>
+            <template v-if="detail?.inviter">
+              {{ detail.inviter.inviter.nickname }}（{{ detail.inviter.inviter.username }}，ID {{ detail.inviter.inviter.userId }}） · {{ fmtTime(detail.inviter.registeredAt) }}
+              <el-tag size="small" :type="detail.inviter.reward > 0 ? 'success' : 'info'">{{ detail.inviter.statusText || detail.inviter.status }}</el-tag>
+            </template>
+            <template v-else-if="detail?.user.invitedBy">{{ detail.user.invitedBy.nickname }}（{{ detail.user.invitedBy.username }}，ID {{ detail.user.invitedBy.userId }}）</template>
             <span v-else class="muted">无邀请人</span>
           </p>
-          <p>邀请了谁：共 {{ invites?.inviteeCount ?? 0 }} 人</p>
-          <el-table :data="invites?.invitees ?? []" size="small" empty-text="尚未邀请任何人" stripe>
+          <p>邀请了谁：共 {{ inviteeTotal }} 人<span v-if="inviteeTotal > invitees.length" class="muted small">（显示前 {{ invitees.length }} 条）</span></p>
+          <el-table :data="invitees" size="small" empty-text="尚未邀请任何人" stripe>
             <el-table-column label="ID" width="70"><template #default="{ row }">{{ row.invitee.userId }}</template></el-table-column>
             <el-table-column label="账号"><template #default="{ row }">{{ row.invitee.username }}</template></el-table-column>
             <el-table-column label="昵称"><template #default="{ row }">{{ row.invitee.nickname }}</template></el-table-column>
-            <el-table-column prop="rewardQuota" label="奖励次数" width="90" />
-            <el-table-column label="注册时间" width="140"><template #default="{ row }">{{ fmtTime(row.createdAt) }}</template></el-table-column>
+            <el-table-column label="发放结果" width="120"><template #default="{ row }">{{ row.statusText || row.status }}</template></el-table-column>
+            <el-table-column prop="reward" label="奖励次数" width="90" />
+            <el-table-column label="注册时间" width="140"><template #default="{ row }">{{ fmtTime(row.registeredAt) }}</template></el-table-column>
           </el-table>
         </el-card>
 

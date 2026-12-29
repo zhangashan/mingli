@@ -1,10 +1,8 @@
 <script setup lang="ts">
-// 「次数与邀请」：接口路径复用 src/api/quota.ts 中的 QUOTA_ENDPOINTS。
-// feature/quota-invite 合入 main 前默认展示 mock 数据；合入后设置 VITE_ADMIN_MOCK=false 即切换为真实接口。
+// 「次数与邀请」：使用真实后台接口（docs/api-contract.md 第 6.4 节），路径见 src/api/quota.ts 的 QUOTA_ENDPOINTS。
 import { computed, onMounted, ref } from 'vue'
-import { quotaApi, type InviteRecord, type QuotaUserRow } from '@/api/quota'
+import { quotaApi, type AdminInvite, type AdminUserQuota } from '@/api/quota'
 import type { AdminUser } from '@/api/admin'
-import MockAlert from '@/components/MockAlert.vue'
 import UserDetailDrawer from '@/components/UserDetailDrawer.vue'
 
 const SIZE = 20
@@ -14,7 +12,7 @@ const tab = ref<'quotas' | 'invites'>('quotas')
 
 const keyword = ref('')
 const quotaPage = ref(0)
-const quotas = ref<QuotaUserRow[]>([])
+const quotas = ref<AdminUserQuota[]>([])
 const quotaTotal = ref(0)
 const quotaLoading = ref(false)
 const quotaError = ref('')
@@ -24,7 +22,7 @@ async function loadQuotas() {
   quotaError.value = ''
   try {
     const res = await quotaApi.listQuotas({ keyword: keyword.value.trim() || undefined, page: quotaPage.value, size: SIZE })
-    quotas.value = res.list
+    quotas.value = res.items
     quotaTotal.value = res.total
   } catch (e) {
     quotaError.value = errText(e)
@@ -42,7 +40,7 @@ const quotaCurrent = computed({
 
 const inviteKeyword = ref('')
 const invitePage = ref(0)
-const invites = ref<InviteRecord[]>([])
+const invites = ref<AdminInvite[]>([])
 const inviteTotal = ref(0)
 const inviteLoading = ref(false)
 const inviteError = ref('')
@@ -51,7 +49,7 @@ async function loadInvites() {
   inviteError.value = ''
   try {
     const res = await quotaApi.listInvites({ keyword: inviteKeyword.value.trim() || undefined, page: invitePage.value, size: SIZE })
-    invites.value = res.list
+    invites.value = res.items
     inviteTotal.value = res.total
   } catch (e) {
     inviteError.value = errText(e)
@@ -77,13 +75,21 @@ function search() {
   }
 }
 
-/* 打开用户详情抽屉：抽屉需要 AdminUser，这里用次数行构造最小信息 */
+/* 打开用户详情抽屉 */
 const detailUser = ref<AdminUser | null>(null)
-function openDetail(row: QuotaUserRow) {
-  detailUser.value = { id: row.userId, username: row.username, nickname: row.nickname, phone: null, role: 'USER', status: 'ACTIVE', deviceBound: null, createdAt: '', lastLoginAt: null }
+function toAdminUser(u: { userId: number; username: string; nickname: string }, extra?: Partial<AdminUser>): AdminUser {
+  return { id: u.userId, username: u.username, nickname: u.nickname, phone: null, role: 'USER', status: 'ACTIVE', deviceBound: null, createdAt: '', lastLoginAt: null, ...extra }
 }
-function openInvitee(r: InviteRecord) {
-  detailUser.value = { id: r.invitee.userId, username: r.invitee.username, nickname: r.invitee.nickname, phone: null, role: 'USER', status: 'ACTIVE', deviceBound: null, createdAt: '', lastLoginAt: null }
+function openDetail(row: AdminUserQuota) {
+  detailUser.value = toAdminUser(row, {
+    phone: row.phone,
+    role: row.role === 'ADMIN' ? 'ADMIN' : 'USER',
+    status: row.status === 'DISABLED' ? 'DISABLED' : 'ACTIVE',
+    createdAt: row.createdAt,
+  })
+}
+function openInvitee(r: AdminInvite) {
+  detailUser.value = toAdminUser(r.invitee)
 }
 
 onMounted(() => {
@@ -94,12 +100,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <MockAlert scope="次数与邀请数据" />
     <el-card shadow="never">
       <el-tabs v-model="tab">
         <el-tab-pane label="用户次数" name="quotas">
           <el-form inline @submit.prevent="search" class="mb">
-            <el-form-item><el-input v-model="keyword" clearable placeholder="搜索账号 / 昵称 / ID" style="width: 240px" /></el-form-item>
+            <el-form-item><el-input v-model="keyword" clearable placeholder="搜索用户名 / 昵称 / 手机号 / 邀请码" style="width: 280px" /></el-form-item>
             <el-form-item><el-button type="primary" native-type="submit">搜索</el-button></el-form-item>
           </el-form>
           <el-alert v-if="quotaError" :title="quotaError" type="error" show-icon :closable="false" class="mb" />
@@ -107,12 +112,15 @@ onMounted(() => {
             <el-table-column prop="userId" label="ID" width="70" />
             <el-table-column prop="username" label="账号" min-width="120" />
             <el-table-column prop="nickname" label="昵称" min-width="110" />
+            <el-table-column label="状态" width="90">
+              <template #default="{ row }"><el-tag size="small" :type="row.status === 'DISABLED' ? 'danger' : 'success'">{{ row.status === 'DISABLED' ? '已封禁' : '正常' }}</el-tag></template>
+            </el-table-column>
             <el-table-column prop="remaining" label="剩余次数" width="100" />
-            <el-table-column prop="totalGranted" label="累计获得" width="100" />
-            <el-table-column prop="totalUsed" label="累计消耗" width="100" />
-            <el-table-column prop="inviteeCount" label="邀请人数" width="100" />
-            <el-table-column label="更新时间" width="150"><template #default="{ row }">{{ fmtTime(row.updatedAt) }}</template></el-table-column>
-            <el-table-column label="操作" width="110" fixed="right"><template #default="{ row }"><el-button size="small" type="primary" plain @click="openDetail(row as QuotaUserRow)">详情 / 调整</el-button></template></el-table-column>
+            <el-table-column label="邀请码" width="120"><template #default="{ row }">{{ row.inviteCode || '—' }}</template></el-table-column>
+            <el-table-column prop="invitedCount" label="邀请人数" width="100" />
+            <el-table-column label="邀请人" min-width="120"><template #default="{ row }">{{ row.invitedBy ? row.invitedBy.nickname + '（' + row.invitedBy.username + '）' : '—' }}</template></el-table-column>
+            <el-table-column label="注册时间" width="150"><template #default="{ row }">{{ fmtTime(row.createdAt) }}</template></el-table-column>
+            <el-table-column label="操作" width="110" fixed="right"><template #default="{ row }"><el-button size="small" type="primary" plain @click="openDetail(row as AdminUserQuota)">详情 / 调整</el-button></template></el-table-column>
           </el-table>
           <div v-if="quotaTotal > 0" class="pager">
             <el-pagination v-model:current-page="quotaCurrent" :page-size="SIZE" :total="quotaTotal" layout="total, prev, pager, next" background />
@@ -126,9 +134,11 @@ onMounted(() => {
           <el-alert v-if="inviteError" :title="inviteError" type="error" show-icon :closable="false" class="mb" />
           <el-table v-loading="inviteLoading" :data="invites" row-key="id" stripe empty-text="暂无邀请记录">
             <el-table-column label="邀请人" min-width="160"><template #default="{ row }">{{ row.inviter.nickname }} <small class="muted">@{{ row.inviter.username }}</small></template></el-table-column>
-            <el-table-column label="被邀请人" min-width="160"><template #default="{ row }"><el-link type="primary" @click="openInvitee(row as InviteRecord)">{{ row.invitee.nickname }}</el-link> <small class="muted">@{{ row.invitee.username }}</small></template></el-table-column>
-            <el-table-column prop="rewardQuota" label="奖励次数" width="100" />
-            <el-table-column label="时间" width="150"><template #default="{ row }">{{ fmtTime(row.createdAt) }}</template></el-table-column>
+            <el-table-column label="被邀请人" min-width="160"><template #default="{ row }"><el-link type="primary" @click="openInvitee(row as AdminInvite)">{{ row.invitee.nickname }}</el-link> <small class="muted">@{{ row.invitee.username }}</small></template></el-table-column>
+            <el-table-column prop="inviteCode" label="邀请码" width="120" />
+            <el-table-column label="发放结果" width="140"><template #default="{ row }">{{ row.statusText || row.status }}</template></el-table-column>
+            <el-table-column prop="reward" label="奖励次数" width="100" />
+            <el-table-column label="注册时间" width="150"><template #default="{ row }">{{ fmtTime(row.registeredAt) }}</template></el-table-column>
           </el-table>
           <div v-if="inviteTotal > 0" class="pager">
             <el-pagination v-model:current-page="inviteCurrent" :page-size="SIZE" :total="inviteTotal" layout="total, prev, pager, next" background />

@@ -53,28 +53,16 @@ npm run preview    # http://localhost:4175
 ## Mock 开关
 
 - `src/api/mockFlag.ts` 中的 `ADMIN_MOCK_ENABLED` 统一控制后端尚未提供的接口：默认 `true` 走 `src/api/mock/` 下的本地 mock，构建时设置 `VITE_ADMIN_MOCK=false` 则请求真实后端。
-- 已上线的接口（登录、流量看板、用户列表、重置密码、解绑、封禁、公告配置、分享）始终走真实后端。
+- 已上线的接口（登录、流量看板、用户列表、重置密码、解绑、封禁、公告配置、分享，以及 quota-invite 合入后的次数与邀请、次数配置）始终走真实后端。
 - mock 数据保存在浏览器 localStorage（键前缀 `zhiwei.admin.mock.`），刷新后保留；清除这些键即可恢复初始样本。
-- 使用 mock 的页面和区块在界面上标注「接口未就绪（mock）」，顶部栏也会显示该标记。
+- 使用 mock 的页面和区块在界面上标注「接口未就绪（mock）」；顶部栏的 mock 标记只在当前页实际用到 mock 接口时显示。
 - api 层按下面的契约定义了路径与 TS 类型，真实接口就绪后只需关闭开关（若字段不同，只需调整对应 api 文件）。
 
 ## 待后端提供的接口（建议契约）
 
 通用约定沿用 `docs/api-contract.md`：前缀 `/api/v1`，响应 `{ code, message, data }`，管理员 JWT 鉴权；分页请求 `page` 从 0 开始（与现有 `/admin/users` 一致）、`size` 默认 20，分页响应 `{ list, page, size, total }`（下文记为 `Page<T>`）；时间格式 `YYYY-MM-DDTHH:mm:ss+08:00`。
 
-### 次数与邀请（feature/quota-invite，以其最终契约为准）
-
-| 方法 | 路径 | 请求 | 响应 data |
-|---|---|---|---|
-| GET | `/admin/quota-config` | — | `{ initialFreeQuota, guestDailyQuota, inviteRewardQuota }`（默认 99 / 3 / 10） |
-| PUT | `/admin/quota-config` | `{ initialFreeQuota, guestDailyQuota, inviteRewardQuota }`，均为 ≥ 0 整数 | 保存后的配置 |
-| GET | `/admin/quotas` | query：`keyword?`、`page`、`size` | `Page<{ userId, username, nickname, remaining, totalGranted, totalUsed, inviteeCount, updatedAt }>` |
-| GET | `/admin/users/{id}/quota` | — | `{ userId, remaining, totalGranted, totalUsed, updatedAt }` |
-| POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason }`：`delta` 非 0 整数，正数增加、负数扣减；`reason` 必填 | 调整后的用户次数；扣减后小于 0 时返回 400 |
-| GET | `/admin/users/{id}/invites` | — | `{ userId, invitedBy: { userId, username, nickname, invitedAt } \| null, invitees: InviteRecord[], inviteeCount }` |
-| GET | `/admin/invites` | query：`keyword?`、`page`、`size` | `Page<InviteRecord>` |
-
-`InviteRecord = { id, inviter: { userId, username, nickname }, invitee: { userId, username, nickname }, rewardQuota, createdAt }`
+次数与邀请、次数流水、注销标记、二维码、礼品码、报表、功能开关的接口清单与状态见 [docs/admin-api-contract.md](docs/admin-api-contract.md)。其中次数与邀请（含次数配置、用户详情中的次数、流水与邀请关系）已按 `docs/api-contract.md` 第 6 节接入真实接口。
 
 ### 用户详情扩展
 
@@ -220,9 +208,8 @@ server {
 
 ## 与 feature/quota-invite 的合并说明
 
-「次数与邀请」（`feature/quota-invite`）会给用户站 `/admin` 新增「次数与邀请」页签。本分支已经从用户站删除了 `frontend/src/views/AdminView.vue` 和 `/admin` 路由，因此 quota-invite 合入 main 之后，本分支 rebase 到新 main 时，用户站的 `AdminView.vue` 会出现冲突（一边删除、一边修改）。
-
-处理办法：
-1. 冲突中用户站的 `frontend/src/views/AdminView.vue` 保持删除，不恢复用户站 `/admin` 页面；quota-invite 在用户站其他文件中新增的 `/admin` 入口链接也一并去掉。
-2. 把 quota-invite 在用户站 `/admin` 中新增的「次数与邀请」功能迁到 `admin-web` 的 `/quota`（`src/views/QuotaInviteView.vue`）以及用户详情抽屉（`src/components/UserDetailDrawer.vue`）。
-3. 接口路径统一使用 `admin-web/src/api/quota.ts` 中的 `QUOTA_ENDPOINTS`，按 quota-invite 的最终契约校正 `src/api/quota.ts` 中的类型；后端接口可用后将 `VITE_ADMIN_MOCK` 设为 `false`，并确认页面不再显示 mock 标记。
+`feature/quota-invite` 已合入 main（ea90d2c）。本分支已 rebase 到 ea90d2c：
+- 用户站 `frontend/src/views/AdminView.vue`（含 quota-invite 新增的「次数与邀请」页签）保持删除。
+- quota-invite 在用户站新增、只给后台使用的代码已删除：`frontend/src/components/admin/*`、`frontend/src/composables/useAdminList.ts`，以及 `frontend/src/api/quota.ts` 中的 `adminQuotaApi` 与后台专用类型。
+- 用户站用户侧的次数与邀请功能（剩余次数、邀请码、我的邀请等）原样保留。
+- 「次数与邀请」后台功能在 `admin-web` 的 `/quota` 与用户详情抽屉中实现，并已接入真实接口。

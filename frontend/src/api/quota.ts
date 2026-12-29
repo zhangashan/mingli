@@ -31,3 +31,9 @@ export interface MyInvites {
   rewardsEarned: number
   invitees: { name: string; status: string; reward: number; registeredAt: string }[]
 }
+export const quotaApi = {
+  status: () => request<QuotaStatus>({ method: 'GET', url: '/quota', silent: true }),
+  ledger: (page: number, size: number) => request<Page<LedgerEntry>>({ method: 'GET', url: '/quota/ledger', params: { page, size }, silent: true }),
+  invites: () => request<MyInvites>({ method: 'GET', url: '/quota/invites', silent: true }),
+  check: (code: string) => request<{ valid: boolean }>({ method: 'GET', url: '/invites/check', params: { code }, anonymous: true, silent: true }),
+}

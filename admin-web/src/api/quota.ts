@@ -1,11 +1,8 @@
 /**
- * 「次数与邀请」接口（feature/quota-invite 合入 main 后提供，契约见 docs/api-contract.md 第 6 节）。
- * 用户详情抽屉中的剩余次数、调整次数、邀请关系，以及站点配置中的次数项，都复用这里的路径定义，不另起一套。
- * 当前 main（00cf4d1）后端尚无这些接口，默认走 mock（见 mockFlag.ts）。
+ * 「次数与邀请」后台接口：feature/quota-invite 已合入 main（ea90d2c），按 docs/api-contract.md 第 6.4 节真实契约实现，始终请求真实后端。
+ * 用户详情抽屉中的剩余次数、调整次数、次数流水、邀请关系，以及站点配置中的次数项，都复用这里的路径定义。
  */
 import { request } from './http'
-import { ADMIN_MOCK_ENABLED } from './mockFlag'
-import { quotaMock } from './mock/quotaMock'
 
 export const QUOTA_ENDPOINTS = {
   quotaConfig: '/admin/quota-config',
@@ -16,67 +13,107 @@ export const QUOTA_ENDPOINTS = {
   invites: '/admin/invites',
 } as const
 
-/** 次数配置：注册初始免费次数、游客每日次数、邀请奖励次数 */
+/** 次数配置（6.4 / 6.5） */
 export interface QuotaConfig {
-  initialFreeQuota: number
+  /** 新注册用户初始次数，默认 99，0–100000 */
+  initialQuota: number
+  /** 游客每个设备每日次数，默认 3，0–1000 */
   guestDailyQuota: number
-  inviteRewardQuota: number
+  /** 游客每个出口 IP（IPv6 按 /64）每日次数，默认 30，0–100000 */
+  guestIpDailyQuota: number
+  /** 每成功邀请 1 人给邀请人的奖励，默认 10，0–10000 */
+  inviteReward: number
 }
 
 export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
-  initialFreeQuota: 99,
+  initialQuota: 99,
   guestDailyQuota: 3,
-  inviteRewardQuota: 10,
+  guestIpDailyQuota: 30,
+  inviteReward: 10,
 }
 
-/** 用户次数账户 */
-export interface UserQuota {
+export interface UserRef {
   userId: number
-  /** 剩余次数 */
-  remaining: number
-  /** 累计获得 */
-  totalGranted: number
-  /** 累计消耗 */
-  totalUsed: number
-  updatedAt: string | null
+  username: string
+  nickname: string
 }
 
-/** 调整次数请求：delta 为正表示增加、为负表示扣减；reason 必填 */
+/** GET /admin/quotas 列表项，也是用户详情中的 user */
+export interface AdminUserQuota {
+  userId: number
+  username: string
+  nickname: string
+  phone: string | null
+  role: string
+  status: string
+  remaining: number
+  inviteCode: string | null
+  invitedCount: number
+  invitedBy: UserRef | null
+  createdAt: string
+}
+
+export type LedgerReason = 'INITIAL_GRANT' | 'READING' | 'INVITE_REWARD' | 'ADMIN_ADJUST' | 'GIFT_CODE'
+
+export const LEDGER_REASON_NAMES: Record<LedgerReason, string> = {
+  INITIAL_GRANT: '注册赠送',
+  READING: '测算消耗',
+  INVITE_REWARD: '邀请奖励',
+  ADMIN_ADJUST: '管理员调整',
+  GIFT_CODE: '礼品码兑换',
+}
+
+/** 后台可见的流水（含备注与操作人） */
+export interface AdminLedgerEntry {
+  id: number
+  delta: number
+  balanceAfter: number
+  reason: LedgerReason
+  reasonText: string
+  ref: string | null
+  note: string | null
+  operatorId: number | null
+  createdAt: string
+}
+
+export type InviteStatus = string
+
+/** 邀请关系 */
+export interface AdminInvite {
+  id: number
+  inviter: UserRef
+  invitee: UserRef
+  inviteCode: string
+  /** 发放结果，如发放成功 / 未发放原因 */
+  status: InviteStatus
+  statusText: string
+  reward: number
+  registeredAt: string
+}
+
+/** GET /admin/users/{id}/quota：ledger 为最近 50 条 */
+export interface AdminUserQuotaDetail {
+  user: AdminUserQuota
+  rewardsEarned: number
+  inviter: AdminInvite | null
+  ledger: AdminLedgerEntry[]
+}
+
+/** 调整次数请求：delta 为 ±100000 内非零整数，reason 必填且不超过 200 字 */
 export interface QuotaAdjustRequest {
   delta: number
   reason: string
 }
 
-export interface InviteUserBrief {
-  userId: number
-  username: string
-  nickname: string
+/** 后台分页：从 0 开始，返回 { items, total, page, size } */
+export interface AdminPage<T> {
+  items: T[]
+  total: number
+  page: number
+  size: number
 }
 
-/** 邀请记录 */
-export interface InviteRecord {
-  id: number
-  inviter: InviteUserBrief
-  invitee: InviteUserBrief
-  /** 邀请人获得的奖励次数 */
-  rewardQuota: number
-  createdAt: string
-}
-
-/** 某用户的邀请关系：被谁邀请 + 邀请了谁 */
-export interface UserInvites {
-  userId: number
-  invitedBy: (InviteUserBrief & { invitedAt: string }) | null
-  invitees: InviteRecord[]
-  inviteeCount: number
-}
-
-export interface QuotaUserRow extends UserQuota {
-  username: string
-  nickname: string
-  inviteeCount: number
-}
-
+/** 前端 mock 模块使用的分页结构 */
 export interface PageData<T> {
   list: T[]
   page: number
@@ -89,19 +126,36 @@ export interface PageQuery {
   size: number
 }
 
+type Raw = Partial<AdminPage<unknown>> & { list?: unknown }
+function toAdminPage<T>(raw: unknown, page: number, size: number): AdminPage<T> {
+  if (Array.isArray(raw)) return { items: raw as T[], total: raw.length, page, size }
+  const o = (raw ?? {}) as Raw
+  const items = (Array.isArray(o.items) ? o.items : Array.isArray(o.list) ? o.list : []) as T[]
+  return { items, total: Number(o.total ?? items.length), page: Number(o.page ?? page), size: Number(o.size ?? size) }
+}
+
 export const quotaApi = {
-  getConfig: (): Promise<QuotaConfig> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.getConfig() : request<QuotaConfig>({ method: 'GET', url: QUOTA_ENDPOINTS.quotaConfig }),
-  saveConfig: (data: QuotaConfig): Promise<QuotaConfig> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.saveConfig(data) : request<QuotaConfig>({ method: 'PUT', url: QUOTA_ENDPOINTS.quotaConfig, data }),
-  listQuotas: (params: PageQuery & { keyword?: string }): Promise<PageData<QuotaUserRow>> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.listQuotas(params) : request<PageData<QuotaUserRow>>({ method: 'GET', url: QUOTA_ENDPOINTS.quotas, params }),
-  getUserQuota: (id: number): Promise<UserQuota> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.getUserQuota(id) : request<UserQuota>({ method: 'GET', url: QUOTA_ENDPOINTS.userQuota(id) }),
-  adjustUserQuota: (id: number, data: QuotaAdjustRequest): Promise<UserQuota> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.adjustUserQuota(id, data) : request<UserQuota>({ method: 'POST', url: QUOTA_ENDPOINTS.adjustUserQuota(id), data }),
-  getUserInvites: (id: number): Promise<UserInvites> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.getUserInvites(id) : request<UserInvites>({ method: 'GET', url: QUOTA_ENDPOINTS.userInvites(id) }),
-  listInvites: (params: PageQuery & { keyword?: string }): Promise<PageData<InviteRecord>> =>
-    ADMIN_MOCK_ENABLED ? quotaMock.listInvites(params) : request<PageData<InviteRecord>>({ method: 'GET', url: QUOTA_ENDPOINTS.invites, params }),
+  getConfig: () => request<QuotaConfig>({ method: 'GET', url: QUOTA_ENDPOINTS.quotaConfig }),
+  saveConfig: (data: QuotaConfig) => request<QuotaConfig>({ method: 'PUT', url: QUOTA_ENDPOINTS.quotaConfig, data }),
+  listQuotas: async (params: PageQuery & { keyword?: string }) =>
+    toAdminPage<AdminUserQuota>(
+      await request<unknown>({ method: 'GET', url: QUOTA_ENDPOINTS.quotas, params: { keyword: params.keyword || undefined, page: params.page, size: params.size } }),
+      params.page,
+      params.size,
+    ),
+  getUserQuota: (id: number) => request<AdminUserQuotaDetail>({ method: 'GET', url: QUOTA_ENDPOINTS.userQuota(id) }),
+  adjustUserQuota: (id: number, data: QuotaAdjustRequest) =>
+    request<AdminUserQuotaDetail>({ method: 'POST', url: QUOTA_ENDPOINTS.adjustUserQuota(id), data }),
+  listUserInvites: async (id: number, params: PageQuery & { keyword?: string }) =>
+    toAdminPage<AdminInvite>(
+      await request<unknown>({ method: 'GET', url: QUOTA_ENDPOINTS.userInvites(id), params: { keyword: params.keyword || undefined, page: params.page, size: params.size } }),
+      params.page,
+      params.size,
+    ),
+  listInvites: async (params: PageQuery & { keyword?: string }) =>
+    toAdminPage<AdminInvite>(
+      await request<unknown>({ method: 'GET', url: QUOTA_ENDPOINTS.invites, params: { keyword: params.keyword || undefined, page: params.page, size: params.size } }),
+      params.page,
+      params.size,
+    ),
 }
