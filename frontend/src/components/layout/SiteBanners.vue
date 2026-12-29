@@ -9,9 +9,8 @@ import { oneLine } from '@/utils/announcement'
 const route = useRoute()
 const site = useSiteConfigStore()
 const notices = useAnnouncementStore()
-const inAdmin = computed(() => route.path === '/admin' || route.path.startsWith('/admin/'))
-const maintenanceVisible = computed(() => site.config.maintenanceMode && !inAdmin.value && route.path !== '/auth')
-const notice = computed(() => (inAdmin.value ? null : notices.banner))
+const maintenanceVisible = computed(() => site.config.maintenanceMode && route.path !== '/auth')
+const notice = computed(() => notices.banner)
 const maintenanceText = computed(() => site.config.maintenanceMessage.trim() || '站点正在维护中，部分功能可能暂时不可用，敬请谅解。')
 </script>
 

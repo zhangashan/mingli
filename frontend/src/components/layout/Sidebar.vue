@@ -19,7 +19,6 @@ const ui = useUiStore()
 const meta = useMetaStore()
 const auth = useAuthStore()
 const reading = useReadingStore()
-const isAdmin = computed(() => auth.isLoggedIn && auth.user?.role === 'ADMIN')
 
 const collapsed = computed(() => !props.drawer && ui.collapsed)
 const active = computed(() => activeNav(route.path, route.query))
@@ -240,9 +239,6 @@ onBeforeUnmount(() => {
     </nav>
 
     <div class="foot">
-      <RouterLink v-if="isAdmin" to="/admin" class="item admin-link" :class="{ current: route.path === '/admin' }" :aria-current="route.path === '/admin' ? 'page' : undefined" @click="emit('navigate')">
-        <Icon name="settings" /><span class="text">管理后台</span>
-      </RouterLink>
       <RouterLink :to="auth.isLoggedIn ? '/profile' : '/auth'" class="account" @click="emit('navigate')" :aria-label="auth.isLoggedIn ? '个人中心' : '登录'">
         <span class="avatar">{{ auth.isLoggedIn ? (auth.user?.nickname ?? '我').slice(0, 1) : '客' }}</span>
         <span class="text"><b>{{ auth.isLoggedIn ? auth.user?.nickname ?? '已登录' : '游客' }}</b><small>{{ auth.isLoggedIn ? '已登录' : '点击登录 / 注册' }}</small></span>
@@ -313,7 +309,6 @@ onBeforeUnmount(() => {
 .subitem:hover, .subitem.current { color: #f6e3bf; }
 .glyph { width: 22px; height: 22px; display: grid; place-items: center; font-family: var(--serif); font-size: 12px; border: 1px solid rgba(184, 139, 74, 0.35); border-radius: 3px; color: var(--gold); flex: none; }
 .subitem.current .glyph { background: var(--cinnabar); border-color: var(--cinnabar); color: #fbeedd; }
-.admin-link { margin-bottom: 6px; text-decoration: none; }
 .foot { padding: 10px 12px 14px; border-top: 1px solid #2a2622; position: relative; }
 .account { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 8px; overflow: hidden; white-space: nowrap; }
 .account:hover { background: rgba(255, 255, 255, 0.04); }

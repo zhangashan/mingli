@@ -1,7 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/components/layout/AppLayout.vue'
-import { session } from '@/api/session'
-import { useAuthStore } from '@/stores/auth'
 import { useSiteConfigStore } from '@/stores/siteConfig'
 import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { MODULE_DISABLED_TEXT, modulesOfPath } from '@/utils/modules'
@@ -29,7 +27,6 @@ const router = createRouter({
         { path: 'terms', name: 'terms', component: () => import('@/views/LegalView.vue'), meta: { title: '用户协议' } },
         { path: 'privacy', name: 'privacy', component: () => import('@/views/LegalView.vue'), meta: { title: '隐私政策' } },
         { path: 'disclaimer', name: 'disclaimer', component: () => import('@/views/LegalView.vue'), meta: { title: '免责声明' } },
-        { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: '管理后台', requiresAuth: true } },
       ],
     },
     { path: '/register', redirect: (to) => ({ path: '/auth', query: { ...to.query, mode: 'register' } }) },
@@ -39,21 +36,12 @@ const router = createRouter({
   ],
 })
 
-// 仅 /admin 需要登录：未登录跳转登录页并带上回跳地址；角色校验在页面内完成（展示无权限提示）
 router.beforeEach(async (to, from) => {
   const extras = useSiteExtrasStore()
   if (to.fullPath !== from.fullPath) extras.unblock()
   const needed = modulesOfPath(to.path, String(to.query.topic ?? ''))
-  if (needed.length) {
-    // 板块守卫：等开关就绪（有超时，失败按全开），已关闭时保留原地址，由 AppLayout 显示空状态页
-    await useSiteConfigStore().load()
-    return true
-  }
-  if (!to.meta.requiresAuth) return true
-  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
-  const auth = useAuthStore()
-  if (!auth.user) await auth.fetchMe().catch(() => null)
-  if (!session.accessToken) return { path: '/auth', query: { redirect: to.fullPath } }
+  // 板块守卫：等开关就绪（有超时，失败按全开），已关闭时保留原地址，由 AppLayout 显示空状态页
+  if (needed.length) await useSiteConfigStore().load()
   return true
 })
 
