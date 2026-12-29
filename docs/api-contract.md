@@ -791,7 +791,7 @@ CREATE TABLE birthplaces (
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/checkin?month=YYYY-MM` | `{ enabled, reward, checkedInToday, streak, today, monthCheckins, monthDates, remaining }` |
-| POST | `/checkin` | `{ date, reward, streak, remaining }`。今日已签到返回 409 / 40904；签到关闭返回 403 / 40306 |
+| POST | `/checkin` | `{ date, reward, streak, remaining }`。今日已签到返回 409 / 40907；签到关闭返回 403 / 40308 |
 
 ### 7.5 干支历与节气
 
@@ -808,4 +808,12 @@ CREATE TABLE birthplaces (
 | GET | `/admin/checkin-config` | `{ checkinReward, checkinEnabled }`，默认 `1`、`true` |
 | PUT | `/admin/checkin-config` | 可只传部分字段；`checkinReward` 范围 0–1000。写审计 `UPDATE_CHECKIN_CONFIG` |
 
-新增错误码：409 / 40904 今天已经签到过了；403 / 40306 签到功能暂未开放。
+新增错误码：409 / 40907 今天已经签到过了；403 / 40308 签到功能暂未开放。
+
+### 7.7 游客留存数据清理
+
+- 定时任务每天 03:15（北京时间）执行一次，可用 `app.retention.guest-cleanup-cron` 调整，`app.retention.guest-cleanup-enabled=false` 可关闭。
+- 游客 30 天没有活动时，删除该游客的测算历史、收藏与笔记。「活动」以现有游客会话字段 `guest_sessions.last_seen_at` 判定：游客每次带令牌发起非只读请求都会刷新它，与游客令牌 30 天有效期顺延的口径一致。
+- 若游客会话已被现有过期清理删除但仍残留游客数据，则按数据自身最近时间判断（笔记取 `updated_at`，历史与收藏取 `created_at`）。
+- 只删除仍归属游客（`user_id` 为空）的数据；已登录账号的数据不受影响，游客登录后已转移到账号的数据也不会被清理。
+- 不需要新的数据库迁移。

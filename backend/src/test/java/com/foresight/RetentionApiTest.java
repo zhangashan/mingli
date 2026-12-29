@@ -290,7 +290,7 @@ class RetentionApiTest {
         assertEquals(before + 1, left(u));
         Res dup = call(HttpMethod.POST, "/checkin", u, null);
         assertEquals(409, dup.status());
-        assertEquals(40904, dup.code());
+        assertEquals(40907, dup.code());
         assertEquals(before + 1, left(u));
         assertEquals(1, db.queryForObject("select count(*) from quota_ledger where user_id=? and reason='CHECKIN'", Integer.class, u.id()));
 
@@ -347,7 +347,7 @@ class RetentionApiTest {
         Who v = reg();
         Res off = call(HttpMethod.POST, "/checkin", v, null);
         assertEquals(403, off.status());
-        assertEquals(40306, off.code());
+        assertEquals(40308, off.code());
         assertFalse(get("/checkin", v).get("enabled").asBoolean());
     }
 
@@ -400,6 +400,47 @@ class RetentionApiTest {
         assertEquals(403, call(HttpMethod.GET, "/history/" + it.get("id").asLong(), other, null).status());
         ok(HttpMethod.POST, "/meihua/divine", u, MH);
         for (JsonNode x : get("/history?module=MEIHUA", u).get("list")) assertTrue(x.get("partyASummary").isNull());
+    }
+
+    @Autowired com.foresight.retention.GuestRetentionCleanup guestCleanup;
+
+    long guestIdOf(Who g) {
+        return db.queryForObject("select id from guest_sessions where guest_token = ?", Long.class, g.guest());
+    }
+
+    void guestData(long gid, String tag) {
+        db.update("insert into reading_history (guest_session_id, module, title, result_json, created_at) values (?,?,?,?,now())", gid, "MEIHUA", tag, "{}");
+        db.update("insert into user_favorites (guest_session_id, kind, content, content_hash, created_at) values (?,?,?,?,now())", gid, "CLASSIC", tag, "h" + tag);
+        db.update("insert into user_notes (guest_session_id, target_type, target_id, content, created_at, updated_at) values (?,?,?,?,now(),now())", gid, "HISTORY", 1, tag);
+    }
+
+    int guestRows(String table, long gid) {
+        return db.queryForObject("select count(*) from " + table + " where guest_session_id = ?", Integer.class, gid);
+    }
+
+    @Test
+    void inactiveGuestRetentionDataIsCleanedButUsersAreNot() throws Exception {
+        Who inactive = guest(), active = guest(), u = reg();
+        long gi = guestIdOf(inactive), ga = guestIdOf(active);
+        guestData(gi, "inactive");
+        guestData(ga, "active");
+        db.update("insert into reading_history (user_id, module, title, result_json, created_at) values (?,?,?,?,now())", u.id(), "MEIHUA", "user", "{}");
+        db.update("insert into user_favorites (user_id, kind, content, content_hash, created_at) values (?,?,?,?,now())", u.id(), "CLASSIC", "user", "huser");
+        db.update("insert into user_notes (user_id, target_type, target_id, content, created_at, updated_at) values (?,?,?,?,now(),now())", u.id(), "HISTORY", 1, "user");
+        LocalDateTime now = LocalDateTime.now(QuotaService.ZONE);
+        db.update("update guest_sessions set last_seen_at = ? where id = ?", now.minusDays(31), gi);
+        db.update("update guest_sessions set last_seen_at = ? where id = ?", now.minusDays(29), ga);
+
+        guestCleanup.cleanup(now);
+
+        for (String t : List.of("reading_history", "user_favorites", "user_notes")) {
+            assertEquals(0, guestRows(t, gi), "30 天未活动游客的 " + t + " 应删除");
+            assertEquals(1, guestRows(t, ga), "29 天内活跃游客的 " + t + " 应保留");
+        }
+        assertEquals(1, db.queryForObject("select count(*) from reading_history where user_id = ? and title = 'user'", Integer.class, u.id()));
+        assertEquals(1, db.queryForObject("select count(*) from user_favorites where user_id = ?", Integer.class, u.id()));
+        assertEquals(1, db.queryForObject("select count(*) from user_notes where user_id = ?", Integer.class, u.id()));
+        assertEquals(1, get("/history", active).get("total").asInt());
     }
 
     @Test
