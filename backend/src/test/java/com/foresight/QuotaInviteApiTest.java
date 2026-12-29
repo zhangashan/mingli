@@ -76,6 +76,7 @@ class QuotaInviteApiTest {
         limiter.resetAll();
         db.update("update site_configs set config_value='99' where config_key='quota_initial'");
         db.update("update site_configs set config_value='3' where config_key='quota_guest_daily'");
+        db.update("update site_configs set config_value='30' where config_key='quota_guest_ip_daily'");
         db.update("update site_configs set config_value='10' where config_key='quota_invite_reward'");
     }
 
@@ -200,9 +201,10 @@ class QuotaInviteApiTest {
         assertEquals(10, db.queryForObject("select count(distinct balance_after) from quota_ledger where user_id=? and ref='race'", Integer.class, u.id()));
 
         var s = QuotaService.subjects(ip(), dev());
+        var lim = new QuotaService.GuestLimits(3, 30);
         quota.ensureGuestRows(s);
-        assertEquals(3, race(30, () -> quota.deductGuest(s, 3), ErrorCode.GUEST_QUOTA_EXHAUSTED));
-        assertEquals(0, quota.guestRemaining(s, 3));
+        assertEquals(3, race(30, () -> quota.deductGuest(s, lim), ErrorCode.GUEST_QUOTA_EXHAUSTED));
+        assertEquals(0, quota.guestRemaining(s, lim));
     }
 
     @Test
@@ -213,12 +215,13 @@ class QuotaInviteApiTest {
         assertEquals(0, charge(ip(), shared));
         String fresh = ip();
         assertThrows(ApiException.class, () -> charge(fresh, shared));
-        assertEquals(3, quota.guestRemaining(QuotaService.subjects(fresh, null), 3));
+        // 被设备上限拒绝时，同一事务里的 IP 计数一并回滚；未带设备时只按 IP 上限（默认 30）
+        assertEquals(30, quota.guestRemaining(QuotaService.subjects(fresh, null), new QuotaService.GuestLimits(3, 30)));
     }
     int charge(String ip, String d) {
         var s = QuotaService.subjects(ip, d);
         quota.ensureGuestRows(s);
-        return quota.deductGuest(s, 3);
+        return quota.deductGuest(s, new QuotaService.GuestLimits(3, 30));
     }
 
     @Test
@@ -234,9 +237,14 @@ class QuotaInviteApiTest {
         post("/meihua/divine", g, MH);
         post("/readings", g, reading(SOLAR, "OVERALL"));
         expect(call(HttpMethod.POST, "/liuyao/divine", g, LY, null), 403, 40305);
-        expect(call(HttpMethod.POST, "/xiaoliuren/divine", g.withDevice(dev()), XLR, null), 403, 40305);
-        expect(call(HttpMethod.POST, "/xiaoliuren/divine", g.withDevice(null), XLR, null), 403, 40305);
         expect(call(HttpMethod.POST, "/xiaoliuren/divine", g.withIp(ip()), XLR, null), 403, 40305);
+        // 同一出口 IP 下换设备仍可测算（IP 上限默认 30），未带设备标识时只按 IP 上限
+        Who other = g.withDevice(dev());
+        assertEquals(3, left(other));
+        assertEquals("2", post("/xiaoliuren/divine", other, XLR).left());
+        Who noDev = g.withDevice(null);
+        assertEquals(30 - 4, get("/quota", noDev).get("remaining").asInt());
+        assertEquals(30, get("/quota", noDev).get("guestDailyLimit").asInt());
         quota.setClock(Clock.fixed(Instant.parse("2026-12-29T16:00:00Z"), ZoneOffset.UTC));
         assertEquals(3, left(g));
         post("/xiaoliuren/divine", g, XLR);
@@ -361,11 +369,36 @@ class QuotaInviteApiTest {
     }
 
     @Test
+    void guestIpLimitIsSeparateAndAdminEditable() throws Exception {
+        Who a = admin();
+        String shared = ip();
+        // 同一 IP、不同设备：每个设备 3 次，IP 合计到 30 次为止
+        for (int dev = 0; dev < 10; dev++) {
+            Who g = guest().withIp(shared);
+            for (int i = 0; i < 3; i++) post("/xiaoliuren/divine", g, XLR);
+            expect(call(HttpMethod.POST, "/xiaoliuren/divine", g, XLR, null), 403, 40305);
+        }
+        expect(call(HttpMethod.POST, "/xiaoliuren/divine", guest().withIp(shared), XLR, null), 403, 40305);
+        expect(call(HttpMethod.POST, "/liuyao/divine", guest().withIp(shared).withDevice(null), LY, null), 403, 40305);
+
+        // 后台调低 IP 上限立即生效；调高后恢复
+        expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("guestIpDailyQuota", 2), null), 200, 0);
+        assertEquals(2, get("/admin/quota-config", a).get("guestIpDailyQuota").asInt());
+        assertEquals(3, get("/admin/quota-config", a).get("guestDailyQuota").asInt());
+        expect(call(HttpMethod.POST, "/xiaoliuren/divine", guest().withIp(shared), XLR, null), 403, 40305);
+        expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("guestIpDailyQuota", 100001), null), 400, 40001);
+        expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("guestIpDailyQuota", -1), null), 400, 40001);
+        expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("guestIpDailyQuota", 30), null), 200, 0);
+        assertEquals("2", post("/xiaoliuren/divine", guest(), XLR).left());
+    }
+
+    @Test
     void adminConfigAdjustAndSearch() throws Exception {
         Who a = admin(), old = reg(null);
         JsonNode d = get("/admin/quota-config", a);
         assertEquals(99, d.get("initialQuota").asInt());
         assertEquals(3, d.get("guestDailyQuota").asInt());
+        assertEquals(30, d.get("guestIpDailyQuota").asInt());
         assertEquals(10, d.get("inviteReward").asInt());
         expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("initialQuota", -1), null), 400, 40001);
         expect(call(HttpMethod.PUT, "/admin/quota-config", a, Map.of("initialQuota", 20, "guestDailyQuota", 0, "inviteReward", 5), null), 200, 0);

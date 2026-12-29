@@ -43,7 +43,7 @@ public class ReadingGate {
 
     public static String device(HttpServletRequest req) { return InviteCodes.device(req.getHeader(DEVICE_HEADER)); }
 
-    private record Payer(Long userId, List<QuotaService.Subject> subjects, int limit, String owner) {
+    private record Payer(Long userId, List<QuotaService.Subject> subjects, QuotaService.GuestLimits limits, boolean hasDevice, String owner) {
         boolean user() { return userId != null; }
     }
 
@@ -52,18 +52,20 @@ public class ReadingGate {
     private Payer payer(Caller c, HttpServletRequest req) {
         if (c.isUser()) {
             quota.ensureAccount(c.userId());
-            return new Payer(c.userId(), null, 0, "u:" + c.userId());
+            return new Payer(c.userId(), null, null, false, "u:" + c.userId());
         }
         String device = device(req);
         String ip = ClientIpResolver.resolve(req);
-        return new Payer(null, QuotaService.subjects(ip, device), config.get().guestDailyQuota(), guestOwner(ip, device));
+        QuotaDtos.Config cfg = config.get();
+        return new Payer(null, QuotaService.subjects(ip, device),
+                new QuotaService.GuestLimits(cfg.guestDailyQuota(), cfg.guestIpDailyQuota()), device != null, guestOwner(ip, device));
     }
 
     private static String guestOwner(String ip, String device) {
         return device != null ? "d:" + device.toLowerCase(Locale.ROOT) : "i:" + QuotaService.ipBucket(ip);
     }
 
-    private int remaining(Payer p) { return p.user() ? quota.balance(p.userId()) : quota.guestRemaining(p.subjects(), p.limit()); }
+    private int remaining(Payer p) { return p.user() ? quota.balance(p.userId()) : quota.guestRemaining(p.subjects(), p.limits()); }
 
     private void requireAvailable(Payer p) {
         if (remaining(p) <= 0) throw new ApiException(p.user() ? ErrorCode.QUOTA_EXHAUSTED : ErrorCode.GUEST_QUOTA_EXHAUSTED);
@@ -71,14 +73,14 @@ public class ReadingGate {
     }
 
     private int charge(Payer p, String ref) {
-        return p.user() ? quota.deduct(p.userId(), ref) : quota.deductGuest(p.subjects(), p.limit());
+        return p.user() ? quota.deduct(p.userId(), ref) : quota.deductGuest(p.subjects(), p.limits());
     }
 
     public QuotaDtos.Status status(Caller c, HttpServletRequest req) {
         QuotaDtos.Config cfg = config.get();
         Payer p = payer(c, req);
         if (p.user()) quota.rememberDevice(p.userId(), device(req));
-        return new QuotaDtos.Status(p.user() ? "USER" : "GUEST", enabled, remaining(p), p.user() ? null : p.limit(),
+        return new QuotaDtos.Status(p.user() ? "USER" : "GUEST", enabled, remaining(p), p.user() ? null : p.hasDevice() ? p.limits().deviceDaily() : p.limits().ipDaily(),
                 p.user() ? null : quota.guestResetAt(), cfg.initialQuota(), cfg.inviteReward());
     }
 

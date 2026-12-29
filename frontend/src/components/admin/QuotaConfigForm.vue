@@ -7,10 +7,11 @@ import { useQuotaStore } from '@/stores/quota'
 
 const FIELDS: { key: keyof QuotaConfig; label: string; hint: string; max: number }[] = [
   { key: 'initialQuota', label: '新用户初始次数', hint: '仅对新注册用户生效', max: 100000 },
-  { key: 'guestDailyQuota', label: '游客每日次数', hint: '立即生效，填 0 则游客不能测算', max: 1000 },
+  { key: 'guestDailyQuota', label: '游客每设备每日次数', hint: '按设备标识计数，立即生效，填 0 则游客不能测算', max: 1000 },
+  { key: 'guestIpDailyQuota', label: '游客每 IP 每日次数', hint: '同一出口 IP（运营商、办公网）下所有游客合计，立即生效，填 0 则游客不能测算', max: 100000 },
   { key: 'inviteReward', label: '每邀请 1 人奖励次数', hint: '之后的邀请按新值发放', max: 10000 },
 ]
-const form = reactive<Record<keyof QuotaConfig, number | string>>({ initialQuota: 0, guestDailyQuota: 0, inviteReward: 0 })
+const form = reactive<Record<keyof QuotaConfig, number | string>>({ initialQuota: 0, guestDailyQuota: 0, guestIpDailyQuota: 0, inviteReward: 0 })
 const loaded = shallowRef(false)
 const failed = shallowRef(false)
 const saving = shallowRef(false)
@@ -58,6 +59,6 @@ async function save() {
 
 <style scoped>
 .card-title { margin-bottom: 0; }
-.cfg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cfg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .cfg { grid-template-columns: minmax(0, 1fr); } }
 </style>

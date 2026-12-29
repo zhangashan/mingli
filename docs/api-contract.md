@@ -678,7 +678,7 @@ CREATE TABLE birthplaces (
 - 不计次：`/charts/calculate` 排盘预览、meta 与参考接口、查看已保存记录、带 `chartId` 的三命查询（须为本人记录）。
 - 先计算结果，成功后才扣次；参数错误或计算失败不扣。八字记录落库与扣次在同一事务内。
 - 管理员与普通用户一样计次。
-- 游客：设备标识与 IP（IPv6 按 /64）各自计数，任一用尽即停止；未带设备标识时只按 IP。因此同一出口 IP 下的游客共享当日额度。按 Asia/Shanghai 自然日 0 点重置。
+- 游客：设备标识与 IP（IPv6 按 /64）各自计数，但上限分开：每个设备每日 `quota_guest_daily`（默认 3）次，每个出口 IP 每日 `quota_guest_ip_daily`（默认 30）次，任一维度用尽即停止；未带设备标识时只按 IP 上限。同一运营商、办公网出口 IP 下的多个游客共用 IP 上限，而不是每设备的 3 次。按 Asia/Shanghai 自然日 0 点重置。
 
 `POST /xiaoliuren/divine` 现在也校验携带的凭证，无效凭证返回 401。
 
@@ -713,7 +713,7 @@ CREATE TABLE birthplaces (
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, inviteReward }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
@@ -726,7 +726,8 @@ CREATE TABLE birthplaces (
 | 配置键 | 默认 | 范围 | 生效范围 |
 |---|---|---|---|
 | `quota_initial`（API `initialQuota`） | 99 | 0–100000 | 新注册用户的初始次数，不回溯已有用户 |
-| `quota_guest_daily`（API `guestDailyQuota`） | 3 | 0–1000 | 游客每日次数，立即生效；0 表示游客不能测算 |
+| `quota_guest_daily`（API `guestDailyQuota`） | 3 | 0–1000 | 游客每个设备每日次数，立即生效；0 表示游客不能测算 |
+| `quota_guest_ip_daily`（API `guestIpDailyQuota`） | 30 | 0–100000 | 游客每个出口 IP（IPv6 按 /64）每日次数，立即生效；0 表示游客不能测算 |
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |

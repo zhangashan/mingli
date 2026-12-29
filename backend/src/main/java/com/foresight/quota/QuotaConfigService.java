@@ -13,9 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class QuotaConfigService {
     public static final String INITIAL = "quota_initial";
     public static final String GUEST_DAILY = "quota_guest_daily";
+    public static final String GUEST_IP_DAILY = "quota_guest_ip_daily";
     public static final String INVITE_REWARD = "quota_invite_reward";
-    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 10);
-    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_REWARD = 10_000;
+    public static final QuotaDtos.Config DEFAULTS = new QuotaDtos.Config(99, 3, 30, 10);
+    static final int MAX_INITIAL = 100_000, MAX_GUEST = 1_000, MAX_GUEST_IP = 100_000, MAX_REWARD = 10_000;
 
     private final SiteConfigRepository repo;
     private final AdminService admin;
@@ -24,16 +25,17 @@ public class QuotaConfigService {
 
     @Transactional(readOnly = true)
     public QuotaDtos.Config get() {
-        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), r = DEFAULTS.inviteReward();
-        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, INVITE_REWARD))) {
+        int a = DEFAULTS.initialQuota(), g = DEFAULTS.guestDailyQuota(), gi = DEFAULTS.guestIpDailyQuota(), r = DEFAULTS.inviteReward();
+        for (SiteConfig c : repo.findAllById(java.util.List.of(INITIAL, GUEST_DAILY, GUEST_IP_DAILY, INVITE_REWARD))) {
             switch (c.getKey()) {
                 case INITIAL -> a = parse(c.getValue(), a, MAX_INITIAL);
                 case GUEST_DAILY -> g = parse(c.getValue(), g, MAX_GUEST);
+                case GUEST_IP_DAILY -> gi = parse(c.getValue(), gi, MAX_GUEST_IP);
                 case INVITE_REWARD -> r = parse(c.getValue(), r, MAX_REWARD);
                 default -> {}
             }
         }
-        return new QuotaDtos.Config(a, g, r);
+        return new QuotaDtos.Config(a, g, gi, r);
     }
 
     @Transactional
@@ -41,10 +43,12 @@ public class QuotaConfigService {
         if (u == null) throw ApiException.invalid("config", "请提供要修改的配置");
         check("initialQuota", u.initialQuota(), MAX_INITIAL);
         check("guestDailyQuota", u.guestDailyQuota(), MAX_GUEST);
+        check("guestIpDailyQuota", u.guestIpDailyQuota(), MAX_GUEST_IP);
         check("inviteReward", u.inviteReward(), MAX_REWARD);
         QuotaDtos.Config before = get();
         put(INITIAL, u.initialQuota());
         put(GUEST_DAILY, u.guestDailyQuota());
+        put(GUEST_IP_DAILY, u.guestIpDailyQuota());
         put(INVITE_REWARD, u.inviteReward());
         repo.flush();
         QuotaDtos.Config after = get();

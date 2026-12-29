@@ -232,7 +232,7 @@ public class QuotaService {
 
     // ---------- 游客 ----------
 
-    /** 计数维度：IP 必计，提供了设备标识时再计设备，任一维度用尽即拒绝。IP 固定排第一，避免交叉加锁。 */
+    /** 计数维度：IP 必计，提供了设备标识时再计设备，设备与 IP 各有独立的每日上限，任一维度用尽即拒绝。IP 固定排第一，避免交叉加锁。 */
     public static List<Subject> subjects(String ip, String deviceId) {
         List<Subject> out = new ArrayList<>(2);
         out.add(new Subject("IP", InviteCodes.sha256("ip:" + ipBucket(ip))));
@@ -252,15 +252,22 @@ public class QuotaService {
         } catch (Exception e) { return s; }
     }
 
-    public int guestRemaining(List<Subject> subjects, int limit) {
+    /** 各计数维度的每日上限：设备按 quota_guest_daily，IP 按 quota_guest_ip_daily。 */
+    public record GuestLimits(int deviceDaily, int ipDaily) {
+        int of(Subject s) { return "DEVICE".equals(s.type()) ? deviceDaily : ipDaily; }
+    }
+
+    /** 游客剩余次数 = 各维度剩余的最小值。 */
+    public int guestRemaining(List<Subject> subjects, GuestLimits limits) {
         LocalDate d = today();
-        int used = 0;
+        int left = Integer.MAX_VALUE;
         for (Subject s : subjects) {
             List<Integer> r = db.queryForList("select used_count from guest_quota_usage where usage_date = ? and subject_type = ? and subject_hash = ?",
                     Integer.class, d, s.type(), s.hash());
-            if (!r.isEmpty()) used = Math.max(used, r.get(0));
+            int used = r.isEmpty() ? 0 : r.get(0);
+            left = Math.min(left, Math.max(0, limits.of(s) - used));
         }
-        return Math.max(0, limit - used);
+        return left == Integer.MAX_VALUE ? 0 : left;
     }
 
     public String guestResetAt() { return Times.format(today().plusDays(1).atStartOfDay()); }
@@ -276,11 +283,12 @@ public class QuotaService {
                 + "on duplicate key update used_count = used_count", d, s.type(), s.hash());
     }
 
-    public int deductGuest(List<Subject> subjects, int limit) {
+    public int deductGuest(List<Subject> subjects, GuestLimits limits) {
         return tx.execute(st -> {
             LocalDate d = today();
-            int used = 0;
+            int left = Integer.MAX_VALUE;
             for (Subject s : subjects) {
+                int limit = limits.of(s);
                 String sql = "update guest_quota_usage set used_count = used_count + 1 "
                         + "where usage_date = ? and subject_type = ? and subject_hash = ? and used_count < ?";
                 int n = db.update(sql, d, s.type(), s.hash(), limit);
@@ -294,10 +302,11 @@ public class QuotaService {
                     }
                     if (n == 0) throw new ApiException(ErrorCode.GUEST_QUOTA_EXHAUSTED);
                 }
-                used = Math.max(used, db.queryForObject("select used_count from guest_quota_usage "
-                        + "where usage_date = ? and subject_type = ? and subject_hash = ? for update", Integer.class, d, s.type(), s.hash()));
+                int used = db.queryForObject("select used_count from guest_quota_usage "
+                        + "where usage_date = ? and subject_type = ? and subject_hash = ? for update", Integer.class, d, s.type(), s.hash());
+                left = Math.min(left, Math.max(0, limit - used));
             }
-            return Math.max(0, limit - used);
+            return left == Integer.MAX_VALUE ? 0 : left;
         });
     }
 
