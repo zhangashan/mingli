@@ -1,0 +1,3362 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "1.0.0",
+  "book": "《梅花易数》",
+  "source": "梅花易数-宋-邵雍.txt",
+  "sourcePath": "/workspace/Foresight/docs/meihua/extracted/梅花易数-宋-邵雍.txt",
+  "attribution": "旧题宋邵雍撰",
+  "disclaimer": "本规则库为「知微札记」整理的传统历法与古籍研习资料，仅供文化参考，不构成对现实事项的预测或建议。",
+  "levels": {
+    "GOOD": "原典视为顺遂",
+    "FAIR": "平顺、小有可取或中性说明",
+    "MIXED": "有得有失、需兼顾",
+    "CAUTION": "原典视为有阻，宜审慎"
+  },
+  "conditionSpec": {
+    "matchPolicy": "条件语法沿用 docs/rule-schema.md：all/any/not 与 path/op/value（eq ne in notIn gt gte lt lte exists contains）。路径缺失时比较为 false。带「约定」字样的阈值或落位为工程约定，原典无量化定义。",
+    "relations": "TI_KE_YONG=体克他卦, YONG_KE_TI=他卦克体, TI_SHENG_YONG=体生他卦, YONG_SHENG_TI=他卦生体, BI_HE=比和",
+    "scope": "others（他卦）= [yong, hu.ti, hu.yong, bian] 共 4 个三爻卦；chart（全卦）= [ti] + others 共 5 个。",
+    "paths": {
+      "ben.hexagram": "本卦简称，如 泰、既济（见 casting_methods.hexagrams.name）",
+      "ben.upper / ben.lower": "本卦上、下卦代码",
+      "ben.movingLine": "动爻 1..6",
+      "ti.trigram / ti.element / ti.position / ti.strength": "体卦；position=UPPER|LOWER；strength=WANG|SHUAI|PING",
+      "yong.* / hu.ti.* / hu.yong.* / bian.*": "四个他卦，各含 trigram、element、relation、strength；hu.ti 为体之互，hu.yong 为用之互；yong.supported 表示互变中有生用卦者（bool）",
+      "hu.trigrams / hu.relations": "上下互的卦代码、关系数组",
+      "hu.count.<关系>": "两互卦中该关系的个数 0..2",
+      "others.count.<关系>": "四个他卦中该关系的个数 0..4",
+      "others.generatesTiTrigrams / others.controlsTiTrigrams": "生体、克体的他卦代码数组",
+      "others.maxGenerateStrength": "生体之卦中最旺者：有 WANG 取 WANG，否则有 PING 取 PING，否则 SHUAI；无生体之卦则缺失",
+      "others.maxControlStrength": "克体之卦中最旺者，算法同上",
+      "others.generatorControlled": "某生体之卦被其余他卦所克（约定）",
+      "others.controllerControlled": "某克体之卦被其余他卦所克（约定）",
+      "huBian.support": "互变三卦：GOOD=有生体或比和且无克体；BAD=有克体且无生体/比和；其余 MIXED（约定）",
+      "party.ti / party.yong": "互变三卦中与体、用五行相同的个数。体用比和时只计入 party.ti",
+      "party.balance": "party.ti - party.yong",
+      "party.allWeak": "体党全部为 SHUAI 且 party.ti>0",
+      "chart.count.<卦>": "全卦五个三爻卦中某卦个数；「某卦多」约定取 >=2",
+      "chart.countEl.<五行>": "全卦中某五行个数",
+      "month.zhi": "月支",
+      "month.term": "卦气时段：SPRING(寅卯) SUMMER(巳午) AUTUMN(申酉) WINTER(亥子) EARTH_MONTH(辰戌丑未)",
+      "month.season": "四季：SPRING(寅卯辰) SUMMER(巳午未) AUTUMN(申酉戌) WINTER(亥子丑)",
+      "inner.tendency": "本卦倾向：FAVORABLE（用生体/比和/体克用）或 UNFAVORABLE（用克体/体生用）",
+      "context.*": "可选上下文，缺省则相关规则不命中",
+      "context.posture": "WALK | RUN | STAND | SIT | LIE",
+      "context.intent": "AUSPICIOUS（问吉事）| CONCERN（问忧事）",
+      "context.hasExternal": "是否有外应（bool）",
+      "context.external.relation": "外应卦对体卦的关系",
+      "context.external.tendency": "FAVORABLE | UNFAVORABLE",
+      "context.external.motion": "MOVING | STILL",
+      "context.external.facing": "TOWARD | AWAY",
+      "context.external.intensity": "REAL（真生真克）| FORM（形色）",
+      "context.direction.relation": "来人所坐立方位之卦对体卦的关系",
+      "context.day.relation": "日支五行对体卦的关系",
+      "context.employed": "是否在职（求名）",
+      "context.weather": "当前天气 LONG_RAIN | LONG_DRY"
+    }
+  },
+  "scoring": "score 参照 rule-schema.md：GOOD 2、FAIR 1、MIXED 0、CAUTION -1；heuristic 规则绝对值不超过 1，纯说明性规则为 0。",
+  "module": "ti_yong_rules",
+  "categories": {
+    "ti_yong_relation": "体用生克总诀",
+    "trigram_influence": "八卦生体克体类象",
+    "ben_hu_bian_evolution": "本互变生克演变与体党用党",
+    "inner_outer_motion": "动静、内外、向背与应期",
+    "seasonal_strength": "卦气衰旺及旺衰权衡"
+  },
+  "seasonalModel": {
+    "basis": "原典只分「旺」「衰」两档；其余三行原典未定名，工程上记为 PING。",
+    "strengthRule": "卦的五行 == 当令五行 -> WANG；当令五行所克 -> SHUAI；其余 -> PING",
+    "monthBoundary": "CONVENTION：月支建议按节气划分；原典第705行以寅卯、巳午、申酉、亥子、辰戌丑未五段分论。",
+    "terms": [
+      {
+        "term": "SPRING",
+        "name": "春",
+        "branches": [
+          "寅",
+          "卯"
+        ],
+        "rulingElement": "WOOD",
+        "WANG": [
+          "ZHEN",
+          "XUN"
+        ],
+        "SHUAI": [
+          "GEN",
+          "KUN"
+        ],
+        "PING": [
+          "QIAN",
+          "DUI",
+          "LI",
+          "KAN"
+        ],
+        "supplementaryFiveStates": {
+          "WOOD": "WANG",
+          "FIRE": "XIANG",
+          "EARTH": "SI",
+          "METAL": "QIU",
+          "WATER": "XIU"
+        }
+      },
+      {
+        "term": "SUMMER",
+        "name": "夏",
+        "branches": [
+          "巳",
+          "午"
+        ],
+        "rulingElement": "FIRE",
+        "WANG": [
+          "LI"
+        ],
+        "SHUAI": [
+          "QIAN",
+          "DUI"
+        ],
+        "PING": [
+          "ZHEN",
+          "XUN",
+          "KAN",
+          "GEN",
+          "KUN"
+        ],
+        "supplementaryFiveStates": {
+          "WOOD": "XIU",
+          "FIRE": "WANG",
+          "EARTH": "XIANG",
+          "METAL": "SI",
+          "WATER": "QIU"
+        }
+      },
+      {
+        "term": "AUTUMN",
+        "name": "秋",
+        "branches": [
+          "申",
+          "酉"
+        ],
+        "rulingElement": "METAL",
+        "WANG": [
+          "QIAN",
+          "DUI"
+        ],
+        "SHUAI": [
+          "ZHEN",
+          "XUN"
+        ],
+        "PING": [
+          "LI",
+          "KAN",
+          "GEN",
+          "KUN"
+        ],
+        "supplementaryFiveStates": {
+          "WOOD": "SI",
+          "FIRE": "QIU",
+          "EARTH": "XIU",
+          "METAL": "WANG",
+          "WATER": "XIANG"
+        }
+      },
+      {
+        "term": "WINTER",
+        "name": "冬",
+        "branches": [
+          "亥",
+          "子"
+        ],
+        "rulingElement": "WATER",
+        "WANG": [
+          "KAN"
+        ],
+        "SHUAI": [
+          "LI"
+        ],
+        "PING": [
+          "QIAN",
+          "DUI",
+          "ZHEN",
+          "XUN",
+          "GEN",
+          "KUN"
+        ],
+        "supplementaryFiveStates": {
+          "WOOD": "XIANG",
+          "FIRE": "SI",
+          "EARTH": "QIU",
+          "METAL": "XIU",
+          "WATER": "WANG"
+        }
+      },
+      {
+        "term": "EARTH_MONTH",
+        "name": "四季月（辰戌丑未）",
+        "branches": [
+          "辰",
+          "戌",
+          "丑",
+          "未"
+        ],
+        "rulingElement": "EARTH",
+        "WANG": [
+          "GEN",
+          "KUN"
+        ],
+        "SHUAI": [
+          "KAN"
+        ],
+        "PING": [
+          "QIAN",
+          "DUI",
+          "LI",
+          "ZHEN",
+          "XUN"
+        ],
+        "supplementaryFiveStates": {
+          "WOOD": "QIU",
+          "FIRE": "XIU",
+          "EARTH": "WANG",
+          "METAL": "XIANG",
+          "WATER": "SI"
+        }
+      }
+    ],
+    "supplementaryFiveStates": {
+      "basis": "NON_CANON",
+      "enabledByDefault": false,
+      "note": "旺、相、休、囚及第五态（编码 SI）是后世五行通行的五分法，本原典只列旺衰，未给出完整五态表。此表仅作扩展参考，核心规则不依赖它。",
+      "codes": {
+        "WANG": "当令者旺",
+        "XIANG": "令生者相",
+        "XIU": "生令者休",
+        "QIU": "克令者囚",
+        "SI": "令克者（五态之末）"
+      }
+    },
+    "plainText": "卦气旺衰以五行时令为准：春木旺而土衰，夏火旺而金衰，秋金旺而木衰，冬水旺而火衰，辰戌丑未四季之月土旺而水衰。",
+    "citations": [
+      {
+        "source": "梅花易数-宋-邵雍.txt",
+        "book": "《梅花易数》",
+        "chapter": "卷一·卦气旺",
+        "lineStart": 170,
+        "lineEnd": 170,
+        "quote": "震、巽木旺于春，离火旺于夏，干、兑金旺于秋，坎水旺于冬，坤、艮土旺于辰戌丑未月。"
+      },
+      {
+        "source": "梅花易数-宋-邵雍.txt",
+        "book": "《梅花易数》",
+        "chapter": "卷一·卦气衰",
+        "lineStart": 172,
+        "lineEnd": 172,
+        "quote": "春坤、艮，夏干、兑，秋震、巽，冬离，辰戌丑未坎。"
+      },
+      {
+        "source": "梅花易数-宋-邵雍.txt",
+        "book": "《梅花易数》",
+        "chapter": "卷二·复明时令之应",
+        "lineStart": 705,
+        "lineEnd": 705,
+        "quote": "旺者，如寅卯之月日则木旺，巳午之月日火旺，申酉之月日金旺，亥子之月日水旺，辰戌丑未之月日土旺。衰者，如木旺则土衰，土旺则水衰，水旺火衰，火旺则金衰，金旺则木衰。"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "ty_relation_ti_ke_yong",
+      "category": "ti_yong_relation",
+      "title": "体克用",
+      "ruleType": "composite",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "TI_KE_YONG"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "体克用，诸事吉",
+      "plainText": "体卦五行克制用卦，原典视为主体能驾驭所问之事，一般归入顺遂一类。各专题对此另有分寸，例如求谋、婚姻多作「可成而迟」。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "体克用，诸事吉"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "用宜见卦体之克"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·诸事响应歌",
+          "lineStart": 873,
+          "lineEnd": 873,
+          "quote": "凡占人事体克用，诸事亨通须有幸。"
+        }
+      ]
+    },
+    {
+      "id": "ty_relation_yong_ke_ti",
+      "category": "ti_yong_relation",
+      "title": "用克体",
+      "ruleType": "composite",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "用克体，诸事凶",
+      "plainText": "用卦五行克制体卦，象征事情对自身形成压力与牵制。原典将其列为不利，今日读来，可理解为宜审慎估量、量力而行。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "用克体，诸事凶"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "用克体固不宜"
+        }
+      ]
+    },
+    {
+      "id": "ty_relation_ti_sheng_yong",
+      "category": "ti_yong_relation",
+      "title": "体生用",
+      "ruleType": "composite",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "TI_SHENG_YONG"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "体生用，有耗失之患",
+      "plainText": "体卦五行去生用卦，原典称为「泄气」，寓意自身要为事情付出较多的心力与资源，宜预先掂量投入与所得。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "体生用，有耗失之患"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "体生用亦非利"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "体生用，为之泄气"
+        }
+      ]
+    },
+    {
+      "id": "ty_relation_yong_sheng_ti",
+      "category": "ti_yong_relation",
+      "title": "用生体",
+      "ruleType": "composite",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "用生体，有进益之喜",
+      "plainText": "用卦五行生扶体卦，象征外部条件对自身有所助益，是原典最为看重的有利关系。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "用生体，有进益之喜"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "体宜受用卦之生"
+        }
+      ]
+    },
+    {
+      "id": "ty_relation_bi_he",
+      "category": "ti_yong_relation",
+      "title": "体用比和",
+      "ruleType": "composite",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "BI_HE"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "体用比和，则百事顺遂。",
+      "plainText": "体用两卦五行相同，称为「比和」，寓意彼此同气相求、相处协调，原典以为诸事平顺。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "体用比和，则百事顺遂。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·占卜总决",
+          "lineStart": 559,
+          "lineEnd": 559,
+          "quote": "应用生及比和，则吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_qian",
+      "category": "trigram_influence",
+      "title": "乾卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "QIAN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "干卦生体，则主公门中有喜益，或功名上有喜",
+      "plainText": "乾取象于公门与尊长，古书把乾来生体联想为公务、名誉上的助益，或长者的提携。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 574,
+          "lineEnd": 574,
+          "quote": "干卦生体，则主公门中有喜益，或功名上有喜"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 574,
+          "lineEnd": 574,
+          "quote": "或尊长惠送"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_dui",
+      "category": "trigram_influence",
+      "title": "兑卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "DUI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "兑卦生体，有西方之财，或喜悦事",
+      "plainText": "兑有喜悦、言说之义，古书把它联想为宾主相欢、朋友切磋的融洽情境。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 581,
+          "lineEnd": 581,
+          "quote": "兑卦生体，有西方之财，或喜悦事"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 581,
+          "lineEnd": 581,
+          "quote": "或主宾之乐，或朋友讲习之事。"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_li",
+      "category": "trigram_influence",
+      "title": "离卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "LI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "离卦生体，主有南方之财，或有文书之喜，或有炉冶场之利",
+      "plainText": "离取象于南方、文书与炉火，古书把它联想为文书文教或冶炼方面的助益。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 579,
+          "lineEnd": 579,
+          "quote": "离卦生体，主有南方之财，或有文书之喜，或有炉冶场之利"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_zhen",
+      "category": "trigram_influence",
+      "title": "震卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "ZHEN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "震卦生体，则主山林之益，或因山林得财，或进东方之财，或因动中有喜，或有木货交易之利",
+      "plainText": "震取象于东方、山林与发动，古书把它联想为行动之中或木材贸易方面的助益。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 576,
+          "lineEnd": 576,
+          "quote": "震卦生体，则主山林之益，或因山林得财，或进东方之财，或因动中有喜，或有木货交易之利"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_xun",
+      "category": "trigram_influence",
+      "title": "巽卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "XUN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "巽卦生体，亦主山林之益，或因山林得财，或于东南得财",
+      "plainText": "巽取象于东南与草木，古书把它联想为山林、茶果蔬食一类的助益。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 577,
+          "lineEnd": 577,
+          "quote": "巽卦生体，亦主山林之益，或因山林得财，或于东南得财"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 577,
+          "lineEnd": 577,
+          "quote": "或以茶果得利，或有茶果菜蔬之喜。"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_kan",
+      "category": "trigram_influence",
+      "title": "坎卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "KAN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "坎卦生体，有北方之喜，或受北方之财，或水边人进利",
+      "plainText": "坎取象于北方与水域，古书把它联想为与水边、鱼盐酒货等流通之事相关的助益。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 578,
+          "lineEnd": 578,
+          "quote": "坎卦生体，有北方之喜，或受北方之财，或水边人进利"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 578,
+          "lineEnd": 578,
+          "quote": "或有因鱼盐酒货文书交易之利"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_gen",
+      "category": "trigram_influence",
+      "title": "艮卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "GEN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "艮卦生体，有东北方之财，或山田之喜，或因山林田土获财",
+      "plainText": "艮取象于东北与山地，古书把它联想为山地田土之益，并取艮止之义，寓事情稳妥、有始有终。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 580,
+          "lineEnd": 580,
+          "quote": "艮卦生体，有东北方之财，或山田之喜，或因山林田土获财"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 580,
+          "lineEnd": 580,
+          "quote": "物当安稳，事有终始。"
+        }
+      ]
+    },
+    {
+      "id": "ty_gen_kun",
+      "category": "trigram_influence",
+      "title": "坤卦生体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatesTiTrigrams",
+            "op": "contains",
+            "value": "KUN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "坤卦生体，主有田土之喜，或有田土进财，或得乡人之益",
+      "plainText": "坤取象于田土与乡里，古书把它联想为来自土地、乡人或谷物布帛方面的助益。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 575,
+          "lineEnd": 575,
+          "quote": "坤卦生体，主有田土之喜，或有田土进财，或得乡人之益"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 575,
+          "lineEnd": 575,
+          "quote": "或有果谷之利，或有布帛之喜。"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_qian",
+      "category": "trigram_influence",
+      "title": "乾卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "QIAN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "如干卦克体，主有公事之忧",
+      "plainText": "古书把乾卦克体联想为公务方面的烦扰，或与尊长意见不合，可视作留意沟通方式的提醒。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 582,
+          "lineEnd": 582,
+          "quote": "如干卦克体，主有公事之忧"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 582,
+          "lineEnd": 582,
+          "quote": "或有怒于尊长"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_dui",
+      "category": "trigram_influence",
+      "title": "兑卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "DUI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "兑卦克体，不利西方，主口舌事之纷争",
+      "plainText": "兑为口，古书把兑来克体联想为言语上的分歧，可理解为言语间宜多留余地。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 590,
+          "lineEnd": 590,
+          "quote": "兑卦克体，不利西方，主口舌事之纷争"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_li",
+      "category": "trigram_influence",
+      "title": "离卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "LI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "离卦克体，主文书之忧",
+      "plainText": "离为文书，古书把离来克体联想为文书契约方面的烦扰，可理解为办理文书时宜仔细核对。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 588,
+          "lineEnd": 588,
+          "quote": "离卦克体，主文书之忧"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_zhen",
+      "category": "trigram_influence",
+      "title": "震卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "ZHEN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "震卦克体，主有虚惊，常多恐惧，或身心不能安静",
+      "plainText": "震主动，古书把震来克体联想为虚惊与心绪不宁，可理解为宜安定心神。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 584,
+          "lineEnd": 584,
+          "quote": "震卦克体，主有虚惊，常多恐惧，或身心不能安静"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_xun",
+      "category": "trigram_influence",
+      "title": "巽卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "XUN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "或于山林上生忧",
+      "plainText": "巽取象草木山林，古书把巽来克体联想为相关事务上的顾虑或人事摩擦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 585,
+          "lineEnd": 585,
+          "quote": "或于山林上生忧"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 585,
+          "lineEnd": 585,
+          "quote": "巽卦克体"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_kan",
+      "category": "trigram_influence",
+      "title": "坎卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "KAN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "或失意于水边人",
+      "plainText": "坎有险陷之象，古书把坎来克体联想为行事受阻、与人相处不尽如人意。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 587,
+          "lineEnd": 587,
+          "quote": "或失意于水边人"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 587,
+          "lineEnd": 587,
+          "quote": "坎卦克体"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_gen",
+      "category": "trigram_influence",
+      "title": "艮卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "GEN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "艮卦克体，诸事多违，百谋中阻",
+      "plainText": "艮为止，古书把艮来克体联想为筹划中途受阻、进展不如预期。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 589,
+          "lineEnd": 589,
+          "quote": "艮卦克体，诸事多违，百谋中阻"
+        }
+      ]
+    },
+    {
+      "id": "ty_ctl_kun",
+      "category": "trigram_influence",
+      "title": "坤卦克体",
+      "ruleType": "heuristic",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "path": "others.controlsTiTrigrams",
+            "op": "contains",
+            "value": "KUN"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "坤卦克体，主有田土之忧，或于田土有损",
+      "plainText": "古书把坤卦克体联想为田土事务上的牵挂与损耗。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 583,
+          "lineEnd": 583,
+          "quote": "坤卦克体，主有田土之忧，或于田土有损"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_stages",
+      "category": "ben_hu_bian_evolution",
+      "title": "本互变三阶段",
+      "ruleType": "heuristic",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "exists"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "stageWeight": {
+          "yong": 3,
+          "hu": 2,
+          "bian": 1
+        },
+        "weightBasis": "CONVENTION"
+      },
+      "text": "大抵体用之说，体卦为主，用卦为事，互卦为事之中间，刻应变卦为事之终。",
+      "plainText": "原典把一件事分作三段来看：用卦为起始的即时之应，互卦为中间过程，变卦为最终归结。轻重上以用卦为先，互卦次之，变卦又次之。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 571,
+          "lineEnd": 571,
+          "quote": "大抵体用之说，体卦为主，用卦为事，互卦为事之中间，刻应变卦为事之终。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "凡占卜成卦，即画成三重：本卦、互卦、变卦也。使于本卦分体用，此一体一用也。以卦五行明生克比和之理，此一用卦。最切看互卦变卦，互变亦用也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 820,
+          "lineEnd": 820,
+          "quote": "大凡占卜，以体为其主，互用变皆为应。卦用最紧，互次之，变卦又次之。故曰用为占之即应，互为中间之应，变为事占之终应。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_good_then_hard",
+      "category": "ben_hu_bian_evolution",
+      "title": "先顺后阻",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE",
+              "TI_KE_YONG"
+            ]
+          },
+          {
+            "path": "bian.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "故用吉变凶者，先吉后凶",
+      "plainText": "用卦有利而变卦克体，原典描述为开端顺利、后段转生阻力，提醒人不可因起步顺当而松懈。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "故用吉变凶者，先吉后凶"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hard_then_good",
+      "category": "ben_hu_bian_evolution",
+      "title": "先阻后顺",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "in",
+            "value": [
+              "YONG_KE_TI",
+              "TI_SHENG_YONG"
+            ]
+          },
+          {
+            "path": "bian.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE"
+            ]
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "用凶变吉者，先凶后吉",
+      "plainText": "用卦不利而变卦转为生扶或比和，原典描述为起初费力、后来渐入佳境。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "用凶变吉者，先凶后吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_bian_control",
+      "category": "ben_hu_bian_evolution",
+      "title": "变卦克体",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "bian.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "大凡占卦，变卦克体，事于末后，必有不吉。",
+      "plainText": "变卦象征事情的收尾。变卦克体，原典认为临近结束时可能再生波折，宜留心善后。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 822,
+          "lineEnd": 822,
+          "quote": "大凡占卦，变卦克体，事于末后，必有不吉。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_bian_support",
+      "category": "ben_hu_bian_evolution",
+      "title": "变卦生体或比和",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "bian.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "变生体及比和，则事事临终有吉利。",
+      "plainText": "变卦生扶体卦或与之比和，原典认为事情到收尾阶段趋于顺利。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 822,
+          "lineEnd": 822,
+          "quote": "变生体及比和，则事事临终有吉利。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hu_support_body_side",
+      "category": "ben_hu_bian_evolution",
+      "title": "体互生体",
+      "ruleType": "composite",
+      "priority": 55,
+      "when": {
+        "all": [
+          {
+            "path": "hu.ti.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "宜受他卦之生，不宜他卦之克。他卦者，谓用互变也。",
+      "plainText": "与体卦同侧的互卦称为体互，原典认为它比用互更为切近。体互生体，象征过程中得到贴近自身的助力。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "宜受他卦之生，不宜他卦之克。他卦者，谓用互变也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 820,
+          "lineEnd": 820,
+          "quote": "体互最紧，用互次之。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hu_support_use_side",
+      "category": "ben_hu_bian_evolution",
+      "title": "用互生体",
+      "ruleType": "composite",
+      "priority": 45,
+      "when": {
+        "all": [
+          {
+            "path": "hu.yong.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "然互卦则分其有体之互，有用之互。",
+      "plainText": "与用卦同侧的互卦称为用互。用互生体也属过程中的助力，只是分量次于体互。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 820,
+          "lineEnd": 820,
+          "quote": "然互卦则分其有体之互，有用之互。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "宜受他卦之生"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hu_control",
+      "category": "ben_hu_bian_evolution",
+      "title": "互卦克体",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "hu.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "互乃中间之应",
+      "plainText": "互卦克体，原典把它看作事情推进过程中可能出现的牵制。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 573,
+          "lineEnd": 573,
+          "quote": "互乃中间之应"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·屋宅之占诀",
+          "lineStart": 783,
+          "lineEnd": 783,
+          "quote": "兑为体之互，克体亦切"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "不宜他卦之克"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hubian_rescue",
+      "category": "ben_hu_bian_evolution",
+      "title": "用虽不生而互变相生",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "ne",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "hu.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "bian.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "又有用不生体，互变生之而吉者，若少年有喜色，占得山火贲是也。",
+      "plainText": "即使本卦中用卦并不生体，只要互卦与变卦都来生扶，原典仍认为局面转好。这是不宜只凭一组生克下结论的例子。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·卦断遗论",
+          "lineStart": 567,
+          "lineEnd": 567,
+          "quote": "又有用不生体，互变生之而吉者，若少年有喜色，占得山火贲是也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_hubian_press",
+      "category": "ben_hu_bian_evolution",
+      "title": "用虽不克而互变相克",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "ne",
+            "value": "YONG_KE_TI"
+          },
+          {
+            "path": "hu.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "bian.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "又有用不生体，互变俱克之而凶者",
+      "plainText": "本卦中用卦虽不克体，若互卦、变卦都来克体，原典认为中后段阻力较重，宜通盘审量。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·卦断遗论",
+          "lineStart": 567,
+          "lineEnd": 567,
+          "quote": "又有用不生体，互变俱克之而凶者"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_party_ti",
+      "category": "ben_hu_bian_evolution",
+      "title": "体党众多",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "party.ti",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "party.balance",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "体党多而体势盛",
+      "plainText": "互卦、变卦中与体卦五行相同的称为「体党」。体党较多，原典视为自身一方声势较足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "体党多而体势盛"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "如卦体是金，而互变皆金，则是体之党多。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_party_yong",
+      "category": "ben_hu_bian_evolution",
+      "title": "用党众多",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "party.yong",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "party.balance",
+            "op": "lt",
+            "value": 0
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "用党多则体势衰",
+      "plainText": "互卦、变卦中与用卦五行相同的称为「用党」。用党偏多而体党偏少，原典认为外部力量占了上风，自身相对单薄。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "用党多则体势衰"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 572,
+          "lineEnd": 572,
+          "quote": "如用卦是金，而互变皆金，则是用之党多。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_many_support",
+      "category": "ben_hu_bian_evolution",
+      "title": "生体之卦多",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "生体多者则愈吉",
+      "plainText": "用、互、变诸卦中生扶体卦的越多，原典认为助益越充分。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "生体多者则愈吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_many_control",
+      "category": "ben_hu_bian_evolution",
+      "title": "克体之卦多",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "克体多者则愈凶",
+      "plainText": "用、互、变诸卦中克制体卦的越多，原典认为牵制越重，行事更宜稳妥。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "克体多者则愈凶"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_generator_checked",
+      "category": "ben_hu_bian_evolution",
+      "title": "生体之卦受制",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.generatorControlled",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "然此卦生体，诸卦有克此卦者，彼灭其吉。",
+      "plainText": "生扶体卦的那一卦本身又受他卦克制，原典认为这份助力因此打了折扣。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "然此卦生体，诸卦有克此卦者，彼灭其吉。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_controller_checked",
+      "category": "ben_hu_bian_evolution",
+      "title": "克体之卦受制",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.controllerControlled",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "此卦克体，诸卦又有克此卦者，稍解其穷。",
+      "plainText": "克制体卦的那一卦又被别的卦牵制，原典认为压力可因此稍得缓解。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "此卦克体，诸卦又有克此卦者，稍解其穷。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·屋宅之占诀",
+          "lineStart": 782,
+          "lineEnd": 782,
+          "quote": "虽兑金克木，得有离火，火虽无气，终是制金。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_mixed_forces",
+      "category": "ben_hu_bian_evolution",
+      "title": "生克并见",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "若有生体之卦，又有克体之卦，则事有阻节",
+      "plainText": "卦中既有生扶又有克制，原典认为事情虽有可为，途中难免波折。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "若有生体之卦，又有克体之卦，则事有阻节"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_no_control",
+      "category": "ben_hu_bian_evolution",
+      "title": "全卦无克体",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "无克体之卦。则吉事必可成就矣。",
+      "plainText": "诸卦之中既无生扶也无克制时，原典主张回到本卦体用关系本身来看；就所问的好事而言，无克即少阻碍。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "无克体之卦。则吉事必可成就矣。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用总诀",
+          "lineStart": 590,
+          "lineEnd": 590,
+          "quote": "生克不逢，则止以本卦而论之。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_speed_yong",
+      "category": "ben_hu_bian_evolution",
+      "title": "生体在用卦则事速",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "output": {
+        "pace": "FAST"
+      },
+      "text": "如生体是用卦，则事即成。",
+      "plainText": "同样是生体之卦，出现在用卦时，原典认为见效最快。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "如生体是用卦，则事即成。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_speed_hu",
+      "category": "ben_hu_bian_evolution",
+      "title": "生体在互卦则渐成",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "ne",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "hu.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "output": {
+        "pace": "GRADUAL"
+      },
+      "text": "生体是互卦，则渐成。",
+      "plainText": "生体之卦出现在互卦，原典认为事情是在过程中逐步成就的。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "生体是互卦，则渐成。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_speed_bian",
+      "category": "ben_hu_bian_evolution",
+      "title": "生体在变卦则稍迟",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "ne",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "hu.count.YONG_SHENG_TI",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "bian.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "output": {
+        "pace": "SLOW"
+      },
+      "text": "生体是变卦，则稍迟耳。",
+      "plainText": "生体之卦只见于变卦，原典认为助力来得稍晚。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "生体是变卦，则稍迟耳。"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_concern_relief",
+      "category": "ben_hu_bian_evolution",
+      "title": "问忧事而得生扶",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.intent",
+            "op": "eq",
+            "value": "CONCERN"
+          },
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "又如占不吉之事，卦中有生体之卦，则有救无害",
+      "plainText": "若所问是令人担忧的事，卦中见有生体之卦，原典视为可得缓解之象。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 818,
+          "lineEnd": 818,
+          "quote": "又如占不吉之事，卦中有生体之卦，则有救无害"
+        }
+      ]
+    },
+    {
+      "id": "ty_evo_concern_no_relief",
+      "category": "ben_hu_bian_evolution",
+      "title": "问忧事而无生扶有克",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.intent",
+            "op": "eq",
+            "value": "CONCERN"
+          },
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "无生体之卦，有克体之卦，则事不谐矣。",
+      "plainText": "卦中只有克制而无生扶，原典认为事情不易顺遂，宜多作准备。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卦诀",
+          "lineStart": 817,
+          "lineEnd": 817,
+          "quote": "无生体之卦，有克体之卦，则事不谐矣。"
+        }
+      ]
+    },
+    {
+      "id": "ty_motion_inner",
+      "category": "inner_outer_motion",
+      "title": "内卦动静之分",
+      "ruleType": "heuristic",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "path": "ben.movingLine",
+            "op": "exists"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "static": [
+          "ti",
+          "hu"
+        ],
+        "moving": [
+          "yong",
+          "bian"
+        ]
+      },
+      "text": "夫体卦为静，互卦为静，用卦变卦则动也，此内卦之动静也。",
+      "plainText": "就卦内而言，体卦与互卦属静，用卦与变卦属动。原典以此说明变化从何处生起。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用动静之诀",
+          "lineStart": 828,
+          "lineEnd": 828,
+          "quote": "夫体卦为静，互卦为静，用卦变卦则动也，此内卦之动静也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_pace_walk",
+      "category": "inner_outer_motion",
+      "title": "行则应速",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.posture",
+            "op": "in",
+            "value": [
+              "WALK",
+              "RUN"
+            ]
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "pace": "FAST",
+        "totalMultiplier": 0.5
+      },
+      "text": "故行则应速，以逐成卦之数，中分而取其半也。",
+      "plainText": "原典以问卦者的动静比拟事情应验的快慢：行走时应得较快，取成卦总数的一半。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·老人有忧色占",
+          "lineStart": 269,
+          "lineEnd": 269,
+          "quote": "故行则应速，以逐成卦之数，中分而取其半也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·占卜总决",
+          "lineStart": 561,
+          "lineEnd": 561,
+          "quote": "坐则事应迟，行则事应速，走则愈速，卧则愈迟之类。"
+        }
+      ]
+    },
+    {
+      "id": "ty_pace_stand",
+      "category": "inner_outer_motion",
+      "title": "立则迟速参半",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.posture",
+            "op": "eq",
+            "value": "STAND"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "pace": "MEDIUM",
+        "totalMultiplier": 1
+      },
+      "text": "立则半迟半速，止以成卦之数定之可也。",
+      "plainText": "站立时起卦，原典认为应期不快不慢，直接取成卦总数。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·老人有忧色占",
+          "lineStart": 269,
+          "lineEnd": 269,
+          "quote": "立则半迟半速，止以成卦之数定之可也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_pace_sit",
+      "category": "inner_outer_motion",
+      "title": "坐则应迟",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.posture",
+            "op": "in",
+            "value": [
+              "SIT",
+              "LIE"
+            ]
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "pace": "SLOW",
+        "totalMultiplier": 2
+      },
+      "text": "坐则事应迟，当倍其成卦之数而定之也。",
+      "plainText": "安坐时起卦，原典认为应期较缓，把成卦总数加倍来估。原文随即提醒此法「又在变通」。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·老人有忧色占",
+          "lineStart": 269,
+          "lineEnd": 269,
+          "quote": "坐则事应迟，当倍其成卦之数而定之也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_io_outer_relief",
+      "category": "inner_outer_motion",
+      "title": "内阻外顺",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "inner.tendency",
+            "op": "eq",
+            "value": "UNFAVORABLE"
+          },
+          {
+            "path": "context.external.tendency",
+            "op": "eq",
+            "value": "FAVORABLE"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "内卦不吉而外卦又吉，可以解其不吉",
+      "plainText": "这里的「内卦」指本互变整体，「外卦」指起卦时的外应。卦内不顺而外应有利，原典认为可以有所缓和。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·十应目论",
+          "lineStart": 697,
+          "lineEnd": 697,
+          "quote": "内卦不吉而外卦又吉，可以解其不吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_io_outer_spoil",
+      "category": "inner_outer_motion",
+      "title": "内顺外阻",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "inner.tendency",
+            "op": "eq",
+            "value": "FAVORABLE"
+          },
+          {
+            "path": "context.external.tendency",
+            "op": "eq",
+            "value": "UNFAVORABLE"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "内卦吉而外卦不吉，反破其吉。",
+      "plainText": "卦内顺利而外应不利，原典认为顺势会受到减损。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·十应目论",
+          "lineStart": 697,
+          "lineEnd": 697,
+          "quote": "内卦吉而外卦不吉，反破其吉。"
+        }
+      ]
+    },
+    {
+      "id": "ty_io_both_good",
+      "category": "inner_outer_motion",
+      "title": "内外俱顺",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "inner.tendency",
+            "op": "eq",
+            "value": "FAVORABLE"
+          },
+          {
+            "path": "context.external.tendency",
+            "op": "eq",
+            "value": "FAVORABLE"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "若内外卦全吉，则断然吉。",
+      "plainText": "卦内生克与外应都有利，原典视为内外一致的顺象。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·十应目论",
+          "lineStart": 697,
+          "lineEnd": 697,
+          "quote": "若内外卦全吉，则断然吉。"
+        }
+      ]
+    },
+    {
+      "id": "ty_io_both_hard",
+      "category": "inner_outer_motion",
+      "title": "内外俱阻",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "inner.tendency",
+            "op": "eq",
+            "value": "UNFAVORABLE"
+          },
+          {
+            "path": "context.external.tendency",
+            "op": "eq",
+            "value": "UNFAVORABLE"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "全凶则断然凶。",
+      "plainText": "卦内生克与外应都不利时，原典的判断偏于不顺，可理解为宜暂缓行事、再作观察。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·十应目论",
+          "lineStart": 697,
+          "lineEnd": 697,
+          "quote": "全凶则断然凶。"
+        }
+      ]
+    },
+    {
+      "id": "ty_io_still_room",
+      "category": "inner_outer_motion",
+      "title": "静处无外应",
+      "ruleType": "heuristic",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "path": "context.hasExternal",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "text": "凡占在静室，无所闻见，则无外卦，即不论外卦。但以全卦年月日值五行衰旺之气，以体用决之。",
+      "plainText": "在安静之处无所闻见，便不论外应，只依体用生克与当时的卦气衰旺来看。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·静占",
+          "lineStart": 735,
+          "lineEnd": 735,
+          "quote": "凡占在静室，无所闻见，则无外卦，即不论外卦。但以全卦年月日值五行衰旺之气，以体用决之。"
+        }
+      ]
+    },
+    {
+      "id": "ty_outer_support",
+      "category": "inner_outer_motion",
+      "title": "外应生体或比和",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE"
+            ]
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "并看其卦与体卦生克比和之理，以决吉凶。",
+      "plainText": "起卦时偶然遇见的外物也可归卦，若它生扶体卦或与之比和，原典视为有利的旁证。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜十应诀·外应",
+          "lineStart": 971,
+          "lineEnd": 971,
+          "quote": "并看其卦与体卦生克比和之理，以决吉凶。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·体用",
+          "lineStart": 723,
+          "lineEnd": 723,
+          "quote": "生体则吉，克体则凶，比和则吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_outer_control_real",
+      "category": "inner_outer_motion",
+      "title": "外应真克",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          },
+          {
+            "path": "context.external.intensity",
+            "op": "eq",
+            "value": "REAL"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "余卦为体，所值外应，克者皆以轻重断之。",
+      "plainText": "原典区分「真克」与形色之克：如炉火之于金、利刃之于木，才算分量较重的克制。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用生克之诀",
+          "lineStart": 824,
+          "lineEnd": 824,
+          "quote": "余卦为体，所值外应，克者皆以轻重断之。"
+        }
+      ]
+    },
+    {
+      "id": "ty_outer_control_form",
+      "category": "inner_outer_motion",
+      "title": "外应形色之克",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.relation",
+            "op": "eq",
+            "value": "YONG_KE_TI"
+          },
+          {
+            "path": "context.external.intensity",
+            "op": "eq",
+            "value": "FORM"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "真火能克金，形色则不能克。能克则不吉，不能克则不顺而已。",
+      "plainText": "若外应只是颜色、形状上的象征，原典认为其克制之力很轻，至多略有不顺。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用生克之诀",
+          "lineStart": 824,
+          "lineEnd": 824,
+          "quote": "真火能克金，形色则不能克。能克则不吉，不能克则不顺而已。"
+        }
+      ]
+    },
+    {
+      "id": "ty_outer_moving",
+      "category": "inner_outer_motion",
+      "title": "外应在动",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.motion",
+            "op": "eq",
+            "value": "MOVING"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "output": {
+        "pace": "FAST"
+      },
+      "text": "于外卦之应，观其动静而审其吉凶，动而吉者，应吉之速；动而凶者，应凶之速",
+      "plainText": "处于运动中的外应，原典认为无论顺逆，显现都较快。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用动静之诀",
+          "lineStart": 828,
+          "lineEnd": 828,
+          "quote": "于外卦之应，观其动静而审其吉凶，动而吉者，应吉之速；动而凶者，应凶之速"
+        }
+      ]
+    },
+    {
+      "id": "ty_outer_still",
+      "category": "inner_outer_motion",
+      "title": "外应在静",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.motion",
+            "op": "eq",
+            "value": "STILL"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "pace": "PENDING"
+      },
+      "text": "不动而应者，吉凶之末见也。",
+      "plainText": "静止的外应，原典认为其影响尚未显现。（原文「末见」当为「未见」。）",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用动静之诀",
+          "lineStart": 828,
+          "lineEnd": 828,
+          "quote": "不动而应者，吉凶之末见也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_facing_toward",
+      "category": "inner_outer_motion",
+      "title": "生体之应相向",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "context.external.facing",
+            "op": "eq",
+            "value": "TOWARD"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "其生体之卦，器物方来则吉",
+      "plainText": "原典讲求「向背」：有利的外应迎面而来，寓意好事将至。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·向背",
+          "lineStart": 733,
+          "lineEnd": 733,
+          "quote": "其生体之卦，器物方来则吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_facing_away",
+      "category": "inner_outer_motion",
+      "title": "生体之应相背",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.external.relation",
+            "op": "eq",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "context.external.facing",
+            "op": "eq",
+            "value": "AWAY"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "其生体之卦，器物方来则吉，去则吉已过矣。",
+      "plainText": "有利的外应背向而去，原典寓意为时机已经过去。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·向背",
+          "lineStart": 733,
+          "lineEnd": 733,
+          "quote": "其生体之卦，器物方来则吉，去则吉已过矣。"
+        }
+      ]
+    },
+    {
+      "id": "ty_dir_support",
+      "category": "inner_outer_motion",
+      "title": "方位生体或比和",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE"
+            ]
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "方应者，以体为主，看来占之人在何方位上，即看其所坐立之方位。宜生体卦，又宜与体比和，则吉",
+      "plainText": "来人所坐立的方位之卦若生扶体卦或与之比和，原典列为有利的「方应」。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜十应诀·方应",
+          "lineStart": 964,
+          "lineEnd": 964,
+          "quote": "方应者，以体为主，看来占之人在何方位上，即看其所坐立之方位。宜生体卦，又宜与体比和，则吉"
+        }
+      ]
+    },
+    {
+      "id": "ty_dir_press",
+      "category": "inner_outer_motion",
+      "title": "方位克体或泄体",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction.relation",
+            "op": "in",
+            "value": [
+              "YONG_KE_TI",
+              "TI_SHENG_YONG"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "如克体卦则凶，如体卦生之，亦不吉矣。",
+      "plainText": "所处方之卦克体或耗泄体气时，原典列为不利的「方应」。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜十应诀·方应",
+          "lineStart": 964,
+          "lineEnd": 964,
+          "quote": "如克体卦则凶，如体卦生之，亦不吉矣。"
+        }
+      ]
+    },
+    {
+      "id": "ty_timing_favorable",
+      "category": "inner_outer_motion",
+      "title": "以生体比和定时",
+      "ruleType": "heuristic",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 0,
+      "output": {
+        "timingFrom": "others.generatesTiTrigrams"
+      },
+      "text": "若吉凶之期，但以生体及比和之年月为吉期",
+      "plainText": "原典估量时机，多取生体或比和之卦对应的干支与季节，并按事情远近分别以年、月、日计。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜克应之诀",
+          "lineStart": 842,
+          "lineEnd": 842,
+          "quote": "若吉凶之期，但以生体及比和之年月为吉期"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜克应之诀",
+          "lineStart": 842,
+          "lineEnd": 842,
+          "quote": "应之期远，则以年，近则以月，又近则以日也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_spring_wang",
+      "category": "seasonal_strength",
+      "title": "春令震、巽旺",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "SPRING"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "ZHEN",
+              "XUN"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "震、巽木旺于春",
+      "plainText": "春之时木气当令，震、巽卦属木，称为得令而旺。体卦值此，原典视为根基充足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气旺",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "震、巽木旺于春"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_spring_shuai",
+      "category": "seasonal_strength",
+      "title": "春令艮、坤衰",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "SPRING"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "GEN",
+              "KUN"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "春坤、艮",
+      "plainText": "春之时木旺，木克土，故属土的艮、坤卦在此时为衰。体卦值此，原典视为气力偏弱。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气衰",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "春坤、艮"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_summer_wang",
+      "category": "seasonal_strength",
+      "title": "夏令离旺",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "SUMMER"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "LI"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "离火旺于夏",
+      "plainText": "夏之时火气当令，离卦属火，称为得令而旺。体卦值此，原典视为根基充足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气旺",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "离火旺于夏"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_summer_shuai",
+      "category": "seasonal_strength",
+      "title": "夏令乾、兑衰",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "SUMMER"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "QIAN",
+              "DUI"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "夏干、兑",
+      "plainText": "夏之时火旺，火克金，故属金的乾、兑卦在此时为衰。体卦值此，原典视为气力偏弱。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气衰",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "夏干、兑"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_autumn_wang",
+      "category": "seasonal_strength",
+      "title": "秋令乾、兑旺",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "AUTUMN"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "QIAN",
+              "DUI"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "干、兑金旺于秋",
+      "plainText": "秋之时金气当令，乾、兑卦属金，称为得令而旺。体卦值此，原典视为根基充足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气旺",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "干、兑金旺于秋"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_autumn_shuai",
+      "category": "seasonal_strength",
+      "title": "秋令震、巽衰",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "AUTUMN"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "ZHEN",
+              "XUN"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "秋震、巽",
+      "plainText": "秋之时金旺，金克木，故属木的震、巽卦在此时为衰。体卦值此，原典视为气力偏弱。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气衰",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "秋震、巽"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_winter_wang",
+      "category": "seasonal_strength",
+      "title": "冬令坎旺",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "WINTER"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "KAN"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "坎水旺于冬",
+      "plainText": "冬之时水气当令，坎卦属水，称为得令而旺。体卦值此，原典视为根基充足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气旺",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "坎水旺于冬"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_winter_shuai",
+      "category": "seasonal_strength",
+      "title": "冬令离衰",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "WINTER"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "LI"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "冬离",
+      "plainText": "冬之时水旺，水克火，故属火的离卦在此时为衰。体卦值此，原典视为气力偏弱。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气衰",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "冬离"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_earth_month_wang",
+      "category": "seasonal_strength",
+      "title": "四季月（辰戌丑未）令艮、坤旺",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "EARTH_MONTH"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "GEN",
+              "KUN"
+            ]
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "坤、艮土旺于辰戌丑未月",
+      "plainText": "四季月（辰戌丑未）之时土气当令，艮、坤卦属土，称为得令而旺。体卦值此，原典视为根基充足。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气旺",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "坤、艮土旺于辰戌丑未月"
+        }
+      ]
+    },
+    {
+      "id": "ty_season_earth_month_shuai",
+      "category": "seasonal_strength",
+      "title": "四季月（辰戌丑未）令坎衰",
+      "ruleType": "composite",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "path": "month.term",
+            "op": "eq",
+            "value": "EARTH_MONTH"
+          },
+          {
+            "path": "ti.trigram",
+            "op": "in",
+            "value": [
+              "KAN"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "辰戌丑未坎",
+      "plainText": "四季月（辰戌丑未）之时土旺，土克水，故属水的坎卦在此时为衰。体卦值此，原典视为气力偏弱。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦气衰",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "辰戌丑未坎"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_wang_supported",
+      "category": "seasonal_strength",
+      "title": "体旺逢生",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "WANG"
+          },
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "气旺而又逢生则吉",
+      "plainText": "体卦既当令得旺，又有他卦生扶，是原典中最为得力的组合。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·衰旺论",
+          "lineStart": 727,
+          "lineEnd": 727,
+          "quote": "气旺而又逢生则吉"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "若卦体旺而复有生体之卦，吉事之来，可刻期而至矣。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_wang_controlled",
+      "category": "seasonal_strength",
+      "title": "体旺受克",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "WANG"
+          },
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "此得令之卦，乘旺之气，虽有他卦克之，亦无大害。",
+      "plainText": "体卦乘旺时即便受到克制，原典认为自身有余力承受，影响不大。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "此得令之卦，乘旺之气，虽有他卦克之，亦无大害。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_weak_controlled",
+      "category": "seasonal_strength",
+      "title": "体衰受克",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "SHUAI"
+          },
+          {
+            "path": "others.count.YONG_KE_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "若体衰而逢克，则其凶甚矣。",
+      "plainText": "体卦失令偏弱而又受克，原典认为压力更显。作为研习参考，可理解为储备不足之时宜守不宜进。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·衰旺论",
+          "lineStart": 727,
+          "lineEnd": 727,
+          "quote": "若体衰而逢克，则其凶甚矣。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_weak_supported",
+      "category": "seasonal_strength",
+      "title": "体衰逢生",
+      "ruleType": "composite",
+      "priority": 70,
+      "when": {
+        "all": [
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "SHUAI"
+          },
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "体衰而有生体之卦，则衰稍解。",
+      "plainText": "体卦虽处衰时，但有他卦生扶，原典认为弱势可稍得弥补。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·衰旺论",
+          "lineStart": 727,
+          "lineEnd": 727,
+          "quote": "体衰而有生体之卦，则衰稍解。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "若内卦外卦有生体者，体卦虽衰，亦无大害也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_helper_wang",
+      "category": "seasonal_strength",
+      "title": "生体之卦当旺",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.maxGenerateStrength",
+            "op": "eq",
+            "value": "WANG"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "score": 2,
+      "text": "是故生体卦气，宜值时之旺气，不宜衰气。",
+      "plainText": "生扶体卦的一方正值旺令，原典认为助力实在。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·复明时令之应",
+          "lineStart": 705,
+          "lineEnd": 705,
+          "quote": "是故生体卦气，宜值时之旺气，不宜衰气。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·衰旺论",
+          "lineStart": 727,
+          "lineEnd": 727,
+          "quote": "生体之卦气亦宜旺。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_helper_weak",
+      "category": "seasonal_strength",
+      "title": "生体之卦处衰",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.maxGenerateStrength",
+            "op": "eq",
+            "value": "SHUAI"
+          }
+        ]
+      },
+      "level": "MIXED",
+      "score": 0,
+      "text": "是故生体卦气，宜值时之旺气，不宜衰气。",
+      "plainText": "生扶体卦的一方处在衰时，原典认为虽有助力而力量有限。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·复明时令之应",
+          "lineStart": 705,
+          "lineEnd": 705,
+          "quote": "是故生体卦气，宜值时之旺气，不宜衰气。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_presser_weak",
+      "category": "seasonal_strength",
+      "title": "克体之卦处衰",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.maxControlStrength",
+            "op": "eq",
+            "value": "SHUAI"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "如克体卦气，则宜乘衰。",
+      "plainText": "克制体卦的一方正处衰时，原典认为其牵制之力较轻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·复明时令之应",
+          "lineStart": 705,
+          "lineEnd": 705,
+          "quote": "如克体卦气，则宜乘衰。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "凡体卦宜乘旺，克体之卦宜衰。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_presser_wang",
+      "category": "seasonal_strength",
+      "title": "克旺体衰",
+      "ruleType": "composite",
+      "priority": 75,
+      "when": {
+        "all": [
+          {
+            "path": "others.maxControlStrength",
+            "op": "eq",
+            "value": "WANG"
+          },
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "SHUAI"
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "但不要克体之卦气旺。而体卦气衰是不吉之占。",
+      "plainText": "克体一方乘旺而体卦处衰，双方力量悬殊，是原典较不看好的格局。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "但不要克体之卦气旺。而体卦气衰是不吉之占。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_many_weak",
+      "category": "seasonal_strength",
+      "title": "体党虽多而无旺气",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "others.count.YONG_SHENG_TI",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "path": "party.ti",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "path": "party.allWeak",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "虽体之卦党多，皆是衰卦，终不吉也。",
+      "plainText": "同类之卦虽多，若都处在衰时又无生扶，原典认为数量不足以弥补气势。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用衰旺之诀",
+          "lineStart": 826,
+          "lineEnd": 826,
+          "quote": "虽体之卦党多，皆是衰卦，终不吉也。"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_day_support",
+      "category": "seasonal_strength",
+      "title": "日辰生体或比和",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.day.relation",
+            "op": "in",
+            "value": [
+              "YONG_SHENG_TI",
+              "BI_HE"
+            ]
+          }
+        ]
+      },
+      "level": "FAIR",
+      "score": 1,
+      "text": "盖卦宜生体，宜比和",
+      "plainText": "原典也参看当日地支的五行：日辰生扶体卦或与之比和，视为有利。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜十应诀·日应",
+          "lineStart": 966,
+          "lineEnd": 966,
+          "quote": "盖卦宜生体，宜比和"
+        }
+      ]
+    },
+    {
+      "id": "ty_str_day_press",
+      "category": "seasonal_strength",
+      "title": "日辰克体或泄体",
+      "ruleType": "composite",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "path": "context.day.relation",
+            "op": "in",
+            "value": [
+              "YONG_KE_TI",
+              "TI_SHENG_YONG"
+            ]
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "score": -1,
+      "text": "不宜克体，亦不宜体卦生之也。",
+      "plainText": "当日地支五行克体或耗泄体气，原典视为不利。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·占卜十应诀·日应",
+          "lineStart": 966,
+          "lineEnd": 966,
+          "quote": "不宜克体，亦不宜体卦生之也。"
+        }
+      ]
+    }
+  ]
+}

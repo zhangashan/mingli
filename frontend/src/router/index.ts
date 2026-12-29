@@ -16,6 +16,7 @@ const router = createRouter({
         { path: 'report/:recordId', name: 'report', component: () => import('@/views/ReportView.vue'), meta: { title: '排盘报告' } },
         { path: 'reading/:topic', name: 'reading', component: () => import('@/views/ReportView.vue'), meta: { title: '专题研读' } },
         { path: 'xiaoliuren', name: 'xiaoliuren', component: () => import('@/views/XiaoLiuRenView.vue'), meta: { title: '小六壬' } },
+        { path: 'meihua', name: 'meihua', component: () => import('@/views/MeihuaView.vue'), meta: { title: '梅花易数' } },
         { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
         { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },

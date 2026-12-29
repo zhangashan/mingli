@@ -3,10 +3,12 @@ package com.foresight.service;
 import com.foresight.domain.Times;
 import com.foresight.domain.Topic;
 import com.foresight.dto.Birthplace;
+import com.foresight.dto.Meihua;
 import com.foresight.dto.Responses;
 import com.foresight.dto.Sanming;
 import com.foresight.entity.BirthplaceEntity;
 import com.foresight.engine.qiongtong.TiaoHouEngine;
+import com.foresight.engine.meihua.MeihuaEngine;
 import com.foresight.engine.sanming.SanmingEngine;
 import com.foresight.engine.rule.RuleRepository;
 import com.foresight.exception.ApiException;
@@ -21,10 +23,12 @@ public class MetaService {
     private final RuleRepository rules;
     private final TiaoHouEngine tiaoHou;
     private final SanmingEngine sanming;
+    private final MeihuaEngine meihua;
     private volatile Map<String, BirthplaceEntity> cache;
 
     public MetaService(BirthplaceRepository repo, RuleRepository rules, TiaoHouEngine tiaoHou,
-                       SanmingEngine sanming) {
+                       SanmingEngine sanming, MeihuaEngine meihua) {
+        this.meihua = meihua;
         this.sanming = sanming;
         this.repo = repo; this.rules = rules; this.tiaoHou = tiaoHou;
     }
@@ -38,6 +42,10 @@ public class MetaService {
         var s = tiaoHou.ruleSet();
         return new Responses.RuleVersion(s.version(), s.rules().size(), Times.format(s.loadedAt()));
     }
+
+    public Meihua.Version meihuaVersion() { return meihua.version(); }
+    public List<Meihua.TopicInfo> meihuaTopics() { return meihua.topics(); }
+    public List<Meihua.TrigramInfo> meihuaTrigrams() { return meihua.trigrams(); }
 
     public Sanming.Version sanmingVersion() {
         var s = sanming.ruleSet();

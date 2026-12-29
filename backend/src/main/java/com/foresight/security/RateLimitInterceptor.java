@@ -11,7 +11,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.nio.charset.StandardCharsets;
 
-/** 接口级限流拦截器：保护认证、游客会话、排盘、解读与小六壬等高频计算/写入端点。 */
+/** 接口级限流拦截器：保护认证、游客会话、排盘、解读、小六壬与梅花易数等高频计算/写入端点。 */
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
     private final SecurityRateLimiter limiter;
@@ -48,7 +48,8 @@ public class RateLimitInterceptor implements HandlerInterceptor {
                 || path.startsWith("/api/v1/bazi/")
                 || path.startsWith("/api/v1/readings")
                 || path.startsWith("/api/v1/share/")
-                || path.startsWith("/api/v1/xiaoliuren/")) {
+                || path.startsWith("/api/v1/xiaoliuren/")
+                || path.startsWith("/api/v1/meihua/")) {
             return SecurityRateLimiter.Group.API;
         }
         return null;

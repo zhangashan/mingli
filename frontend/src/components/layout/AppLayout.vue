@@ -40,6 +40,7 @@ watch(mobile, () => (ui.drawerOpen = false))
           <RouterLink to="/bazi" :class="{ on: isBazi }">八字排盘</RouterLink>
           <RouterLink :to="{ path: '/bazi', query: { topic: 'TIAO_HOU' } }" :class="{ on: isTiaoHou }">穷通调候</RouterLink>
           <RouterLink to="/xiaoliuren" exact-active-class="on">小六壬</RouterLink>
+          <RouterLink to="/meihua" exact-active-class="on">梅花易数</RouterLink>
         </nav>
         <span class="spacer" />
         <ModeSwitch v-if="ModeSwitch" />

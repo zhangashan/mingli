@@ -1,0 +1,4532 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "1.0.0",
+  "book": "《梅花易数》",
+  "source": "梅花易数-宋-邵雍.txt",
+  "sourcePath": "/workspace/Foresight/docs/meihua/extracted/梅花易数-宋-邵雍.txt",
+  "attribution": "旧题宋邵雍撰",
+  "disclaimer": "本规则库为「知微札记」整理的传统历法与古籍研习资料，仅供文化参考，不构成对现实事项的预测或建议。",
+  "module": "casting_methods",
+  "conventions": {
+    "basis": {
+      "CANON": "原典明载",
+      "DERIVED": "由原典相近占例类推",
+      "MODERN_CONVENTION": "原典未载的今人约定"
+    },
+    "formulaOps": {
+      "SUM_MOD": "terms 求和后取模，余 0 取 zeroAs",
+      "LOOKUP": "查 lookups 表得卦；identity 表示输入本身即卦",
+      "CONST": "固定卦"
+    },
+    "derivedTerms": {
+      "upperTrigramNum": "上卦先天数",
+      "lowerTrigramNum": "下卦先天数"
+    },
+    "dispatch": "BY_CHAR_COUNT 表示按字数转交 group=character 的对应方法",
+    "inputNote": "所有整型输入须为正整数；尺寸为零等边界原典未载，由调用方拒绝或改用他法。",
+    "hexagramsNote": "六十四卦名按《周易》通行卦名补全，用于展示与匹配。"
+  },
+  "tables": {
+    "trigramsTable": {
+      "id": "alg_trigram_table",
+      "title": "先天八卦数与属性表",
+      "rows": [
+        {
+          "code": "QIAN",
+          "name": "乾",
+          "sourceName": "干",
+          "number": 1,
+          "element": "METAL",
+          "yinYang": "YANG",
+          "familyRole": "父",
+          "nature": "天",
+          "houtianDirection": "NW",
+          "directionName": "西北",
+          "lines": [
+            1,
+            1,
+            1
+          ],
+          "timing": [
+            "秋",
+            "九十月之交",
+            "戌亥年月日时",
+            "一四九年月日时"
+          ],
+          "numbers": [
+            "一",
+            "四",
+            "九"
+          ]
+        },
+        {
+          "code": "DUI",
+          "name": "兑",
+          "sourceName": "兑",
+          "number": 2,
+          "element": "METAL",
+          "yinYang": "YIN",
+          "familyRole": "少女",
+          "nature": "泽",
+          "houtianDirection": "W",
+          "directionName": "西",
+          "lines": [
+            1,
+            1,
+            0
+          ],
+          "timing": [
+            "秋八月",
+            "酉年月日时",
+            "二四九月日"
+          ],
+          "numbers": [
+            "四",
+            "二",
+            "九"
+          ]
+        },
+        {
+          "code": "LI",
+          "name": "离",
+          "sourceName": "离",
+          "number": 3,
+          "element": "FIRE",
+          "yinYang": "YIN",
+          "familyRole": "中女",
+          "nature": "火",
+          "houtianDirection": "S",
+          "directionName": "南",
+          "lines": [
+            1,
+            0,
+            1
+          ],
+          "timing": [
+            "夏五月",
+            "午火年月日时",
+            "三二七日"
+          ],
+          "numbers": [
+            "三",
+            "二",
+            "七"
+          ]
+        },
+        {
+          "code": "ZHEN",
+          "name": "震",
+          "sourceName": "震",
+          "number": 4,
+          "element": "WOOD",
+          "yinYang": "YANG",
+          "familyRole": "长男",
+          "nature": "雷",
+          "houtianDirection": "E",
+          "directionName": "东",
+          "lines": [
+            1,
+            0,
+            0
+          ],
+          "timing": [
+            "春三月",
+            "卯年月日时",
+            "四三八月日"
+          ],
+          "numbers": [
+            "四",
+            "八",
+            "三"
+          ]
+        },
+        {
+          "code": "XUN",
+          "name": "巽",
+          "sourceName": "巽",
+          "number": 5,
+          "element": "WOOD",
+          "yinYang": "YIN",
+          "familyRole": "长女",
+          "nature": "风",
+          "houtianDirection": "SE",
+          "directionName": "东南",
+          "lines": [
+            0,
+            1,
+            1
+          ],
+          "timing": [
+            "春夏之交",
+            "三五八之时月日",
+            "辰巳月日时"
+          ],
+          "numbers": [
+            "五",
+            "三",
+            "八"
+          ]
+        },
+        {
+          "code": "KAN",
+          "name": "坎",
+          "sourceName": "坎",
+          "number": 6,
+          "element": "WATER",
+          "yinYang": "YANG",
+          "familyRole": "中男",
+          "nature": "水",
+          "houtianDirection": "N",
+          "directionName": "北",
+          "lines": [
+            0,
+            1,
+            0
+          ],
+          "timing": [
+            "冬十一月",
+            "子年月日时",
+            "一六月日"
+          ],
+          "numbers": [
+            "一",
+            "六"
+          ]
+        },
+        {
+          "code": "GEN",
+          "name": "艮",
+          "sourceName": "艮",
+          "number": 7,
+          "element": "EARTH",
+          "yinYang": "YANG",
+          "familyRole": "少男",
+          "nature": "山",
+          "houtianDirection": "NE",
+          "directionName": "东北",
+          "lines": [
+            0,
+            0,
+            1
+          ],
+          "timing": [
+            "冬春之月",
+            "十二月丑寅年月日时",
+            "七五十数月日",
+            "土年月日时"
+          ],
+          "numbers": [
+            "五",
+            "七",
+            "十"
+          ]
+        },
+        {
+          "code": "KUN",
+          "name": "坤",
+          "sourceName": "坤",
+          "number": 8,
+          "element": "EARTH",
+          "yinYang": "YIN",
+          "familyRole": "母",
+          "nature": "地",
+          "houtianDirection": "SW",
+          "directionName": "西南",
+          "lines": [
+            0,
+            0,
+            0
+          ],
+          "timing": [
+            "辰戌丑未月",
+            "未申年月日时",
+            "八五十月日"
+          ],
+          "numbers": [
+            "八",
+            "五",
+            "十"
+          ]
+        }
+      ],
+      "enumNote": "lines 自下而上，1 阳 0 阴；引文中的「干」即「乾」，照录原典用字；timing、numbers 摘自八卦万物属类。",
+      "plainText": "先天八卦依次为乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。乾兑属金，坤艮属土，震巽属木，坎属水，离属火。依《易》的父母六子之说，乾震坎艮为阳，坤巽离兑为阴。方位取后天八卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·周易卦数",
+          "lineStart": 163,
+          "lineEnd": 163,
+          "quote": "干，一；兑，二；离，三；震，四；巽，五；坎，六；艮，七；坤，八。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八宫所属五行",
+          "lineStart": 168,
+          "lineEnd": 168,
+          "quote": "干、兑，金；坤、艮，土；震、巽，木；坎，水；离，火。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦象例",
+          "lineStart": 178,
+          "lineEnd": 178,
+          "quote": "干三连，坤六断，震仰盂，艮覆碗，离中虚，坎中满，兑上缺，巽下断。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·八卦定阴阳次序",
+          "lineStart": 796,
+          "lineEnd": 797,
+          "quote": "干为父，震长男，坎中男，艮少男；\n　　坤为母，巽长女，离中女，兑少女。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·复明方卦之应",
+          "lineStart": 707,
+          "lineEnd": 707,
+          "quote": "如离南、坎北、震东、兑西、巽东南、干西北、艮东北、坤西南类也"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·干卦",
+          "lineStart": 315,
+          "lineEnd": 315,
+          "quote": "时序：秋、九十月之交、戌亥年月日时、一四九年月日时。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·兑卦",
+          "lineStart": 530,
+          "lineEnd": 530,
+          "quote": "时序：秋八月、酉年月日时、二四九月日。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·离卦",
+          "lineStart": 469,
+          "lineEnd": 469,
+          "quote": "时序：夏五月、午火年月日时、三二七日。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·震卦",
+          "lineStart": 377,
+          "lineEnd": 377,
+          "quote": "时序：春三月、卯年月日时、四三八月日。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·巽卦",
+          "lineStart": 408,
+          "lineEnd": 408,
+          "quote": "时序：春夏之交、三五八之时月日、辰巳月日时。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·坎卦",
+          "lineStart": 439,
+          "lineEnd": 439,
+          "quote": "时序：冬十一月、子年月日时、一六月日。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·艮卦",
+          "lineStart": 500,
+          "lineEnd": 500,
+          "quote": "时序：冬春之月、十二月丑寅年月日时、七五十数月日、土年月日时。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·坤卦",
+          "lineStart": 346,
+          "lineEnd": 346,
+          "quote": "时序：辰戌丑未月、未申年月日时、八五十月日。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·干卦",
+          "lineStart": 335,
+          "lineEnd": 335,
+          "quote": "数目：一、四、九。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·兑卦",
+          "lineStart": 548,
+          "lineEnd": 548,
+          "quote": "数目：四、二、九。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·离卦",
+          "lineStart": 487,
+          "lineEnd": 487,
+          "quote": "数目：三、二、七。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·震卦",
+          "lineStart": 395,
+          "lineEnd": 395,
+          "quote": "数目：四、八、三。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·巽卦",
+          "lineStart": 426,
+          "lineEnd": 426,
+          "quote": "数目：五、三、八。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·坎卦",
+          "lineStart": 456,
+          "lineEnd": 456,
+          "quote": "数目：一、六。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·艮卦",
+          "lineStart": 517,
+          "lineEnd": 517,
+          "quote": "数目：五、七、十。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类·坤卦",
+          "lineStart": 364,
+          "lineEnd": 364,
+          "quote": "数目：八、五、十。"
+        }
+      ]
+    },
+    "fiveElements": {
+      "id": "alg_five_elements",
+      "title": "五行生克",
+      "elements": {
+        "WOOD": "木",
+        "FIRE": "火",
+        "EARTH": "土",
+        "METAL": "金",
+        "WATER": "水"
+      },
+      "generates": {
+        "WOOD": "FIRE",
+        "FIRE": "EARTH",
+        "EARTH": "METAL",
+        "METAL": "WATER",
+        "WATER": "WOOD"
+      },
+      "controls": {
+        "WOOD": "EARTH",
+        "EARTH": "WATER",
+        "WATER": "FIRE",
+        "FIRE": "METAL",
+        "METAL": "WOOD"
+      },
+      "relationMatrix": {
+        "WOOD": {
+          "WOOD": "BI_HE",
+          "FIRE": "TI_SHENG_YONG",
+          "EARTH": "TI_KE_YONG",
+          "METAL": "YONG_KE_TI",
+          "WATER": "YONG_SHENG_TI"
+        },
+        "FIRE": {
+          "WOOD": "YONG_SHENG_TI",
+          "FIRE": "BI_HE",
+          "EARTH": "TI_SHENG_YONG",
+          "METAL": "TI_KE_YONG",
+          "WATER": "YONG_KE_TI"
+        },
+        "EARTH": {
+          "WOOD": "YONG_KE_TI",
+          "FIRE": "YONG_SHENG_TI",
+          "EARTH": "BI_HE",
+          "METAL": "TI_SHENG_YONG",
+          "WATER": "TI_KE_YONG"
+        },
+        "METAL": {
+          "WOOD": "TI_KE_YONG",
+          "FIRE": "YONG_KE_TI",
+          "EARTH": "YONG_SHENG_TI",
+          "METAL": "BI_HE",
+          "WATER": "TI_SHENG_YONG"
+        },
+        "WATER": {
+          "WOOD": "TI_SHENG_YONG",
+          "FIRE": "TI_KE_YONG",
+          "EARTH": "YONG_KE_TI",
+          "METAL": "YONG_SHENG_TI",
+          "WATER": "BI_HE"
+        }
+      },
+      "matrixNote": "relationMatrix[体卦五行][他卦五行]",
+      "plainText": "五行相生为金生水、水生木、木生火、火生土、土生金；相克为金克木、木克土、土克水、水克火、火克金。体用之间的五种关系都由此推出。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·五行生克",
+          "lineStart": 165,
+          "lineEnd": 166,
+          "quote": "金生水，水生木，木生火，火生土，土生金；\n　　金克木，木克土，土克水，水克火，火克金。"
+        }
+      ]
+    },
+    "earthlyBranches": {
+      "id": "alg_branches",
+      "title": "十二地支数表",
+      "rows": [
+        {
+          "zhi": "子",
+          "num": 1,
+          "element": "WATER",
+          "zodiac": "鼠",
+          "hourRange": "23:00-01:00"
+        },
+        {
+          "zhi": "丑",
+          "num": 2,
+          "element": "EARTH",
+          "zodiac": "牛",
+          "hourRange": "01:00-03:00"
+        },
+        {
+          "zhi": "寅",
+          "num": 3,
+          "element": "WOOD",
+          "zodiac": "虎",
+          "hourRange": "03:00-05:00"
+        },
+        {
+          "zhi": "卯",
+          "num": 4,
+          "element": "WOOD",
+          "zodiac": "兔",
+          "hourRange": "05:00-07:00"
+        },
+        {
+          "zhi": "辰",
+          "num": 5,
+          "element": "EARTH",
+          "zodiac": "龙",
+          "hourRange": "07:00-09:00"
+        },
+        {
+          "zhi": "巳",
+          "num": 6,
+          "element": "FIRE",
+          "zodiac": "蛇",
+          "hourRange": "09:00-11:00"
+        },
+        {
+          "zhi": "午",
+          "num": 7,
+          "element": "FIRE",
+          "zodiac": "马",
+          "hourRange": "11:00-13:00"
+        },
+        {
+          "zhi": "未",
+          "num": 8,
+          "element": "EARTH",
+          "zodiac": "羊",
+          "hourRange": "13:00-15:00"
+        },
+        {
+          "zhi": "申",
+          "num": 9,
+          "element": "METAL",
+          "zodiac": "猴",
+          "hourRange": "15:00-17:00"
+        },
+        {
+          "zhi": "酉",
+          "num": 10,
+          "element": "METAL",
+          "zodiac": "鸡",
+          "hourRange": "17:00-19:00"
+        },
+        {
+          "zhi": "戌",
+          "num": 11,
+          "element": "EARTH",
+          "zodiac": "犬",
+          "hourRange": "19:00-21:00"
+        },
+        {
+          "zhi": "亥",
+          "num": 12,
+          "element": "WATER",
+          "zodiac": "猪",
+          "hourRange": "21:00-23:00"
+        }
+      ],
+      "note": "hourRange 为通行时辰划分，原典未列钟点。",
+      "plainText": "十二地支从子到亥依次取一至十二，年支与时支同用此数。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·十二地支",
+          "lineStart": 176,
+          "lineEnd": 176,
+          "quote": "子水鼠，丑土牛，寅木虎，卯木兔，辰土龙，巳火蛇，午火马，未土羊，申猴金，酉金鸡，戌土犬，亥水猪。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·年月日时起例",
+          "lineStart": 195,
+          "lineEnd": 195,
+          "quote": "如子年一数，丑年二数，直至亥年十二数。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·年月日时起例",
+          "lineStart": 195,
+          "lineEnd": 195,
+          "quote": "如子时一数直至亥时十二数"
+        }
+      ]
+    },
+    "heavenlyStems": {
+      "id": "alg_stems",
+      "title": "十天干五行方位",
+      "rows": [
+        {
+          "gan": "甲",
+          "direction": "E",
+          "element": "WOOD"
+        },
+        {
+          "gan": "乙",
+          "direction": "E",
+          "element": "WOOD"
+        },
+        {
+          "gan": "丙",
+          "direction": "S",
+          "element": "FIRE"
+        },
+        {
+          "gan": "丁",
+          "direction": "S",
+          "element": "FIRE"
+        },
+        {
+          "gan": "戊",
+          "direction": "CENTER",
+          "element": "EARTH"
+        },
+        {
+          "gan": "己",
+          "direction": "CENTER",
+          "element": "EARTH"
+        },
+        {
+          "gan": "庚",
+          "direction": "W",
+          "element": "METAL"
+        },
+        {
+          "gan": "辛",
+          "direction": "W",
+          "element": "METAL"
+        },
+        {
+          "gan": "壬",
+          "direction": "N",
+          "element": "WATER"
+        },
+        {
+          "gan": "癸",
+          "direction": "N",
+          "element": "WATER"
+        }
+      ],
+      "plainText": "十天干两两配属五方五行，原典用以参照应期。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·十天干",
+          "lineStart": 174,
+          "lineEnd": 174,
+          "quote": "甲乙东方木，丙丁南方火，戊己中央土，庚辛西方金，壬癸北方水。"
+        }
+      ]
+    },
+    "imageLookup": {
+      "id": "alg_images",
+      "title": "八卦物象归类",
+      "rows": {
+        "QIAN": [
+          "天",
+          "父",
+          "老人",
+          "官贵",
+          "头",
+          "骨",
+          "马",
+          "金宝",
+          "珠玉",
+          "水果",
+          "圆物",
+          "冠",
+          "镜",
+          "刚物",
+          "大赤色",
+          "水寒"
+        ],
+        "DUI": [
+          "泽",
+          "少女",
+          "舌",
+          "肺",
+          "羊",
+          "毁折之物",
+          "带口之器",
+          "属金者",
+          "废缺之物"
+        ],
+        "LI": [
+          "火",
+          "雉",
+          "日",
+          "目",
+          "电",
+          "霓霞",
+          "中女",
+          "文书",
+          "槁木",
+          "炉",
+          "凡有壳之物",
+          "红赤紫色",
+          "干燥物"
+        ],
+        "ZHEN": [
+          "雷",
+          "长男",
+          "足",
+          "发",
+          "龙",
+          "百虫",
+          "蹄",
+          "竹",
+          "萑苇",
+          "马鸣",
+          "稼",
+          "乐器之类",
+          "草木",
+          "青碧绿色",
+          "树",
+          "木核",
+          "柴",
+          "蛇"
+        ],
+        "XUN": [
+          "风",
+          "长女",
+          "僧尼",
+          "鸡",
+          "股",
+          "百禽",
+          "百草",
+          "臼",
+          "香气",
+          "绳",
+          "眼",
+          "羽毛",
+          "帆",
+          "扇",
+          "枝叶之类",
+          "仙道工匠",
+          "直物",
+          "工巧之器"
+        ],
+        "KAN": [
+          "水",
+          "雨",
+          "雪",
+          "工",
+          "豕",
+          "中男",
+          "沟渎",
+          "弓轮",
+          "耳",
+          "血",
+          "月",
+          "栋",
+          "丛棘",
+          "狐",
+          "蒺藜",
+          "水族",
+          "鱼",
+          "盐",
+          "酒",
+          "醢",
+          "有核之物",
+          "黑色"
+        ],
+        "GEN": [
+          "山",
+          "土",
+          "少男",
+          "童子",
+          "狗",
+          "手指",
+          "径路",
+          "门阙",
+          "果",
+          "蓏",
+          "鼠",
+          "虎",
+          "狐",
+          "黔喙之属",
+          "藤生之物",
+          "爪",
+          "鼻",
+          "黄色"
+        ],
+        "KUN": [
+          "地",
+          "母",
+          "老妇",
+          "土",
+          "牛",
+          "布帛",
+          "文章",
+          "舆辇",
+          "方物",
+          "柄",
+          "黄色",
+          "瓦器",
+          "腹",
+          "裳",
+          "黍稷",
+          "书",
+          "米",
+          "谷"
+        ]
+      },
+      "plainText": "后天起卦时，先依万物属类把所见之人或物归入八卦之一，作为上卦。此处节选常用物象。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 239,
+          "lineEnd": 239,
+          "quote": "天、父、老人、官贵、头、骨、马、金宝、珠玉、水果、圆物、冠、镜、刚物、大赤色、水寒"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 246,
+          "lineEnd": 246,
+          "quote": "泽、少女"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 246,
+          "lineEnd": 246,
+          "quote": "舌"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 246,
+          "lineEnd": 246,
+          "quote": "肺、羊、毁折之物、带口之器、属金者、废缺之物"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 244,
+          "lineEnd": 244,
+          "quote": "火、雉、日、目、电、霓霞、中女"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 244,
+          "lineEnd": 244,
+          "quote": "文书、槁木、炉"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 244,
+          "lineEnd": 244,
+          "quote": "凡有壳之物、红赤紫色"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 244,
+          "lineEnd": 244,
+          "quote": "干燥物"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 241,
+          "lineEnd": 241,
+          "quote": "雷、长男、足、发、龙、百虫、蹄、竹、萑苇、马鸣"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 241,
+          "lineEnd": 241,
+          "quote": "稼、乐器之类、草木、青碧绿色、树、木核、柴、蛇"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 242,
+          "lineEnd": 242,
+          "quote": "风、长女、僧尼、鸡、股、百禽、百草、臼、香气"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 242,
+          "lineEnd": 242,
+          "quote": "绳、眼、羽毛、帆、扇、枝叶之类、仙道工匠、直物、工巧之器"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 243,
+          "lineEnd": 243,
+          "quote": "水、雨、雪、工、豕、中男、沟渎、弓轮、耳、血、月"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 243,
+          "lineEnd": 243,
+          "quote": "栋、丛棘、狐、蒺藜"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 243,
+          "lineEnd": 243,
+          "quote": "水族、鱼、盐、酒、醢、有核之物、黑色"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 245,
+          "lineEnd": 245,
+          "quote": "山、土、少男、童子、狗、手指、径路、门阙、果、蓏"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 245,
+          "lineEnd": 245,
+          "quote": "鼠、虎、狐、黔喙之属"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 245,
+          "lineEnd": 245,
+          "quote": "藤生之物、爪、鼻。黄色"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 240,
+          "lineEnd": 240,
+          "quote": "地、母、老妇、土、牛"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 240,
+          "lineEnd": 240,
+          "quote": "布帛、文章、舆辇、方物、柄、黄色、瓦器、腹、裳"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦万物属类（并为上卦）",
+          "lineStart": 240,
+          "lineEnd": 240,
+          "quote": "黍稷、书、米、谷"
+        }
+      ]
+    }
+  },
+  "lookups": {
+    "directionToTrigram": {
+      "NW": "QIAN",
+      "W": "DUI",
+      "S": "LI",
+      "E": "ZHEN",
+      "SE": "XUN",
+      "N": "KAN",
+      "NE": "GEN",
+      "SW": "KUN"
+    },
+    "shapeToTrigram": {
+      "ROUND": "QIAN",
+      "HARD": "DUI",
+      "SQUARE": "KUN",
+      "SOFT": "XUN",
+      "FACING_UP": "ZHEN",
+      "FACING_DOWN": "GEN",
+      "LONG": "XUN",
+      "FIRM_INSIDE": "KAN",
+      "FIRM_OUTSIDE": "LI",
+      "WITHERED": "LI",
+      "PATTERNED": "LI",
+      "BROKEN": "DUI"
+    },
+    "colorToTrigram": {
+      "GREEN": "ZHEN",
+      "RED": "LI",
+      "YELLOW": "KUN",
+      "WHITE": "DUI",
+      "BLACK": "KAN"
+    },
+    "soundKindToTrigram": {
+      "VOICE": "DUI",
+      "WOOD_KNOCK": "ZHEN",
+      "METAL": "QIAN",
+      "FIRE": "LI",
+      "EARTH": "KUN"
+    }
+  },
+  "hexagrams": [
+    {
+      "upper": "QIAN",
+      "lower": "QIAN",
+      "name": "乾",
+      "fullName": "乾为天"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "DUI",
+      "name": "履",
+      "fullName": "天泽履"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "LI",
+      "name": "同人",
+      "fullName": "天火同人"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "ZHEN",
+      "name": "无妄",
+      "fullName": "天雷无妄"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "XUN",
+      "name": "姤",
+      "fullName": "天风姤"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "KAN",
+      "name": "讼",
+      "fullName": "天水讼"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "GEN",
+      "name": "遁",
+      "fullName": "天山遁"
+    },
+    {
+      "upper": "QIAN",
+      "lower": "KUN",
+      "name": "否",
+      "fullName": "天地否"
+    },
+    {
+      "upper": "DUI",
+      "lower": "QIAN",
+      "name": "夬",
+      "fullName": "泽天夬"
+    },
+    {
+      "upper": "DUI",
+      "lower": "DUI",
+      "name": "兑",
+      "fullName": "兑为泽"
+    },
+    {
+      "upper": "DUI",
+      "lower": "LI",
+      "name": "革",
+      "fullName": "泽火革"
+    },
+    {
+      "upper": "DUI",
+      "lower": "ZHEN",
+      "name": "随",
+      "fullName": "泽雷随"
+    },
+    {
+      "upper": "DUI",
+      "lower": "XUN",
+      "name": "大过",
+      "fullName": "泽风大过"
+    },
+    {
+      "upper": "DUI",
+      "lower": "KAN",
+      "name": "困",
+      "fullName": "泽水困"
+    },
+    {
+      "upper": "DUI",
+      "lower": "GEN",
+      "name": "咸",
+      "fullName": "泽山咸"
+    },
+    {
+      "upper": "DUI",
+      "lower": "KUN",
+      "name": "萃",
+      "fullName": "泽地萃"
+    },
+    {
+      "upper": "LI",
+      "lower": "QIAN",
+      "name": "大有",
+      "fullName": "火天大有"
+    },
+    {
+      "upper": "LI",
+      "lower": "DUI",
+      "name": "睽",
+      "fullName": "火泽睽"
+    },
+    {
+      "upper": "LI",
+      "lower": "LI",
+      "name": "离",
+      "fullName": "离为火"
+    },
+    {
+      "upper": "LI",
+      "lower": "ZHEN",
+      "name": "噬嗑",
+      "fullName": "火雷噬嗑"
+    },
+    {
+      "upper": "LI",
+      "lower": "XUN",
+      "name": "鼎",
+      "fullName": "火风鼎"
+    },
+    {
+      "upper": "LI",
+      "lower": "KAN",
+      "name": "未济",
+      "fullName": "火水未济"
+    },
+    {
+      "upper": "LI",
+      "lower": "GEN",
+      "name": "旅",
+      "fullName": "火山旅"
+    },
+    {
+      "upper": "LI",
+      "lower": "KUN",
+      "name": "晋",
+      "fullName": "火地晋"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "QIAN",
+      "name": "大壮",
+      "fullName": "雷天大壮"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "DUI",
+      "name": "归妹",
+      "fullName": "雷泽归妹"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "LI",
+      "name": "丰",
+      "fullName": "雷火丰"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "ZHEN",
+      "name": "震",
+      "fullName": "震为雷"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "XUN",
+      "name": "恒",
+      "fullName": "雷风恒"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "KAN",
+      "name": "解",
+      "fullName": "雷水解"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "GEN",
+      "name": "小过",
+      "fullName": "雷山小过"
+    },
+    {
+      "upper": "ZHEN",
+      "lower": "KUN",
+      "name": "豫",
+      "fullName": "雷地豫"
+    },
+    {
+      "upper": "XUN",
+      "lower": "QIAN",
+      "name": "小畜",
+      "fullName": "风天小畜"
+    },
+    {
+      "upper": "XUN",
+      "lower": "DUI",
+      "name": "中孚",
+      "fullName": "风泽中孚"
+    },
+    {
+      "upper": "XUN",
+      "lower": "LI",
+      "name": "家人",
+      "fullName": "风火家人"
+    },
+    {
+      "upper": "XUN",
+      "lower": "ZHEN",
+      "name": "益",
+      "fullName": "风雷益"
+    },
+    {
+      "upper": "XUN",
+      "lower": "XUN",
+      "name": "巽",
+      "fullName": "巽为风"
+    },
+    {
+      "upper": "XUN",
+      "lower": "KAN",
+      "name": "涣",
+      "fullName": "风水涣"
+    },
+    {
+      "upper": "XUN",
+      "lower": "GEN",
+      "name": "渐",
+      "fullName": "风山渐"
+    },
+    {
+      "upper": "XUN",
+      "lower": "KUN",
+      "name": "观",
+      "fullName": "风地观"
+    },
+    {
+      "upper": "KAN",
+      "lower": "QIAN",
+      "name": "需",
+      "fullName": "水天需"
+    },
+    {
+      "upper": "KAN",
+      "lower": "DUI",
+      "name": "节",
+      "fullName": "水泽节"
+    },
+    {
+      "upper": "KAN",
+      "lower": "LI",
+      "name": "既济",
+      "fullName": "水火既济"
+    },
+    {
+      "upper": "KAN",
+      "lower": "ZHEN",
+      "name": "屯",
+      "fullName": "水雷屯"
+    },
+    {
+      "upper": "KAN",
+      "lower": "XUN",
+      "name": "井",
+      "fullName": "水风井"
+    },
+    {
+      "upper": "KAN",
+      "lower": "KAN",
+      "name": "坎",
+      "fullName": "坎为水"
+    },
+    {
+      "upper": "KAN",
+      "lower": "GEN",
+      "name": "蹇",
+      "fullName": "水山蹇"
+    },
+    {
+      "upper": "KAN",
+      "lower": "KUN",
+      "name": "比",
+      "fullName": "水地比"
+    },
+    {
+      "upper": "GEN",
+      "lower": "QIAN",
+      "name": "大畜",
+      "fullName": "山天大畜"
+    },
+    {
+      "upper": "GEN",
+      "lower": "DUI",
+      "name": "损",
+      "fullName": "山泽损"
+    },
+    {
+      "upper": "GEN",
+      "lower": "LI",
+      "name": "贲",
+      "fullName": "山火贲"
+    },
+    {
+      "upper": "GEN",
+      "lower": "ZHEN",
+      "name": "颐",
+      "fullName": "山雷颐"
+    },
+    {
+      "upper": "GEN",
+      "lower": "XUN",
+      "name": "蛊",
+      "fullName": "山风蛊"
+    },
+    {
+      "upper": "GEN",
+      "lower": "KAN",
+      "name": "蒙",
+      "fullName": "山水蒙"
+    },
+    {
+      "upper": "GEN",
+      "lower": "GEN",
+      "name": "艮",
+      "fullName": "艮为山"
+    },
+    {
+      "upper": "GEN",
+      "lower": "KUN",
+      "name": "剥",
+      "fullName": "山地剥"
+    },
+    {
+      "upper": "KUN",
+      "lower": "QIAN",
+      "name": "泰",
+      "fullName": "地天泰"
+    },
+    {
+      "upper": "KUN",
+      "lower": "DUI",
+      "name": "临",
+      "fullName": "地泽临"
+    },
+    {
+      "upper": "KUN",
+      "lower": "LI",
+      "name": "明夷",
+      "fullName": "地火明夷"
+    },
+    {
+      "upper": "KUN",
+      "lower": "ZHEN",
+      "name": "复",
+      "fullName": "地雷复"
+    },
+    {
+      "upper": "KUN",
+      "lower": "XUN",
+      "name": "升",
+      "fullName": "地风升"
+    },
+    {
+      "upper": "KUN",
+      "lower": "KAN",
+      "name": "师",
+      "fullName": "地水师"
+    },
+    {
+      "upper": "KUN",
+      "lower": "GEN",
+      "name": "谦",
+      "fullName": "地山谦"
+    },
+    {
+      "upper": "KUN",
+      "lower": "KUN",
+      "name": "坤",
+      "fullName": "坤为地"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "alg_mod8",
+      "title": "卦以八除",
+      "name": "mod8",
+      "modulus": 8,
+      "zeroAs": 8,
+      "inputDomain": "positive integer",
+      "expression": "(n % 8 == 0) ? 8 : n % 8",
+      "rules": [
+        "n < 8 -> n",
+        "mod 8 == 0 -> 8",
+        "else -> n % 8"
+      ],
+      "plainText": "无论数目大小，都以八为周期反复减去，余数对应先天卦数；不足八就直接用原数，恰好整除则取八，即坤卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦以八除",
+          "lineStart": 188,
+          "lineEnd": 188,
+          "quote": "凡起卦不问数多少，即以此数作卦数，过八数即以八数递除。一八除不尽，再除二八，三八，直至除尽，以余数作卦。如得八数整，即坤卦，更不必除也。"
+        }
+      ]
+    },
+    {
+      "id": "alg_mod6",
+      "title": "爻以六除",
+      "name": "mod6",
+      "modulus": 6,
+      "zeroAs": 6,
+      "inputDomain": "positive integer",
+      "expression": "(n % 6 == 0) ? 6 : n % 6",
+      "rules": [
+        "n < 6 -> n",
+        "mod 6 == 0 -> 6",
+        "else -> n % 6"
+      ],
+      "note": "第190行未明言六整除时取六，依卦以八除的整除处理同理推定，为通行做法。",
+      "plainText": "动爻以六为周期取余，不足六就用原数，恰被六整除时取第六爻。每次只动一爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·爻以六除",
+          "lineStart": 190,
+          "lineEnd": 190,
+          "quote": "凡起动爻，以重卦总数除六，以余数作动爻。如不满六，止用此数为动爻，不必再除。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·爻以六除",
+          "lineStart": 190,
+          "lineEnd": 190,
+          "quote": "如过六数，则除之一六，不尽再除二六、三六，直至除尽，以余数作动爻。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦以八除",
+          "lineStart": 188,
+          "lineEnd": 188,
+          "quote": "如得八数整，即坤卦，更不必除也。"
+        }
+      ]
+    },
+    {
+      "id": "alg_char_split",
+      "title": "字数分上下卦",
+      "name": "SPLIT_ODD_FEWER_UPPER",
+      "upperPartCount": "floor(charCount / 2)",
+      "lowerPartCount": "ceil(charCount / 2)",
+      "order": "前 upperPartCount 字属上卦，其余属下卦",
+      "upperPartSum": "sum(values[0 .. upperPartCount-1])",
+      "lowerPartSum": "sum(values[upperPartCount .. charCount-1])",
+      "table": [
+        {
+          "charCount": 2,
+          "upper": 1,
+          "lower": 1,
+          "valueBy": "STROKES"
+        },
+        {
+          "charCount": 3,
+          "upper": 1,
+          "lower": 2,
+          "valueBy": "STROKES"
+        },
+        {
+          "charCount": 4,
+          "upper": 2,
+          "lower": 2,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 5,
+          "upper": 2,
+          "lower": 3,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 6,
+          "upper": 3,
+          "lower": 3,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 7,
+          "upper": 3,
+          "lower": 4,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 8,
+          "upper": 4,
+          "lower": 4,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 9,
+          "upper": 4,
+          "lower": 5,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 10,
+          "upper": 5,
+          "lower": 5,
+          "valueBy": "TONE"
+        },
+        {
+          "charCount": 11,
+          "upper": 5,
+          "lower": 6,
+          "valueBy": "TONE"
+        }
+      ],
+      "plainText": "字数为偶数时上下平分；为奇数时前面少一字归上卦，后面多一字归下卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·字占",
+          "lineStart": 201,
+          "lineEnd": 201,
+          "quote": "凡见字数如停匀，即平分一半为上卦，一半为下卦。如字数不匀，即少一字为上卦，取天轻清之义，以多一字为下卦，取地重浊之义。"
+        }
+      ]
+    },
+    {
+      "id": "alg_ben_gua",
+      "title": "本卦生成",
+      "lineOrder": "BOTTOM_TO_TOP",
+      "encoding": {
+        "0": "YIN",
+        "1": "YANG"
+      },
+      "lowerLines": [
+        1,
+        2,
+        3
+      ],
+      "upperLines": [
+        4,
+        5,
+        6
+      ],
+      "inner": "LOWER",
+      "outer": "UPPER",
+      "steps": [
+        "lines[1..3] = lower.lines",
+        "lines[4..6] = upper.lines",
+        "hexagram = hexagrams[upper][lower]"
+      ],
+      "plainText": "上卦与下卦相重而成六爻本卦。爻位自下而上编号，初、二、三爻为下卦（内卦），四、五、上爻为上卦（外卦）。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·八卦象例",
+          "lineStart": 178,
+          "lineEnd": 178,
+          "quote": "干三连，坤六断，震仰盂，艮覆碗，离中虚，坎中满，兑上缺，巽下断。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·卦应",
+          "lineStart": 991,
+          "lineEnd": 991,
+          "quote": "如姤、遁、否、履、无妄、讼、同人七卦，干在上，刚在外。如大有、泰、大壮、夬、需、大畜、小畜七卦，干在下，刚于内。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·观梅占",
+          "lineStart": 251,
+          "lineEnd": 251,
+          "quote": "余二，属兑，为上卦，加申时九数，总得四十三数，五八除四十，余得三数，为离，作下卦。又上下总四十三数，以六除，六七四十二，余一为动爻，是为泽火革。"
+        }
+      ]
+    },
+    {
+      "id": "alg_hu_gua",
+      "title": "互卦生成",
+      "lowerHu": {
+        "lines": [
+          2,
+          3,
+          4
+        ]
+      },
+      "upperHu": {
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      "discarded": [
+        1,
+        6
+      ],
+      "qianKunException": {
+        "appliesWhen": {
+          "upperEqualsLower": true,
+          "trigramIn": [
+            "QIAN",
+            "KUN"
+          ]
+        },
+        "meaning": "仅指纯乾（乾为天）与纯坤（坤为地）",
+        "sourceHexagram": "BIAN",
+        "enabledByDefault": true
+      },
+      "steps": [
+        "base = (例外命中) ? bian.lines : ben.lines",
+        "hu.lower = lines[2,3,4] of base",
+        "hu.upper = lines[3,4,5] of base"
+      ],
+      "plainText": "去掉初爻和上爻，取中间四爻：二、三、四爻组成下互，三、四、五爻组成上互。纯乾、纯坤六爻全同，按常法取出的互卦仍是本卦，故原典另记一说，改从变卦中取互。上下互的具体爻位可由原典各占例印证。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·互卦起例",
+          "lineStart": 192,
+          "lineEnd": 192,
+          "quote": "互卦只用八卦，不必取六十四卦名。互卦以重卦去了初爻及第六爻，以中间四爻分作两卦，看得何卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·互卦起例",
+          "lineStart": 193,
+          "lineEnd": 193,
+          "quote": "又云：乾坤无互，互其变卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·观梅占",
+          "lineStart": 251,
+          "lineEnd": 251,
+          "quote": "初爻变咸，互见干巽。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 820,
+          "lineEnd": 820,
+          "quote": "如体在上，则上互为体之互，下互为用之互"
+        }
+      ]
+    },
+    {
+      "id": "alg_bian_gua",
+      "title": "变卦生成",
+      "steps": [
+        "bian.lines = copy(ben.lines)",
+        "bian.lines[movingLine] = 1 - bian.lines[movingLine]",
+        "bian.lower = bian.lines[1..3]",
+        "bian.upper = bian.lines[4..6]"
+      ],
+      "changedTrigram": "movingLine <= 3 ? bian.lower : bian.upper",
+      "plainText": "把动爻的阴阳翻转：阳爻变阴爻，阴爻变阳爻，其余五爻不动，所得即为变卦。论体用时所说的「变卦」，一般指变化后的那一个三爻卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·爻以六除",
+          "lineStart": 190,
+          "lineEnd": 190,
+          "quote": "若一爻动，则看此一爻，是阳爻则变阴爻，阴爻则变阳爻。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·变卦式八则",
+          "lineStart": 800,
+          "lineEnd": 800,
+          "quote": "离卦初爻，阳动变阴"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·观物看变爻为主",
+          "lineStart": 943,
+          "lineEnd": 943,
+          "quote": "如得干，初爻变为巽，金刀削过之木物。二爻动，变为离，乃火中锻炼之金。三爻动，变为兑"
+        }
+      ]
+    },
+    {
+      "id": "alg_ti_yong",
+      "title": "体用判定",
+      "cases": [
+        {
+          "movingLineIn": [
+            1,
+            2,
+            3
+          ],
+          "yongPosition": "LOWER",
+          "tiPosition": "UPPER",
+          "tiHu": "UPPER",
+          "yongHu": "LOWER",
+          "bian": "BIAN_LOWER"
+        },
+        {
+          "movingLineIn": [
+            4,
+            5,
+            6
+          ],
+          "yongPosition": "UPPER",
+          "tiPosition": "LOWER",
+          "tiHu": "LOWER",
+          "yongHu": "UPPER",
+          "bian": "BIAN_UPPER"
+        }
+      ],
+      "rule": "动爻所在的三爻卦为用卦，另一静卦为体卦",
+      "plainText": "含动爻的那一卦为「用卦」，代表所占之事；不动的另一卦为「体卦」，代表问事者自身。动爻在初至三爻时上卦为体，在四至上爻时下卦为体。互卦随所在位置分为体互与用互。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·变卦式八则",
+          "lineStart": 801,
+          "lineEnd": 801,
+          "quote": "体用于变爻，作动静取之。动者为用，静者为体。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·占卜总决",
+          "lineStart": 559,
+          "lineEnd": 559,
+          "quote": "体用即动静之说。体为主，用为事。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷三·体用互变之诀",
+          "lineStart": 820,
+          "lineEnd": 820,
+          "quote": "大凡占卜，以体为其主，互用变皆为应。卦用最紧，互次之，变卦又次之。故曰用为占之即应，互为中间之应，变为事占之终应。然互卦则分其有体之互，有用之互。如体在上，则上互为体之互，下互为用之互，体卦在下，则下互为体之互，上互为用之互。体互最紧，用互次之。"
+        }
+      ]
+    },
+    {
+      "id": "alg_xian_hou",
+      "title": "先天与后天之别",
+      "XIANTIAN": {
+        "order": "NUMBER_THEN_GUA",
+        "useZhouyiText": false
+      },
+      "HOUTIAN": {
+        "order": "GUA_THEN_NUMBER",
+        "useZhouyiText": true,
+        "requireHourInMoving": true
+      },
+      "numbering": "一律使用先天八卦数，不用后天洛书数",
+      "plainText": "先得数、再由数成卦的是先天法，原典主张主要论卦；先得卦象、再由卦取数的是后天法，兼参《周易》卦爻辞。两法的卦数都用乾一至坤八。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·西林寺牌额占",
+          "lineStart": 266,
+          "lineEnd": 266,
+          "quote": "以上并是先得数，以数起卦，所谓先天之数也。（系字画占例）"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·枯枝坠地占",
+          "lineStart": 281,
+          "lineEnd": 281,
+          "quote": "以上诸占例，并是先得卦，以卦起数，所谓后天之数也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·先天后天论",
+          "lineStart": 565,
+          "lineEnd": 565,
+          "quote": "先天卦断吉凶，止以卦论，不甚用《易》之爻辞。后天则用爻辞，兼用卦辞，何也？盖先天者未得卦、先得数，是未有《易》书，先有《易》理，辞前之《易》也。故不必用《易》书之辞，专以卦断。后天则以先得卦，必用卦画，辞后之《易》也。故用爻之辞，兼《易》卦辞以断之也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·先天后天论",
+          "lineStart": 565,
+          "lineEnd": 565,
+          "quote": "数自成干一、兑二、离三、震四、巽五、坎六、艮七、坤八。故占卜起卦，合以此数为用。"
+        }
+      ]
+    },
+    {
+      "id": "alg_precondition",
+      "title": "起卦前提",
+      "principles": [
+        "不动不占",
+        "不因事不占",
+        "余则无故不占"
+      ],
+      "plainText": "原典把起卦限定在有所触动或确有其事可问之时，不主张无端起卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·观梅占",
+          "lineStart": 251,
+          "lineEnd": 251,
+          "quote": "不动不占，不因事不占。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·占静物",
+          "lineStart": 233,
+          "lineEnd": 233,
+          "quote": "余则无故不占。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·牡丹占",
+          "lineStart": 254,
+          "lineEnd": 254,
+          "quote": "且因问而可占矣。"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "cm_time_ymdh",
+      "group": "time",
+      "title": "年月日时起卦",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "yearNum",
+          "label": "农历年支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "monthNum",
+          "label": "农历月数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "dayNum",
+          "label": "农历日数",
+          "type": "int",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(yearNum + monthNum + dayNum)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum",
+          "hourNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(yearNum + monthNum + dayNum + hourNum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(yearNum + monthNum + dayNum + hourNum)"
+      },
+      "conventions": {
+        "note": "原典未规定闰月、子时换日与年界，以下为工程约定，可配置。",
+        "leapMonth": {
+          "default": "SAME_AS_BASE_MONTH",
+          "options": [
+            "SAME_AS_BASE_MONTH"
+          ]
+        },
+        "ziHourDayRollover": {
+          "default": "AT_23",
+          "options": [
+            "AT_23",
+            "AT_00"
+          ]
+        },
+        "yearBoundary": {
+          "default": "LUNAR_NEW_YEAR",
+          "options": [
+            "LUNAR_NEW_YEAR",
+            "LICHUN"
+          ]
+        }
+      },
+      "plainText": "先把农历的年支数、月数、日数相加，除以八取余数作上卦；再加上时辰数，除以八取余数作下卦；同一总数除以六，余数即动爻。此法先有数而后成卦，属先天起卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·年月日时起例",
+          "lineStart": 195,
+          "lineEnd": 195,
+          "quote": "年月日为上卦。年月日加时总数为下卦。又以年月日时总数取爻。如子年一数，丑年二数，直至亥年十二数。月如正月一数，直至十二月，亦作十二数。日数如初一一数，直至三十日，为三十数。以上年月日共计几数，以八除之，以余数作卦。如子时一数直至亥时十二数，就将年月日数加时之数，总计几数，以八除之，余数作下卦；以六除，余数作动爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_time_plus_surname",
+      "group": "time",
+      "title": "年月日时加姓起卦",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "yearNum",
+          "label": "农历年支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "monthNum",
+          "label": "农历月数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "dayNum",
+          "label": "农历日数",
+          "type": "int",
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "extraNum",
+          "label": "姓氏笔画数（婚姻加两姓）",
+          "type": "int",
+          "min": 1,
+          "max": null
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum",
+          "extraNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(yearNum + monthNum + dayNum + extraNum)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum",
+          "extraNum",
+          "hourNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(yearNum + monthNum + dayNum + extraNum + hourNum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "yearNum",
+          "monthNum",
+          "dayNum",
+          "extraNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(yearNum + monthNum + dayNum + extraNum + hourNum)"
+      },
+      "plainText": "同一时辰有多家同问时，原典在年月日之和上加姓氏笔画数，再依时间起卦之法推求，以示区别。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "先生以各姓而加数"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "若寅年三数、十二与一，共十六，加王姓四画，得二十数，去八一十六，得四，震为上卦；又加午时，七数，总二十七数，去三八二十四，得三，离为下卦"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "乃以各家之姓起数，随各家之卦断之也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "若婚姻，则男女大事，必加二姓可也。"
+        }
+      ]
+    },
+    {
+      "id": "cm_number_one",
+      "group": "number",
+      "title": "一数起卦",
+      "tradition": "XIANTIAN",
+      "basis": "DERIVED",
+      "basisNote": "原典无单独的「报数起卦」条目，此处类推「物数占例」。",
+      "inputs": [
+        {
+          "name": "n1",
+          "label": "所报之数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n1)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "hourNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(hourNum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(n1 + hourNum)"
+      },
+      "plainText": "原典没有今日常见的随口报数专条。只给一个数时，可类推物数占：以该数取上卦，以时辰数取下卦，两数相加取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·物数占例",
+          "lineStart": 197,
+          "lineEnd": 197,
+          "quote": "凡见有可数之物，即以此数起作上卦，以时数配作下卦。即以卦数并时数总除六取动爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_number_two",
+      "group": "number",
+      "title": "两数起卦",
+      "tradition": "XIANTIAN",
+      "basis": "DERIVED",
+      "basisNote": "类推「邻夜扣门借物占」两组声数之法。",
+      "inputs": [
+        {
+          "name": "n1",
+          "label": "第一数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "n2",
+          "label": "第二数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n1)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n2"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n2)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1",
+          "n2",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(n1 + n2 + hourNum)"
+      },
+      "variants": [
+        {
+          "id": "NO_HOUR",
+          "moving": {
+            "op": "SUM_MOD",
+            "terms": [
+              "n1",
+              "n2"
+            ],
+            "modulus": 6,
+            "zeroAs": 6,
+            "formula": "mod6(n1 + n2)"
+          },
+          "note": "不加时辰，类推字占「合二卦总数取爻」。"
+        }
+      ],
+      "plainText": "给出两个数时，比照邻夜叩门之例：前数取上卦，后数取下卦，两数之和再加时辰数取动爻。也可参照字占，只用两数之和取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·邻夜扣门借物占",
+          "lineStart": 257,
+          "lineEnd": 257,
+          "quote": "以一声属干为上卦，以五声属巽为下卦，又以一干五巽共六数，加酉时数共得十六数，以六除之，二六一十二"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 213,
+          "lineEnd": 213,
+          "quote": "又合二卦总数取爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_number_three",
+      "group": "number",
+      "title": "三数起卦",
+      "tradition": "XIANTIAN",
+      "basis": "MODERN_CONVENTION",
+      "enabledByDefault": false,
+      "basisNote": "原典未载以三个数分定上卦、下卦、动爻之法，此为今人通行约定；所附引文仅支持除八、除六的取余规则。",
+      "inputs": [
+        {
+          "name": "n1",
+          "label": "第一数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "n2",
+          "label": "第二数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "n3",
+          "label": "第三数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n1)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n2"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n2)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n3"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(n3)"
+      },
+      "plainText": "原典没有以三个数分定上卦、下卦与动爻的记载。今人多约定前两数定上下卦、第三数定动爻。这里仅沿用原典除八、除六的取余原则，作为可选扩展，默认不启用。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·卦以八除",
+          "lineStart": 188,
+          "lineEnd": 188,
+          "quote": "凡起卦不问数多少，即以此数作卦数，过八数即以八数递除。一八除不尽，再除二八，三八，直至除尽，以余数作卦。如得八数整，即坤卦，更不必除也。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·爻以六除",
+          "lineStart": 190,
+          "lineEnd": 190,
+          "quote": "凡起动爻，以重卦总数除六，以余数作动爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_char_single",
+      "group": "character",
+      "title": "一字占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "appliesTo": {
+        "charCountMin": 1,
+        "charCountMax": 1
+      },
+      "inputs": [
+        {
+          "name": "script",
+          "label": "书体",
+          "type": "enum",
+          "values": [
+            "REGULAR",
+            "CURSIVE"
+          ]
+        },
+        {
+          "name": "leftStrokes",
+          "label": "居左笔画数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "rightStrokes",
+          "label": "居右笔画数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        }
+      ],
+      "rejectWhen": [
+        {
+          "path": "script",
+          "op": "eq",
+          "value": "CURSIVE",
+          "reason": "草书笔画不明，原典以为不可得卦"
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "leftStrokes"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(leftStrokes)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "rightStrokes"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(rightStrokes)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "leftStrokes",
+          "rightStrokes"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(leftStrokes + rightStrokes)"
+      },
+      "plainText": "只占一个字时须用楷书，把字形分为左右两部分：左半笔画数取上卦，右半笔画数取下卦，全字笔画数取动爻。草书笔画难辨，原典以为不可起卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 203,
+          "lineEnd": 203,
+          "quote": "一字为太极未判。如草书，混沌不明，不可得卦。如楷书，则取其字画，以左为阳画，右为阴画。居左者看几数，取为上卦。居右者看几数，取为下卦。又以一字之阴阳，全画取爻。「彳」、「丿」，此为左者；「一」、「乙」、「、」此为右者。"
+        }
+      ]
+    },
+    {
+      "id": "cm_char_strokes",
+      "group": "character",
+      "title": "二字、三字笔画占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "appliesTo": {
+        "charCountMin": 2,
+        "charCountMax": 3
+      },
+      "inputs": [
+        {
+          "name": "strokes",
+          "label": "各字笔画数（按顺序）",
+          "type": "int[]",
+          "lengthMin": 2,
+          "lengthMax": 3
+        }
+      ],
+      "split": {
+        "mode": "SPLIT_ODD_FEWER_UPPER",
+        "from": "strokes"
+      },
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperPartSum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(upperPartSum)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "lowerPartSum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(lowerPartSum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperPartSum",
+          "lowerPartSum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperPartSum + lowerPartSum)"
+      },
+      "note": "原典二、三字条未明言用笔画，由「四字以上，不必数画数」反推，并以西林寺牌额占例为证。",
+      "plainText": "两个字平分，三个字则前一字在上、后两字在下。各以本组笔画合计取卦，再以全数合计取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 204,
+          "lineEnd": 204,
+          "quote": "二字为两仪平分。以一字为上卦，一字为下卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 205,
+          "lineEnd": 205,
+          "quote": "三字为三才。以一字为上卦，二字为下卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 206,
+          "lineEnd": 206,
+          "quote": "又四字以上，不必数画数"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·西林寺牌额占",
+          "lineStart": 263,
+          "lineEnd": 263,
+          "quote": "以西字七画为艮，作上卦；以林八画为坤，作下卦。以上七画下八画总十五画，除二六一十二，余数得三，是山地剥卦。第三爻动，变艮，互见重坤。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 213,
+          "lineEnd": 213,
+          "quote": "又合二卦总数取爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_char_tones",
+      "group": "character",
+      "title": "四字至十字声调占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "appliesTo": {
+        "charCountMin": 4,
+        "charCountMax": 10
+      },
+      "inputs": [
+        {
+          "name": "tones",
+          "label": "各字古四声（按顺序）",
+          "type": "enum[]",
+          "values": [
+            "PING",
+            "SHANG",
+            "QU",
+            "RU"
+          ],
+          "lengthMin": 4,
+          "lengthMax": 10
+        }
+      ],
+      "toneValues": {
+        "PING": 1,
+        "SHANG": 2,
+        "QU": 3,
+        "RU": 4
+      },
+      "split": {
+        "mode": "SPLIT_ODD_FEWER_UPPER",
+        "from": "tones",
+        "map": "toneValues"
+      },
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperPartSum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(upperPartSum)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "lowerPartSum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(lowerPartSum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperPartSum",
+          "lowerPartSum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperPartSum + lowerPartSum)"
+      },
+      "plainText": "四字到十字不计笔画，而以古四声定数：平声一、上声二、去声三、入声四。偶数平分，奇数则上卦少一字；两组声数合计取动爻。这里是带入声的古音四声，与普通话四声并不相同。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 206,
+          "lineEnd": 206,
+          "quote": "四字为四象。平分上下为卦。又四字以上，不必数画数，只以平仄声音调之。平声为一数，上声为二数，去声为三数，入声为四数。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 207,
+          "lineEnd": 212,
+          "quote": "五字为五行。以二字为上卦，三字为下卦。\n　　六字为六爻之集。平分上下为卦。\n　　七字为齐七政。以三字为上卦，四字为下卦。\n　　八字为八卦定位。平分上下为卦。\n　　九字为九畴之义。以四字为上卦，五字为下卦。\n　　十字为成数。平分上下为卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 213,
+          "lineEnd": 213,
+          "quote": "又合二卦总数取爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_char_count",
+      "group": "character",
+      "title": "十一字以上字数占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "appliesTo": {
+        "charCountMin": 11,
+        "charCountMax": null
+      },
+      "inputs": [
+        {
+          "name": "charCount",
+          "label": "字数",
+          "type": "int",
+          "min": 11,
+          "max": null
+        }
+      ],
+      "split": {
+        "mode": "SPLIT_ODD_FEWER_UPPER",
+        "from": "charCount"
+      },
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperPartCount"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(upperPartCount)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "lowerPartCount"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(lowerPartCount)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "charCount"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(charCount)"
+      },
+      "plainText": "十一字以上直到上百字，只数字数。偶数平分，奇数则上卦少一字、下卦多一字，寓「天轻清、地重浊」之意；再合上下两组之数取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·字占",
+          "lineStart": 201,
+          "lineEnd": 201,
+          "quote": "凡见字数如停匀，即平分一半为上卦，一半为下卦。如字数不匀，即少一字为上卦，取天轻清之义，以多一字为下卦，取地重浊之义。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·一字占至十一字占",
+          "lineStart": 213,
+          "lineEnd": 213,
+          "quote": "十一字以上至于百字，皆可起卦。但十一字以上，又不用平仄声音调之，止用字数。如字数均平，则以半为上卦，以半为下卦。又合二卦总数取爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_object_count",
+      "group": "observation",
+      "title": "物数占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "可数之物的数目",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "count"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(count)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "hourNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(hourNum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "count",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(count + hourNum)"
+      },
+      "note": "「即以卦数并时数总除六」可解为原数或取余后的卦数。默认用原数。",
+      "plainText": "看见可以计数的事物，以数目取上卦，以当时的时辰数取下卦，再把两数相加取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·物数占例",
+          "lineStart": 197,
+          "lineEnd": 197,
+          "quote": "凡见有可数之物，即以此数起作上卦，以时数配作下卦。即以卦数并时数总除六取动爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_sound_count",
+      "group": "observation",
+      "title": "声音占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "听到的声数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "count"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(count)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "hourNum"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(hourNum)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "count",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(count + hourNum)"
+      },
+      "variants": [
+        {
+          "id": "LOWER_SUM_WITH_HOUR",
+          "lower": {
+            "op": "SUM_MOD",
+            "terms": [
+              "count",
+              "hourNum"
+            ],
+            "modulus": 8,
+            "zeroAs": 8,
+            "formula": "mod8(count + hourNum)"
+          },
+          "note": "「加时数配作下卦」可解为声数加时数作下卦；默认比照物数占仅用时数。"
+        }
+      ],
+      "note": "本条未写取爻法，依「取爻当以时加之」及物数占补足。",
+      "plainText": "听到动物鸣叫或敲击之声，数其声数取上卦，再配时辰数取下卦，合两数取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·声音占例",
+          "lineStart": 199,
+          "lineEnd": 199,
+          "quote": "凡闻声音，数得几数，起作上卦，加时数配作下卦。又以声音，如闻动物鸣叫之声，或闻人敲击之声，皆可作数起卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·爻以六除",
+          "lineStart": 190,
+          "lineEnd": 190,
+          "quote": "取爻当以时加之。"
+        }
+      ]
+    },
+    {
+      "id": "cm_sound_two_groups",
+      "group": "observation",
+      "title": "两组声数占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "n1",
+          "label": "前一组声数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "n2",
+          "label": "后一组声数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n1)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n2"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(n2)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "n1",
+          "n2",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(n1 + n2 + hourNum)"
+      },
+      "plainText": "声音先后分作两组时，原典叩门之例以前一组作上卦、后一组作下卦，两组声数加时辰数取动爻。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·邻夜扣门借物占",
+          "lineStart": 257,
+          "lineEnd": 257,
+          "quote": "冬夕酉时，先生方拥炉，有扣门者，初扣一声而止，继而又扣五声，且云借物。先生令勿言，令其子占之所借何物。以一声属干为上卦，以五声属巽为下卦，又以一干五巽共六数，加酉时数共得十六数，以六除之，二六一十二，得天风姤。第四爻变巽卦，互见重干。"
+        }
+      ]
+    },
+    {
+      "id": "cm_measure_zhang_chi",
+      "group": "observation",
+      "title": "丈尺占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "zhang",
+          "label": "丈数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "chi",
+          "label": "尺数",
+          "type": "int",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "ignore": [
+        "cun"
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "zhang"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(zhang)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "chi"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(chi)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "zhang",
+          "chi"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(zhang + chi)"
+      },
+      "plainText": "丈量较长的物体时，以丈数取上卦、尺数取下卦，二者相加取动爻，不计寸数，原文也不加时辰。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·丈尺占",
+          "lineStart": 215,
+          "lineEnd": 215,
+          "quote": "丈尺之物，以丈数为上卦，尺数为下卦。合丈尺之数取爻。寸数不用。"
+        }
+      ]
+    },
+    {
+      "id": "cm_measure_chi_cun",
+      "group": "observation",
+      "title": "尺寸占",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "chi",
+          "label": "尺数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "cun",
+          "label": "寸数",
+          "type": "int",
+          "min": 1,
+          "max": 9
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "ignore": [
+        "fen"
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "chi"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(chi)"
+      },
+      "lower": {
+        "op": "SUM_MOD",
+        "terms": [
+          "cun"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(cun)"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "chi",
+          "cun",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(chi + cun + hourNum)"
+      },
+      "plainText": "丈量较短的物体时，以尺数取上卦、寸数取下卦，二者相加再加时辰数取动爻，不计分数。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·尺寸占",
+          "lineStart": 217,
+          "lineEnd": 217,
+          "quote": "以尺数为上卦，寸数为下卦。合尺寸之数加时取爻。分数不用。"
+        }
+      ]
+    },
+    {
+      "id": "cm_for_others",
+      "group": "observation",
+      "title": "为人占",
+      "tradition": "MIXED",
+      "basis": "CANON",
+      "kind": "DISPATCH",
+      "inputs": [
+        {
+          "name": "mode",
+          "label": "取象方式",
+          "type": "enum",
+          "values": [
+            "SPEECH_ONE",
+            "SPEECH_TWO",
+            "PERSON",
+            "BODY",
+            "HELD_OBJECT",
+            "CLOTH_COLOR",
+            "ENVIRONMENT",
+            "TIME",
+            "WRITING"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "mode": "SPEECH_ONE",
+          "delegate": "BY_CHAR_COUNT",
+          "note": "语多时只取初听一句或末后一句"
+        },
+        {
+          "mode": "SPEECH_TWO",
+          "inputs": [
+            {
+              "name": "firstSentenceCount",
+              "label": "前一句字数",
+              "type": "int",
+              "min": 1,
+              "max": null
+            },
+            {
+              "name": "secondSentenceCount",
+              "label": "后一句字数",
+              "type": "int",
+              "min": 1,
+              "max": null
+            }
+          ],
+          "upper": {
+            "op": "SUM_MOD",
+            "terms": [
+              "firstSentenceCount"
+            ],
+            "modulus": 8,
+            "zeroAs": 8,
+            "formula": "mod8(firstSentenceCount)"
+          },
+          "lower": {
+            "op": "SUM_MOD",
+            "terms": [
+              "secondSentenceCount"
+            ],
+            "modulus": 8,
+            "zeroAs": 8,
+            "formula": "mod8(secondSentenceCount)"
+          },
+          "moving": {
+            "op": "SUM_MOD",
+            "terms": [
+              "firstSentenceCount",
+              "secondSentenceCount"
+            ],
+            "modulus": 6,
+            "zeroAs": 6,
+            "formula": "mod6(firstSentenceCount + secondSentenceCount)"
+          },
+          "note": "取爻依字占「合二卦总数取爻」"
+        },
+        {
+          "mode": "PERSON",
+          "delegate": "cm_houtian_duanfa",
+          "note": "原典只举取象之例，未写配方；按后天端法以方位配下卦"
+        },
+        {
+          "mode": "BODY",
+          "delegate": "cm_houtian_duanfa",
+          "note": "原典只举取象之例，未写配方；按后天端法以方位配下卦"
+        },
+        {
+          "mode": "HELD_OBJECT",
+          "delegate": "cm_houtian_duanfa",
+          "note": "原典只举取象之例，未写配方；按后天端法以方位配下卦"
+        },
+        {
+          "mode": "CLOTH_COLOR",
+          "delegate": "cm_houtian_duanfa",
+          "note": "原典只举取象之例，未写配方；按后天端法以方位配下卦"
+        },
+        {
+          "mode": "ENVIRONMENT",
+          "delegate": "cm_houtian_duanfa",
+          "note": "原典只举取象之例，未写配方；按后天端法以方位配下卦"
+        },
+        {
+          "mode": "TIME",
+          "delegate": "cm_time_ymdh"
+        },
+        {
+          "mode": "WRITING",
+          "delegate": "BY_CHAR_COUNT"
+        }
+      ],
+      "examples": {
+        "PERSON": {
+          "老人": "QIAN",
+          "少女": "DUI"
+        },
+        "BODY": {
+          "头动": "QIAN",
+          "足动": "ZHEN",
+          "目动": "LI"
+        },
+        "HELD_OBJECT": {
+          "金玉": "QIAN",
+          "圆物": "QIAN",
+          "土瓦": "KUN",
+          "方物": "KUN"
+        },
+        "CLOTH_COLOR": {
+          "青衣": "ZHEN",
+          "赤衣": "LI"
+        },
+        "ENVIRONMENT": {
+          "水": "KAN",
+          "火": "LI"
+        }
+      },
+      "plainText": "为他人起卦，方式不一：可依言语字数，可观其形貌、动作、手中所持、服色或周遭环境取象，也可用年月日时或所书文字。只有一句时照字占分之，两句则前句为上、后句为下。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·为人占",
+          "lineStart": 219,
+          "lineEnd": 227,
+          "quote": "凡为人占，其例不一。或听语声起卦，或观其人品，或取诸身，或取诸物，或因其服色，触其外物，或以年月日时，或以书写来意。\n　　又听其语声者，如或一句，即如其字数分之起卦，如说两句，即用先一句为上卦，后一句为下卦。语多，则但用初听一句，或末后所闻一句。余句不用。\n　　观其人品者，如老人为干，少女为兑之类。\n　　取诸其身者，如头动为干，足动为震，目动为离之类。\n　　取诸其物者，如人手中偶有何物，如金玉及圆物之属为干，土瓦及方物之属为坤之类。\n　　因其服色者，如其人青衣为震，赤衣为离之类。\n　　触其外物者，起卦之时见水为坎卦，见火为离卦之类。\n　　年月日时，如观梅之类推之。\n　　书写来意者。其人来占，或写来意，则以其字占之。"
+        }
+      ]
+    },
+    {
+      "id": "cm_for_self",
+      "group": "observation",
+      "title": "自己占",
+      "tradition": "MIXED",
+      "basis": "CANON",
+      "kind": "DISPATCH",
+      "inputs": [
+        {
+          "name": "mode",
+          "label": "取数或取象方式",
+          "type": "enum",
+          "values": [
+            "TIME",
+            "SOUND",
+            "ENVIRONMENT"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "mode": "TIME",
+          "delegate": "cm_time_ymdh"
+        },
+        {
+          "mode": "SOUND",
+          "delegate": "cm_sound_count"
+        },
+        {
+          "mode": "ENVIRONMENT",
+          "delegate": "cm_houtian_duanfa"
+        }
+      ],
+      "plainText": "自己起卦时，可用当时的年月日时，也可凭耳闻之声或眼前所遇之物取数取象，方法与为人占相同。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·自己占",
+          "lineStart": 229,
+          "lineEnd": 229,
+          "quote": "凡自己欲占，以年月日时或闻有声音，或观当时有所触之外物，皆可起卦。以上三例，与前章为人占类法同。"
+        }
+      ]
+    },
+    {
+      "id": "cm_animal",
+      "group": "observation",
+      "title": "占动物",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "isGroup",
+          "label": "是否成群",
+          "type": "bool"
+        },
+        {
+          "name": "objectTrigram",
+          "label": "物象所属之卦",
+          "type": "enum",
+          "values": [
+            "QIAN",
+            "DUI",
+            "LI",
+            "ZHEN",
+            "XUN",
+            "KAN",
+            "GEN",
+            "KUN"
+          ]
+        },
+        {
+          "name": "direction",
+          "label": "来所方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "rejectWhen": [
+        {
+          "path": "isGroup",
+          "op": "eq",
+          "value": true,
+          "reason": "群物齐动，不可起卦"
+        }
+      ],
+      "upper": {
+        "op": "LOOKUP",
+        "input": "objectTrigram",
+        "table": "identity",
+        "formula": "identity[objectTrigram]"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "variants": [
+        {
+          "id": "BY_BIRTH_OR_ACQUISITION_TIME",
+          "delegate": "cm_time_ymdh",
+          "note": "初生或购入家畜时，以该时的年月日时起卦"
+        }
+      ],
+      "plainText": "成群而动的动物不便起卦。单见一物时，以该物所属之卦为上卦、来方之卦为下卦，两卦数加时辰数取动爻。家畜初生或购入，也可按当时的年月日时起卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·占动物",
+          "lineStart": 231,
+          "lineEnd": 231,
+          "quote": "凡占群物之动，不可起卦。如见一物，则就以此物为上卦，物来之方位为下卦。合物卦数及方位卦数，加时数取爻，以此数总断其物，如后天占牛鸣鸡叫之类。又凡牛马犬豕之类，初生，则以初生年月日时占之。又可置买此物，亦可以初置买之时推之。"
+        }
+      ]
+    },
+    {
+      "id": "cm_still_object",
+      "group": "observation",
+      "title": "占静物",
+      "tradition": "XIANTIAN",
+      "basis": "CANON",
+      "kind": "DISPATCH",
+      "inputs": [
+        {
+          "name": "objectKind",
+          "label": "静物类别",
+          "type": "enum",
+          "values": [
+            "NATURAL_LANDSCAPE",
+            "BUILDING",
+            "TREE",
+            "UTENSIL",
+            "WITH_EVENT"
+          ]
+        }
+      ],
+      "rejectWhen": [
+        {
+          "path": "objectKind",
+          "op": "eq",
+          "value": "NATURAL_LANDSCAPE",
+          "reason": "江河山石之类不可起卦"
+        }
+      ],
+      "routes": [
+        {
+          "mode": "BUILDING",
+          "delegate": "cm_time_ymdh",
+          "timeOf": "初创之时"
+        },
+        {
+          "mode": "TREE",
+          "delegate": "cm_time_ymdh",
+          "timeOf": "初置之时"
+        },
+        {
+          "mode": "UTENSIL",
+          "delegate": "cm_time_ymdh",
+          "timeOf": "置成之时"
+        },
+        {
+          "mode": "WITH_EVENT",
+          "delegate": "cm_time_ymdh",
+          "timeOf": "发生异动或有人发问之时"
+        }
+      ],
+      "plainText": "江河山石等自然静物，原典以为不可起卦。屋宅取初建之时，树木取初植之时，器物取制成之时；其余静物则「无故不占」，须有异动或有人发问方才起卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·占静物",
+          "lineStart": 233,
+          "lineEnd": 233,
+          "quote": "凡占静物，有如江河山石，不可起卦。若至屋宅、树木之类，则屋宅初创之时，树木初置之时，皆可起卦。至于器物，则置成之时可占，如枕、椅之类是矣。余则无故不占。若观梅，则见雀争枝坠地而占。牡丹，则见有问而占。茂树，则枝枯自坠而后占也。"
+        }
+      ]
+    },
+    {
+      "id": "cm_houtian_duanfa",
+      "group": "houtian",
+      "title": "后天端法",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "objectTrigram",
+          "label": "物象所属之卦",
+          "type": "enum",
+          "values": [
+            "QIAN",
+            "DUI",
+            "LI",
+            "ZHEN",
+            "XUN",
+            "KAN",
+            "GEN",
+            "KUN"
+          ]
+        },
+        {
+          "name": "direction",
+          "label": "后天方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "LOOKUP",
+        "input": "objectTrigram",
+        "table": "identity",
+        "formula": "identity[objectTrigram]"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "useZhouyiText": true,
+      "plainText": "后天端法先有卦象、后有数字：以所见之人或物所属的卦为上卦，以其所在后天方位之卦为下卦，再把上下两卦的先天卦数相加，添上时辰数取动爻。原典特别说明，卦数一律用乾一至坤八，且必须加时。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·物卦起例（端法后天起卦）",
+          "lineStart": 237,
+          "lineEnd": 237,
+          "quote": "后天端法：以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·先天后天论",
+          "lineStart": 565,
+          "lineEnd": 565,
+          "quote": "故占卜起卦，合以此数为用。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·先天后天论",
+          "lineStart": 565,
+          "lineEnd": 565,
+          "quote": "故后天起卦定爻必加时而后可。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·枯枝坠地占",
+          "lineStart": 281,
+          "lineEnd": 281,
+          "quote": "以上诸占例，并是先得卦，以卦起数，所谓后天之数也。"
+        }
+      ]
+    },
+    {
+      "id": "cm_wind",
+      "group": "houtian",
+      "title": "风觉占",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "direction",
+          "label": "来所方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "CONST",
+        "value": "XUN",
+        "formula": "XUN"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "note": "上卦固定为巽，由「风从南方来者，为家人」「东来者，为益卦」推出；取爻依后天端法。",
+      "plainText": "因风而起卦时，以巽（风）为上卦，以风来方位之卦为下卦，如南风得风火家人、东风得风雷益。原典还主张兼看季节，例如春风和畅、夏风长养。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·风觉占",
+          "lineStart": 285,
+          "lineEnd": 285,
+          "quote": "凡见风起而欲占之，便是风从何方而来，以之起卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·风觉占",
+          "lineStart": 285,
+          "lineEnd": 285,
+          "quote": "风从南方来者，为家人，南方属离火，得风火家人卦（南方属离火，合得风火家人卦）。东来者，为益卦之类。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·物卦起例（端法后天起卦）",
+          "lineStart": 237,
+          "lineEnd": 237,
+          "quote": "后天端法：以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻。"
+        }
+      ]
+    },
+    {
+      "id": "cm_bird",
+      "group": "houtian",
+      "title": "鸟占",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "鸟的只数或鸣叫声数",
+          "type": "int",
+          "min": 1,
+          "max": null
+        },
+        {
+          "name": "direction",
+          "label": "来所方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "SUM_MOD",
+        "terms": [
+          "count"
+        ],
+        "modulus": 8,
+        "zeroAs": 8,
+        "formula": "mod8(count)"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "note": "原典只列举数目、方位、声音、羽色等取数途径，未规定具体组合；此处按后天端法组合，属工程约定。",
+      "variants": [
+        {
+          "id": "BY_COLOR",
+          "upper": {
+            "op": "LOOKUP",
+            "input": "color",
+            "table": "colorToTrigram",
+            "formula": "colorToTrigram[color]"
+          }
+        }
+      ],
+      "plainText": "见鸟起卦，可数只数或鸣声，也可看方位、辨羽色。原典没有规定固定的配法，这里参照后天端法，以数目取上卦、方位取下卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·鸟占",
+          "lineStart": 287,
+          "lineEnd": 287,
+          "quote": "凡见鸟群，数其只数，看其方所，听其声音，辨其毛羽色，皆可起数。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·鸟占",
+          "lineStart": 287,
+          "lineEnd": 287,
+          "quote": "见鸟而占，数其只数者，如一只属干，二只属兑，三只属离。看其方所者，即离南、坎北之数；听其声音者，如鸟叫一声属干，二声属兑，三声属离之类，皆可起卦。"
+        }
+      ]
+    },
+    {
+      "id": "cm_listen_sound",
+      "group": "houtian",
+      "title": "听声音占（方位与声类）",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "soundKind",
+          "label": "声音类别",
+          "type": "enum",
+          "values": [
+            "VOICE",
+            "WOOD_KNOCK",
+            "METAL",
+            "FIRE",
+            "EARTH"
+          ]
+        },
+        {
+          "name": "direction",
+          "label": "来所方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "LOOKUP",
+        "input": "soundKind",
+        "table": "soundKindToTrigram",
+        "formula": "soundKindToTrigram[soundKind]"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "note": "原文只列取象途径，上下卦组合依后天端法。",
+      "variants": [
+        {
+          "id": "BY_COUNT",
+          "upper": {
+            "op": "SUM_MOD",
+            "terms": [
+              "count"
+            ],
+            "modulus": 8,
+            "zeroAs": 8,
+            "formula": "mod8(count)"
+          }
+        }
+      ],
+      "plainText": "只闻其声而不见其物时，可以数声数，也可以辨声音的性质归卦：口出之声属兑，叩击木声属震，金声属乾，火声属离，土声属坤；再配以声来方位成卦。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·听声音占",
+          "lineStart": 289,
+          "lineEnd": 289,
+          "quote": "声音者，如静室无所见，但于耳中所闻起卦，或数其数，验其方所；或辨其物声，详其所属，皆可起卦。"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·听声音占",
+          "lineStart": 289,
+          "lineEnd": 289,
+          "quote": "数其数目者，如一声属干，二声属兑。验其方所者，离南、坎北之类是也。如人语声，及动物鸣叫之声，声自口出者属兑。而静物扣击属震，鼓拍槌敲、板木之声是也；金声属干，锺馨钲铎之声是也；火声属离，烈焰爆竹等声是也；土声属坤"
+        }
+      ]
+    },
+    {
+      "id": "cm_shape",
+      "group": "houtian",
+      "title": "形物占",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "shape",
+          "label": "物体形状",
+          "type": "enum",
+          "values": [
+            "ROUND",
+            "HARD",
+            "SQUARE",
+            "SOFT",
+            "FACING_UP",
+            "FACING_DOWN",
+            "LONG",
+            "FIRM_INSIDE",
+            "FIRM_OUTSIDE",
+            "WITHERED",
+            "PATTERNED",
+            "BROKEN"
+          ]
+        },
+        {
+          "name": "direction",
+          "label": "后天方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "labels": {
+        "ROUND": "圆",
+        "HARD": "刚",
+        "SQUARE": "方",
+        "SOFT": "柔",
+        "FACING_UP": "仰",
+        "FACING_DOWN": "覆",
+        "LONG": "长",
+        "FIRM_INSIDE": "中刚外柔",
+        "FIRM_OUTSIDE": "内柔外刚",
+        "WITHERED": "干燥枯槁",
+        "PATTERNED": "有文彩",
+        "BROKEN": "破"
+      },
+      "upper": {
+        "op": "LOOKUP",
+        "input": "shape",
+        "table": "shapeToTrigram",
+        "formula": "shapeToTrigram[shape]"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "note": "原文只给形状归卦表，下卦与动爻依后天端法。",
+      "plainText": "依物体形状归卦：圆属乾、刚属兑、方属坤、柔与长属巽、仰属震、覆属艮、外柔内刚属坎、外刚内柔或干枯有文彩属离、残破属兑。配卦方式参照后天端法。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·形物占",
+          "lineStart": 291,
+          "lineEnd": 291,
+          "quote": "形物占者，凡见物形，可以起卦。如物之圆者属干，刚者属兑，方者属坤，柔者属巽，仰者属震，覆者属艮，长者属巽，中刚外柔者属坎，内柔外刚者属离，干燥枯槁者属离，有文彩者亦属离，用障碍之势、物之破者属兑。"
+        }
+      ]
+    },
+    {
+      "id": "cm_color",
+      "group": "houtian",
+      "title": "验色占",
+      "tradition": "HOUTIAN",
+      "basis": "CANON",
+      "inputs": [
+        {
+          "name": "color",
+          "label": "颜色",
+          "type": "enum",
+          "values": [
+            "GREEN",
+            "RED",
+            "YELLOW",
+            "WHITE",
+            "BLACK"
+          ]
+        },
+        {
+          "name": "direction",
+          "label": "后天方位",
+          "type": "enum",
+          "values": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        {
+          "name": "hourNum",
+          "label": "时辰地支数",
+          "type": "int",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "upper": {
+        "op": "LOOKUP",
+        "input": "color",
+        "table": "colorToTrigram",
+        "formula": "colorToTrigram[color]"
+      },
+      "lower": {
+        "op": "LOOKUP",
+        "input": "direction",
+        "table": "directionToTrigram",
+        "formula": "directionToTrigram[direction]"
+      },
+      "moving": {
+        "op": "SUM_MOD",
+        "terms": [
+          "upperTrigramNum",
+          "lowerTrigramNum",
+          "hourNum"
+        ],
+        "modulus": 6,
+        "zeroAs": 6,
+        "formula": "mod6(upperTrigramNum + lowerTrigramNum + hourNum)"
+      },
+      "note": "原文只给颜色归卦表，下卦与动爻依后天端法。",
+      "plainText": "依颜色归卦：青属震，红紫赤属离，黄属坤，白属兑，黑属坎。配卦方式参照后天端法。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·验色占",
+          "lineStart": 293,
+          "lineEnd": 293,
+          "quote": "凡占色之青者属震，红紫赤者属离，黄色者属坤，白色属兑，黑色属坎之类是也。"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex_guanmei",
+      "methodId": "cm_time_ymdh",
+      "inputs": {
+        "yearNum": 5,
+        "monthNum": 12,
+        "dayNum": 17,
+        "hourNum": 9
+      },
+      "expected": {
+        "upperSum": 34,
+        "lowerSum": 43,
+        "movingSum": 43,
+        "upper": "DUI",
+        "lower": "LI",
+        "movingLine": 1,
+        "ben": "泽火革",
+        "huUpper": "QIAN",
+        "huLower": "XUN",
+        "bian": "泽山咸",
+        "ti": "DUI",
+        "yong": "LI",
+        "bianTrigram": "GEN",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·观梅占",
+          "lineStart": 251,
+          "lineEnd": 251,
+          "quote": "辰年十二月十七日申时，康节先生偶观梅，见二雀争枝坠地。先生曰：「不动不占，不因事不占。今二雀争枝坠地，怪也。」因占之，辰年五数，十二月十二数，十七日十七数，共三十四数，除四八三十二，余二，属兑，为上卦，加申时九数，总得四十三数，五八除四十，余得三数，为离，作下卦。又上下总四十三数，以六除，六七四十二，余一为动爻，是为泽火革。初爻变咸，互见干巽。"
+        }
+      ]
+    },
+    {
+      "id": "ex_mudan",
+      "methodId": "cm_time_ymdh",
+      "inputs": {
+        "yearNum": 6,
+        "monthNum": 3,
+        "dayNum": 16,
+        "hourNum": 4
+      },
+      "expected": {
+        "upperSum": 25,
+        "lowerSum": 29,
+        "movingSum": 29,
+        "upper": "QIAN",
+        "lower": "XUN",
+        "movingLine": 5,
+        "ben": "天风姤",
+        "huUpper": "QIAN",
+        "huLower": "QIAN",
+        "bian": "火风鼎",
+        "ti": "XUN",
+        "yong": "QIAN",
+        "bianTrigram": "LI",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·牡丹占",
+          "lineStart": 254,
+          "lineEnd": 254,
+          "quote": "巳年三月十六日卯时"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·牡丹占",
+          "lineStart": 254,
+          "lineEnd": 254,
+          "quote": "以巳年六数，三月三数，十六日十六数，总得二十五数，除三八二十四数，余一数为干，为上卦。卯时四数，共得二十九数，又除三八二十四数，余五为巽卦，作下卦，得天风姤。又以总计二十九数，以六除之，四六除二十四，得五爻动，变鼎卦，互见重干。"
+        }
+      ]
+    },
+    {
+      "id": "ex_koumen",
+      "methodId": "cm_sound_two_groups",
+      "inputs": {
+        "n1": 1,
+        "n2": 5,
+        "hourNum": 10
+      },
+      "expected": {
+        "upperSum": 1,
+        "lowerSum": 5,
+        "movingSum": 16,
+        "upper": "QIAN",
+        "lower": "XUN",
+        "movingLine": 4,
+        "ben": "天风姤",
+        "huUpper": "QIAN",
+        "huLower": "QIAN",
+        "bian": "巽为风",
+        "ti": "XUN",
+        "yong": "QIAN",
+        "bianTrigram": "XUN",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·邻夜扣门借物占",
+          "lineStart": 257,
+          "lineEnd": 257,
+          "quote": "以一声属干为上卦，以五声属巽为下卦，又以一干五巽共六数，加酉时数共得十六数，以六除之，二六一十二，得天风姤。第四爻变巽卦，互见重干。"
+        }
+      ]
+    },
+    {
+      "id": "ex_dongjing",
+      "methodId": "cm_char_tones",
+      "inputs": {
+        "tones": [
+          "PING",
+          "RU",
+          "QU",
+          "QU",
+          "PING",
+          "PING"
+        ]
+      },
+      "expected": {
+        "upperSum": 8,
+        "lowerSum": 5,
+        "movingSum": 13,
+        "upper": "KUN",
+        "lower": "XUN",
+        "movingLine": 1,
+        "ben": "地风升",
+        "huUpper": "ZHEN",
+        "huLower": "DUI",
+        "bian": "地天泰",
+        "ti": "KUN",
+        "yong": "XUN",
+        "bianTrigram": "QIAN",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·今日动静如何",
+          "lineStart": 260,
+          "lineEnd": 260,
+          "quote": "以乎分「今日动」三字为上卦。「今」平声，一数；「日」入声，四数；「动」去声，三数，共八数，得坤为上卦。以「静如何」为下卦，「静」去声，三数；「如」平声，一数；「何」平声，一数，共五数，得巽，为下卦。又以八五总为十三数，除二六一十二，余得一数，为地风升。初爻动，变泰卦，互见震、兑。"
+        }
+      ]
+    },
+    {
+      "id": "ex_xilinsi",
+      "methodId": "cm_char_strokes",
+      "inputs": {
+        "strokes": [
+          7,
+          8
+        ]
+      },
+      "expected": {
+        "upperSum": 7,
+        "lowerSum": 8,
+        "movingSum": 15,
+        "upper": "GEN",
+        "lower": "KUN",
+        "movingLine": 3,
+        "ben": "山地剥",
+        "huUpper": "KUN",
+        "huLower": "KUN",
+        "bian": "艮为山",
+        "ti": "GEN",
+        "yong": "KUN",
+        "bianTrigram": "GEN",
+        "relation": "BI_HE"
+      },
+      "note": "原文按「西」七画、「林」八画计，与现行笔画数不同，此处照录。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·西林寺牌额占",
+          "lineStart": 263,
+          "lineEnd": 263,
+          "quote": "先生偶见西林寺之额，「林」字无两勾，因占之，以西字七画为艮，作上卦；以林八画为坤，作下卦。以上七画下八画总十五画，除二六一十二，余数得三，是山地剥卦。第三爻动，变艮，互见重坤。"
+        }
+      ]
+    },
+    {
+      "id": "ex_laoren",
+      "methodId": "cm_houtian_duanfa",
+      "inputs": {
+        "objectTrigram": "QIAN",
+        "direction": "SE",
+        "hourNum": 4
+      },
+      "expected": {
+        "upperSum": 1,
+        "lowerSum": 5,
+        "movingSum": 10,
+        "upper": "QIAN",
+        "lower": "XUN",
+        "movingLine": 4,
+        "ben": "天风姤",
+        "huUpper": "QIAN",
+        "huLower": "QIAN",
+        "bian": "巽为风",
+        "ti": "XUN",
+        "yong": "QIAN",
+        "bianTrigram": "XUN",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·老人有忧色占",
+          "lineStart": 268,
+          "lineEnd": 268,
+          "quote": "以老人属干为上卦，巽方为下卦，是天风姤；又以干一巽五之数，加卯时四数，总十数，除六得四为动爻"
+        }
+      ]
+    },
+    {
+      "id": "ex_shaonian",
+      "methodId": "cm_houtian_duanfa",
+      "inputs": {
+        "objectTrigram": "GEN",
+        "direction": "S",
+        "hourNum": 7
+      },
+      "expected": {
+        "upperSum": 7,
+        "lowerSum": 3,
+        "movingSum": 17,
+        "upper": "GEN",
+        "lower": "LI",
+        "movingLine": 5,
+        "ben": "山火贲",
+        "huUpper": "ZHEN",
+        "huLower": "KAN",
+        "bian": "风火家人",
+        "ti": "LI",
+        "yong": "GEN",
+        "bianTrigram": "XUN",
+        "relation": "TI_SHENG_YONG"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·少年有喜色占",
+          "lineStart": 271,
+          "lineEnd": 271,
+          "quote": "壬申日午时，有少年从离方来，喜形于色，问有何喜，曰无。逐占之，以少年属艮为上卦，离为下卦，得山火贲。以艮七离三加午时七，总十七数，除十二，余五为动爻"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·少年有喜色占",
+          "lineStart": 271,
+          "lineEnd": 271,
+          "quote": "卦则贲之家人，互见震、坎，离为体，互变俱生之。"
+        }
+      ]
+    },
+    {
+      "id": "ex_niuming",
+      "methodId": "cm_animal",
+      "inputs": {
+        "isGroup": false,
+        "objectTrigram": "KUN",
+        "direction": "N",
+        "hourNum": 7
+      },
+      "expected": {
+        "upperSum": 8,
+        "lowerSum": 6,
+        "movingSum": 21,
+        "upper": "KUN",
+        "lower": "KAN",
+        "movingLine": 3,
+        "ben": "地水师",
+        "huUpper": "KUN",
+        "huLower": "ZHEN",
+        "bian": "地风升",
+        "ti": "KUN",
+        "yong": "KAN",
+        "bianTrigram": "XUN",
+        "relation": "TI_KE_YONG"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·牛哀鸣占",
+          "lineStart": 273,
+          "lineEnd": 273,
+          "quote": "牛属坤，为上卦，坎方为下卦。坎六坤八，加午时七，共二十一数，除三六一十八，三爻动得地水师之三爻"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·牛哀鸣占",
+          "lineStart": 273,
+          "lineEnd": 273,
+          "quote": "卦则师变升，互坤、震，乃坤为体"
+        }
+      ]
+    },
+    {
+      "id": "ex_jiming",
+      "methodId": "cm_animal",
+      "inputs": {
+        "isGroup": false,
+        "objectTrigram": "XUN",
+        "direction": "NW",
+        "hourNum": 4
+      },
+      "expected": {
+        "upperSum": 5,
+        "lowerSum": 1,
+        "movingSum": 10,
+        "upper": "XUN",
+        "lower": "QIAN",
+        "movingLine": 4,
+        "ben": "风天小畜",
+        "huUpper": "LI",
+        "huLower": "DUI",
+        "bian": "乾为天",
+        "ti": "QIAN",
+        "yong": "XUN",
+        "bianTrigram": "QIAN",
+        "relation": "TI_KE_YONG"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·鸡悲鸣占",
+          "lineStart": 276,
+          "lineEnd": 276,
+          "quote": "鸡属巽，为上卦，干方为下卦，得风天小畜。以巽五干一共六数，加卯时四数，总十数，除六得四，爻动变干"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·鸡悲鸣占",
+          "lineStart": 276,
+          "lineEnd": 276,
+          "quote": "卦则小畜之干，互见离、兑。干金为体"
+        }
+      ]
+    },
+    {
+      "id": "ex_kuzhi",
+      "methodId": "cm_houtian_duanfa",
+      "inputs": {
+        "objectTrigram": "LI",
+        "direction": "W",
+        "hourNum": 5
+      },
+      "expected": {
+        "upperSum": 3,
+        "lowerSum": 2,
+        "movingSum": 10,
+        "upper": "LI",
+        "lower": "DUI",
+        "movingLine": 4,
+        "ben": "火泽睽",
+        "huUpper": "KAN",
+        "huLower": "LI",
+        "bian": "山泽损",
+        "ti": "DUI",
+        "yong": "LI",
+        "bianTrigram": "GEN",
+        "relation": "YONG_KE_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·枯枝坠地占",
+          "lineStart": 279,
+          "lineEnd": 279,
+          "quote": "占之，槁木为离，作上卦，兑方为下卦，得火泽睽。以兑二离三，加辰时五数，总十数，去六余四，变山泽损"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·枯枝坠地占",
+          "lineStart": 279,
+          "lineEnd": 279,
+          "quote": "卦火泽睽变损，互见坎、离，兑金为体"
+        }
+      ]
+    },
+    {
+      "id": "ex_wang",
+      "methodId": "cm_time_plus_surname",
+      "inputs": {
+        "yearNum": 3,
+        "monthNum": 12,
+        "dayNum": 1,
+        "hourNum": 7,
+        "extraNum": 4
+      },
+      "expected": {
+        "upperSum": 20,
+        "lowerSum": 27,
+        "movingSum": 27,
+        "upper": "ZHEN",
+        "lower": "LI",
+        "movingLine": 3,
+        "ben": "雷火丰",
+        "huUpper": "DUI",
+        "huLower": "XUN",
+        "bian": "震为雷",
+        "ti": "ZHEN",
+        "yong": "LI",
+        "bianTrigram": "ZHEN",
+        "relation": "TI_SHENG_YONG"
+      },
+      "note": "原文「余三为初爻」疑为「三爻」之讹，变震说明为三爻动。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "寅年十二月初一日午时"
+        },
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "若寅年三数、十二与一，共十六，加王姓四画，得二十数，去八一十六，得四，震为上卦；又加午时，七数，总二十七数，去三八二十四，得三，离为下卦。二十七中去四六二十四，余三为初爻，得丰变震，互见兑、巽。"
+        }
+      ]
+    },
+    {
+      "id": "ex_tian",
+      "methodId": "cm_time_plus_surname",
+      "inputs": {
+        "yearNum": 3,
+        "monthNum": 12,
+        "dayNum": 1,
+        "hourNum": 7,
+        "extraNum": 6
+      },
+      "expected": {
+        "upperSum": 22,
+        "lowerSum": 29,
+        "movingSum": 29,
+        "upper": "KAN",
+        "lower": "XUN",
+        "movingLine": 5,
+        "ben": "水风井",
+        "huUpper": "LI",
+        "huLower": "DUI",
+        "bian": "地风升",
+        "ti": "XUN",
+        "yong": "KAN",
+        "bianTrigram": "KUN",
+        "relation": "YONG_SHENG_TI"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "其田姓加以田字六画，得水风井，变升，互见离、兑"
+        }
+      ]
+    },
+    {
+      "id": "ex_han",
+      "methodId": "cm_time_plus_surname",
+      "inputs": {
+        "yearNum": 3,
+        "monthNum": 12,
+        "dayNum": 1,
+        "hourNum": 7,
+        "extraNum": 21
+      },
+      "expected": {
+        "upperSum": 37,
+        "lowerSum": 44,
+        "movingSum": 44,
+        "upper": "XUN",
+        "lower": "ZHEN",
+        "movingLine": 2,
+        "ben": "风雷益",
+        "huUpper": "GEN",
+        "huLower": "KUN",
+        "bian": "风泽中孚",
+        "ti": "XUN",
+        "yong": "ZHEN",
+        "bianTrigram": "DUI",
+        "relation": "BI_HE"
+      },
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷二·起卦加数例",
+          "lineStart": 780,
+          "lineEnd": 780,
+          "quote": "其韩姓加入二十一画之数，得益变中孚，互见艮、坤。"
+        }
+      ]
+    },
+    {
+      "id": "ex_qiankun",
+      "methodId": "cm_time_ymdh",
+      "inputs": {
+        "yearNum": 1,
+        "monthNum": 6,
+        "dayNum": 1,
+        "hourNum": 8
+      },
+      "expected": {
+        "upperSum": 8,
+        "lowerSum": 16,
+        "movingSum": 16,
+        "upper": "KUN",
+        "lower": "KUN",
+        "movingLine": 4,
+        "ben": "坤为地",
+        "huUpper": "KAN",
+        "huLower": "GEN",
+        "bian": "雷地豫",
+        "ti": "KUN",
+        "yong": "KUN",
+        "bianTrigram": "ZHEN",
+        "relation": "BI_HE"
+      },
+      "note": "乾坤互卦例外的推演示例：坤为地四爻动，互卦取自变卦。非原典占例。",
+      "citations": [
+        {
+          "source": "梅花易数-宋-邵雍.txt",
+          "book": "《梅花易数》",
+          "chapter": "卷一·互卦起例",
+          "lineStart": 193,
+          "lineEnd": 193,
+          "quote": "又云：乾坤无互，互其变卦。"
+        }
+      ]
+    }
+  ]
+}

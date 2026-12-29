@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "1.0.0",
+  "version": "1.0.0",
+  "module": "practice_yingqi_and_waiying",
+  "book": "《梅花易数》",
+  "description": "从课程讲义、案例页、杂占核验与《梅花易数》原典的三要灵应篇、十应奥论、体用诸诀、克应之诀中提炼的应期、外应克应与体用进阶补充规则。仅供传统易学与古籍研习。",
+  "disclaimer": "本规则库为「知微札记」整理的传统易学与古籍研习资料，仅供文化参考，不构成对现实事项的预测或建议。",
+  "levels": {
+    "CORE": "原典主干方法，宜优先匹配",
+    "GOOD": "原典视为顺遂或可优先采用的应期路径",
+    "FAIR": "平顺、中性或条件性参考",
+    "MIXED": "有得有失，需兼顾其他条件",
+    "CAUTION": "原典视为有阻，宜审慎",
+    "SUPPLEMENTARY": "补充说明，不单独决定结论",
+    "REFERENCE": "类象或刻期参考，须结合事情远近与体用"
+  },
+  "categories": {
+    "yingqi": "应期推算规则",
+    "waiying_keying": "外应 / 克应与三要十应参考规则",
+    "tiyong_advanced": "体用进阶断法"
+  },
+  "categoryCounts": {
+    "yingqi": 19,
+    "waiying_keying": 25,
+    "tiyong_advanced": 13
+  },
+  "totalRules": 57,
+  "notes": [
+    "level 沿用兄弟文件 ti_yong_rules.json 的 GOOD/FAIR/MIXED/CAUTION，并补充 CORE/SUPPLEMENTARY/REFERENCE，以同时满足任务口径。",
+    "对照原典全文未见旬空、空亡专条，故不编造旬空应期公式。月建旺衰见 MH-YQ-019。",
+    "六壬占法、古代杂占民俗条目、梅花gp案例中的个股涨跌记录均未写入规则。"
+  ],
+  "rules": [
+    {
+      "id": "MH-YQ-001",
+      "category": "yingqi",
+      "title": "先天应期取生体或比和卦气",
+      "when": {
+        "all": [
+          {
+            "path": "casting.system",
+            "op": "eq",
+            "value": "XIANTIAN"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "text": "先天之卦定事应之期，则取之卦气。干、兑则应庚、辛及申金之日，或兑为酉日时；震、巽当应于甲、乙及支木之日，或震取卯、巽取辰之类。吉事以生体及比和之卦气所值之日时为参考。",
+      "plainText": "先天起卦看应期，主要看相关卦所属五行对应的天干、地支日或时。这是古籍中的应期参考，不是对现实日期的确定承诺。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·先天后天论，第565行。"
+    },
+    {
+      "id": "MH-YQ-002",
+      "category": "yingqi",
+      "title": "后天应期以卦数合时数并分行坐立",
+      "when": {
+        "all": [
+          {
+            "path": "casting.system",
+            "op": "eq",
+            "value": "HOUTIAN"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期。卦数时类，应近而不能决诸远者，必合先后之卦数取决。",
+      "plainText": "后天起卦的应期，把卦数与时数合起来，再按占时是行走、坐、立还是卧来调整快慢。若只能看近处、难以推远处，原典主张把先天与后天的卦数合起来参考。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·先天后天论，第565行。"
+    },
+    {
+      "id": "MH-YQ-003",
+      "category": "yingqi",
+      "title": "行则应速，取成卦之数之半",
+      "when": {
+        "all": [
+          {
+            "path": "querent.posture",
+            "op": "eq",
+            "value": "WALKING"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "凡占卜，克应之期看自己之动静，以决事之迟速。行则应速，以逐成卦之数，中分而取其半也。",
+      "plainText": "占时本人在行走，原典认为事情应验偏快，参考数为成卦总数的一半。仍须结合事情本身的远近变通。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷一·老人有忧色占之后附论，第269行；第2节课第6页同文。"
+    },
+    {
+      "id": "MH-YQ-004",
+      "category": "yingqi",
+      "title": "坐则应迟，倍其成卦之数",
+      "when": {
+        "all": [
+          {
+            "path": "querent.posture",
+            "op": "eq",
+            "value": "SITTING"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "坐则事应迟，当倍其成卦之数而定之也。",
+      "plainText": "占时本人坐着，原典认为应验偏慢，参考数为成卦总数的两倍。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷一·老人有忧色占之后附论，第269行；第2节课第6页。"
+    },
+    {
+      "id": "MH-YQ-005",
+      "category": "yingqi",
+      "title": "立则半迟半速，以成卦之数定之",
+      "when": {
+        "all": [
+          {
+            "path": "querent.posture",
+            "op": "eq",
+            "value": "STANDING"
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "立则半迟半速，止以成卦之数定之可也。",
+      "plainText": "占时本人站立，介于行走与坐之间，原典直接以成卦总数作为应期参考数。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷一·老人有忧色占之后附论，第269行；第2节课第6页。"
+    },
+    {
+      "id": "MH-YQ-006",
+      "category": "yingqi",
+      "title": "卧则愈迟，走则愈速",
+      "when": {
+        "any": [
+          {
+            "path": "querent.posture",
+            "op": "eq",
+            "value": "LYING"
+          },
+          {
+            "path": "querent.posture",
+            "op": "eq",
+            "value": "RUNNING"
+          }
+        ]
+      },
+      "level": "SUPPLEMENTARY",
+      "text": "复验己身之动静。坐则事应迟，行则事应速，走则愈速，卧则愈迟之类。",
+      "plainText": "在行、坐、立之外，原典又说奔跑则更快，卧下则更慢。这是以占者自身动静调节应期快慢的参考，不是固定日数公式。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·占卜总诀，第561行；卷三·体用动静之诀，第830行。"
+    },
+    {
+      "id": "MH-YQ-007",
+      "category": "yingqi",
+      "title": "吉事有生体，按用互变分应之迟速",
+      "when": {
+        "all": [
+          {
+            "path": "question.tone",
+            "op": "eq",
+            "value": "AUSPICIOUS"
+          },
+          {
+            "path": "chart.hasShengTi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "GOOD",
+      "text": "又如占卦问吉事，则看卦中有生体之卦，则吉事应之必速。便看生体之卦，于八卦时序类决其日时。如生体是用卦，则事即成。生体是互卦，则渐成。生体是变卦，则稍迟耳。",
+      "plainText": "问的是顺遂一类的事，卦中若有生体之卦，原典认为应验较快。生体落在用卦，视为当下可成；落在互卦，视为逐渐成就；落在变卦，视为稍迟。日期再按该生体卦的时序类象去对照。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卦诀，第817行。"
+    },
+    {
+      "id": "MH-YQ-008",
+      "category": "yingqi",
+      "title": "生体与克体并见，以克体卦气计阻滞",
+      "when": {
+        "all": [
+          {
+            "path": "chart.hasShengTi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "chart.hasKeTi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "MIXED",
+      "text": "若有生体之卦，又有克体之卦，则事有阻节，好中不足。便看克体卦气阻于几日，若干克体，阻一日，兑克体，阻二日之类推之。",
+      "plainText": "既有生体又有克体，原典视为事情有阻滞、顺中有不足。阻滞长短按克体之卦的先天数来比照，例如干为一、兑为二，其余卦依此类推。这是古籍比例说法，不宜直接当成日历天数承诺。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卦诀，第817行。"
+    },
+    {
+      "id": "MH-YQ-009",
+      "category": "yingqi",
+      "title": "吉事无生体而有克体，则事不谐",
+      "when": {
+        "all": [
+          {
+            "path": "question.tone",
+            "op": "eq",
+            "value": "AUSPICIOUS"
+          },
+          {
+            "path": "chart.hasShengTi",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "path": "chart.hasKeTi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "CAUTION",
+      "text": "如占吉事，无生体之卦，有克体之卦，则事不谐矣。无克体之卦，则吉事必可成就矣。",
+      "plainText": "问顺遂之事时，若没有生体、却有克体，原典视为不易成就；若也没有克体，则视为可以成就。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卦诀，第817行。"
+    },
+    {
+      "id": "MH-YQ-010",
+      "category": "yingqi",
+      "title": "应期落在生体卦气之日或克体卦气之日",
+      "when": {
+        "any": [
+          {
+            "path": "chart.hasShengTi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "chart.hasKeTi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "若以日期而论，看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日。要在活法取用也。",
+      "plainText": "按日期看应期时，有生体则参考生体卦气所值之日；有克体则参考克体卦气所值之日。原典强调要灵活取用，不能只套一个数。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卦诀，第818行。"
+    },
+    {
+      "id": "MH-YQ-011",
+      "category": "yingqi",
+      "title": "远者以全卦之数为年，近者分别为月、日",
+      "when": {
+        "path": "timing.horizon",
+        "op": "exists",
+        "value": true
+      },
+      "level": "FAIR",
+      "text": "远者，以全卦之数为年期；近者，以全卦之数为月期；又近者，以全卦为日期也。若永远之占，则以日为月，以月为年矣。",
+      "plainText": "同一组全卦之数，要先判断所问之事是远是近：远事按年计，较近按月计，更近按日计。事情跨度很长时，原典允许把日数升为月、把月数升为年。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卜克应之诀，第842行。"
+    },
+    {
+      "id": "MH-YQ-012",
+      "category": "yingqi",
+      "title": "顺遂之期取生体比和之年月，受阻之期取克体之年月",
+      "when": {
+        "path": "timing.useShengKeMonth",
+        "op": "eq",
+        "value": true
+      },
+      "level": "FAIR",
+      "text": "若事情顺逆之期，但以生体及比和之年月为顺遂之期，克体之年月为受阻之期也。寻常之占事刻期，则于全卦中细观生体之卦为顺遂之应，克体之卦为受阻之应。期远则以年，近则以月，又近则以日也。",
+      "plainText": "判断事情偏顺的时间，原典看生体或比和之卦所对应的年月；判断事情受阻的时间，看克体之卦所对应的年月。远近仍按年、月、日分层。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卜克应之诀，第842行。表述已改为研习口径，未沿用原典中的凶吉对举。"
+    },
+    {
+      "id": "MH-YQ-013",
+      "category": "yingqi",
+      "title": "屋宅器物等以全卦之数约定之期，并审迟速",
+      "when": {
+        "path": "question.topic",
+        "op": "in",
+        "value": [
+          "HOUSE",
+          "OBJECT",
+          "NEW_ITEM"
+        ]
+      },
+      "level": "REFERENCE",
+      "text": "卦成，则于体用互变之中，视全卦之数，以为约定之期，审其事端之迟速而刻之。屋宅则以全卦之数刻其期。器物之占，则金石之质终远，草木之质终不久也。",
+      "plainText": "新成屋宅、新置器物一类，原典以体用互变中的全卦之数作为约定应期的基数，再按事情本身快慢调整。器物还看材质：金石一类跨度较长，草木一类跨度较短。此处只作古籍刻期方法的研习记录。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卜克应之诀，第842行。"
+    },
+    {
+      "id": "MH-YQ-014",
+      "category": "yingqi",
+      "title": "旦夕可验之事，不必拘成卦之数",
+      "when": {
+        "path": "timing.horizon",
+        "op": "eq",
+        "value": "IMMEDIATE"
+      },
+      "level": "REFERENCE",
+      "text": "虽然如是，又在变通。如占牡丹及观梅之类，则二日花皆朝夕之故，岂特成数之久也。先天观梅与牡丹二花，俱旦夕之事，故以卦理推，则不必决其远日也。",
+      "plainText": "若所问本来就是眼前、旦夕之间的事，原典要求变通，不必把成卦之数拉成很远的日期。观梅、牡丹两例都属此类。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷一第269行；卷三第842行；第2节课第2页牡丹占、第6页老人忧色占附论。"
+    },
+    {
+      "id": "MH-YQ-015",
+      "category": "yingqi",
+      "title": "后天端法以物卦方卦之数合计，多以日计",
+      "when": {
+        "all": [
+          {
+            "path": "casting.method",
+            "op": "eq",
+            "value": "HOUTIAN_DUANFA"
+          }
+        ]
+      },
+      "level": "REFERENCE",
+      "text": "后天端法：以物为上卦，方位为下卦，合物卦之数与方位卦数加时数以取动爻。后天老年、少年、鸡牛之占，以方卦物卦之数合而计之，亦只可以日计也。",
+      "plainText": "后天端法先以所见之物为上卦、所在方位为下卦，再合物卦数、方卦数与时数取动爻。老人、少年一类占例，原典把方卦与物卦之数合起来，并且多按日来计。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第1节课.pdf；梅花易数第2节课.pdf",
+      "sourceNote": "原典第237行、第842行；第1节课第30页后天端法；第2节课第6至10页端法占例。"
+    },
+    {
+      "id": "MH-YQ-016",
+      "category": "yingqi",
+      "title": "行人归期参考生体之日",
+      "when": {
+        "path": "question.topic",
+        "op": "eq",
+        "value": "TRAVELER"
+      },
+      "level": "FAIR",
+      "text": "若问行人，以生体之日为归期。无生体比和之日，则归必迟。",
+      "plainText": "问行人何时回来，原典以生体之卦所值之日作为归期参考；若没有生体或比和之日可取，则视为归期偏迟。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卜克应之诀，第842行。"
+    },
+    {
+      "id": "MH-YQ-017",
+      "category": "yingqi",
+      "title": "静占无外应，以年月日五行衰旺合本体用",
+      "when": {
+        "all": [
+          {
+            "path": "casting.quietRoom",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "waiying.present",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "level": "FAIR",
+      "text": "凡占在静室，无所闻见，则无外卦，即不论外卦。但以全卦年月日值五行衰旺之气，以体用决之。",
+      "plainText": "在静室中没有可闻可见的外应时，原典不另取外卦，只按所占年月日当令的五行衰旺，结合体用来判断。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·静占，第734至735行。"
+    },
+    {
+      "id": "MH-YQ-018",
+      "category": "yingqi",
+      "title": "用为即应，互为中间之应，变为终应",
+      "when": {
+        "path": "chart.hasBian",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "用为占之即应，互为中间之应，变为事占之终应。",
+      "plainText": "应期的先后层次：用卦对应事情当下，互卦对应中间过程，变卦对应事情末了。这是体用进阶里划分应期阶段的依据。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用互变之诀，第820行。"
+    },
+    {
+      "id": "MH-YQ-019",
+      "category": "yingqi",
+      "title": "时令旺衰影响生体、克体卦气",
+      "when": {
+        "path": "season.rulingElement",
+        "op": "exists",
+        "value": true
+      },
+      "level": "FAIR",
+      "text": "时令不必论卦象，但详其令，月日值之五行衰旺之气。寅卯之月日则木旺，巳午之月日火旺，申酉之月日金旺，亥子之月日水旺，辰戌丑未之月日土旺。生体卦气，宜值时之旺气，不宜衰气。如克体卦气，则宜乘衰。",
+      "plainText": "应期还要看月日当令。生体之卦若逢旺气，原典视为较有力；克体之卦若当令而旺，则阻力更显，克体卦气偏衰时阻力较轻。所据文献没有单独给出旬空应期公式，故不另立旬空规则。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·复明时令之应，第704至705行。对照原典全文未见旬空、空亡专条。"
+    },
+    {
+      "id": "MH-WY-001",
+      "category": "waiying_keying",
+      "title": "三要：耳听、目视、心思",
+      "when": {
+        "path": "waiying.channel",
+        "op": "in",
+        "value": [
+          "EAR",
+          "EYE",
+          "MIND"
+        ]
+      },
+      "level": "CORE",
+      "text": "三要者，运耳、目、心三者之要也。占决之际，寂闻澄虑，静观万物，而听其音，见其形，察其理。其理出于《周易》「远取诸物，近取诸身」之法。",
+      "plainText": "三要是把听到的声音、看到的形象和当时的心思，作为成卦之外的辅助观察。它补充体用，不单独替代卦象。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇，第654至655行。"
+    },
+    {
+      "id": "MH-WY-002",
+      "category": "waiying_keying",
+      "title": "物圆则事成，物缺则事败",
+      "when": {
+        "path": "waiying.objectShape",
+        "op": "in",
+        "value": [
+          "ROUND",
+          "BROKEN"
+        ]
+      },
+      "level": "FAIR",
+      "text": "物之圆者事成，缺事败。又次看克应。如闻吉说见吉兆，则吉；闻凶说见凶兆，则凶。见圆物，事易成；见缺物，事终毁之类。",
+      "plainText": "外应里，见到圆形完整之物，原典多视为事情容易成就；见到残缺之物，多视为事情容易中断。仍须与卦象合看。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇第658行；占卜总诀第560行。"
+    },
+    {
+      "id": "MH-WY-003",
+      "category": "waiying_keying",
+      "title": "天文外应：云开、烟雾、风雷、月雨",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "TIANSHI"
+      },
+      "level": "REFERENCE",
+      "text": "云开见日，事必增辉；烟雾障空，物当失色。忽颠风而飘荡，遇震雷以虚惊。月忽当面，宜近清光。雨可沾衣，可蒙恩泽。此乃仰观天文，以验人事。",
+      "plainText": "占时的天象可作为辅助读象：云开见日多作事情转明，烟雾遮蔽多作事情不明，骤风、震雷多作扰动或虚惊。只作古籍类象记录。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇，第660至661行。"
+    },
+    {
+      "id": "MH-WY-004",
+      "category": "waiying_keying",
+      "title": "地理外应：山泽水流土石",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "DILI"
+      },
+      "level": "REFERENCE",
+      "text": "重山为阻隔之际，重泽为浸润之深。水流而事通，土积而事滞。石乃坚心始得，沙乃放手即开。此来俯察地理，以验人事。",
+      "plainText": "所见地形也可辅助读象：重叠的山多作阻隔，水流多作事情通达，土堆积多作事情迟滞。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇，第662至663行。"
+    },
+    {
+      "id": "MH-WY-005",
+      "category": "waiying_keying",
+      "title": "人品外应随所见人物类象",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "RENWU"
+      },
+      "level": "REFERENCE",
+      "text": "适逢人品之来，实为事体之应。荣宦显官，宜见其贵；富商匠贾，可问乎财。儿童哭泣忧子孙，吏卒叫嚣忌官讼。此乃人品之应，以验人事。",
+      "plainText": "占时遇到的人物，可按其身份与情态作辅助类象，例如官吏多关联名位，商贾多关联财物。须与所问之事相符才取用。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇，第664至665行。"
+    },
+    {
+      "id": "MH-WY-006",
+      "category": "waiying_keying",
+      "title": "近取诸身：动作情态为应",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "SHEN"
+      },
+      "level": "REFERENCE",
+      "text": "摇手而莫为，或掉头而不肯，足动者有行，交臂者有失。屈指者多阻节，嘘气者主悲忧。此乃「近取诸身」之应。",
+      "plainText": "身边人的手势、脚步和神态，原典也当作近处的克应，用来补充判断事情是推进、拒绝还是受阻。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·三要灵应篇，第666至667行。"
+    },
+    {
+      "id": "MH-WY-007",
+      "category": "waiying_keying",
+      "title": "器物外应：圆缺与器物本事",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "QIWU"
+      },
+      "level": "REFERENCE",
+      "text": "器物之类，有论卦象者。其不分卦象者，但观其器物之兆，如物之圆者，事成；器之缺者，事败。笔砚主文书之事，袍笏主官职之事，樽俎之具有宴集。此静物之应也。",
+      "plainText": "器物外应分两路：一路按器物所属卦象与体卦论生克；一路不配卦，只看圆缺和器物本身所指的事类，如笔砚关联文书。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·复明静物之应，第710至711行。"
+    },
+    {
+      "id": "MH-WY-008",
+      "category": "waiying_keying",
+      "title": "十应以体卦为主，外应随其所应以为用",
+      "when": {
+        "path": "waiying.present",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "十应并以体卦为主，诸用卦为用。内卦不吉而外卦又吉，可以解其不吉；内卦吉而外卦不吉，反破其吉。若内外卦全吉，则断然吉；全凶则断然凶。其内吉外凶，内凶外吉，又须详理以断，慎不可胶柱鼓瑟也。",
+      "plainText": "十应的外在征象都要以体卦为主来对照。内外一致时结论较清楚；内外不一致时，原典要求按事理权衡，不能只执一端。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·十应目论，第696至697行。"
+    },
+    {
+      "id": "MH-WY-009",
+      "category": "waiying_keying",
+      "title": "天时应按晴雨雷风配卦，再与体卦论生克",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "TIANSHI"
+      },
+      "level": "FAIR",
+      "text": "天时之应，占卜之际，晴明为离，雨雪为坎，风为巽，雷为震。如离为体，宜晴；坎为体，宜雨；巽为体，宜风；震为体，宜雷。参之生克，以定吉凶。天无云翳明朗之际，为干之时。",
+      "plainText": "天时应先把当时天气配成卦：晴明属离或干，雨雪属坎，风属巽，雷属震，再看它与体卦是生体、克体还是比和。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·天时应，第972至973行；卷二·复明天时之应，第698至699行。"
+    },
+    {
+      "id": "MH-WY-010",
+      "category": "waiying_keying",
+      "title": "地理应按所在场所配卦",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "DILI"
+      },
+      "level": "FAIR",
+      "text": "地理之应，占卜之时，在竹林间，为震、巽之地；在江河溪涧池沼之上为坎；在五金之处为干、兑之乡；在窑灶炉火之所为离；在土瓦之所为坤、艮。并为体卦，论生克比和之理以决之。",
+      "plainText": "占卜时所处的场所可配成地理之卦，再与体卦比较生克比和。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·地理应，第974至975行；卷二·复明地理之应，第700至701行。"
+    },
+    {
+      "id": "MH-WY-011",
+      "category": "waiying_keying",
+      "title": "人事应：当场人事情态，并按人物配卦",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "RENSHI"
+      },
+      "level": "FAIR",
+      "text": "人事之应，即三要中人事之克应也。偶遇人事之顺为顺，偶遇人事之阻为阻。如闻笑语，主有吉庆之事；遇哭泣，主有悲愁之事。又以人事之属于卦者论之：老人为干，老妇为坤，少男为艮，少女为兑。并看此人事之卦与体卦生克比和。",
+      "plainText": "人事应一方面看当场人事本身的情态，另一方面把老人、老妇、少男、少女等配成卦，再与体卦论生克。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·人事应，第976至977行；卷二·复明人事之应，第702至703行。"
+    },
+    {
+      "id": "MH-WY-012",
+      "category": "waiying_keying",
+      "title": "方应看占者所在方位与体卦的生克",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "FANG"
+      },
+      "level": "FAIR",
+      "text": "方应者，以体为主，看来占之人在何方位上，即看其所坐立之方位。宜生体卦，又宜与体比和，则吉；如克体卦则不利，如体卦生之，亦不顺矣。离南、坎北、震东、兑西、巽东南、干西北、艮东北、坤西南。",
+      "plainText": "方应以来占之人所坐或所立的方位配卦。该方位之卦生体或与体比和，原典视为较顺；克体，或体去生它，则视为不利。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·方应，第963至964行；卷二·复明方卦之应，第706至707行。"
+    },
+    {
+      "id": "MH-WY-013",
+      "category": "waiying_keying",
+      "title": "日应看本日卦气与体卦的衰旺生克",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "RI"
+      },
+      "level": "FAIR",
+      "text": "日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。本日所属卦气如寅卯木、巳午火、申酉金、亥子水、辰戌丑未土也。",
+      "plainText": "日应把当天日支所属五行看成当日卦气，再与体卦比较：宜生体或比和，不宜克体，也不宜体去生当日之气。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·日应，第965至966行。"
+    },
+    {
+      "id": "MH-WY-014",
+      "category": "waiying_keying",
+      "title": "刻应即占卜顷刻的三要见闻",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "KE"
+      },
+      "level": "FAIR",
+      "text": "刻应者，即三要之诀也。占卜之顷，随所闻所见之兆以为应。未成卦以前，必虚心而求应；既成卦以后，复观刻应以为断。",
+      "plainText": "刻应指起卦前后片刻里耳闻目见的征象，属于三要的即时用法，用来补充卦断，而不是另起一套判断。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·刻应，第967至968行；第846行。"
+    },
+    {
+      "id": "MH-WY-015",
+      "category": "waiying_keying",
+      "title": "外应之卦：偶见外物，按其类象配卦",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "WAIGUA"
+      },
+      "level": "CORE",
+      "text": "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火得离、水得坎之类。如见老人、马、金玉圆物，得干；见老妇、牛、土瓦物，得坤之类。并看其卦与体卦生克比和之理，以决吉凶。",
+      "plainText": "外应是把偶然见到的人物、动物、器物按八卦万物属类配成外卦，再与体卦论生克比和。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·外应，第969至971行。"
+    },
+    {
+      "id": "MH-WY-016",
+      "category": "waiying_keying",
+      "title": "五色应以色配五行，再与体用生克",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "COLOR"
+      },
+      "level": "FAIR",
+      "text": "五色不论卦象，但以所见之色推五行。青碧绿色属木，红紫赤色属火，白属金，黑属水，黄属土。外应之五行，详于内卦体用生克、比和，吉凶可见。",
+      "plainText": "颜色外应不先配卦名，而先配五行，再拿这个五行与卦中体用比较生克比和。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·复明五色之应，第716至717行。"
+    },
+    {
+      "id": "MH-WY-017",
+      "category": "waiying_keying",
+      "title": "声音言语之应：辨事绪，并按声源配卦",
+      "when": {
+        "path": "waiying.type",
+        "op": "in",
+        "value": [
+          "SOUND",
+          "SPEECH"
+        ]
+      },
+      "level": "REFERENCE",
+      "text": "闻人言语，不论卦象，但详其所言之事绪。闻顺语则顺，闻逆语则阻。声音之论卦象，则雷为震，风声为巽，雨声、水声为坎，木声属震、巽，金声属干、兑。欢笑之声主有喜，悲愁之声主有忧。",
+      "plainText": "言语外应主要听所说的事情内容；声音外应既可按声源配卦，也可按声音的情绪色彩作辅助参考。嘈杂难辨时，原典主张不强断。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·复明言语之应第712至713行；复明声音之应第714至715行。"
+    },
+    {
+      "id": "MH-WY-018",
+      "category": "waiying_keying",
+      "title": "向背：应物来则事将至，去则事已过",
+      "when": {
+        "path": "waiying.direction",
+        "op": "in",
+        "value": [
+          "APPROACHING",
+          "LEAVING"
+        ]
+      },
+      "level": "FAIR",
+      "text": "凡占卜求应，必须审其向背。向者，为事物之应，相向而来；背者，谓事物之应，相背而去也。其克体之卦，器物方来，其阻将至，去则阻散。其生体之卦，器物方来则顺，去则其顺已过矣。",
+      "plainText": "外应还要看它是朝向占者而来，还是背离而去。来，表示所应之事将到；去，表示所应之事已经过去。克体、生体都按这个向背来分将至与已过。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·向背，第732至733行。原文以鸟雀来去为例，此处只取向背通则。"
+    },
+    {
+      "id": "MH-WY-019",
+      "category": "waiying_keying",
+      "title": "外应有动有静，动则应速，不动则应未显",
+      "when": {
+        "path": "waiying.motion",
+        "op": "in",
+        "value": [
+          "MOVING",
+          "STILL"
+        ]
+      },
+      "level": "FAIR",
+      "text": "于外卦之应，观其动静而审其吉凶。动而顺者，应之速；动而阻者，应之亦速；不动而应者，其象之未见也。",
+      "plainText": "外应之物若正在动，原典认为它所提示的顺逆来得较快；若外应静止，则认为征象尚未显明。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用动静之诀，第828行。"
+    },
+    {
+      "id": "MH-WY-020",
+      "category": "waiying_keying",
+      "title": "外应生克须辨真体与形色，分轻重",
+      "when": {
+        "path": "waiying.present",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "若外卦，则须明其真生真克之五行，以分轻重。假如干、兑之金为体，见火则克，然有真火之体，有火之形色。真火能克金，形色则不能克。能克则不吉，不能克则不顺而已。生体之卦亦当分辨。",
+      "plainText": "外来的生克不能只看颜色或名称。原典区分真正有力的五行与仅有形色的类象：前者作用重，后者作用轻。生体的外应也同样要分轻重。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用生克之诀，第824行。"
+    },
+    {
+      "id": "MH-WY-021",
+      "category": "waiying_keying",
+      "title": "坐端之诀：以所坐为中，察八方应兆",
+      "when": {
+        "path": "waiying.type",
+        "op": "eq",
+        "value": "ZUODUAN"
+      },
+      "level": "REFERENCE",
+      "text": "坐端之诀，以我之所坐为中，八位列于八方。占卦决断之，须虚心待应，坐而端之，察其八卦八方应兆，以为占卜事端之应。随其方卦有生克之应者，以定所占之趋向也。",
+      "plainText": "坐端是以占者所坐之处为中心，观察八个方位上出现的应兆，再按该方位之卦与相关人事的生克来辅助判断。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·占卜坐端之诀，第831至832行。"
+    },
+    {
+      "id": "MH-WY-022",
+      "category": "waiying_keying",
+      "title": "以易卦为主，克应次之",
+      "when": {
+        "path": "chart.complete",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "数者既备，可尽占卜之道，必须以易卦为主，克应次之。俱顺则顺；俱阻则阻；有顺有阻，则详审卦辞及体用克应之类，以断之也。要在圆机，不可执。",
+      "plainText": "外应和克应是辅助。原典规定先以卦的体用为主，克应放在其次。卦与外应不一致时，要综合卦辞、体用和克应，不可执一。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·占卜总诀，第561行。"
+    },
+    {
+      "id": "MH-WY-023",
+      "category": "waiying_keying",
+      "title": "为人占可从语声、人品、服色、外物、书写取象",
+      "when": {
+        "path": "casting.forOther",
+        "op": "eq",
+        "value": true
+      },
+      "level": "SUPPLEMENTARY",
+      "text": "凡为人占，其例不一。或听语声起卦，或观其人品，或取诸身，或取诸物，或因其服色，触其外物，或以年月日时，或以书写来意。观其人品者，如老人为乾，少女为兑之类。因其服色者，如其人青衣为震，赤衣为离之类。",
+      "plainText": "替他人占时，讲义列举多种取象入口：语声、人品、身体动作、所触之物、衣服颜色、年月日时和书写内容。这些入口同时也可作为外应维度。",
+      "sourceBook": "梅花易数第1节课.pdf；梅花易数-宋-邵雍.txt",
+      "sourceNote": "第1节课第25页「为人占」；原典卷一·为人占，第218至219行，二者同文。"
+    },
+    {
+      "id": "MH-WY-024",
+      "category": "waiying_keying",
+      "title": "推数必须明理，不可只执卦象一名",
+      "when": {
+        "path": "reading.needReason",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "起数又须明理。以卦推之，器亦可也，锄亦可也。以理推之，夕晚安用锄？必借斧也。推数又须明理，为卜占之切要也。数说当也，必以理论之而后备。苟论数而不论理，则拘其一见而不验矣。",
+      "plainText": "邻人夜扣门借物一例强调：卦象可以推出多种器物，但要按情理筛选，傍晚所借应合乎当时用途。讲义与原典都把「推数须明理」当作占断要点。",
+      "sourceBook": "梅花易数第2节课.pdf；梅花易数-宋-邵雍.txt",
+      "sourceNote": "第2节课第3页邻夜扣门借物占；原典卷二·占卜论理诀，第562至563行。"
+    },
+    {
+      "id": "MH-WY-025",
+      "category": "waiying_keying",
+      "title": "动物静物外应可配卦，也可只取物兆",
+      "when": {
+        "path": "waiying.type",
+        "op": "in",
+        "value": [
+          "ANIMAL",
+          "OBJECT"
+        ]
+      },
+      "level": "REFERENCE",
+      "text": "动物有论卦象者。干为马，坤为牛，震为龙，巽为鸡，坎为豕，离为雉，艮为狗，兑为羊。又不论卦象五行者，如鸡唱为家音，马嘶为动意。静物亦分论卦象与不论卦象两路。",
+      "plainText": "动物、器物外应都可以配入八卦，也可以不配卦、只看该物在民俗类象里提示的事情。取用时要与所问之事相关。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·复明动物之应第708至709行；复明静物之应第710至711行。"
+    },
+    {
+      "id": "MH-TY-001",
+      "category": "tiyong_advanced",
+      "title": "体一用百：本互变与外应皆可为用",
+      "when": {
+        "path": "chart.complete",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "凡占卜成卦，即画成三重：本卦、互卦、变卦也。使于本卦分体用，此一体一用也。最切看互卦变卦，互变亦用也。又次看应卦，亦用也。此合内外之体用也。然则不止一体一用，所谓体一用百也。",
+      "plainText": "进阶体用不只比较本卦的体与用。互卦、变卦以及外应之卦，都可以作为作用于体的「用」。体只有一个，用可以有多个。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·体用，第722至723行。"
+    },
+    {
+      "id": "MH-TY-002",
+      "category": "tiyong_advanced",
+      "title": "用最紧，互次之，变又次之；互再分体互、用互",
+      "when": {
+        "path": "chart.hasHu",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "卦用最紧，互次之，变卦又次之。互卦则分其有体之互，有用之互。如体在上，则上互为体之互，下互为用之互；体卦在下，则下互为体之互，上互为用之互。体互最紧，用互次之。",
+      "plainText": "综合判断时，用卦最要紧，互卦其次，变卦再次。互卦还要分清靠近体的一侧与靠近用的一侧，靠近体的互卦更要紧。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用互变之诀，第820至821行。"
+    },
+    {
+      "id": "MH-TY-003",
+      "category": "tiyong_advanced",
+      "title": "变卦克体，末后不利；变生体或比和，末后较顺",
+      "when": {
+        "path": "bian.relation",
+        "op": "exists",
+        "value": true
+      },
+      "level": "FAIR",
+      "text": "大凡占卦，变卦克体，事于末后，必有不利。变生体及比和，则事临终较顺。",
+      "plainText": "变卦代表事情的末段。变卦克体，原典视为结局容易受阻；变卦生体或与体比和，视为结局较顺。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用互变之诀，第822行。"
+    },
+    {
+      "id": "MH-TY-004",
+      "category": "tiyong_advanced",
+      "title": "生体多则愈顺，克体多则愈阻；并见则互相消长",
+      "when": {
+        "path": "chart.shengKeCount",
+        "op": "exists",
+        "value": true
+      },
+      "level": "FAIR",
+      "text": "生体则顺，克体则阻，比和则顺。生体多者则愈顺，克体多者则愈阻。然此卦生体，诸卦有克此卦者，彼减其顺。此卦克体，诸卦又有克此卦者，稍解其阻。",
+      "plainText": "多个用、互、变一起看时，生体多则顺的成分增加，克体多则阻的成分增加。若生体之卦自身又被别卦所克，其助力会减弱；若克体之卦自身又被别卦所克，其阻力会减轻。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·体用，第723行。"
+    },
+    {
+      "id": "MH-TY-005",
+      "category": "tiyong_advanced",
+      "title": "体宜旺，生体宜旺，克体宜衰",
+      "when": {
+        "path": "ti.strength",
+        "op": "exists",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "既明生克，当看衰旺。凡占卜，体卦宜盛旺。气旺而又逢生则顺。若体衰而逢克，则其阻甚矣。体衰而有生体之卦，则衰稍解。大抵体之卦宜旺，生体之卦气亦宜旺，克体之卦气宜衰。",
+      "plainText": "生克之外还要看旺衰。体卦宜当令而旺；生体之卦也宜旺，才能有力扶助；克体之卦宜衰，阻力才轻。体衰而有生体，原典视为衰势可以稍缓。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·衰旺论，第726至727行；卷三·体用衰旺之诀，第825至826行。"
+    },
+    {
+      "id": "MH-TY-006",
+      "category": "tiyong_advanced",
+      "title": "体旺虽受克亦无大害；体衰而克体旺则不利",
+      "when": {
+        "all": [
+          {
+            "path": "ti.strength",
+            "op": "eq",
+            "value": "WANG"
+          }
+        ]
+      },
+      "level": "GOOD",
+      "text": "体卦之气，如春木、夏火、秋金、冬水、四季之月土，此得令之卦，乘旺之气，虽有他卦克之，亦无大害。用互变卦乘旺皆顺，但不要克体之卦气旺。而体卦气衰，则不宜。",
+      "plainText": "体卦得令而旺时，即使另有卦来克，原典也认为伤害不大。用、互、变乘旺一般有利，但克体之卦不宜旺。体衰而克体之卦又旺，则视为不利。原典此处另有疾病、词讼的重断，已不收入规则正文。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷三·体用衰旺之诀，第826行。"
+    },
+    {
+      "id": "MH-TY-007",
+      "category": "tiyong_advanced",
+      "title": "内外合断：内卦不可无外应，外应不可无体用",
+      "when": {
+        "path": "waiying.present",
+        "op": "eq",
+        "value": true
+      },
+      "level": "CORE",
+      "text": "凡占卜，体用为内，诸应卦为外卦。诸应卦与三要之应、十应之应，必合内外卦而断之也。苟不知合内外卦为断，谓体用自体用，三要十应自三要十应，如此则鲜见其有验者。体用不可无三要，十应不可无体用。",
+      "plainText": "体用互变属于内卦，三要十应属于外卦。进阶读法要求内外合参：同一外象，对不同体卦的生克可能不同，所以不能把外应口诀脱离体卦单独使用。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·体用论第724至725行；内外论第728至729行。"
+    },
+    {
+      "id": "MH-TY-008",
+      "category": "tiyong_advanced",
+      "title": "有不拘体用者，当以理胜处验之",
+      "when": {
+        "path": "reading.overrideTiYong",
+        "op": "eq",
+        "value": true
+      },
+      "level": "MIXED",
+      "text": "凡占卜决断，固以体用为主，然有不拘体用者。盖用易断卦，当用理胜处验之，不可拘执于一也。",
+      "plainText": "体用是主干，但原典承认有些卦要看卦名、卦象或当时外应所显示的事理。西林寺额、今日动静等例说明，体用比和也不必然等于事情顺遂，须看哪一层道理更切合所问。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷二·卦断遗论，第566至567行；第2节课第4页今日动静、第5页西林寺牌额占。"
+    },
+    {
+      "id": "MH-TY-009",
+      "category": "tiyong_advanced",
+      "title": "用不生体而互变俱生，可解其不足",
+      "when": {
+        "all": [
+          {
+            "path": "yong.relation",
+            "op": "ne",
+            "value": "YONG_SHENG_TI"
+          },
+          {
+            "path": "hu.shengTi",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "bian.shengTi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "level": "MIXED",
+      "text": "又有用不生体，互变生之而见顺者，若少年有喜色，占得山火贲是也。又有用不生体，互变俱克之者，如牛哀鸣占得地水师是也。",
+      "plainText": "用卦不生体时，还要看互卦和变卦。互变都生体，原典可以减轻用卦不生的不足；互变都克体，则阻力加重。少年有喜色一例还兼看了爻辞与外在喜色。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷二·卦断遗论，第567行；第2节课第7页少年有喜色占。涉及动物的占例只取互变综合方法，不吸收其中具体祸福断语。"
+    },
+    {
+      "id": "MH-TY-010",
+      "category": "tiyong_advanced",
+      "title": "先天以卦断，后天兼用卦爻辞",
+      "when": {
+        "path": "casting.system",
+        "op": "in",
+        "value": [
+          "XIANTIAN",
+          "HOUTIAN"
+        ]
+      },
+      "level": "SUPPLEMENTARY",
+      "text": "先天卦断吉凶，止以卦论，不甚用易之爻辞。后天则用爻辞，兼用卦辞。先天者未得卦、先得数。后天则以先得卦，必用卦画。又后天起卦定爻必加时而后可。",
+      "plainText": "先天法偏重卦象卦气，不一定依赖爻辞；后天法先有卦画，故兼看卦辞爻辞，并且定动爻时要加时数。这是读象层次上的区别。",
+      "sourceBook": "梅花易数-宋-邵雍.txt；梅花易数第2节课.pdf",
+      "sourceNote": "卷二·先天后天论，第564至565行；第2节课第5页、第10页分别注明先天之数与后天之数。"
+    },
+    {
+      "id": "MH-TY-011",
+      "category": "tiyong_advanced",
+      "title": "卦中某象多，可抑制其所克之象的显现",
+      "when": {
+        "path": "chart.dominantElement",
+        "op": "exists",
+        "value": true
+      },
+      "level": "SUPPLEMENTARY",
+      "text": "如论卦中干、兑多，则震无雷，巽亦无风。干、兑之金克震、巽之木；坤、艮之土克坎水；坎水克离火也。此又须通变而推验之。",
+      "plainText": "进阶读象不只看单卦。某一五行的卦出现得多，可能抑制它所克的那一类卦象，例如金多则雷风之象不易显。原典要求通变，不能机械套用。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·体用论，第725行。"
+    },
+    {
+      "id": "MH-TY-012",
+      "category": "tiyong_advanced",
+      "title": "不动不占，不因事不占",
+      "when": {
+        "path": "casting.hasTrigger",
+        "op": "eq",
+        "value": false
+      },
+      "level": "REFERENCE",
+      "text": "天下之事物，纷纷群动。我则以一静而待之。不动不占，不因事不占。占卜之际，察其群物之事。物动而有阻者，为阻之兆；物动而顺者，为顺之兆。",
+      "plainText": "原典主张没有动因、没有所问之事，就不轻易起占。群物之中取哪一个外应，要看离耳目最近、最先见到、迹象分明，或与自己所念之事相关者。",
+      "sourceBook": "梅花易数-宋-邵雍.txt",
+      "sourceNote": "卷二·动静，第730至731行。"
+    },
+    {
+      "id": "MH-TY-013",
+      "category": "tiyong_advanced",
+      "title": "后天端法：物为上卦，方位为下卦",
+      "when": {
+        "path": "casting.method",
+        "op": "eq",
+        "value": "HOUTIAN_DUANFA"
+      },
+      "level": "SUPPLEMENTARY",
+      "text": "后天端法：以物为上卦，方位为下卦，合物卦之数与方位卦数加时数以取动爻。凡占动物之动，则就以此物为上卦，物来之方位为下卦，合物卦数及方位卦数，加时数取爻。",
+      "plainText": "端法把眼前发动之物配为上卦，把物所在或所来的方位配为下卦，再加时辰数定动爻。这是后天观物起卦的实务入口，随后仍回到体用互变来读。",
+      "sourceBook": "梅花易数第1节课.pdf；梅花易数-宋-邵雍.txt",
+      "sourceNote": "第1节课第27、30页；原典第237行。"
+    }
+  ]
+}

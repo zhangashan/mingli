@@ -28,6 +28,15 @@ public class MetaController {
     @GetMapping("/sanming/version")
     public ApiResponse<Sanming.Version> sanmingVersion() { return ApiResponse.ok(meta.sanmingVersion()); }
 
+    @GetMapping("/meihua/version")
+    public ApiResponse<Meihua.Version> meihuaVersion() { return ApiResponse.ok(meta.meihuaVersion()); }
+
+    @GetMapping("/meihua/topics")
+    public ApiResponse<List<Meihua.TopicInfo>> meihuaTopics() { return ApiResponse.ok(meta.meihuaTopics()); }
+
+    @GetMapping("/meihua/trigrams")
+    public ApiResponse<List<Meihua.TrigramInfo>> meihuaTrigrams() { return ApiResponse.ok(meta.meihuaTrigrams()); }
+
     @GetMapping("/tiao-hou/version")
     public ApiResponse<Responses.RuleVersion> tiaoHouVersion() { return ApiResponse.ok(meta.tiaoHouVersion()); }
 }

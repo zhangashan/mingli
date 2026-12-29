@@ -1,0 +1,3552 @@
+{
+  "schemaVersion": "1.0",
+  "dictVersion": "1.0.0",
+  "title": "64 卦完整辞典",
+  "project": "知微札记 zhiweizj.site · 梅花易数",
+  "description": "六十四卦卦辞、核心象意、白话解读、研习口径等级与关键词，附原典逐字引文。供后端规则引擎按本卦/互卦/变卦的上下卦先天数检索。",
+  "keyFormat": "{upperNumber}-{lowerNumber}，上下卦均用先天八卦数（乾1 兑2 离3 震4 巽5 坎6 艮7 坤8）",
+  "conventions": {
+    "binary": "六爻自下而上编码 = lowerTrigram.binary + upperTrigram.binary，1=阳爻，0=阴爻",
+    "level": "GOOD 较为顺遂 / FAIR 平稳可行 / MIXED 利害互见、宜审时度势 / CAUTION 提示谨慎守成",
+    "summary": "核心象意，不超过 30 字",
+    "guaci": "卦辞原文，转录自 卦辞.txt；跨行卦辞已拼接为一行，标点照录原文件",
+    "citations": "source 为 extracted/ 下文件名；quote 为逐字引文，须为该文件某一行的连续子串；lineStart/lineEnd 为该文件行号（1 起）"
+  },
+  "sources": [
+    "卦辞.txt",
+    "64卦卦名信息含义.txt",
+    "梅花易数-宋-邵雍.txt"
+  ],
+  "count": 64,
+  "hexagrams": {
+    "1-1": {
+      "key": "1-1",
+      "kingWenNumber": 1,
+      "name": "乾",
+      "fullName": "乾为天",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111111",
+      "guaci": "元．亨．利．贞．",
+      "guaciSourceLines": [
+        3
+      ],
+      "summary": "纯阳刚健，自强不息，宜守正持恒、把握进退之度。",
+      "plainText": "乾卦六爻皆阳，为天之象，卦辞以「元亨利贞」四德概括天道创始、通达、和谐、正固之义。研习此卦，重在体会刚健有为、自强不息的精神，同时留意物极则反，进退须合时宜。",
+      "level": "GOOD",
+      "keywords": [
+        "刚健",
+        "创始",
+        "自强不息",
+        "守正"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第1卦·乾·卦辞",
+          "lineStart": 3,
+          "lineEnd": 3,
+          "quote": "元．亨．利．贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·1、乾为天",
+          "lineStart": 6,
+          "lineEnd": 6,
+          "quote": "爻全阳，有刚硬之象"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·1、乾为天",
+          "lineStart": 7,
+          "lineEnd": 7,
+          "quote": "具有天象，广大无垠，覆盖万物。"
+        }
+      ]
+    },
+    "8-8": {
+      "key": "8-8",
+      "kingWenNumber": 2,
+      "name": "坤",
+      "fullName": "坤为地",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000000",
+      "guaci": "元亨．利牝马之贞．君子有攸往．先迷．后得主利．西南得朋．东北丧朋．安贞吉．",
+      "guaciSourceLines": [
+        33,
+        34
+      ],
+      "summary": "纯阴柔顺，厚德载物，宜顺势配合、以柔承刚。",
+      "plainText": "坤卦六爻皆阴，为地之象，以柔顺承天、厚德载物为旨。卦辞以牝马之贞为喻，提示先则易迷、后则得主，宜守持柔顺中正之道。研习此卦，重在配合与包容，不宜争先。",
+      "level": "FAIR",
+      "keywords": [
+        "柔顺",
+        "承载",
+        "厚德",
+        "配合"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第2卦·坤·卦辞",
+          "lineStart": 33,
+          "lineEnd": 33,
+          "quote": "元亨．利牝马之贞．君子有攸往．先迷．后得主利．西南得朋．东"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·49、坤为地",
+          "lineStart": 141,
+          "lineEnd": 141,
+          "quote": "柔顺，地气舒展之象"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·49、坤为地",
+          "lineStart": 142,
+          "lineEnd": 142,
+          "quote": "承载万物。有大地之象"
+        }
+      ]
+    },
+    "6-4": {
+      "key": "6-4",
+      "kingWenNumber": 3,
+      "name": "屯",
+      "fullName": "水雷屯",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100010",
+      "guaci": "元亨．利贞．勿用有攸往．利建侯．",
+      "guaciSourceLines": [
+        58
+      ],
+      "summary": "万物初生，始创多艰，宜稳扎根基、借助助力。",
+      "plainText": "屯卦上坎下震，云雷交动，象征草木初生、事业草创。卦辞言「元亨利贞」，又言「勿用有攸往，利建侯」，说明初创阶段生机与艰辛并存，宜积蓄力量、建立根基，不宜急于冒进。",
+      "level": "MIXED",
+      "keywords": [
+        "初生",
+        "草创",
+        "积蓄",
+        "奠基"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第3卦·屯·卦辞",
+          "lineStart": 58,
+          "lineEnd": 58,
+          "quote": "元亨．利贞．勿用有攸往．利建侯．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·11、水雷屯",
+          "lineStart": 41,
+          "lineEnd": 41,
+          "quote": "草木萌芽于地，但萌芽过程既充满生机又有艰辛"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·11、水雷屯",
+          "lineStart": 42,
+          "lineEnd": 42,
+          "quote": "“龙居浅水之卦，万物始生之象”。"
+        }
+      ]
+    },
+    "7-6": {
+      "key": "7-6",
+      "kingWenNumber": 4,
+      "name": "蒙",
+      "fullName": "山水蒙",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010001",
+      "guaci": "亨．匪我求童蒙．童蒙求我．初筮告．再三渎．渎则不告．利贞．",
+      "guaciSourceLines": [
+        69
+      ],
+      "summary": "启蒙教化，虚心求教，宜专心受教、循序渐进。",
+      "plainText": "蒙卦上艮下坎，山下出泉，象征事物初始、蒙昧待启。卦辞以童蒙求教为喻，强调诚心求学、专心受教，反复轻慢则失其诚。研习此卦，重在启蒙与学习，以正道涵养根本。",
+      "level": "FAIR",
+      "keywords": [
+        "启蒙",
+        "教育",
+        "求教",
+        "初始"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第4卦·蒙·卦辞",
+          "lineStart": 69,
+          "lineEnd": 69,
+          "quote": "亨．匪我求童蒙．童蒙求我．初筮告．再三渎．渎则不告．利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·45、山水蒙",
+          "lineStart": 132,
+          "lineEnd": 132,
+          "quote": "启蒙、蒙昧、教育。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·45、山水蒙",
+          "lineStart": 133,
+          "lineEnd": 133,
+          "quote": "“人藏禄宝之卦，万物发生之象”。"
+        }
+      ]
+    },
+    "6-1": {
+      "key": "6-1",
+      "kingWenNumber": 5,
+      "name": "需",
+      "fullName": "水天需",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111010",
+      "guaci": "有孚．光亨贞吉．利涉大川．",
+      "guaciSourceLines": [
+        81
+      ],
+      "summary": "有所期待，静候时机，宜耐心准备、待时而进。",
+      "plainText": "需卦上坎下乾，刚健而遇险在前，故须等待。卦辞言「有孚，光亨贞吉，利涉大川」，说明心怀诚信、守正则可待时而通。研习此卦，重在审时度势、从容准备，不宜焦躁冒进。",
+      "level": "FAIR",
+      "keywords": [
+        "等待",
+        "时机",
+        "耐心",
+        "准备"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第5卦·需·卦辞",
+          "lineStart": 81,
+          "lineEnd": 81,
+          "quote": "有孚．光亨贞吉．利涉大川．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·55、水天需",
+          "lineStart": 155,
+          "lineEnd": 155,
+          "quote": "踌躇、期待，需要，需求。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·55、水天需",
+          "lineStart": 156,
+          "lineEnd": 156,
+          "quote": "需等待时机。”云霭中天之卦，密云不雨之象“。"
+        }
+      ]
+    },
+    "1-6": {
+      "key": "1-6",
+      "kingWenNumber": 6,
+      "name": "讼",
+      "fullName": "天水讼",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010111",
+      "guaci": "有孚．窒惕．中吉．终凶．利见大人．不利涉大川．",
+      "guaciSourceLines": [
+        92
+      ],
+      "summary": "争讼之象，意见相违，宜化解分歧、谋定于始。",
+      "plainText": "讼卦上乾下坎，上刚下险，天与水违行，象征意见相争、是非口舌。卦辞提示争讼宜适可而止，居中持平为宜，久争则两伤。研习此卦，重在事前谋划、以和为贵，避免争执升级。",
+      "level": "CAUTION",
+      "keywords": [
+        "争讼",
+        "口舌",
+        "分歧",
+        "谋始"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第6卦·讼·卦辞",
+          "lineStart": 92,
+          "lineEnd": 92,
+          "quote": "有孚．窒惕．中吉．终凶．利见大人．不利涉大川．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·47、天水讼",
+          "lineStart": 137,
+          "lineEnd": 137,
+          "quote": "争讼、诉讼。上干刚健，下坎险陷。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·47、天水讼",
+          "lineStart": 138,
+          "lineEnd": 138,
+          "quote": "“俊鹰逐兔之卦，天水相违之象”。"
+        }
+      ]
+    },
+    "8-6": {
+      "key": "8-6",
+      "kingWenNumber": 7,
+      "name": "师",
+      "fullName": "地水师",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010000",
+      "guaci": "贞．丈人．吉．无咎．",
+      "guaciSourceLines": [
+        103
+      ],
+      "summary": "众人之事，行险而顺，宜纪律严明、用人得当。",
+      "plainText": "师卦上坤下坎，地中有水，象征聚众、兴师。卦辞以「贞」与「丈人」为言，强调行事须守正，并有老成持重之人统率。研习此卦，重在组织众人、严明纪律，以正道服众。",
+      "level": "MIXED",
+      "keywords": [
+        "众人",
+        "组织",
+        "纪律",
+        "统率"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第7卦·师·卦辞",
+          "lineStart": 103,
+          "lineEnd": 103,
+          "quote": "贞．丈人．吉．无咎．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·16、地水师",
+          "lineStart": 57,
+          "lineEnd": 57,
+          "quote": "师为军队，有浩"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·16、地水师",
+          "lineStart": 58,
+          "lineEnd": 58,
+          "quote": "“天马出群之卦，以寡服"
+        }
+      ]
+    },
+    "6-8": {
+      "key": "6-8",
+      "kingWenNumber": 8,
+      "name": "比",
+      "fullName": "水地比",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000010",
+      "guaci": "吉．原筮．元永贞．无咎．不宁方来．后夫凶．",
+      "guaciSourceLines": [
+        111
+      ],
+      "summary": "亲比相辅，诚信相依，宜亲近贤善、择善而从。",
+      "plainText": "比卦上坎下坤，水行地上，象征相亲相辅、比邻而居。卦辞言「吉。原筮，元永贞」，强调以诚信和恒久正道相亲。研习此卦，重在择善而交、真诚合作。",
+      "level": "GOOD",
+      "keywords": [
+        "亲附",
+        "合作",
+        "诚信",
+        "互助"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第8卦·比·卦辞",
+          "lineStart": 111,
+          "lineEnd": 111,
+          "quote": "吉．原筮．元永贞．无咎．不宁方来．后夫凶．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·56、水地比",
+          "lineStart": 157,
+          "lineEnd": 157,
+          "quote": "相亲、相依附，比邻、攀比、比肩、比赛、相仿。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·56、水地比",
+          "lineStart": 158,
+          "lineEnd": 158,
+          "quote": "下五阴爻追随依附于君，和平共处而吉祥"
+        }
+      ]
+    },
+    "5-1": {
+      "key": "5-1",
+      "kingWenNumber": 9,
+      "name": "小畜",
+      "fullName": "风天小畜",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111011",
+      "guaci": "亨．密云不雨．自我西郊．",
+      "guaciSourceLines": [
+        122
+      ],
+      "summary": "小有积蓄，力量未足，宜暂缓蓄势、等待时机。",
+      "plainText": "小畜卦上巽下乾，一阴蓄五阳，象征小有积蓄而力量尚不足。卦辞「密云不雨，自我西郊」喻条件尚未成熟。研习此卦，重在耐心积累、暂作停顿，待时机成熟再图进展。",
+      "level": "MIXED",
+      "keywords": [
+        "积蓄",
+        "暂缓",
+        "蓄势",
+        "等待"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第9卦·小畜·卦辞",
+          "lineStart": 122,
+          "lineEnd": 122,
+          "quote": "亨．密云不雨．自我西郊．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·34、风天小畜",
+          "lineStart": 106,
+          "lineEnd": 106,
+          "quote": "小积蓄、阻碍、停留；"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·34、风天小畜",
+          "lineStart": 107,
+          "lineEnd": 107,
+          "quote": "不得不暂时停顿，终久能亨通。”匣藏宝剑之卦，"
+        }
+      ]
+    },
+    "1-2": {
+      "key": "1-2",
+      "kingWenNumber": 10,
+      "name": "履",
+      "fullName": "天泽履",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110111",
+      "guaci": "虎尾．不咥人．亨．",
+      "guaciSourceLines": [
+        133
+      ],
+      "summary": "循礼而行，如履虎尾，宜谨慎守礼、安中防危。",
+      "plainText": "履卦上乾下兑，卦辞以「履虎尾，不咥人，亨」为喻，说明循礼而行、谨慎处事，虽临险境亦可平安通达。研习此卦，重在实践与履行，以礼自律，居安思危。",
+      "level": "FAIR",
+      "keywords": [
+        "实践",
+        "礼节",
+        "谨慎",
+        "履行"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第10卦·履·卦辞",
+          "lineStart": 133,
+          "lineEnd": 133,
+          "quote": "虎尾．不咥人．亨．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·22、天泽履",
+          "lineStart": 76,
+          "lineEnd": 76,
+          "quote": "履为实践、履行"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·22、天泽履",
+          "lineStart": 77,
+          "lineEnd": 77,
+          "quote": "如履虎尾之卦，安中防危之象“。"
+        }
+      ]
+    },
+    "8-1": {
+      "key": "8-1",
+      "kingWenNumber": 11,
+      "name": "泰",
+      "fullName": "地天泰",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111000",
+      "guaci": "小往大来．吉亨．",
+      "guaciSourceLines": [
+        144
+      ],
+      "summary": "天地交泰，上下相通，宜把握通泰、居安思远。",
+      "plainText": "泰卦上坤下乾，地气下降、天气上升，阴阳相交，象征通达安泰。卦辞「小往大来，吉亨」说明往来交通、阴阳和合。研习此卦，重在沟通协调、上下同心，同时不忘持盈保泰。",
+      "level": "GOOD",
+      "keywords": [
+        "亨通",
+        "交泰",
+        "和顺",
+        "通达"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第11卦·泰·卦辞",
+          "lineStart": 144,
+          "lineEnd": 144,
+          "quote": "小往大来．吉亨．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·52、地天泰",
+          "lineStart": 148,
+          "lineEnd": 148,
+          "quote": "亨通、泰平。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·52、地天泰",
+          "lineStart": 149,
+          "lineEnd": 149,
+          "quote": "相当于天地交泰万物亨通的安泰时期。”天地交泰之卦，小往大来之象"
+        }
+      ]
+    },
+    "1-8": {
+      "key": "1-8",
+      "kingWenNumber": 12,
+      "name": "否",
+      "fullName": "天地否",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000111",
+      "guaci": "之匪人．不利君子贞．大往小来．",
+      "guaciSourceLines": [
+        155
+      ],
+      "summary": "天地不交，闭塞不通，宜守静待时、修身自持。",
+      "plainText": "否卦上乾下坤，天气上而地气下，阴阳不相交，象征闭塞不通。卦辞提示此时宜守正自持。研习此卦，重在认识否极泰来之理，遇阻时收敛锋芒、静待转机。",
+      "level": "CAUTION",
+      "keywords": [
+        "闭塞",
+        "不通",
+        "守静",
+        "待时"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第12卦·否·卦辞",
+          "lineStart": 155,
+          "lineEnd": 155,
+          "quote": "之匪人．不利君子贞．大往小来．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·4、天地否",
+          "lineStart": 14,
+          "lineEnd": 14,
+          "quote": "否定"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·4、天地否",
+          "lineStart": 15,
+          "lineEnd": 15,
+          "quote": "闭塞，阴阳不相交，万物不生长。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·4、天地否",
+          "lineStart": 16,
+          "lineEnd": 16,
+          "quote": "天上地下符合人们常规思想意识（否极泰来）"
+        }
+      ]
+    },
+    "1-3": {
+      "key": "1-3",
+      "kingWenNumber": 13,
+      "name": "同人",
+      "fullName": "天火同人",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101111",
+      "guaci": "于野．亨．利涉大川．利君子贞．",
+      "guaciSourceLines": [
+        163
+      ],
+      "summary": "与人和同，公正无私，宜坦诚协作、求同存异。",
+      "plainText": "同人卦上乾下离，火光上同于天，象征与人同心、聚合协作。卦辞「同人于野，亨，利涉大川，利君子贞」，强调在广阔公正的基础上与人和同。研习此卦，重在坦诚相待、团结合作。",
+      "level": "GOOD",
+      "keywords": [
+        "和同",
+        "协作",
+        "公正",
+        "同心"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第13卦·同人·卦辞",
+          "lineStart": 163,
+          "lineEnd": 163,
+          "quote": "于野．亨．利涉大川．利君子贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·48、天火同人",
+          "lineStart": 139,
+          "lineEnd": 139,
+          "quote": "集结、和同。下离上干，火光上升与天同。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·48、天火同人",
+          "lineStart": 140,
+          "lineEnd": 140,
+          "quote": "“游鱼从水之卦，二人分金之象”。"
+        }
+      ]
+    },
+    "3-1": {
+      "key": "3-1",
+      "kingWenNumber": 14,
+      "name": "大有",
+      "fullName": "火天大有",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111101",
+      "guaci": "元亨．",
+      "guaciSourceLines": [
+        174
+      ],
+      "summary": "盛大丰有，光明普照，宜谦抑守正、善用所获。",
+      "plainText": "大有卦上离下乾，火在天上，光明普照，象征盛大丰有。卦辞仅「元亨」二字，言其大通。研习此卦，重在虚心与人协同、善用所得，居丰而不骄。",
+      "level": "GOOD",
+      "keywords": [
+        "丰盛",
+        "富有",
+        "光明",
+        "协同"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第14卦·大有·卦辞",
+          "lineStart": 33,
+          "lineEnd": 33,
+          "quote": "元亨．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·8、火天大有",
+          "lineStart": 30,
+          "lineEnd": 30,
+          "quote": "卦名大有指所有的人，引申为大的富有。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·8、火天大有",
+          "lineStart": 31,
+          "lineEnd": 31,
+          "quote": "“金玉满堂之卦，日丽中天之象”"
+        }
+      ]
+    },
+    "8-7": {
+      "key": "8-7",
+      "kingWenNumber": 15,
+      "name": "谦",
+      "fullName": "地山谦",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001000",
+      "guaci": "亨．君子有终．",
+      "guaciSourceLines": [
+        186
+      ],
+      "summary": "谦逊自抑，内止外顺，宜谦和待人、有始有终。",
+      "plainText": "谦卦上坤下艮，山在地中，高而自下，象征谦虚。卦辞「亨，君子有终」，说明谦德能使人通达并善始善终。研习此卦，重在谦和自抑、不骄不矜。",
+      "level": "GOOD",
+      "keywords": [
+        "谦逊",
+        "自抑",
+        "和顺",
+        "有终"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第15卦·谦·卦辞",
+          "lineStart": 186,
+          "lineEnd": 186,
+          "quote": "亨．君子有终．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·62、地山谦",
+          "lineStart": 170,
+          "lineEnd": 170,
+          "quote": "谦逊。内止外顺"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·62、地山谦",
+          "lineStart": 171,
+          "lineEnd": 171,
+          "quote": "“地上有山之卦，仰高就下之象”。"
+        }
+      ]
+    },
+    "4-8": {
+      "key": "4-8",
+      "kingWenNumber": 16,
+      "name": "豫",
+      "fullName": "雷地豫",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000100",
+      "guaci": "利建侯行师．",
+      "guaciSourceLines": [
+        198
+      ],
+      "summary": "和乐安豫，顺时而动，宜乐而不纵、顺势而为。",
+      "plainText": "豫卦上震下坤，雷出地上，象征和乐、安逸，亦有预备之义。卦辞「利建侯行师」，说明顺时而动、众心悦服则利于有所作为。研习此卦，重在顺势而为，乐而不忘节制。",
+      "level": "FAIR",
+      "keywords": [
+        "和乐",
+        "安逸",
+        "顺动",
+        "预备"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第16卦·豫·卦辞",
+          "lineStart": 198,
+          "lineEnd": 198,
+          "quote": "利建侯行师．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·26、雷地豫",
+          "lineStart": 85,
+          "lineEnd": 85,
+          "quote": "受之以豫（喜悦，安乐）"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·26、雷地豫",
+          "lineStart": 87,
+          "lineEnd": 87,
+          "quote": "万物生发之象“。"
+        }
+      ]
+    },
+    "2-4": {
+      "key": "2-4",
+      "kingWenNumber": 17,
+      "name": "随",
+      "fullName": "泽雷随",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100110",
+      "guaci": "元亨利贞．无咎．",
+      "guaciSourceLines": [
+        209
+      ],
+      "summary": "随顺时宜，择善而从，宜顺时应变、守正相随。",
+      "plainText": "随卦上兑下震，动而悦，象征随从、顺应。卦辞「元亨利贞」，说明随顺须以正道为本。研习此卦，重在随时而动、择善而从，不盲从亦不固执。",
+      "level": "FAIR",
+      "keywords": [
+        "随从",
+        "顺应",
+        "随时",
+        "变通"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第17卦·随·卦辞",
+          "lineStart": 209,
+          "lineEnd": 209,
+          "quote": "元亨利贞．无咎．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·32、泽雷随",
+          "lineStart": 101,
+          "lineEnd": 101,
+          "quote": "有随从、跟随、顺从之象。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·32、泽雷随",
+          "lineStart": 103,
+          "lineEnd": 103,
+          "quote": "良石琢玉之卦，如水推舟之象“。"
+        }
+      ]
+    },
+    "7-5": {
+      "key": "7-5",
+      "kingWenNumber": 18,
+      "name": "蛊",
+      "fullName": "山风蛊",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011001",
+      "guaci": "元亨．利涉大川．先甲三日．后甲三日．",
+      "guaciSourceLines": [
+        216
+      ],
+      "summary": "积弊待治，整饬革新，宜究其始末、革除旧弊。",
+      "plainText": "蛊卦上艮下巽，山下有风，象征积久生弊、有待整治。卦辞「元亨，利涉大川。先甲三日，后甲三日」，提示整治须究其始末、周密规划。研习此卦，重在正本清源、革除积弊。",
+      "level": "MIXED",
+      "keywords": [
+        "整治",
+        "革新",
+        "积弊",
+        "整顿"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第18卦·蛊·卦辞",
+          "lineStart": 216,
+          "lineEnd": 216,
+          "quote": "元亨．利涉大川．先甲三日．后甲三日．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·40、山风蛊",
+          "lineStart": 120,
+          "lineEnd": 120,
+          "quote": "败、坏。上艮山，下巽木又为虫。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·40、山风蛊",
+          "lineStart": 121,
+          "lineEnd": 121,
+          "quote": "“三蛊食血之卦，以恶害义之象”。"
+        }
+      ]
+    },
+    "8-2": {
+      "key": "8-2",
+      "kingWenNumber": 19,
+      "name": "临",
+      "fullName": "地泽临",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110000",
+      "guaci": "元亨．利贞．至于八月有凶．",
+      "guaciSourceLines": [
+        227
+      ],
+      "summary": "临下亲民，以上临下，宜乐观面对、把握当下。",
+      "plainText": "临卦上坤下兑，泽上有地，象征临近、以上临下。卦辞说明临事虽通，亦须守正，并预见盛衰之变、预作准备。研习此卦，重在亲临其事、乐观面对，并预作长远考虑。",
+      "level": "FAIR",
+      "keywords": [
+        "临近",
+        "督导",
+        "亲临",
+        "面对"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第19卦·临·卦辞",
+          "lineStart": 227,
+          "lineEnd": 227,
+          "quote": "元亨．利贞．至于八月有凶．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·51、地泽临",
+          "lineStart": 145,
+          "lineEnd": 145,
+          "quote": "迫临、临下，情况较紧急"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·51、地泽临",
+          "lineStart": 147,
+          "lineEnd": 147,
+          "quote": "“凤入鸡群之卦，以上临下之象”。"
+        }
+      ]
+    },
+    "5-8": {
+      "key": "5-8",
+      "kingWenNumber": 20,
+      "name": "观",
+      "fullName": "风地观",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000011",
+      "guaci": "盥而不荐．有孚颙若．",
+      "guaciSourceLines": [
+        238
+      ],
+      "summary": "观仰省察，展示观望，宜审察形势、以身示范。",
+      "plainText": "观卦上巽下坤，风行地上，象征观看、展示。卦辞「盥而不荐，有孚颙若」，以祭祀前盥手之诚敬为喻，强调内心诚信与庄敬。研习此卦，重在观察省察、以德示范，亦可静观待时。",
+      "level": "FAIR",
+      "keywords": [
+        "观察",
+        "展示",
+        "省察",
+        "示范"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第20卦·观·卦辞",
+          "lineStart": 238,
+          "lineEnd": 238,
+          "quote": "盥而不荐．有孚颙若．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·5、风地观",
+          "lineStart": 20,
+          "lineEnd": 20,
+          "quote": "有观看、观"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·5、风地观",
+          "lineStart": 21,
+          "lineEnd": 21,
+          "quote": "望、等待、展示之意。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·5、风地观",
+          "lineStart": 22,
+          "lineEnd": 22,
+          "quote": "“云卷晴空之卦，春花竞发之象”。"
+        }
+      ]
+    },
+    "3-4": {
+      "key": "3-4",
+      "kingWenNumber": 21,
+      "name": "噬嗑",
+      "fullName": "火雷噬嗑",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100101",
+      "guaci": "亨．利用狱．",
+      "guaciSourceLines": [
+        249
+      ],
+      "summary": "咬合除梗，明辨是非，宜排除障碍、依法明断。",
+      "plainText": "噬嗑卦上离下震，颐中有物，须咬合而后通，象征排除梗阻、明断是非。卦辞「亨，利用狱」，说明去除障碍之后方能亨通。研习此卦，重在正视问题、依理明辨，化解中间的阻隔。",
+      "level": "MIXED",
+      "keywords": [
+        "咬合",
+        "排除障碍",
+        "明断",
+        "刑罚"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第21卦·噬嗑·卦辞",
+          "lineStart": 249,
+          "lineEnd": 249,
+          "quote": "亨．利用狱．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·38、火雷噬嗑",
+          "lineStart": 115,
+          "lineEnd": 115,
+          "quote": "上下颚咬合，将东西咬碎"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·38、火雷噬嗑",
+          "lineStart": 116,
+          "lineEnd": 116,
+          "quote": "“日中为市之卦，颐中有"
+        }
+      ]
+    },
+    "7-3": {
+      "key": "7-3",
+      "kingWenNumber": 22,
+      "name": "贲",
+      "fullName": "山火贲",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101001",
+      "guaci": "亨．小利有攸往．",
+      "guaciSourceLines": [
+        261
+      ],
+      "summary": "文饰之美，修饰得宜，宜注重形式、不忘实质。",
+      "plainText": "贲卦上艮下离，山下有火，象征文饰、修饰。卦辞「亨。小利有攸往」，说明文饰可助成小事。研习此卦，重在修饰得宜、内外兼修，不可徒重外表而忽略实质。",
+      "level": "FAIR",
+      "keywords": [
+        "装饰",
+        "修饰",
+        "文采",
+        "包装"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第22卦·贲·卦辞",
+          "lineStart": 261,
+          "lineEnd": 261,
+          "quote": "亨．小利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·18、火山贲（原文标题作「火山贲」，按内容为山火贲）",
+          "lineStart": 63,
+          "lineEnd": 63,
+          "quote": "延伸为化妆、粉饰、打扮、遮"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·18、火山贲（原文标题作「火山贲」，按内容为山火贲）",
+          "lineStart": 65,
+          "lineEnd": 65,
+          "quote": "“猛虎靠岩之卦，光明通泰之象”。"
+        }
+      ]
+    },
+    "7-8": {
+      "key": "7-8",
+      "kingWenNumber": 23,
+      "name": "剥",
+      "fullName": "山地剥",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000001",
+      "guaci": "不利有攸往．",
+      "guaciSourceLines": [
+        269
+      ],
+      "summary": "剥落侵蚀，阴长阳消，宜谨微慎行、静待转机。",
+      "plainText": "剥卦上艮下坤，山附于地，五阴剥一阳，象征剥落、消退。卦辞「不利有攸往」，提示此时不宜有所前往。研习此卦，重在谨微慎行、隐忍待机，保存实力以待来复。",
+      "level": "CAUTION",
+      "keywords": [
+        "剥落",
+        "消退",
+        "谨慎",
+        "待机"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第23卦·剥·卦辞",
+          "lineStart": 269,
+          "lineEnd": 269,
+          "quote": "不利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·6、山地剥",
+          "lineStart": 24,
+          "lineEnd": 24,
+          "quote": "有剥落、掉下、侵蚀之意。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·6、山地剥",
+          "lineStart": 24,
+          "lineEnd": 24,
+          "quote": "宜"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·6、山地剥",
+          "lineStart": 25,
+          "lineEnd": 25,
+          "quote": "隐忍、待机而动。"
+        }
+      ]
+    },
+    "8-4": {
+      "key": "8-4",
+      "kingWenNumber": 24,
+      "name": "复",
+      "fullName": "地雷复",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100000",
+      "guaci": "亨．出入无疾．朋来无咎．反复其道．七日来复．利有攸往．",
+      "guaciSourceLines": [
+        280
+      ],
+      "summary": "一阳来复，反复回归，宜顺应节律、把握转机。",
+      "plainText": "复卦上坤下震，雷在地中，一阳生于下，象征阳气回复、生机重返。卦辞「反复其道，七日来复，利有攸往」，说明循环往复自有规律。研习此卦，重在顺应节律、把握回转之机。",
+      "level": "FAIR",
+      "keywords": [
+        "回复",
+        "回归",
+        "转机",
+        "反复"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第24卦·复·卦辞",
+          "lineStart": 280,
+          "lineEnd": 280,
+          "quote": "亨．出入无疾．朋来无咎．反复其道．七日来复．利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·50、地雷复",
+          "lineStart": 143,
+          "lineEnd": 143,
+          "quote": "复归、归来、反复。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·50、地雷复",
+          "lineStart": 144,
+          "lineEnd": 144,
+          "quote": "“淘沙见金之卦，反复往来之象”。"
+        }
+      ]
+    },
+    "1-4": {
+      "key": "1-4",
+      "kingWenNumber": 25,
+      "name": "无妄",
+      "fullName": "天雷无妄",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100111",
+      "guaci": "元亨．利贞．其匪正有眚．不利有攸往．",
+      "guaciSourceLines": [
+        292
+      ],
+      "summary": "不妄而为，守正去伪，宜实事求是、不存侥幸。",
+      "plainText": "无妄卦上乾下震，天下雷行，象征真实不虚、不妄作为。卦辞强调守正而行，若偏离正道则不宜前往。研习此卦，重在诚实行事、不妄动、不存侥幸。",
+      "level": "MIXED",
+      "keywords": [
+        "真实",
+        "守正",
+        "不妄动",
+        "本分"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第25卦·无妄·卦辞",
+          "lineStart": 292,
+          "lineEnd": 292,
+          "quote": "元亨．利贞．其匪正有眚．不利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·37、天雷无妄",
+          "lineStart": 113,
+          "lineEnd": 113,
+          "quote": "不要妄动，动多则乱"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·37、天雷无妄",
+          "lineStart": 114,
+          "lineEnd": 114,
+          "quote": "也有不虚伪、意外。”石中蕴玉之卦，守旧安常之象“。"
+        }
+      ]
+    },
+    "7-1": {
+      "key": "7-1",
+      "kingWenNumber": 26,
+      "name": "大畜",
+      "fullName": "山天大畜",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111001",
+      "guaci": "利贞．不家食吉．利涉大川．",
+      "guaciSourceLines": [
+        303
+      ],
+      "summary": "大有积蓄，止而能健，宜厚积德才、待时而用。",
+      "plainText": "大畜卦上艮下乾，天在山中，乾健为艮所止，象征大的积蓄。卦辞「利贞，不家食吉，利涉大川」，说明蓄养德才、守正而行则利于施展。研习此卦，重在厚积薄发、涵养学识。",
+      "level": "GOOD",
+      "keywords": [
+        "积蓄",
+        "涵养",
+        "止健",
+        "厚积"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第26卦·大畜·卦辞",
+          "lineStart": 303,
+          "lineEnd": 303,
+          "quote": "利贞．不家食吉．利涉大川．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·19、山天大畜",
+          "lineStart": 67,
+          "lineEnd": 67,
+          "quote": "道德积蓄以成大也是大畜"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·19、山天大畜",
+          "lineStart": 68,
+          "lineEnd": 68,
+          "quote": "“龙潜大壑之"
+        }
+      ]
+    },
+    "7-4": {
+      "key": "7-4",
+      "kingWenNumber": 27,
+      "name": "颐",
+      "fullName": "山雷颐",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100001",
+      "guaci": "贞吉．观颐．自求口实．",
+      "guaciSourceLines": [
+        315
+      ],
+      "summary": "颐养之道，自求口实，宜慎言语、节饮食、自立自养。",
+      "plainText": "颐卦上艮下震，山下有雷，象征颐养。卦辞「贞吉。观颐，自求口实」，强调以正道自养，观察所养是否得当。研习此卦，重在慎言语、节饮食，依靠自身努力谋求生计。",
+      "level": "FAIR",
+      "keywords": [
+        "颐养",
+        "节制",
+        "自养",
+        "言语"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第27卦·颐·卦辞",
+          "lineStart": 315,
+          "lineEnd": 315,
+          "quote": "贞吉．观颐．自求口实．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·39、山雷颐",
+          "lineStart": 118,
+          "lineEnd": 118,
+          "quote": "颐：养，节食能养其身；"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·39、山雷颐",
+          "lineStart": 119,
+          "lineEnd": 119,
+          "quote": "“龙隐清潭之卦，迁善远恶之象”"
+        }
+      ]
+    },
+    "2-5": {
+      "key": "2-5",
+      "kingWenNumber": 28,
+      "name": "大过",
+      "fullName": "泽风大过",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011110",
+      "guaci": "栋挠．利有攸往．亨．",
+      "guaciSourceLines": [
+        323
+      ],
+      "summary": "大为过度，本末俱弱，宜权衡轻重、非常之时谨慎担当。",
+      "plainText": "大过卦上兑下巽，泽灭木，四阳居中而本末皆阴，象征大为过度、负荷过重。卦辞「栋桡，利有攸往，亨」，以栋梁弯曲为喻，提示非常之时须有担当并善加调节。研习此卦，重在权衡轻重、避免过犹不及。",
+      "level": "MIXED",
+      "keywords": [
+        "过度",
+        "非常",
+        "担当",
+        "权衡"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第28卦·大过·卦辞",
+          "lineStart": 323,
+          "lineEnd": 323,
+          "quote": "栋挠．利有攸往．亨．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·31、泽风大过",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "quote": "大的过度，非常行动；也有事做过头"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·31、泽风大过",
+          "lineStart": 100,
+          "lineEnd": 100,
+          "quote": "寒木生花之卦，本未俱弱之象“。"
+        }
+      ]
+    },
+    "6-6": {
+      "key": "6-6",
+      "kingWenNumber": 29,
+      "name": "坎",
+      "fullName": "坎为水",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010010",
+      "guaci": "习坎．有孚．维心亨．行有尚．",
+      "guaciSourceLines": [
+        334
+      ],
+      "summary": "重重险阻，行险守信，宜保持诚信、沉着应对。",
+      "plainText": "坎卦上下皆坎，重水叠险，象征坎坷、险阻。卦辞「习坎，有孚，维心亨，行有尚」，说明处险之时心怀诚信，则内心亨通，所行可获崇尚。研习此卦，重在沉着守信、以诚渡险。",
+      "level": "CAUTION",
+      "keywords": [
+        "险阻",
+        "坎坷",
+        "诚信",
+        "沉着"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第29卦·坎·卦辞",
+          "lineStart": 334,
+          "lineEnd": 334,
+          "quote": "习坎．有孚．维心亨．行有尚．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·9、坎为水",
+          "lineStart": 32,
+          "lineEnd": 32,
+          "quote": "有重重险阻之意。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·9、坎为水",
+          "lineStart": 34,
+          "lineEnd": 34,
+          "quote": "卦名有坎坷、波折之意"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·9、坎为水",
+          "lineStart": 35,
+          "lineEnd": 35,
+          "quote": "“船涉重滩之卦，外虚中实之象”。"
+        }
+      ]
+    },
+    "3-3": {
+      "key": "3-3",
+      "kingWenNumber": 30,
+      "name": "离",
+      "fullName": "离为火",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101101",
+      "guaci": "利贞．亨．畜牝牛．吉．",
+      "guaciSourceLines": [
+        345
+      ],
+      "summary": "光明附丽，柔顺中正，宜依附正道、保持明察。",
+      "plainText": "离卦上下皆离，两火相重，象征光明、附丽。卦辞「利贞，亨。畜牝牛，吉」，说明守正而柔顺中和则亨通吉祥。研习此卦，重在明察事理、依附正道，以柔顺涵养光明。",
+      "level": "FAIR",
+      "keywords": [
+        "光明",
+        "附丽",
+        "文明",
+        "明察"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第30卦·离·卦辞",
+          "lineStart": 345,
+          "lineEnd": 345,
+          "quote": "利贞．亨．畜牝牛．吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·41、离为火",
+          "lineStart": 122,
+          "lineEnd": 122,
+          "quote": "表示光明、美丽，利于文章"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·41、离为火",
+          "lineStart": 123,
+          "lineEnd": 123,
+          "quote": "“飞禽遇网之课，大明当天之象”。"
+        }
+      ]
+    },
+    "2-7": {
+      "key": "2-7",
+      "kingWenNumber": 31,
+      "name": "咸",
+      "fullName": "泽山咸",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001110",
+      "guaci": "亨．利贞．取女吉．",
+      "guaciSourceLines": [
+        356
+      ],
+      "summary": "交感相应，至诚相感，宜真诚沟通、以诚感人。",
+      "plainText": "咸卦上兑下艮，山泽通气，少男少女相感，象征感应、交感。卦辞「亨，利贞。取女吉」，说明以正道相感则亨通。研习此卦，重在真诚沟通、以诚相感，多用于情感与人际相应之象。",
+      "level": "GOOD",
+      "keywords": [
+        "感应",
+        "沟通",
+        "真诚",
+        "婚恋"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第31卦·咸·卦辞",
+          "lineStart": 356,
+          "lineEnd": 356,
+          "quote": "亨．利贞．取女吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·60、泽山咸",
+          "lineStart": 165,
+          "lineEnd": 165,
+          "quote": "感应。下艮少男，上兑少女"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·60、泽山咸",
+          "lineStart": 166,
+          "lineEnd": 166,
+          "quote": "“山"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·60、泽山咸",
+          "lineStart": 167,
+          "lineEnd": 167,
+          "quote": "泽通气之课，至诚感神之卦”。"
+        }
+      ]
+    },
+    "4-5": {
+      "key": "4-5",
+      "kingWenNumber": 32,
+      "name": "恒",
+      "fullName": "雷风恒",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011100",
+      "guaci": "恒亨无咎利贞利有攸往。",
+      "guaciSourceLines": [
+        368
+      ],
+      "summary": "恒久之道，持之以恒，宜坚守常道、持久专一。",
+      "plainText": "恒卦上震下巽，雷风相与，象征恒久、常道。卦辞「恒亨，利贞，利有攸往」，说明守常持正则可亨通而有所往。研习此卦，重在持之以恒、坚守正道，不轻易改变初衷。",
+      "level": "FAIR",
+      "keywords": [
+        "恒久",
+        "坚持",
+        "常道",
+        "专一"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第32卦·恒·卦辞",
+          "lineStart": 368,
+          "lineEnd": 368,
+          "quote": "恒亨无咎利贞利有攸往。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·28、雷风恒",
+          "lineStart": 90,
+          "lineEnd": 90,
+          "quote": "常久、持之以恒。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·28、雷风恒",
+          "lineStart": 91,
+          "lineEnd": 91,
+          "quote": "意，”日月长明之卦，四时不没之象“。"
+        }
+      ]
+    },
+    "1-7": {
+      "key": "1-7",
+      "kingWenNumber": 33,
+      "name": "遁",
+      "fullName": "天山遁",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001111",
+      "guaci": "亨．小利贞．",
+      "guaciSourceLines": [
+        378
+      ],
+      "summary": "退避隐遁，守道待时，宜适时退让、保全自身。",
+      "plainText": "遁卦上乾下艮，天下有山，二阴渐长，象征退避、隐遁。卦辞「亨，小利贞」，说明退避亦有亨通之道，小事可守正而行。研习此卦，重在审时度势、适时退让，以退为进、保全自身。",
+      "level": "MIXED",
+      "keywords": [
+        "退避",
+        "隐遁",
+        "退让",
+        "待时"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第33卦·遁·卦辞",
+          "lineStart": 378,
+          "lineEnd": 378,
+          "quote": "亨．小利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·3、天山遁",
+          "lineStart": 11,
+          "lineEnd": 11,
+          "quote": "卦名有逃亡、逃跑、逃走、退避、隐遁之"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·3、天山遁",
+          "lineStart": 13,
+          "lineEnd": 13,
+          "quote": "“豹隐南山之卦，守道远恶之象”"
+        }
+      ]
+    },
+    "4-1": {
+      "key": "4-1",
+      "kingWenNumber": 34,
+      "name": "大壮",
+      "fullName": "雷天大壮",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111100",
+      "guaci": "利贞．",
+      "guaciSourceLines": [
+        389
+      ],
+      "summary": "阳气壮盛，壮大昌盛，宜守正用壮、戒骄戒躁。",
+      "plainText": "大壮卦上震下乾，雷在天上，四阳并进，象征壮大、强盛。卦辞仅「利贞」二字，强调壮盛之时尤须守正。研习此卦，重在善用力量而合乎正道，避免恃强冒进。",
+      "level": "MIXED",
+      "keywords": [
+        "壮大",
+        "强盛",
+        "守正",
+        "节制"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第34卦·大壮·卦辞",
+          "lineStart": 37,
+          "lineEnd": 37,
+          "quote": "利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·53、雷天大壮",
+          "lineStart": 151,
+          "lineEnd": 151,
+          "quote": "壮大、昌盛。连续四个阳爻表示壮大"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·53、雷天大壮",
+          "lineStart": 152,
+          "lineEnd": 152,
+          "quote": "藩之卦，先曲后顺之象“。"
+        }
+      ]
+    },
+    "3-8": {
+      "key": "3-8",
+      "kingWenNumber": 35,
+      "name": "晋",
+      "fullName": "火地晋",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000101",
+      "guaci": "康侯用锡马蕃庶．昼日三接．",
+      "guaciSourceLines": [
+        400
+      ],
+      "summary": "日出地上，前进晋升，宜积极进取、忠于职守。",
+      "plainText": "晋卦上离下坤，明出地上，象征前进、晋升。卦辞「康侯用锡马蕃庶，昼日三接」，描绘受赏与被接见之荣。研习此卦，重在积极进取、忠于职守，顺势向上发展。",
+      "level": "GOOD",
+      "keywords": [
+        "前进",
+        "晋升",
+        "进取",
+        "光明"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第35卦·晋·卦辞",
+          "lineStart": 400,
+          "lineEnd": 400,
+          "quote": "康侯用锡马蕃庶．昼日三接．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·7、火地晋",
+          "lineStart": 27,
+          "lineEnd": 27,
+          "quote": "有前进、晋升、晋级、进见之意。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·7、火地晋",
+          "lineStart": 28,
+          "lineEnd": 28,
+          "quote": "“龙剑出匣之卦，以臣遇君之象”。"
+        }
+      ]
+    },
+    "8-3": {
+      "key": "8-3",
+      "kingWenNumber": 36,
+      "name": "明夷",
+      "fullName": "地火明夷",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101000",
+      "guaci": "利艰贞．",
+      "guaciSourceLines": [
+        411
+      ],
+      "summary": "光明受损，韬光养晦，宜内守明智、外示柔顺。",
+      "plainText": "明夷卦上坤下离，明入地中，象征光明受伤、处境艰难。卦辞「利艰贞」，提示在艰难之中守持正道。研习此卦，重在韬光养晦、内守明智，以柔顺谨慎渡过不顺之时。",
+      "level": "CAUTION",
+      "keywords": [
+        "晦藏",
+        "韬光",
+        "守正",
+        "隐忍"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第36卦·明夷·卦辞",
+          "lineStart": 411,
+          "lineEnd": 411,
+          "quote": "利艰贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·15、地火明夷",
+          "lineStart": 56,
+          "lineEnd": 56,
+          "quote": "“凤凰垂翼之课，出明入暗之象”。"
+        }
+      ]
+    },
+    "5-3": {
+      "key": "5-3",
+      "kingWenNumber": 37,
+      "name": "家人",
+      "fullName": "风火家人",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101011",
+      "guaci": "利女贞．",
+      "guaciSourceLines": [
+        422
+      ],
+      "summary": "家庭伦理，各正其位，宜注重家道、内外有序。",
+      "plainText": "家人卦上巽下离，风自火出，象征家庭、家道。卦辞「利女贞」，强调家中各守其正、内外有序。研习此卦，重在家庭伦理与内部事务，以正家风。",
+      "level": "FAIR",
+      "keywords": [
+        "家庭",
+        "伦理",
+        "秩序",
+        "内务"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第37卦·家人·卦辞",
+          "lineStart": 422,
+          "lineEnd": 422,
+          "quote": "利女贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·35、风火家人",
+          "lineStart": 109,
+          "lineEnd": 109,
+          "quote": "为叙述家庭伦理关系"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·35、风火家人",
+          "lineStart": 110,
+          "lineEnd": 110,
+          "quote": "事往往主家庭内部事。”入海求珠之课，开花结子之象“。"
+        }
+      ]
+    },
+    "3-2": {
+      "key": "3-2",
+      "kingWenNumber": 38,
+      "name": "睽",
+      "fullName": "火泽睽",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110101",
+      "guaci": "小事吉．",
+      "guaciSourceLines": [
+        430
+      ],
+      "summary": "乖离相违，异中求同，宜求同存异、从小事着手。",
+      "plainText": "睽卦上离下兑，火动而上、泽动而下，象征乖离、相违。卦辞「小事吉」，说明睽违之时大事难合，小事犹可成。研习此卦，重在理解差异、求同存异，先从小处着手弥合分歧。",
+      "level": "MIXED",
+      "keywords": [
+        "乖离",
+        "分歧",
+        "求同",
+        "小事"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第38卦·睽·卦辞",
+          "lineStart": 430,
+          "lineEnd": 430,
+          "quote": "小事吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·21、火泽睽",
+          "lineStart": 73,
+          "lineEnd": 73,
+          "quote": "有背离，违背之意"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·21、火泽睽",
+          "lineStart": 75,
+          "lineEnd": 75,
+          "quote": "二女同居之象”。"
+        }
+      ]
+    },
+    "6-7": {
+      "key": "6-7",
+      "kingWenNumber": 39,
+      "name": "蹇",
+      "fullName": "水山蹇",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001010",
+      "guaci": "利西南．不利东北．利见大人．贞吉．",
+      "guaciSourceLines": [
+        443
+      ],
+      "summary": "艰难险阻，止步待援，宜审慎停顿、寻求助力。",
+      "plainText": "蹇卦上坎下艮，山上有水，前有险而后止，象征艰难、阻滞。卦辞「利西南，不利东北，利见大人，贞吉」，提示择平易之路、借助贤者之力并守正。研习此卦，重在审慎停顿、寻求支援，不宜强行冒进。",
+      "level": "CAUTION",
+      "keywords": [
+        "艰难",
+        "阻滞",
+        "停顿",
+        "求助"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第39卦·蹇·卦辞",
+          "lineStart": 443,
+          "lineEnd": 443,
+          "quote": "利西南．不利东北．利见大人．贞吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·61、水山蹇",
+          "lineStart": 168,
+          "lineEnd": 168,
+          "quote": "困难、跋脚。下艮止、上坎险"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·61、水山蹇",
+          "lineStart": 169,
+          "lineEnd": 169,
+          "quote": "“飞雁衔芦之卦，背明向暗之象”"
+        }
+      ]
+    },
+    "4-6": {
+      "key": "4-6",
+      "kingWenNumber": 40,
+      "name": "解",
+      "fullName": "雷水解",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010100",
+      "guaci": "利西南．无所往．其来复吉．有攸往．夙吉．",
+      "guaciSourceLines": [
+        454
+      ],
+      "summary": "解除困难，舒缓放松，宜及时化解、宽缓处理。",
+      "plainText": "解卦上震下坎，雷雨作而险难解，象征解除、舒缓。卦辞「利西南，无所往，其来复吉。有攸往，夙吉」，说明困难解除后宜复归常态，若仍有所往则宜及早行动。研习此卦，重在及时化解问题、宽以待人。",
+      "level": "FAIR",
+      "keywords": [
+        "解除",
+        "化解",
+        "舒缓",
+        "转机"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第40卦·解·卦辞",
+          "lineStart": 454,
+          "lineEnd": 454,
+          "quote": "利西南．无所往．其来复吉．有攸往．夙吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·27、雷水解",
+          "lineStart": 88,
+          "lineEnd": 88,
+          "quote": "解除困难。有瓦解、消散之象；"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·27、雷水解",
+          "lineStart": 89,
+          "lineEnd": 89,
+          "quote": "春雷行雨之卦，忧散喜生之象“。"
+        }
+      ]
+    },
+    "7-2": {
+      "key": "7-2",
+      "kingWenNumber": 41,
+      "name": "损",
+      "fullName": "山泽损",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110001",
+      "guaci": "有孚．元吉．无咎可贞．利有攸往．曷之用．二簋可用享．",
+      "guaciSourceLines": [
+        466
+      ],
+      "summary": "减损之道，损下益上，宜适度节制、诚信为本。",
+      "plainText": "损卦上艮下兑，山下有泽，象征减损。卦辞「有孚，元吉，可贞，利有攸往。曷之用？二簋可用享」，说明减损须出于诚信，虽简约亦可成礼。研习此卦，重在适度节制、有所舍方有所得。",
+      "level": "MIXED",
+      "keywords": [
+        "减损",
+        "节制",
+        "付出",
+        "诚信"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第41卦·损·卦辞",
+          "lineStart": 466,
+          "lineEnd": 466,
+          "quote": "有孚．元吉．无咎可贞．利有攸往．曷之用．二簋可用享．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·20、山泽损",
+          "lineStart": 71,
+          "lineEnd": 71,
+          "quote": "漏洞便是减少、损坏、损失"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·20、山泽损",
+          "lineStart": 72,
+          "lineEnd": 72,
+          "quote": "“凿石见玉之卦，握上为山之象”。"
+        }
+      ]
+    },
+    "5-4": {
+      "key": "5-4",
+      "kingWenNumber": 42,
+      "name": "益",
+      "fullName": "风雷益",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100011",
+      "guaci": "利有攸往．利涉大川．",
+      "guaciSourceLines": [
+        477
+      ],
+      "summary": "增益之道，损上益下，宜积极进取、惠及他人。",
+      "plainText": "益卦上巽下震，风雷相助，象征增益、受益。卦辞「利有攸往，利涉大川」，说明此时利于前往、利于涉险成事。研习此卦，重在积极进取、与人互益，把握增益之机。",
+      "level": "GOOD",
+      "keywords": [
+        "增益",
+        "受益",
+        "进取",
+        "互助"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第42卦·益·卦辞",
+          "lineStart": 477,
+          "lineEnd": 477,
+          "quote": "利有攸往．利涉大川．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·36、风雷益",
+          "lineStart": 112,
+          "lineEnd": 112,
+          "quote": "有受益、益处、利益之意。”鸿鹄遇风之课，湖水添河之象“。"
+        }
+      ]
+    },
+    "2-1": {
+      "key": "2-1",
+      "kingWenNumber": 43,
+      "name": "夬",
+      "fullName": "泽天夬",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "binary": "111110",
+      "guaci": "扬于王庭．孚号有厉．告自邑．不利即戎．利有攸往．",
+      "guaciSourceLines": [
+        485
+      ],
+      "summary": "决断清除，刚决柔退，宜公开公正、以和为贵。",
+      "plainText": "夬卦上兑下乾，泽上于天，五阳决一阴，象征决断、清除。卦辞「扬于王庭」「告自邑」「利有攸往」，提示决断须公开诚信，不宜诉诸强力。研习此卦，重在公正果决而留有余地。",
+      "level": "MIXED",
+      "keywords": [
+        "决断",
+        "决裂",
+        "公开",
+        "公正"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第43卦·夬·卦辞",
+          "lineStart": 485,
+          "lineEnd": 485,
+          "quote": "扬于王庭．孚号有厉．告自邑．不利即戎．利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·54、泽天夬",
+          "lineStart": 153,
+          "lineEnd": 153,
+          "quote": "决断，决裂。五阳一阴象征强大的阳将阴切断。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·54、泽天夬",
+          "lineStart": 154,
+          "lineEnd": 154,
+          "quote": "反目成仇之卦，险中求利之象“。"
+        }
+      ]
+    },
+    "1-5": {
+      "key": "1-5",
+      "kingWenNumber": 44,
+      "name": "姤",
+      "fullName": "天风姤",
+      "upperTrigram": {
+        "number": 1,
+        "name": "乾",
+        "symbol": "☰",
+        "binary": "111"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011111",
+      "guaci": "女壮．勿用取女．",
+      "guaciSourceLines": [
+        497
+      ],
+      "summary": "不期而遇，阴阳相遇，宜审慎交往、明辨来者。",
+      "plainText": "姤卦上乾下巽，天下有风，一阴生于下，象征相遇、邂逅。卦辞「女壮，勿用取女」，以喻阴长之势，提示相遇之时须审慎。研习此卦，重在明辨交往对象、把握分寸，留意聚散无常。",
+      "level": "CAUTION",
+      "keywords": [
+        "相遇",
+        "邂逅",
+        "交往",
+        "审慎"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第44卦·姤·卦辞",
+          "lineStart": 497,
+          "lineEnd": 497,
+          "quote": "女壮．勿用取女．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·2、天风?（原文字符缺失，应为姤）",
+          "lineStart": 9,
+          "lineEnd": 9,
+          "quote": "阴阳相遇，有风相吸、柔乘刚．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·2、天风?（原文字符缺失，应为姤）",
+          "lineStart": 10,
+          "lineEnd": 10,
+          "quote": "“风云相济之卦，或聚或散之象”。"
+        }
+      ]
+    },
+    "2-8": {
+      "key": "2-8",
+      "kingWenNumber": 45,
+      "name": "萃",
+      "fullName": "泽地萃",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "binary": "000110",
+      "guaci": "亨．王假有庙．利见大人．亨．利贞．用大牲．吉．利有攸往．",
+      "guaciSourceLines": [
+        508
+      ],
+      "summary": "荟萃聚集，人心归聚，宜团结聚合、以诚相聚。",
+      "plainText": "萃卦上兑下坤，泽上于地，象征聚集、荟萃。卦辞「亨。王假有庙，利见大人，亨，利贞」，强调聚集须以诚信与正道维系。研习此卦，重在团结人心、以诚相聚。",
+      "level": "GOOD",
+      "keywords": [
+        "聚集",
+        "荟萃",
+        "团结",
+        "会合"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第45卦·萃·卦辞",
+          "lineStart": 508,
+          "lineEnd": 508,
+          "quote": "亨．王假有庙．利见大人．亨．利贞．用大牲．吉．利有攸往．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·59、泽地萃",
+          "lineStart": 163,
+          "lineEnd": 163,
+          "quote": "聚集，原义为丛生之草。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·59、泽地萃",
+          "lineStart": 164,
+          "lineEnd": 164,
+          "quote": "占人事有相聚、相约、汇聚、集合之意。“鱼龙汇聚之卦，如水就下之象”。"
+        }
+      ]
+    },
+    "8-5": {
+      "key": "8-5",
+      "kingWenNumber": 46,
+      "name": "升",
+      "fullName": "地风升",
+      "upperTrigram": {
+        "number": 8,
+        "name": "坤",
+        "symbol": "☷",
+        "binary": "000"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011000",
+      "guaci": "元亨．用见大人．勿恤．南征吉．",
+      "guaciSourceLines": [
+        520
+      ],
+      "summary": "上升进取，积小成高，宜循序渐进、积极向上。",
+      "plainText": "升卦上坤下巽，地中生木，象征上升、进取。卦辞「元亨，用见大人，勿恤，南征吉」，说明上升之时可放心向前。研习此卦，重在循序渐进、积极向上，如木之生长。",
+      "level": "GOOD",
+      "keywords": [
+        "上升",
+        "晋升",
+        "渐进",
+        "进取"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第46卦·升·卦辞",
+          "lineStart": 520,
+          "lineEnd": 520,
+          "quote": "元亨．用见大人．勿恤．南征吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·29、地风升",
+          "lineStart": 93,
+          "lineEnd": 93,
+          "quote": "占仕途有晋升、升职之象，为寻求升职。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·29、地风升",
+          "lineStart": 94,
+          "lineEnd": 94,
+          "quote": "克。”灵鸟翱翔之卦，显达光明之象“。"
+        }
+      ]
+    },
+    "2-6": {
+      "key": "2-6",
+      "kingWenNumber": 47,
+      "name": "困",
+      "fullName": "泽水困",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010110",
+      "guaci": "亨．贞大人吉．无咎．有言不信．",
+      "guaciSourceLines": [
+        531
+      ],
+      "summary": "困顿受制，守己待时，宜坚守信念、静待转机。",
+      "plainText": "困卦上兑下坎，泽中无水，象征困顿、受制。卦辞「亨，贞大人吉，有言不信」，说明处困之时守正则可亨，言语未必见信，宜以行动自明。研习此卦，重在坚守信念、安守本分、静待转机。",
+      "level": "CAUTION",
+      "keywords": [
+        "困顿",
+        "受制",
+        "守己",
+        "待时"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第47卦·困·卦辞",
+          "lineStart": 531,
+          "lineEnd": 531,
+          "quote": "亨．贞大人吉．无咎．有言不信．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·58、泽水困",
+          "lineStart": 161,
+          "lineEnd": 161,
+          "quote": "穷困、困扰、拘留、困住。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·58、泽水困",
+          "lineStart": 162,
+          "lineEnd": 162,
+          "quote": "占事主窘困，有被某人某事某物困扰、困住之象。 “河中无水之卦，守己待时之象”"
+        }
+      ]
+    },
+    "6-5": {
+      "key": "6-5",
+      "kingWenNumber": 48,
+      "name": "井",
+      "fullName": "水风井",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011010",
+      "guaci": "改邑不改井．无丧无得．往来井井．汔至亦未繘井．羸其瓶．凶．",
+      "guaciSourceLines": [
+        540
+      ],
+      "summary": "井养不穷，守常修德，宜修己利人、持守恒常。",
+      "plainText": "井卦上坎下巽，木上有水，象征井泉养人、恒常不变。卦辞「改邑不改井」「往来井井」，说明井之德性在于恒常；又戒「羸其瓶」，提示功亏一篑之虞。研习此卦，重在修己利人、持守恒常，慎终如始。",
+      "level": "MIXED",
+      "keywords": [
+        "滋养",
+        "恒常",
+        "修德",
+        "守常"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第48卦·井·卦辞",
+          "lineStart": 540,
+          "lineEnd": 540,
+          "quote": "改邑不改井．无丧无得．往来井井．汔至亦未繘井．羸其瓶．凶．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·30、水风井",
+          "lineStart": 97,
+          "lineEnd": 97,
+          "quote": "所以邑可改，井不可移。占事安身勿动、守道无亏。”株藏深渊之卦，守静安常之象“。"
+        }
+      ]
+    },
+    "2-3": {
+      "key": "2-3",
+      "kingWenNumber": 49,
+      "name": "革",
+      "fullName": "泽火革",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101110",
+      "guaci": "已日乃孚．元亨．利贞．悔亡．",
+      "guaciSourceLines": [
+        551
+      ],
+      "summary": "变革更新，去故从新，宜审时度势、取信于人。",
+      "plainText": "革卦上兑下离，泽中有火，水火相息，象征变革、更新。卦辞「巳日乃孚，元亨利贞，悔亡」，说明变革须待时机成熟、取信于人。研习此卦，重在审时度势、稳妥推进改变。",
+      "level": "MIXED",
+      "keywords": [
+        "变革",
+        "更新",
+        "改革",
+        "时机"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第49卦·革·卦辞",
+          "lineStart": 551,
+          "lineEnd": 551,
+          "quote": "已日乃孚．元亨．利贞．悔亡．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·13、泽火革",
+          "lineStart": 48,
+          "lineEnd": 48,
+          "quote": "引申为改革、革新、革命。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·13、泽火革",
+          "lineStart": 50,
+          "lineEnd": 50,
+          "quote": "行换业，变革换新。“豹变为虎之卦，改旧从新之象”"
+        }
+      ]
+    },
+    "3-5": {
+      "key": "3-5",
+      "kingWenNumber": 50,
+      "name": "鼎",
+      "fullName": "火风鼎",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011101",
+      "guaci": "元吉．亨．",
+      "guaciSourceLines": [
+        563
+      ],
+      "summary": "鼎新立业，稳重调和，宜稳固根基、除旧布新。",
+      "plainText": "鼎卦上离下巽，木上有火，象征烹饪、鼎新。鼎为重器，亦有稳重、权威之义。卦辞「元吉，亨」，言其大吉亨通。研习此卦，重在稳固根基、调和各方、除旧布新。",
+      "level": "GOOD",
+      "keywords": [
+        "鼎新",
+        "稳重",
+        "调和",
+        "立业"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第50卦·鼎·卦辞",
+          "lineStart": 563,
+          "lineEnd": 563,
+          "quote": "元吉．亨．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·43、火风鼎",
+          "lineStart": 128,
+          "lineEnd": 128,
+          "quote": "庄重，新君登位，第一件事是铸鼎"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·43、火风鼎",
+          "lineStart": 129,
+          "lineEnd": 129,
+          "quote": "卦，去故取新之象”。"
+        }
+      ]
+    },
+    "4-4": {
+      "key": "4-4",
+      "kingWenNumber": 51,
+      "name": "震",
+      "fullName": "震为雷",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "binary": "100100",
+      "guaci": "亨．震来虩虩．笑言哑哑．震惊百里．不丧匕鬯．",
+      "guaciSourceLines": [
+        574
+      ],
+      "summary": "震动警醒，临变不乱，宜戒慎修省、镇定应对。",
+      "plainText": "震卦上下皆震，洊雷震动，象征震动、警醒。卦辞「震来虩虩，笑言哑哑。震惊百里」，说明面对震动先有戒惧，而后从容镇定。研习此卦，重在临变不乱、因警醒而修省。",
+      "level": "MIXED",
+      "keywords": [
+        "震动",
+        "警醒",
+        "戒惧",
+        "镇定"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第51卦·震·卦辞",
+          "lineStart": 574,
+          "lineEnd": 574,
+          "quote": "亨．震来虩虩．笑言哑哑．震惊百里．不丧匕鬯．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·25、震为雷",
+          "lineStart": 83,
+          "lineEnd": 83,
+          "quote": "为动、戒惧、雷，象征长子"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·25、震为雷",
+          "lineStart": 84,
+          "lineEnd": 84,
+          "quote": "振动，发生雷电之意。”震惊百里之卦，有声无形之象“。"
+        }
+      ]
+    },
+    "7-7": {
+      "key": "7-7",
+      "kingWenNumber": 52,
+      "name": "艮",
+      "fullName": "艮为山",
+      "upperTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001001",
+      "guaci": "其背．不获其身．行其庭．不见其人．无咎．",
+      "guaciSourceLines": [
+        585
+      ],
+      "summary": "止而不动，安于所止，宜适时止步、静定自守。",
+      "plainText": "艮卦上下皆艮，兼山相重，象征停止、静定。卦辞「艮其背，不获其身，行其庭，不见其人」，说明止于当止之处则安稳无失。研习此卦，重在适时止步、静定自守，知止而后有定。",
+      "level": "FAIR",
+      "keywords": [
+        "停止",
+        "静定",
+        "安守",
+        "界限"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第52卦·艮·卦辞",
+          "lineStart": 585,
+          "lineEnd": 585,
+          "quote": "其背．不获其身．行其庭．不见其人．无咎．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·17、艮为山",
+          "lineStart": 60,
+          "lineEnd": 60,
+          "quote": "两山重迭，重重阻碍，难以前行。有止住、停顿之意。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·17、艮为山",
+          "lineStart": 61,
+          "lineEnd": 61,
+          "quote": "“游鱼避网之卦，积小成高之象”"
+        }
+      ]
+    },
+    "5-7": {
+      "key": "5-7",
+      "kingWenNumber": 53,
+      "name": "渐",
+      "fullName": "风山渐",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001011",
+      "guaci": "女归吉．利贞．",
+      "guaciSourceLines": [
+        593
+      ],
+      "summary": "循序渐进，进止有节，宜稳步推进、不急不躁。",
+      "plainText": "渐卦上巽下艮，山上有木，象征循序渐进。卦辞「女归吉，利贞」，以女子出嫁循礼渐进为喻。研习此卦，重在稳步推进、进止有节，积小成大。",
+      "level": "GOOD",
+      "keywords": [
+        "渐进",
+        "稳步",
+        "有序",
+        "积累"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第53卦·渐·卦辞",
+          "lineStart": 593,
+          "lineEnd": 593,
+          "quote": "女归吉．利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·24、风山渐",
+          "lineStart": 80,
+          "lineEnd": 80,
+          "quote": "上巽为顺，渐进之意；下艮为止。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·24、风山渐",
+          "lineStart": 82,
+          "lineEnd": 82,
+          "quote": "积小成大之象“。"
+        }
+      ]
+    },
+    "4-2": {
+      "key": "4-2",
+      "kingWenNumber": 54,
+      "name": "归妹",
+      "fullName": "雷泽归妹",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110100",
+      "guaci": "征凶无攸利．",
+      "guaciSourceLines": [
+        604
+      ],
+      "summary": "婚嫁之象，位置未当，宜审慎结合、保持现状。",
+      "plainText": "归妹卦上震下兑，泽上有雷，象征嫁娶、结合。卦辞提示此时不宜轻率前往或变动。研习此卦，重在审慎对待结合之事，宜守成而不宜妄动。",
+      "level": "CAUTION",
+      "keywords": [
+        "婚嫁",
+        "结合",
+        "审慎",
+        "守成"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第54卦·归妹·卦辞",
+          "lineStart": 604,
+          "lineEnd": 604,
+          "quote": "征凶无攸利．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·64、雷泽归妹",
+          "lineStart": 174,
+          "lineEnd": 174,
+          "quote": "嫁娶，婚姻卦。上震长男，下兑少女"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·64、雷泽归妹",
+          "lineStart": 175,
+          "lineEnd": 175,
+          "quote": "意思不要外出，或改旧"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·64、雷泽归妹",
+          "lineStart": 176,
+          "lineEnd": 176,
+          "quote": "变新，宜于保持现状。"
+        }
+      ]
+    },
+    "4-3": {
+      "key": "4-3",
+      "kingWenNumber": 55,
+      "name": "丰",
+      "fullName": "雷火丰",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101100",
+      "guaci": "亨．王假之．勿忧．宜日中．",
+      "guaciSourceLines": [
+        616
+      ],
+      "summary": "丰盛盛大，日中则昃，宜珍惜盛时、持盈保丰。",
+      "plainText": "丰卦上震下离，雷电皆至，象征丰盛、盛大。卦辞「亨，王假之，勿忧，宜日中」，说明丰盛之时可亨，但宜如日之中天而思其昃。研习此卦，重在珍惜盛时、持盈保丰。",
+      "level": "FAIR",
+      "keywords": [
+        "丰盛",
+        "盛大",
+        "鼎盛",
+        "持盈"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第55卦·丰·卦辞",
+          "lineStart": 616,
+          "lineEnd": 616,
+          "quote": "亨．王假之．勿忧．宜日中．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·14、雷火丰",
+          "lineStart": 53,
+          "lineEnd": 53,
+          "quote": "之象；也象征过年过节，烟花、爆竹交辉相映"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·14、雷火丰",
+          "lineStart": 54,
+          "lineEnd": 54,
+          "quote": "之卦，背暗向明之课”。"
+        }
+      ]
+    },
+    "3-7": {
+      "key": "3-7",
+      "kingWenNumber": 56,
+      "name": "旅",
+      "fullName": "火山旅",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001101",
+      "guaci": "小亨．旅贞吉．",
+      "guaciSourceLines": [
+        627
+      ],
+      "summary": "行旅在外，寄居他乡，宜谦柔谨慎、入乡随俗。",
+      "plainText": "旅卦上离下艮，山上有火，象征行旅、寄居。卦辞「小亨，旅贞吉」，说明旅途之中守正则可小有亨通。研习此卦，重在谦柔谨慎、随遇而安，留意旅途中的变动。",
+      "level": "MIXED",
+      "keywords": [
+        "旅行",
+        "外出",
+        "寄居",
+        "谨慎"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第56卦·旅·卦辞",
+          "lineStart": 627,
+          "lineEnd": 627,
+          "quote": "小亨．旅贞吉．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·42、火山旅",
+          "lineStart": 125,
+          "lineEnd": 125,
+          "quote": "可引申为旅游、外出、旅行等。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·42、火山旅",
+          "lineStart": 126,
+          "lineEnd": 126,
+          "quote": "鸟焚巢之课，乐极生悲之象”。"
+        }
+      ]
+    },
+    "5-5": {
+      "key": "5-5",
+      "kingWenNumber": 57,
+      "name": "巽",
+      "fullName": "巽为风",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "binary": "011011",
+      "guaci": "小亨．利有攸往．利见大人．",
+      "guaciSourceLines": [
+        638
+      ],
+      "summary": "巽顺而入，谦逊渐进，宜柔顺沟通、申明意愿。",
+      "plainText": "巽卦上下皆巽，随风相随，象征巽顺、进入。卦辞「小亨，利有攸往，利见大人」，说明以柔顺谦逊之道行事，可小有亨通并利于有所前往。研习此卦，重在柔顺沟通、循序渐进。",
+      "level": "FAIR",
+      "keywords": [
+        "巽顺",
+        "谦逊",
+        "渗透",
+        "渐进"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第57卦·巽·卦辞",
+          "lineStart": 638,
+          "lineEnd": 638,
+          "quote": "小亨．利有攸往．利见大人．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·33、巽为风",
+          "lineStart": 104,
+          "lineEnd": 104,
+          "quote": "谦逊、进入、风，无孔不入、经济"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·33、巽为风",
+          "lineStart": 105,
+          "lineEnd": 105,
+          "quote": "求财求利。”风行草僵之封，上行下效之象“。"
+        }
+      ]
+    },
+    "2-2": {
+      "key": "2-2",
+      "kingWenNumber": 58,
+      "name": "兑",
+      "fullName": "兑为泽",
+      "upperTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110110",
+      "guaci": "亨．利贞．",
+      "guaciSourceLines": [
+        646
+      ],
+      "summary": "喜悦和悦，朋友讲习，宜以诚相悦、言语得体。",
+      "plainText": "兑卦上下皆兑，丽泽相济，象征喜悦、言说。卦辞「亨，利贞」，说明喜悦须出于正道方可亨通。研习此卦，重在以诚相悦、朋友讲习，言语得体而和乐。",
+      "level": "GOOD",
+      "keywords": [
+        "喜悦",
+        "交流",
+        "和悦",
+        "讲习"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第58卦·兑·卦辞",
+          "lineStart": 58,
+          "lineEnd": 58,
+          "quote": "亨．利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·57、兑为泽",
+          "lineStart": 159,
+          "lineEnd": 159,
+          "quote": "喜悦、取悦，残缺、缺少，泽中水滋润万物。"
+        }
+      ]
+    },
+    "5-6": {
+      "key": "5-6",
+      "kingWenNumber": 59,
+      "name": "涣",
+      "fullName": "风水涣",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010011",
+      "guaci": "亨．王假有庙．利涉大川．利贞．",
+      "guaciSourceLines": [
+        657
+      ],
+      "summary": "涣散离散，重整聚合，宜凝聚人心、化解隔阂。",
+      "plainText": "涣卦上巽下坎，风行水上，象征涣散、离散。卦辞「亨。王假有庙，利涉大川，利贞」，说明涣散之时可借共同信念重新凝聚。研习此卦，重在凝聚人心、化解隔阂，虽散而可复聚。",
+      "level": "MIXED",
+      "keywords": [
+        "涣散",
+        "离散",
+        "凝聚",
+        "重整"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第59卦·涣·卦辞",
+          "lineStart": 657,
+          "lineEnd": 657,
+          "quote": "亨．王假有庙．利涉大川．利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·46、风水涣",
+          "lineStart": 134,
+          "lineEnd": 134,
+          "quote": "涣散，冰溶解、破裂、离散。虽散还可重新聚合。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·46、风水涣",
+          "lineStart": 136,
+          "lineEnd": 136,
+          "quote": "大风吹物之象”。"
+        }
+      ]
+    },
+    "6-2": {
+      "key": "6-2",
+      "kingWenNumber": 60,
+      "name": "节",
+      "fullName": "水泽节",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110010",
+      "guaci": "亨．苦节不可贞．",
+      "guaciSourceLines": [
+        669
+      ],
+      "summary": "节制有度，制度规范，宜适度节制、过犹不及。",
+      "plainText": "节卦上坎下兑，泽上有水，象征节制、规范。卦辞「亨。苦节不可贞」，说明节制有度则亨，过分苛刻的节制则不可持久。研习此卦，重在适度节制、建立规范，避免过与不及。",
+      "level": "MIXED",
+      "keywords": [
+        "节制",
+        "节约",
+        "规范",
+        "适度"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第60卦·节·卦辞",
+          "lineStart": 669,
+          "lineEnd": 669,
+          "quote": "亨．苦节不可贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·10、水泽节",
+          "lineStart": 37,
+          "lineEnd": 37,
+          "quote": "有竹节、一段段分开、止意，节制、节约。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·10、水泽节",
+          "lineStart": 39,
+          "lineEnd": 39,
+          "quote": "之卦，寒暑有节之象”。"
+        }
+      ]
+    },
+    "5-2": {
+      "key": "5-2",
+      "kingWenNumber": 61,
+      "name": "中孚",
+      "fullName": "风泽中孚",
+      "upperTrigram": {
+        "number": 5,
+        "name": "巽",
+        "symbol": "☴",
+        "binary": "011"
+      },
+      "lowerTrigram": {
+        "number": 2,
+        "name": "兑",
+        "symbol": "☱",
+        "binary": "110"
+      },
+      "binary": "110011",
+      "guaci": "豚鱼吉．利涉大川．利贞．",
+      "guaciSourceLines": [
+        680
+      ],
+      "summary": "中心诚信，信及豚鱼，宜以诚待人、信守约定。",
+      "plainText": "中孚卦上巽下兑，泽上有风，象征中心诚信。卦辞「豚鱼吉，利涉大川，利贞」，说明诚信之德可以感及微物，利于涉险成事。研习此卦，重在以诚待人、信守约定。",
+      "level": "GOOD",
+      "keywords": [
+        "诚信",
+        "信任",
+        "约定",
+        "感化"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第61卦·中孚·卦辞",
+          "lineStart": 680,
+          "lineEnd": 680,
+          "quote": "豚鱼吉．利涉大川．利贞．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·23、风泽中孚",
+          "lineStart": 79,
+          "lineEnd": 79,
+          "quote": "中正，孚指信服；忠信之意。”鹤呜子和之卦，事有定期之象“。"
+        }
+      ]
+    },
+    "4-7": {
+      "key": "4-7",
+      "kingWenNumber": 62,
+      "name": "小过",
+      "fullName": "雷山小过",
+      "upperTrigram": {
+        "number": 4,
+        "name": "震",
+        "symbol": "☳",
+        "binary": "100"
+      },
+      "lowerTrigram": {
+        "number": 7,
+        "name": "艮",
+        "symbol": "☶",
+        "binary": "001"
+      },
+      "binary": "001100",
+      "guaci": "亨．利贞．可小事．不可大事．飞鸟遗之音．不宜上．宜下．大吉．",
+      "guaciSourceLines": [
+        691,
+        692
+      ],
+      "summary": "小有过越，宜下不宜上，宜谨守小节、量力而行。",
+      "plainText": "小过卦上震下艮，山上有雷，象征小有过越。卦辞「可小事，不可大事……不宜上，宜下」，提示此时宜做小事、宜谦下而不宜高攀。研习此卦，重在谨守小节、量力而行。",
+      "level": "MIXED",
+      "keywords": [
+        "小过",
+        "谨慎",
+        "谦下",
+        "小节"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第62卦·小过·卦辞",
+          "lineStart": 691,
+          "lineEnd": 691,
+          "quote": "亨．利贞．可小事．不可大事．飞鸟遗之音．不宜上．宜下．大"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·63、雷山小过",
+          "lineStart": 172,
+          "lineEnd": 172,
+          "quote": "小的过度、过错。"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·63、雷山小过",
+          "lineStart": 173,
+          "lineEnd": 173,
+          "quote": "爻像翅膀，象似飞鸟。“飞鸟遗音之卦，上逆下顺之象”。占卦宜下不宜上。"
+        }
+      ]
+    },
+    "6-3": {
+      "key": "6-3",
+      "kingWenNumber": 63,
+      "name": "既济",
+      "fullName": "水火既济",
+      "upperTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "lowerTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "binary": "101010",
+      "guaci": "亨小．利贞．初吉．终乱．",
+      "guaciSourceLines": [
+        701
+      ],
+      "summary": "事已成济，初吉终乱，宜慎终如始、防微杜渐。",
+      "plainText": "既济卦上坎下离，水在火上，水火相交为用，象征事已成济。卦辞「亨小，利贞。初吉，终乱」，说明成功之后尤须守正，防止由盛转衰。研习此卦，重在慎终如始、思患预防。",
+      "level": "MIXED",
+      "keywords": [
+        "完成",
+        "守成",
+        "防患",
+        "慎终"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第63卦·既济·卦辞",
+          "lineStart": 701,
+          "lineEnd": 701,
+          "quote": "亨小．利贞．初吉．终乱．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·12、水火既济",
+          "lineStart": 45,
+          "lineEnd": 45,
+          "quote": "《既济》是已经成功之意"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·12、水火既济",
+          "lineStart": 46,
+          "lineEnd": 46,
+          "quote": "课，阴阳配合之象”。"
+        }
+      ]
+    },
+    "3-6": {
+      "key": "3-6",
+      "kingWenNumber": 64,
+      "name": "未济",
+      "fullName": "火水未济",
+      "upperTrigram": {
+        "number": 3,
+        "name": "离",
+        "symbol": "☲",
+        "binary": "101"
+      },
+      "lowerTrigram": {
+        "number": 6,
+        "name": "坎",
+        "symbol": "☵",
+        "binary": "010"
+      },
+      "binary": "010101",
+      "guaci": "亨．小狐汔济．濡其尾．无攸利．",
+      "guaciSourceLines": [
+        712
+      ],
+      "summary": "事未成济，变化酝酿，宜审慎推进、善始善终。",
+      "plainText": "未济卦上离下坎，火在水上，水火不交，象征事未成济。卦辞「小狐汔济，濡其尾，无攸利」，以小狐渡河为喻，提示接近完成时尤须谨慎。研习此卦，重在审慎推进、善始善终，未来仍有可为。",
+      "level": "MIXED",
+      "keywords": [
+        "未完成",
+        "过渡",
+        "酝酿",
+        "审慎"
+      ],
+      "citations": [
+        {
+          "source": "卦辞.txt",
+          "section": "周易第64卦·未济·卦辞",
+          "lineStart": 712,
+          "lineEnd": 712,
+          "quote": "亨．小狐汔济．濡其尾．无攸利．"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·44、火水未济",
+          "lineStart": 130,
+          "lineEnd": 130,
+          "quote": "未完成，全部爻位不正"
+        },
+        {
+          "source": "64卦卦名信息含义.txt",
+          "section": "卦名信息含义·44、火水未济",
+          "lineStart": 131,
+          "lineEnd": 131,
+          "quote": "满希望。属“碣海求珠之卦，忧中望喜之象”。"
+        }
+      ]
+    }
+  }
+}

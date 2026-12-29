@@ -663,3 +663,243 @@ export interface SanmingTopicsSection {
   conclusions: SanmingConclusion[]
   notices?: string[]
 }
+
+/* 《梅花易数》（POST /api/v1/meihua/divine 与 /api/v1/meta/meihua/*） */
+export type MeihuaMethod = 'TIME' | 'NUMBER' | 'TEXT' | 'DIRECTION' | 'MANUAL'
+/** 先天八卦代码：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八 */
+export type MeihuaTrigramCode = 'QIAN' | 'DUI' | 'LI' | 'ZHEN' | 'XUN' | 'KAN' | 'GEN' | 'KUN'
+/** 后天方位 */
+export type MeihuaDirection = 'NW' | 'W' | 'S' | 'E' | 'SE' | 'N' | 'NE' | 'SW'
+export type MeihuaElement = 'WOOD' | 'FIRE' | 'EARTH' | 'METAL' | 'WATER'
+export type MeihuaPosition = 'UPPER' | 'LOWER'
+/** 体用生克：以体卦五行为主 */
+export type MeihuaRelation = 'TI_KE_YONG' | 'YONG_KE_TI' | 'TI_SHENG_YONG' | 'YONG_SHENG_TI' | 'BI_HE'
+/** 卦气旺衰（原典只分旺、衰，其余记平） */
+export type MeihuaStrength = 'WANG' | 'SHUAI' | 'PING'
+export type MeihuaSeason = 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER' | 'EARTH_MONTH'
+/** 行坐立等自身动静（querent.posture） */
+export type MeihuaWaiyingState = 'WALKING' | 'RUNNING' | 'STANDING' | 'SITTING' | 'LYING'
+export type MeihuaWaiyingColor = 'GREEN' | 'RED' | 'YELLOW' | 'WHITE' | 'BLACK'
+
+export interface MeihuaRequest {
+  method: MeihuaMethod
+  /** 专题代码，如 GENERAL、WEALTH；见 GET /meta/meihua/topics */
+  topic: string
+  /** 起卦时刻，YYYY-MM-DDTHH:mm（北京时间）；缺省为当前时刻 */
+  datetime?: string | null
+  num1?: number | null
+  num2?: number | null
+  num3?: number | null
+  /** 字占：1–20 字（后端 @Size(min=1, max=20)） */
+  text?: string | null
+  objectTrigram?: MeihuaTrigramCode | null
+  direction?: MeihuaDirection | null
+  upperTrigram?: MeihuaTrigramCode | null
+  lowerTrigram?: MeihuaTrigramCode | null
+  /** 1–6，自下而上 */
+  movingLine?: number | null
+  /** 月建地支，如「子」 */
+  monthBranch?: string | null
+  waiyingState?: MeihuaWaiyingState | null
+  waiyingDirection?: MeihuaDirection | null
+  waiyingColor?: MeihuaWaiyingColor | null
+  question?: string | null
+}
+
+export interface MeihuaCitation {
+  book: string
+  chapter: string
+  lineStart: number
+  lineEnd: number
+  quote: string
+  note?: string | null
+  source?: string | null
+}
+
+export interface MeihuaConclusion {
+  ruleId?: string | null
+  title: string
+  text: string
+  plainText?: string | null
+  polarity?: Polarity | null
+  level?: string | null
+  tags?: string[] | null
+  category?: string | null
+  citations?: MeihuaCitation[] | null
+}
+
+export interface MeihuaTrigram {
+  code: MeihuaTrigramCode | string
+  number: number
+  name: string
+  symbol?: string | null
+  /** 三爻自下而上，1 阳 0 阴 */
+  binary?: string | null
+  element: MeihuaElement | string
+  elementName?: string | null
+  houtianDirection?: string | null
+  nature?: string | null
+  familyRole?: string | null
+}
+
+export interface MeihuaHexagram {
+  /** `{上卦先天数}-{下卦先天数}` */
+  key?: string | null
+  name: string
+  fullName: string
+  kingWenNumber?: number | null
+  upperTrigram: MeihuaTrigram
+  lowerTrigram: MeihuaTrigram
+  /** 六爻自下而上，1 阳 0 阴 */
+  lines: number[]
+  guaci?: string | null
+  summary?: string | null
+  plainText?: string | null
+  level?: string | null
+}
+
+export interface MeihuaTiYongRelation {
+  code: MeihuaRelation | string
+  name: string
+  level?: string | null
+  text?: string | null
+}
+
+export interface MeihuaMonthSeason {
+  monthBranch: string
+  term: MeihuaSeason | string
+  name: string
+  rulingElement?: MeihuaElement | string | null
+  tiStrength: MeihuaStrength | string
+  tiStrengthName?: string | null
+  yongStrength: MeihuaStrength | string
+  yongStrengthName?: string | null
+}
+
+export interface MeihuaChart {
+  movingLine: number
+  tiPosition: MeihuaPosition | string
+  yongPosition: MeihuaPosition | string
+  tiTrigram: MeihuaTrigram
+  yongTrigram: MeihuaTrigram
+  tiYongRelation: MeihuaTiYongRelation
+  monthSeason: MeihuaMonthSeason
+  benGua: MeihuaHexagram
+  huGua: MeihuaHexagram
+  bianGua: MeihuaHexagram
+  /** 变卦中发生变化的三爻卦相对体卦的关系 */
+  bianRelation?: MeihuaTiYongRelation | null
+  huTiRelation?: MeihuaTiYongRelation | null
+  huYongRelation?: MeihuaTiYongRelation | null
+  /** 纯乾、纯坤互卦取自变卦 */
+  huFromBian?: boolean | null
+  notes?: string[] | null
+}
+
+export interface MeihuaLunarInfo {
+  solarDateTime?: string | null
+  lunarYear?: number | null
+  lunarMonth?: number | null
+  lunarDay?: number | null
+  leap?: boolean | null
+  lunarText?: string | null
+  yearGanZhi?: string | null
+  monthGanZhi?: string | null
+  dayGanZhi?: string | null
+  hourGanZhi?: string | null
+  yearNum?: number | null
+  monthNum?: number | null
+  dayNum?: number | null
+  hourNum?: number | null
+  hourName?: string | null
+  monthBranch?: string | null
+}
+
+export interface MeihuaSection {
+  key: string
+  title: string
+  conclusions: MeihuaConclusion[]
+  notes?: string[] | null
+}
+
+/** 后端 `Meihua.Sections`：四个分区均为断语数组 */
+export interface MeihuaSections {
+  tiYong: MeihuaConclusion[]
+  topicReadings: MeihuaConclusion[]
+  yingqi: MeihuaConclusion[]
+  waiying: MeihuaConclusion[]
+}
+
+/** 后端 `Meihua.Insight`：除 trigram 对象外，还平铺了 code/name/number 等卦信息 */
+export interface MeihuaTrigramInsight {
+  role: 'TI' | 'YONG' | string
+  roleName?: string | null
+  trigram?: MeihuaTrigram | null
+  code?: MeihuaTrigramCode | string | null
+  number?: number | null
+  name?: string | null
+  symbol?: string | null
+  element?: MeihuaElement | string | null
+  elementName?: string | null
+  direction?: string | null
+  season?: string | null
+  nature?: string | null
+  familyRole?: string | null
+  categories?: Record<string, string[]> | null
+  text?: string | null
+  plainText?: string | null
+  citations?: MeihuaCitation[] | null
+}
+
+/** 后端 `Meihua.Insights`：{ ti, yong } */
+export interface MeihuaTrigramInsights {
+  ti: MeihuaTrigramInsight | null
+  yong: MeihuaTrigramInsight | null
+}
+
+export interface MeihuaResult {
+  ruleSetVersion: string
+  method: MeihuaMethod | string
+  methodName?: string | null
+  topic: string
+  topicTitle: string
+  question?: string | null
+  castTime?: string | null
+  lunarInfo?: MeihuaLunarInfo | string | null
+  chart: MeihuaChart
+  sections: MeihuaSections
+  trigramInsights?: MeihuaTrigramInsights | null
+  castingNotes?: string[] | null
+  disclaimer?: string | null
+}
+
+export interface MeihuaTopicInfo {
+  topicCode?: string
+  code?: string
+  id?: string
+  topic?: string
+  title?: string
+  name?: string
+  order?: number | null
+  chapter?: string | null
+  usesTiYong?: boolean | null
+  plainText?: string | null
+  ruleCount?: number | null
+}
+
+export interface MeihuaTrigramInfo extends MeihuaTrigram {
+  yinYang?: string | null
+  xiantianDirection?: string | null
+  season?: string | null
+  categories?: Record<string, string[]> | null
+  text?: string | null
+  plainText?: string | null
+  citations?: MeihuaCitation[] | null
+}
+
+export interface MeihuaVersion {
+  ruleSetVersion?: string
+  version?: string
+  ruleCount?: number
+  loadedAt?: string
+}

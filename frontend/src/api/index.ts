@@ -49,6 +49,14 @@ export const xiaoliurenApi = {
   divine: (data: T.XlrRequest) => request<T.XlrResult>({ method: 'POST', url: '/xiaoliuren/divine', data, anonymous: true, silent: true }),
 }
 
+export const meihuaApi = {
+  /** 《梅花易数》起卦与体用研习 */
+  divine: (data: T.MeihuaRequest) => request<T.MeihuaResult>({ method: 'POST', url: '/meihua/divine', data, anonymous: true, silent: true }),
+  version: () => request<T.MeihuaVersion>({ method: 'GET', url: '/meta/meihua/version', anonymous: true, silent: true }),
+  topics: () => request<T.MeihuaTopicInfo[]>({ method: 'GET', url: '/meta/meihua/topics', anonymous: true, silent: true }),
+  trigrams: () => request<T.MeihuaTrigramInfo[]>({ method: 'GET', url: '/meta/meihua/trigrams', anonymous: true, silent: true }),
+}
+
 export const profileApi = {
   list: (params: { keyword?: string; page?: number; size?: number } = {}, config: { silent?: boolean } = {}) =>
     owned<T.Page<T.Profile>>({ method: 'GET', url: '/profiles', params, silent: config.silent }),

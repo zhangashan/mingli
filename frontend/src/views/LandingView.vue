@@ -68,6 +68,17 @@ const SYSTEMS: SystemCard[] = [
     cta: '进入三命通会',
     to: { path: '/bazi', query: { topic: 'SANMING' } },
   },
+  {
+    seal: '梅花',
+    tone: '',
+    badge: '新增',
+    title: '梅花易数',
+    subtitle: '《梅花易数》 · 本卦 · 互卦 · 变卦',
+    desc: '宋·邵雍所传，以先天八卦数起卦，分时间、数字、字占、方位物象与手动排卦 5 种起卦方式，观三卦演变、辨体用生克与卦气旺衰，覆盖 18 类专题与综合研习。',
+    highlights: ['5 种起卦方式', '三卦卦画与体用徽章', '401 条规则 · 八卦万物类象'],
+    cta: '进入梅花易数',
+    to: '/meihua',
+  },
 ]
 
 interface QuickTopic {
@@ -88,6 +99,7 @@ const QUICK_TOPICS: QuickTopic[] = [
   { glyph: '迁', title: '迁移外出', desc: '驿马动象、远行发展与异地缘', to: { path: '/bazi', query: { topic: 'MIGRATION' } } },
   { glyph: '三命', title: '三命通会参考', desc: '日时断、纳音五行与特殊外格古法条文', to: { path: '/bazi', query: { topic: 'SANMING' } } },
   { glyph: '掌', title: '小六壬速览', desc: '大安留连速喜，掌诀对照研习', to: '/xiaoliuren', accent: 'gold' },
+  { glyph: '梅花', title: '梅花易数', desc: '本卦、互卦、变卦与体用生克研习', to: '/meihua' },
 ]
 
 interface ClassicBook {
@@ -141,6 +153,13 @@ const CLASSICS: ClassicBook[] = [
     title: '《三命通会》',
     author: '明 · 万民英 著',
     summary: '已接入 1,815 条古籍规则：六十甲子日时断、纳音五行、特殊外格独立参考，并增强各八字专项的文献对照。',
+  },
+  {
+    seal: '梅花',
+    tone: '',
+    title: '《梅花易数》',
+    author: '宋 · 邵雍 撰',
+    summary: '先天八卦数起卦，本卦、互卦、变卦与体用生克，401 条规则，附八卦万物类象与六十四卦辞典。',
   },
 ]
 
@@ -233,6 +252,10 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
           <RouterLink :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
             <span>《三命通会》</span>
           </RouterLink>
+          <RouterLink to="/meihua" class="cta-gold serif">
+            <Icon name="plum" :size="18" />
+            <span>梅花易数</span>
+          </RouterLink>
         </div>
       </div>
       <div class="hero-side serif" aria-hidden="true">
@@ -244,8 +267,8 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
     <section class="section" aria-labelledby="sec-systems">
       <header class="sec-head">
         <div>
-          <h2 id="sec-systems" class="sec-title">四大研习体系</h2>
-          <p class="sec-sub">格局扶抑、月令调候与马前掌诀各有专书，互为参照</p>
+          <h2 id="sec-systems" class="sec-title">五大研习体系</h2>
+          <p class="sec-sub">格局扶抑、月令调候、三命古法、马前掌诀与梅花体用各有专书，互为参照</p>
         </div>
       </header>
       <div class="systems-grid">
@@ -535,9 +558,10 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 /* 2. 三大推算体系 */
 .systems-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
+.systems-grid .system-card { grid-column: span 2; }
 .system-card {
   display: flex;
   flex-direction: column;
@@ -795,7 +819,10 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 
 /* Responsive */
 @media (max-width: 1060px) {
-  .systems-grid, .classics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .systems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .systems-grid .system-card { grid-column: auto; }
+  .systems-grid .system-card:last-child { grid-column: 1 / -1; }
+  .classics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topics-grid, .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -810,6 +837,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
   .mag-wrap { width: 100%; }
   .cta-primary, .cta-jade, .cta-gold { width: 100%; min-height: 44px; }
   .systems-grid, .classics-grid, .personal-grid { grid-template-columns: minmax(0, 1fr); }
+  .systems-grid .system-card:last-child { grid-column: auto; }
   .topics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .topic-card { padding: 12px; gap: 10px; }
   .topic-glyph { width: 34px; height: 34px; font-size: 15px; }
