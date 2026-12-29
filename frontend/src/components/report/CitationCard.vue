@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SaveFavoriteButton from '@/components/retention/SaveFavoriteButton.vue'
 import { computed } from 'vue'
 import type { Citation } from '@/api'
 
@@ -41,6 +42,7 @@ const lines = computed(() => (props.citation.lineStart === props.citation.lineEn
       <span v-if="volume" class="dot" aria-hidden="true">·</span>
       <span class="chapter">{{ citation.chapter }}</span>
       <span class="lines">{{ lines }}</span>
+      <SaveFavoriteButton v-if="!hidden && quote" kind="CLASSIC" :content="quote" :source-label="[title.text, citation.chapter].filter(Boolean).join(' · ')" />
     </figcaption>
     <blockquote v-if="!hidden && quote" class="serif">{{ quote }}</blockquote>
     <p v-if="citation.note" class="note">注：{{ citation.note }}</p>

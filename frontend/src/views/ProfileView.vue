@@ -5,6 +5,11 @@ import AccountPanel from '@/components/profile/AccountPanel.vue'
 import ProfileList from '@/components/profile/ProfileList.vue'
 import RecordList from '@/components/profile/RecordList.vue'
 import QuotaSummary from '@/components/quota/QuotaSummary.vue'
+import RetentionHub from '@/components/retention/RetentionHub.vue'
+import HistoryPanel from '@/components/retention/HistoryPanel.vue'
+import FavoritesPanel from '@/components/retention/FavoritesPanel.vue'
+import NotesPanel from '@/components/retention/NotesPanel.vue'
+import CheckinPanel from '@/components/retention/CheckinPanel.vue'
 import Icon from '@/components/ui/Icon.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
@@ -14,6 +19,10 @@ const TABS = [
   { key: 'profiles', label: '命盘档案' },
   { key: 'history', label: '测算记录' },
   { key: 'favorites', label: '收藏夹' },
+  { key: 'timeline', label: '测算历史' },
+  { key: 'clips', label: '我的收藏' },
+  { key: 'notes', label: '个人笔记' },
+  { key: 'checkin', label: '每日签到' },
 ] as const
 const route = useRoute()
 const router = useRouter()
@@ -40,9 +49,14 @@ onMounted(() => {
     </div>
     <template v-if="tab === 'account'">
       <QuotaSummary />
+      <RetentionHub @go="go" />
       <AccountPanel />
     </template>
     <ProfileList v-else-if="tab === 'profiles'" />
+    <HistoryPanel v-else-if="tab === 'timeline'" />
+    <FavoritesPanel v-else-if="tab === 'clips'" />
+    <NotesPanel v-else-if="tab === 'notes'" />
+    <CheckinPanel v-else-if="tab === 'checkin'" />
     <RecordList v-else :key="tab" :favorites-only="tab === 'favorites'" />
   </div>
 </template>
@@ -51,5 +65,5 @@ onMounted(() => {
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--muted); font-family: var(--serif); font-size: 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tabs button[aria-selected="true"] { color: var(--cinnabar); border-bottom-color: var(--cinnabar); font-weight: 600; }
-@media (max-width: 860px) { .tabs button { flex: 1; padding: 0 6px; font-size: 15px; } }
+@media (max-width: 860px) { .tabs button { flex: 1 0 auto; padding: 0 10px; font-size: 15px; white-space: nowrap; } }
 </style>

@@ -12,6 +12,7 @@ import { useReadingStore } from '@/stores/reading'
 import { useUiStore } from '@/stores/ui'
 import { GENDER_TEXT, RELATION_TEXT, profilePillarsText } from '@/utils/bazi'
 import FilterBar from './FilterBar.vue'
+import NoteEditor from '@/components/retention/NoteEditor.vue'
 import Pager from './Pager.vue'
 import PillarsText from './PillarsText.vue'
 
@@ -152,6 +153,7 @@ function edit(p: Profile) {
       <div v-if="more" class="stack">
         <button v-if="!more.isDefault" type="button" class="btn" @click="setDefault(more)">设为本人默认命盘</button>
         <RouterLink :to="{ path: '/profile', query: { tab: 'history', profileId: String(more.id) } }" class="btn" @click="more = null">查看该命盘的测算记录</RouterLink>
+        <NoteEditor target-type="PROFILE" :target-id="more.id" compact />
         <HoldButton label="长按 1.5 秒删除档案" @confirm="remove(more)" />
         <p class="muted small">删除档案不会删除已有的测算记录。</p>
       </div>

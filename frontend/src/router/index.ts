@@ -21,6 +21,8 @@ const router = createRouter({
         { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
         { path: 'invite', name: 'invite', component: () => import('@/views/InviteView.vue'), meta: { title: '我的邀请' } },
         { path: 'profile', name: 'profile', component: () => import('@/views/ProfileView.vue'), meta: { title: '个人中心' } },
+        { path: 'history/:id(\\d+)', name: 'history-detail', component: () => import('@/views/HistoryDetailView.vue'), meta: { title: '测算历史详情' } },
+        { path: 'almanac', name: 'almanac', component: () => import('@/views/AlmanacView.vue'), meta: { title: '干支历与节气' } },
         { path: 'about', name: 'about', component: () => import('@/views/AboutView.vue'), meta: { title: '典籍依据' } },
         { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { title: '管理后台', requiresAuth: true } },
       ],
