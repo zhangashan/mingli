@@ -49,8 +49,8 @@
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }`，默认 99 / 3 / 30 / 10 / 5；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 pdf-report 分支 26346d2 契约 6.4 / 6.5）目前联调后端 7d24573 尚未返回，响应中没有该字段时前端显示默认值 1 并标注「需 PDF 报告后端合并后生效」；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放；`invitePendingCap`（2d41a5d 新增）为每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，默认 30，0–10000，达到后新邀请记为 `PENDING_LIMIT` |
-| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`invitePendingCap` 须为 0–10000 的整数；`reportPdfCost` 须为 0–1000 的整数，PUT 照常带上该字段；7d24573 会忽略未知字段并返回 200（已实测）；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
+| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost }`，默认 99 / 3 / 30 / 10 / 5 / 30 / 1；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 `docs/api-contract.md` 6.4 / 6.5）；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放；`invitePendingCap`（2d41a5d 新增）为每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，默认 30，0–10000，达到后新邀请记为 `PENDING_LIMIT` |
+| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`invitePendingCap` 须为 0–10000 的整数；`reportPdfCost` 须为 0–1000 的整数；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
 | 已上线 | GET | `/admin/quotas` | query：`keyword?`（用户名、昵称、手机号、邀请码）、`page`、`size` | `{ items: AdminUserQuota[], total, page, size }` |
 | 已上线 | GET | `/admin/users/{id}/quota` | — | `{ user: AdminUserQuota, rewardsEarned, inviter: AdminInvite \| null, ledger: AdminLedgerEntry[] }`，`ledger` 为最近 50 条 |
 | 已上线 | POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`：`delta` 为 ±100000 内非零整数，`reason` 必填且不超过 200 字，调整后不得为负；写审计 `ADJUST_QUOTA` | 调整后的用户详情（同 GET `/admin/users/{id}/quota`） |
@@ -238,7 +238,7 @@ proposal 补充：
 
 页面 `/announcements`：按钮按状态启用——发布仅 DRAFT / OFFLINE，下线仅 PUBLISHED，删除仅 DRAFT。`/content` 页去掉旧的单条公告开关和文案，改为跳转 `/announcements` 的提示；保存站点配置时不再提交 `announcementEnabled` / `announcementText`（后端对未传字段保持原值），维护模式和开放注册不变。旧字段在 `GET /site/public-config` 中继续返回，兼容一个版本。
 
-## 11. 留言反馈（已上线，留存后端 1148115 契约第 8 节）
+## 11. 留言反馈（已上线，`docs/api-contract.md` 第 12 节）
 
 前缀 `/api/v1`，后台接口需 ADMIN。用户站提交接口 `POST /feedback`，请求 `{ type, content, contact? }`。
 
@@ -256,7 +256,7 @@ proposal 补充：
 
 与最初需求的差异：备注字段是驼峰 `adminNote`，不是 `admin_note`；用户信息由后端合并为 `submitter`，前端直接显示，不再自行脱敏设备号；备注上限按契约为 1000 字，不是最初的 500 字。mock 开关 `VITE_FEEDBACK_MOCK` 和 mock 层已删除。
 
-## 12. 签到配置（已上线，留存后端 1148115 契约 7.6）
+## 12. 签到配置（已上线，`docs/api-contract.md` 11.6）
 
 需 ADMIN。放在站点配置页（`/site-config`）底部单独一块。
 

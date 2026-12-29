@@ -53,6 +53,22 @@
 | 500 | 50001 | 服务器内部错误 |
 | 500 | 50002 | 规则库加载或校验失败 |
 | 504 | 50401 | 深度报告生成超时（不扣次） |
+| 400 | 40007 | 礼品码无效或不可用 |
+| 403 | 40300 | 需要管理员权限 |
+| 403 | 40302 | 注册已关闭 |
+| 403 | 40303 | 账号已被禁用，请联系管理员 |
+| 403 | 40306 | 该功能暂未开放 |
+| 403 | 40307 | 账号已注销，无法继续使用 |
+| 403 | 40308 | 签到功能暂未开放 |
+| 403 | 40309 | 不能调整自己账号的次数 |
+| 409 | 40902 | 该手机号已注册，请直接登录或更换手机号 |
+| 409 | 40903 | 当前设备已注册过账号，每个设备仅限注册一个账号，请直接登录 |
+| 409 | 40904 | 命盘档案数量已达上限 |
+| 409 | 40905 | 只能删除草稿状态的公告，已发布的公告请先下线 |
+| 409 | 40906 | 当前公告状态不允许该操作 |
+| 409 | 40907 | 今天已经签到过了 |
+| 429 | 42902 | 今天已提交 5 条留言，请明天再试 |
+| 503 | 50301 | 系统正在维护中，请稍后再试。 |
 
 ### 1.3 鉴权
 
@@ -613,15 +629,15 @@
 - `sourced = false`：规则库无可用依据，只列 `facts`；`conclusion`、`plainText` 为 null，`ruleIds`、`citations` 为空，`note` 说明原因。
 - `links` 与 `facts` 按下标对应（仅 `RELATIONS`、`PALACE`）。`SANHE` 要求两盘合并后三字齐全，且任一方单独不齐；`PALACE` 中的 `SANHE` 表示两日支同属一组。
 - 没有关系时 `items` 为空，`emptyText` 给出说明。
-- 不输出分数、等级或吉凶评级。引文出处按 2.7 输出。结果不落库，不进入历史记录。
+- 不输出分数、等级或吉凶评级。引文出处按 2.7 输出。不写入 `fortune_records`；每次新提交成功后自动记入测算历史（`HEPAN`，见 11.1）。
 
 扣次：每次新提交扣 1 次（流水 `ref = hepan`），计算成功后才扣，并在响应头返回 `X-Reading-Pass`。该凭证绑定调用者与这一组命盘（区分甲乙顺序），携带后对同一组再次请求免扣。它与单盘凭证互不通用。详见 6.1。
 
-板块开关：归属 `BAZI` 板块。调用点为 `HepanController` 中的 `ModuleSwitch.require("BAZI")`，在扣次之前执行；开关尚未实现，目前一律放行。
+板块开关：归属 `BAZI` 板块，`HepanController` 在扣次之前调用 `ModuleSwitchService.require(BAZI)`，关闭时返回 403 / 40306。成功后记一条 BAZI 测算事件。
 
 ### 3.10 梅花易数 · 测字（规则库 meihua-1.1.0）
 
-依据《梅花易数》卷四、卷五测字部分，纯规则匹配输出。属梅花易数板块（`module` 为 `MEIHUA`）。`/meta/meihua/version` 的条数统计仍只计起卦规则，测字条数见 `GET /meihua/cezi/meta`。
+依据《梅花易数》卷四、卷五测字部分，纯规则匹配输出。属梅花易数板块（`module` 为 `MEIHUA`），两个接口都受 MEIHUA 板块开关控制（关闭时 403 / 40306），`POST /meihua/cezi` 成功后记一条 MEIHUA 测算事件。测字暂不记入测算历史。`/meta/meihua/version` 的条数统计仍只计起卦规则，测字条数见 `GET /meihua/cezi/meta`。
 
 | 方法与路径 | 鉴权 | 说明 |
 |---|---|---|
@@ -817,7 +833,7 @@ CREATE TABLE birthplaces (
 |---|---|---|
 | `X-Device-Id` | 请求 | 16–128 位可见 ASCII；游客计数与邀请防刷使用 |
 | `X-Quota-Remaining` | 响应 | 本次扣次后的剩余次数，未扣次时不返回 |
-| `X-Reading-Pass` | 双向 | 续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming`、`/readings/hepan`、`POST /meihua/cezi` 及 `GET /readings/{id}` 返回 |
+| `X-Reading-Pass` | 双向 | 续看凭证。`POST /readings`、`/readings/batch`、计次的 `/readings/sanming`、`/readings/hepan`、`POST /meihua/cezi` 、深度报告接口及 `GET /readings/{id}`、`GET /history/{id}` 返回 |
 
 续看凭证为 HMAC 签名，绑定调用者（用户或游客设备）与命盘（四柱、性别、出生时间）。在同一结果内切换专题、大运、流年、子女流派时携带则免扣，余额为 0 也可用。新提交的测算不要携带。凭证无效或命盘不同时按新测算处理。测字的凭证绑定输入的字、时间与可选项，切换专题免扣（见 3.10）。
 
@@ -828,7 +844,7 @@ CREATE TABLE birthplaces (
 用户身份只取自 JWT，这些接口不接受用户 ID。
 
 - `GET /quota`：`{ kind: "USER"|"GUEST", enabled, remaining, guestDailyLimit, resetAt, initialQuota, inviteReward }`。
-- `GET /quota/ledger?page=1&size=20`（需登录）：分页 `{ id, delta, balanceAfter, reason, reasonText, ref, note, createdAt }`。reason 为 `INITIAL_GRANT` / `READING` / `INVITE_REWARD` / `ADMIN_ADJUST`。后台调整的备注与操作人只对管理员可见。
+- `GET /quota/ledger?page=1&size=20`（需登录）：分页 `{ id, delta, balanceAfter, reason, reasonText, ref, note, createdAt }`。reason 为 `INITIAL_GRANT` / `READING` / `INVITE_REWARD` / `ADMIN_ADJUST` / `GIFT_CODE` / `CHECKIN`。后台调整的备注与操作人只对管理员可见。
 - `GET /quota/invites`（需登录）：`{ inviteCode, inviteUrl, invitePath, rewardPerInvite, invitedCount, rewardsEarned, invitees: [{ name, status, reward, registeredAt }] }`。返回已发放（`REWARDED`）、待发放（`PENDING`）和当日上限顺延（`DAILY_CAP`）的邀请，每条带 `status` 字段；不返回其他不发放状态。用户名脱敏，不返回被邀请人 ID，最多返回最近 100 条。`invitedCount`、`rewardsEarned` 仍只统计已发放的邀请。
 - `GET /invites/check?code=`（公开）：`{ valid }`，不透露邀请人信息。超限返回 429 / 42901。
 - `POST /auth/register` 新增可选 `inviteCode`。响应 `inviteApplied`：`null` 未填写，`true` 邀请生效，`false` 已注册但不满足奖励条件。
@@ -859,9 +875,7 @@ CREATE TABLE birthplaces (
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap }` |
-
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, reportPdfCost }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
@@ -879,7 +893,6 @@ CREATE TABLE birthplaces (
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
 | `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
 | `quota_invite_pending_cap`（API `invitePendingCap`） | 30 | 0–10000 | 每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，达到后新邀请记为 `PENDING_LIMIT`，不再发放 |
-
 | `report_pdf_cost`（API `reportPdfCost`） | 1 | 0–1000 | 每生成一份八字深度报告 PDF 消耗的次数，立即生效；0 表示免费 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
@@ -973,10 +986,10 @@ CREATE TABLE birthplaces (
 
 | 板块 | 受控接口 |
 |---|---|
-| BAZI | `POST /charts/calculate`、`POST /bazi/chart`、`POST /readings` 与 `POST /readings/batch` 中 topic 不是 TIAO_HOU 的请求、`GET /meta/topics`、`GET /meta/rules/version` |
+| BAZI | `POST /charts/calculate`、`POST /bazi/chart`、`POST /readings` 与 `POST /readings/batch` 中 topic 不是 TIAO_HOU 的请求、`GET /meta/topics`、`GET /meta/rules/version`、`POST /readings/hepan`、`POST /readings/deep-report/preview`、`/quote`、`/pdf` |
 | QIONGTONG | `POST /readings` 中 topic = TIAO_HOU；`POST /readings/batch` 的 topics 含 TIAO_HOU；`GET /meta/tiao-hou/matrix`、`GET /meta/tiao-hou/version` |
-| SANMING | `POST /readings/sanming`；`POST /readings`、`POST /readings/batch` 中 includeSanming = true；`GET /meta/sanming/version` |
-| MEIHUA | `POST /meihua/divine`、`GET /meta/meihua/version`、`/meta/meihua/topics`、`/meta/meihua/trigrams` |
+| SANMING | `POST /readings/sanming`；`POST /readings`、`POST /readings/batch` 及深度报告三个接口中 includeSanming = true；`GET /meta/sanming/version` |
+| MEIHUA | `POST /meihua/divine`、`GET /meihua/cezi/meta`、`POST /meihua/cezi`、`GET /meta/meihua/version`、`/meta/meihua/topics`、`/meta/meihua/trigrams` |
 | LIUYAO | `POST /liuyao/divine`、`GET /meta/liuyao/version`、`/meta/liuyao/topics`、`/meta/liuyao/reference` |
 | XIAOLIUREN | `POST /xiaoliuren/divine`、`GET /xiaoliuren/meta`、`GET /xiaoliuren/strokes` |
 
@@ -987,7 +1000,7 @@ CREATE TABLE birthplaces (
 ### 7.7 次数流水
 
 - `GET /api/v1/admin/quotas` 已返回 `status` 与 `createdAt`，本次未改动。
-- `GET /api/v1/admin/users/{id}/quota/ledger?page=&size=`（管理员）：`{ id, userId, change, balanceAfter, source, reason, operator, createdAt }`。source：REGISTER（初始赠送）、CONSUME（测算消耗）、INVITE_REWARD、GIFT_CODE、ADMIN_ADJUST。reason 为中文说明，后台调整时附备注。operator 为管理员用户名，系统行为为 null。用户不存在返回 404 / 40401。
+- `GET /api/v1/admin/users/{id}/quota/ledger?page=&size=`（管理员）：`{ id, userId, change, balanceAfter, source, reason, operator, createdAt }`。source：REGISTER（初始赠送）、CONSUME（测算消耗）、INVITE_REWARD、GIFT_CODE、CHECKIN（每日签到）、ADMIN_ADJUST。reason 为中文说明，后台调整时附备注。operator 为管理员用户名，系统行为为 null。用户不存在返回 404 / 40401。
 
 ### 7.8 V8 表结构
 
@@ -1098,18 +1111,19 @@ CREATE TABLE birthplaces (
 
 ---
 
-## 7. 留存功能（测算历史、收藏、个人笔记、每日签到、干支历与节气）
+## 11. 留存功能（测算历史、收藏、个人笔记、每日签到、干支历与节气）
 
 迁移：`V40__retention.sql`、`V41__retention_hepan.sql`（留存功能使用 V40–V49 区间）。
 
 身份只取自 JWT 或 `X-Guest-Token`，接口不接受用户 ID。除签到与后台配置外，登录用户与游客均可使用，且只能读写自己的数据：访问他人数据返回 403 / 40301，数据不存在返回 404 / 40401，未携带任何身份返回 401 / 40101。游客登录或注册后，其测算历史、收藏与笔记随游客归档转移到该用户。
 
-### 7.1 测算历史
+### 11.1 测算历史
 
-- 自动记录：`POST /readings`、`POST /readings/batch`（每个专项一条）、`POST /readings/sanming`、`POST /meihua/divine`、`POST /liuyao/divine`、`POST /xiaoliuren/divine` 成功后各记一条，保存输入摘要、结果摘要与结果快照；八字与穷通另保存 `recordId` 作为结果引用（原记录删除后 `recordId` 置为 null，历史仍可凭快照打开）。匿名调用不记录。记录失败不影响测算结果与扣次。
+- 自动记录：`POST /readings`、`POST /readings/batch`（每个专项一条）、`POST /readings/sanming`、`POST /meihua/divine`、`POST /liuyao/divine`、`POST /xiaoliuren/divine`、`POST /readings/hepan` 成功后各记一条，保存输入摘要、结果摘要与结果快照；八字与穷通另保存 `recordId` 作为结果引用（原记录删除后 `recordId` 置为 null，历史仍可凭快照打开）。匿名调用不记录。记录失败不影响测算结果与扣次。
 - 每人最多保留最近 500 条，超出时淘汰最旧的记录，并删除挂在其上的笔记。
 - `module`：`BAZI` 八字 / `SANMING` 三命通会 / `QIONGTONG` 穷通调候 / `MEIHUA` 梅花易数 / `LIUYAO` 六爻 / `XIAOLIUREN` 小六壬 / `HEPAN` 合盘。
-- **`HEPAN` 待接通**：枚举、存储字段 `partyASummary` / `partyBSummary`（甲乙两方输入摘要）与前端展示已预留；合盘接口 `POST /readings/hepan` 在 feature/hepan 分支，自动记录需在合并后接入。合盘的 `X-Reading-Pass` 绑定甲乙两张盘，重新打开合盘历史时补发该双盘凭证也待合并后接通；当前打开 HEPAN 历史只返回快照，不返回凭证。
+- `HEPAN`：`POST /readings/hepan`（见 3.9）每次新提交成功后自动记录，携带有效凭证续看时不重复记录。`partyASummary` / `partyBSummary` 为甲乙两方摘要，`input` 与 `result` 即该接口的请求与响应。重新打开时补发绑定甲乙两张盘的 `X-Reading-Pass`，与单盘凭证不通用。
+- 快照在写入前按测算接口同一套规则（2.7、2.8）改写，重新打开时原样返回。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -1117,7 +1131,7 @@ CREATE TABLE birthplaces (
 | GET | `/history/{id}` | 重新打开：返回保存时的快照 `{ ...列表项, recordAvailable, input, result, readingPass, createdAt }`，不重新计算、不扣次数。八字、穷通、三命会按现有机制补发 `X-Reading-Pass`（响应头与 `readingPass` 字段），可继续切换专题而不重复扣次。结果按输出匿名化口径返回 |
 | DELETE | `/history/{id}` | 删除该条历史及其笔记 |
 
-### 7.2 收藏
+### 11.2 收藏
 
 收藏某条结论或某段古籍原文，内容为快照文本。同一类型、相同内容重复收藏时返回已有收藏。每人最多 1000 条。
 
@@ -1128,7 +1142,7 @@ CREATE TABLE birthplaces (
 | GET | `/favorites/{id}` | 收藏详情 |
 | DELETE | `/favorites/{id}` | 取消收藏 |
 
-### 7.3 个人笔记
+### 11.3 个人笔记
 
 给一条测算历史（`HISTORY`）或一份命盘档案（`PROFILE`）写的私密笔记，仅本人可见。纯文本，最多 2000 字（按 Unicode 字符计），不支持 HTML：后端按原文保存并拒绝控制字符，前端只用文本插值展示。同一对象只保留一条笔记。删除历史或档案时一并删除其笔记。
 
@@ -1141,7 +1155,7 @@ CREATE TABLE birthplaces (
 | PUT | `/notes/{id}` | `{ content }`，修改 |
 | DELETE | `/notes/{id}` | 删除 |
 
-### 7.4 每日签到
+### 11.4 每日签到
 
 仅登录用户，游客返回 401 / 40101。按北京时间自然日每天一次；签到记录与次数入账在同一事务内，`(user_id, checkin_date)` 唯一约束保证并发时也只成功一次。奖励写入 `quota_ledger`，`reason = CHECKIN`（`reasonText` 为“每日签到”）。连续签到天数：昨天签过则加 1，否则从 1 开始。
 
@@ -1150,13 +1164,13 @@ CREATE TABLE birthplaces (
 | GET | `/checkin?month=YYYY-MM` | `{ enabled, reward, checkedInToday, streak, today, monthCheckins, monthDates, remaining }` |
 | POST | `/checkin` | `{ date, reward, streak, remaining }`。今日已签到返回 409 / 40907；签到关闭返回 403 / 40308 |
 
-### 7.5 干支历与节气
+### 11.5 干支历与节气
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/almanac?date=YYYY-MM-DD&time=HH:mm` | 公开。`date` 缺省为今天（北京时间）。返回 `{ date, weekday, lunarText, lunarYearGanzhi, lunarMonth, lunarDay, leapMonth, zodiac, year, month, day, currentTerm, nextTerm, previousTerm, yearTerms, monthDays, note }`，干支为 `{ ganZhi, gan, zhi }`，节气为 `{ name, time, jie }`。年柱以立春为界，月柱以节为界，日柱以 0 点为界；当天按当前时刻、其他日期按 12:00 判断所在节气，可用 `time` 指定。使用项目现有 6tail lunar 与 CalendarEngine。不包含神煞、宜忌、吉凶。日期超出 1900–2100 或格式错误返回 400 / 40001 |
 
-### 7.6 后台签到配置
+### 11.6 后台签到配置
 
 需 ADMIN，命名与校验方式参考 `/admin/quota-config`。
 
@@ -1167,7 +1181,7 @@ CREATE TABLE birthplaces (
 
 新增错误码：409 / 40907 今天已经签到过了；403 / 40308 签到功能暂未开放。
 
-### 7.7 游客留存数据清理
+### 11.7 游客留存数据清理
 
 - 定时任务每天 03:15（北京时间）执行一次，可用 `app.retention.guest-cleanup-cron` 调整，`app.retention.guest-cleanup-enabled=false` 可关闭。
 - 游客 30 天没有活动时，删除该游客的测算历史、收藏与笔记。「活动」以现有游客会话字段 `guest_sessions.last_seen_at` 判定：游客每次带令牌发起非只读请求都会刷新它，与游客令牌 30 天有效期顺延的口径一致。
@@ -1175,7 +1189,7 @@ CREATE TABLE birthplaces (
 - 只删除仍归属游客（`user_id` 为空）的数据；已登录账号的数据不受影响，游客登录后已转移到账号的数据也不会被清理。
 - 不需要新的数据库迁移。
 
-## 8. 留言反馈（私信式，不公开展示）
+## 12. 留言反馈（私信式，不公开展示）
 
 数据库迁移 `V50__feedback.sql`：表 `feedback`（id、user_id 游客为空、guest_device_id、ip、type、content、contact、status、admin_note、handled_by、handled_at、created_at），索引 `(user_id, id)`、`(status, created_at)`、`(guest_device_id, created_at)`、`(ip, created_at)`、`(created_at)`；另有锁表 `feedback_rate_lock`（单行 `global`），提交事务先对该行 `SELECT ... FOR UPDATE`，再统计当日条数并写入，保证并发提交不会超出每日上限。
 
@@ -1204,11 +1218,11 @@ CREATE TABLE birthplaces (
 新增错误码：429 / 42902 留言提交超出每日上限。校验失败沿用 400 / 40001。已全仓核对，42902 未被本分支及同事分支使用。
 
 
-## 7. 八字深度报告与 PDF 导出
+## 13. 八字深度报告与 PDF 导出
 
-把同一命盘的多个专题合成一份长报告。内容全部来自现有规则引擎，经 2.7 匿名化和 2.8 现代引文隐藏后输出，PDF 同样如此。不保存历史记录。
+把同一命盘的多个专题合成一份长报告。内容全部来自现有规则引擎，经 2.7 匿名化和 2.8 现代引文隐藏后输出，PDF 同样如此。不保存历史记录。三个接口都受 BAZI 板块开关控制，`includeSanming = true` 时还要求 SANMING 开启（见 7.6）。
 
-### 7.1 请求
+### 13.1 请求
 
 三个接口使用相同的请求体：
 
@@ -1225,7 +1239,7 @@ CREATE TABLE birthplaces (
 | decadeIndex | 大运步序（1 起），默认取 `targetYear` 所在大运，找不到时取第 1 步 |
 | includeSanming | 是否并入《三命通会》专题增强，默认 false（前端沿用报告页的开关） |
 
-### 7.2 接口
+### 13.2 接口
 
 **`POST /readings/deep-report/preview`** 响应 `data`：
 
@@ -1252,7 +1266,7 @@ CREATE TABLE birthplaces (
 | `X-Quota-Remaining` | 扣次后的余额，未扣次时不返回 |
 | `X-Reading-Pass` | 该命盘的续看凭证 |
 
-### 7.3 计费
+### 13.3 计费
 
 - 预览：与 `POST /readings` 相同，携带同一命盘的有效 `X-Reading-Pass` 免扣，否则扣 1 次并签发凭证。
 - 导出：每份扣 `report_pdf_cost` 次。**`X-Reading-Pass` 不免除导出费用**；付费导出（含免扣期内重复下载）后，响应会沿用或签发该命盘的续看凭证。
@@ -1262,7 +1276,7 @@ CREATE TABLE birthplaces (
 - 余额小于 `cost`：登录用户 403 / 40304，游客 403 / 40305。流水 `reason` 为 `READING`，`ref` 为 `report_pdf:<指纹前 16 位>`。
 - `cost = 0` 或 `QUOTA_ENABLED=false` 时免费，且不产生免扣记录。
 
-### 7.4 隐私、限流与错误
+### 13.4 隐私、限流与错误
 
 - PDF 含封面、目录、页码，每页页脚有免责提示。出生日期、出生地、起运信息只出现在命盘页。
 - 姓名、出生地及 PDF 全部文字中的 11 位手机号替换为「（号码已隐藏）」。文件名和 PDF 元数据不含姓名。
@@ -1273,6 +1287,7 @@ CREATE TABLE birthplaces (
 | 400 / 40001–40005 | 参数或出生信息无效 |
 | 403 / 40301、404 / 40401 | 档案不属于本人或不存在 |
 | 403 / 40304、40305 | 次数不足 |
+| 403 / 40306 | BAZI 板块关闭，或附加三命时 SANMING 板块关闭 |
 | 429 / 42901 | 超过并发或频率限制 |
 | 504 / 50401 | 生成超时 |
 
@@ -1287,3 +1302,7 @@ CREATE TABLE birthplaces (
 | `REPORT_PDF_GLOBAL_PER_MIN` | 120 | 全局每分钟次数 |
 | `REPORT_PDF_QUOTE_PER_MIN` | 30 | 每调用者每分钟查询费用次数 |
 | `REPORT_PDF_TIMEOUT` | 30s | 生成超时 |
+
+## 14. 迁移顺序
+
+Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`。
