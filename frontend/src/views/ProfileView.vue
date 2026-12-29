@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AccountPanel from '@/components/profile/AccountPanel.vue'
-import CancelAccount from '@/components/profile/CancelAccount.vue'
+import AccountActions from '@/components/profile/AccountActions.vue'
 import GiftRedeemCard from '@/components/quota/GiftRedeemCard.vue'
 import { useSiteExtrasStore } from '@/stores/siteExtras'
 import ProfileList from '@/components/profile/ProfileList.vue'
@@ -57,7 +57,7 @@ onMounted(() => {
       <GiftRedeemCard v-if="auth.isLoggedIn" />
       <RetentionHub @go="go" />
       <AccountPanel />
-      <CancelAccount v-if="auth.isLoggedIn && auth.user && auth.user.role !== 'ADMIN'" />
+      <AccountActions v-if="auth.isLoggedIn && auth.user" />
     </template>
     <ProfileList v-else-if="tab === 'profiles'" />
     <HistoryPanel v-else-if="tab === 'timeline'" />

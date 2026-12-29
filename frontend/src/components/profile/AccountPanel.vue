@@ -11,7 +11,6 @@ import { useAuthStore } from '@/stores/auth'
 import { useReadingStore } from '@/stores/reading'
 import { useSiteExtrasStore } from '@/stores/siteExtras'
 import { useUiStore } from '@/stores/ui'
-import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 import { GENDER_TEXT, defaultOptions, formatDateTime, normalizeOptions, profilePillarsText, validateOptions } from '@/utils/bazi'
 import PillarsText from './PillarsText.vue'
 
@@ -24,7 +23,6 @@ const nickname = ref('')
 const prefs = ref<ChartOptions>(defaultOptions())
 const picker = ref(false)
 const choices = ref<Profile[]>([])
-const pwOpen = ref(false)
 const defaultFallback = ref('')
 const defaultPillars = computed(() => {
   const d = auth.user?.defaultProfile
@@ -39,8 +37,6 @@ watch(() => auth.user?.defaultProfile, async (d) => {
     defaultFallback.value = profilePillarsText(detail) || [detail.chart?.pillars.year, detail.chart?.pillars.month, detail.chart?.pillars.day, detail.chart?.pillars.hour].filter(Boolean).map((x) => x!.ganZhi).join(' ')
   } catch { /* keep placeholder */ }
 }, { immediate: true })
-const oldPw = ref('')
-const newPw = ref('')
 
 watch(() => auth.user, (u) => {
   if (!u) return
@@ -85,28 +81,6 @@ async function viewDefault() {
   const r = await reading.start({ profileId: p.id, profileName: p.name, birth: p.birth, options: p.options })
   router.push(r.recordId ? `/report/${r.recordId}` : '/reading/overall')
 }
-async function changePw() {
-  if (!oldPw.value) {
-    toast('请填写原密码', 'error')
-    return false
-  }
-  const pwProblem = validatePassword(newPw.value, '新密码')
-  if (pwProblem) {
-    toast(pwProblem, 'error')
-    return false
-  }
-  await userApi.password({ oldPassword: oldPw.value, newPassword: newPw.value })
-  toast('密码已修改', 'success')
-  oldPw.value = newPw.value = ''
-  window.setTimeout(() => (pwOpen.value = false), 600)
-  return true
-}
-async function logout() {
-  await auth.logout()
-  reading.reset()
-  ui.bump()
-  router.push('/')
-}
 </script>
 
 <template>
@@ -121,9 +95,6 @@ async function logout() {
       </div>
     </section>
     <template v-else-if="auth.user">
-      <p v-if="auth.lastClaim && (auth.lastClaim.claimedProfiles || auth.lastClaim.claimedRecords)" class="notice ok">
-        已归档游客数据：{{ auth.lastClaim.claimedProfiles }} 份档案、{{ auth.lastClaim.claimedRecords }} 条记录。
-      </p>
       <div class="cols">
         <section class="card me">
           <div class="row">
@@ -143,10 +114,6 @@ async function logout() {
               <button type="button" class="btn" @click="openPicker">{{ auth.user.defaultProfile ? '更换' : '设置默认命盘' }}</button>
             </div>
           </div>
-          <div class="row">
-            <button type="button" class="btn btn-ghost" @click="pwOpen = true">修改密码</button>
-            <button type="button" class="btn btn-ghost" @click="logout"><Icon name="logout" :size="17" />退出登录</button>
-          </div>
         </section>
         <form class="card stack" @submit.prevent>
           <h2 class="card-title">资料与偏好</h2>
@@ -165,13 +132,6 @@ async function logout() {
         <p v-if="!choices.length" class="muted">还没有命盘档案。</p>
         <button type="button" class="btn" @click="createSelf"><Icon name="plus" :size="17" />新建命盘</button>
       </div>
-    </Modal>
-    <Modal :open="pwOpen" title="修改密码" :width="420" @close="pwOpen = false">
-      <form class="stack" @submit.prevent>
-        <div class="field"><label for="pw-old">原密码</label><input id="pw-old" v-model="oldPw" type="password" class="input" autocomplete="current-password" /></div>
-        <div class="field"><label for="pw-new">新密码</label><input id="pw-new" v-model="newPw" type="password" class="input" autocomplete="new-password" maxlength="64" :placeholder="PASSWORD_HINT" aria-describedby="pw-new-hint" /><p id="pw-new-hint" class="hint muted small">{{ PASSWORD_HINT }}</p></div>
-      </form>
-      <template #footer><MorphButton label="确认修改" :action="changePw" /></template>
     </Modal>
   </div>
 </template>
