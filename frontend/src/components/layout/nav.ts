@@ -12,6 +12,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'landing', label: '首页', icon: 'home', to: '/' },
   { id: 'bazi', label: '八字排盘', icon: 'chart', to: '/bazi' },
+  { id: 'hepan', label: '八字合盘', icon: 'user', to: '/hepan' },
   { id: 'tiaohou', label: '穷通调候', icon: 'book', to: { path: '/bazi', query: { topic: 'TIAO_HOU' } }, badge: '独立' },
   { id: 'sanming', label: '三命通会', icon: 'book', to: { path: '/bazi', query: { topic: 'SANMING' } }, badge: '独立' },
   { id: 'xiaoliuren', label: '小六壬', icon: 'palm', to: '/xiaoliuren' },
@@ -30,6 +31,7 @@ export function activeNav(path: string, query: LocationQuery): string {
     const t = String(query.topic ?? '').toUpperCase()
     return t === 'TIAO_HOU' ? 'tiaohou' : t === 'SANMING' ? 'sanming' : 'bazi'
   }
+  if (path === '/hepan') return 'hepan'
   if (path === '/xiaoliuren') return 'xiaoliuren'
   if (path === '/meihua') return 'meihua'
   if (path === '/liuyao') return 'liuyao'

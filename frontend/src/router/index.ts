@@ -13,6 +13,7 @@ const router = createRouter({
       children: [
         { path: '', name: 'landing', component: () => import('@/views/LandingView.vue'), meta: { title: '首页' } },
         { path: 'bazi', name: 'bazi', component: () => import('@/views/HomeView.vue'), meta: { title: '干支历法排盘' } },
+        { path: 'hepan', name: 'hepan', component: () => import('@/views/HepanView.vue'), meta: { title: '八字合盘' } },
         { path: 'report/:recordId', name: 'report', component: () => import('@/views/ReportView.vue'), meta: { title: '排盘报告' } },
         { path: 'reading/:topic', name: 'reading', component: () => import('@/views/ReportView.vue'), meta: { title: '专题研读' } },
         { path: 'xiaoliuren', name: 'xiaoliuren', component: () => import('@/views/XiaoLiuRenView.vue'), meta: { title: '小六壬' } },

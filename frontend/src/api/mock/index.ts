@@ -149,6 +149,7 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   const m = (re: RegExp) => path.match(re)
   let r: RegExpMatchArray | null
 
+  if (path === '/readings/hepan') fail(40401, 'Mock 模式不支持八字合盘，请切换到真实后端')
   // 次数与邀请依赖后端，Mock 模式不模拟
   if (/^\/(quota|invites)(\/|$)|^\/admin\/(quota|invites|users\/\d+\/(quota|invites))/.test(path)) fail(40401, 'Mock 模式不支持次数与邀请功能，请切换到真实后端')
 

@@ -7,7 +7,7 @@ import { SCHOOL_FULL } from '@/utils/bazi'
 
 const model = defineModel<ChartOptions>({ required: true })
 /** 仅允许从出生地字典中选择（用于 PUT /users/me 默认出生地，后端不接受 code: null + 手填经度） */
-const props = withDefaults(defineProps<{ dictionaryOnly?: boolean }>(), { dictionaryOnly: false })
+const props = withDefaults(defineProps<{ dictionaryOnly?: boolean; hideSchool?: boolean }>(), { dictionaryOnly: false, hideSchool: false })
 const meta = useMetaStore()
 const uid = useId()
 const province = ref('')
@@ -91,7 +91,7 @@ function toggleCustom() {
       </div>
       <button v-if="!dictionaryOnly" type="button" class="link full" @click="toggleCustom">{{ custom ? '改为选择省市' : '找不到出生地？直接输入经度' }}</button>
     </div>
-    <div class="opt">
+    <div v-if="!hideSchool" class="opt">
       <div>
         <div class="name">子女星流派</div>
         <div class="muted small">{{ SCHOOL_FULL[model.childrenSchool] }}</div>

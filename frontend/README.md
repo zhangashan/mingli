@@ -24,3 +24,7 @@ Mock 演示账号：`demo / 123456`。Mock 排盘会按输入的公历/农历年
 - `src/stores`：auth、meta、reading、ui
 - `src/components`：layout、ui、form、chart、report、profile
 - `src/views`：首页、登录注册、报告、个人中心、分享、典籍说明
+
+## 八字合盘
+
+页面路由 `/hepan`（`src/views/HepanView.vue`，组件在 `src/components/hepan/`，状态在 `src/stores/hepan.ts`）。最近一次结果与续看凭证保存在 localStorage，切换页签和重新打开不扣次。Mock 模式不支持，需连接真实后端。BAZI 板块开关调用点见 `backend/README.md`。
