@@ -151,6 +151,10 @@ public class FeedbackService {
     }
 
     private static LocalDateTime bound(String s, String field, boolean end) {
+        return com.foresight.service.DateBounds.check(parseBound(s, field, end), field);
+    }
+
+    private static LocalDateTime parseBound(String s, String field, boolean end) {
         if (s == null || s.isBlank()) return null;
         try {
             if (s.trim().length() == 10) {

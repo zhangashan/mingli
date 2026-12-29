@@ -21,7 +21,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.PreparedStatement;
-import java.sql.Statement;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -29,12 +30,17 @@ import java.util.*;
 /**
  * 测算历史：记录六个板块每次测算的输入摘要与结果快照。
  * 登录用户与游客都会记录，匿名调用不记录；每人最多保留 {@link #MAX_PER_OWNER} 条，超出淘汰最旧。
+ * 历史只保存规范化后的输入，并限制单条与每人总字节数；免扣续看同一内容时复用已有记录。
  * 写入失败只记日志，不影响测算结果与扣次。
  */
 @Service
 public class HistoryService {
     private static final Logger log = LoggerFactory.getLogger(HistoryService.class);
     public static final int MAX_PER_OWNER = 500;
+    public static final int MAX_INPUT_BYTES = 4 * 1024;
+    public static final int MAX_SNAPSHOT_BYTES = 1024 * 1024;
+    public static final long MAX_USER_BYTES = 32L * 1024 * 1024;
+    public static final long MAX_GUEST_BYTES = 8L * 1024 * 1024;
     /** HEPAN（合盘）在历史中单独归类，开关跟随 BAZI 板块。 */
     public static final List<String> MODULES = List.of("BAZI", "SANMING", "QIONGTONG", "MEIHUA", "LIUYAO", "XIAOLIUREN", "HEPAN");
     public static final Map<String, String> MODULE_NAMES = Map.of(
@@ -74,16 +80,62 @@ public class HistoryService {
         try { return o == null ? null : om.writeValueAsString(o); } catch (Exception e) { throw new IllegalStateException(e); }
     }
 
+    private static int bytes(String s) { return s == null ? 0 : s.getBytes(StandardCharsets.UTF_8).length; }
+
+    private static String sha256(String s) {
+        try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8))); }
+        catch (java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
+    }
+
+    /** 去掉空字段并修剪字符串两端空白。 */
+    private JsonNode compact(Object o) { return compactNode(om.valueToTree(o)); }
+
+    private static JsonNode compactNode(JsonNode n) {
+        if (n.isObject()) {
+            var obj = (com.fasterxml.jackson.databind.node.ObjectNode) n;
+            List<String> names = new ArrayList<>();
+            obj.fieldNames().forEachRemaining(names::add);
+            for (String k : names) {
+                JsonNode v = compactNode(obj.get(k));
+                if (v == null || v.isNull() || (v.isTextual() && v.asText().isEmpty())) obj.remove(k); else obj.set(k, v);
+            }
+            return obj;
+        }
+        if (n.isTextual()) return com.fasterxml.jackson.databind.node.TextNode.valueOf(n.asText().trim());
+        return n;
+    }
+
     private Long insert(Caller c, String module, String topic, String title, String inputSummary, String resultSummary,
                         Long recordId, Object input, Object result) {
+        return insert(c, module, topic, title, inputSummary, resultSummary, recordId, input, result, null, false);
+    }
+
+    /** variant 非空时生成去重键；reuse 为 true 且已有同键记录时只更新该记录。 */
+    private Long insert(Caller c, String module, String topic, String title, String inputSummary, String resultSummary,
+                        Long recordId, Object input, Object result, String variant, boolean reuse) {
         if (!owned(c)) return null;
         try {
             GeneratedKeyHolder kh = new GeneratedKeyHolder();
+            String in = write(input);
+            if (bytes(in) > MAX_INPUT_BYTES) { log.warn("skip reading history: input too large ({})", module); return null; }
             // 引文隐藏、来源改写等规则依赖 DTO 类型，必须在序列化前按测算接口同一套规则改写
-            String in = write(input), out = write(OutputRewriter.INSTANCE.rewrite(result));
+            String out = write(OutputRewriter.INSTANCE.rewrite(result));
+            int size = bytes(in) + bytes(out);
+            if (size > MAX_SNAPSHOT_BYTES) { log.warn("skip reading history: snapshot too large ({}, {} bytes)", module, size); return null; }
+            String key = variant == null ? null : sha256(module + "|" + topic + "|" + in + "|" + variant);
+            if (reuse && key != null) {
+                List<Long> same = db.queryForList("select id from reading_history where " + ownerWhere(c) + " and dedupe_key = ? order by id desc limit 1",
+                        Long.class, ownerId(c), key);
+                if (!same.isEmpty()) {
+                    db.update("update reading_history set record_id = coalesce(?, record_id), result_json = ?, snapshot_bytes = ?, created_at = ? where id = ?",
+                            recordId, out, size, Timestamp.valueOf(Times.now()), same.get(0));
+                    trim(c);
+                    return same.get(0);
+                }
+            }
             db.update(con -> {
                 PreparedStatement ps = con.prepareStatement("insert into reading_history (user_id, guest_session_id, module, topic, title, "
-                        + "input_summary, result_summary, record_id, input_json, result_json, created_at) values (?,?,?,?,?,?,?,?,?,?,?)",
+                        + "input_summary, result_summary, record_id, input_json, result_json, created_at, dedupe_key, snapshot_bytes) values (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         new String[]{"id"});
                 ps.setObject(1, c.userId());
                 ps.setObject(2, c.guestId());
@@ -96,6 +148,8 @@ public class HistoryService {
                 ps.setString(9, in);
                 ps.setString(10, out);
                 ps.setTimestamp(11, Timestamp.valueOf(Times.now()));
+                ps.setString(12, key);
+                ps.setInt(13, size);
                 return ps;
             }, kh);
             trim(c);
@@ -111,9 +165,19 @@ public class HistoryService {
     private void trim(Caller c) {
         String w = ownerWhere(c);
         Long id = ownerId(c);
-        Integer n = db.queryForObject("select count(*) from reading_history where " + w, Integer.class, id);
-        if (n == null || n <= MAX_PER_OWNER) return;
-        List<Long> old = db.queryForList("select id from reading_history where " + w + " order by id asc limit ?", Long.class, id, n - MAX_PER_OWNER);
+        long budget = c.isUser() ? MAX_USER_BYTES : MAX_GUEST_BYTES;
+        long[] tot = db.queryForObject("select count(*), coalesce(sum(snapshot_bytes), 0) from reading_history where " + w,
+                (rs, i) -> new long[]{rs.getLong(1), rs.getLong(2)}, id);
+        if (tot == null || (tot[0] <= MAX_PER_OWNER && tot[1] <= budget)) return;
+        List<Long> old = new ArrayList<>();
+        long[] left = tot.clone();
+        db.query("select id, snapshot_bytes from reading_history where " + w + " order by id asc", rs -> {
+            if (left[0] > MAX_PER_OWNER || (left[1] > budget && left[0] > 1)) {
+                old.add(rs.getLong(1));
+                left[0]--;
+                left[1] -= rs.getLong(2);
+            }
+        }, id);
         for (Long h : old) {
             db.update("delete from user_notes where target_type = 'HISTORY' and target_id = ?", h);
             db.update("delete from reading_history where id = ?", h);
@@ -134,40 +198,63 @@ public class HistoryService {
 
     private static String moduleOf(Topic t) { return t == Topic.TIAO_HOU ? "QIONGTONG" : "BAZI"; }
 
-    public void recordReading(Caller c, Requests.Reading req, Responses.ReadingResult r) {
+    private com.foresight.service.ChartService.Computed normalized(Caller c, Long profileId, BirthInput birth, ChartOptions options) {
+        try { return readings.input(c, profileId, birth, options); }
+        catch (RuntimeException e) { log.warn("normalize reading history input failed: {}", e.toString()); return null; }
+    }
+
+    public void recordReading(Caller c, Requests.Reading req, Responses.ReadingResult r) { recordReading(c, req, r, false); }
+
+    /** freePass：本次凭续看凭证免扣，同一内容复用已有历史。 */
+    public void recordReading(Caller c, Requests.Reading req, Responses.ReadingResult r, boolean freePass) {
         if (!owned(c) || r == null) return;
-        Topic t = r.report().topic();
+        var in = normalized(c, req.profileId(), req.birth(), req.options());
+        if (in != null) recordBazi(c, req.profileId(), in, r, freePass);
+    }
+
+    private void recordBazi(Caller c, Long profileId, com.foresight.service.ChartService.Computed in, Responses.ReadingResult r, boolean freePass) {
+        Report rep = r.report();
+        Topic t = rep.topic();
         String pillars = r.chart().pillarsText();
-        String topicName = t.label + (r.report().targetYear() != null ? " " + r.report().targetYear() : "");
+        String topicName = t.label + (rep.targetYear() != null ? " " + rep.targetYear() : "");
+        var input = new Requests.Reading(profileId, in.birth(), in.options(), t.name(), rep.targetYear(), null,
+                t == Topic.DECADE && rep.decadeInfo() != null ? rep.decadeInfo().index() : null, rep.sanming() != null);
         insert(c, moduleOf(t), t.name(), join(" · ", pillars, topicName),
-                join(" · ", birthText(req.birth(), req.profileId()), topicName),
-                r.report().summary() == null ? null : r.report().summary().text(),
-                r.recordId(), req, r);
+                join(" · ", birthText(in.birth(), profileId), topicName),
+                rep.summary() == null ? null : rep.summary().text(),
+                r.recordId(), compact(input), r, pillars, freePass);
     }
 
-    public void recordBatch(Caller c, Requests.BatchReading req, Responses.BatchResult r) {
+    public void recordBatch(Caller c, Requests.BatchReading req, Responses.BatchResult r) { recordBatch(c, req, r, false); }
+
+    public void recordBatch(Caller c, Requests.BatchReading req, Responses.BatchResult r, boolean freePass) {
         if (!owned(c) || r == null) return;
-        String pillars = r.chart().pillarsText();
-        for (Responses.BatchItem item : r.results()) {
-            Topic t = item.report().topic();
-            String topicName = t.label + (item.report().targetYear() != null ? " " + item.report().targetYear() : "");
-            var snapshot = new Responses.ReadingResult(item.recordId(), item.saved(), r.chart(), item.report(), Times.format(Times.now()));
-            insert(c, moduleOf(t), t.name(), join(" · ", pillars, topicName),
-                    join(" · ", birthText(req.birth(), req.profileId()), topicName),
-                    item.report().summary() == null ? null : item.report().summary().text(),
-                    item.recordId(), req, snapshot);
-        }
+        var in = normalized(c, req.profileId(), req.birth(), req.options());
+        if (in == null) return;
+        for (Responses.BatchItem item : r.results())
+            recordBazi(c, req.profileId(), in,
+                    new Responses.ReadingResult(item.recordId(), item.saved(), r.chart(), item.report(), Times.format(Times.now())), freePass);
     }
 
-    public void recordSanming(Caller c, Requests.SanmingReading req, Sanming r) {
+    public void recordSanming(Caller c, Requests.SanmingReading req, Sanming r) { recordSanming(c, req, r, false); }
+
+    public void recordSanming(Caller c, Requests.SanmingReading req, Sanming r, boolean freePass) {
         if (!owned(c) || r == null) return;
-        String pillars = null;
-        try { pillars = readings.sanmingChart(c, req).pillarsText(); } catch (RuntimeException ignored) { }
         List<String> mods = new ArrayList<>();
         if (r.modules() != null) for (Sanming.Module m : r.modules()) mods.add(m.module());
+        List<String> chosen = com.foresight.engine.sanming.SanmingEngine.normalizeModules(req.modules()).stream().sorted().toList();
+        String pillars = null;
+        Requests.SanmingReading input;
+        if (req.chartId() != null) input = new Requests.SanmingReading(req.chartId(), chosen, null, null, null);
+        else {
+            var in = normalized(c, req.profileId(), req.birth(), req.options());
+            if (in == null) return;
+            pillars = in.chart().pillarsText();
+            input = new Requests.SanmingReading(null, chosen, req.profileId(), in.birth(), in.options());
+        }
         insert(c, "SANMING", null, join(" · ", pillars, "三命通会"),
-                join(" · ", req.chartId() != null ? "记录 #" + req.chartId() : birthText(req.birth(), req.profileId()), String.join("/", mods)),
-                null, req.chartId(), req, r);
+                join(" · ", req.chartId() != null ? "记录 #" + req.chartId() : birthText(input.birth(), req.profileId()), String.join("/", mods)),
+                null, req.chartId(), compact(input), r, String.valueOf(pillars), freePass);
     }
 
     public void recordMeihua(Caller c, Meihua.DivineRequest req, Meihua.DivineResult r) {
@@ -176,7 +263,7 @@ public class HistoryService {
         String bian = r.chart() == null || r.chart().bianGua() == null ? null : r.chart().bianGua().fullName();
         insert(c, "MEIHUA", r.topic() == null ? null : r.topic().name(), join(" · ", ben, r.topicTitle()),
                 join(" · ", r.methodName(), r.castTime(), r.question()),
-                join(" → ", ben, bian), null, req, r);
+                join(" → ", ben, bian), null, compact(req), r);
     }
 
     public void recordLiuyao(Caller c, Liuyao.DivineRequest req, Liuyao.DivineResult r) {
@@ -185,7 +272,7 @@ public class HistoryService {
         String bian = r.bianGua() == null ? null : r.bianGua().fullName();
         insert(c, "LIUYAO", r.topic(), join(" · ", ben, r.topicTitle()),
                 join(" · ", r.methodName(), r.castTime(), r.question()),
-                join(" → ", ben, bian), null, req, r);
+                join(" → ", ben, bian), null, compact(req), r);
     }
 
     private static String momentText(XiaoLiuRen.MomentInfo m) {
@@ -200,7 +287,7 @@ public class HistoryService {
         String summary = r.summary() == null ? null : join("：", r.summary().title(), r.summary().verdict());
         insert(c, "XIAOLIUREN", r.topic(), join(" · ", r.modeName(), r.topicName()),
                 join(" · ", momentText(r.moment()), r.question()),
-                summary, null, req, raw);
+                summary, null, compact(req), raw);
     }
 
     /** 记录一次合盘：甲乙两方摘要、请求与结果快照。 */
@@ -208,8 +295,17 @@ public class HistoryService {
         if (!owned(c) || r == null) return;
         List<String> titles = new ArrayList<>();
         if (r.sections() != null) for (Hepan.Section s : r.sections()) if (s.items() != null && !s.items().isEmpty()) titles.add(s.title());
-        recordHepan(c, partyText(req.partyA(), r.partyA()), partyText(req.partyB(), r.partyB()),
-                titles.isEmpty() ? "合盘对照" : "对照：" + String.join("、", titles), req, r);
+        var input = new Hepan.Request(normalized(c, req.partyA()), normalized(c, req.partyB()));
+        if (input.partyA() == null || input.partyB() == null) return;
+        recordHepan(c, partyText(input.partyA(), r.partyA()), partyText(input.partyB(), r.partyB()),
+                titles.isEmpty() ? "合盘对照" : "对照：" + String.join("、", titles), input, r);
+    }
+
+    /** 合盘历史的输入会被前端原样恢复，保留原结构，只替换为规范化后的内容。 */
+    private Hepan.PartyInput normalized(Caller c, Hepan.PartyInput p) {
+        var in = normalized(c, p.profileId(), p.birth(), p.options());
+        if (in == null) return null;
+        return new Hepan.PartyInput(p.profileId(), p.birth() == null ? null : in.birth(), p.options() == null ? null : in.options());
     }
 
     private static String partyText(Hepan.PartyInput in, Hepan.Party p) {

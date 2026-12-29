@@ -44,6 +44,17 @@ class ReportUnitTest {
     }
 
     @Test
+    void freePreviewsCannotStarveExports() {
+        ReportLimiter l = limiter(1, 2, 10, 30, 8, 5_000);
+        for (int i = 0; i < 6; i++) l.preview(true, "u" + i, null, () -> 1);
+        fails(ErrorCode.TOO_MANY_REQUESTS, () -> l.preview(true, "x", null, () -> 1));
+        l.preview(false, "y", null, () -> 1); l.preview(false, "z", null, () -> 1);
+        fails(ErrorCode.TOO_MANY_REQUESTS, () -> l.preview(false, "w", null, () -> 1));
+        assertEquals(1, l.export(false, "u0", null, () -> 1));
+        l.shutdown();
+    }
+
+    @Test
     void rateLimits() {
         ReportLimiter l = limiter(5, 5, 2, 3, 5, 5_000);
         l.run("a", "ip", () -> 1); l.run("a", "ip", () -> 1);

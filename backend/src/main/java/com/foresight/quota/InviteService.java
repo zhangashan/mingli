@@ -27,6 +27,7 @@ public class InviteService {
             Map.entry("INVITEE_INACTIVE", "不发放：被邀请人账号已注销或被禁用"),
             Map.entry("INVITER_INACTIVE", "不发放：邀请人账号已注销或被禁用"),
             Map.entry("PENDING_LIMIT", "不发放：邀请人待发放的邀请奖励已达累计上限"),
+            Map.entry("TOTAL_LIMIT", "不发放：邀请人累计获得的邀请奖励已达上限"),
             Map.entry("SELF_INVITE", "未发放：自己邀请自己"),
             Map.entry("SAME_DEVICE", "未发放：与邀请人同一设备"),
             Map.entry("DUPLICATE_DEVICE", "未发放：该设备已注册或已领过奖励"),
@@ -71,9 +72,13 @@ public class InviteService {
             db.queryForObject("select remaining from user_quotas where user_id = ? for update", Integer.class, inviter.userId());
             status = check(inviter.userId(), invitee);
             if (REWARDED.equals(status)) {
-                Integer deferred = db.queryForObject("select count(*) from invitations where inviter_id = ? and status in ('PENDING','DAILY_CAP')",
-                        Integer.class, inviter.userId());
-                status = deferred != null && deferred >= config.invitePendingCap() ? "PENDING_LIMIT" : PENDING;
+                // 注册事务在加锁前已建立快照，这里必须用当前读，才能看到其他注册刚提交的邀请
+                List<String> held = db.queryForList("select status from invitations where inviter_id = ? "
+                        + "and status in ('PENDING','DAILY_CAP','REWARDED') for update", String.class, inviter.userId());
+                long rewarded = held.stream().filter(REWARDED::equals).count();
+                QuotaDtos.Config cfg = config.get();
+                if (rewarded >= cfg.inviteTotalCap()) status = "TOTAL_LIMIT";
+                else status = held.size() - rewarded >= cfg.invitePendingCap() ? "PENDING_LIMIT" : PENDING;
             }
             db.update("insert into invitations (inviter_id, invitee_id, invite_code, status, reward, created_at, register_ip_bucket) values (?,?,?,?,?,?,?)",
                     inviter.userId(), invitee.getId(), inviter.code(), status, 0, Times.now(), QuotaService.ipBucket(ip));
@@ -139,6 +144,10 @@ public class InviteService {
             if (!"ACTIVE".equals(ir.get("status")) || inviterCancelled) deny = "INVITER_INACTIVE";
         }
         if (deny == null && overIpLimit(id, (String) row.get("invite_code"), (String) row.get("register_ip_bucket"), row.get("created_at"))) deny = "IP_LIMIT";
+        if (deny == null) {
+            Integer total = db.queryForObject("select count(*) from invitations where inviter_id = ? and status = 'REWARDED'", Integer.class, inviterId);
+            if (total != null && total >= config.get().inviteTotalCap()) deny = "TOTAL_LIMIT";
+        }
         if (deny != null) {
             db.update("update invitations set status = ?, reward = 0, settled_at = ? where id = ? and status in ('PENDING','DAILY_CAP')", deny, Times.now(), id);
             SecurityAuditLogger.log("INVITE_REWARD_DENIED", null, inviteeId, null, "invite:settle", "inviter=" + inviterId + ",reason=" + deny);

@@ -45,7 +45,8 @@ public class ReadingService {
         this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
     }
 
-    private ChartService.Computed input(Caller c, Long profileId, BirthInput birth, ChartOptions options) {
+    /** 规范化后的出生信息与排盘选项。 */
+    public ChartService.Computed input(Caller c, Long profileId, BirthInput birth, ChartOptions options) {
         if (birth != null) {
             if (profileId != null) profiles.owned(c, profileId);
             return charts.compute(birth, charts.options(c, options));
@@ -116,7 +117,8 @@ public class ReadingService {
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
 
     /**
-     * 携带同一命盘有效续看凭证的免扣查看：若本人已有同一命盘、同一专题、同一目标年份的记录，直接返回已有记录，不再新增。
+     * 携带同一命盘有效续看凭证的免扣查看：若本人已有同一命盘、同一专题、同一目标年份、同一流派、同一步大运、
+     * 且三命选项相同的记录，直接返回已有记录，不再新增。
      */
     private Long existingForFreePass(Caller c, ChartService.Computed in, Report r) {
         var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
@@ -129,22 +131,31 @@ public class ReadingService {
                 : "i:" + com.foresight.quota.QuotaService.ipBucket(com.foresight.security.ClientIpResolver.resolve(sa.getRequest()));
         if (!passes.valid(pass, owner, com.foresight.quota.ReadingPass.fingerprint(in.chart()))) return null;
         // chart_json 为 JSON 列，MySQL 会规范化存储内容，不能直接与序列化字符串比较；取出候选后按解析结果比较
-        String sql = "select id, chart_json from fortune_records where " + (c.isUser() ? "user_id = ?" : "guest_session_id = ?")
-                + " and topic = ? and pillars_text = ? and " + (r.targetYear() == null ? "target_year is null" : "target_year = ?")
+        String sql = "select id, chart_json, report_json from fortune_records where " + (c.isUser() ? "user_id = ?" : "guest_session_id = ?")
+                + " and topic = ? and pillars_text = ? and children_school = ? and " + (r.targetYear() == null ? "target_year is null" : "target_year = ?")
                 + " order by id desc limit 200";
         List<Object> args = new ArrayList<>();
         args.add(c.isUser() ? c.userId() : c.guestId());
         args.add(r.topic().name());
         args.add(in.chart().pillarsText());
+        args.add(r.childrenSchool().name());
         if (r.targetYear() != null) args.add(r.targetYear());
         List<Long> ids = db.query(sql, (rs, n) -> {
             try {
-                return in.chart().equals(json.read(rs.getString("chart_json"), Chart.class)) ? rs.getLong("id") : null;
+                if (!in.chart().equals(json.read(rs.getString("chart_json"), Chart.class))) return null;
+                Report old = json.read(rs.getString("report_json"), Report.class);
+                return sameVariant(old, r) ? rs.getLong("id") : null;
             } catch (RuntimeException e) {
                 return null;
             }
         }, args.toArray());
         return ids.stream().filter(java.util.Objects::nonNull).findFirst().orElse(null);
+    }
+
+    private static boolean sameVariant(Report a, Report b) {
+        Integer da = a.decadeInfo() == null ? null : a.decadeInfo().index(), db2 = b.decadeInfo() == null ? null : b.decadeInfo().index();
+        return java.util.Objects.equals(da, db2) && (a.sanming() == null) == (b.sanming() == null)
+                && a.childrenSchool() == b.childrenSchool();
     }
 
     private Long save(Caller c, Long profileId, ChartService.Computed in, Report r, LocalDateTime now) {

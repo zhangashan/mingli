@@ -140,10 +140,7 @@ server {
     root /var/www/zhiweizj-admin;
     index index.html;
 
-    add_header X-Frame-Options DENY always;
-    add_header X-Content-Type-Options nosniff always;
-    add_header Referrer-Policy no-referrer always;
-    add_header X-Robots-Tag "noindex, nofollow" always;
+    include snippets/zhiweizj-admin-security-headers.conf;
 
     # 1) 当前用户信息：只精确匹配 /api/v1/users/me
     location = /api/v1/users/me {
@@ -172,6 +169,16 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    # 4) 已上传的联系二维码图片（公开只读）
+    location = /api/v1/site/contact-qr {
+        limit_except GET { deny all; }
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
     # 其他所有 /api/ 请求一律 404
     location /api/ {
         return 404;
@@ -179,12 +186,9 @@ server {
 
     location /assets/ {
         expires 30d;
-        # 本 location 内出现 add_header 后，server 级的 add_header 不再继承，因此在此重复声明安全头
+        # 本 location 内出现 add_header 后，server 级的 add_header 不再继承，因此再次 include
         add_header Cache-Control "public, immutable";
-        add_header X-Frame-Options DENY always;
-        add_header X-Content-Type-Options nosniff always;
-        add_header Referrer-Policy no-referrer always;
-        add_header X-Robots-Tag "noindex, nofollow" always;
+        include snippets/zhiweizj-admin-security-headers.conf;
     }
 
     # 前端路由 history 模式
@@ -196,8 +200,9 @@ server {
 
 说明：
 - `location =` 精确匹配优先；`^~` 前缀匹配优先于正则 location，因此三类放行路径不会被后面的规则覆盖；其余 `/api/` 落到 `location /api/ { return 404; }`。
-- 后台前端只会请求 `/api/v1/auth/login`、`/api/v1/auth/logout`、`/api/v1/users/me` 和 `/api/v1/admin/**`。
-- `/assets/` 内设置了 `Cache-Control`，因此在该 location 内重复声明了 server 级的安全响应头，避免静态资源丢失这些头。
+- 后台前端只会请求 `/api/v1/auth/login`、`/api/v1/auth/logout`、`/api/v1/users/me` 和 `/api/v1/admin/**`，另用 `/api/v1/site/contact-qr` 显示二维码图片。
+- 安全响应头（HSTS、CSP、防嵌入等）放在公共片段中。部署前把 `docs/nginx/snippets/zhiweizj-admin-security-headers.conf` 复制到 `/etc/nginx/snippets/`。`/assets/` 内设置了 `Cache-Control`，因此在该 location 内再次 `include`，避免静态资源丢失这些头。上线后在浏览器开发者工具确认无 CSP 报错。
+- 用户站 Nginx 必须对 `/api/v1/admin` 返回 404，否则可以绕过后台域名的 IP 白名单（见《后端交接与部署文档》6.3）。
 - 如后端依据 `X-Forwarded-For` 记录来源 IP，请确认后端只信任本机 Nginx。
 - 用户站 Nginx 可将旧地址 `/admin` 301 到 `https://admin.zhiweizj.site/`（由部署方决定）。
 

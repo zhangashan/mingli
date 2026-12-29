@@ -67,6 +67,7 @@
 | 409 | 40905 | 只能删除草稿状态的公告，已发布的公告请先下线 |
 | 409 | 40906 | 当前公告状态不允许该操作 |
 | 409 | 40907 | 今天已经签到过了 |
+| 413 | 41301 | 提交的内容过长（请求体超过 64 KB） |
 | 429 | 42902 | 今天已提交 5 条留言，请明天再试 |
 | 503 | 50301 | 系统正在维护中，请稍后再试。 |
 
@@ -862,10 +863,11 @@ CREATE TABLE birthplaces (
 - 被邀请人首次成功测算（八字、批量、三命、六爻、梅花、小六壬任一）后结算：
   - 同一 IP（IPv6 按 /64 网段）当天使用同一邀请码注册的账号，按注册先后排序，第 4 个及之后记为 `IP_LIMIT`，不发放。
   - 被邀请人已注销或被禁用记为 `INVITEE_INACTIVE`，不发放。
+  - 邀请人累计已发放次数达到 `quota_invite_total_cap` 时记为 `TOTAL_LIMIT`，不再发放。
   - 邀请人当天（北京时间）已发放次数达到 `quota_invite_daily_cap` 时记为 `DAILY_CAP`，仍属待发放；之后被邀请人再次成功测算时重新结算，可在之后的日期发放。
   - 否则发放 `quota_invite_reward`，记为 `REWARDED`；邀请人余额达到上限时记为 `BALANCE_LIMIT`。
 - 结算使用条件更新（仅 `PENDING`/`DAILY_CAP` 可变为 `REWARDED`）并锁定邀请人账户行，重复或并发测算不会重复发放。
-- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；`INVITER_INACTIVE` 不发放：邀请人账号已注销或被禁用；`PENDING_LIMIT` 不发放：邀请人待发放的邀请奖励已达累计上限；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
+- 状态与后台展示文案：`PENDING` 待发放：等待被邀请人首次测算；`DAILY_CAP` 待发放：邀请人当日奖励次数已达上限，次日再结算；`REWARDED` 已发放；`IP_LIMIT` 不发放：同一网络当天使用该邀请码注册的账号过多；`INVITEE_INACTIVE` 不发放：被邀请人账号已注销或被禁用；`INVITER_INACTIVE` 不发放：邀请人账号已注销或被禁用；`PENDING_LIMIT` 不发放：邀请人待发放的邀请奖励已达累计上限；`TOTAL_LIMIT` 不发放：邀请人累计获得的邀请奖励已达上限；其余原因沿用原文案。`GET /admin/users/{id}/invites` 与 `GET /admin/invites` 的 `status` / `statusText` 返回上述状态。
 - 用户侧 `GET /quota/invites` 的 `invitedCount`、`rewardsEarned` 仍只统计已发放的邀请；`invitees` 列表同时返回 `PENDING`、`DAILY_CAP` 记录并带 `status`。
 - 用户侧 `GET /quota/ledger` 中 `INVITE_REWARD` 记录的 `ref`、`note` 返回 `null`，不再暴露被邀请人标识。
 
@@ -875,7 +877,7 @@ CREATE TABLE birthplaces (
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost }` |
+| GET | `/admin/quota-config` | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost, inviteTotalCap }` |
 | PUT | `/admin/quota-config` | 可只传部分字段，写审计 `UPDATE_QUOTA_CONFIG` |
 | GET | `/admin/quotas?keyword=&page=&size=` | 按用户名、昵称、手机号、邀请码搜索；含 `remaining`、`invitedCount`、`invitedBy` |
 | GET | `/admin/users/{id}/quota` | `{ user, rewardsEarned, inviter, ledger }`，ledger 为最近 50 条 |
@@ -893,6 +895,7 @@ CREATE TABLE birthplaces (
 | `quota_invite_reward`（API `inviteReward`） | 10 | 0–10000 | 每成功邀请 1 人给邀请人的奖励，被邀请人不额外获得 |
 | `quota_invite_daily_cap`（API `inviteDailyCap`） | 5 | 0–1000 | 每个邀请人每天最多获得的邀请奖励次数，0 表示暂停发放 |
 | `quota_invite_pending_cap`（API `invitePendingCap`） | 30 | 0–10000 | 每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，达到后新邀请记为 `PENDING_LIMIT`，不再发放 |
+| `quota_invite_total_cap`（API `inviteTotalCap`） | 100 | 0–100000 | 每个邀请人累计最多获得的邀请奖励次数，达到后新邀请和待结算邀请记为 `TOTAL_LIMIT`，不再发放 |
 | `report_pdf_cost`（API `reportPdfCost`） | 1 | 0–1000 | 每生成一份八字深度报告 PDF 消耗的次数，立即生效；0 表示免费 |
 
 | 环境变量 | 配置项 | 默认 | 说明 |
@@ -1120,7 +1123,7 @@ CREATE TABLE birthplaces (
 ### 11.1 测算历史
 
 - 自动记录：`POST /readings`、`POST /readings/batch`（每个专项一条）、`POST /readings/sanming`、`POST /meihua/divine`、`POST /liuyao/divine`、`POST /xiaoliuren/divine`、`POST /readings/hepan` 成功后各记一条，保存输入摘要、结果摘要与结果快照；八字与穷通另保存 `recordId` 作为结果引用（原记录删除后 `recordId` 置为 null，历史仍可凭快照打开）。匿名调用不记录。记录失败不影响测算结果与扣次。
-- 每人最多保留最近 500 条，超出时淘汰最旧的记录，并删除挂在其上的笔记。
+- 每人最多保留最近 500 条，且快照总量登录用户不超过 32 MB、游客不超过 8 MB。超出时淘汰最旧的记录，并删除挂在其上的笔记。去重与单条上限见第 15 节。
 - `module`：`BAZI` 八字 / `SANMING` 三命通会 / `QIONGTONG` 穷通调候 / `MEIHUA` 梅花易数 / `LIUYAO` 六爻 / `XIAOLIUREN` 小六壬 / `HEPAN` 合盘。
 - `HEPAN`：`POST /readings/hepan`（见 3.9）每次新提交成功后自动记录，携带有效凭证续看时不重复记录。`partyASummary` / `partyBSummary` 为甲乙两方摘要，`input` 与 `result` 即该接口的请求与响应。重新打开时补发绑定甲乙两张盘的 `X-Reading-Pass`，与单盘凭证不通用。
 - 快照在写入前按测算接口同一套规则（2.7、2.8）改写，重新打开时原样返回。
@@ -1291,7 +1294,7 @@ CREATE TABLE birthplaces (
 | 429 / 42901 | 超过并发或频率限制 |
 | 504 / 50401 | 生成超时 |
 
-预览与导出共用以下限制（单实例内存计数），另受 `/readings` 组的每 IP 限流约束：
+预览与导出各用一份以下额度，分别计数（单实例内存），只有每调用者并发数由两者共用。免扣的重复请求最多占用该份额度全局每分钟次数的四分之三。另受 `/readings` 组的每 IP 限流约束：
 
 | 环境变量 | 默认 | 说明 |
 |---|---|---|
@@ -1305,4 +1308,15 @@ CREATE TABLE birthplaces (
 
 ## 14. 迁移顺序
 
-Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`。
+Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`、`V51__security_hardening.sql`。
+
+## 15. 安全加固（安全测试 7ffbef6）
+
+- R-01：用户侧接口（`/api/v1/admin/` 以外）请求体上限 64 KB，超出返回 413 / 41301。`BirthInput` 的 `solarDate` 最长 10、`birthTime` 与各柱干支最长 8；`birthplace.code` 最长 12、`name` 最长 64；小六壬 `solarDate` 最长 16、`time` 最长 20。超长返回 400 / 40001。
+- R-01：历史 `input` 只保存规范化后的输入。批量测算每条保存为单专项形式；携带有效续看凭证或凭 `chartId` 免扣查看同一内容时，复用已有历史并刷新 `createdAt`。输入超过 4 KB 或单条快照超过 1 MB 时不记录，不影响测算结果。
+- R-03：新增累计邀请奖励上限 `inviteTotalCap`（默认 100）和状态 `TOTAL_LIMIT`。注册时统计待发数改用当前读。仍未接入人机校验。
+- R-04：免扣查看的去重条件增加大运步序、是否含三命和流派。
+- R-05：日志手机号脱敏实际生效。
+- R-06：`GET /checkin` 的 `month` 与 `GET /admin/feedback` 的 `from`、`to` 超出 1900–2100 年返回 400 / 40001。
+- R-07：深度报告预览与导出分开限额，见 13.4。
+- R-08：同一所有者的相同收藏由唯一约束保证只有一条，并发重复提交返回同一条；游客数据并入账号时丢弃账号已有的相同收藏。

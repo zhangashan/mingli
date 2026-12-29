@@ -19,6 +19,7 @@ import java.util.function.Supplier;
 /**
  * 深度报告的限流与超时保护。任务在固定大小的线程池中执行，不排队：
  * 每用户并发、全局并发、每用户 / 游客 IP / 全局每分钟频率任一超限即返回 429。
+ * 预览与导出各自独立计算频率和全局并发；免扣的重复请求在全站额度中只能用到四分之三，其余留给付费请求。
  * 超时后立即向调用方返回错误，但名额要等任务真正结束才释放，避免失控任务堆积。
  */
 @Component
@@ -36,6 +37,7 @@ public class ReportLimiter {
     private final Map<String, Integer> running = new HashMap<>();
     private final Map<String, Deque<Long>> hits = new HashMap<>();
     private int total;
+    private final Map<String, Integer> laneTotal = new HashMap<>();
 
     @Autowired
     public ReportLimiter(@Value("${app.report-pdf.user-concurrency:1}") int userConcurrency,
@@ -83,9 +85,15 @@ public class ReportLimiter {
         record("q:" + owner, now);
     }
 
-    public <T> T run(String owner, String guestIp, Supplier<T> work) {
+    public <T> T run(String owner, String guestIp, Supplier<T> work) { return run("", false, owner, guestIp, work); }
+
+    public <T> T preview(boolean free, String owner, String guestIp, Supplier<T> work) { return run("preview/", free, owner, guestIp, work); }
+
+    public <T> T export(boolean free, String owner, String guestIp, Supplier<T> work) { return run("export/", free, owner, guestIp, work); }
+
+    private <T> T run(String lane, boolean free, String owner, String guestIp, Supplier<T> work) {
         Limits l = limits;
-        admit(owner, guestIp, l);
+        admit(lane, free, owner, guestIp, l);
         long nanos = l.timeout().toNanos();
         long deadline = System.nanoTime() + nanos;
         FutureTask<T> task = new FutureTask<>(() -> {
@@ -93,9 +101,9 @@ public class ReportLimiter {
             try { return work.get(); } finally { DEADLINE.remove(); }
         });
         try {
-            pool.execute(() -> { try { task.run(); } finally { release(owner); } });
+            pool.execute(() -> { try { task.run(); } finally { release(lane, owner); } });
         } catch (RejectedExecutionException e) {
-            release(owner);
+            release(lane, owner);
             throw busy("报告服务繁忙，请稍后再试");
         }
         try {
@@ -113,23 +121,28 @@ public class ReportLimiter {
         }
     }
 
-    private synchronized void admit(String owner, String guestIp, Limits l) {
+    private synchronized void admit(String lane, boolean free, String owner, String guestIp, Limits l) {
         long now = System.currentTimeMillis();
         int mine = running.getOrDefault(owner, 0);
         if (mine >= l.userConcurrency()) throw busy("已有报告正在生成，请等待完成后再试");
-        if (total >= l.globalConcurrency()) throw busy("当前生成报告的人数较多，请稍后再试");
-        if (!fits("u:" + owner, l.userPerMinute(), now)) throw busy("报告请求过于频繁，请一分钟后再试");
-        if (guestIp != null && !fits("i:" + guestIp, l.guestIpPerMinute(), now)) throw busy("报告请求过于频繁，请一分钟后再试");
-        if (!fits("all", l.globalPerMinute(), now)) throw busy("当前生成报告的人数较多，请稍后再试");
-        record("u:" + owner, now);
-        if (guestIp != null) record("i:" + guestIp, now);
-        record("all", now);
+        int inLane = laneTotal.getOrDefault(lane, 0);
+        if (inLane >= l.globalConcurrency()) throw busy("当前生成报告的人数较多，请稍后再试");
+        if (!fits(lane + "u:" + owner, l.userPerMinute(), now)) throw busy("报告请求过于频繁，请一分钟后再试");
+        if (guestIp != null && !fits(lane + "i:" + guestIp, l.guestIpPerMinute(), now)) throw busy("报告请求过于频繁，请一分钟后再试");
+        if (!fits(lane + "all", l.globalPerMinute(), now)) throw busy("当前生成报告的人数较多，请稍后再试");
+        if (free && !fits(lane + "free", Math.max(1, l.globalPerMinute() * 3 / 4), now)) throw busy("当前生成报告的人数较多，请稍后再试");
+        record(lane + "u:" + owner, now);
+        if (guestIp != null) record(lane + "i:" + guestIp, now);
+        record(lane + "all", now);
+        if (free) record(lane + "free", now);
         running.put(owner, mine + 1);
+        laneTotal.put(lane, inLane + 1);
         total++;
     }
 
-    private synchronized void release(String owner) {
+    private synchronized void release(String lane, String owner) {
         running.computeIfPresent(owner, (k, v) -> v <= 1 ? null : v - 1);
+        laneTotal.computeIfPresent(lane, (k, v) -> v - 1);
         total--;
     }
 

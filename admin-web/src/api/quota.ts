@@ -28,6 +28,8 @@ export interface QuotaConfig {
   inviteDailyCap: number
   /** 每个邀请人累计可顺延的待发放奖励（PENDING + DAILY_CAP）上限，默认 30，0–10000；达到后新邀请记为 PENDING_LIMIT */
   invitePendingCap: number
+  /** 每个邀请人累计最多获得的邀请奖励次数，默认 100，0–100000；达到后记为 TOTAL_LIMIT */
+  inviteTotalCap: number
   /** 每生成一份八字深度报告 PDF 消耗的次数，默认 1，0–1000；0 表示免费。PDF 报告后端合并前响应中可能没有该字段 */
   reportPdfCost?: number
 }
@@ -39,6 +41,7 @@ export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
   inviteReward: 10,
   inviteDailyCap: 5,
   invitePendingCap: 30,
+  inviteTotalCap: 100,
   reportPdfCost: 1,
 }
 
@@ -112,7 +115,7 @@ export interface AdminLedgerEntry {
 }
 
 /** 邀请发放状态（6.3）：PENDING 待发放；DAILY_CAP 待发放（当日上限）；REWARDED 已发放；IP_LIMIT / INVITEE_INACTIVE 等不发放 */
-export type InviteStatus = 'PENDING' | 'DAILY_CAP' | 'REWARDED' | 'IP_LIMIT' | 'INVITEE_INACTIVE' | 'INVITER_INACTIVE' | 'PENDING_LIMIT' | 'SELF_INVITE' | 'SAME_DEVICE' | 'DUPLICATE_DEVICE' | 'DUPLICATE_PHONE' | 'BALANCE_LIMIT' | (string & {})
+export type InviteStatus = 'PENDING' | 'DAILY_CAP' | 'REWARDED' | 'IP_LIMIT' | 'INVITEE_INACTIVE' | 'INVITER_INACTIVE' | 'PENDING_LIMIT' | 'TOTAL_LIMIT' | 'SELF_INVITE' | 'SAME_DEVICE' | 'DUPLICATE_DEVICE' | 'DUPLICATE_PHONE' | 'BALANCE_LIMIT' | (string & {})
 
 export const INVITE_STATUS_NAMES: Record<string, string> = {
   PENDING: '待发放',
@@ -122,13 +125,14 @@ export const INVITE_STATUS_NAMES: Record<string, string> = {
   INVITEE_INACTIVE: '不发放：被邀请人不可用',
   INVITER_INACTIVE: '不发放：邀请人不可用',
   PENDING_LIMIT: '不发放：待发放累计上限',
+  TOTAL_LIMIT: '不发放：累计奖励上限',
 }
 
 /** el-tag 颜色：待发放 warning，已发放 success，不发放 danger（含 PENDING_LIMIT），INVITER_INACTIVE 灰色 info，其余 info */
 export function inviteStatusTagType(status: string): 'success' | 'warning' | 'danger' | 'info' {
   if (status === 'REWARDED') return 'success'
   if (status === 'PENDING' || status === 'DAILY_CAP') return 'warning'
-  if (status === 'IP_LIMIT' || status === 'INVITEE_INACTIVE' || status === 'PENDING_LIMIT') return 'danger'
+  if (status === 'IP_LIMIT' || status === 'INVITEE_INACTIVE' || status === 'PENDING_LIMIT' || status === 'TOTAL_LIMIT') return 'danger'
   if (status === 'INVITER_INACTIVE') return 'info'
   return 'info'
 }

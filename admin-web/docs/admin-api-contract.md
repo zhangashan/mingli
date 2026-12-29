@@ -49,8 +49,8 @@
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost }`，默认 99 / 3 / 30 / 10 / 5 / 30 / 1；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 `docs/api-contract.md` 6.4 / 6.5）；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放；`invitePendingCap`（2d41a5d 新增）为每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，默认 30，0–10000，达到后新邀请记为 `PENDING_LIMIT` |
-| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`invitePendingCap` 须为 0–10000 的整数；`reportPdfCost` 须为 0–1000 的整数；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
+| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap, invitePendingCap, reportPdfCost, inviteTotalCap }`，默认 99 / 3 / 30 / 10 / 5 / 30 / 1 / 100；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 `docs/api-contract.md` 6.4 / 6.5）；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放；`invitePendingCap`（2d41a5d 新增）为每个邀请人累计可顺延的待发放奖励（`PENDING` + `DAILY_CAP`）上限，默认 30，0–10000，达到后新邀请记为 `PENDING_LIMIT` |
+| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`invitePendingCap` 须为 0–10000 的整数；`inviteTotalCap` 须为 0–100000 的整数；`reportPdfCost` 须为 0–1000 的整数；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
 | 已上线 | GET | `/admin/quotas` | query：`keyword?`（用户名、昵称、手机号、邀请码）、`page`、`size` | `{ items: AdminUserQuota[], total, page, size }` |
 | 已上线 | GET | `/admin/users/{id}/quota` | — | `{ user: AdminUserQuota, rewardsEarned, inviter: AdminInvite \| null, ledger: AdminLedgerEntry[] }`，`ledger` 为最近 50 条 |
 | 已上线 | POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`：`delta` 为 ±100000 内非零整数，`reason` 必填且不超过 200 字，调整后不得为负；写审计 `ADJUST_QUOTA` | 调整后的用户详情（同 GET `/admin/users/{id}/quota`） |
@@ -196,6 +196,7 @@ proposal 补充：
 | `IP_LIMIT` | 不发放：同一网络当天使用该邀请码注册的账号过多 | danger |
 | `INVITEE_INACTIVE` | 不发放：被邀请人账号已注销或被禁用 | danger |
 | `PENDING_LIMIT` | 不发放：邀请人待发放的邀请奖励已达累计上限（2d41a5d 新增） | danger |
+| `TOTAL_LIMIT` | 不发放：邀请人累计获得的邀请奖励已达上限 | danger |
 | `INVITER_INACTIVE` | 不发放：邀请人账号已注销或被禁用（2d41a5d 新增） | info（灰色） |
 | 其他（`SELF_INVITE`、`SAME_DEVICE`、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`） | 沿用后端文案 | info |
 
@@ -273,6 +274,7 @@ proposal 补充：
 
 - quota-config 新增 `invitePendingCap`：默认 30，范围 0–10000，迁移 `V11__invite_pending_cap.sql`。次数配置页新增「待发放邀请奖励累计上限」，前端校验 0–10000 的整数。
 - 邀请状态新增 `PENDING_LIMIT`（红色）和 `INVITER_INACTIVE`（灰色），`/quota` 邀请列表和用户详情的邀请列表共用同一套标签，文字优先使用 `statusText`。
+- quota-config 新增 `inviteTotalCap`（累计邀请奖励上限）：默认 100，范围 0–100000，迁移 V51；达到后邀请状态为 `TOTAL_LIMIT`（红色）。
 - 管理员调整自己账号的次数返回 403 / 40309。
 - 调次 `requestId` 为 8–64 位字母、数字、下划线或连字符。
 - 2d41a5d 仍没有 `reportPdfCost` 和 `/admin/checkin-config`（后者返回 404）。

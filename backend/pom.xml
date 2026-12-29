@@ -21,7 +21,7 @@
     <tomcat.version>10.1.63</tomcat.version>
     <jackson-bom.version>2.21.10</jackson-bom.version>
     <log4j2.version>2.25.6</log4j2.version>
-    <mysql.version>26.7.0</mysql.version>
+    <mysql.version>26.10.0</mysql.version>
     <openhtmltopdf.version>1.1.100</openhtmltopdf.version>
   </properties>
   <dependencies>

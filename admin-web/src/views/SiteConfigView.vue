@@ -51,6 +51,7 @@ async function saveConfig() {
     ['inviteReward', '邀请奖励次数', 10000],
     ['inviteDailyCap', '邀请人每日奖励上限', 1000],
     ['invitePendingCap', '待发放邀请奖励累计上限', 10000],
+    ['inviteTotalCap', '邀请人累计奖励上限', 100000],
     ['reportPdfCost', '导出 PDF 扣次', 1000],
   ]
   for (const [k, label, max] of ranges) {
@@ -186,6 +187,10 @@ onMounted(() => {
         <el-form-item label="待发放邀请奖励累计上限">
           <el-input-number v-model="cfg.invitePendingCap" :min="0" :max="10000" :precision="0" />
           <span class="muted small ml">每个邀请人累计可顺延的待发放奖励上限，默认 30，范围 0–10000；达到后新邀请记为不发放</span>
+        </el-form-item>
+        <el-form-item label="邀请人累计奖励上限">
+          <el-input-number v-model="cfg.inviteTotalCap" :min="0" :max="100000" :precision="0" />
+          <span class="muted small ml">每个邀请人累计最多获得的邀请奖励次数，默认 100，范围 0–100000；达到后不再发放</span>
         </el-form-item>
         <el-form-item label="导出 PDF 扣次">
           <el-input-number v-model="cfg.reportPdfCost" :min="0" :max="1000" :precision="0" />

@@ -111,7 +111,11 @@ public class GuestService {
         for (BaziProfile p : ps) { p.setGuestSessionId(null); p.setUserId(userId); p.setUpdatedAt(now); }
         List<FortuneRecord> rs = records.findByGuestSessionId(g.getId());
         for (FortuneRecord r : rs) { r.setGuestSessionId(null); r.setUserId(userId); }
-        // 留存数据随游客归档转移到登录用户
+        // 留存数据随游客归档转移到登录用户；账号里已有的相同收藏不再转移
+        for (Long dup : db.queryForList("select f.id from user_favorites f join user_favorites o on o.content_hash = f.content_hash "
+                + "where f.guest_session_id = ? and o.user_id = ?", Long.class, g.getId(), userId)) {
+            db.update("delete from user_favorites where id = ?", dup);
+        }
         for (String t : new String[]{"reading_history", "user_favorites", "user_notes"}) {
             db.update("update " + t + " set user_id = ?, guest_session_id = null where guest_session_id = ?", userId, g.getId());
         }

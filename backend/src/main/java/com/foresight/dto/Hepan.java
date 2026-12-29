@@ -13,7 +13,7 @@ public final class Hepan {
                           @NotNull(message = "请提供乙方信息") @Valid PartyInput partyB) {}
 
     /** profileId 与 birth 二选一，同时传时以 birth 为准。 */
-    public record PartyInput(Long profileId, @Valid BirthInput birth, ChartOptions options) {}
+    public record PartyInput(Long profileId, @Valid BirthInput birth, @Valid ChartOptions options) {}
 
     public record Result(String ruleSetVersion, Party partyA, Party partyB, List<Section> sections, List<String> notices) {}
 

@@ -121,6 +121,9 @@ public class ReadingGate {
         return gated(c, req, res, work, out -> ReadingPass.fingerprint(chartOf.apply(out)), refOf);
     }
 
+    /** 本次八字推算是否凭续看凭证免扣。在 {@link #bazi} 返回后调用。 */
+    public boolean freePass(HttpServletResponse res) { return enabled && res.getHeader(REMAINING_HEADER) == null; }
+
     /** 八字合盘：每次新提交扣 1 次，携带同一组合盘的有效凭证时免扣。 */
     public <T> T hepan(Caller c, HttpServletRequest req, HttpServletResponse res, Supplier<T> work,
                        Function<T, Chart> a, Function<T, Chart> b) {
@@ -178,18 +181,18 @@ public class ReadingGate {
      * 深度报告预览等同于在同一结果内查看多个专题：沿用 bazi() 的续看凭证规则。
      * 计算在事务之外完成，避免长时间占用数据库连接。
      */
-    public <T> T preview(Caller c, HttpServletRequest req, HttpServletResponse res, Chart chart, Supplier<T> work) {
-        if (!enabled) return work.get();
+    public <T> T preview(Caller c, HttpServletRequest req, HttpServletResponse res, Chart chart, Function<Boolean, T> work) {
+        if (!enabled) return work.apply(false);
         Payer p = payer(c, req);
         String pass = req.getHeader(PASS_HEADER);
         String fp = ReadingPass.fingerprint(chart);
         if (passes.valid(pass, p.owner(), fp)) {
-            T out = work.get();
+            T out = work.apply(true);
             res.setHeader(PASS_HEADER, pass);
             return out;
         }
         requireAvailable(p);
-        T out = work.get();
+        T out = work.apply(false);
         res.setHeader(REMAINING_HEADER, String.valueOf(charge(p, "bazi:deep-report")));
         res.setHeader(PASS_HEADER, passes.issue(p.owner(), fp));
         return out;
@@ -208,19 +211,20 @@ public class ReadingGate {
      * 生成成功后才在同一事务内扣次并写入免扣凭证。
      */
     public <T> T reportPdf(Caller c, HttpServletRequest req, HttpServletResponse res, Chart chart, String fingerprint,
-                           ReportGrants grants, Supplier<T> work) {
+                           ReportGrants grants, Function<Boolean, T> work) {
         if (!enabled) {
-            T out = work.get();
+            T out = work.apply(false);
             res.setHeader("X-Report-Charged", "0");
             return out;
         }
         Payer p = payer(c, req);
         String owner = InviteCodes.sha256("report:" + p.owner());
         int cost = config.get().reportPdfCost();
-        if (cost > 0 && grants.activeUntil(owner, fingerprint) == null && remaining(p) < cost)
+        boolean free = grants.activeUntil(owner, fingerprint) != null;
+        if (cost > 0 && !free && remaining(p) < cost)
             throw new ApiException(p.user() ? ErrorCode.QUOTA_EXHAUSTED : ErrorCode.GUEST_QUOTA_EXHAUSTED);
         if (!p.user()) quota.ensureGuestRows(p.subjects());
-        T out = work.get();
+        T out = work.apply(free);
         record Paid(Integer left, int charged, java.time.LocalDateTime until) {}
         Paid paid = tx.execute(s -> {
             if (p.user()) quota.lockAccount(p.userId()); else quota.lockGuest(p.subjects());

@@ -17,8 +17,8 @@ public final class XiaoLiuRen {
     public enum FateScope { NATAL, DECADE, YEAR, MONTH, CHILD }
 
     /** A moment. hourBranch is 1..12 (子..亥); time is HH:mm. */
-    public record Moment(CalendarType calendarType, String solarDate, Integer lunarYear, Integer lunarMonth,
-                         Integer lunarDay, Boolean lunarLeapMonth, String time, Integer hourBranch) {}
+    public record Moment(CalendarType calendarType, @Size(max = 16, message = "公历日期格式应为 yyyy-MM-dd") String solarDate, Integer lunarYear, Integer lunarMonth,
+                         Integer lunarDay, Boolean lunarLeapMonth, @Size(max = 20, message = "时间格式应为 HH:mm") String time, Integer hourBranch) {}
 
     public record DivineRequest(
             Mode mode,

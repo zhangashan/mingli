@@ -51,7 +51,7 @@ public class ReadingController {
         Responses.ReadingResult out = gate.bazi(c, hr, hs, () -> readings.create(c, req), Responses.ReadingResult::chart,
                 r -> r.recordId() == null ? "bazi" : "bazi:" + r.recordId());
         events.record(c, readingModules(java.util.List.of(req.topic()), req.includeSanming()));
-        history.recordReading(c, req, out);
+        history.recordReading(c, req, out, gate.freePass(hs));
         return ApiResponse.ok(out);
     }
 
@@ -64,7 +64,7 @@ public class ReadingController {
         if (!gate.enabled() || req.chartId() != null) out = readings.sanming(c, req);
         else out = gate.bazi(c, hr, hs, () -> readings.sanming(c, req), r -> readings.sanmingChart(c, req), r -> "sanming");
         events.record(c, java.util.List.of("SANMING"));
-        history.recordSanming(c, req, out);
+        history.recordSanming(c, req, out, gate.freePass(hs));
         return ApiResponse.ok(out);
     }
 
@@ -80,7 +80,7 @@ public class ReadingController {
         if (Boolean.TRUE.equals(req.includeSanming())) modules.require(ModuleSwitchService.Module.SANMING);
         Responses.BatchResult out = gate.bazi(c, hr, hs, () -> readings.batch(c, req), Responses.BatchResult::chart, r -> "bazi:batch");
         events.record(c, readingModules(topics.isEmpty() ? java.util.List.of("") : topics, req.includeSanming()));
-        history.recordBatch(c, req, out);
+        history.recordBatch(c, req, out, gate.freePass(hs));
         return ApiResponse.ok(out);
     }
 

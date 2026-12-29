@@ -20,6 +20,7 @@ public enum ErrorCode {
     ACCOUNT_CANCELLED(403, 40307, "账号已注销，无法继续使用"),
     QUOTA_SELF_ADJUST(403, 40309, "不能调整自己账号的次数"),
     GIFT_CODE_INVALID(400, 40007, "礼品码无效或不可用"),
+    PAYLOAD_TOO_LARGE(413, 41301, "提交的内容过长"),
     NOT_FOUND(404, 40401, "资源不存在"),
     ALREADY_CHECKED_IN(409, 40907, "今天已经签到过了"),
     CHECKIN_DISABLED(403, 40308, "签到功能暂未开放"),

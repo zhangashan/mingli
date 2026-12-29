@@ -49,7 +49,7 @@ public class FavoriteService {
 
     private static String blankToNull(String s) { return s == null || s.isBlank() ? null : s.trim(); }
 
-    @Transactional
+    /** 不包在事务里：唯一约束冲突后的重查必须读到对方已提交的记录。 */
     public FavoriteItem add(Caller c, FavoriteRequest req) {
         c.requireOwner();
         String kind = req.kind().trim().toUpperCase(Locale.ROOT);
@@ -70,6 +70,7 @@ public class FavoriteService {
         if (n != null && n >= MAX_PER_OWNER) throw ApiException.invalid("content", "收藏数量已达上限 " + MAX_PER_OWNER + " 条，请先删除部分收藏");
         GeneratedKeyHolder kh = new GeneratedKeyHolder();
         String m = module;
+        try {
         db.update(con -> {
             PreparedStatement ps = con.prepareStatement("insert into user_favorites (user_id, guest_session_id, kind, module, title, content, "
                     + "source_label, ref_key, history_id, content_hash, created_at) values (?,?,?,?,?,?,?,?,?,?,?)", new String[]{"id"});
@@ -86,6 +87,11 @@ public class FavoriteService {
             ps.setTimestamp(11, Timestamp.valueOf(Times.now()));
             return ps;
         }, kh);
+        } catch (org.springframework.dao.DuplicateKeyException e) {
+            List<Long> won = db.queryForList("select id from user_favorites where " + w + " and content_hash = ?", Long.class, ownerId(c), hash);
+            if (won.isEmpty()) throw e;
+            return get(c, won.get(0));
+        }
         return get(c, kh.getKey().longValue());
     }
 

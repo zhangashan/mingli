@@ -101,6 +101,7 @@ public class CheckinService {
         YearMonth ym;
         try { ym = month == null || month.isBlank() ? YearMonth.from(today) : YearMonth.parse(month.trim()); }
         catch (RuntimeException e) { throw ApiException.invalid("month", "月份格式应为 YYYY-MM"); }
+        com.foresight.service.DateBounds.check(ym.atDay(1), "month");
         Config cfg = config();
         Row last = last(uid);
         boolean checkedToday = last != null && last.date().equals(today);

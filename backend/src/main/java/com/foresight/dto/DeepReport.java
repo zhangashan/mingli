@@ -20,7 +20,7 @@ public record DeepReport(String title, String profileName, boolean nameHidden, i
     public record Request(
             Long profileId,
             @Valid BirthInput birth,
-            ChartOptions options,
+            @Valid ChartOptions options,
             @Size(max = 32, message = "姓名不能超过32个字符") String name,
             Boolean hideName,
             Integer targetYear,

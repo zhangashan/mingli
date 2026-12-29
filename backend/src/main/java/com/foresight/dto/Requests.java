@@ -33,24 +33,24 @@ public final class Requests {
     public record Login(@NotBlank(message = "请输入用户名") @Size(max = 64, message = "用户名过长") String username,
                         @NotEmpty(message = "请输入密码") @Size(max = 128, message = "密码过长") String password) {}
 
-    public record UpdateMe(@Size(min = 1, max = 32, message = "昵称长度须为1–32个字符") String nickname, ChartOptions preferences) {}
+    public record UpdateMe(@Size(min = 1, max = 32, message = "昵称长度须为1–32个字符") String nickname, @Valid ChartOptions preferences) {}
 
     public record ChangePassword(@NotEmpty(message = "请输入原密码") String oldPassword,
                                  @NotNull(message = "请输入新密码") @Size(min = 8, max = 64, message = "密码长度须为8–64位，且包含字母与数字") String newPassword) {}
 
-    public record Calculate(@NotNull(message = "请提供出生信息") @Valid BirthInput birth, ChartOptions options) {}
+    public record Calculate(@NotNull(message = "请提供出生信息") @Valid BirthInput birth, @Valid ChartOptions options) {}
 
     public record ProfileUpsert(
             @NotBlank(message = "请输入档案名称") @Size(max = 32, message = "档案名称不能超过32个字符") String name,
             Relation relation,
             @NotNull(message = "请提供出生信息") @Valid BirthInput birth,
-            ChartOptions options,
+            @Valid ChartOptions options,
             @Size(max = 255, message = "备注不能超过255个字符") String remark) {}
 
     public record Reading(
             Long profileId,
             @Valid BirthInput birth,
-            ChartOptions options,
+            @Valid ChartOptions options,
             @NotBlank(message = "请提供专项 topic") @Size(max = 32, message = "专项名称过长") String topic,
             Integer targetYear,
             Boolean save,
@@ -64,7 +64,7 @@ public final class Requests {
     public record BatchReading(
             Long profileId,
             @Valid BirthInput birth,
-            ChartOptions options,
+            @Valid ChartOptions options,
             @NotEmpty(message = "请选择专项") @Size(max = 32, message = "专项数量过多") List<@NotBlank(message = "专项不能为空") @Size(max = 32, message = "专项名称过长") String> topics,
             Integer targetYear,
             Boolean save,
@@ -84,7 +84,7 @@ public final class Requests {
             @Size(max = 8, message = "模块数量过多") List<@NotBlank(message = "模块不能为空") @Size(max = 32, message = "模块名称过长") String> modules,
             Long profileId,
             @Valid BirthInput birth,
-            ChartOptions options) {}
+            @Valid ChartOptions options) {}
 
     public record Favorite(@NotNull(message = "请提供 favorite") Boolean favorite) {}
 
