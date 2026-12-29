@@ -88,10 +88,23 @@ public final class CeziRuleSet {
     final Map<String, String> ganzhiElement = new HashMap<>(), changsheng = new HashMap<>(), spiritNames = new HashMap<>();
     private final Shape[] table = new Shape[0xA000 - 0x4E00];
 
+    /** 放开模式下，withheld 条目照常输出，由内容显示控制按类别隐藏。 */
+    private JsonNode release;
+    final Set<String> released = new HashSet<>();
+    final Map<String, Rule> companions = new HashMap<>();
+
     private CeziRuleSet(String root) { this.root = root.endsWith("/") ? root : root + "/"; }
 
-    public static CeziRuleSet load(String root) {
+    public static CeziRuleSet load(String root) { return load(root, null); }
+
+    /** 放开 withheld 条目并载入补录。 */
+    public static CeziRuleSet loadReleased(String root) {
+        return load(root, com.foresight.output.ContentCatalog.INSTANCE.file("cezi"));
+    }
+
+    private static CeziRuleSet load(String root, JsonNode release) {
         CeziRuleSet s = new CeziRuleSet(root);
+        s.release = release;
         try {
             s.read();
             return s;
@@ -178,12 +191,14 @@ public final class CeziRuleSet {
         check(all.get(id) == null, "编号重复 " + id);
         JsonNode fix = rewrites.path(id);
         String title = fix.path("title").asText(req(r, "title", id)), plain = fix.path("text").asText(req(r, "text", id));
+        if (release != null) plain = release.path("texts").path(id).asText(plain);
         req(r, "title", id); req(r, "text", id);
         Set<String> paths = new HashSet<>();
         if (w != null) w.collectPaths(paths);
         Rule rule = new Rule(id, cat, label, title, level, plain, ev, w, Set.copyOf(paths), r.path("output"), r.path("data"), List.copyOf(cs));
         all.put(id, rule);
         if (withheld.containsKey(id)) return;
+        if (released.contains(id)) { into.add(rule); return; }
         for (String s : List.of(title, plain, label)) scan(id, s);
         for (Citation c : cs) { if (c.quote() != null) scan(id, c.quote()); scan(id, c.chapter()); }
         into.add(rule);
@@ -206,7 +221,11 @@ public final class CeziRuleSet {
 
     private void read() {
         JsonNode cfg = json(CONFIG), c = json(CORE), d = json(DICT), p = json(PRACTICE);
-        cfg.path("withheld").properties().forEach(e -> withheld.put(e.getKey(), e.getValue().asText()));
+        cfg.path("withheld").properties().forEach(e -> {
+            if (release == null) { withheld.put(e.getKey(), e.getValue().asText()); return; }
+            check(com.foresight.output.ContentCatalog.INSTANCE.entry(e.getKey()) != null, e.getKey() + " 未标注内容类别");
+            released.add(e.getKey());
+        });
         rewrites = cfg.path("rewrites");
         check(SOURCE.equals(c.path("source").asText()) && SOURCE.equals(d.path("source").asText()), "出处不符");
         disclaimer = req(c, "disclaimer", CORE);
@@ -266,15 +285,15 @@ public final class CeziRuleSet {
             if (ev) pe++;
             String cat = req(r, "category", id);
             check(PRACTICE_LABELS.containsKey(cat), id + " 分类未知");
-            String label = PRACTICE_LABELS.get(cat);
+            String label = released.contains(id) && (cat.equals("疾病") || cat.equals("六甲")) ? cat : PRACTICE_LABELS.get(cat);
             String level = req(r, "level", id);
             Citation src = cite(chapterOf(pg, n, label), pg, req(r, "quote", id));
-            if (cat.equals("疾病")) {
+            if (cat.equals("疾病") && !released.contains(id)) {
                 // 健康专题只给调养倾向：保留出处，不输出原文里的病症断语。
                 check(LEVELS.contains(level), id + " 等级无效");
                 check(withheld.containsKey(id) || rewrites.path(id).has("text"), id + " 缺少调养改写");
                 level = "REFERENCE";
-                src = new Citation(SOURCE, src.chapter(), null, null, null, "健康专题只列调养倾向，原文不逐字展示", null, src.volume());
+                src = new Citation(SOURCE, src.chapter(), null, null, null, "此处列调养倾向，原文不逐字展示", null, src.volume());
             }
             add(practice, r, cat, label, level, ev, null, List.of(src));
         }
@@ -284,8 +303,56 @@ public final class CeziRuleSet {
         counts = new Cezi.Counts(N_CORE, ce, N_DICT, N_PRACTICE, pe, total, withheld.size(), total - withheld.size());
         index(d);
         config(cfg);
+        if (release != null) releaseConfig();
         glyphs();
     }
+
+    private void releaseConfig() {
+        healthNotice = req(release, "healthNotice", "content/cezi");
+        strings(release.path("features"), featureLabels);
+        for (var e : release.path("match").properties()) {
+            check(released.contains(e.getKey()), e.getKey() + " 不是放开的条目");
+            Match m = new Match(list(e.getValue().path("any")), list(e.getValue().path("all")));
+            for (List<String> l : List.of(m.any(), m.all())) for (String f : l) check(featureLabels.containsKey(f), "未知特征 " + f);
+            matches.put(e.getKey(), m);
+        }
+        for (JsonNode t : release.path("topics")) {
+            String code = req(t, "code", "专题");
+            topics.put(code, new Topic(code, req(t, "title", code), Set.copyOf(list(t.path("categories"))), t.path("core").asText(null), List.of(), false));
+        }
+        for (var e : release.path("notes").properties()) {
+            Topic t = topics.get(e.getKey());
+            check(t != null, "未知专题 " + e.getKey());
+            List<String> n = new ArrayList<>(t.notes());
+            for (String id : list(e.getValue())) { rule(id); n.add(id); }
+            topics.put(t.code(), new Topic(t.code(), t.title(), t.categories(), t.core(), List.copyOf(n), t.health()));
+        }
+        for (JsonNode x : release.path("extra")) {
+            if (!x.has("anchor")) {
+                String id = x.path("id").asText();
+                Topic t = topics.get(req(x, "topic", id));
+                check(t != null, id + " 专题未知");
+                all.put(id, new Rule(id, "supplement", com.foresight.output.ContentCatalog.SECTION_TITLE, x.path("title").asText(),
+                        x.path("level").asText(), x.path("text").asText(), false, null, Set.of(), x, x,
+                        List.of(cite(req(x, "chapter", id), x.path("page").asInt(), req(x, "quote", id)))));
+                List<String> n = new ArrayList<>(t.notes());
+                n.add(id);
+                topics.put(t.code(), new Topic(t.code(), t.title(), t.categories(), t.core(), List.copyOf(n), t.health()));
+                continue;
+            }
+            Rule a = rule(req(x, "anchor", "补录"));
+            String id = x.path("id").asText();
+            Citation c = a.citations().get(0);
+            Rule r = new Rule(id, a.category(), a.category(), x.path("title").asText(), x.path("level").asText(), x.path("text").asText(),
+                    a.evaluable(), null, Set.of(), a.output(), a.data(),
+                    List.of(new Citation(SOURCE, c.chapter(), null, null, x.path("quote").asText(), null, null, c.volume())));
+            released.add(id);
+            all.put(id, r);
+            companions.put(a.id(), r);
+        }
+    }
+
+    boolean releasing() { return release != null; }
 
     private void topicsOf(String id, JsonNode n) {
         if (n.path("path").asText().equals("topic")) {

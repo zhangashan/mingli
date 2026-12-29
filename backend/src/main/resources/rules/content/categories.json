@@ -1,0 +1,499 @@
+{
+ "description": "内容显示控制的类别登记。rules 为既有规则的类别标注；补充规则见同目录各模块文件。开关默认关闭（照常显示）。",
+ "categories": [
+  {
+   "key": "SHENSHA",
+   "label": "神煞",
+   "description": "驿马、天乙贵人、华盖、咸池、空亡、魁罡、日贵、金神等神煞名目及断语"
+  },
+  {
+   "key": "CHILD_SHA",
+   "label": "小儿关煞",
+   "description": "小儿关煞、关限岁数及小儿难养等断语"
+  },
+  {
+   "key": "DEATH_DATE",
+   "label": "死期与寿夭",
+   "description": "死期、夭折、短命、寿限与生死推断"
+  },
+  {
+   "key": "FEMALE_NEGATIVE",
+   "label": "旧式女命断语",
+   "description": "克夫、再嫁、淫贱等旧式贬损女性的断语"
+  },
+  {
+   "key": "KIN_HARM",
+   "label": "六亲刑克与子女定数",
+   "description": "克妻、克子、克父母等六亲刑克，以及按官杀个数定子女数"
+  },
+  {
+   "key": "GAMBLING_FINANCE",
+   "label": "股票彩票与赌博",
+   "description": "股票、证券、彩票、赌博相关内容"
+  },
+  {
+   "key": "HEALTH",
+   "label": "疾病与残疾断语",
+   "description": "具体病症、残疾、孕产风险及旧式用药断语"
+  },
+  {
+   "key": "FETAL_SEX",
+   "label": "胎儿与子女生男生女",
+   "description": "以命局或卦象推断生男生女"
+  },
+  {
+   "key": "MODERN_ANNOTATION",
+   "label": "现代批注",
+   "description": "今人对古籍的批注与解读，仅以匿名改写形式展示"
+  },
+  {
+   "key": "DISASTER",
+   "label": "灾祸、鬼神与刑狱",
+   "description": "灾祸恐吓、鬼神祭祀禳解、刑狱杖责等断语"
+  },
+  {
+   "key": "OTHER",
+   "label": "其他旧说",
+   "description": "僧道、盗贼、旧式身份称谓、贬损人格等其他旧说"
+  }
+ ],
+ "modules": {
+  "bazi": "八字",
+  "sanming": "三命通会",
+  "qiongtong": "穷通调候",
+  "meihua": "梅花易数",
+  "cezi": "测字",
+  "liuyao": "六爻",
+  "xiaoliuren": "小六壬",
+  "hepan": "合盘"
+ },
+ "rules": {
+  "DTS-TS07-XIN-026": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "DTSCW-NM-038": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "DTSCW-NM-039": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "YHZP-NM-041": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "ZPZQ-05-HEFU-021": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "DTSCW-FQ-029": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "DTSCW-FQ-035": {
+   "module": "bazi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "DTSCW-FQ-032": {
+   "module": "bazi",
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  },
+  "DTS-HZ-YAO-008": {
+   "module": "bazi",
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  },
+  "ZPZQ-20-JB-012": {
+   "module": "bazi",
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  },
+  "DTS-NM-ZV-007": {
+   "module": "bazi",
+   "contentCategories": [
+    "FETAL_SEX",
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "LY-ADV-038": {
+   "module": "liuyao",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "LY-TOPIC-TRAVEL-008": {
+   "module": "liuyao",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "LY-B2B-063": {
+   "module": "liuyao",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "LY-B3D1-080": {
+   "module": "liuyao",
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  },
+  "LY-B3D1-081": {
+   "module": "liuyao",
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  },
+  "LY-B3D1-109": {
+   "module": "liuyao",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "LY-B3D1-231": {
+   "module": "liuyao",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "MH-REN-C-188": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-189": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-190": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-191": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-192": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-193": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-194": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-195": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-196": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-197": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-198": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-199": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-211": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-212": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-213": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-214": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-215": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-216": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-217": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-C-218": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-D-062": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-P-072": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  "MH-REN-P-006": {
+   "module": "cezi",
+   "contentCategories": [
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-007": {
+   "module": "cezi",
+   "contentCategories": [
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-062": {
+   "module": "cezi",
+   "contentCategories": [
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-087": {
+   "module": "cezi",
+   "contentCategories": [
+    "HEALTH",
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-008": {
+   "module": "cezi",
+   "contentCategories": [
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-065": {
+   "module": "cezi",
+   "contentCategories": [
+    "DISASTER"
+   ]
+  },
+  "MH-REN-P-013": {
+   "module": "cezi",
+   "contentCategories": [
+    "HEALTH"
+   ]
+  },
+  "MH-REN-P-014": {
+   "module": "cezi",
+   "contentCategories": [
+    "FETAL_SEX"
+   ]
+  },
+  "MH-REN-P-026": {
+   "module": "cezi",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ]
+  },
+  "MH-REN-P-095": {
+   "module": "cezi",
+   "contentCategories": [
+    "OTHER"
+   ]
+  },
+  "MH-REN-P-025": {
+   "module": "cezi",
+   "contentCategories": [
+    "OTHER"
+   ]
+  },
+  "MH-REN-P-031": {
+   "module": "cezi",
+   "contentCategories": [
+    "HEALTH"
+   ]
+  },
+  "MH-REN-P-036": {
+   "module": "cezi",
+   "contentCategories": [
+    "OTHER"
+   ]
+  },
+  "MH-REN-P-037": {
+   "module": "cezi",
+   "contentCategories": [
+    "KIN_HARM"
+   ]
+  },
+  "MH-REN-P-038": {
+   "module": "cezi",
+   "contentCategories": [
+    "KIN_HARM"
+   ]
+  },
+  "MH-REN-P-039": {
+   "module": "cezi",
+   "contentCategories": [
+    "KIN_HARM"
+   ]
+  },
+  "MH-REN-P-042": {
+   "module": "cezi",
+   "contentCategories": [
+    "KIN_HARM"
+   ]
+  },
+  "MH-REN-P-040": {
+   "module": "cezi",
+   "contentCategories": [
+    "OTHER"
+   ]
+  },
+  "MH-REN-P-088": {
+   "module": "cezi",
+   "contentCategories": [
+    "OTHER"
+   ]
+  },
+  "MH-REN-C-016": {
+   "module": "cezi",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  }
+ },
+ "xlrTopics": {
+  "FIRSTBORN": [
+   "FETAL_SEX"
+  ],
+  "PREGNANCY": [
+   "FETAL_SEX"
+  ]
+ },
+ "xlrRules": [
+  {
+   "path": "/topics/HYSTERIA/onPalace/赤口",
+   "line": 299,
+   "contentCategories": [
+    "DEATH_DATE"
+   ]
+  }
+ ],
+ "xlrNotes": [
+  {
+   "contains": "怀胎男女",
+   "contentCategories": [
+    "FETAL_SEX"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "股市",
+   "module": "liuyao",
+   "contentCategories": [
+    "GAMBLING_FINANCE"
+   ]
+  },
+  {
+   "term": "证券",
+   "module": "liuyao",
+   "contentCategories": [
+    "GAMBLING_FINANCE"
+   ]
+  },
+  {
+   "term": "驿马",
+   "module": "liuyao",
+   "contentCategories": [
+    "SHENSHA"
+   ]
+  },
+  {
+   "term": "歌妓",
+   "module": "meihua",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ],
+   "inline": true
+  }
+ ],
+ "ceziTopics": {
+  "VISIT": [
+   "MH-REN-C-214"
+  ],
+  "CHILDBIRTH": [
+   "MH-REN-P-013",
+   "MH-REN-P-014"
+  ]
+ }
+}

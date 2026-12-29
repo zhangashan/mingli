@@ -25,10 +25,11 @@ public class XiaoLiuRenController {
     private final com.foresight.retention.HistoryService history;
     public XiaoLiuRenController(XiaoLiuRenEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
     @org.springframework.beans.factory.annotation.Autowired
-    void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
+    void extras(ModuleSwitchService modules, ReadingEvents events, com.foresight.admin.ContentSwitchService content) { this.modules = modules; this.events = events; this.content = content; }
+    private com.foresight.admin.ContentSwitchService content;
 
     @GetMapping("/meta")
-    public ApiResponse<Meta> meta() { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(engine.meta()); }
+    public ApiResponse<Meta> meta() { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(content.apply(engine.meta())); }
 
     @GetMapping("/strokes")
     public ApiResponse<Strokes> strokes(@RequestParam String text) { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(engine.strokes(text)); }
@@ -37,7 +38,9 @@ public class XiaoLiuRenController {
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.XIAOLIUREN);
-        var out = gate.divine(caller, hr, hs, "xiaoliuren", () -> engine.divine(req));
+        var filter = content.filter();
+        content.requireVisible(filter.hidesXlrTopic(req.topic()));
+        var out = gate.divine(caller, hr, hs, "xiaoliuren", () -> filter.apply(engine.divine(req)));
         events.record(caller, java.util.List.of("XIAOLIUREN"));
         history.recordXiaoliuren(caller, req, out);
         return ApiResponse.ok(out);

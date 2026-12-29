@@ -25,14 +25,15 @@ public class LiuyaoController {
     private final com.foresight.retention.HistoryService history;
     public LiuyaoController(LiuyaoEngine engine, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.gate = gate; this.history = history; }
     @org.springframework.beans.factory.annotation.Autowired
-    void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
+    void extras(ModuleSwitchService modules, ReadingEvents events, com.foresight.admin.ContentSwitchService content) { this.modules = modules; this.events = events; this.content = content; }
+    private com.foresight.admin.ContentSwitchService content;
 
     /** caller 决定扣减谁的次数；结果不落库。 */
     @PostMapping("/divine")
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.LIUYAO);
-        var out = gate.divine(caller, hr, hs, "liuyao", () -> engine.divine(req));
+        var out = gate.divine(caller, hr, hs, "liuyao", () -> content.apply(engine.divine(req)));
         events.record(caller, java.util.List.of("LIUYAO"));
         history.recordLiuyao(caller, req, out);
         return ApiResponse.ok(out);

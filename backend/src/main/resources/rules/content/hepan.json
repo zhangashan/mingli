@@ -1,0 +1,242 @@
+[
+ {
+  "id": "SUP-HP-001",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "kind": "MAP",
+  "gender": "ANY",
+  "base": "dayGan",
+  "map": {
+   "甲戊庚": "丑未",
+   "乙己": "子申",
+   "丙丁": "亥酉",
+   "壬癸": "卯巳",
+   "辛": "午寅"
+  },
+  "title": "互为天乙贵人",
+  "text": "其神最尊贵，所至之处，一切凶煞隐然而避",
+  "plainText": "{b}的日支是{a}日干的天乙贵人，旧说贵人可避凶煞。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·论天乙贵人",
+    "lineStart": 452,
+    "lineEnd": 452,
+    "quote": "其神最尊贵，所至之处，一切凶煞隐然而避"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-002",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "kind": "MAP",
+  "gender": "ANY",
+  "base": "yearZhi",
+  "map": {
+   "寅午戌": "卯",
+   "巳酉丑": "午",
+   "申子辰": "酉",
+   "亥卯未": "子"
+  },
+  "title": "互见咸池",
+  "text": "一名败神，一名桃花煞",
+  "plainText": "{b}的日支落在{a}年支的咸池（桃花）位上。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷二·论咸池",
+    "lineStart": 358,
+    "lineEnd": 358,
+    "quote": "一名败神，一名桃花煞"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-003",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "kind": "MAP",
+  "gender": "ANY",
+  "base": "yearZhi",
+  "map": {
+   "寅午戌": "卯",
+   "巳酉丑": "午",
+   "申子辰": "酉",
+   "亥卯未": "子"
+  },
+  "title": "咸池旧说",
+  "text": "此人入命，有破无成，非为吉兆，妇人尤忌之",
+  "plainText": "{b}的日支落在{a}年支的咸池位，旧书认为此煞非吉兆，女命尤忌。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷二·论咸池",
+    "lineStart": 358,
+    "lineEnd": 358,
+    "quote": "此人入命，有破无成，非为吉兆，妇人尤忌之"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-004",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "kind": "MAP",
+  "gender": "ANY",
+  "base": "yearZhi",
+  "map": {
+   "亥子丑": "寅戌",
+   "寅卯辰": "巳丑",
+   "巳午未": "申辰",
+   "申酉戌": "亥未"
+  },
+  "title": "互见孤辰寡宿",
+  "text": "人命犯此星辰，则孤寡如是",
+  "plainText": "{b}的日支落在{a}年支的孤辰或寡宿位上，旧说主孤寡。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·论孤辰寡宿",
+    "lineStart": 548,
+    "lineEnd": 548,
+    "quote": "人命犯此星辰，则孤寡如是"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-005",
+  "contentCategories": [
+   "SHENSHA",
+   "KIN_HARM"
+  ],
+  "kind": "DAY",
+  "gender": "ANY",
+  "days": [
+   "乙巳",
+   "丁巳",
+   "辛亥",
+   "戊申",
+   "甲寅",
+   "丙午",
+   "戊午",
+   "壬子"
+  ],
+  "title": "孤鸾煞",
+  "text": "孤鸾寡鹊煞",
+  "plainText": "{a}日柱属孤鸾煞，旧说男克妻、女克夫。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·总论诸神煞",
+    "lineStart": 581,
+    "lineEnd": 581,
+    "quote": "孤鸾寡鹊煞"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-006",
+  "contentCategories": [
+   "SHENSHA",
+   "FEMALE_NEGATIVE"
+  ],
+  "kind": "DAY",
+  "gender": "FEMALE",
+  "days": [
+   "乙巳",
+   "丁巳",
+   "辛亥",
+   "戊申",
+   "甲寅",
+   "丙午",
+   "戊午",
+   "壬子"
+  ],
+  "title": "孤鸾煞·女克夫",
+  "text": "男克妻，女克夫",
+  "plainText": "{a}日柱属孤鸾煞，旧说女命克夫。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·总论诸神煞",
+    "lineStart": 581,
+    "lineEnd": 581,
+    "quote": "男克妻，女克夫"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-007",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "kind": "DAY",
+  "gender": "ANY",
+  "days": [
+   "丙子",
+   "丁丑",
+   "戊寅",
+   "辛卯",
+   "壬辰",
+   "癸巳",
+   "丙午",
+   "丁未",
+   "戊申",
+   "辛酉",
+   "壬戌",
+   "癸亥"
+  ],
+  "title": "阴阳差错煞",
+  "text": "只日家犯之，尤重，主不得外家力，纵有妻财，亦成虚花",
+  "plainText": "{a}日柱属阴阳差错日，旧说与配偶家人相处寡合。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·总论诸神煞",
+    "lineStart": 582,
+    "lineEnd": 582,
+    "quote": "只日家犯之，尤重，主不得外家力，纵有妻财，亦成虚花"
+   }
+  ]
+ },
+ {
+  "id": "SUP-HP-008",
+  "contentCategories": [
+   "SHENSHA",
+   "FEMALE_NEGATIVE"
+  ],
+  "kind": "DAY",
+  "gender": "FEMALE",
+  "days": [
+   "丙子",
+   "丁丑",
+   "戊寅",
+   "辛卯",
+   "壬辰",
+   "癸巳",
+   "丙午",
+   "丁未",
+   "戊申",
+   "辛酉",
+   "壬戌",
+   "癸亥"
+  ],
+  "title": "阴阳差错·女命",
+  "text": "女子逢之，公姑寡合，妯娌不足，夫家冷退",
+  "plainText": "{a}日柱属阴阳差错日，旧说女命与公婆妯娌不和。",
+  "citations": [
+   {
+    "book": "三命通会",
+    "chapter": "卷三·总论诸神煞",
+    "lineStart": 582,
+    "lineEnd": 582,
+    "quote": "女子逢之，公姑寡合，妯娌不足，夫家冷退"
+   }
+  ]
+ }
+]

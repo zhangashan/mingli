@@ -73,7 +73,7 @@ public final class ModernOverlap {
             String src = n.path("book").asText("") + n.path("source").asText("") + n.path("sourceFile").asText("");
             boolean empty = n.path(q).asText("").isBlank();
             String rid = n.path("ruleId").asText("");
-            boolean classicItem = rid.isEmpty() ? !src.contains(BOOK) && !q.equals("sourceQuote") : rid.startsWith("LY-B3D");
+            boolean classicItem = rid.isEmpty() ? !src.contains(BOOK) && !q.equals("sourceQuote") : rid.startsWith("LY-B3D") || (rid.startsWith("SUP-") && !src.contains(BOOK));
             if (classicItem) {
                 classic++;
                 classicBooks.add(n.path("book").asText(""));

@@ -24,7 +24,7 @@ const sections = computed(() => {
   const health = r.topic === 'HEALTH'
   const list = [
     { key: 'topic', title: r.topicTitle + '专题', items: r.topicReadings, show: r.topic !== 'GENERAL',
-      empty: health ? '古籍中没有与这个字直接对应的调养条目。' : '古籍中没有与这个字、这个专题直接对应的条目。在上方「书写情况与外应」里补充书写风格或笔画疏密，有机会匹配到更多；也可参看下方的拆字通论和方法说明。' },
+      empty: health ? '古籍中没有与这个字直接对应的健康条目。' : '古籍中没有与这个字、这个专题直接对应的条目。在上方「书写情况与外应」里补充书写风格或笔画疏密，有机会匹配到更多；也可参看下方的拆字通论和方法说明。' },
     { key: 'general', title: r.topic === 'GENERAL' ? '综合参看' : '拆字通论', items: r.generalReadings, show: !health,
       empty: '古籍中没有与这个字直接对应的通论条目。在上方补充书写情况，可多匹配几条。' },
     { key: 'omen', title: '书写时外应', items: r.waiying, show: r.waiying.length > 0, empty: '' },

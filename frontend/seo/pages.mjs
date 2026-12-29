@@ -327,6 +327,13 @@ export function buildPages() {
     sections: [['子平典籍', '子平'], ['易占典籍', '易占']].map(([h, c]) => ({ h, cards: B.filter((b) => b.cat === c).map((b) => L('《' + b.name + '》', b.href, b.lead)) })),
     related: [SHEN, WX, L('六十四卦', '/gua/')], cta: '/bazi',
   })
+  // 旧说摘录默认全部收录；SEO_HIDE_CONTENT 填逗号分隔的类别键，重新构建后生效。
+  const hide = (process.env.SEO_HIDE_CONTENT ?? '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)
+  for (const k of hide) if (!D.supplement.categories.includes(k)) throw new Error('SEO_HIDE_CONTENT 含未知类别 ' + k)
+  const extra = (slug) => {
+    const dl = (D.supplement.books[slug] ?? []).filter((x) => !x.categories.some((c) => hide.includes(c))).map((x) => [x.title, x.text])
+    return dl.length ? [{ h: '旧说摘录', dl, src: '摘自《' + book[slug].name + '》，保留古籍原貌，仅供文献参考。' }] : []
+  }
   B.forEach((b, i) => add({
     cat: 'books', path: b.href, kind: 'book', crumb: b.name, h1: '《' + b.name + '》导读', bookName: b.name,
     title: '《' + b.name + '》简介与目录导读', desc: b.lead + b.intro[0],
@@ -335,6 +342,7 @@ export function buildPages() {
     sections: [
       { h: '内容简介', paras: b.intro, ...(b.quote ? { quote: b.quote, src: '《' + b.name + '》' } : {}) },
       { h: '目录导读', dl: b.toc, src: '各版分卷与篇名略有出入，此处按内容大类归纳。' },
+      ...extra(b.slug),
       { h: '阅读建议', paras: [b.read] },
     ],
     related: [...b.rel.map(kL), ...b.terms.map(anyTerm), ...(b.cat === '易占' ? [L('六十四卦', '/gua/')] : [L('六十甲子', '/jiazi/')])],

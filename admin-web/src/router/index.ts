@@ -21,6 +21,7 @@ export const menuRoutes: RouteRecordRaw[] = [
   { path: 'gift-codes', name: 'gift-codes', component: () => import('@/views/GiftCodesView.vue'), meta: { title: '礼品码管理' } },
   { path: 'reports', name: 'reports', component: () => import('@/views/ReportsView.vue'), meta: { title: '数据报表' } },
   { path: 'modules', name: 'modules', component: () => import('@/views/ModulesView.vue'), meta: { title: '功能开关' } },
+  { path: 'content-switches', name: 'content-switches', component: () => import('@/views/ContentSwitchesView.vue'), meta: { title: '内容显示控制' } },
   { path: 'announcements', name: 'announcements', component: () => import('@/views/AnnouncementsView.vue'), meta: { title: '公告管理' } },
   { path: 'feedback', name: 'feedback', component: () => import('@/views/FeedbackView.vue'), meta: { title: '留言反馈' } },
   { path: 'content', name: 'content', component: () => import('@/views/ContentView.vue'), meta: { title: '公告与分享' } },

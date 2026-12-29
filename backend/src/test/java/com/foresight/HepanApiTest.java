@@ -81,7 +81,7 @@ class HepanApiTest {
         assertNotNull(first.pass());
         assertEquals("甲方", first.data().at("/partyA/label").asText());
         assertEquals("乙方", first.data().at("/partyB/label").asText());
-        assertEquals(6, first.data().get("sections").size());
+        assertEquals(7, first.data().get("sections").size());
         assertFalse(first.body().toString().contains("穷通宝鉴评注"));
         assertFalse(first.body().toString().contains(".txt"));
 
@@ -146,7 +146,7 @@ class HepanApiTest {
         assertTrue(keys(ok(call(w, "/readings/hepan", pair(A, B), null)).data().get("sections")).contains("TIAO_HOU"));
         module("QIONGTONG", false);
         JsonNode h = ok(call(w, "/readings/hepan", pair(A, B), null)).data();
-        assertEquals(List.of("DAY_MASTER", "RELATIONS", "TEN_GODS", "USEFUL_GOD", "PALACE"), keys(h.get("sections")));
+        assertEquals(List.of("DAY_MASTER", "RELATIONS", "TEN_GODS", "USEFUL_GOD", "PALACE", "SUPPLEMENT"), keys(h.get("sections")));
         assertFalse(h.get("sections").toString().contains("穷通"));
         List<String> ch = keys(ok(call(w, "/readings/deep-report/preview", Map.of("birth", A), null)).data().get("chapters"));
         assertEquals(8, ch.size());

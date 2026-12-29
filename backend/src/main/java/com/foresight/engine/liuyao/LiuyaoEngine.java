@@ -38,10 +38,17 @@ public class LiuyaoEngine {
     private static final SecureRandom RND = new SecureRandom();
 
     private final LiuyaoRuleSet set;
+    private Supplement extra;
 
     @Autowired
     public LiuyaoEngine(@Value("${foresight.liuyao.location:" + LiuyaoLoader.DEFAULT_LOCATION + "}") String location) {
         this(new LiuyaoLoader(location).load());
+    }
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @Autowired
+    void enableSupplement() {
+        extra = new Supplement(set);
     }
     public LiuyaoEngine(LiuyaoRuleSet set) { this.set = set; }
     public LiuyaoRuleSet ruleSet() { return set; }
@@ -308,8 +315,17 @@ public class LiuyaoEngine {
         List<Conclusion> more = take(hits, "xiangInsights", mine);
         List<Conclusion> xi = insights(main);
         xi.addAll(more.subList(0, Math.min(more.size(), LIMIT - xi.size())));
-        return new Sections(take(hits, "wangshuai", mine), take(hits, "dongbian", mine), take(hits, "topicReadings", mine),
-                take(hits, "yingqi", mine), take(hits, "advanced", mine), xi, take(hits, "alt", theirs));
+        return new Sections(take(hits, "wangshuai", mine), take(hits, "dongbian", mine), withExtra(take(hits, "topicReadings", mine), main, "topicReadings"),
+                take(hits, "yingqi", mine), withExtra(take(hits, "advanced", mine), main, "advanced"), xi, take(hits, "alt", theirs));
+    }
+
+    private List<Conclusion> withExtra(List<Conclusion> base, Analysis a, String section) {
+        if (extra == null) return base;
+        List<Conclusion> more = extra.match(a, section);
+        if (more.isEmpty()) return base;
+        List<Conclusion> o = new ArrayList<>(base);
+        o.addAll(more);
+        return o;
     }
 
     static final int FILLER = 3;

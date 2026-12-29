@@ -652,7 +652,7 @@
 | 字段 | 说明 |
 |---|---|
 | `text` | 1–3 个汉字（U+4E00–U+9FFF），忽略空白与标点；重复的字只分析一次 |
-| `topic` | 缺省 `GENERAL`。`GENERAL` 综合、`PLANNING` 求谋、`WEALTH` 求财、`CAREER` 功名学业、`MARRIAGE` 婚恋、`HOUSEHOLD` 家宅、`TRAVELER` 出行行人、`LOST_ITEM` 失物、`DISPUTE` 纠纷、`HEALTH` 健康调养 |
+| `topic` | 缺省 `GENERAL`。`GENERAL` 综合、`PLANNING` 求谋、`WEALTH` 求财、`CAREER` 功名学业、`MARRIAGE` 婚恋、`HOUSEHOLD` 家宅、`TRAVELER` 出行行人、`LOST_ITEM` 失物、`DISPUTE` 纠纷、`HEALTH` 健康调养、`VISIT` 访人、`CHILDBIRTH` 六甲（后两项受内容显示控制，见第 17 节） |
 | `style` | 书写风格：`NEAT` 端正、`STEADY` 稳重、`REFINED` 清秀、`VIGOROUS` 刚健、`LIGHT` 轻快、`ROUND` 圆润、`CURSIVE` 连笔草书、`UNEVEN` 高低不齐、`LOOSE` 潦草、`BROKEN` 笔画有缺损 |
 | `spacing` | 笔画疏密：`JOINED` 笔画相连、`SPACED` 稀疏开阔 |
 | `shape` | 字形体态，给出时据此定主五行：`SLENDER` 瘦长、`SQUARE` 方正、`PLUMP` 丰满、`STURDY` 敦厚、`TAPERED_TOP` 上尖下阔 |
@@ -696,8 +696,8 @@
 **口径**
 
 - 出处统一为「《梅花易数》（邵雍）」，`volume` 为卷四或卷五，`lineStart` / `lineEnd` 为 null；属古籍，经 2.7 输出层后原样展示 `quote`。`input`、`glyph`、`classical` 不做改写。
-- 三份规则原件共 650 条。其中神煞名目、刑狱灾祸、孕产推断、六亲刑克、贬损人格等 42 条列在 `rules/cezi/cezi_integration.json` 的 `withheld` 中，加载但不输出；其余条目加载时做红线扫描。不设六甲专题。
-- `HEALTH`：只输出调养倾向，`level` 统一为 `REFERENCE`，病症类条目保留出处但 `quote` 为 null 并以 `note` 说明；不输出通论、外应、字诀、偏旁取象和六神之形。
+- 三份规则原件共 650 条。其中神煞名目、刑狱灾祸、孕产推断、六亲刑克、贬损人格等 42 条列在 `rules/cezi/cezi_integration.json` 的 `withheld` 中，现已标注内容类别并默认输出（`counts.withheld` 为 0），可由内容显示控制隐藏；其余条目加载时做红线扫描。另有 `rules/content/cezi.json` 的 14 条补录。
+- `HEALTH`：常规条目只输出调养倾向，`level` 为 `REFERENCE`，病症类条目保留出处但 `quote` 为 null 并以 `note` 说明，其后随附带原文的 `SUP-CZ-*` 补录；不输出通论、外应、字诀、偏旁取象和六神之形。
 - 字形数据来源与许可见 `rules/meihua/chars/README.txt`、`UNICODE-LICENSE.txt`。笔画多少等数量阈值为工程约定。
 
 ---
@@ -1309,7 +1309,7 @@ CREATE TABLE birthplaces (
 
 ## 14. 迁移顺序
 
-Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`、`V51__security_hardening.sql`、`V52__fortune_record_caps.sql`。
+Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布：`V1__init.sql`、`V2__seed_birthplaces.sql`、`V3__register_phone_device.sql`、`V4__admin_and_site_config.sql`、`V5__security_hardening.sql`、`V6__quota_and_invites.sql`、`V7__guest_ip_daily.sql`、`V8__admin_backend.sql`、`V9__invite_pending_rewards.sql`、`V10__announcements.sql`、`V11__invite_pending_cap.sql`、`V20__report_pdf.sql`、`V40__retention.sql`、`V41__retention_hepan.sql`、`V50__feedback.sql`、`V51__security_hardening.sql`、`V52__fortune_record_caps.sql`、`V53__content_switches.sql`。
 
 ## 15. 安全加固（安全测试 7ffbef6）
 
@@ -1327,3 +1327,18 @@ Flyway 使用默认配置，不开启 outOfOrder。本批迁移须整体发布�
 - S-01：免扣续看按凭证的命盘指纹加专题、目标年份、大运步序、是否含三命、流派去重，命中时返回库中已存的命盘与报告。真太阳时未生效（未开启、时辰不详或四柱输入）时，测算忽略出生地，入库的是去掉出生地后的输入。档案和偏好设置不受影响。
 - S-01：测算记录（`fortune_records`）每个登录用户最多 2000 条、32 MB，每个游客最多 300 条、8 MB。超出上限时，免扣请求照常返回结果但不保存（`recordId` 为 null，`saved` 为 false）。付费请求（以及关闭次数限制时的请求）淘汰最旧的未收藏、未分享记录后保存；没有可淘汰的记录时同样只返回结果、不保存。游客记录并入账号时，超出账号上限的较旧游客记录不再转移。
 - R-09 补充：路径中含分号（含 `%3B`、`%253B`）的请求一律返回 400 / 40001，查询串不受影响。
+
+## 17. 内容显示控制
+
+| Method | Path | 鉴权 | 说明 |
+|---|---|---|---|
+| GET | `/api/v1/admin/content-switches` | 管理员 | `[{ key, name, description, hidden, count, modules: [{ module, name, count }], updatedAt, updatedBy }]` |
+| PUT | `/api/v1/admin/content-switches/{key}` | 管理员 | `{ hidden }`，返回该项。缺少 `hidden` 返回 400 / 40001，未知 key 返回 404 / 40401。审计 `UPDATE_CONTENT` |
+
+- 类别：`SHENSHA`、`CHILD_SHA`、`DEATH_DATE`、`FEMALE_NEGATIVE`、`KIN_HARM`、`GAMBLING_FINANCE`、`HEALTH`、`FETAL_SEX`、`MODERN_ANNOTATION`、`DISASTER`、`OTHER`。`hidden` 默认 false，即全部显示。一条可属多个类别，任一隐藏即不输出。
+- 补录条目的 `ruleId` 以 `SUP-` 开头，不参与评分。八字与穷通报告可能在末尾多出 `key` 为 `supplement` 的分节；合盘可能多出 `SUPPLEMENT` 分区；六爻补录的 `category` 为 `supplement`，不计入每区 24 条上限；三命、梅花、测字、小六壬的补录并入原有列表。
+- 现代批注与现代来源的补录只给改写稿，出处为「不知名著作」，`quote` 为 null。
+- 修改立即生效，作用于之后新生成的测算结果、深度报告预览、PDF 和元数据接口。
+- 小六壬 `FIRSTBORN`、`PREGNANCY` 与测字 `VISIT`、`CHILDBIRTH` 所属内容被隐藏时，从元数据选项中移除；直接请求在扣次前返回 403 / 40306，消息为「该占问事项暂未开放」。
+- 免扣续看的去重键包含当前隐藏的类别集合。
+- 已接受 U-01：U-01（旧记录、续看与分享中残留被隐藏的内容）已接受：当前库中几乎没有数据，上线前会整库清空，因此不对已保存的记录、历史、收藏和分享做读取时过滤。

@@ -95,6 +95,7 @@ let onModuleDisabled: ((e: ModuleDisabledEvent) => void) | null = null
 export function setModuleDisabledHandler(handler: (e: ModuleDisabledEvent) => void): void {
   onModuleDisabled = handler
 }
+const TOPIC_HIDDEN_TEXT = '该占问事项暂未开放'
 /** 40306 的 data 若带 module，优先采用后端给出的板块。 */
 const moduleHints = new WeakMap<ApiError, ModuleKey | null>()
 function withModuleHint(err: ApiError, data: unknown): ApiError {
@@ -224,6 +225,11 @@ export async function request<T>(config: AxiosRequestConfig, file?: (blob: Blob,
     return body.data
   } catch (raw) {
     const err = toApiError(raw)
+    if (err.code === MODULE_DISABLED_CODE && err.message === TOPIC_HIDDEN_TEXT) {
+      // 单个占问事项被隐藏，不封闭整个板块
+      if (!config.silent) toast(err.message, 'error')
+      throw err
+    }
     if (err.code === MODULE_DISABLED_CODE) {
       const url = config.url ?? ''
       const module = moduleHints.get(err) ?? moduleOfMessage(err.message) ?? moduleOfApi(url, null) ?? moduleOfReadingBody(url, config.data)

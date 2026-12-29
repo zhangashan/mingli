@@ -37,10 +37,34 @@ public class TiaoHouEngine {
     }
 
     private final QtRuleSet set;
+    private record Extra(String cell, String gender, QtCondition when, Report.Conclusion conclusion) {}
+    private List<Extra> extra = List.of();
 
     @Autowired
     public TiaoHouEngine(@Value("${foresight.tiao-hou.location:" + QtLoader.DEFAULT_LOCATION + "}") String location) {
         this(new QtLoader(location).load());
+    }
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @Autowired
+    void enableSupplement() {
+        List<Extra> xs = new ArrayList<>();
+        for (com.fasterxml.jackson.databind.JsonNode r : com.foresight.output.ContentCatalog.INSTANCE.file("qiongtong")) {
+            String id = r.path("id").asText(), d = r.path("dayStem").asText(), m = r.path("monthBranch").asText();
+            QtGrade g = QtGrade.of(r.path("level").asText());
+            QtCondition w;
+            try {
+                if (g == null || set.cell(d, m) == null) throw new IllegalArgumentException("等级或调候格无效");
+                w = QtCondition.compile(r.get("when"), m, new HashSet<>());
+                if (!QtCondition.feasible(d, m, r.get("when"))) throw new IllegalArgumentException("条件无法成立");
+            } catch (IllegalArgumentException e) {
+                throw new com.foresight.exception.RuleLoadException(id + ": " + e.getMessage());
+            }
+            xs.add(new Extra(d + m, r.path("gender").asText("ANY"), w, new Report.Conclusion(id, r.path("title").asText(),
+                    r.path("text").asText(), g.polarity, g.level, List.of(), "ANY", com.foresight.output.ContentCatalog.citations(r),
+                    r.path("plainText").asText(), com.foresight.output.ContentCatalog.SECTION, g.label)));
+        }
+        extra = List.copyOf(xs);
     }
 
     public TiaoHouEngine(QtRuleSet set) { this.set = set; }
@@ -110,6 +134,12 @@ public class TiaoHouEngine {
                 new Report.Section("principle", "调候总纲", List.of(principle)),
                 new Report.Section("natal", "原局调候", natal.stream().map(r -> conclusion(cell, r, null)).toList()),
                 new Report.Section("luck", "岁运配合", List.copyOf(luckConclusions)));
+        List<Report.Conclusion> more = extra.stream().filter(x -> x.cell().equals(cell.dayStem() + cell.monthBranch())
+                && (x.gender().equals("ANY") || x.gender().equals(chart.gender().name())) && x.when().eval(c)).map(Extra::conclusion).toList();
+        if (!more.isEmpty()) {
+            sections = new ArrayList<>(sections);
+            sections.add(new Report.Section(com.foresight.output.ContentCatalog.SECTION, com.foresight.output.ContentCatalog.SECTION_TITLE, more));
+        }
 
         List<String> notices = new ArrayList<>();
         if (chart.threePillarsOnly() || chart.pillars().hour() == null) notices.add(NO_HOUR);

@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "SUP-QT-001",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "寅",
+  "gender": "MALE",
+  "when": {
+   "elementExcess": [
+    "METAL"
+   ]
+  },
+  "level": "凶",
+  "title": "金多克子刑妻",
+  "text": "或一派庚辛，主一生劳苦，克子刑妻",
+  "plainText": "正月甲木金多，旧说一生劳苦，克子刑妻。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正二月甲木一例",
+    "lineStart": 235,
+    "lineEnd": 235,
+    "quote": "或一派庚辛，主一生劳苦，克子刑妻"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-002",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "elementExcess": [
+    "METAL"
+   ],
+   "elementAbsent": [
+    "FIRE"
+   ]
+  },
+  "level": "凶",
+  "title": "金多无火主夭",
+  "text": "故金多无火，非贫即夭，木被金伤，残疾夭折",
+  "plainText": "正月甲木金多而无火，旧说非贫即夭。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正二月甲木一例",
+    "lineStart": 236,
+    "lineEnd": 236,
+    "quote": "故金多无火，非贫即夭，木被金伤，残疾夭折"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-003",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "卯",
+  "gender": "MALE",
+  "when": {
+   "branchCombo": [
+    "木局"
+   ],
+   "stemsAbsent": [
+    "庚"
+   ]
+  },
+  "level": "慎",
+  "title": "木局无庚主鳏独僧道",
+  "text": "支成木局，有庚万贵，无庚，男命鳏独僧道",
+  "plainText": "二月甲木支成木局而无庚，旧说男命孤独或入僧道。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正二月甲木一例",
+    "lineStart": 251,
+    "lineEnd": 251,
+    "quote": "支成木局，有庚万贵，无庚，男命鳏独僧道"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-004",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "卯",
+  "gender": "FEMALE",
+  "when": {
+   "branchCombo": [
+    "木局"
+   ],
+   "stemsAbsent": [
+    "庚"
+   ]
+  },
+  "level": "凶",
+  "title": "木局无庚女命孤寡",
+  "text": "无庚，男命鳏独僧道，女命孤寡",
+  "plainText": "二月甲木支成木局而无庚，旧说女命孤寡。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正二月甲木一例",
+    "lineStart": 251,
+    "lineEnd": 251,
+    "quote": "无庚，男命鳏独僧道，女命孤寡"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-005",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "辰",
+  "gender": "FEMALE",
+  "when": {
+   "stemMin": {
+    "甲": 2
+   },
+   "branchCombo": [
+    "土局"
+   ]
+  },
+  "level": "凶",
+  "title": "比劫重见",
+  "text": "比劫重见，即淫恶不堪",
+  "plainText": "三月甲木比劫重见，旧书对女命下此贬语。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "三月甲木",
+    "lineStart": 293,
+    "lineEnd": 293,
+    "quote": "比劫重见，即淫恶不堪"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-006",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "午",
+  "gender": "ANY",
+  "when": {
+   "elementExcess": [
+    "METAL"
+   ]
+  },
+  "level": "慎",
+  "title": "杀重身轻",
+  "text": "若柱中多金，名曰杀重身轻，先富后贫，运不相扶，非贫即夭",
+  "plainText": "五月甲木金多，旧说先富后贫，运不扶则非贫即夭。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五六月甲木一例",
+    "lineStart": 361,
+    "lineEnd": 361,
+    "quote": "若柱中多金，名曰杀重身轻，先富后贫，运不相扶，非贫即夭"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-007",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "未",
+  "gender": "FEMALE",
+  "when": {
+   "monthStem": [
+    "己"
+   ],
+   "hourStem": [
+    "己"
+   ]
+  },
+  "level": "凶",
+  "title": "二土争合",
+  "text": "时月两透己土，名二土争合，男主奔流，女主淫贱",
+  "plainText": "六月甲木月时两透己土，旧书对女命下此贬语。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五六月甲木一例",
+    "lineStart": 365,
+    "lineEnd": 365,
+    "quote": "时月两透己土，名二土争合，男主奔流，女主淫贱"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-008",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "申",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "庚": 2
+   },
+   "stemsAbsent": [
+    "丁"
+   ]
+  },
+  "level": "凶",
+  "title": "庚多无丁主残疾",
+  "text": "或庚多无丁，残疾病人",
+  "plainText": "七月甲木庚多而无丁制，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "七月甲木",
+    "lineStart": 410,
+    "lineEnd": 410,
+    "quote": "或庚多无丁，残疾病人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-009",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "酉",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "金局"
+   ],
+   "stemsRevealed": [
+    "庚"
+   ]
+  },
+  "level": "凶",
+  "title": "木被金伤主残疾",
+  "text": "或支成金局，干露庚金，为木被金伤，必主残疾",
+  "plainText": "八月甲木支成金局、庚金透出，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "八月甲木",
+    "lineStart": 448,
+    "lineEnd": 448,
+    "quote": "或支成金局，干露庚金，为木被金伤，必主残疾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-010",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "子",
+  "gender": "ANY",
+  "when": {
+   "stemsRevealed": [
+    "癸",
+    "丁"
+   ],
+   "elementAbsent": [
+    "EARTH"
+   ]
+  },
+  "level": "凶",
+  "title": "癸透伤丁",
+  "text": "若癸透伤丁，无戊己辅救，残疾之人",
+  "plainText": "十一月甲木癸水透出伤丁而无土救，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十一月甲木",
+    "lineStart": 594,
+    "lineEnd": 594,
+    "quote": "若癸透伤丁，无戊己辅救，残疾之人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-011",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "甲",
+  "monthBranch": "丑",
+  "gender": "ANY",
+  "when": {
+   "stemsAbsent": [
+    "庚"
+   ],
+   "stemsNotRevealed": [
+    "丁"
+   ]
+  },
+  "level": "慎",
+  "title": "假木无庚",
+  "text": "假木无庚，难免夭病",
+  "plainText": "十二月甲木无庚、丁亦不透，旧说难免夭病。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十二月甲木",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "假木无庚，难免夭病"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-012",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "乙",
+  "monthBranch": "巳",
+  "gender": "ANY",
+  "when": {
+   "stemsRevealed": [
+    "丙",
+    "戊"
+   ],
+   "branchCombo": [
+    "火局"
+   ]
+  },
+  "level": "凶",
+  "title": "火局主目疾",
+  "text": "丙戊太多，支又成火局，瞽目之流",
+  "plainText": "四月乙木丙戊并透、支成火局，旧说主失明。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "四月乙木",
+    "lineStart": 809,
+    "lineEnd": 809,
+    "quote": "丙戊太多，支又成火局，瞽目之流"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-013",
+  "contentCategories": [
+   "HEALTH",
+   "DEATH_DATE"
+  ],
+  "dayStem": "乙",
+  "monthBranch": "午",
+  "gender": "ANY",
+  "when": {
+   "stemsAbsent": [
+    "癸"
+   ],
+   "stemsRevealed": [
+    "丙"
+   ],
+   "branchCombo": [
+    "火局"
+   ]
+  },
+  "level": "凶",
+  "title": "火局无癸",
+  "text": "若无癸而见丙透，支又成火局，阳焦木性，此人残疾，无癸必夭",
+  "plainText": "五月乙木无癸、丙透而成火局，旧说主残疾或夭折。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五月乙木",
+    "lineStart": 833,
+    "lineEnd": 833,
+    "quote": "若无癸而见丙透，支又成火局，阳焦木性，此人残疾，无癸必夭"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-014",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "乙",
+  "monthBranch": "未",
+  "gender": "ANY",
+  "when": {
+   "stemsRevealed": [
+    "乙"
+   ],
+   "stemsNotRevealed": [
+    "丙",
+    "癸"
+   ],
+   "stemsHidden": [
+    "辛"
+   ]
+  },
+  "level": "慎",
+  "title": "乙多无丙癸",
+  "text": "又加支藏辛金者，为间中孤命，僧道之流",
+  "plainText": "六月乙木比肩多而无丙癸、支藏辛金，旧说为僧道之流。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "六月乙木",
+    "lineStart": 861,
+    "lineEnd": 861,
+    "quote": "又加支藏辛金者，为间中孤命，僧道之流"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-015",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "乙",
+  "monthBranch": "子",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "水局"
+   ],
+   "stemsRevealed": [
+    "壬",
+    "癸"
+   ]
+  },
+  "level": "凶",
+  "title": "水多木浮主夭",
+  "text": "或支成水局，壬癸两透，则木浮矣，不特贫贱，而且夭折",
+  "plainText": "十一月乙木支成水局、壬癸两透，旧说贫贱且夭折。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十一月乙木",
+    "lineStart": 1088,
+    "lineEnd": 1088,
+    "quote": "或支成水局，壬癸两透，则木浮矣，不特贫贱，而且夭折"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-016",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "yearStem": [
+    "辛"
+   ],
+   "hourStem": [
+    "辛"
+   ]
+  },
+  "level": "慎",
+  "title": "贪合主酒色",
+  "text": "或辛年辛时，名为贪合，定昏迷酒色之人",
+  "plainText": "正月丙火年时两辛，旧说沉迷酒色。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正月丙火",
+    "lineStart": 1175,
+    "lineEnd": 1175,
+    "quote": "或辛年辛时，名为贪合，定昏迷酒色之人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-017",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "巳",
+  "gender": "ANY",
+  "when": {
+   "stemsAbsent": [
+    "壬",
+    "癸"
+   ]
+  },
+  "level": "凶",
+  "title": "壬癸俱无主夭",
+  "text": "或癸壬俱无，无用人也，火炎土燥，僧道之流，不止贫贱，而且夭折",
+  "plainText": "四月丙火壬癸俱无，旧说贫贱且夭折。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "四月丙火",
+    "lineStart": 1342,
+    "lineEnd": 1342,
+    "quote": "或癸壬俱无，无用人也，火炎土燥，僧道之流，不止贫贱，而且夭折"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-018",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "巳",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "水局"
+   ],
+   "stemsRevealed": [
+    "壬"
+   ],
+   "stemsNotRevealed": [
+    "戊"
+   ]
+  },
+  "level": "凶",
+  "title": "水局无戊",
+  "text": "或支成水局，又一二壬透，无一戊制，盗贼之命",
+  "plainText": "四月丙火支成水局、壬透而无戊制，旧书断为盗贼之命。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "四月丙火",
+    "lineStart": 1346,
+    "lineEnd": 1346,
+    "quote": "或支成水局，又一二壬透，无一戊制，盗贼之命"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-019",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "午",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "elementAbsent": [
+    "WATER"
+   ]
+  },
+  "level": "慎",
+  "title": "火局无水",
+  "text": "或支成火局，不见一滴水，乃僧道鳏独之命",
+  "plainText": "五月丙火支成火局而无水，旧说为僧道孤独之命。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五月丙火",
+    "lineStart": 1378,
+    "lineEnd": 1378,
+    "quote": "或支成火局，不见一滴水，乃僧道鳏独之命"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-020",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "酉",
+  "gender": "FEMALE",
+  "when": {
+   "stemsRevealed": [
+    "丁",
+    "辛"
+   ]
+  },
+  "level": "凶",
+  "title": "丁辛并见",
+  "text": "或见丁制辛，奸诈无常，女命合此，长舌之妇，主淫贱",
+  "plainText": "八月丙火丁辛并透，旧书对女命下此贬语。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "八月丙火",
+    "lineStart": 1495,
+    "lineEnd": 1495,
+    "quote": "或见丁制辛，奸诈无常，女命合此，长舌之妇，主淫贱"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-021",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "丙",
+  "monthBranch": "戌",
+  "gender": "ANY",
+  "when": {
+   "elementExcess": [
+    "EARTH"
+   ],
+   "stemsNotRevealed": [
+    "庚",
+    "辛",
+    "壬",
+    "癸"
+   ]
+  },
+  "level": "凶",
+  "title": "金水不透主贫夭",
+  "text": "加以无庚辛壬癸出干者，贫而夭",
+  "plainText": "九月丙火火土成势而金水不透，旧说贫而夭。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "九月丙火",
+    "lineStart": 1534,
+    "lineEnd": 1534,
+    "quote": "加以无庚辛壬癸出干者，贫而夭"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-022",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "丁",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "甲": 2
+   },
+   "stemsAbsent": [
+    "庚"
+   ]
+  },
+  "level": "凶",
+  "title": "甲多无庚",
+  "text": "或一派甲木，无庚制之，非贫即夭",
+  "plainText": "正月丁火甲木多而无庚制，旧说非贫即夭。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正月丁火",
+    "lineStart": 1701,
+    "lineEnd": 1701,
+    "quote": "或一派甲木，无庚制之，非贫即夭"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-023",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "丁",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "elementAbsent": [
+    "WATER"
+   ]
+  },
+  "level": "慎",
+  "title": "火局无水",
+  "text": "支成火局，无滴水解炎，僧道之命，孤贫庸俗",
+  "plainText": "正月丁火支成火局而无水，旧说为僧道孤贫之命。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正月丁火",
+    "lineStart": 1705,
+    "lineEnd": 1705,
+    "quote": "支成火局，无滴水解炎，僧道之命，孤贫庸俗"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-024",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "丁",
+  "monthBranch": "辰",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "水局"
+   ],
+   "stemsRevealed": [
+    "壬"
+   ],
+   "stemsNotRevealed": [
+    "戊",
+    "己"
+   ]
+  },
+  "level": "凶",
+  "title": "煞重身轻主凶死",
+  "text": "或支成水局，加以壬透，名煞重身轻，终身有损，不夭折天年，终遭凶死",
+  "plainText": "三月丁火支成水局、壬透而无戊己，旧说主夭折或凶死。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "三月丁火",
+    "lineStart": 1800,
+    "lineEnd": 1800,
+    "quote": "或支成水局，加以壬透，名煞重身轻，终身有损，不夭折天年，终遭凶死"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-025",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "dayStem": "丁",
+  "monthBranch": "午",
+  "gender": "FEMALE",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "elementAbsent": [
+    "WATER"
+   ]
+  },
+  "level": "凶",
+  "title": "身旺无依女必尼寡",
+  "text": "乃身旺无依，孤贫僧道，女必尼寡",
+  "plainText": "五月丁火成火局而无水，旧说女命为尼或守寡。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五月丁火",
+    "lineStart": 1876,
+    "lineEnd": 1876,
+    "quote": "乃身旺无依，孤贫僧道，女必尼寡"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-026",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "戊",
+  "monthBranch": "巳",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "丙": 2
+   },
+   "elementAbsent": [
+    "WATER"
+   ]
+  },
+  "level": "慎",
+  "title": "火炎土燥",
+  "text": "若一派丙火，为火炎土燥，僧道孤贫",
+  "plainText": "四月戊土丙火多而无水，旧说僧道孤贫。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "四月戊土",
+    "lineStart": 2249,
+    "lineEnd": 2249,
+    "quote": "若一派丙火，为火炎土燥，僧道孤贫"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-027",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "己",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "甲": 2
+   },
+   "stemsAbsent": [
+    "庚"
+   ]
+  },
+  "level": "凶",
+  "title": "甲多无庚主残疾",
+  "text": "甲多无庚，好吃懒做，残疾废人",
+  "plainText": "正月己土甲多无庚，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正月己土",
+    "lineStart": 2554,
+    "lineEnd": 2554,
+    "quote": "甲多无庚，好吃懒做，残疾废人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-028",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "己",
+  "monthBranch": "辰",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "乙": 2
+   },
+   "elementAbsent": [
+    "METAL"
+   ]
+  },
+  "level": "凶",
+  "title": "乙多无金",
+  "text": "或一派乙木，无金制伏，贫贱夭折",
+  "plainText": "三月己土乙木多而无金制，旧说贫贱夭折。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "三月己土",
+    "lineStart": 2622,
+    "lineEnd": 2622,
+    "quote": "或一派乙木，无金制伏，贫贱夭折"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-029",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "己",
+  "monthBranch": "戌",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "土局"
+   ],
+   "stemsAbsent": [
+    "甲"
+   ]
+  },
+  "level": "慎",
+  "title": "土局乏甲",
+  "text": "或支四库，甲透者寅，乏甲者，僧道贫贱",
+  "plainText": "九月己土支成土局而无甲，旧说僧道贫贱。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "三秋己土总论",
+    "lineStart": 2734,
+    "lineEnd": 2734,
+    "quote": "或支四库，甲透者寅，乏甲者，僧道贫贱"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-030",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "庚",
+  "monthBranch": "辰",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "elementAbsent": [
+    "WATER"
+   ]
+  },
+  "level": "凶",
+  "title": "火局无水主残疾",
+  "text": "无水制火，残疾废人",
+  "plainText": "三月庚金支成火局而无水，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "三月庚金",
+    "lineStart": 2995,
+    "lineEnd": 2995,
+    "quote": "无水制火，残疾废人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-031",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "庚",
+  "monthBranch": "午",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "elementAbsent": [
+    "WATER"
+   ],
+   "stemsNotRevealed": [
+    "戊",
+    "己"
+   ]
+  },
+  "level": "凶",
+  "title": "火局无水土",
+  "text": "支成火局，无水须透戊己，补庚泄火，庶免夭折孤贫，若土亦不透，下贱废人",
+  "plainText": "五月庚金支成火局，无水且戊己不透，旧说主残废。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五月庚金",
+    "lineStart": 3055,
+    "lineEnd": 3055,
+    "quote": "支成火局，无水须透戊己，补庚泄火，庶免夭折孤贫，若土亦不透，下贱废人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-032",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "庚",
+  "monthBranch": "亥",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "金局"
+   ],
+   "elementAbsent": [
+    "FIRE"
+   ]
+  },
+  "level": "慎",
+  "title": "金局无火",
+  "text": "或支成金局，无火者，僧道孤贫之命也",
+  "plainText": "十月庚金支成金局而无火，旧说僧道孤贫。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十月庚金",
+    "lineStart": 3235,
+    "lineEnd": 3235,
+    "quote": "或支成金局，无火者，僧道孤贫之命也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-033",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "庚",
+  "monthBranch": "丑",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "金局"
+   ],
+   "elementAbsent": [
+    "FIRE"
+   ]
+  },
+  "level": "慎",
+  "title": "金局无火",
+  "text": "或支成金局，无火，僧道贫贱之人",
+  "plainText": "十二月庚金支成金局而无火，旧说僧道贫贱。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十二月庚金",
+    "lineStart": 3298,
+    "lineEnd": 3298,
+    "quote": "或支成金局，无火，僧道贫贱之人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-034",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "辛",
+  "monthBranch": "丑",
+  "gender": "ANY",
+  "when": {
+   "stemsRevealed": [
+    "壬"
+   ],
+   "stemsAbsent": [
+    "丙"
+   ]
+  },
+  "level": "慎",
+  "title": "有壬无丙",
+  "text": "有壬无丙，僧道孤贫",
+  "plainText": "十二月辛金有壬无丙，旧说僧道孤贫。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十二月辛金",
+    "lineStart": 3689,
+    "lineEnd": 3689,
+    "quote": "有壬无丙，僧道孤贫"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-035",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "壬",
+  "monthBranch": "巳",
+  "gender": "ANY",
+  "when": {
+   "stemsRevealed": [
+    "癸"
+   ],
+   "stemsNotRevealed": [
+    "壬"
+   ],
+   "elementExcess": [
+    "FIRE"
+   ]
+  },
+  "level": "慎",
+  "title": "癸透无壬主残疾",
+  "text": "癸透无壬，主有残疾",
+  "plainText": "四月壬水癸透而无壬，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "四月壬水",
+    "lineStart": 3867,
+    "lineEnd": 3867,
+    "quote": "癸透无壬，主有残疾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-036",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "dayStem": "癸",
+  "monthBranch": "寅",
+  "gender": "ANY",
+  "when": {
+   "elementAbsent": [
+    "METAL"
+   ],
+   "elementExcess": [
+    "FIRE"
+   ]
+  },
+  "level": "凶",
+  "title": "无金而火多",
+  "text": "无庚辛，虽有丙丁，亦无用之人，若火土多，定主残疾",
+  "plainText": "正月癸水无庚辛而火多，旧说主残疾。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "正月癸水",
+    "lineStart": 4213,
+    "lineEnd": 4213,
+    "quote": "无庚辛，虽有丙丁，亦无用之人，若火土多，定主残疾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-037",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "dayStem": "癸",
+  "monthBranch": "午",
+  "gender": "ANY",
+  "when": {
+   "branchCombo": [
+    "火局"
+   ],
+   "stemsAbsent": [
+    "壬"
+   ]
+  },
+  "level": "慎",
+  "title": "火局无壬",
+  "text": "或支成火局，不名炎上，无壬，定作僧道",
+  "plainText": "五月癸水支成火局而无壬，旧说定为僧道。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "五月癸水",
+    "lineStart": 4344,
+    "lineEnd": 4344,
+    "quote": "或支成火局，不名炎上，无壬，定作僧道"
+   }
+  ]
+ },
+ {
+  "id": "SUP-QT-038",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "dayStem": "癸",
+  "monthBranch": "子",
+  "gender": "ANY",
+  "when": {
+   "stemMin": {
+    "戊": 2
+   }
+  },
+  "level": "凶",
+  "title": "戊多煞重主贫夭",
+  "text": "或一派戊土，名煞重身轻，贫夭之人",
+  "plainText": "十一月癸水戊土多，旧说贫夭。",
+  "citations": [
+   {
+    "book": "穷通宝鉴评注",
+    "chapter": "十一月癸水",
+    "lineStart": 4531,
+    "lineEnd": 4531,
+    "quote": "或一派戊土，名煞重身轻，贫夭之人"
+   }
+  ]
+ }
+]

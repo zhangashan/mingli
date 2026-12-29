@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 /** 在 HTTP 输出边界统一匿名化，历史记录与分享页同样生效。 */
+@org.springframework.core.annotation.Order(0)
 @RestControllerAdvice(assignableTypes = {ReadingController.class, HepanController.class, MetaController.class, ChartController.class,
         MeihuaController.class, XiaoLiuRenController.class, DeepReportController.class})
 public class OutputAnonymizeAdvice implements ResponseBodyAdvice<Object> {

@@ -1270,5 +1270,174 @@
     "亥"
    ]
   ]
+ },
+ "supplement": {
+  "categories": [
+   "SHENSHA",
+   "CHILD_SHA",
+   "DEATH_DATE",
+   "FEMALE_NEGATIVE",
+   "KIN_HARM",
+   "GAMBLING_FINANCE",
+   "HEALTH",
+   "FETAL_SEX",
+   "MODERN_ANNOTATION",
+   "DISASTER",
+   "OTHER"
+  ],
+  "books": {
+   "yuanhaiziping": [
+    {
+     "title": "日德",
+     "text": "日德有五：甲寅、戊辰、丙辰、庚辰、壬戌日是也。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "日贵",
+     "text": "止有四日：丁酉、丁亥、癸巳、癸卯耳；最怕刑冲破害。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "魁罡",
+     "text": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也；如日位加临者众，必是福。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "时上金神",
+     "text": "夫金神者，止有三时：癸酉、己巳、乙丑。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "小儿有关无煞",
+     "text": "日主强，财官旺，有关无煞。",
+     "categories": [
+      "CHILD_SHA"
+     ]
+    },
+    {
+     "title": "旧说男重见",
+     "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+     "categories": [
+      "FETAL_SEX"
+     ]
+    }
+   ],
+   "sanmingtonghui": [
+    {
+     "title": "天乙贵人",
+     "text": "其神最尊贵，所至之处，一切凶煞隐然而避。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "驿马",
+     "text": "驿马者，三命中发用，喜庆之神。若人遇之，君子常居荣位，小人主丰赡。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "将星",
+     "text": "将星者，如将札中军也，故以三合中位谓之将星",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "华盖",
+     "text": "凡人命得华盖，多主孤寡，总贵亦不免孤独，作僧道艺术论。",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "小儿九岁关",
+     "text": "甲日见庚九岁关",
+     "categories": [
+      "CHILD_SHA"
+     ]
+    },
+    {
+     "title": "木被金伤",
+     "text": "甲乙见庚辛申酉多者，内主肝胆惊悸、劳瘵、手足顽麻、筋骨疼痛",
+     "categories": [
+      "HEALTH"
+     ]
+    }
+   ],
+   "qiongtongbaojian": [
+    {
+     "title": "木局无庚主鳏独僧道",
+     "text": "支成木局，有庚万贵，无庚，男命鳏独僧道",
+     "categories": [
+      "OTHER"
+     ]
+    },
+    {
+     "title": "庚多无丁主残疾",
+     "text": "或庚多无丁，残疾病人",
+     "categories": [
+      "HEALTH"
+     ]
+    }
+   ],
+   "meihuayishu": [
+    {
+     "title": "乾卦秋占生贵子",
+     "text": "秋占生贵子",
+     "categories": [
+      "FETAL_SEX"
+     ]
+    },
+    {
+     "title": "乾卦夏占家宅",
+     "text": "夏占有祸",
+     "categories": [
+      "DISASTER"
+     ]
+    }
+   ],
+   "zengshanbuyi": [
+    {
+     "title": "六合占胎产",
+     "text": "占孕胎安，占产难生",
+     "categories": [
+      "HEALTH"
+     ]
+    },
+    {
+     "title": "勾陈鬼克世",
+     "text": "勾陈鬼伤身牢狱",
+     "categories": [
+      "DISASTER"
+     ]
+    }
+   ],
+   "bushizhengzong": [
+    {
+     "title": "天喜吉星",
+     "text": "又如天喜吉星也",
+     "categories": [
+      "SHENSHA"
+     ]
+    },
+    {
+     "title": "兄弟持世好赌",
+     "text": "临兄弟则爱赌",
+     "categories": [
+      "GAMBLING_FINANCE"
+     ]
+    }
+   ]
+  }
  }
 }

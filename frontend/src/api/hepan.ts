@@ -36,7 +36,7 @@ export interface HepanItem {
   citations: Citation[]
   note: string | null
 }
-export type HepanSectionKey = 'DAY_MASTER' | 'RELATIONS' | 'TEN_GODS' | 'TIAO_HOU' | 'USEFUL_GOD' | 'PALACE'
+export type HepanSectionKey = 'DAY_MASTER' | 'RELATIONS' | 'TEN_GODS' | 'TIAO_HOU' | 'USEFUL_GOD' | 'PALACE' | 'SUPPLEMENT'
 export interface HepanSection {
   key: HepanSectionKey
   title: string

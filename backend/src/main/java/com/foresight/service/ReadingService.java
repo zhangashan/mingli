@@ -38,10 +38,12 @@ public class ReadingService {
     private final SanmingEngine sanmingEngine;
     private final org.springframework.jdbc.core.JdbcTemplate db;
     private final RecordQuota recordQuota;
+    private final com.foresight.admin.ContentSwitchService content;
 
     public ReadingService(FortuneRecordRepository repo, BaziProfileRepository profileRepo, ProfileService profiles,
                           ChartService charts, RuleEngine rules, JsonCodec json, SanmingEngine sanmingEngine,
-                          org.springframework.jdbc.core.JdbcTemplate db, com.foresight.quota.ReadingPass passes, RecordQuota recordQuota) {
+                          org.springframework.jdbc.core.JdbcTemplate db, com.foresight.quota.ReadingPass passes, RecordQuota recordQuota, com.foresight.admin.ContentSwitchService content) {
+        this.content = content;
         this.recordQuota = recordQuota;
         this.sanmingEngine = sanmingEngine; this.db = db; this.passes = passes;
         this.repo = repo; this.profileRepo = profileRepo; this.profiles = profiles; this.charts = charts; this.rules = rules; this.json = json;
@@ -75,10 +77,11 @@ public class ReadingService {
         Topic t = Topic.parse(req.topic());
         Integer y = year(t, req.targetYear());
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
-        Report report = rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null,
-                Boolean.TRUE.equals(req.includeSanming()));
+        com.foresight.output.ContentFilter filter = content.filter();
+        Report report = filter.apply(rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null,
+                Boolean.TRUE.equals(req.includeSanming())));
         LocalDateTime now = Times.now();
-        Saved sv = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now).save(report) : new Saved(null, in.chart(), report);
+        Saved sv = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now, filter.state()).save(report) : new Saved(null, in.chart(), report);
         return new Responses.ReadingResult(sv.id(), sv.id() != null, sv.chart(), sv.report(), Times.format(now));
     }
 
@@ -91,9 +94,10 @@ public class ReadingService {
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
         LocalDateTime now = Times.now();
         List<Report> reports = new ArrayList<>();
-        for (Topic t : ts) reports.add(rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()),
-                t == Topic.DECADE ? req.decadeIndex() : null, Boolean.TRUE.equals(req.includeSanming())));
-        Writer w = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now) : null;
+        com.foresight.output.ContentFilter filter = content.filter();
+        for (Topic t : ts) reports.add(filter.apply(rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()),
+                t == Topic.DECADE ? req.decadeIndex() : null, Boolean.TRUE.equals(req.includeSanming()))));
+        Writer w = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now, filter.state()) : null;
         Chart chart = in.chart();
         boolean reused = false;
         List<Responses.BatchItem> out = new ArrayList<>();
@@ -117,7 +121,7 @@ public class ReadingService {
             if (req.profileId() == null && req.birth() == null) throw ApiException.invalid("chartId", "请提供命盘记录 chartId");
             chart = input(c, req.profileId(), req.birth(), req.options()).chart();
         }
-        return sanmingEngine.evaluate(chart, modules);
+        return content.apply(sanmingEngine.evaluate(chart, modules));
     }
 
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
@@ -136,17 +140,17 @@ public class ReadingService {
         return passes.valid(pass, owner, fingerprint);
     }
 
-    /** 去重键：续看凭证的命盘指纹加专题参数。 */
-    static String dedupeKey(String fingerprint, Report r) {
+    /** 去重键：续看凭证的命盘指纹加专题参数与内容开关状态，开关变化后不复用旧结果。 */
+    static String dedupeKey(String fingerprint, Report r, String contentState) {
         Integer decade = r.decadeInfo() == null ? null : r.decadeInfo().index();
-        return com.foresight.quota.InviteCodes.sha256(String.join("|", "v1", r.topic().name(), String.valueOf(r.targetYear()),
+        return com.foresight.quota.InviteCodes.sha256(String.join("|", contentState.isEmpty() ? "v1" : "v1:" + contentState, r.topic().name(), String.valueOf(r.targetYear()),
                 String.valueOf(decade), String.valueOf(r.sanming() != null), String.valueOf(r.childrenSchool()), fingerprint));
     }
 
     private static int bytes(String s) { return s.getBytes(java.nio.charset.StandardCharsets.UTF_8).length; }
 
-    private Writer writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now) {
-        return new Writer(c, profileId, in, now);
+    private Writer writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now, String state) {
+        return new Writer(c, profileId, in, now, state);
     }
 
     /**
@@ -158,12 +162,13 @@ public class ReadingService {
         private final Long profileId;
         private final ChartService.Computed in;
         private final LocalDateTime now;
-        private final String fingerprint, inputJson, chartJson;
+        private final String fingerprint, inputJson, chartJson, state;
         private final int baseBytes;
         private final boolean free;
         private final RecordQuota.Usage usage;
 
-        Writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now) {
+        Writer(Caller c, Long profileId, ChartService.Computed in, LocalDateTime now, String state) {
+            this.state = state;
             this.c = c; this.profileId = profileId; this.in = in; this.now = now;
             fingerprint = com.foresight.quota.ReadingPass.fingerprint(in.chart());
             free = freePass(c, fingerprint, passes);
@@ -175,7 +180,7 @@ public class ReadingService {
 
         Saved save(Report r) {
             if (usage == null) return new Saved(null, in.chart(), r);
-            String key = dedupeKey(fingerprint, r);
+            String key = dedupeKey(fingerprint, r, state);
             if (free) {
                 Saved old = existing(key, r);
                 if (old != null) return old;
@@ -217,7 +222,7 @@ public class ReadingService {
                     Chart ch = json.read(rs.getString("chart_json"), Chart.class);
                     Report rep = json.read(rs.getString("report_json"), Report.class);
                     if (rs.getString("dedupe_key") == null
-                            && !key.equals(dedupeKey(com.foresight.quota.ReadingPass.fingerprint(ch), rep))) return null;
+                            && !key.equals(dedupeKey(com.foresight.quota.ReadingPass.fingerprint(ch), rep, state))) return null;
                     return new Saved(rs.getLong("id"), ch, rep);
                 } catch (RuntimeException e) {
                     return null;

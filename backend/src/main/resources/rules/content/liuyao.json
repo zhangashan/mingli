@@ -1,0 +1,1855 @@
+[
+ {
+  "id": "SUP-LY-001",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "travel",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "马",
+     "动"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "驿马临世发动",
+  "text": "若逢驿马身临动，出路求谋事事通",
+  "plainText": "世爻临驿马而发动，旧说外出谋事顺利。",
+  "book": "《卜筮全书》",
+  "page": 663,
+  "line": 5604,
+  "quote": "若逢驿马身临动，出路求谋事事通"
+ },
+ {
+  "id": "SUP-LY-002",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "天喜",
+     "青龙"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "天喜青龙临世",
+  "text": "身临天喜与青龙，定期喜事入门中",
+  "plainText": "世爻同临天喜与青龙，旧说主喜事临门。",
+  "book": "《卜筮全书》",
+  "page": 663,
+  "line": 5602,
+  "quote": "身临天喜与青龙，定期喜事入门中"
+ },
+ {
+  "id": "SUP-LY-003",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "咸池"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "咸池临用神",
+  "text": "咸池莫问婚",
+  "plainText": "用神临咸池，旧说不宜问婚。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5776,
+  "quote": "咸池莫问婚"
+ },
+ {
+  "id": "SUP-LY-004",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "any",
+    "is": [
+     "咸池",
+     "玄武"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "咸池临玄武",
+  "text": "咸池若临玄武",
+  "plainText": "咸池与玄武同临一爻，旧说多与私情相涉。",
+  "book": "《卜筮全书》",
+  "page": 728,
+  "line": 6435,
+  "quote": "咸池若临玄武"
+ },
+ {
+  "id": "SUP-LY-005",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "天喜"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "天喜临用神",
+  "text": "问喜宜天喜",
+  "plainText": "用神临天喜，旧说利于问喜事。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5774,
+  "quote": "问喜宜天喜"
+ },
+ {
+  "id": "SUP-LY-006",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "天喜"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "天喜吉星",
+  "text": "又如天喜吉星也",
+  "plainText": "用神临天喜，旧说天喜为吉星，占病遇之不以凶断。",
+  "book": "《卜筮正宗》",
+  "page": 356,
+  "line": 4412,
+  "quote": "又如天喜吉星也"
+ },
+ {
+  "id": "SUP-LY-007",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "travel",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "马",
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "用神临驿马",
+  "text": "用临驿马去难来",
+  "plainText": "用神临驿马而动，旧说人去难回。",
+  "book": "《易林补遗》",
+  "page": 1045,
+  "line": 8388,
+  "quote": "用临驿马去难来"
+ },
+ {
+  "id": "SUP-LY-008",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "any",
+    "is": [
+     "贵人",
+     "动",
+     "生世"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "贵人生世",
+  "text": "天喜贵人要生身，大杀亡神莫持世",
+  "plainText": "贵人之爻发动生世，旧说有人相助。",
+  "book": "《卜筮全书》",
+  "page": 701,
+  "line": 6134,
+  "quote": "天喜贵人要生身，大杀亡神莫持世"
+ },
+ {
+  "id": "SUP-LY-009",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "亡神"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "亡神持世",
+  "text": "天喜贵人要生身，大杀亡神莫持世",
+  "plainText": "世爻临亡神，旧说不利。",
+  "book": "《卜筮全书》",
+  "page": 701,
+  "line": 6134,
+  "quote": "天喜贵人要生身，大杀亡神莫持世"
+ },
+ {
+  "id": "SUP-LY-010",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "劫煞"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "劫煞持世",
+  "text": "亡劫事难伸",
+  "plainText": "世爻临劫煞，旧说谋事难伸。",
+  "book": "《卜筮全书》",
+  "page": 668,
+  "line": 5789,
+  "quote": "亡劫事难伸"
+ },
+ {
+  "id": "SUP-LY-011",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "劫煞",
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "劫煞临财",
+  "text": "财加劫杀因财起",
+  "plainText": "妻财临劫煞，旧说易因财物起争端。",
+  "book": "《卜筮全书》",
+  "page": 700,
+  "line": 6124,
+  "quote": "财加劫杀因财起"
+ },
+ {
+  "id": "SUP-LY-012",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "羊刃"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "羊刃持世",
+  "text": "羊刃为刺配之属",
+  "plainText": "世爻临羊刃，旧说主刚暴刑伤。",
+  "book": "《易冒》",
+  "page": 1229,
+  "line": 11384,
+  "quote": "羊刃为刺配之属"
+ },
+ {
+  "id": "SUP-LY-013",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "华盖"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "华盖临子孙",
+  "text": "华盖，宜僧道也",
+  "plainText": "子孙临华盖，旧说与僧道相关。",
+  "book": "《易隐》",
+  "page": 1397,
+  "line": 12264,
+  "quote": "华盖，宜僧道也"
+ },
+ {
+  "id": "SUP-LY-014",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "禄"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "禄神持世",
+  "text": "天喜、禄马、天医等象、咸作吉推",
+  "plainText": "世爻临禄神，旧说作吉论。",
+  "book": "《易林补遗》",
+  "page": 997,
+  "line": 8067,
+  "quote": "天喜、禄马、天医等象、咸作吉推"
+ },
+ {
+  "id": "SUP-LY-015",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "空",
+     "!破",
+     "!受克"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "用神无故而空",
+  "text": "身世主象自落空亡，此为无故而空。大凶之兆。占病必死，占事不成",
+  "plainText": "占病用神不受刑冲而自落空亡，旧说为大凶之兆。",
+  "book": "《卜筮全书》",
+  "page": 755,
+  "line": 6682,
+  "quote": "身世主象自落空亡，此为无故而空。大凶之兆。占病必死，占事不成"
+ },
+ {
+  "id": "SUP-LY-016",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "化绝"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "用神化绝",
+  "text": "主象发动而化入者，不问公私大小之事，皆主不成。占病着之，必死无疑",
+  "plainText": "占病用神发动化绝，旧说必死无疑。",
+  "book": "《卜筮全书》",
+  "page": 761,
+  "line": 6862,
+  "quote": "主象发动而化入者，不问公私大小之事，皆主不成。占病着之，必死无疑"
+ },
+ {
+  "id": "SUP-LY-017",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "墓"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "随鬼入墓",
+  "text": "《天玄赋》有身、世、命，随鬼入墓之论。缘大凶之兆",
+  "plainText": "世爻临官鬼而入墓，旧说为大凶之兆。",
+  "book": "《卜筮全书》",
+  "page": 761,
+  "line": 6888,
+  "quote": "《天玄赋》有身、世、命，随鬼入墓之论。缘大凶之兆"
+ },
+ {
+  "id": "SUP-LY-018",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "空",
+     "衰"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "世爻空亡占病",
+  "text": "身命空亡定入棺",
+  "plainText": "占病世爻空亡，旧说主凶。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6066,
+  "quote": "身命空亡定入棺"
+ },
+ {
+  "id": "SUP-LY-019",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "旺"
+    ]
+   },
+   {
+    "on": "妻财",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "鬼旺财动",
+  "text": "鬼旺财兴难保命",
+  "plainText": "占病官鬼旺而妻财发动，旧说难保性命。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6077,
+  "quote": "鬼旺财兴难保命"
+ },
+ {
+  "id": "SUP-LY-020",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "化官鬼"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "子孙化鬼",
+  "text": "子孙化鬼须遭死",
+  "plainText": "占病子孙发动化官鬼，旧说主凶。",
+  "book": "《卜筮全书》",
+  "page": 699,
+  "line": 6086,
+  "quote": "子孙化鬼须遭死"
+ },
+ {
+  "id": "SUP-LY-021",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "父母"
+    ]
+   },
+   {
+    "on": "子孙",
+    "is": [
+     "动"
+    ]
+   },
+   {
+    "on": "妻财",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "占父病子财俱动",
+  "text": "子兴财发入黄泉",
+  "plainText": "以父母为用神占病，子孙、妻财俱动，旧说主凶。",
+  "book": "《卜筮全书》",
+  "page": 699,
+  "line": 6092,
+  "quote": "子兴财发入黄泉"
+ },
+ {
+  "id": "SUP-LY-022",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "子孙"
+    ]
+   },
+   {
+    "on": "官鬼",
+    "is": [
+     "动"
+    ]
+   },
+   {
+    "on": "父母",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "占子病鬼父俱动",
+  "text": "鬼摇父动终难保",
+  "plainText": "以子孙为用神占病，官鬼、父母俱动，旧说难以保全。",
+  "book": "《卜筮全书》",
+  "page": 699,
+  "line": 6094,
+  "quote": "鬼摇父动终难保"
+ },
+ {
+  "id": "SUP-LY-023",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "兄弟"
+    ]
+   },
+   {
+    "on": "官鬼",
+    "is": [
+     "动"
+    ]
+   },
+   {
+    "on": "妻财",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "占兄弟病鬼财俱动",
+  "text": "鬼摇财动黄泉客",
+  "plainText": "以兄弟为用神占病，官鬼、妻财俱动，旧说主凶。",
+  "book": "《卜筮全书》",
+  "page": 699,
+  "line": 6100,
+  "quote": "鬼摇财动黄泉客"
+ },
+ {
+  "id": "SUP-LY-024",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "空破",
+     "衰"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "子孙空破",
+  "text": "子必危亡",
+  "plainText": "子孙空破休囚，旧说占胎产时主子危。",
+  "book": "《增删卜易》",
+  "page": 92,
+  "line": 1095,
+  "quote": "子必危亡"
+ },
+ {
+  "id": "SUP-LY-025",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "金"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "金鬼临世",
+  "text": "水为腰肾金为肺",
+  "plainText": "占病金鬼持世，旧说病在肺。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6068,
+  "quote": "水为腰肾金为肺"
+ },
+ {
+  "id": "SUP-LY-026",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "水"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "水鬼临世",
+  "text": "水为腰肾金为肺",
+  "plainText": "占病水鬼持世，旧说病在腰肾。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6068,
+  "quote": "水为腰肾金为肺"
+ },
+ {
+  "id": "SUP-LY-027",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "火"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "火鬼临世",
+  "text": "火主心经木主肝",
+  "plainText": "占病火鬼持世，旧说病在心。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6068,
+  "quote": "火主心经木主肝"
+ },
+ {
+  "id": "SUP-LY-028",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "木"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "木鬼临世",
+  "text": "火主心经木主肝",
+  "plainText": "占病木鬼持世，旧说病在肝。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6068,
+  "quote": "火主心经木主肝"
+ },
+ {
+  "id": "SUP-LY-029",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "官鬼",
+     "金"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "金鬼伤骨节",
+  "text": "金鬼值身伤骨节",
+  "plainText": "金鬼持世，旧说伤及骨节。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6067,
+  "quote": "金鬼值身伤骨节"
+ },
+ {
+  "id": "SUP-LY-030",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "卦=乾"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "乾卦主首",
+  "text": "乾为首兮坤为腹",
+  "plainText": "占病本卦为乾，旧说病在头部。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6070,
+  "quote": "乾为首兮坤为腹"
+ },
+ {
+  "id": "SUP-LY-031",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "卦=坤"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "坤卦主腹",
+  "text": "乾为首兮坤为腹",
+  "plainText": "占病本卦为坤，旧说病在腹部。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6070,
+  "quote": "乾为首兮坤为腹"
+ },
+ {
+  "id": "SUP-LY-032",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "卦=坎"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "坎卦主耳",
+  "text": "坎主耳兮离主目",
+  "plainText": "占病本卦为坎，旧说病在耳。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6070,
+  "quote": "坎主耳兮离主目"
+ },
+ {
+  "id": "SUP-LY-033",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "卦=离"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "离卦主目",
+  "text": "坎主耳兮离主目",
+  "plainText": "占病本卦为离，旧说病在目。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6070,
+  "quote": "坎主耳兮离主目"
+ },
+ {
+  "id": "SUP-LY-034",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "财动伤脾胃",
+  "text": "病人伤胃更伤脾",
+  "plainText": "占病妻财发动，旧说伤及脾胃。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5767,
+  "quote": "病人伤胃更伤脾"
+ },
+ {
+  "id": "SUP-LY-035",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [],
+    "max": 0
+   }
+  ],
+  "level": "CAUTION",
+  "title": "卦中无鬼",
+  "text": "无鬼病难医",
+  "plainText": "占病卦中不见官鬼，旧说病难医治。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6077,
+  "quote": "无鬼病难医"
+ },
+ {
+  "id": "SUP-LY-036",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "化兄弟"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "鬼化兄弟",
+  "text": "两重官鬼因劳复，鬼化为兄病不宜",
+  "plainText": "占病官鬼化兄弟，旧说不宜。",
+  "book": "《卜筮全书》",
+  "page": 698,
+  "line": 6073,
+  "quote": "两重官鬼因劳复，鬼化为兄病不宜"
+ },
+ {
+  "id": "SUP-LY-037",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "六合"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "六合占胎产",
+  "text": "占孕胎安，占产难生",
+  "plainText": "六合之卦，旧说占孕则胎安、占产则难生。",
+  "book": "《增删卜易》",
+  "page": 48,
+  "line": 320,
+  "quote": "占孕胎安，占产难生"
+ },
+ {
+  "id": "SUP-LY-038",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "子孙发动占产",
+  "text": "产妇当生子易养",
+  "plainText": "子孙发动，旧说产妇顺生、婴儿易养。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5758,
+  "quote": "产妇当生子易养"
+ },
+ {
+  "id": "SUP-LY-039",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "游魂"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "游魂损小儿",
+  "text": "八纯动者生离别，五世游魂损小儿",
+  "plainText": "游魂之卦，旧说损小儿。",
+  "book": "《卜筮全书》",
+  "page": 684,
+  "line": 5867,
+  "quote": "八纯动者生离别，五世游魂损小儿"
+ },
+ {
+  "id": "SUP-LY-040",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "阳卦"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "阳卦主男",
+  "text": "阳卦男兮阴是女",
+  "plainText": "子孙爻在阳卦，旧说主生男。",
+  "book": "《卜筮全书》",
+  "page": 686,
+  "line": 5872,
+  "quote": "阳卦男兮阴是女"
+ },
+ {
+  "id": "SUP-LY-041",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "阴卦"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "阴卦主女",
+  "text": "阳卦男兮阴是女",
+  "plainText": "子孙爻在阴卦，旧说主生女。",
+  "book": "《卜筮全书》",
+  "page": 686,
+  "line": 5872,
+  "quote": "阳卦男兮阴是女"
+ },
+ {
+  "id": "SUP-LY-042",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [],
+    "min": 2
+   },
+   {
+    "on": "官鬼",
+    "is": [
+     "克应"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "两鬼克应",
+  "text": "官鬼两重相克应，女人曾许两家期",
+  "plainText": "卦有两官鬼且克应爻，旧说女子曾许两家。",
+  "book": "《卜筮全书》",
+  "page": 684,
+  "line": 5843,
+  "quote": "官鬼两重相克应，女人曾许两家期"
+ },
+ {
+  "id": "SUP-LY-043",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "勾陈"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "勾陈临官克夫",
+  "text": "白虎临财莫问婚，勾加官位克夫身",
+  "plainText": "勾陈临官鬼，旧说克夫。",
+  "book": "《卜筮全书》",
+  "page": 684,
+  "line": 5844,
+  "quote": "白虎临财莫问婚，勾加官位克夫身"
+ },
+ {
+  "id": "SUP-LY-044",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "化妻财"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "鬼化财主再嫁",
+  "text": "鬼动化财者，女不妨夫必再嫁",
+  "plainText": "官鬼发动化妻财，旧说女子再嫁。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11876,
+  "quote": "鬼动化财者，女不妨夫必再嫁"
+ },
+ {
+  "id": "SUP-LY-045",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [],
+    "min": 2
+   }
+  ],
+  "level": "CAUTION",
+  "title": "两鬼主改嫁",
+  "text": "抛夫改嫁",
+  "plainText": "女占婚见两官鬼，旧说抛夫改嫁。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11877,
+  "quote": "抛夫改嫁",
+  "gender": "F"
+ },
+ {
+  "id": "SUP-LY-046",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "宫=乾",
+     "变宫=离"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "乾化离",
+  "text": "乾化离者，女非真",
+  "plainText": "乾宫之卦变入离宫，旧书对女子有此贬语。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11879,
+  "quote": "乾化离者，女非真"
+ },
+ {
+  "id": "SUP-LY-047",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "旺"
+    ]
+   },
+   {
+    "on": "官鬼",
+    "is": [
+     "空"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "两鬼一旺一空",
+  "text": "见两鬼一旺一空，定主重婚",
+  "plainText": "女占婚见两官鬼一旺一空，旧说主重婚。",
+  "book": "《火珠林》",
+  "page": 1491,
+  "line": 13398,
+  "quote": "见两鬼一旺一空，定主重婚",
+  "gender": "F"
+ },
+ {
+  "id": "SUP-LY-048",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "妻财"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "妻财持世",
+  "text": "必不能奉事翁姑",
+  "plainText": "妻财持世，旧说女子不能奉事公婆。",
+  "book": "《火珠林》",
+  "page": 1491,
+  "line": 13402,
+  "quote": "必不能奉事翁姑"
+ },
+ {
+  "id": "SUP-LY-049",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "annual",
+  "when": [
+   {
+    "on": "父母",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "父动克子",
+  "text": "父动克子 ,兄动伤妻",
+  "plainText": "父母发动，旧说克子。",
+  "book": "《增删卜易》",
+  "page": 127,
+  "line": 1887,
+  "quote": "父动克子 ,兄动伤妻"
+ },
+ {
+  "id": "SUP-LY-050",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "annual",
+  "when": [
+   {
+    "on": "兄弟",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "兄动伤妻",
+  "text": "兄动妻亡财耗散",
+  "plainText": "兄弟发动，旧说伤妻耗财。",
+  "book": "《增删卜易》",
+  "page": 155,
+  "line": 2042,
+  "quote": "兄动妻亡财耗散"
+ },
+ {
+  "id": "SUP-LY-051",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "白虎"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "白虎临财",
+  "text": "白虎临财莫问婚",
+  "plainText": "白虎临妻财，旧说不宜问婚。",
+  "book": "《卜筮全书》",
+  "page": 684,
+  "line": 5844,
+  "quote": "白虎临财莫问婚"
+ },
+ {
+  "id": "SUP-LY-052",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "化官鬼"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "财化鬼主再婚",
+  "text": "男不妨妻必再婚",
+  "plainText": "妻财发动化官鬼，旧说男子再婚。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11877,
+  "quote": "男不妨妻必再婚"
+ },
+ {
+  "id": "SUP-LY-053",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [],
+    "min": 2
+   }
+  ],
+  "level": "CAUTION",
+  "title": "两财",
+  "text": "遇两财者，停妻再要",
+  "plainText": "男占婚见两妻财，旧说停妻再娶。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11877,
+  "quote": "遇两财者，停妻再要",
+  "gender": "M"
+ },
+ {
+  "id": "SUP-LY-054",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "宫=坤",
+     "变宫=坎"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "坤化坎",
+  "text": "坤化坎者，男破体",
+  "plainText": "坤宫之卦变入坎宫，旧说男子有破体之伤。",
+  "book": "《易隐》",
+  "page": 1360,
+  "line": 11879,
+  "quote": "坤化坎者，男破体"
+ },
+ {
+  "id": "SUP-LY-055",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "health",
+  "when": [
+   {
+    "on": "父母",
+    "is": [
+     "空"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "父母空亡",
+  "text": "父母空亡防父母",
+  "plainText": "占病父母空亡，旧说防父母有恙。",
+  "book": "《卜筮全书》",
+  "page": 699,
+  "line": 6085,
+  "quote": "父母空亡防父母"
+ },
+ {
+  "id": "SUP-LY-056",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topic": "marriage",
+  "when": [
+   {
+    "on": "父母",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "父动难于子嗣",
+  "text": "父母发动，主难于子嗣",
+  "plainText": "占婚父母发动，旧说难得子嗣。",
+  "book": "《火珠林》",
+  "page": 1491,
+  "line": 13402,
+  "quote": "父母发动，主难于子嗣"
+ },
+ {
+  "id": "SUP-LY-057",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "勾陈",
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "勾陈临鬼",
+  "text": "鬼共勾陈牢狱灾",
+  "plainText": "勾陈临官鬼发动，旧说有牢狱之灾。",
+  "book": "《卜筮全书》",
+  "page": 700,
+  "line": 6128,
+  "quote": "鬼共勾陈牢狱灾"
+ },
+ {
+  "id": "SUP-LY-058",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "勾陈",
+     "克世"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "勾陈鬼克世",
+  "text": "勾陈鬼伤身牢狱",
+  "plainText": "勾陈临官鬼克世，旧说主牢狱。",
+  "book": "《增删卜易》",
+  "page": 279,
+  "line": 3773,
+  "quote": "勾陈鬼伤身牢狱"
+ },
+ {
+  "id": "SUP-LY-059",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "housing",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "白虎"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "白虎临鬼",
+  "text": "鬼临白虎，必有伏尸",
+  "plainText": "白虎临官鬼，旧说宅下有伏尸。",
+  "book": "《增删卜易》",
+  "page": 279,
+  "line": 3772,
+  "quote": "鬼临白虎，必有伏尸"
+ },
+ {
+  "id": "SUP-LY-060",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "travel",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "官鬼发动出行",
+  "text": "出外逃亡定见灾，词讼官非有囚系",
+  "plainText": "出行遇官鬼发动，旧说有灾。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5762,
+  "quote": "出外逃亡定见灾，词讼官非有囚系"
+ },
+ {
+  "id": "SUP-LY-061",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "general",
+  "when": [
+   {
+    "on": "yong",
+    "is": [
+     "化墓"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "用神化墓",
+  "text": "占病必死，占讼入狱",
+  "plainText": "用神发动化墓，旧说占讼主入狱。",
+  "book": "《卜筮全书》",
+  "page": 761,
+  "line": 6891,
+  "quote": "占病必死，占讼入狱"
+ },
+ {
+  "id": "SUP-LY-062",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "化官鬼"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "财化官鬼",
+  "text": "财化官鬼，虽然获利被官收",
+  "plainText": "求财遇财化官鬼，旧说获利而被官府收取。",
+  "book": "《卜筮全书》",
+  "page": 693,
+  "line": 5926,
+  "quote": "财化官鬼，虽然获利被官收"
+ },
+ {
+  "id": "SUP-LY-063",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "lost_item",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "阳"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "阳鬼为男",
+  "text": "阳鬼为男，阴鬼为女",
+  "plainText": "占失物见阳爻官鬼，旧说窃者为男。",
+  "book": "《火珠林》",
+  "page": 1433,
+  "line": 12803,
+  "quote": "阳鬼为男，阴鬼为女"
+ },
+ {
+  "id": "SUP-LY-064",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "lost_item",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "阴"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "阴鬼为女",
+  "text": "阳鬼为男，阴鬼为女",
+  "plainText": "占失物见阴爻官鬼，旧说窃者为女。",
+  "book": "《火珠林》",
+  "page": 1433,
+  "line": 12803,
+  "quote": "阳鬼为男，阴鬼为女"
+ },
+ {
+  "id": "SUP-LY-065",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "官鬼发动赌输",
+  "text": "买卖财轻赌博输",
+  "plainText": "官鬼发动，旧说买卖利薄、赌博失利。",
+  "book": "《卜筮全书》",
+  "page": 667,
+  "line": 5763,
+  "quote": "买卖财轻赌博输"
+ },
+ {
+  "id": "SUP-LY-066",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "topic": "annual",
+  "when": [
+   {
+    "on": "shi",
+    "is": [
+     "兄弟"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "兄弟持世好赌",
+  "text": "临兄弟则爱赌",
+  "plainText": "兄弟持世，旧说好赌多耗。",
+  "book": "《卜筮正宗》",
+  "page": 395,
+  "line": 4692,
+  "quote": "临兄弟则爱赌"
+ },
+ {
+  "id": "SUP-LY-067",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "兄弟",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "股市旧说·兄弟发动",
+  "text": "某知名大师认为：以卦看股市时，兄弟爻发动象征卖方抛压偏重，行情倾向走弱。",
+  "plainText": "有今人把兄弟发动解读为股价承压。此为旧有说法，不构成投资建议。",
+  "book": "第一批/周易六爻预测与股票.txt",
+  "line": 161,
+  "quote": "兄弟爻动，代表卖压大，价格看低"
+ },
+ {
+  "id": "SUP-LY-068",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "子孙",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "股市旧说·子孙发动",
+  "text": "某知名大师认为：以卦看股市时，子孙爻发动象征买盘进场，行情倾向走强。",
+  "plainText": "有今人把子孙发动解读为股价获支撑。此为旧有说法，不构成投资建议。",
+  "book": "第一批/周易六爻预测与股票.txt",
+  "line": 161,
+  "quote": "子孙爻动，代表买方行为，价格看涨"
+ },
+ {
+  "id": "SUP-LY-069",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "旺",
+     "受克"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "股市旧说·财旺受克",
+  "text": "某知名大师认为：财爻旺相却遭克制，象征股价处于高位，宜考虑离场。",
+  "plainText": "有今人把财旺受克解读为高位回落的信号。此为旧有说法，不构成投资建议。",
+  "book": "第一批/周易六爻预测与股票.txt",
+  "line": 160,
+  "quote": "财旺逢克为价格高，可脱手以免被套"
+ },
+ {
+  "id": "SUP-LY-070",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "衰",
+     "受生"
+    ]
+   }
+  ],
+  "level": "FAIR",
+  "title": "股市旧说·财弱得生",
+  "text": "某知名大师认为：财爻偏弱而得生扶，象征股价处于低位，可留意回升。",
+  "plainText": "有今人把财弱得生解读为低位企稳的信号。此为旧有说法，不构成投资建议。",
+  "book": "第一批/周易六爻预测与股票.txt",
+  "line": 160,
+  "quote": "财弱逢生为价格低，可买入等待价格上涨"
+ },
+ {
+  "id": "SUP-LY-071",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "官鬼",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "FAIR",
+  "title": "股市旧说·官鬼制兄",
+  "text": "某知名大师认为：官鬼发动克制兄弟，可压住卖方力量，行情偏向上行。",
+  "plainText": "有今人把官鬼制兄解读为卖压受抑。此为旧有说法，不构成投资建议。",
+  "book": "第一批/周易六爻预测与股票.txt",
+  "line": 24,
+  "quote": "官鬼克兄是上涨"
+ },
+ {
+  "id": "SUP-LY-072",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "旺"
+    ]
+   }
+  ],
+  "level": "FAIR",
+  "title": "彩票旧说·财爻旺相",
+  "text": "某知名大师认为：问彩票先看本人财运，财爻旺相者得奖的可能较大。",
+  "plainText": "有今人以财爻旺衰论彩票得失。彩票结果随机，此说仅供了解。",
+  "book": "第3批/周易八卦六爻预测股票彩票.txt",
+  "line": 115,
+  "quote": "财运好者，中奖的机会大"
+ },
+ {
+  "id": "SUP-LY-073",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "modern": true,
+  "topic": "wealth",
+  "when": [
+   {
+    "on": "妻财",
+    "is": [
+     "衰"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "彩票旧说·财爻衰弱",
+  "text": "某知名大师认为：问彩票而财爻衰弱，难有中奖之望。",
+  "plainText": "有今人以财爻衰弱论彩票无望。彩票结果随机，此说仅供了解。",
+  "book": "第3批/周易八卦六爻预测股票彩票.txt",
+  "line": 116,
+  "quote": "差者,不可能中奖"
+ },
+ {
+  "id": "SUP-LY-074",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topic": "travel",
+  "when": [
+   {
+    "on": "board",
+    "is": [
+     "游魂"
+    ]
+   }
+  ],
+  "level": "MIXED",
+  "title": "今注·游魂仍主看用神",
+  "text": "某知名大师按：问出行遇游魂卦，此象虽值得留意，仍应以用神为准，不宜单凭卦名下断。",
+  "plainText": "今人批注提醒：碰到游魂卦，还是要先看代表所问之事的那一爻。",
+  "book": "第3批/六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].txt",
+  "line": 2917,
+  "quote": "然决断亦须慎审，以看用神为主"
+ },
+ {
+  "id": "SUP-LY-075",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topic": "study",
+  "when": [
+   {
+    "on": "父母",
+    "is": [
+     "旺"
+    ]
+   },
+   {
+    "on": "官鬼",
+    "is": [
+     "旺"
+    ]
+   }
+  ],
+  "level": "GOOD",
+  "title": "今注·考试喜官父两旺",
+  "text": "某知名大师按：问考试以父母、官鬼同旺为佳，前者主文才，后者主名次。",
+  "plainText": "今人批注认为，考试卦里父母爻和官鬼爻都有力，是比较理想的组合。",
+  "book": "第3批/六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].txt",
+  "line": 8830,
+  "quote": "若测占考试，必要父旺官兴"
+ },
+ {
+  "id": "SUP-LY-076",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topic": "career",
+  "when": [
+   {
+    "on": "兄弟",
+    "is": [
+     "动"
+    ]
+   }
+  ],
+  "level": "CAUTION",
+  "title": "今注·兄动主竞争",
+  "text": "某知名大师按：问功名而兄弟爻发动，多有同场相争或从中作梗者。",
+  "plainText": "今人批注把兄弟爻发动看作有人竞争、过程受阻的迹象。",
+  "book": "第3批/六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].txt",
+  "line": 9135,
+  "quote": "若遇兄动必有竞争阻隔"
+ },
+ {
+  "id": "SUP-LY-077",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topic": "cooperation",
+  "when": [
+   {
+    "on": "ying",
+    "is": [
+     "生世"
+    ]
+   }
+  ],
+  "level": "FAIR",
+  "title": "今注·交易喜应生世",
+  "text": "某知名大师按：托人成交之事，应爻来生世爻较为顺遂。",
+  "plainText": "今人批注认为，代表对方的应爻来生自己这一边，交易更容易谈成。",
+  "book": "第3批/六爻古籍合集：[增删卜易][卜筮正宗][卜筮大全][易林补遗][易冒][易隐][火珠林].txt",
+  "line": 10234,
+  "quote": "宜世应相合，应来生世"
+ }
+]

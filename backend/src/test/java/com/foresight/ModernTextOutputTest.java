@@ -69,6 +69,11 @@ class ModernTextOutputTest {
         ModernOverlap o = new ModernOverlap("meihua");
         JsonNode b = call("/readings/batch", m("birth", birth(1), "topics", List.of("OVERALL", "CHILDREN", "TIAO_HOU"), "save", false, "includeSanming", true));
         for (JsonNode c : b.findParents("quote")) {
+            if ("现代批注".equals(c.path("chapter").asText())) {
+                assertTrue(c.path("book").asText().contains(ModernOverlap.BOOK));
+                assertTrue(c.path("quote").asText("").isBlank());
+                continue;
+            }
             assertFalse(c.path("book").asText().contains(ModernOverlap.BOOK));
             assertFalse(c.path("quote").asText("").isBlank());
             o.classicBooks.add(c.path("book").asText());

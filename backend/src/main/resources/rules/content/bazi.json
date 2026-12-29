@@ -1,0 +1,3904 @@
+[
+ {
+  "id": "SUP-BZ-001",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "甲"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "卯"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "in",
+       "value": [
+        "丙",
+        "戊"
+       ]
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "午"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "庚"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "酉"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "壬"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "子"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "title": "命带阳刃",
+  "text": "夫阳刃者，号天上之凶星，作人间之恶杀，以禄前一位是也；如甲禄在寅，卯为阳刃。",
+  "plainText": "阳干日主，柱中见禄前一位，即为阳刃。旧说把阳刃看作凶星恶煞。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论阳刃",
+    "lineStart": 375,
+    "lineEnd": 375,
+    "quote": "夫阳刃者，号天上之凶星，作人间之恶杀，以禄前一位是也；如甲禄在寅，卯为阳刃。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-002",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL",
+   "CAREER"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "甲"
+        },
+        {
+         "any": [
+          {
+           "path": "sanming.pillar.yearZhi",
+           "op": "eq",
+           "value": "卯"
+          },
+          {
+           "path": "sanming.pillar.monthZhi",
+           "op": "eq",
+           "value": "卯"
+          },
+          {
+           "path": "sanming.pillar.dayZhi",
+           "op": "eq",
+           "value": "卯"
+          },
+          {
+           "path": "sanming.pillar.hourZhi",
+           "op": "eq",
+           "value": "卯"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "in",
+         "value": [
+          "丙",
+          "戊"
+         ]
+        },
+        {
+         "any": [
+          {
+           "path": "sanming.pillar.yearZhi",
+           "op": "eq",
+           "value": "午"
+          },
+          {
+           "path": "sanming.pillar.monthZhi",
+           "op": "eq",
+           "value": "午"
+          },
+          {
+           "path": "sanming.pillar.dayZhi",
+           "op": "eq",
+           "value": "午"
+          },
+          {
+           "path": "sanming.pillar.hourZhi",
+           "op": "eq",
+           "value": "午"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "庚"
+        },
+        {
+         "any": [
+          {
+           "path": "sanming.pillar.yearZhi",
+           "op": "eq",
+           "value": "酉"
+          },
+          {
+           "path": "sanming.pillar.monthZhi",
+           "op": "eq",
+           "value": "酉"
+          },
+          {
+           "path": "sanming.pillar.dayZhi",
+           "op": "eq",
+           "value": "酉"
+          },
+          {
+           "path": "sanming.pillar.hourZhi",
+           "op": "eq",
+           "value": "酉"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "壬"
+        },
+        {
+         "any": [
+          {
+           "path": "sanming.pillar.yearZhi",
+           "op": "eq",
+           "value": "子"
+          },
+          {
+           "path": "sanming.pillar.monthZhi",
+           "op": "eq",
+           "value": "子"
+          },
+          {
+           "path": "sanming.pillar.dayZhi",
+           "op": "eq",
+           "value": "子"
+          },
+          {
+           "path": "sanming.pillar.hourZhi",
+           "op": "eq",
+           "value": "子"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "刃杀俱全",
+  "text": "『杀无刃不显，刃无杀不威！』刃杀俱全，非常人有之。",
+  "plainText": "阳刃与七杀同见，旧说认为二者相互成就，非常人所能有。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论阳刃",
+    "lineStart": 380,
+    "lineEnd": 380,
+    "quote": "『杀无刃不显，刃无杀不威！』刃杀俱全，非常人有之。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-003",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "甲"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "卯"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "in",
+       "value": [
+        "丙",
+        "戊"
+       ]
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "午"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "庚"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "酉"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "壬"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.yearZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.monthZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "子"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "title": "阳刃主心性高强",
+  "text": "阳刃重逢合有伤，主人心性气高强",
+  "plainText": "诗诀说带阳刃的人心性刚强、气性高。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论阳刃",
+    "lineStart": 392,
+    "lineEnd": 392,
+    "quote": "阳刃重逢合有伤，主人心性气高强"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-004",
+  "contentCategories": [
+   "SHENSHA",
+   "DISASTER"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "any": [
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "甲"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "卯"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "in",
+         "value": [
+          "丙",
+          "戊"
+         ]
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "午"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "庚"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "酉"
+        }
+       ]
+      },
+      {
+       "all": [
+        {
+         "path": "dayMaster",
+         "op": "eq",
+         "value": "壬"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "子"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "时上阳刃见财",
+  "text": "时逢阳刃喜偏官，若见财星祸百端",
+  "plainText": "时支为阳刃而柱中财星透出，诗诀以为多生祸端。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论阳刃",
+    "lineStart": 391,
+    "lineEnd": 391,
+    "quote": "时逢阳刃喜偏官，若见财星祸百端"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-005",
+  "contentCategories": [
+   "SHENSHA",
+   "DISASTER"
+  ],
+  "topics": [
+   "YEAR"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "甲"
+      },
+      {
+       "path": "year.zhi",
+       "op": "eq",
+       "value": "卯"
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "in",
+       "value": [
+        "丙",
+        "戊"
+       ]
+      },
+      {
+       "path": "year.zhi",
+       "op": "eq",
+       "value": "午"
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "庚"
+      },
+      {
+       "path": "year.zhi",
+       "op": "eq",
+       "value": "酉"
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "壬"
+      },
+      {
+       "path": "year.zhi",
+       "op": "eq",
+       "value": "子"
+      }
+     ]
+    }
+   ]
+  },
+  "title": "流年逢阳刃",
+  "text": "阳刃嫌冲合岁君，流年遇此主灾迍",
+  "plainText": "流年地支落在阳刃之位，诗诀认为这一年多有灾困。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论阳刃",
+    "lineStart": 390,
+    "lineEnd": 390,
+    "quote": "阳刃嫌冲合岁君，流年遇此主灾迍"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-006",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "戊午",
+    "丙午",
+    "壬子"
+   ]
+  },
+  "title": "日刃",
+  "text": "日刃有戊午、丙午、壬子也，与阳刃同法",
+  "plainText": "戊午、丙午、壬子三日自坐阳刃，称为日刃，看法与阳刃相同。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日刃",
+    "lineStart": 396,
+    "lineEnd": 396,
+    "quote": "日刃有戊午、丙午、壬子也，与阳刃同法"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-007",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "戊午",
+    "丙午",
+    "壬子"
+   ]
+  },
+  "title": "日刃性情",
+  "text": "其人眼大鬚长、性刚果毅，无惻隐惠慈之心、有刻剥不恤之意。",
+  "plainText": "旧说日刃之人性情刚毅果决，少有恻隐宽厚之心。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日刃",
+    "lineStart": 397,
+    "lineEnd": 397,
+    "quote": "其人眼大鬚长、性刚果毅，无惻隐惠慈之心、有刻剥不恤之意。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-008",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "丁酉",
+    "丁亥",
+    "癸巳",
+    "癸卯"
+   ]
+  },
+  "title": "日贵",
+  "text": "止有四日：丁酉、丁亥、癸巳、癸卯耳；最怕刑冲破害。",
+  "plainText": "丁酉、丁亥、癸巳、癸卯四日自坐天乙贵人，称为日贵，最怕刑冲破害。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日贵",
+    "lineStart": 405,
+    "lineEnd": 405,
+    "quote": "止有四日：丁酉、丁亥、癸巳、癸卯耳；最怕刑冲破害。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-009",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "丁酉",
+    "丁亥",
+    "癸巳",
+    "癸卯"
+   ]
+  },
+  "title": "日贵性情",
+  "text": "主人纯粹、有仁德、有姿色，不傲物。",
+  "plainText": "旧说日贵之人品性纯粹仁厚，仪容端好，待人不傲。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日贵",
+    "lineStart": 407,
+    "lineEnd": 407,
+    "quote": "主人纯粹、有仁德、有姿色，不傲物。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-010",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "丁酉",
+      "丁亥",
+      "癸巳",
+      "癸卯"
+     ]
+    },
+    {
+     "any": [
+      {
+       "path": "pillars.dayZhi.clashed",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "path": "pillars.dayZhi.punished",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "title": "日贵逢刑冲",
+  "text": "刑冲太甚，贵人生怒，反成其祸。",
+  "plainText": "日贵受冲或受刑，旧说贵人反怒而生祸。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日贵",
+    "lineStart": 408,
+    "lineEnd": 408,
+    "quote": "刑冲太甚，贵人生怒，反成其祸。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-011",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "甲寅",
+    "戊辰",
+    "丙辰",
+    "庚辰",
+    "壬戌"
+   ]
+  },
+  "title": "日德",
+  "text": "日德有五：甲寅、戊辰、丙辰、庚辰、壬戌日是也。",
+  "plainText": "甲寅、戊辰、丙辰、庚辰、壬戌五日为日德。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日德",
+    "lineStart": 415,
+    "lineEnd": 415,
+    "quote": "日德有五：甲寅、戊辰、丙辰、庚辰、壬戌日是也。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-012",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "甲寅",
+    "戊辰",
+    "丙辰",
+    "庚辰",
+    "壬戌"
+   ]
+  },
+  "title": "日德性情",
+  "text": "大抵日德，主人性格慈善。",
+  "plainText": "旧说日德之人大抵性格慈善。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日德",
+    "lineStart": 416,
+    "lineEnd": 416,
+    "quote": "大抵日德，主人性格慈善。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-013",
+  "contentCategories": [
+   "SHENSHA",
+   "DEATH_DATE"
+  ],
+  "topics": [
+   "DECADE"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "甲寅",
+      "戊辰",
+      "丙辰",
+      "庚辰",
+      "壬戌"
+     ]
+    },
+    {
+     "path": "luck.ganZhi",
+     "op": "in",
+     "value": [
+      "壬辰",
+      "庚戌",
+      "戊戌",
+      "庚辰"
+     ]
+    }
+   ]
+  },
+  "title": "日德运逢魁罡",
+  "text": "日德不喜见魁罡，化成杀曜最难当；局中重见须还疾，运限逢之必定亡。",
+  "plainText": "日德日主行至魁罡之运，诗诀断为寿限有碍。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论日德",
+    "lineStart": 424,
+    "lineEnd": 424,
+    "quote": "日德不喜见魁罡，化成杀曜最难当；局中重见须还疾，运限逢之必定亡。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-014",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "壬辰",
+    "庚戌",
+    "戊戌",
+    "庚辰"
+   ]
+  },
+  "title": "魁罡",
+  "text": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也；如日位加临者众，必是福。",
+  "plainText": "壬辰、庚戌、戊戌、庚辰四日为魁罡，柱中多见反主有福。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论魁罡",
+    "lineStart": 427,
+    "lineEnd": 427,
+    "quote": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也；如日位加临者众，必是福。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-015",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "壬辰",
+    "庚戌",
+    "戊戌",
+    "庚辰"
+   ]
+  },
+  "title": "魁罡性情",
+  "text": "主人性格聪明、文章振发、临事有断，惟是好杀。",
+  "plainText": "旧说魁罡之人聪明善文、遇事果断，只是性近刚狠。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论魁罡",
+    "lineStart": 429,
+    "lineEnd": 429,
+    "quote": "主人性格聪明、文章振发、临事有断，惟是好杀。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-016",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.day",
+     "op": "in",
+     "value": [
+      "壬辰",
+      "庚戌",
+      "戊戌",
+      "庚辰"
+     ]
+    },
+    {
+     "path": "groups.财.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.官煞.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "魁罡见财官",
+  "text": "运行身旺，发福百端；一见财官，祸患立至。",
+  "plainText": "魁罡日而财、官透出，旧说以为祸患立至。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论魁罡",
+    "lineStart": 428,
+    "lineEnd": 428,
+    "quote": "运行身旺，发福百端；一见财官，祸患立至。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-017",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.hour",
+   "op": "in",
+   "value": [
+    "癸酉",
+    "己巳",
+    "乙丑"
+   ]
+  },
+  "title": "时上金神",
+  "text": "夫金神者，止有三时：癸酉、己巳、乙丑。",
+  "plainText": "时柱为癸酉、己巳、乙丑，称为金神。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论金神",
+    "lineStart": 438,
+    "lineEnd": 438,
+    "quote": "夫金神者，止有三时：癸酉、己巳、乙丑。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-018",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "CAREER"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.hour",
+   "op": "in",
+   "value": [
+    "癸酉",
+    "己巳",
+    "乙丑"
+   ]
+  },
+  "title": "金神须制伏",
+  "text": "金神乃破败之神，要制伏，入火乡为胜；如四柱中更带七杀阳刃，真贵人也。",
+  "plainText": "金神被看作破败之神，须有制伏，入火乡为佳；兼带七杀阳刃则主贵。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论金神",
+    "lineStart": 439,
+    "lineEnd": 439,
+    "quote": "金神乃破败之神，要制伏，入火乡为胜；如四柱中更带七杀阳刃，真贵人也。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-019",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pillar.hour",
+   "op": "in",
+   "value": [
+    "癸酉",
+    "己巳",
+    "乙丑"
+   ]
+  },
+  "title": "金神性情",
+  "text": "其人有刚断明敏之才，倔强不可驯伏之志。",
+  "plainText": "旧说带金神的人刚断明敏，性情倔强难驯。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论金神",
+    "lineStart": 442,
+    "lineEnd": 442,
+    "quote": "其人有刚断明敏之才，倔强不可驯伏之志。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-020",
+  "contentCategories": [
+   "SHENSHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "sanming.pillar.hour",
+     "op": "in",
+     "value": [
+      "癸酉",
+      "己巳",
+      "乙丑"
+     ]
+    },
+    {
+     "path": "elements.FIRE.significant",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "金神遇火",
+  "text": "金神遇火贵无疑，金水灾殃定有之",
+  "plainText": "金神而柱中火旺，诗诀以之为贵。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论金神",
+    "lineStart": 446,
+    "lineEnd": 446,
+    "quote": "金神遇火贵无疑，金水灾殃定有之"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-021",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topics": [
+   "YEAR"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "year.dayOffendsYear",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "year.rescued",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "title": "日犯岁君而无救",
+  "text": "甲乙若寅卯亥未日时者，犯剋岁君，决死无疑；有救则吉",
+  "plainText": "流年犯岁君又无解救，旧说断为生死之险。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论太岁吉凶",
+    "lineStart": 63,
+    "lineEnd": 63,
+    "quote": "甲乙若寅卯亥未日时者，犯剋岁君，决死无疑；有救则吉"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-022",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "YEAR"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "year.dayOffendsYear",
+   "op": "eq",
+   "value": true
+  },
+  "title": "犯岁君主凶丧克妻",
+  "text": "犯岁君者，其年必主凶丧、剋妻妾及破财是非、犯上之悔",
+  "plainText": "旧说犯岁君之年主凶丧、克妻、破财是非。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论太岁吉凶",
+    "lineStart": 65,
+    "lineEnd": 65,
+    "quote": "犯岁君者，其年必主凶丧、剋妻妾及破财是非、犯上之悔"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-023",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topics": [
+   "DECADE"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "luck.transition",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "pattern.status",
+     "op": "eq",
+     "value": "FAILURE"
+    }
+   ]
+  },
+  "title": "接木之运",
+  "text": "东南西北四方转角，谓之接木；格局凶者死，格局善者灾。",
+  "plainText": "大运交入方位转角之处称为接木，旧说格局凶者主死，善者亦有灾。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论大运",
+    "lineStart": 78,
+    "lineEnd": 78,
+    "quote": "东南西北四方转角，谓之接木；格局凶者死，格局善者灾。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-024",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topics": [
+   "YEAR"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "year.luckRelation",
+     "op": "in",
+     "value": [
+      "ZHAN",
+      "CHONG"
+     ]
+    },
+    {
+     "path": "pattern.status",
+     "op": "eq",
+     "value": "FAILURE"
+    }
+   ]
+  },
+  "title": "岁运相战而格局不吉",
+  "text": "岁冲剋运者吉；运剋岁者凶，格局不吉者死。",
+  "plainText": "岁运交战冲克而原局格局不成，旧说断有性命之忧。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论大运",
+    "lineStart": 84,
+    "lineEnd": 84,
+    "quote": "岁冲剋运者吉；运剋岁者凶，格局不吉者死。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-025",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.官煞.level",
+   "op": "eq",
+   "value": "EXCESS"
+  },
+  "title": "官杀太过多克夭",
+  "text": "太过有子而多剋夭、或凶顽；不及则少生养。",
+  "plainText": "男命官杀太过，旧说虽有子而多克夭或顽劣。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 511,
+    "lineEnd": 511,
+    "quote": "太过有子而多剋夭、或凶顽；不及则少生养。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-026",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "PARENTS"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.偏财.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.比劫.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "title": "比劫克父",
+  "text": "如甲日以戊为父，再见甲寅字、或木局全、或临死绝冲刑之地，主剋父也",
+  "plainText": "以偏财为父，比劫重重夺财，旧说主克父。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论父",
+    "lineStart": 463,
+    "lineEnd": 463,
+    "quote": "如甲日以戊为父，再见甲寅字、或木局全、或临死绝冲刑之地，主剋父也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-027",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "PARENTS"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.正印.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "title": "财重克母",
+  "text": "如甲日以癸为母，遇己丑未主剋母；见多，主母嫁二夫。",
+  "plainText": "以正印为母，正财重而克印，旧说主克母。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论母",
+    "lineStart": 470,
+    "lineEnd": 470,
+    "quote": "如甲日以癸为母，遇己丑未主剋母；见多，主母嫁二夫。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-028",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "eq",
+   "value": "甲寅"
+  },
+  "title": "甲寅日克妻",
+  "text": "甲寅剋妻也，更主妻不正。",
+  "plainText": "旧说甲寅日男命克妻。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论妻妾",
+    "lineStart": 490,
+    "lineEnd": 490,
+    "quote": "甲寅剋妻也，更主妻不正。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-029",
+  "contentCategories": [
+   "KIN_HARM",
+   "SHENSHA"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "sanming.pillar.day",
+   "op": "in",
+   "value": [
+    "乙巳",
+    "丁巳",
+    "辛亥",
+    "戊申",
+    "甲寅",
+    "丙子",
+    "丁丑",
+    "戊寅",
+    "辛卯",
+    "壬辰",
+    "癸巳",
+    "丙午",
+    "丁未",
+    "戊申",
+    "辛酉",
+    "壬戌",
+    "癸亥"
+   ]
+  },
+  "title": "孤鸾、阴差阳错日克妻",
+  "text": "又看孤鸞之日、阳错阴错，主剋妻",
+  "plainText": "日柱逢孤鸾或阴差阳错，旧说主克妻。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论妻妾",
+    "lineStart": 503,
+    "lineEnd": 503,
+    "quote": "又看孤鸞之日、阳错阴错，主剋妻"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-030",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.伤官.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "伤官见官损子孙",
+  "text": "伤官见官，子孙凶顽。",
+  "plainText": "伤官与正官同透，旧说子孙凶顽。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 508,
+    "lineEnd": 508,
+    "quote": "伤官见官，子孙凶顽。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-031",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "path": "pillars.hourGan.mainTenGod",
+     "op": "eq",
+     "value": "伤官"
+    },
+    {
+     "path": "pillars.hourZhi.mainTenGod",
+     "op": "eq",
+     "value": "伤官"
+    }
+   ]
+  },
+  "title": "时上伤官难为子息",
+  "text": "时上伤官及空亡，难为子息。",
+  "plainText": "时柱见伤官，旧说难得子息。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 509,
+    "lineEnd": 509,
+    "quote": "时上伤官及空亡，难为子息。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-032",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.七煞.count",
+   "op": "eq",
+   "value": 1
+  },
+  "title": "一杀一子",
+  "text": "八字有一杀一子，二杀二子，无杀无子。",
+  "plainText": "旧法按七杀个数计子：柱中一位七杀，作一子论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 516,
+    "lineEnd": 516,
+    "quote": "八字有一杀一子，二杀二子，无杀无子。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-033",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.七煞.count",
+   "op": "eq",
+   "value": 2
+  },
+  "title": "二杀二子",
+  "text": "八字有一杀一子，二杀二子，无杀无子。",
+  "plainText": "旧法按七杀个数计子：柱中两位七杀，作二子论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 516,
+    "lineEnd": 516,
+    "quote": "八字有一杀一子，二杀二子，无杀无子。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-034",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.七煞.count",
+   "op": "eq",
+   "value": 0
+  },
+  "title": "无杀无子",
+  "text": "八字有一杀一子，二杀二子，无杀无子。",
+  "plainText": "旧法按七杀个数计子：柱中不见七杀，作无子论。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 516,
+    "lineEnd": 516,
+    "quote": "八字有一杀一子，二杀二子，无杀无子。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-035",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "乙"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hourZhi",
+     "op": "eq",
+     "value": "巳"
+    }
+   ]
+  },
+  "title": "子星临长生主多子",
+  "text": "长生之位，旬中半合，主七个儿子也",
+  "plainText": "旧歌以子星所临长生十二宫计子数，临长生之位主多子。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 513,
+    "lineEnd": 513,
+    "quote": "长生之位，旬中半合，主七个儿子也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-036",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "乙"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hourZhi",
+     "op": "eq",
+     "value": "酉"
+    }
+   ]
+  },
+  "title": "子星临帝旺主五子",
+  "text": "旺中五子自成行",
+  "plainText": "旧歌以子星临帝旺之位作五子论。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 513,
+    "lineEnd": 513,
+    "quote": "旺中五子自成行"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-037",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "MALE",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "乙"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hourZhi",
+     "op": "eq",
+     "value": "子"
+    }
+   ]
+  },
+  "title": "子星临死地",
+  "text": "死中至老没儿郎",
+  "plainText": "旧歌以子星临死地，断为至老无子。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 513,
+    "lineEnd": 513,
+    "quote": "死中至老没儿郎"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-038",
+  "contentCategories": [
+   "KIN_HARM"
+  ],
+  "topics": [
+   "DECADE"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "luck.zhiMainTenGod",
+   "op": "eq",
+   "value": "劫财"
+  },
+  "title": "劫财运克父母妻",
+  "text": "名曰劫财败财，主剋父母及剋妻、破财争斗之事",
+  "plainText": "行劫财之运，旧说主克父母、克妻及破财争斗。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论大运",
+    "lineStart": 80,
+    "lineEnd": 80,
+    "quote": "名曰劫财败财，主剋父母及剋妻、破财争斗之事"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-039",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "丙",
+      "戊",
+      "庚",
+      "壬"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hour",
+     "op": "in",
+     "value": [
+      "甲子",
+      "丙寅",
+      "戊辰",
+      "庚午",
+      "壬申",
+      "甲戌",
+      "丙子",
+      "戊寅",
+      "庚辰",
+      "壬午",
+      "甲申",
+      "丙戌",
+      "戊子",
+      "庚寅",
+      "壬辰",
+      "甲午",
+      "丙申",
+      "戊戌",
+      "庚子",
+      "壬寅",
+      "甲辰",
+      "丙午",
+      "戊申",
+      "庚戌",
+      "壬子",
+      "甲寅",
+      "丙辰",
+      "戊午",
+      "庚申",
+      "壬戌"
+     ]
+    }
+   ]
+  },
+  "title": "旧说男重见",
+  "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+  "plainText": "旧法以日干、时干的阴阳推断子女先后：此造作「男重见」论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 507,
+    "lineEnd": 507,
+    "quote": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-040",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "丙",
+      "戊",
+      "庚",
+      "壬"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hour",
+     "op": "in",
+     "value": [
+      "乙丑",
+      "丁卯",
+      "己巳",
+      "辛未",
+      "癸酉",
+      "乙亥",
+      "丁丑",
+      "己卯",
+      "辛巳",
+      "癸未",
+      "乙酉",
+      "丁亥",
+      "己丑",
+      "辛卯",
+      "癸巳",
+      "乙未",
+      "丁酉",
+      "己亥",
+      "辛丑",
+      "癸卯",
+      "乙巳",
+      "丁未",
+      "己酉",
+      "辛亥",
+      "癸丑",
+      "乙卯",
+      "丁巳",
+      "己未",
+      "辛酉",
+      "癸亥"
+     ]
+    }
+   ]
+  },
+  "title": "旧说先男后女",
+  "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+  "plainText": "旧法以日干、时干的阴阳推断子女先后：此造作「先男后女」论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 507,
+    "lineEnd": 507,
+    "quote": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-041",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "乙",
+      "丁",
+      "己",
+      "辛",
+      "癸"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hour",
+     "op": "in",
+     "value": [
+      "乙丑",
+      "丁卯",
+      "己巳",
+      "辛未",
+      "癸酉",
+      "乙亥",
+      "丁丑",
+      "己卯",
+      "辛巳",
+      "癸未",
+      "乙酉",
+      "丁亥",
+      "己丑",
+      "辛卯",
+      "癸巳",
+      "乙未",
+      "丁酉",
+      "己亥",
+      "辛丑",
+      "癸卯",
+      "乙巳",
+      "丁未",
+      "己酉",
+      "辛亥",
+      "癸丑",
+      "乙卯",
+      "丁巳",
+      "己未",
+      "辛酉",
+      "癸亥"
+     ]
+    }
+   ]
+  },
+  "title": "旧说女重见",
+  "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+  "plainText": "旧法以日干、时干的阴阳推断子女先后：此造作「女重见」论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 507,
+    "lineEnd": 507,
+    "quote": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-042",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": true,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "乙",
+      "丁",
+      "己",
+      "辛",
+      "癸"
+     ]
+    },
+    {
+     "path": "sanming.pillar.hour",
+     "op": "in",
+     "value": [
+      "甲子",
+      "丙寅",
+      "戊辰",
+      "庚午",
+      "壬申",
+      "甲戌",
+      "丙子",
+      "戊寅",
+      "庚辰",
+      "壬午",
+      "甲申",
+      "丙戌",
+      "戊子",
+      "庚寅",
+      "壬辰",
+      "甲午",
+      "丙申",
+      "戊戌",
+      "庚子",
+      "壬寅",
+      "甲辰",
+      "丙午",
+      "戊申",
+      "庚戌",
+      "壬子",
+      "甲寅",
+      "丙辰",
+      "戊午",
+      "庚申",
+      "壬戌"
+     ]
+    }
+   ]
+  },
+  "title": "旧说先女后男",
+  "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+  "plainText": "旧法以日干、时干的阴阳推断子女先后：此造作「先女后男」论。",
+  "polarity": "NEUTRAL",
+  "level": "MIXED",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论子息",
+    "lineStart": 507,
+    "lineEnd": 507,
+    "quote": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-043",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.财.active",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.官煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿有关无煞",
+  "text": "日主强，财官旺，有关无煞。",
+  "plainText": "论小儿命，日主强而财官旺，称为有关无煞。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 528,
+    "lineEnd": 528,
+    "quote": "日主强，财官旺，有关无煞。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-044",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.count",
+     "op": "lte",
+     "value": 1
+    },
+    {
+     "path": "groups.官煞.count",
+     "op": "lte",
+     "value": 1
+    }
+   ]
+  },
+  "title": "小儿常病可养",
+  "text": "日干弱，财官少，常病可养。",
+  "plainText": "论小儿命，日干弱而财官不多，旧说幼时常病但可养。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 529,
+    "lineEnd": 529,
+    "quote": "日干弱，财官少，常病可养。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-045",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "OVERALL",
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.count",
+     "op": "gte",
+     "value": 2
+    },
+    {
+     "path": "groups.官煞.count",
+     "op": "gte",
+     "value": 2
+    }
+   ]
+  },
+  "title": "小儿有关有煞难养",
+  "text": "日干弱，财官多，有关有煞；又有三合，聚煞者难养。",
+  "plainText": "论小儿命，日干弱而财官并多，称为有关有煞，旧说难养。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 530,
+    "lineEnd": 530,
+    "quote": "日干弱，财官多，有关有煞；又有三合，聚煞者难养。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-046",
+  "contentCategories": [
+   "CHILD_SHA",
+   "KIN_HARM"
+  ],
+  "topics": [
+   "PARENTS"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.财.level",
+   "op": "eq",
+   "value": "EXCESS"
+  },
+  "title": "小儿财多",
+  "text": "凡小儿命，见财多，必庶出螟蛉，剋父母也",
+  "plainText": "论小儿命见财多，旧说主庶出或过继，并克父母。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿",
+    "lineStart": 519,
+    "lineEnd": 519,
+    "quote": "凡小儿命，见财多，必庶出螟蛉，剋父母也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-047",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "甲",
+      "乙"
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿关限在四岁、九岁",
+  "text": "且如甲日庚杀，乃四、九岁",
+  "plainText": "子平以偏官为关，按五行生成数推关限。此造带七杀，旧说关限在四岁、九岁。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 533,
+    "lineEnd": 533,
+    "quote": "且如甲日庚杀，乃四、九岁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-048",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "丙",
+      "丁"
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿关限在一岁、六岁",
+  "text": "如丙见壬杀，一、六岁",
+  "plainText": "子平以偏官为关，按五行生成数推关限。此造带七杀，旧说关限在一岁、六岁。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 533,
+    "lineEnd": 533,
+    "quote": "如丙见壬杀，一、六岁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-049",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "戊",
+      "己"
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿关限在三岁、八岁",
+  "text": "如戊日甲杀，三、八岁",
+  "plainText": "子平以偏官为关，按五行生成数推关限。此造带七杀，旧说关限在三岁、八岁。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 533,
+    "lineEnd": 533,
+    "quote": "如戊日甲杀，三、八岁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-050",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "庚",
+      "辛"
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿关限在二岁、七岁",
+  "text": "庚日丙杀，二、七岁",
+  "plainText": "子平以偏官为关，按五行生成数推关限。此造带七杀，旧说关限在二岁、七岁。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 533,
+    "lineEnd": 533,
+    "quote": "庚日丙杀，二、七岁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-051",
+  "contentCategories": [
+   "CHILD_SHA"
+  ],
+  "topics": [
+   "HEALTH"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "dayMaster",
+     "op": "in",
+     "value": [
+      "壬",
+      "癸"
+     ]
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "小儿关限在五岁、十岁",
+  "text": "壬见戊杀，五、十岁见之",
+  "plainText": "子平以偏官为关，按五行生成数推关限。此造带七杀，旧说关限在五岁、十岁。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "论小儿关煞",
+    "lineStart": 533,
+    "lineEnd": 533,
+    "quote": "壬见戊杀，五、十岁见之"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-052",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "branches.辰.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "branches.戌.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "辰戌相见",
+  "text": "有辰休见戌，有戌休见辰；辰戌若相见，多是淫贱人。",
+  "plainText": "旧歌以女命柱中辰戌并见为不吉，并加以贬语。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "有辰休见戌，有戌休见辰；辰戌若相见，多是淫贱人。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-053",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "rel.combineCount",
+   "op": "gte",
+   "value": 3
+  },
+  "title": "合神过多",
+  "text": "合神若是多，非妓亦謳歌。",
+  "plainText": "旧歌以女命合多主沦落风尘。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "合神若是多，非妓亦謳歌。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-054",
+  "contentCategories": [
+   "FEMALE_NEGATIVE",
+   "KIN_HARM"
+  ],
+  "topics": [
+   "CHILDREN"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.印.level",
+   "op": "eq",
+   "value": "EXCESS"
+  },
+  "title": "满盘印星损子",
+  "text": "满盘多是印，损子必须定。",
+  "plainText": "旧歌以女命印星满盘主损子。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "满盘多是印，损子必须定。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-055",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四生"
+  },
+  "title": "四生全",
+  "text": "寅申巳亥全，孤淫口便便。",
+  "plainText": "旧歌以女命寅申巳亥全见为孤而多口舌。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "寅申巳亥全，孤淫口便便。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-056",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四正"
+  },
+  "title": "四正全",
+  "text": "子午逢卯酉，定是随人走。",
+  "plainText": "旧歌以女命子午卯酉全见主随人而去。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "子午逢卯酉，定是随人走。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-057",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.pureBranches",
+   "op": "eq",
+   "value": "四库"
+  },
+  "title": "四库全",
+  "text": "辰戌逢丑未，妇道之大忌。",
+  "plainText": "旧歌以女命辰戌丑未全见为大忌。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "辰戌逢丑未，妇道之大忌。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-058",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.same.allStems",
+   "op": "eq",
+   "value": true
+  },
+  "title": "天干一气",
+  "text": "天干一字连，孤破祸绵绵。",
+  "plainText": "旧歌以女命四干相同主孤破多祸。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "天干一字连，孤破祸绵绵。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-059",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "path": "sanming.same.allBranches",
+   "op": "eq",
+   "value": true
+  },
+  "title": "地支一气",
+  "text": "地字连一字，两度成婚事。",
+  "plainText": "旧歌以女命四支相同主两度成婚。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命总断歌",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "地字连一字，两度成婚事。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-060",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.官煞.mixed",
+   "op": "eq",
+   "value": true
+  },
+  "title": "官带杀",
+  "text": "官带杀而贫贱，官得令以安荣。",
+  "plainText": "旧说女命官杀混杂主贫贱。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "官带杀而贫贱，官得令以安荣。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-061",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.伤官.level",
+   "op": "in",
+   "value": [
+    "STRONG",
+    "EXCESS"
+   ]
+  },
+  "title": "伤官太重妨夫",
+  "text": "伤官太重必妨夫，且是为人性重。",
+  "plainText": "旧说女命伤官太重必妨夫，性情亦重。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "伤官太重必妨夫，且是为人性重。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-062",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.七煞.level",
+   "op": "in",
+   "value": [
+    "STRONG",
+    "EXCESS"
+   ]
+  },
+  "title": "杀重奔贵室",
+  "text": "杀重须奔贵室。",
+  "plainText": "旧说女命七杀重，多入贵室为侧。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "杀重须奔贵室。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-063",
+  "contentCategories": [
+   "FEMALE_NEGATIVE",
+   "SHENSHA"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": true,
+  "when": {
+   "any": [
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "甲"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "卯"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "卯"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "in",
+       "value": [
+        "丙",
+        "戊"
+       ]
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "午"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "午"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "庚"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "酉"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "酉"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "all": [
+      {
+       "path": "dayMaster",
+       "op": "eq",
+       "value": "壬"
+      },
+      {
+       "any": [
+        {
+         "path": "sanming.pillar.dayZhi",
+         "op": "eq",
+         "value": "子"
+        },
+        {
+         "path": "sanming.pillar.hourZhi",
+         "op": "eq",
+         "value": "子"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "title": "日时阳刃不利夫",
+  "text": "时日阳刃，本是凶神，既不利于夫主之宫，兼损坏乎平生之性。",
+  "plainText": "旧说女命日时带阳刃，不利丈夫。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "时日阳刃，本是凶神，既不利于夫主之宫，兼损坏乎平生之性。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-064",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.比劫.stemCount",
+   "op": "gte",
+   "value": 2
+  },
+  "title": "比劫透出争夫",
+  "text": "姊妹透出，便见争夫。",
+  "plainText": "旧说女命比劫多透主争夫。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "姊妹透出，便见争夫。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-065",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.官煞.level",
+     "op": "eq",
+     "value": "EXCESS"
+    },
+    {
+     "path": "groups.食伤.active",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "groups.印.active",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "title": "官杀胜而无制",
+  "text": "官杀胜而无制伏，不为娼妓，定作尼姑。",
+  "plainText": "旧说女命官杀过盛而无制，断语极重。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命富贵贫贱篇",
+    "lineStart": 577,
+    "lineEnd": 577,
+    "quote": "官杀胜而无制伏，不为娼妓，定作尼姑。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-066",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.官煞.stemCount",
+   "op": "gte",
+   "value": 2
+  },
+  "title": "官杀多者克夫",
+  "text": "女命用官为夫、或杀；只喜一位，多者剋夫。",
+  "plainText": "旧说女命夫星只宜一位，多则克夫。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "滚浪桃花",
+    "lineStart": 579,
+    "lineEnd": 579,
+    "quote": "女命用官为夫、或杀；只喜一位，多者剋夫。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-067",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "DECADE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.伤官.active",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "luck.zhiMainTenGod",
+     "op": "eq",
+     "value": "伤官"
+    }
+   ]
+  },
+  "title": "伤官运克夫",
+  "text": "伤官不为贵，伤官运复行剋夫。",
+  "plainText": "女命原带伤官又行伤官运，旧说主克夫。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "滚浪桃花",
+    "lineStart": 579,
+    "lineEnd": 579,
+    "quote": "伤官不为贵，伤官运复行剋夫。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-068",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "branches.辰.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "branches.戌.present",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "title": "有辰无戌",
+  "text": "有辰无戌命孤，晚景寂寞。",
+  "plainText": "旧说女命有辰无戌，晚景寂寞。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "滚浪桃花",
+    "lineStart": 579,
+    "lineEnd": 579,
+    "quote": "有辰无戌命孤，晚景寂寞。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-069",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "MODERATE"
+     ]
+    },
+    {
+     "path": "groups.官煞.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "MODERATE"
+     ]
+    },
+    {
+     "path": "groups.财.active",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.官煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "女命贵格：财官两旺",
+  "text": "财官两旺。",
+  "plainText": "财官两旺列为旧式女命贵格之一。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贵格",
+    "lineStart": 581,
+    "lineEnd": 581,
+    "quote": "财官两旺。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-070",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topics": [
+   "WEALTH"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.食神.active",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "groups.财.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "女命贵格：食神生财",
+  "text": "食神生财。",
+  "plainText": "食神生财列为旧式女命贵格之一。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贵格",
+    "lineStart": 581,
+    "lineEnd": 581,
+    "quote": "食神生财。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-071",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "MARRIAGE"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "tenGods.伤官.transparent",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.正官.transparent",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "女命贱格：伤官见官",
+  "text": "伤官见官。",
+  "plainText": "伤官见官被列为旧式女命贱格之一。",
+  "polarity": "NEGATIVE",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贱格",
+    "lineStart": 583,
+    "lineEnd": 583,
+    "quote": "伤官见官。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-072",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "groups.财.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "EXCESS"
+     ]
+    }
+   ]
+  },
+  "title": "女命贱格：财多身弱",
+  "text": "财多身弱。",
+  "plainText": "财多身弱被列为旧式女命贱格之一。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贱格",
+    "lineStart": 583,
+    "lineEnd": 583,
+    "quote": "财多身弱。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-073",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "tenGods.比肩.level",
+   "op": "in",
+   "value": [
+    "STRONG",
+    "EXCESS"
+   ]
+  },
+  "title": "女命贱格：比肩犯重",
+  "text": "比肩犯重。",
+  "plainText": "比肩过重被列为旧式女命贱格之一。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贱格",
+    "lineStart": 583,
+    "lineEnd": 583,
+    "quote": "比肩犯重。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-074",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "FEMALE",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "relation": {
+      "type": "CHONG"
+     }
+    },
+    {
+     "relation": {
+      "type": "XING"
+     }
+    }
+   ]
+  },
+  "title": "女命贱格：八字刑冲",
+  "text": "八字刑冲。",
+  "plainText": "刑冲并见被列为旧式女命贱格之一。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "渊海子平",
+    "chapter": "女命贱格",
+    "lineStart": 583,
+    "lineEnd": 583,
+    "quote": "八字刑冲。"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-075",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "CAREER"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.官煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "身旺取官杀",
+  "text": "某知名大师认为：日主强旺而取官杀约束，多应在仕途职务上。",
+  "plainText": "这位今人解读者主张，自身力量足、又有官杀来管束的命局，较容易在管理或公职方面发展。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 25,
+    "lineEnd": 25,
+    "quote": "身旺用官杀，典型的官命"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-076",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "PERSONALITY"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "STRONG",
+      "VERY_STRONG"
+     ]
+    },
+    {
+     "path": "groups.食伤.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "身旺用食伤主才华",
+  "text": "某知名大师认为：身强而以食伤泄秀，才思多能显露。",
+  "plainText": "今人解读认为，自身有余力又借食伤向外发挥的人，往往才华出众。",
+  "polarity": "POSITIVE",
+  "level": "GOOD",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 30,
+    "lineEnd": 30,
+    "quote": "由于命主食伤为用，必然才华横溢"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-077",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "in",
+     "value": [
+      "WEAK",
+      "VERY_WEAK"
+     ]
+    },
+    {
+     "path": "pillars.hourZhi.group",
+     "op": "eq",
+     "value": "印"
+    }
+   ]
+  },
+  "title": "印在时柱，得力较晚",
+  "text": "某知名大师认为：身弱赖印，印居时柱者，助力多在较晚阶段显现，须靠自身努力。",
+  "plainText": "今人解读说，偏弱的命局靠印星扶持，而印星落在时柱，帮助来得较迟，更要靠后天奋斗。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 35,
+    "lineEnd": 35,
+    "quote": "身弱用印！用神时上说明得力比较晚"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-078",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "pattern.outer",
+   "op": "eq",
+   "value": "专旺"
+  },
+  "title": "从强喜顺势",
+  "text": "某知名大师认为：全局一气偏旺者宜顺其势，顺势之运多得，逆势之运多失。",
+  "plainText": "今人解读把这类极旺的命局看作宜顺不宜逆：顺着旺势走的运较好，硬去克制的运容易破败。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 43,
+    "lineEnd": 43,
+    "quote": "从强格论命！！年上用神无伤，自然得祖业"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-079",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "groups.印.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.伤官.active",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "tenGods.七煞.active",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "有印滋身，取伤官制杀",
+  "text": "某知名大师按：局中既有印星滋养日主，便不必再倚印，宜以伤官制约七杀。",
+  "plainText": "一位今人批注者指出，命里已有印星帮扶时，面对七杀的压力，更适合用伤官去制约。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 52,
+    "lineEnd": 52,
+    "quote": "然局有印，则身已滋，必用伤官制杀也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-080",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "strength.level",
+     "op": "eq",
+     "value": "VERY_STRONG"
+    },
+    {
+     "path": "groups.食伤.floating",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "用神力弱则层次减",
+  "text": "某知名大师认为：所取用神若虚浮无力，命局层次随之下降。",
+  "plainText": "今人解读认为，对命局有帮助的力量如果本身太弱，整体层次会打折扣。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 137,
+    "lineEnd": 137,
+    "quote": "俩个用神都弱，层次降低"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-081",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "groups.印.level",
+   "op": "eq",
+   "value": "EXCESS"
+  },
+  "title": "印重之局",
+  "text": "某知名大师认为：印星过旺成病，须另寻出路疏解，否则多有阻滞。",
+  "plainText": "今人解读把印星过多看成一种负担，需要有别的力量来疏导，不然事情容易卡住。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 143,
+    "lineEnd": 143,
+    "quote": "这个命典型的印重格局，印太旺了"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-082",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "hasHourPillar",
+   "op": "eq",
+   "value": true
+  },
+  "title": "交节时刻古今有别",
+  "text": "某知名大师按：古历交节时刻不够精密，今历可细至分秒，故起运迟早或与古人所推不同，然古法亦不可轻弃。",
+  "plainText": "一位今人批注者提醒，古代历书的节气时刻较粗，今天算得更准，所以起运时间可能和古人推的不一样；不过古人的方法仍值得研究。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 154,
+    "lineEnd": 154,
+    "quote": "今天文历书所载交节时刻往往精确到分秒"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-083",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "all": [
+    {
+     "path": "branches.子.present",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "branches.午.present",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  "title": "子午相冲",
+  "text": "某知名大师认为：原局子午相冲，是冲战中较为激烈的一种。",
+  "plainText": "今人解读把命局里子和午对冲看作冲击力很强的组合。",
+  "polarity": "CAUTION",
+  "level": "CAUTION",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 237,
+    "lineEnd": 237,
+    "quote": "先天组合子午冲最凶组合"
+   }
+  ]
+ },
+ {
+  "id": "SUP-BZ-084",
+  "contentCategories": [
+   "MODERN_ANNOTATION"
+  ],
+  "modern": true,
+  "topics": [
+   "OVERALL"
+  ],
+  "gender": "ANY",
+  "requiresHourPillar": false,
+  "when": {
+   "path": "hasHourPillar",
+   "op": "eq",
+   "value": true
+  },
+  "title": "重在干支组合",
+  "text": "某知名大师认为：看命并无秘诀，关键在通盘考察干支之间的作用与组合取象。",
+  "plainText": "今人解读强调，分析命局没有捷径，要把天干地支之间的相互关系放在一起看。",
+  "polarity": "NEUTRAL",
+  "level": "FAIR",
+  "citations": [
+   {
+    "book": "滴天髓阐微",
+    "chapter": "现代批注",
+    "lineStart": 721,
+    "lineEnd": 721,
+    "quote": "其实命理没有绝招，有的就是组合取像"
+   }
+  ]
+ }
+]

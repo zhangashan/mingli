@@ -68,7 +68,7 @@ public final class LiuyaoRuleSet {
         return ids.stream().map(id -> Objects.requireNonNull(titles.get(id), id)).toList();
     }
 
-    private static Conclusion at(Conclusion c, List<Integer> pos) {
+    static Conclusion at(Conclusion c, List<Integer> pos) {
         return new Conclusion(c.ruleId(), c.title(), c.level(), c.text(), c.plainText(), c.source(), c.quote(), c.category(),
                 c.section(), c.school(), c.schoolLabel(), c.sourceLevel(), pos, c.timing(), c.timingRule(), c.condition(),
                 c.book(), c.page(), c.pageType(), c.chapter(), c.ocr(), c.ocrNotice(), c.lineage(), c.relation(), c.relatedTo(),

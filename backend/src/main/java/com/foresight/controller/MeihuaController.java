@@ -28,14 +28,15 @@ public class MeihuaController {
     private final com.foresight.retention.HistoryService history;
     public MeihuaController(MeihuaEngine engine, CeziEngine cezi, ReadingGate gate, com.foresight.retention.HistoryService history) { this.engine = engine; this.cezi = cezi; this.gate = gate; this.history = history; }
     @org.springframework.beans.factory.annotation.Autowired
-    void extras(ModuleSwitchService modules, ReadingEvents events) { this.modules = modules; this.events = events; }
+    void extras(ModuleSwitchService modules, ReadingEvents events, com.foresight.admin.ContentSwitchService content) { this.modules = modules; this.events = events; this.content = content; }
+    private com.foresight.admin.ContentSwitchService content;
 
     /** caller 决定扣减谁的次数；结果不落库。 */
     @PostMapping("/divine")
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.MEIHUA);
-        var out = gate.divine(caller, hr, hs, "meihua", () -> engine.divine(req));
+        var out = gate.divine(caller, hr, hs, "meihua", () -> content.apply(engine.divine(req)));
         events.record(caller, java.util.List.of("MEIHUA"));
         history.recordMeihua(caller, req, out);
         return ApiResponse.ok(out);
@@ -43,14 +44,16 @@ public class MeihuaController {
 
     /** 测字可选项，属 MEIHUA 板块。 */
     @GetMapping("/cezi/meta")
-    public ApiResponse<Cezi.Meta> ceziMeta() { modules.require(ModuleSwitchService.Module.MEIHUA); return ApiResponse.ok(cezi.meta()); }
+    public ApiResponse<Cezi.Meta> ceziMeta() { modules.require(ModuleSwitchService.Module.MEIHUA); return ApiResponse.ok(content.apply(cezi.meta())); }
 
     /** 测字，属 MEIHUA 板块，与起卦一样扣 1 次；同一组字切换专题凭 X-Reading-Pass 免扣。 */
     @PostMapping("/cezi")
     public ApiResponse<Cezi.Result> cezi(@ReadOnlyCaller Caller caller, @Valid @RequestBody Cezi.Request req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.MEIHUA);
-        var out = gate.divineWithPass(caller, hr, hs, "meihua", () -> cezi.divine(req), CeziEngine::fingerprint);
+        var filter = content.filter();
+        content.requireVisible(filter.hidesCeziTopic(req.topic()));
+        var out = gate.divineWithPass(caller, hr, hs, "meihua", () -> filter.apply(cezi.divine(req)), CeziEngine::fingerprint);
         events.record(caller, java.util.List.of("MEIHUA"));
         return ApiResponse.ok(out);
     }

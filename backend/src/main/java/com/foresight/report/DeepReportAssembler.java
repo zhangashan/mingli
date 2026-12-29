@@ -48,8 +48,10 @@ public class DeepReportAssembler {
     private final RuleEngine rules;
 
     private final BaziModuleHook modules;
+    private final com.foresight.admin.ContentSwitchService content;
 
-    public DeepReportAssembler(ChartService charts, ProfileService profiles, RuleEngine rules, BaziModuleHook modules) {
+    public DeepReportAssembler(ChartService charts, ProfileService profiles, RuleEngine rules, BaziModuleHook modules, com.foresight.admin.ContentSwitchService content) {
+        this.content = content;
         this.modules = modules;
         this.charts = charts; this.profiles = profiles; this.rules = rules;
     }
@@ -117,7 +119,7 @@ public class DeepReportAssembler {
 
     private Report run(Plan p, Topic t, ChildrenSchool school, Integer year) {
         ReportLimiter.checkCancelled();
-        return rules.report(p.chart(), t, school, year, t == Topic.DECADE ? p.decade() : null, p.sanming());
+        return content.apply(rules.report(p.chart(), t, school, year, t == Topic.DECADE ? p.decade() : null, p.sanming()));
     }
 
     private static DeepReport.Chapter one(String key, String title, Report r) {

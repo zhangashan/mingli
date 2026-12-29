@@ -32,10 +32,17 @@ public class HepanEngine {
     private final BaziTables t;
     private final QtRuleSet qt;
     private final HepanRules rules;
+    private com.fasterxml.jackson.databind.JsonNode extra;
 
     @Autowired
     public HepanEngine(BaziTables t, TiaoHouEngine tiaoHou, RuleRepository repo, SanmingEngine sanming) {
         this(t, tiaoHou.ruleSet(), new HepanRules(concat(repo.get().rules(), sanming.ruleSet().rules())));
+    }
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @Autowired
+    void enableSupplement() {
+        extra = com.foresight.output.ContentCatalog.INSTANCE.file("hepan");
     }
 
     public HepanEngine(BaziTables t, QtRuleSet qt, HepanRules rules) {
@@ -66,10 +73,42 @@ public class HepanEngine {
         if (withTiaoHou) sections.add(section("TIAO_HOU", List.of(tiaoHou(a, b), tiaoHou(b, a))));
         sections.add(section("USEFUL_GOD", List.of(usefulGod(a, b), usefulGod(b, a))));
         sections.add(section("PALACE", List.of(palace(a, b))));
+        if (extra != null) {
+            List<Hepan.Item> more = supplement(a, b);
+            if (!more.isEmpty()) sections.add(new Hepan.Section("SUPPLEMENT", com.foresight.output.ContentCatalog.SECTION_TITLE,
+                    "《三命通会》中与神煞有关的旧说，仅作文献参考。", more, null));
+        }
         List<String> notices = new ArrayList<>();
         for (Side s : List.of(a, b)) if (s.pos().size() < 4) notices.add(rules.text("notice.noHour", Map.of("side", s.label())));
         notices.add(rules.text("notice.scope"));
         return new Hepan.Result(rules.version(), pa, pb, sections, List.copyOf(notices));
+    }
+
+    private List<Hepan.Item> supplement(Side a, Side b) {
+        List<Hepan.Item> out = new ArrayList<>();
+        for (com.fasterxml.jackson.databind.JsonNode r : extra) {
+            for (Side x : List.of(a, b)) {
+                Side y = x == a ? b : a;
+                String g = r.path("gender").asText("ANY");
+                if (!g.equals("ANY") && !g.equals(x.chart().gender().name())) continue;
+                String fact = null;
+                if (r.path("kind").asText().equals("DAY")) {
+                    String day = x.dm() + x.dayZhi();
+                    if (com.foresight.output.ContentCatalog.list(r.path("days")).contains(day)) fact = x.label() + "日柱" + day;
+                } else {
+                    boolean byGan = r.path("base").asText().equals("dayGan");
+                    String base = byGan ? x.dm() : x.pos().get(0).zhi();
+                    for (var e : r.path("map").properties())
+                        if (e.getKey().contains(base) && e.getValue().asText().contains(y.dayZhi()))
+                            fact = x.label() + (byGan ? "日干" : "年支") + base + "，" + y.label() + "日支" + y.dayZhi();
+                }
+                if (fact == null) continue;
+                out.add(new Hepan.Item("SUPPLEMENT", r.path("title").asText(), List.of(fact), List.of(), true, r.path("text").asText(),
+                        r.path("plainText").asText().replace("{a}", x.label()).replace("{b}", y.label()),
+                        List.of(r.path("id").asText()), com.foresight.output.ContentCatalog.citations(r), null));
+            }
+        }
+        return out;
     }
 
     private static Side side(Hepan.Party p) {

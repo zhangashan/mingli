@@ -24,7 +24,7 @@ import static com.foresight.engine.meihua.MeihuaRuleSet.ELEMENTS;
 public class CeziEngine {
     public static final String MODULE = "MEIHUA";
     static final String TRUE_ELEMENT_NOTE = "MH-REN-C-210", WALK_WATER = "MH-REN-D-122";
-    private static final int MAX_TRIGRAMS = 3, MAX_GENERAL = 8, V = 1, N = 4, DOT = 6;
+    private static final int MAX_TRIGRAMS = 3, MAX_GENERAL = 8, MAX_RELEASED = 4, V = 1, N = 4, DOT = 6;
     private static final Map<String, String> TRUE_CHARS = Map.of("金", "METAL", "木", "WOOD", "水", "WATER", "火", "FIRE", "土", "EARTH");
     private static final Map<String, String> SEASONS = Map.of("SPRING", "春", "SUMMER", "夏", "AUTUMN", "秋", "WINTER", "冬");
     private static final Map<String, String> STATES = Map.of("WANG", "旺", "XIANG", "相", "XIU", "休", "QIU", "囚");
@@ -45,7 +45,7 @@ public class CeziEngine {
     @Autowired
     public CeziEngine(@Value("${foresight.meihua.location:" + MeihuaLoader.DEFAULT_LOCATION + "}") String location,
                       MeihuaEngine meihua, XlrRules strokes) {
-        this(CeziRuleSet.load(location), meihua.ruleSet(), strokes);
+        this(CeziRuleSet.loadReleased(location), meihua.ruleSet(), strokes);
     }
 
     public CeziEngine(CeziRuleSet s, MeihuaRuleSet m, XlrRules strokes) {
@@ -196,7 +196,11 @@ public class CeziEngine {
         if (!topic.health() && !g0.trigrams().isEmpty()) refs.add(s.najia.get(g0.trigrams().get(0).name()).view(null, "首取" + g0.trigrams().get(0).name() + "卦"));
 
         List<Entry> methodNotes = new ArrayList<>();
-        for (String id : topic.notes()) methodNotes.add(s.rule(id).view(null, null));
+        for (String id : topic.notes()) {
+            methodNotes.add(s.rule(id).view(null, null));
+            Rule more = s.companions.get(id);
+            if (more != null) methodNotes.add(more.view(null, null));
+        }
         methodNotes.add(s.methods.get("SELF_OTHER").view(null, null));
         for (String id : s.generalNotes) methodNotes.add(s.rule(id).view(null, null));
 
@@ -391,10 +395,37 @@ public class CeziEngine {
         if (press != null) addTrigram(trigrams, used, press, health);
 
         derive(g, canon, comp, total, el, feat);
+        List<Entry> more = new ArrayList<>();
+        if (s.releasing()) {
+            Set<String> stars = new HashSet<>();
+            for (Rule r : readings) if (r.output().has("spirit") && s.released.contains(r.id()) && r.when().test(f)) stars.add(r.output().get("spirit").asText());
+            f.put("glyph.spirits", stars);
+            cnt.forEach((k, v) -> f.put("stroke.formCounts." + k, (long) v));
+            if (col[7] == 0) feat.add("NO_HOOK");
+            if (comp.contains("牛") || comp.contains("牜") || g.radical().equals("牛")) feat.add("HAS_NIU");
+            if (comp.contains("竹") || comp.contains("⺮") || comp.contains("丈") || g.radical().equals("竹")) feat.add("HAS_BAMBOO");
+            if (g.structure().equals("E") && (comp.contains("人") || comp.contains("亻"))) feat.add("MAN_IN_FRAME");
+            if (gods.contains("BAIHU")) feat.add("GOD_BAIHU");
+            if (gods.contains("XUANWU")) feat.add("GOD_XUANWU");
+            if ("FIRE".equals(sh.own) && "WATER".equals(el)) feat.add("FIRE_ON_WATER");
+            if (g.radical().equals("艸") || comp.contains("艹")) feat.add("HAS_GRASS");
+            if (col[V] > 0) feat.add("HAS_VERTICAL");
+            if (ch.equals("星")) feat.add("CHAR_STAR");
+            if (comp.contains("十")) feat.add("HAS_CROSS");
+        }
 
         List<Entry> mine = new ArrayList<>(), later = new ArrayList<>(), topical = new ArrayList<>();
         if (!health) for (Rule r : readings) {
             if (!r.when().test(f)) continue;
+            if (s.released.contains(r.id())) {
+                if (r.paths().contains("topic")) topical.add(r.view(tag, null));
+                else if (more.size() < MAX_RELEASED) {
+                    String hit = hitOf(new LinkedHashSet<>(com.foresight.output.ContentCatalog.list(r.output().path("components"))), comp);
+                    more.add(r.view(tag, hit == null ? null : "含「" + hit + "」"));
+                }
+                continue;
+            }
+            if (s.releasing() && r.paths().stream().anyMatch(p -> p.startsWith("stroke.formCounts."))) continue;
             boolean byGlyph = r.paths().stream().anyMatch(p -> p.startsWith("glyph.") || p.startsWith("yong.")
                     || p.equals("stroke.dominantElement") || p.equals("stroke.relation"))
                     || (r.paths().contains("stroke.forms") && !r.when().test(sh.facts));
@@ -413,11 +444,15 @@ public class CeziEngine {
             List<String> hit = mt.hit(feat);
             if (hit.isEmpty()) continue;
             String why = String.join("、", hit.stream().map(s.featureLabels::get).toList());
+            if (gen && s.released.contains(r.id())) { more.add(r.view(tag, why)); continue; }
             if (sh.features.containsAll(hit)) (gen ? sh.general : sh.topical).putIfAbsent(r.id(), r.view(null, why));
             else (gen ? mine : topicOut).add(r.view(tag, why));
+            Rule also = s.companions.get(r.id());
+            if (also != null) topicOut.add(also.view(tag, why));
         }
         topicOut.addAll(topical);
         generalOut.addAll(mine.subList(0, Math.min(MAX_GENERAL, mine.size())));
+        generalOut.addAll(more);
 
         List<Entry> gr = new ArrayList<>(), ri = new ArrayList<>();
         if (!health) {

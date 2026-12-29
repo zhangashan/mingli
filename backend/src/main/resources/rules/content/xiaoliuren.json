@@ -1,0 +1,268 @@
+[
+ {
+  "id": "SUP-XL-001",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 63,
+  "title": "白虎临子孙·补充旧说",
+  "text": "旧说还把这一组合与晚辈的性命之忧联系起来。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第五章 六神 · 二、六神临六亲所主",
+   "lineStart": 63,
+   "lineEnd": 63,
+   "quote": "白虎临子孙，主小辈有病，伤，死亡之灾，主小孩顽皮，不服管。",
+   "note": null,
+   "source": "《小六壬马前课·第五章 六神·二、六神临六亲所主》"
+  }
+ },
+ {
+  "id": "SUP-XL-002",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "anchor": 65,
+  "title": "白虎临官鬼·补充旧说",
+  "text": "旧说还认为这一组合可能牵涉入狱坐牢之灾。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第五章 六神 · 二、六神临六亲所主",
+   "lineStart": 65,
+   "lineEnd": 65,
+   "quote": "白虎临官鬼，主凶灾，官司，牢狱，灾难。占职业为军职，警察，法官等权利职业。",
+   "note": null,
+   "source": "《小六壬马前课·第五章 六神·二、六神临六亲所主》"
+  }
+ },
+ {
+  "id": "SUP-XL-003",
+  "contentCategories": [
+   "GAMBLING_FINANCE"
+  ],
+  "anchor": 68,
+  "title": "玄武临兄弟·补充旧说",
+  "text": "旧说认为以此组合问赌博，结果必是输钱。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第五章 六神 · 二、六神临六亲所主",
+   "lineStart": 68,
+   "lineEnd": 68,
+   "quote": "玄武临兄弟，主欺诈、欺骗，蒙蔽，测赌博必输，防止熟人欺骗。兄弟朋友多主小人。",
+   "note": null,
+   "source": "《小六壬马前课·第五章 六神·二、六神临六亲所主》"
+  }
+ },
+ {
+  "id": "SUP-XL-004",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "anchor": 58,
+  "title": "腾蛇临妻财·补充旧说",
+  "text": "旧说还指这笔钱来路不正，并以狡诈来形容相关女性。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第五章 六神 · 二、六神临六亲所主",
+   "lineStart": 58,
+   "lineEnd": 58,
+   "quote": "腾蛇临妻财，主外财，靠投机巧取，不正当手段取得钱财。也主女人狡诈。",
+   "note": null,
+   "source": "《小六壬马前课·第五章 六神·二、六神临六亲所主》"
+  }
+ },
+ {
+  "id": "SUP-XL-005",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "anchor": 60,
+  "title": "腾蛇临自身·补充旧说",
+  "text": "旧说还把这一组合解释为仙鬼附身、患上癔症。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第五章 六神 · 二、六神临六亲所主",
+   "lineStart": 60,
+   "lineEnd": 60,
+   "quote": "腾蛇临自身，主自己有官司，多灾，仙鬼缠身，有癔病。",
+   "note": null,
+   "source": "《小六壬马前课·第五章 六神·二、六神临六亲所主》"
+  }
+ },
+ {
+  "id": "SUP-XL-006",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "anchor": 123,
+  "title": "留连宫·补充旧说",
+  "text": "旧说还把留连与所谓邪祟、鬼魂致病相联系。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第三章 六宫 · 十一、六宫所主含义",
+   "lineStart": 123,
+   "lineEnd": 123,
+   "quote": "留连主牵连，牵扯，牵挂，纠缠，拖延，停滞，漫长，反复不定，恋恋不舍，不愿离开。留连主疾病，为癔病，邪病，鬼魂。或为慢性病。留连主不确定，多变化。",
+   "note": null,
+   "source": "《小六壬马前课·第三章 六宫·十一、六宫所主含义》"
+  }
+ },
+ {
+  "id": "SUP-XL-007",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "anchor": 135,
+  "title": "小吉宫·补充旧说",
+  "text": "旧说还把小吉与男女情事、情色之事相联系。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第三章 六宫 · 十一、六宫所主含义",
+   "lineStart": 135,
+   "lineEnd": 135,
+   "quote": "小吉主出行，迁移，行走，路上，财帛，钱财，合和，吉利，美好，顺利。小吉主桃花，感情眷恋，情迷意乱，男女交欢，色情。",
+   "note": null,
+   "source": "《小六壬马前课·第三章 六宫·十一、六宫所主含义》"
+  }
+ },
+ {
+  "id": "SUP-XL-008",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 311,
+  "title": "凶灾·补充旧说",
+  "text": "原书把这一占项称为占问生死与凶灾，同样以白虎取用。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "第十一章 分类断法 · 十四、凶灾断法",
+   "lineStart": 311,
+   "lineEnd": 311,
+   "quote": "占生死凶灾以白虎为用神",
+   "note": null,
+   "source": "《小六壬马前课·第十一章 分类断法·十四、凶灾断法》"
+  }
+ },
+ {
+  "id": "SUP-XL-009",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 416,
+  "title": "大安问病·补充旧说",
+  "text": "旧说认为高龄者病势危重时占得大安，恐将离世。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 416,
+   "lineEnd": 416,
+   "quote": "问疾病：病占大安吉多凶少，小病见好，大病见缓。年纪大的老人病危的时候占大安就是要归天了。大安主肝胆有病。女人问病占大安不吉。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ },
+ {
+  "id": "SUP-XL-010",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "anchor": 427,
+  "title": "留连问产·补充旧说",
+  "text": "旧说认为问生产占得留连，可生下有出息的男孩。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 427,
+   "lineEnd": 427,
+   "quote": "问疾病：病占留连主慢性病，病期长，一时半时不会好，留连占病到了二八日就渐强了。留连主胃肠疾病或精神压力太大抑郁之病。问生产主吉顺，得生贵子。男人问病占速喜不吉。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ },
+ {
+  "id": "SUP-XL-011",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 438,
+  "title": "速喜问病·补充旧说",
+  "text": "旧说认为久病的老人骤然发作时占得速喜，恐有性命之忧。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 438,
+   "lineEnd": 438,
+   "quote": "问疾病：速喜问病无患，病见好转。常年有病的老人突然发病，那就要注意了，可能要归位。速喜是虚火上炎，久病是心病，是忧虑所至。男人占病怕逢三六九日，女人占病怕逢一五七日。男人占病怕逢速喜日。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ },
+ {
+  "id": "SUP-XL-012",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 449,
+  "title": "赤口问病·补充旧说",
+  "text": "旧说认为急症占赤口形势凶险，以此问寿数亦属凶兆。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 449,
+   "lineEnd": 449,
+   "quote": "问疾病：赤口占病，病情较重，要赶紧去医院医治。如果是急病凶多吉少。去问医求药，最好在阳时辰去较吉利。问寿命占赤口者凶。赤口病主肺或气管不好。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ },
+ {
+  "id": "SUP-XL-013",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "anchor": 471,
+  "title": "空亡问病·补充旧说",
+  "text": "旧说认为病程拖久或年轻人患病占得空亡，形势凶险。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 471,
+   "lineEnd": 471,
+   "quote": "问疾病：空亡问病不吉，如果是病程时间很长，那就危险了。年轻人得病占空亡凶多吉少。空亡得病多为鬼邪缠身，多主有癔病。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ },
+ {
+  "id": "SUP-XL-014",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "anchor": 471,
+  "title": "空亡问病·鬼祟旧说",
+  "text": "旧说还把空亡之病解释为鬼祟邪气缠身。",
+  "polarity": "NEGATIVE",
+  "citation": {
+   "book": "小六壬马前课",
+   "chapter": "马前简易速断法 · 二、马前占卜法",
+   "lineStart": 471,
+   "lineEnd": 471,
+   "quote": "问疾病：空亡问病不吉，如果是病程时间很长，那就危险了。年轻人得病占空亡凶多吉少。空亡得病多为鬼邪缠身，多主有癔病。",
+   "note": null,
+   "source": "《小六壬马前课·马前简易速断法·二、马前占卜法》"
+  }
+ }
+]

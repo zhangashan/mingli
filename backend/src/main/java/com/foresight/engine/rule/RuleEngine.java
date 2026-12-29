@@ -36,11 +36,13 @@ public class RuleEngine {
     private final int trendSpan;
     private final TiaoHouEngine tiaoHou;
     private final SanmingEngine sanming;
+    private SupplementRules supplement = SupplementRules.NONE;
 
     @Autowired
     public RuleEngine(RuleRepository repo, FeatureExtractor extractor, ForesightProperties props, TiaoHouEngine tiaoHou,
                       SanmingEngine sanming) {
         this(repo.get(), extractor, props.rules().level(), props.rules().trendSpan(), tiaoHou, sanming);
+        supplement = SupplementRules.load("bazi");
     }
 
     public RuleEngine(RuleLoader.RuleSet set, FeatureExtractor extractor, ForesightProperties.Level levels, int trendSpan) {
@@ -186,6 +188,12 @@ public class RuleEngine {
         if (smm != null && !smm.conclusions().isEmpty()) {
             sections = new ArrayList<>(sections);
             sections.add(new Report.Section(SanmingEngine.SECTION, SanmingEngine.SECTION_TITLE, smm.conclusions()));
+        }
+        List<Report.Conclusion> extra = supplement.match(null, topic, chart.gender(), f);
+        if (sm != null) extra = SupplementRules.plus(extra, sm.supplement(topic, chart.gender(), f));
+        if (!extra.isEmpty()) {
+            sections = new ArrayList<>(sections);
+            sections.add(new Report.Section(com.foresight.output.ContentCatalog.SECTION, com.foresight.output.ContentCatalog.SECTION_TITLE, extra));
         }
 
         Report.Summary summary;

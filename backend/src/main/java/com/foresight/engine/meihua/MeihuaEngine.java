@@ -47,10 +47,32 @@ public class MeihuaEngine {
     private final MeihuaRuleSet set;
     private final XlrRules strokes;
     final MeihuaCaster caster;
+    private List<MeihuaRule> extra = List.of();
 
     @Autowired
     public MeihuaEngine(@Value("${foresight.meihua.location:" + MeihuaLoader.DEFAULT_LOCATION + "}") String location, XlrRules strokes) {
         this(new MeihuaLoader(location).load(), strokes);
+    }
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @Autowired
+    void enableSupplement() {
+        Set<String> paths = new HashSet<>(MeihuaFeatures.PATHS);
+        paths.add("ben.lineBalance");
+        List<MeihuaRule> xs = new ArrayList<>();
+        for (com.fasterxml.jackson.databind.JsonNode r : com.foresight.output.ContentCatalog.INSTANCE.file("meihua")) {
+            String id = r.path("id").asText(), topic = r.path("topic").asText();
+            try {
+                if (!topic.equals("*") && set.topicInfo.values().stream().noneMatch(t -> topic.equals(t.ruleCode())))
+                    throw new IllegalArgumentException("专题未知 " + topic);
+                Conclusion v = new Conclusion(id, r.path("title").asText(), r.path("level").asText(), r.path("text").asText(),
+                        r.path("plainText").asText(), com.foresight.output.ContentCatalog.citations(r), com.foresight.output.ContentCatalog.SECTION);
+                xs.add(new MeihuaRule(id, topic, 0, MeihuaCondition.parse(r.get("when"), paths), v));
+            } catch (IllegalArgumentException e) {
+                throw new com.foresight.exception.RuleLoadException(id + ": " + e.getMessage());
+            }
+        }
+        extra = List.copyOf(xs);
     }
 
     public MeihuaEngine(MeihuaRuleSet set, XlrRules strokes) {
@@ -120,6 +142,8 @@ public class MeihuaEngine {
         TopicInfo info = set.topicInfo.get(topic);
         Map<String, Object> f = MeihuaFeatures.of(set, b, zhi);
         context(f, b, mo, cast, topic, posture, extDir, color);
+        long yang = (b.upper().binary() + b.lower().binary()).chars().filter(ch -> ch == '1').count();
+        f.put("ben.lineBalance", yang > 3 ? "YANG" : yang < 3 ? "YIN" : "EVEN");
         if (info.ignoreTiYong()) f.keySet().removeIf(p -> !MeihuaFeatures.neutral(p));
 
         return new DivineResult(set.version(), req.method(), METHOD_NAMES.get(req.method()), topic, info.title(), clean(question),
@@ -406,6 +430,8 @@ public class MeihuaEngine {
             ty.addAll(match(set.practice, f, "tiyong_advanced"));
         }
         List<Conclusion> topics = match(set.byTopic.getOrDefault(info.code(), List.of()), f, null);
+        if (!info.ignoreTiYong()) ty.addAll(match(extra, f, "*"));
+        if (info.ruleCode() != null) topics.addAll(match(extra, f, info.ruleCode()));
         return new Sections(ty, topics, match(set.practice, f, "yingqi"), match(set.practice, f, "waiying_keying"));
     }
 

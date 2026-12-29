@@ -142,7 +142,11 @@ class LiuyaoApiTest {
             q.putAll(Map.of("topic", t, "school", s, "datetime", DT));
             JsonNode d = call(divine(q).with(r -> { r.setRemoteAddr("203.0.113.93"); return r; }), 200).get("data");
             assertEquals(s, d.get("school").asText());
-            d.get("sections").forEach(l -> assertTrue(l.size() <= 24));
+            d.get("sections").forEach(l -> {
+                int n = 0;
+                for (JsonNode c : l) if (!c.path("ruleId").asText().startsWith("SUP-")) n++;
+                assertTrue(n <= 24);
+            });
         }
     }
 

@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const BANNED = ['算命', '改运', '化解', '转运', '神煞', '死亡', '寿命', '寿元', '夭折', '早夭', '克死', '必死', '催财', '开光', '大师', '桃花煞', '天乙贵人', '驿马', '魁罡']
+const BANNED = ['算命', '改运', '化解', '转运', '催财', '开光', '大师']
 const SPA = new Set(['/', '/bazi', '/bazi?topic=SANMING', '/meihua', '/liuyao', '/about'])
 
 export function checkOutput(dist, pages, site, rules) {

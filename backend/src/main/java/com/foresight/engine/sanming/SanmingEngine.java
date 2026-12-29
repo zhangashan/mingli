@@ -8,6 +8,7 @@ import com.foresight.engine.feature.FeatureExtractor;
 import com.foresight.engine.feature.SanmingFeatures;
 import com.foresight.engine.rule.ConditionEvaluator;
 import com.foresight.engine.rule.Rule;
+import com.foresight.engine.rule.SupplementRules;
 import com.foresight.exception.ApiException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -44,11 +45,18 @@ public class SanmingEngine {
 
     private final SanmingRuleSet set;
     private final FeatureExtractor extractor;
+    private SupplementRules supplement = SupplementRules.NONE;
 
     @Autowired
     public SanmingEngine(@Value("${foresight.sanming.location:" + SanmingLoader.DEFAULT_LOCATION + "}") String location,
                          FeatureExtractor extractor) {
         this(new SanmingLoader(location).load(), extractor);
+    }
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @Autowired
+    void enableSupplement() {
+        supplement = SupplementRules.load("sanming");
     }
 
     public SanmingEngine(SanmingRuleSet set, FeatureExtractor extractor) {
@@ -57,6 +65,11 @@ public class SanmingEngine {
     }
 
     public SanmingRuleSet ruleSet() { return set; }
+
+    /** 专题增强的补录结论，不计入评分。 */
+    public List<Report.Conclusion> supplement(Topic topic, Gender gender, ChartFeatures f) {
+        return supplement.match("topics.supplement", topic, gender, f);
+    }
 
     // ---------------- 独立模块 ----------------
 
@@ -83,9 +96,10 @@ public class SanmingEngine {
                 case DAY_HOUR -> {
                     List<Sanming.Layer> layers = new ArrayList<>();
                     LAYERS.forEach((layer, title) -> layers.add(new Sanming.Layer(layer, title,
-                            hits.stream().filter(r -> r.category().equals("day_hour." + layer)).map(r -> conclusion(r, null)).toList())));
+                            SupplementRules.plus(hits.stream().filter(r -> r.category().equals("day_hour." + layer)).map(r -> conclusion(r, null)).toList(),
+                                    hasHour ? supplement.match("day_hour." + layer, null, gender, f) : List.of()))));
                     if (!hasHour) notices.add(NO_HOUR_DAY_HOUR);
-                    else if (hits.isEmpty()) notices.add(NO_DAY_HOUR_RULE);
+                    else if (hits.isEmpty() && layers.stream().allMatch(l -> l.conclusions().isEmpty())) notices.add(NO_DAY_HOUR_RULE);
                     out.add(new Sanming.DayHour(m, meta.title(), meta.form(), hasHour, f.str("sanming.dayHour"), layers));
                 }
                 case NAYIN -> {
@@ -102,7 +116,8 @@ public class SanmingEngine {
                     if (!hasHour) notices.add(NO_HOUR_SPECIAL);
                     if (hits.size() > MAX_PATTERNS) notices.add(TOO_MANY_PATTERNS);
                     out.add(new Sanming.SpecialPatterns(m, meta.title(), meta.form(),
-                            hits.stream().limit(MAX_PATTERNS).map(r -> conclusion(r, null)).toList()));
+                            SupplementRules.plus(hits.stream().limit(MAX_PATTERNS).map(r -> conclusion(r, null)).toList(),
+                                    supplement.match("special_patterns.supplement", null, gender, f))));
                 }
             }
         }

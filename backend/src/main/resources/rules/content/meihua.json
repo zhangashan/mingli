@@ -1,0 +1,2392 @@
+[
+ {
+  "id": "SUP-MH-001",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HOUSEHOLD",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "QIAN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SUMMER"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "乾卦夏占家宅",
+  "text": "夏占有祸",
+  "plainText": "用卦为乾且在夏季占家宅，旧说有祸。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·乾卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 319,
+    "lineEnd": 319,
+    "quote": "夏占有祸"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-002",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "QIAN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "AUTUMN"
+    }
+   ]
+  },
+  "level": "GOOD",
+  "title": "乾卦秋占生贵子",
+  "text": "秋占生贵子",
+  "plainText": "用卦为乾且在秋季占生产，旧说生贵子。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·乾卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 322,
+    "lineEnd": 322,
+    "quote": "秋占生贵子"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-003",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "QIAN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SUMMER"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "乾卦夏占生产",
+  "text": "夏占有损",
+  "plainText": "用卦为乾且在夏季占生产，旧说有损。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·乾卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 322,
+    "lineEnd": 322,
+    "quote": "夏占有损"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-004",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "TOMB",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "QIAN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SUMMER"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "乾卦夏占坟墓",
+  "text": "秋占出贵、夏占大凶",
+  "plainText": "用卦为乾且在夏季占坟墓，旧说大凶。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·乾卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 331,
+    "lineEnd": 331,
+    "quote": "秋占出贵、夏占大凶"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-005",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HOUSEHOLD",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KUN"
+  },
+  "level": "MIXED",
+  "title": "坤卦家宅多阴气",
+  "text": "多阴气",
+  "plainText": "用卦为坤占家宅，旧说多阴气。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坤卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 350,
+    "lineEnd": 350,
+    "quote": "多阴气"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-006",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KUN"
+  },
+  "level": "MIXED",
+  "title": "坤卦婚姻类象",
+  "text": "或寡妇之家",
+  "plainText": "用卦为坤占婚姻，旧说对方或为寡妇之家。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坤卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 352,
+    "lineEnd": 352,
+    "quote": "或寡妇之家"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-007",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "KUN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SPRING"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "坤卦春占生产",
+  "text": "春占难产、有损、或不利于母",
+  "plainText": "用卦为坤且在春季占生产，旧说难产、不利于母。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坤卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 353,
+    "lineEnd": 353,
+    "quote": "春占难产、有损、或不利于母"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-008",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "VISIT",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KUN"
+  },
+  "level": "FAIR",
+  "title": "坤卦谒见",
+  "text": "宜见亲朋或阴人",
+  "plainText": "用卦为坤占谒见，旧说宜见亲朋或女性。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坤卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 359,
+    "lineEnd": 359,
+    "quote": "宜见亲朋或阴人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-009",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "ZHEN"
+  },
+  "level": "MIXED",
+  "title": "震卦头胎生男",
+  "text": "头胎必生男",
+  "plainText": "用卦为震占生产，旧说头胎生男。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·震卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 386,
+    "lineEnd": 386,
+    "quote": "头胎必生男"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-010",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "ZHEN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "AUTUMN"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "震卦秋占生产",
+  "text": "秋占必有损",
+  "plainText": "用卦为震且在秋季占生产，旧说有损。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·震卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 386,
+    "lineEnd": 386,
+    "quote": "秋占必有损"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-011",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "XUN"
+  },
+  "level": "MIXED",
+  "title": "巽卦头胎产女",
+  "text": "头胎产女",
+  "plainText": "用卦为巽占生产，旧说头胎产女。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·巽卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 415,
+    "lineEnd": 415,
+    "quote": "头胎产女"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-012",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "XUN"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "AUTUMN"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "巽卦秋占生产",
+  "text": "秋占损胎",
+  "plainText": "用卦为巽且在秋季占生产，旧说损胎。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·巽卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 415,
+    "lineEnd": 415,
+    "quote": "秋占损胎"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-013",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "XUN"
+  },
+  "level": "MIXED",
+  "title": "巽卦疾病类象",
+  "text": "股肱之疾、风疾、肠疾、中风、寒邪、气疾",
+  "plainText": "用卦为巽占病，古籍列有风疾、中风等病名。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·巽卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 422,
+    "lineEnd": 422,
+    "quote": "股肱之疾、风疾、肠疾、中风、寒邪、气疾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-014",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KAN"
+  },
+  "level": "CAUTION",
+  "title": "坎卦生产",
+  "text": "难产有险",
+  "plainText": "用卦为坎占生产，旧说难产有险。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坎卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 445,
+    "lineEnd": 445,
+    "quote": "难产有险"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-015",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "CAREER",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KAN"
+  },
+  "level": "CAUTION",
+  "title": "坎卦求名",
+  "text": "恐有灾险",
+  "plainText": "用卦为坎占求名，旧说恐有灾险。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坎卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 446,
+    "lineEnd": 446,
+    "quote": "恐有灾险"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-016",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "TRAVEL",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KAN"
+  },
+  "level": "CAUTION",
+  "title": "坎卦出行",
+  "text": "防盗、恐遇险陷溺之事",
+  "plainText": "用卦为坎占出行，旧说防盗及陷溺之险。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·坎卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 450,
+    "lineEnd": 450,
+    "quote": "防盗、恐遇险陷溺之事"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-017",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HOUSEHOLD",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "LI"
+    },
+    {
+     "path": "yong.relation",
+     "op": "eq",
+     "value": "YONG_KE_TI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "离克体主火灾",
+  "text": "克体主火灾",
+  "plainText": "离卦克体占家宅，旧说主火灾。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·离卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 473,
+    "lineEnd": 473,
+    "quote": "克体主火灾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-018",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "LI"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "WINTER"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "离卦冬占生产",
+  "text": "冬占有损",
+  "plainText": "用卦为离且在冬季占生产，旧说有损。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·离卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 476,
+    "lineEnd": 476,
+    "quote": "冬占有损"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-019",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "LI"
+  },
+  "level": "MIXED",
+  "title": "离卦疾病类象",
+  "text": "目疾、心疾、上焦热病、夏占伏暑、时疫",
+  "plainText": "用卦为离占病，古籍列有目疾、心疾、时疫等病名。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·离卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 484,
+    "lineEnd": 484,
+    "quote": "目疾、心疾、上焦热病、夏占伏暑、时疫"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-020",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "TOMB",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "LI"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SUMMER"
+    }
+   ]
+  },
+  "level": "GOOD",
+  "title": "离卦夏占坟墓",
+  "text": "夏占出文人",
+  "plainText": "用卦为离且在夏季占坟墓，旧说后代出文人。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·离卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 485,
+    "lineEnd": 485,
+    "quote": "夏占出文人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-021",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "GEN"
+  },
+  "level": "CAUTION",
+  "title": "艮卦生产",
+  "text": "难生、有险阻之厄",
+  "plainText": "用卦为艮占生产，旧说难生有险阻。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·艮卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 509,
+    "lineEnd": 509,
+    "quote": "难生、有险阻之厄"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-022",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HOUSEHOLD",
+  "when": {
+   "all": [
+    {
+     "path": "yong.trigram",
+     "op": "eq",
+     "value": "DUI"
+    },
+    {
+     "path": "month.season",
+     "op": "eq",
+     "value": "SUMMER"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "兑卦夏占家宅",
+  "text": "夏占家宅有祸",
+  "plainText": "用卦为兑且在夏季占家宅，旧说有祸。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·兑卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 534,
+    "lineEnd": 534,
+    "quote": "夏占家宅有祸"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-023",
+  "contentCategories": [
+   "HEALTH",
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "DUI"
+  },
+  "level": "CAUTION",
+  "title": "兑卦生产",
+  "text": "恐有损胎或则生女",
+  "plainText": "用卦为兑占生产，旧说恐损胎或生女。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·兑卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 537,
+    "lineEnd": 537,
+    "quote": "恐有损胎或则生女"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-024",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "VISIT",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "DUI"
+  },
+  "level": "CAUTION",
+  "title": "兑卦谒见",
+  "text": "见有咒诅",
+  "plainText": "用卦为兑占谒见，旧说见有咒诅。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·兑卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 543,
+    "lineEnd": 543,
+    "quote": "见有咒诅"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-025",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "XUN"
+  },
+  "level": "MIXED",
+  "title": "巽卦人物类象",
+  "text": "寡妇之人",
+  "plainText": "用卦为巽，古籍人物类象中有寡妇。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类·巽卦",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 405,
+    "lineEnd": 405,
+    "quote": "寡妇之人"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-026",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "ben.upper",
+   "op": "eq",
+   "value": "KAN"
+  },
+  "level": "MIXED",
+  "title": "坎卦类象·盗",
+  "text": "月、盗、宫律",
+  "plainText": "上卦为坎，古籍类象中列有「盗」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 243,
+    "lineEnd": 243,
+    "quote": "月、盗、宫律"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-027",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "ben.upper",
+   "op": "eq",
+   "value": "GEN"
+  },
+  "level": "MIXED",
+  "title": "艮卦类象·阍寺",
+  "text": "果、蓏、阍寺",
+  "plainText": "上卦为艮，古籍类象中列有「阍寺」（守门宦者）。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 245,
+    "lineEnd": 245,
+    "quote": "果、蓏、阍寺"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-028",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "ben.upper",
+   "op": "eq",
+   "value": "DUI"
+  },
+  "level": "MIXED",
+  "title": "兑卦类象·妾",
+  "text": "少女、巫、舌、妾、肺",
+  "plainText": "上卦为兑，古籍类象中列有「妾」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷一·八卦万物属类",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 246,
+    "lineEnd": 246,
+    "quote": "少女、巫、舌、妾、肺"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-029",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "KUN"
+  },
+  "level": "GOOD",
+  "title": "坤卦生体·阴人之利",
+  "text": "或得阴人之利",
+  "plainText": "坤卦生体，旧说或得女性之助。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 575,
+    "lineEnd": 575,
+    "quote": "或得阴人之利"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-030",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "KUN"
+  },
+  "level": "CAUTION",
+  "title": "坤卦克体·阴人之侵",
+  "text": "或有阴人之侵",
+  "plainText": "坤卦克体，旧说或受女性侵扰。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 583,
+    "lineEnd": 583,
+    "quote": "或有阴人之侵"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-031",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "ZHEN"
+  },
+  "level": "CAUTION",
+  "title": "震卦克体·家宅妖灾",
+  "text": "或家宅见妖灾",
+  "plainText": "震卦克体，旧说家宅或见妖灾。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 584,
+    "lineEnd": 584,
+    "quote": "或家宅见妖灾"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-032",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "XUN"
+  },
+  "level": "CAUTION",
+  "title": "巽卦克体·阴人小口之厄",
+  "text": "处家，忌阴人小口之厄",
+  "plainText": "巽卦克体，旧说家中忌女性与小孩之厄。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 586,
+    "lineEnd": 586,
+    "quote": "处家，忌阴人小口之厄"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-033",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "KAN"
+  },
+  "level": "CAUTION",
+  "title": "坎卦克体·寇盗酒灾",
+  "text": "或寇盗之忧，或失意于水边人，或生灾于酒后",
+  "plainText": "坎卦克体，旧说有寇盗之忧或酒后生灾。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 587,
+    "lineEnd": 587,
+    "quote": "或寇盗之忧，或失意于水边人，或生灾于酒后"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-034",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "LI"
+  },
+  "level": "CAUTION",
+  "title": "离卦克体·失火之惊",
+  "text": "或失火之惊",
+  "plainText": "离卦克体，旧说或有失火之惊。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 588,
+    "lineEnd": 588,
+    "quote": "或失火之惊"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-035",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "*",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "GEN"
+  },
+  "level": "CAUTION",
+  "title": "艮卦克体·东北祸害",
+  "text": "防东北方之祸害，或忧坟墓不当",
+  "plainText": "艮卦克体，旧说防东北方祸害或坟墓不当。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·体用总诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 589,
+    "lineEnd": 589,
+    "quote": "防东北方之祸害，或忧坟墓不当"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-036",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HOUSEHOLD",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "TI_SHENG_YONG"
+  },
+  "level": "CAUTION",
+  "title": "体生用防失盗",
+  "text": "体生用，多耗散，或防失盗之忧",
+  "plainText": "占家宅体生用，旧说防失盗。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·家宅占第三",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 600,
+    "lineEnd": 600,
+    "quote": "体生用，多耗散，或防失盗之忧"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-037",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "TI_SHENG_YONG"
+  },
+  "level": "CAUTION",
+  "title": "体生用无嫁奁",
+  "text": "体生，则无嫁奁之资",
+  "plainText": "占婚体生用，旧说无嫁妆。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·婚姻占第五",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 605,
+    "lineEnd": 605,
+    "quote": "体生，则无嫁奁之资"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-038",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KAN"
+  },
+  "level": "MIXED",
+  "title": "坎卦婚姻形貌旧说",
+  "text": "坎：邪淫、黑色、嫉妒、奢侈",
+  "plainText": "占婚用卦为坎，古籍对对方形貌性情有此旧式评语。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·婚姻占第五",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 607,
+    "lineEnd": 607,
+    "quote": "坎：邪淫、黑色、嫉妒、奢侈"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-039",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "XUN"
+  },
+  "level": "MIXED",
+  "title": "巽卦婚姻形貌旧说",
+  "text": "巽：发少稀疏，丑陋心贪",
+  "plainText": "占婚用卦为巽，古籍对对方形貌性情有此旧式评语。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·婚姻占第五",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 610,
+    "lineEnd": 610,
+    "quote": "巽：发少稀疏，丑陋心贪"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-040",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "LI"
+  },
+  "level": "MIXED",
+  "title": "离卦婚姻形貌旧说",
+  "text": "离：短赤色，性不常",
+  "plainText": "占婚用卦为离，古籍对对方形貌性情有此旧式评语。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·婚姻占第五",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 611,
+    "lineEnd": 611,
+    "quote": "离：短赤色，性不常"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-041",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "MARRIAGE",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "KUN"
+  },
+  "level": "MIXED",
+  "title": "坤卦婚姻形貌旧说",
+  "text": "坤：貌丑，大腹而黄",
+  "plainText": "占婚用卦为坤，古籍对对方形貌性情有此旧式评语。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·婚姻占第五",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 612,
+    "lineEnd": 612,
+    "quote": "坤：貌丑，大腹而黄"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-042",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.relation",
+     "op": "eq",
+     "value": "TI_KE_YONG"
+    },
+    {
+     "path": "yong.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "用衰受克子难完",
+  "text": "体克用而用卦衰，则子难完",
+  "plainText": "占生产体克用且用卦衰，旧说子难保。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·生产占第六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 615,
+    "lineEnd": 615,
+    "quote": "体克用而用卦衰，则子难完"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-043",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "all": [
+    {
+     "path": "yong.relation",
+     "op": "eq",
+     "value": "YONG_KE_TI"
+    },
+    {
+     "path": "ti.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "体衰受克母难保",
+  "text": "用克体而体卦衰，则母难保",
+  "plainText": "占生产用克体且体卦衰，旧说母难保。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·生产占第六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 615,
+    "lineEnd": 615,
+    "quote": "用克体而体卦衰，则母难保"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-044",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "ben.lineBalance",
+   "op": "eq",
+   "value": "YANG"
+  },
+  "level": "MIXED",
+  "title": "阳多生男",
+  "text": "阳卦阳爻多者则生男",
+  "plainText": "占生产本卦阳爻居多，旧说生男。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·生产占第六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 615,
+    "lineEnd": 615,
+    "quote": "阳卦阳爻多者则生男"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-045",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "ben.lineBalance",
+   "op": "eq",
+   "value": "YIN"
+  },
+  "level": "MIXED",
+  "title": "阴多生女",
+  "text": "阴卦阴爻多者生女",
+  "plainText": "占生产本卦阴爻居多，旧说生女。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·生产占第六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 615,
+    "lineEnd": 615,
+    "quote": "阴卦阴爻多者生女"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-046",
+  "contentCategories": [
+   "FETAL_SEX"
+  ],
+  "topic": "CHILDBIRTH",
+  "when": {
+   "path": "ben.lineBalance",
+   "op": "in",
+   "value": [
+    "YANG",
+    "YIN"
+   ]
+  },
+  "level": "MIXED",
+  "title": "诸事响应歌辨男女",
+  "text": "阴多生女阳生男，此数分明具易理",
+  "plainText": "《诸事响应歌》亦以阴阳多少推断生男生女。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·诸事响应歌",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 886,
+    "lineEnd": 886,
+    "quote": "阴多生女阳生男，此数分明具易理"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-047",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "CAREER",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "TI_SHENG_YONG"
+  },
+  "level": "CAUTION",
+  "title": "体生用因名有丧",
+  "text": "体生用，名不可就，或因名有丧",
+  "plainText": "占求名体生用，旧说或因名而有损失。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·求名占第九",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 622,
+    "lineEnd": 622,
+    "quote": "体生用，名不可就，或因名有丧"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-048",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "CAREER",
+  "when": {
+   "path": "chart.hasKeTi",
+   "op": "eq",
+   "value": true
+  },
+  "level": "CAUTION",
+  "title": "在任见克体",
+  "text": "如卦有克体者，即居官见祸，轻则上司责罚，重则削官退居",
+  "plainText": "旧说在任者占卜见克体之卦，轻则受责、重则去职。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·求名占第九",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 622,
+    "lineEnd": 622,
+    "quote": "如卦有克体者，即居官见祸，轻则上司责罚，重则削官退居"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-049",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "TRAVEL",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "YONG_KE_TI"
+  },
+  "level": "CAUTION",
+  "title": "用克体出行有祸",
+  "text": "用克体，出则有祸",
+  "plainText": "占出行用克体，旧说出则有祸。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·出行占第十二",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 629,
+    "lineEnd": 629,
+    "quote": "用克体，出则有祸"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-050",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "TRAVELER",
+  "when": {
+   "all": [
+    {
+     "path": "yong.relation",
+     "op": "eq",
+     "value": "TI_KE_YONG"
+    },
+    {
+     "path": "yong.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "用衰受克行人有灾",
+  "text": "逢衰受克，在外灾殃",
+  "plainText": "占行人用卦衰而受克，旧说行人在外有灾。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·行人占第十三",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 633,
+    "lineEnd": 633,
+    "quote": "逢衰受克，在外灾殃"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-051",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "TI_KE_YONG"
+  },
+  "level": "GOOD",
+  "title": "体克用勿药有喜",
+  "text": "体克用者，勿药有喜",
+  "plainText": "占病体克用，旧说不药而愈。此为古籍说法，不能替代就医。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "体克用者，勿药有喜"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-052",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "YONG_KE_TI"
+  },
+  "level": "CAUTION",
+  "title": "用克体虽药无功",
+  "text": "用克体者，虽药无功",
+  "plainText": "占病用克体，旧说用药难见效。此为古籍说法，不能替代就医。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "用克体者，虽药无功"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-053",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "chart.hasKeTi",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "path": "ti.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "体衰受克断无存日",
+  "text": "体遇克而更衰，断无存日",
+  "plainText": "占病体卦受克又衰，旧说难以存活。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "体遇克而更衰，断无存日"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-054",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "LI"
+  },
+  "level": "MIXED",
+  "title": "离卦生体·旧式用药",
+  "text": "如离卦生体，宜服热药",
+  "plainText": "占病离卦生体，旧说宜用热药。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "如离卦生体，宜服热药"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-055",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "KAN"
+  },
+  "level": "MIXED",
+  "title": "坎卦生体·旧式用药",
+  "text": "坎卦生体，宜服冷药",
+  "plainText": "占病坎卦生体，旧说宜用冷药。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "坎卦生体，宜服冷药"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-056",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "GEN"
+  },
+  "level": "MIXED",
+  "title": "艮卦生体·旧式用药",
+  "text": "如艮温补",
+  "plainText": "占病艮卦生体，旧说宜用温补。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "如艮温补"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-057",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "QIAN"
+  },
+  "level": "MIXED",
+  "title": "乾卦生体·旧式用药",
+  "text": "干、兑凉药是也",
+  "plainText": "占病乾卦生体，旧说宜用凉药。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "干、兑凉药是也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-058",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.generatesTiTrigrams",
+   "op": "contains",
+   "value": "DUI"
+  },
+  "level": "MIXED",
+  "title": "兑卦生体·旧式用药",
+  "text": "干、兑凉药是也",
+  "plainText": "占病兑卦生体，旧说宜用凉药。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 640,
+    "lineEnd": 640,
+    "quote": "干、兑凉药是也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-059",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "QIAN"
+  },
+  "level": "CAUTION",
+  "title": "乾卦克体·鬼神旧说",
+  "text": "干卦克体，主有西北方之神，或兵刀之鬼，或天行时气，或乘正之邪神",
+  "plainText": "占病乾卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "干卦克体，主有西北方之神，或兵刀之鬼，或天行时气，或乘正之邪神"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-060",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "KUN"
+  },
+  "level": "CAUTION",
+  "title": "坤卦克体·鬼神旧说",
+  "text": "坤则西南之神，或旷野之鬼，或连亲之鬼，或水土里社之神，或犯方隅，或无主之祟",
+  "plainText": "占病坤卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "坤则西南之神，或旷野之鬼，或连亲之鬼，或水土里社之神，或犯方隅，或无主之祟"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-061",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "ZHEN"
+  },
+  "level": "CAUTION",
+  "title": "震卦克体·鬼神旧说",
+  "text": "震则东方之神，或木下之神，或妖怪百端，或影响时见",
+  "plainText": "占病震卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "震则东方之神，或木下之神，或妖怪百端，或影响时见"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-062",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "XUN"
+  },
+  "level": "CAUTION",
+  "title": "巽卦克体·鬼神旧说",
+  "text": "巽则东南之鬼",
+  "plainText": "占病巽卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "巽则东南之鬼"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-063",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "KAN"
+  },
+  "level": "CAUTION",
+  "title": "坎卦克体·鬼神旧说",
+  "text": "坎则北方之鬼，或水旁之神，或没溺而亡，或血疾之鬼",
+  "plainText": "占病坎卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "坎则北方之鬼，或水旁之神，或没溺而亡，或血疾之鬼"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-064",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "LI"
+  },
+  "level": "CAUTION",
+  "title": "离卦克体·鬼神旧说",
+  "text": "离则南方之鬼，或猛勇之神，或犯灶司，或得衍于香火，或焚烧之鬼",
+  "plainText": "占病离卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "离则南方之鬼，或猛勇之神，或犯灶司，或得衍于香火，或焚烧之鬼"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-065",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "GEN"
+  },
+  "level": "CAUTION",
+  "title": "艮卦克体·鬼神旧说",
+  "text": "艮则东北之神，或是山林之祟，或山魈木客，或土怪石精",
+  "plainText": "占病艮卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "艮则东北之神，或是山林之祟，或山魈木客，或土怪石精"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-066",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "DUI"
+  },
+  "level": "CAUTION",
+  "title": "兑卦克体·鬼神旧说",
+  "text": "兑则西方之神，或阵亡之鬼，或废疾之鬼",
+  "plainText": "占病兑卦克体，古籍附有此类鬼神说法，原书亦称「虽非《易》道」。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 641,
+    "lineEnd": 641,
+    "quote": "兑则西方之神，或阵亡之鬼，或废疾之鬼"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-067",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "否"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 2
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "否卦二爻动·焚尸之象",
+  "text": "即为焚尸之象，断之死无疑矣",
+  "plainText": "占病得否卦二爻动，旧说为焚尸之象。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 643,
+    "lineEnd": 643,
+    "quote": "即为焚尸之象，断之死无疑矣"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-068",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "否"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 4
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "否卦四爻动·扛尸之象",
+  "text": "木有扛尸之义，金为砖椁之推",
+  "plainText": "占病得否卦四爻动，旧说有扛尸之义。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 643,
+    "lineEnd": 643,
+    "quote": "木有扛尸之义，金为砖椁之推"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-069",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "否"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 6
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "否卦上爻动·非死必危",
+  "text": "一凶一吉，其病非死必危",
+  "plainText": "占病得否卦上爻动，旧说其病非死必危。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·疾病占第十六",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 643,
+    "lineEnd": 643,
+    "quote": "一凶一吉，其病非死必危"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-070",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "DISPUTE",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "TI_SHENG_YONG"
+  },
+  "level": "CAUTION",
+  "title": "体生用因官有丧",
+  "text": "体生用，非为失理，或因官有所丧",
+  "plainText": "占官讼体生用，旧说或因官司有损失。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·官讼占第十七",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 645,
+    "lineEnd": 645,
+    "quote": "体生用，非为失理，或因官有所丧"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-071",
+  "contentCategories": [
+   "OTHER"
+  ],
+  "topic": "TOMB",
+  "when": {
+   "path": "yong.relation",
+   "op": "eq",
+   "value": "YONG_SHENG_TI"
+  },
+  "level": "GOOD",
+  "title": "用生体荫益后嗣",
+  "text": "用生体，葬之主兴隆，有荫益后嗣",
+  "plainText": "占坟墓用生体，旧说可荫益后代。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·坟墓占第十八",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 647,
+    "lineEnd": 647,
+    "quote": "用生体，葬之主兴隆，有荫益后嗣"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-072",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "DWELLING",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "井"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 5
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "井之升·屋毁旧例",
+  "text": "二十九年后，此屋当毁",
+  "plainText": "古籍占例：起屋得井之升，断二十九年后屋毁。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·屋宅之占诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 782,
+    "lineEnd": 782,
+    "quote": "二十九年后，此屋当毁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-073",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "DWELLING",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "丰"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 2
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "丰之震·妇人损失旧例",
+  "text": "或因妇人而有损失。家中亦多女子是非",
+  "plainText": "古籍占例：起屋得丰之震，称或因妇人而有损失。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·屋宅之占诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 783,
+    "lineEnd": 783,
+    "quote": "或因妇人而有损失。家中亦多女子是非"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-074",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "DWELLING",
+  "when": {
+   "all": [
+    {
+     "path": "ben.hexagram",
+     "op": "eq",
+     "value": "益"
+    },
+    {
+     "path": "ben.movingLine",
+     "op": "eq",
+     "value": 5
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "益之中孚·屋毁旧例",
+  "text": "三十一年之后，遇申酉年，此居当毁",
+  "plainText": "古籍占例：占居得益之中孚，断三十一年后屋毁。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷二·屋宅之占诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 784,
+    "lineEnd": 784,
+    "quote": "三十一年之后，遇申酉年，此居当毁"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-075",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "others.maxControlStrength",
+     "op": "eq",
+     "value": "WANG"
+    },
+    {
+     "path": "ti.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "克旺体衰问病必死",
+  "text": "若问病必死",
+  "plainText": "克体之卦旺而体卦衰，旧说问病必死。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·体用衰旺之诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 826,
+    "lineEnd": 826,
+    "quote": "若问病必死"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-076",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "DISPUTE",
+  "when": {
+   "all": [
+    {
+     "path": "others.maxControlStrength",
+     "op": "eq",
+     "value": "WANG"
+    },
+    {
+     "path": "ti.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "克旺体衰问讼必败",
+  "text": "问讼必败",
+  "plainText": "克体之卦旺而体卦衰，旧说问讼必败。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·体用衰旺之诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 826,
+    "lineEnd": 826,
+    "quote": "问讼必败"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-077",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "ti.trigram",
+     "op": "eq",
+     "value": "QIAN"
+    },
+    {
+     "path": "others.controlsTiTrigrams",
+     "op": "contains",
+     "value": "LI"
+    },
+    {
+     "path": "chart.hasShengTi",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "乾体见离·巳午死期",
+  "text": "则其体死于巳午火日，此克体为凶事之期也",
+  "plainText": "占病乾为体、卦中有离而无坤艮，旧说死期在巳午火日。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·占卜克应之诀",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 842,
+    "lineEnd": 842,
+    "quote": "则其体死于巳午火日，此克体为凶事之期也"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-078",
+  "contentCategories": [
+   "FEMALE_NEGATIVE"
+  ],
+  "topic": "DINING",
+  "when": {
+   "path": "yong.trigram",
+   "op": "eq",
+   "value": "DUI"
+  },
+  "level": "MIXED",
+  "title": "兑卦饮食旧说",
+  "text": "坐间有潜越之人，或有歌娼之女",
+  "plainText": "占饮食用卦为兑，《饮食篇》有此旧说。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·饮食篇",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 854,
+    "lineEnd": 854,
+    "quote": "坐间有潜越之人，或有歌娼之女"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-079",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "TRAVELER",
+  "when": {
+   "path": "ben.hexagram",
+   "op": "eq",
+   "value": "升"
+  },
+  "level": "CAUTION",
+  "title": "升卦不回",
+  "text": "成远恒迟升不回",
+  "plainText": "占行人得升卦，旧说不回。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·诸事响应歌",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 898,
+    "lineEnd": 898,
+    "quote": "成远恒迟升不回"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-080",
+  "contentCategories": [
+   "HEALTH"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "any": [
+    {
+     "path": "others.generatesTiTrigrams",
+     "op": "contains",
+     "value": "LI"
+    },
+    {
+     "path": "others.generatesTiTrigrams",
+     "op": "contains",
+     "value": "KAN"
+    },
+    {
+     "path": "others.generatesTiTrigrams",
+     "op": "contains",
+     "value": "KUN"
+    }
+   ]
+  },
+  "level": "MIXED",
+  "title": "诸事响应歌用药",
+  "text": "离宜服热坎服冷，卦见坤土温补亨",
+  "plainText": "《诸事响应歌》按卦象论用药寒热。此为古籍说法，不能作为用药依据。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·诸事响应歌",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 904,
+    "lineEnd": 904,
+    "quote": "离宜服热坎服冷，卦见坤土温补亨"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-081",
+  "contentCategories": [
+   "DISASTER"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "path": "others.controlsTiTrigrams",
+   "op": "contains",
+   "value": "ZHEN"
+  },
+  "level": "CAUTION",
+  "title": "震卦鬼神旧说",
+  "text": "亦把鬼神卦象推，震主娇怪为状貌",
+  "plainText": "《诸事响应歌》以震卦推鬼神。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·诸事响应歌",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 905,
+    "lineEnd": 905,
+    "quote": "亦把鬼神卦象推，震主娇怪为状貌"
+   }
+  ]
+ },
+ {
+  "id": "SUP-MH-082",
+  "contentCategories": [
+   "DEATH_DATE"
+  ],
+  "topic": "HEALTH",
+  "when": {
+   "all": [
+    {
+     "path": "hu.count.YONG_KE_TI",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "path": "bian.relation",
+     "op": "eq",
+     "value": "YONG_KE_TI"
+    },
+    {
+     "path": "chart.hasShengTi",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "path": "ti.strength",
+     "op": "eq",
+     "value": "SHUAI"
+    }
+   ]
+  },
+  "level": "CAUTION",
+  "title": "互变皆克体衰",
+  "text": "体衰则无复生理",
+  "plainText": "占病互变皆克体、无生体而体衰，旧说无复生理。",
+  "citations": [
+   {
+    "book": "《梅花易数》",
+    "chapter": "卷三·占卜十应诀·人事应",
+    "file": "梅花易数-宋-邵雍.txt",
+    "lineStart": 978,
+    "lineEnd": 978,
+    "quote": "体衰则无复生理"
+   }
+  ]
+ }
+]

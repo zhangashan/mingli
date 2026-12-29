@@ -1,0 +1,318 @@
+{
+ "features": {
+  "NO_HOOK": "字中没有勾笔（估算）",
+  "HAS_NIU": "字中含「牛」",
+  "HAS_BAMBOO": "字中含「竹」或「丈」",
+  "MAN_IN_FRAME": "「人」在框内",
+  "GOD_BAIHU": "字中见白虎形",
+  "GOD_XUANWU": "字中见玄武形",
+  "FIRE_ON_WATER": "本人属火而字形属水",
+  "HAS_GRASS": "字带草头",
+  "HAS_VERTICAL": "字中有竖画",
+  "CHAR_STAR": "所写为「星」",
+  "HAS_CROSS": "字中含「十」"
+ },
+ "match": {
+  "MH-REN-P-072": {
+   "any": [
+    "NO_HOOK"
+   ]
+  },
+  "MH-REN-P-006": {
+   "any": [
+    "BROKEN",
+    "HAS_NIU"
+   ]
+  },
+  "MH-REN-P-007": {
+   "any": [
+    "HAS_BAMBOO",
+    "LOOSE"
+   ]
+  },
+  "MH-REN-P-062": {
+   "any": [
+    "MAN_IN_FRAME"
+   ]
+  },
+  "MH-REN-P-087": {
+   "any": [
+    "GOD_BAIHU"
+   ]
+  },
+  "MH-REN-P-008": {
+   "any": [
+    "FIRE_ON_WATER",
+    "HAS_GRASS"
+   ]
+  },
+  "MH-REN-P-065": {
+   "any": [
+    "GOD_BAIHU"
+   ]
+  },
+  "MH-REN-P-013": {
+   "any": [
+    "JOINED",
+    "SPACED"
+   ]
+  },
+  "MH-REN-P-014": {
+   "any": [
+    "HAS_VERTICAL"
+   ]
+  },
+  "MH-REN-P-031": {
+   "any": [
+    "CHAR_STAR"
+   ]
+  },
+  "MH-REN-P-039": {
+   "any": [
+    "HAS_CROSS"
+   ]
+  },
+  "MH-REN-P-040": {
+   "any": [
+    "MANY_DOTS"
+   ]
+  },
+  "MH-REN-P-088": {
+   "any": [
+    "GOD_XUANWU"
+   ]
+  }
+ },
+ "texts": {
+  "MH-REN-P-013": "问六甲时，字画粘连主生产较顺利；字画断开主过程有惊扰，宜加强照护。",
+  "MH-REN-P-026": "兑位不足，旧说失物与妻妾有关，被带金饰的人带走。",
+  "MH-REN-P-025": "坤位上有一钩，旧说失物被奴婢偷去，不易寻回。",
+  "MH-REN-P-040": "字中点多，旧说其人放纵好色、漂荡不定。",
+  "MH-REN-P-095": "例如用「子」字求子，要防日建逢女。",
+  "MH-REN-P-006": "问官事时，字画破碎，或写出牛字，主有杖责、牢狱之忧。"
+ },
+ "notes": {
+  "CAREER": [
+   "MH-REN-C-193",
+   "MH-REN-C-213"
+  ],
+  "GENERAL": [
+   "MH-REN-C-196",
+   "MH-REN-C-199",
+   "MH-REN-C-016",
+   "MH-REN-P-036",
+   "MH-REN-D-062"
+  ],
+  "TRAVELER": [
+   "MH-REN-C-216"
+  ],
+  "LOST_ITEM": [
+   "MH-REN-P-026",
+   "MH-REN-P-025"
+  ],
+  "MARRIAGE": [
+   "MH-REN-P-095"
+  ],
+  "HOUSEHOLD": [
+   "MH-REN-P-037",
+   "MH-REN-P-038",
+   "MH-REN-P-042"
+  ],
+  "CHILDBIRTH": []
+ },
+ "topics": [
+  {
+   "code": "VISIT",
+   "title": "访人",
+   "categories": [],
+   "core": "VISIT"
+  },
+  {
+   "code": "CHILDBIRTH",
+   "title": "六甲",
+   "categories": [
+    "六甲"
+   ],
+   "core": null
+  }
+ ],
+ "healthNotice": "健康专题列出古籍中的病症断语与调养倾向，仅供文化研习。内容不是医学诊断或建议，身体不适请及时就医。",
+ "extra": [
+  {
+   "id": "SUP-CZ-009",
+   "anchor": "MH-REN-P-009",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "金笔多主心肺痰膈之疾",
+   "text": "问病时金笔偏多，主心肺、痰膈一类脏腑不适，宜留意呼吸与胸部调养。",
+   "level": "CAUTION",
+   "quote": "金筆多心肺痰膈臟腑疾",
+   "page": 33
+  },
+  {
+   "id": "SUP-CZ-010",
+   "anchor": "MH-REN-P-010",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "水笔多主心气或泻痢吐呕",
+   "text": "问病时水笔偏多，主心气方面的不适，宜调养心气。同页又说水笔多可见泻痢吐呕，宜留意脾胃。",
+   "level": "CAUTION",
+   "quote": "水筆多心氣疾",
+   "page": 33
+  },
+  {
+   "id": "SUP-CZ-011",
+   "anchor": "MH-REN-P-011",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "火笔多主潮热伤寒时气",
+   "text": "火笔偏多，主潮热、伤寒、时气一类病象，宜注意寒热调护。",
+   "level": "CAUTION",
+   "quote": "火筆潮熱傷寒時行",
+   "page": 33
+  },
+  {
+   "id": "SUP-CZ-012",
+   "anchor": "MH-REN-P-012",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "土笔多主脾胃疮疾",
+   "text": "土笔偏多，主脾胃兼疮疡一类不适，宜调养脾胃。",
+   "level": "CAUTION",
+   "quote": "土筆多脾胃兼瘡疾",
+   "page": 33
+  },
+  {
+   "id": "SUP-CZ-044",
+   "anchor": "MH-REN-P-044",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "画多主心胁脾胃之疾，木多主心气之疾",
+   "text": "笔画多，主心胁、脾胃方面宜调养；木笔多，主心气方面宜调养，晚年尤其要注意。",
+   "level": "CAUTION",
+   "quote": "畫多者必有心脇脾胃之疾木多有心氣之疾晚年見之",
+   "page": 67
+  },
+  {
+   "id": "SUP-CZ-070",
+   "anchor": "MH-REN-P-070",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "病在木而被金伤，六神不动则无妨",
+   "text": "问病而木被金伤，若六神不动，终究无大妨碍。只作病情倾向，宜调养。",
+   "level": "MIXED",
+   "quote": "人病在林木被金傷六神不動畢竟無妨",
+   "page": 77
+  },
+  {
+   "id": "SUP-CZ-101",
+   "topic": "GENERAL",
+   "chapter": "指迷賦",
+   "contentCategories": [
+    "DEATH_DATE"
+   ],
+   "title": "乾坤笔破亏",
+   "text": "旧说以乾笔、坤笔分指父母：坤笔破主母早亡，乾笔亏主父先逝。",
+   "level": "CAUTION",
+   "quote": "母早亡兮坤筆乃破，父先逝兮乾筆乃虧",
+   "page": 4
+  },
+  {
+   "id": "SUP-CZ-102",
+   "topic": "GENERAL",
+   "chapter": "指迷賦",
+   "contentCategories": [
+    "KIN_HARM"
+   ],
+   "title": "金命逢火笔",
+   "text": "旧说属金命的人写字逢火笔，主克陷妻儿。",
+   "level": "CAUTION",
+   "quote": "金命相逢火筆，剋陷妻兒",
+   "page": 4
+  },
+  {
+   "id": "SUP-CZ-103",
+   "topic": "GENERAL",
+   "chapter": "花押賦",
+   "contentCategories": [
+    "DEATH_DATE"
+   ],
+   "title": "无天有地与有天无地",
+   "text": "旧说字的上部缺损主父早刑，下部缺损主母先化。",
+   "level": "CAUTION",
+   "quote": "無天有地兮父早刑，有天無地兮母先化",
+   "page": 10
+  },
+  {
+   "id": "SUP-CZ-104",
+   "topic": "MARRIAGE",
+   "chapter": "花押賦",
+   "contentCategories": [
+    "KIN_HARM"
+   ],
+   "title": "玄武克身",
+   "text": "旧说玄武克身，主妨妻害子。",
+   "level": "CAUTION",
+   "quote": "玄武克身妨妻害子",
+   "page": 10
+  },
+  {
+   "id": "SUP-CZ-105",
+   "topic": "HEALTH",
+   "chapter": "筆畫長短",
+   "contentCategories": [
+    "DEATH_DATE"
+   ],
+   "title": "吉字上部写作土",
+   "text": "旧说把「吉」字上部写成「土」，成口在土下之形，问病主死。",
+   "level": "CAUTION",
+   "quote": "如作土字，乃口在下，問病必死",
+   "page": 30
+  },
+  {
+   "id": "SUP-CZ-106",
+   "topic": "HEALTH",
+   "chapter": "筆畫長短",
+   "contentCategories": [
+    "HEALTH"
+   ],
+   "title": "常字上部写作小",
+   "text": "旧说「常」字上部写成「小」，只主家中小孩有灾，不算大害。",
+   "level": "CAUTION",
+   "quote": "如常字上作小字，只是主家內小口災，略不為大害",
+   "page": 30
+  },
+  {
+   "id": "SUP-CZ-107",
+   "topic": "MARRIAGE",
+   "chapter": "字画断法",
+   "contentCategories": [
+    "FEMALE_NEGATIVE"
+   ],
+   "title": "字画不正",
+   "text": "旧说妇人写来的字画不正，便断为偏室。",
+   "level": "CAUTION",
+   "quote": "凡婦人寫來字畫不正者必是偏室",
+   "page": 67
+  },
+  {
+   "id": "SUP-CZ-108",
+   "topic": "HOUSEHOLD",
+   "chapter": "字画断法",
+   "contentCategories": [
+    "DISASTER"
+   ],
+   "title": "破器添砚水",
+   "text": "旧说写字时用破损的器具添砚水，主家破人亡。",
+   "level": "CAUTION",
+   "quote": "或寫字用破器添硯水，家破人亡",
+   "page": 67
+  }
+ ]
+}

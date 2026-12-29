@@ -26,6 +26,42 @@ public class XiaoLiuRenEngine {
     private final XlrRules rules;
     private final XlrTopics topics;
     private final XlrFate fate;
+    private final Map<Integer, List<Conclusion>> extra = new HashMap<>();
+
+    /** 仅在 Spring 容器中启用补录内容。 */
+    @org.springframework.beans.factory.annotation.Autowired
+    void enableSupplement() {
+        for (JsonNode r : com.foresight.output.ContentCatalog.INSTANCE.file("xiaoliuren")) {
+            String t = r.path("text").asText();
+            extra.computeIfAbsent(r.path("anchor").asInt(), k -> new ArrayList<>())
+                    .add(new Conclusion(r.path("title").asText(), t, t, r.path("polarity").asText(), List.of("补充旧说"), List.of(cite(r.get("citation")))));
+        }
+    }
+
+    private List<Conclusion> withExtra(List<Conclusion> in) {
+        if (extra.isEmpty() || in == null) return in;
+        List<Conclusion> out = new ArrayList<>();
+        Set<Integer> done = new HashSet<>();
+        for (Conclusion c : in) {
+            out.add(c);
+            if (c.citations() != null) for (Cite k : c.citations())
+                if (extra.containsKey(k.lineStart()) && done.add(k.lineStart())) out.addAll(extra.get(k.lineStart()));
+        }
+        return out;
+    }
+
+    public DivineResult divine(DivineRequest req) {
+        DivineResult r = cast(req);
+        if (extra.isEmpty()) return r;
+        List<Cell> cells = r.cells().stream().map(c -> new Cell(c.palaceIndex(), c.palace(), c.element(), c.elementLabel(), c.yinYang(),
+                c.fortune(), c.branch(), c.branchElement(), c.zodiac(), c.relative(), c.god(), c.star(), c.starElement(),
+                c.starRelation(), c.starRelationText(), c.direction(), c.fineDirection(), c.dayPalace(), c.hourPalace(), c.self(),
+                c.yongShen(), c.starRole(), c.branchRole(), c.palaceRole(), withExtra(c.readings()))).toList();
+        List<Section> sections = r.sections().stream().map(s -> new Section(s.key(), s.title(), withExtra(s.conclusions()))).toList();
+        return new DivineResult(r.mode(), r.modeName(), r.topic(), r.topicName(), r.gender(), r.question(), r.moment(), r.birth(),
+                r.steps(), r.reverse(), r.dayPalace(), r.hourPalace(), r.selfPalace(), r.yongShenPalace(), cells, r.relations(),
+                r.summary(), sections, r.methodCitations(), r.notes(), r.ruleVersion());
+    }
 
     public XiaoLiuRenEngine(XlrRules rules) {
         this.rules = rules;
@@ -220,7 +256,7 @@ public class XiaoLiuRenEngine {
 
     // ---------------------------------------------------------------- divine
 
-    public DivineResult divine(DivineRequest req) {
+    private DivineResult cast(DivineRequest req) {
         if (req == null || req.mode() == null) throw ApiException.invalid("mode", "请选择起课方式");
         if (req.question() != null && req.question().length() > 100) throw ApiException.invalid("question", "所问之事不超过 100 字");
         if (req.mode() == Mode.FATE) return fate(req);

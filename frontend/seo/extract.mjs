@@ -70,7 +70,31 @@ export function extract() {
     gods: Object.fromEntries(Object.entries(gods.table).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([a, b]) => [a, fixGod(b)]))])),
     hidden: Object.fromEntries(Object.entries(hidden).map(([k, v]) => [k, v.map((x) => x.gan)])),
     relations: { he: rel.HE, liuhe: rel.LIUHE, sanhe: rel.SANHE, sanhui: rel.SANHUI, chong: rel.CHONG },
+    supplement: supplement(),
   }
+}
+
+// 古籍导读页附带的旧说摘录，按标题从 rules/content 选取。
+const SUPPLEMENT = {
+  yuanhaiziping: ['bazi', ['日德', '日贵', '魁罡', '时上金神', '小儿有关无煞', '旧说男重见']],
+  sanmingtonghui: ['sanming', ['天乙贵人', '驿马', '将星', '华盖', '小儿九岁关', '木被金伤']],
+  qiongtongbaojian: ['qiongtong', ['木局无庚主鳏独僧道', '庚多无丁主残疾']],
+  meihuayishu: ['meihua', ['乾卦秋占生贵子', '乾卦夏占家宅']],
+  zengshanbuyi: ['liuyao', ['六合占胎产', '勾陈鬼克世']],
+  bushizhengzong: ['liuyao', ['天喜吉星', '兄弟持世好赌']],
+}
+function supplement() {
+  const categories = json('content/categories.json').categories.map((c) => c.key)
+  const books = {}
+  for (const [slug, [file, titles]] of Object.entries(SUPPLEMENT)) {
+    const all = json('content/' + file + '.json')
+    books[slug] = titles.map((t) => {
+      const r = all.find((x) => x.title === t && !x.modern)
+      if (!r) throw new Error('旧说摘录不存在：' + t)
+      return { title: r.title, text: r.text, categories: r.contentCategories }
+    })
+  }
+  return { categories, books }
 }
 
 const serialize = () => JSON.stringify(extract(), null, 1) + '\n'
