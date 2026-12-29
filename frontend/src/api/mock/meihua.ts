@@ -11,7 +11,7 @@ import ruleData from './meihua/rules.json'
  * 并从 401 条规则中按条件匹配断语。仅在 import.meta.env.DEV 且 Mock 模式下由 ./index 动态加载。
  */
 
-export const MEIHUA_VERSION = '1.0.0'
+export const MEIHUA_VERSION = '1.1.0'
 export const MEIHUA_DISCLAIMER = '以上内容为「知微札记」依据《梅花易数》整理的传统历法与古籍研习笔记，仅供文化研究与学习参考，不构成对现实事项的预测或建议。'
 
 type Code = T.MeihuaTrigramCode

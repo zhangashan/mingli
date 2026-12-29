@@ -9,7 +9,7 @@ import java.util.*;
 
 /** 已通过校验的梅花易数规则库与索引。 */
 public final class MeihuaRuleSet {
-    public static final String VERSION = "meihua-1.0.0";
+    public static final String VERSION = "meihua-1.1.0";
     static final List<String> CODES = List.of("QIAN", "DUI", "LI", "ZHEN", "XUN", "KAN", "GEN", "KUN");
     static final List<String> ELEMENTS = List.of("WOOD", "FIRE", "EARTH", "METAL", "WATER");
     static final List<String> RELATIONS = List.of("TI_KE_YONG", "YONG_KE_TI", "TI_SHENG_YONG", "YONG_SHENG_TI", "BI_HE");

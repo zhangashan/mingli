@@ -222,7 +222,7 @@ public class MeihuaEngine {
         return caster.cast("cm_char_count", Map.of("charCount", n));
     }
 
-    private static boolean ignorable(char c) {
+    static boolean ignorable(char c) {
         if (Character.isWhitespace(c) || Character.isSpaceChar(c)) return true;
         return switch (Character.getType(c)) {
             case Character.CONNECTOR_PUNCTUATION, Character.DASH_PUNCTUATION, Character.START_PUNCTUATION, Character.END_PUNCTUATION,
@@ -263,6 +263,17 @@ public class MeihuaEngine {
         if (t.getYear() < CalendarEngine.MIN_YEAR || t.getYear() > CalendarEngine.MAX_YEAR)
             throw new ApiException(ErrorCode.INVALID_DATE, "年份超出支持范围（1900–2100）");
         return t.truncatedTo(ChronoUnit.SECONDS);
+    }
+
+    /** 供测字复用同一历法口径。 */
+    static Moment momentAt(String datetime, LocalDateTime now, List<String> notes) {
+        Moment m = new Moment();
+        String dt = clean(datetime);
+        LocalDateTime t = dt == null ? now.truncatedTo(ChronoUnit.SECONDS) : parseTime(dt);
+        LocalDate d = t.getHour() == 23 ? t.toLocalDate().plusDays(1) : t.toLocalDate();
+        if (t.getHour() == 23) notes.add("23 时后属次日子时，日辰按次日计。");
+        fill(m, d, t);
+        return m;
     }
 
     private static Moment moment(DivineRequest req, LocalDateTime now, List<String> notes) {

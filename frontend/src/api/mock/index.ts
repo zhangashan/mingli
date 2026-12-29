@@ -11,6 +11,7 @@ import { handleT25, mockExtras } from './t25'
 import { ensureAdminSeed, handleAdmin, mockSiteConfig } from './admin'
 import { SANMING_VERSION, mockSanming, mockSanmingTopics } from './sanming'
 import { LiuyaoMockError, mockLiuyaoDivine, mockLiuyaoReference, mockLiuyaoTopics, mockLiuyaoVersion } from './liuyao'
+import { mockCeziDivine, mockCeziMeta } from './cezi'
 import { MeihuaMockError, mockMeihuaDivine, mockMeihuaTopics, mockMeihuaTrigrams, mockMeihuaVersion } from './meihua'
 
 interface MockUser extends T.UserMe { password: string; defaultProfileId: number | null; registerDeviceId?: string | null; phoneRaw?: string | null; cancelled?: boolean; cancelReason?: string }
@@ -220,6 +221,8 @@ function handle(db: Db, method: string, path: string, body: any, q: Record<strin
   if (path === '/xiaoliuren/meta') return mockXlrMeta()
   if (path === '/xiaoliuren/divine') return mockXlrDivine(body as T.XlrRequest)
   if (path === '/xiaoliuren/strokes') return mockXlrStrokes(String(q.text ?? ''))
+  if (path === '/meihua/cezi/meta') return mockCeziMeta()
+  if (path === '/meihua/cezi' && method === 'POST') return mockCeziDivine(body as { text?: string; topic?: string })
   if (path === '/meihua/divine' && method === 'POST') return mockMeihuaDivine(body as T.MeihuaRequest)
   if (path === '/meta/meihua/version') return mockMeihuaVersion()
   if (path === '/meta/meihua/topics') return mockMeihuaTopics()

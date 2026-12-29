@@ -1,0 +1,929 @@
+{
+  "ruleSetVersion": "1.0.0",
+  "description": "测字集成配置：专题映射、可选项、字形派生约定、对外取舍与白话修订。三份规则原件保持不变。",
+  "withheld": {
+    "MH-REN-C-188": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-189": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-190": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-191": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-192": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-193": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-194": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-195": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-196": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-197": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-198": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-199": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-211": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-212": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-213": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-214": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-215": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-216": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-217": "属神煞类名目或依赖该类名目",
+    "MH-REN-C-218": "属神煞类名目或依赖该类名目",
+    "MH-REN-D-062": "属神煞类名目或依赖该类名目",
+    "MH-REN-P-072": "属神煞类名目或依赖该类名目",
+    "MH-REN-P-006": "涉及刑狱、杖责断语",
+    "MH-REN-P-007": "涉及刑狱、杖责断语",
+    "MH-REN-P-062": "涉及刑狱、杖责断语",
+    "MH-REN-P-087": "涉及刑狱、杖责断语",
+    "MH-REN-P-008": "涉及灾祸断语",
+    "MH-REN-P-065": "涉及灾祸断语",
+    "MH-REN-P-013": "推断孕产或胎儿性别",
+    "MH-REN-P-014": "推断孕产或胎儿性别",
+    "MH-REN-P-026": "原文以家属为失物线索",
+    "MH-REN-P-095": "说明涉及求子，引文亦不完整",
+    "MH-REN-P-025": "原文称被身边人取走，涉旧式身份称谓",
+    "MH-REN-P-031": "问病断语过重",
+    "MH-REN-P-036": "凭笔画贬损人格",
+    "MH-REN-P-037": "涉及六亲刑克",
+    "MH-REN-P-038": "涉及六亲刑克",
+    "MH-REN-P-039": "涉及六亲刑克",
+    "MH-REN-P-042": "涉及六亲刑克",
+    "MH-REN-P-040": "原文含贬语",
+    "MH-REN-P-088": "涉盗贼断语",
+    "MH-REN-C-016": "提及驿马一类名目"
+  },
+  "rewrites": {
+    "MH-REN-P-009": {
+      "title": "金笔偏多，宜留意呼吸调养",
+      "text": "旧说中，金笔偏多时联想到心肺一类。只作调养倾向提示：平时可留意呼吸顺畅，劳逸适度。"
+    },
+    "MH-REN-P-010": {
+      "title": "水笔偏多，宜调养心气",
+      "text": "旧说中，水笔偏多时联想到心气。只作调养倾向提示：宜静心安神，作息规律。"
+    },
+    "MH-REN-P-011": {
+      "title": "火笔偏多，宜注意寒热调护",
+      "text": "旧说中，火笔偏多时联想到寒热。只作调养倾向提示：随季节增减衣物，注意寒热调护。"
+    },
+    "MH-REN-P-012": {
+      "title": "土笔偏多，宜调养脾胃",
+      "text": "旧说中，土笔偏多时联想到脾胃。只作调养倾向提示：饮食有节，留意脾胃调养。"
+    },
+    "MH-REN-P-044": {
+      "title": "画多或木多，宜留意调养",
+      "text": "旧说中，笔画多或木笔多时，都提醒留意身心调养。"
+    },
+    "MH-REN-P-070": {
+      "title": "六神安静，宜安心调养",
+      "text": "旧说把木受金制而六神不动视为较为平稳，取安心调养之意。"
+    },
+    "MH-REN-P-005": {
+      "text": "左边偏旁较长，主男方愿意而女方未肯；右边偏旁较长，主女方愿意而男方未必。"
+    },
+    "MH-REN-P-021": {
+      "title": "一点当先或笔画相粘，事可顺遂",
+      "text": "一点在前、没有阻塞，事情可成；所写之字相粘而伶俐，主得人相助。点多则事情不易消减。"
+    },
+    "MH-REN-P-030": {
+      "text": "写喜字来问，未必就是喜，因其下有吉字之脚；写庆字来问，也未必就是庆，因其下有忧字之脚。这是反体看法。"
+    },
+    "MH-REN-P-032": {
+      "text": "文人不宜以武字来占，武人不宜以文字来占。所写之字与本人身份不相应时，断语要打折扣。"
+    },
+    "MH-REN-P-046": {
+      "text": "见到「发」字的字头，主将来可以发财。"
+    },
+    "MH-REN-P-078": {
+      "text": "与用神相生的为吉，克用神的为凶。"
+    },
+    "MH-REN-P-084": {
+      "text": "末笔属朱雀，主公事有着落。"
+    },
+    "MH-REN-P-099": {
+      "text": "土多则财厚，人亦赖土而生。"
+    },
+    "MH-REN-P-016": {
+      "title": "笔画相粘，所谋可成"
+    },
+    "MH-REN-D-063": {
+      "title": "糸旁取象",
+      "text": "歌诀以丝线缠绊取象，说办事多有牵延。"
+    },
+    "MH-REN-D-066": {
+      "title": "人旁取象"
+    },
+    "MH-REN-D-067": {
+      "title": "走之底取象"
+    },
+    "MH-REN-D-069": {
+      "title": "两点水取象",
+      "text": "旁有两点的字，歌诀借冰旁取凝滞之意。"
+    },
+    "MH-REN-D-070": {
+      "title": "户、尸旁取象"
+    },
+    "MH-REN-D-072": {
+      "title": "示旁、衣旁取象"
+    },
+    "MH-REN-D-073": {
+      "title": "疋底取象"
+    },
+    "MH-REN-D-074": {
+      "title": "欠旁取象"
+    },
+    "MH-REN-D-075": {
+      "title": "禾旁取象"
+    },
+    "MH-REN-D-076": {
+      "title": "耳旁取象"
+    },
+    "MH-REN-D-068": {
+      "title": "弓旁取象"
+    },
+    "MH-REN-D-064": {
+      "title": "右耳旁取象"
+    },
+    "MH-REN-D-071": {
+      "title": "左耳旁取象"
+    },
+    "MH-REN-D-187": {
+      "title": "清晰的点属水",
+      "text": "注文引「有点笔清皆作水」，说清晰的点属水。"
+    },
+    "MH-REN-D-029": {
+      "title": "香字"
+    }
+  },
+  "topics": [
+    {
+      "code": "GENERAL",
+      "title": "综合",
+      "categories": [],
+      "core": null,
+      "notes": [
+        "MH-REN-C-011",
+        "MH-REN-P-079",
+        "MH-REN-P-090"
+      ]
+    },
+    {
+      "code": "PLANNING",
+      "title": "求谋",
+      "categories": [
+        "求谋"
+      ],
+      "core": null,
+      "notes": [
+        "MH-REN-P-094",
+        "MH-REN-C-010"
+      ]
+    },
+    {
+      "code": "WEALTH",
+      "title": "求财",
+      "categories": [
+        "求财"
+      ],
+      "core": "WEALTH",
+      "notes": [
+        "MH-REN-P-060",
+        "MH-REN-P-064"
+      ]
+    },
+    {
+      "code": "CAREER",
+      "title": "功名学业",
+      "categories": [
+        "功名",
+        "官贵"
+      ],
+      "core": "CAREER",
+      "notes": [
+        "MH-REN-P-098",
+        "MH-REN-P-101"
+      ]
+    },
+    {
+      "code": "MARRIAGE",
+      "title": "婚恋",
+      "categories": [
+        "婚姻"
+      ],
+      "core": "MARRIAGE",
+      "notes": [
+        "MH-REN-C-100"
+      ]
+    },
+    {
+      "code": "HOUSEHOLD",
+      "title": "家宅",
+      "categories": [
+        "家宅"
+      ],
+      "core": null,
+      "notes": [
+        "MH-REN-C-154",
+        "MH-REN-P-093"
+      ]
+    },
+    {
+      "code": "TRAVELER",
+      "title": "出行行人",
+      "categories": [
+        "行人"
+      ],
+      "core": "TRAVELER",
+      "notes": [
+        "MH-REN-P-086",
+        "MH-REN-P-054"
+      ]
+    },
+    {
+      "code": "LOST_ITEM",
+      "title": "失物",
+      "categories": [
+        "失物"
+      ],
+      "core": null,
+      "notes": [
+        "MH-REN-P-023",
+        "MH-REN-P-024",
+        "MH-REN-P-027"
+      ]
+    },
+    {
+      "code": "DISPUTE",
+      "title": "纠纷",
+      "categories": [
+        "词讼"
+      ],
+      "core": "DISPUTE",
+      "notes": [
+        "MH-REN-P-066",
+        "MH-REN-P-085",
+        "MH-REN-P-053"
+      ]
+    },
+    {
+      "code": "HEALTH",
+      "title": "健康调养",
+      "categories": [
+        "疾病"
+      ],
+      "core": null,
+      "notes": [
+        "MH-REN-P-070"
+      ],
+      "health": true
+    }
+  ],
+  "healthNotice": "健康调养专题只按古籍取象整理调养倾向，原文中的病症断语不逐字列出。内容不是医学诊断或建议，身体不适请及时就医。",
+  "generalNotes": [
+    "MH-REN-C-103",
+    "MH-REN-C-206",
+    "MH-REN-C-241"
+  ],
+  "features": {
+    "JOINED": "笔画相连",
+    "SPACED": "字形疏朗",
+    "UNEVEN_SIDES": "高低不齐",
+    "NEAT": "书写端正",
+    "LOOSE": "书写潦草",
+    "BROKEN": "笔画有缺损",
+    "INCOMPLETE": "字未写全",
+    "STURDY": "笔力刚健",
+    "REFINED": "书写清秀",
+    "PAIRED_VERTICALS": "竖画恰为两道",
+    "LONG_LOWER": "下部笔画多于上部",
+    "EL_METAL": "字形五行属金",
+    "EL_WATER": "字形五行属水",
+    "EL_FIRE": "字形五行属火",
+    "EL_EARTH": "字形五行属土",
+    "EL_WOOD": "字形五行属木",
+    "FEW_STROKES": "全字不超过 5 画",
+    "MANY_STROKES": "全字 16 画以上",
+    "DOT_HEAVY_VERTICAL": "竖画与点都偏多（估算）",
+    "MANY_DOTS": "点画 4 个以上（估算）",
+    "MANY_VERTICALS": "竖画 4 道以上（估算）",
+    "HAS_MAN_START": "字首为人或亻",
+    "CHAR_LAI": "所写为「来」",
+    "CHAR_XING": "所写为「行」",
+    "HAS_YAN": "字中含「言」",
+    "HEAD_DOT": "首笔为点",
+    "HAS_SHI": "字中含「失」",
+    "NEAT_METAL": "字形属金且书写端正",
+    "LIGHT_WOOD": "字形属木且书写轻快",
+    "CHAR_XI": "所写为「喜」",
+    "CHAR_QING": "所写为「庆」",
+    "CHAR_KOU": "所写为「口」",
+    "ENCLOSED": "全包围结构",
+    "TOP_BO": "字首为「癶」",
+    "THREE_TIERS": "字形可分上中下三段",
+    "TOP_SHI": "字首为「士」",
+    "BOT_WEN": "字脚为「文」",
+    "BOT_WEAPON": "字脚为「干」「戈」",
+    "HAS_THREE_DOTS": "带三点水",
+    "SYMMETRIC": "字可平分",
+    "LIGHT": "书写轻快"
+  },
+  "practiceMatch": {
+    "MH-REN-P-001": {
+      "any": [
+        "JOINED",
+        "PAIRED_VERTICALS"
+      ]
+    },
+    "MH-REN-P-002": {
+      "any": [
+        "SPACED",
+        "UNEVEN_SIDES"
+      ]
+    },
+    "MH-REN-P-003": {
+      "any": [
+        "NEAT",
+        "LONG_LOWER"
+      ]
+    },
+    "MH-REN-P-004": {
+      "any": [
+        "BROKEN"
+      ]
+    },
+    "MH-REN-P-005": {
+      "any": [
+        "UNEVEN_SIDES"
+      ]
+    },
+    "MH-REN-P-009": {
+      "any": [
+        "EL_METAL"
+      ]
+    },
+    "MH-REN-P-010": {
+      "any": [
+        "EL_WATER"
+      ]
+    },
+    "MH-REN-P-011": {
+      "any": [
+        "EL_FIRE"
+      ]
+    },
+    "MH-REN-P-012": {
+      "any": [
+        "EL_EARTH"
+      ]
+    },
+    "MH-REN-P-015": {
+      "any": [
+        "SPACED"
+      ]
+    },
+    "MH-REN-P-016": {
+      "any": [
+        "JOINED"
+      ]
+    },
+    "MH-REN-P-018": {
+      "any": [
+        "NEAT",
+        "UNEVEN_SIDES",
+        "LOOSE"
+      ]
+    },
+    "MH-REN-P-019": {
+      "any": [
+        "FEW_STROKES",
+        "DOT_HEAVY_VERTICAL"
+      ]
+    },
+    "MH-REN-P-020": {
+      "any": [
+        "HAS_MAN_START",
+        "CHAR_LAI",
+        "CHAR_XING",
+        "HAS_YAN"
+      ]
+    },
+    "MH-REN-P-021": {
+      "any": [
+        "HEAD_DOT",
+        "JOINED",
+        "MANY_DOTS"
+      ]
+    },
+    "MH-REN-P-022": {
+      "any": [
+        "HAS_SHI"
+      ]
+    },
+    "MH-REN-P-028": {
+      "any": [
+        "NEAT_METAL",
+        "LIGHT_WOOD"
+      ]
+    },
+    "MH-REN-P-030": {
+      "any": [
+        "CHAR_XI",
+        "CHAR_QING"
+      ]
+    },
+    "MH-REN-P-033": {
+      "any": [
+        "STURDY"
+      ]
+    },
+    "MH-REN-P-034": {
+      "any": [
+        "INCOMPLETE"
+      ]
+    },
+    "MH-REN-P-035": {
+      "all": [
+        "NEAT"
+      ]
+    },
+    "MH-REN-P-043": {
+      "any": [
+        "MANY_VERTICALS"
+      ]
+    },
+    "MH-REN-P-044": {
+      "any": [
+        "MANY_STROKES",
+        "EL_WOOD"
+      ]
+    },
+    "MH-REN-P-045": {
+      "any": [
+        "CHAR_KOU",
+        "ENCLOSED"
+      ]
+    },
+    "MH-REN-P-046": {
+      "any": [
+        "TOP_BO"
+      ]
+    },
+    "MH-REN-P-047": {
+      "any": [
+        "THREE_TIERS"
+      ]
+    },
+    "MH-REN-P-048": {
+      "any": [
+        "TOP_SHI",
+        "BOT_WEN"
+      ]
+    },
+    "MH-REN-P-049": {
+      "any": [
+        "BOT_WEAPON"
+      ]
+    },
+    "MH-REN-P-050": {
+      "any": [
+        "HAS_THREE_DOTS"
+      ]
+    },
+    "MH-REN-P-061": {
+      "any": [
+        "SYMMETRIC"
+      ]
+    },
+    "MH-REN-P-071": {
+      "any": [
+        "ENCLOSED"
+      ]
+    },
+    "MH-REN-P-073": {
+      "any": [
+        "JOINED"
+      ]
+    },
+    "MH-REN-P-077": {
+      "any": [
+        "INCOMPLETE"
+      ]
+    },
+    "MH-REN-P-091": {
+      "any": [
+        "LOOSE",
+        "REFINED"
+      ]
+    },
+    "MH-REN-P-099": {
+      "any": [
+        "EL_EARTH"
+      ]
+    }
+  },
+  "styles": [
+    {
+      "code": "NEAT",
+      "label": "端正",
+      "tags": [
+        "UPRIGHT",
+        "NEAT"
+      ],
+      "features": [
+        "NEAT"
+      ]
+    },
+    {
+      "code": "STEADY",
+      "label": "稳重",
+      "tags": [
+        "STEADY",
+        "DISTINCT"
+      ],
+      "features": []
+    },
+    {
+      "code": "REFINED",
+      "label": "清秀",
+      "tags": [
+        "CLEAR_REFINED",
+        "WELL_WRITTEN"
+      ],
+      "features": [
+        "REFINED"
+      ]
+    },
+    {
+      "code": "VIGOROUS",
+      "label": "刚健",
+      "tags": [
+        "VIGOROUS",
+        "SPIRITED"
+      ],
+      "features": [
+        "STURDY"
+      ]
+    },
+    {
+      "code": "LIGHT",
+      "label": "轻快",
+      "tags": [
+        "LIGHT_QUICK"
+      ],
+      "forms": [],
+      "features": [
+        "LIGHT"
+      ]
+    },
+    {
+      "code": "ROUND",
+      "label": "圆润",
+      "tags": [
+        "ROUND_CLEAN"
+      ],
+      "features": []
+    },
+    {
+      "code": "CURSIVE",
+      "label": "连笔草书",
+      "tags": [
+        "FLYING_CURSIVE"
+      ],
+      "defects": [
+        "CURSIVE"
+      ],
+      "forms": [
+        "SERPENTINE"
+      ],
+      "features": [
+        "JOINED"
+      ]
+    },
+    {
+      "code": "UNEVEN",
+      "label": "高低不齐",
+      "tags": [
+        "UNEVEN_HEIGHT"
+      ],
+      "features": [
+        "UNEVEN_SIDES"
+      ]
+    },
+    {
+      "code": "LOOSE",
+      "label": "潦草",
+      "tags": [
+        "HASTY"
+      ],
+      "forms": [
+        "TANGLED"
+      ],
+      "features": [
+        "LOOSE"
+      ]
+    },
+    {
+      "code": "BROKEN",
+      "label": "笔画有缺损",
+      "tags": [
+        "BROKEN"
+      ],
+      "features": [
+        "BROKEN"
+      ]
+    }
+  ],
+  "spacings": [
+    {
+      "code": "JOINED",
+      "label": "笔画相连",
+      "tags": [
+        "CONTINUOUS"
+      ],
+      "features": [
+        "JOINED"
+      ]
+    },
+    {
+      "code": "SPACED",
+      "label": "稀疏开阔",
+      "features": [
+        "SPACED"
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "code": "SLENDER",
+      "label": "瘦长"
+    },
+    {
+      "code": "SQUARE",
+      "label": "方正"
+    },
+    {
+      "code": "PLUMP",
+      "label": "丰满"
+    },
+    {
+      "code": "STURDY",
+      "label": "敦厚"
+    },
+    {
+      "code": "TAPERED_TOP",
+      "label": "上尖下阔"
+    }
+  ],
+  "omens": [
+    {
+      "code": "HAPPY_TALK",
+      "label": "闻欢声笑语",
+      "kind": "heard"
+    },
+    {
+      "code": "SAD_TALK",
+      "label": "闻忧愁言语",
+      "kind": "heard"
+    },
+    {
+      "code": "MAGPIE",
+      "label": "闻喜鹊声",
+      "kind": "heard"
+    },
+    {
+      "code": "ROOSTER",
+      "label": "闻鸡鸣",
+      "kind": "heard"
+    },
+    {
+      "code": "HORSE",
+      "label": "闻马嘶",
+      "kind": "heard"
+    },
+    {
+      "code": "QING",
+      "label": "闻敲击声",
+      "kind": "heard"
+    },
+    {
+      "code": "WATER",
+      "label": "闻水声",
+      "kind": "heard"
+    },
+    {
+      "code": "BREAKING",
+      "label": "闻破碎声",
+      "kind": "heard"
+    },
+    {
+      "code": "FLOWER_CARRIED",
+      "label": "见人持花",
+      "kind": "seen"
+    },
+    {
+      "code": "WINE_CARRIED",
+      "label": "见人携酒",
+      "kind": "seen"
+    },
+    {
+      "code": "FRUIT",
+      "label": "见到果子",
+      "kind": "seen"
+    },
+    {
+      "code": "PAINTING",
+      "label": "见到图画",
+      "kind": "seen"
+    },
+    {
+      "code": "FISH",
+      "label": "见到鱼",
+      "kind": "seen"
+    },
+    {
+      "code": "PEAR",
+      "label": "见到梨",
+      "kind": "seen"
+    },
+    {
+      "code": "SEAL",
+      "label": "见到印章",
+      "kind": "seen"
+    },
+    {
+      "code": "SCALE",
+      "label": "见到秤",
+      "kind": "seen"
+    },
+    {
+      "code": "BROKEN_VESSEL",
+      "label": "见破损器物",
+      "kind": "seen"
+    },
+    {
+      "code": "CLEAR",
+      "label": "天晴",
+      "kind": "weather"
+    },
+    {
+      "code": "RAIN",
+      "label": "下雨",
+      "kind": "weather"
+    },
+    {
+      "code": "IN_BAMBOO",
+      "label": "在竹林间",
+      "kind": "place"
+    },
+    {
+      "code": "BESIDE_FRUIT_TREE",
+      "label": "在果树旁",
+      "kind": "place"
+    },
+    {
+      "code": "NIB_FALLEN",
+      "label": "笔头落地",
+      "kind": "defect"
+    },
+    {
+      "code": "INK_BREAK",
+      "label": "墨迹中断",
+      "kind": "defect"
+    },
+    {
+      "code": "INCOMPLETE",
+      "label": "字未写全",
+      "kind": "defect"
+    }
+  ],
+  "directions": [
+    {
+      "code": "FRONT",
+      "label": "前方"
+    },
+    {
+      "code": "BACK",
+      "label": "后方"
+    },
+    {
+      "code": "LEFT",
+      "label": "左方"
+    },
+    {
+      "code": "RIGHT",
+      "label": "右方"
+    }
+  ],
+  "strokeColumns": [
+    {
+      "name": "横",
+      "dict": "MH-REN-D-116"
+    },
+    {
+      "name": "竖",
+      "dict": "MH-REN-D-105"
+    },
+    {
+      "name": "折",
+      "dict": null
+    },
+    {
+      "name": "撇",
+      "dict": "MH-REN-D-103"
+    },
+    {
+      "name": "捺",
+      "dict": "MH-REN-D-102"
+    },
+    {
+      "name": "提",
+      "dict": "MH-REN-D-102"
+    },
+    {
+      "name": "点",
+      "dict": "MH-REN-D-187"
+    },
+    {
+      "name": "勾",
+      "dict": "MH-REN-D-101"
+    },
+    {
+      "name": "口形",
+      "dict": "MH-REN-D-119"
+    },
+    {
+      "name": "水旁",
+      "dict": "MH-REN-D-187"
+    },
+    {
+      "name": "四点",
+      "dict": "MH-REN-D-065"
+    }
+  ],
+  "average": {
+    "WOOD": 1.58,
+    "FIRE": 1.72,
+    "EARTH": 3.36,
+    "METAL": 0.93,
+    "WATER": 1.41
+  },
+  "radicalElements": {
+    "木": "WOOD",
+    "火": "FIRE",
+    "土": "EARTH",
+    "金": "METAL",
+    "钅": "METAL",
+    "水": "WATER"
+  },
+  "traditionalOverrides": {
+    "征": "徵"
+  },
+  "glyphClasses": {
+    "PEONY": "芍药藥牡",
+    "FRUIT_TREE": "杏桃李柿梨枣棗",
+    "WAVE": "浪涛濤波澜瀾",
+    "BOAT": "船舟帆艇舰艦航舫舶"
+  },
+  "forms": {
+    "CENTRAL_VERTICAL": "中十丰串申甲由年半千车車牛巾干书韦",
+    "DOUBLE_LEFT": "彡彳行",
+    "SINGLE_LEFT": "丿厂",
+    "CLOUD_HEAD": "云雲雨",
+    "THREE_INTACT_LINES": "三",
+    "BOW_HOOK": "弓"
+  },
+  "sixSpirits": [
+    {
+      "components": "乂",
+      "dict": "MH-REN-D-048"
+    },
+    {
+      "components": "勹弓",
+      "dict": "MH-REN-D-049"
+    },
+    {
+      "components": "乙",
+      "dict": "MH-REN-D-134"
+    },
+    {
+      "components": "几",
+      "dict": "MH-REN-D-051"
+    },
+    {
+      "components": "厶幺",
+      "dict": "MH-REN-D-052"
+    }
+  ],
+  "radicalMatch": {
+    "MH-REN-D-063": "糸",
+    "MH-REN-D-066": "亻彳",
+    "MH-REN-D-067": "辶",
+    "MH-REN-D-069": "冫",
+    "MH-REN-D-070": "戶尸",
+    "MH-REN-D-072": "礻衤衣",
+    "MH-REN-D-073": "疋",
+    "MH-REN-D-074": "欠",
+    "MH-REN-D-075": "禾",
+    "MH-REN-D-076": "耳",
+    "MH-REN-D-068": "弓",
+    "MH-REN-D-064": "r",
+    "MH-REN-D-071": "l"
+  },
+  "layouts": {
+    "THREE_TALENTS": "王主",
+    "OUTER_SOLID_INNER_HOLLOW": "口回"
+  },
+  "symmetric": "林朋双雙从羽比赫珏炎昌吕呂多圭丝絲竹"
+}

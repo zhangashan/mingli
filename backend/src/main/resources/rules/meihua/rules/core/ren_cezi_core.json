@@ -1,0 +1,8399 @@
+{
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "1.0.0",
+  "book": "人卷",
+  "source": "《梅花易数》（邵雍）",
+  "sourcePath": "/workspace/Foresight/docs/meihua/extracted/梅花易数 人.txt",
+  "imagePath": "/workspace/Foresight/docs/meihua/raw/梅花易数 人.pdf",
+  "attribution": "旧题宋邵雍撰，原题《新證邵康節先生梅花觀梅拆字數全集》卷四、卷五",
+  "disclaimer": "本规则库为「知微札记」整理的古籍研习资料，仅供文化参考，不构成对现实事项的预测或建议。",
+  "levels": {
+    "GOOD": "原典视为顺遂",
+    "FAIR": "平顺、小有可取或中性说明",
+    "MIXED": "有得有失、需兼顾",
+    "CAUTION": "原典视为有阻，宜审慎"
+  },
+  "conditionSpec": {
+    "matchPolicy": "条件语法与 ti_yong_rules.json 相同（docs/rule-schema.md 的 all/any/not 与 path/op/value，路径缺失时比较为 false）。仅 evaluable=true 的条目参与求值；evaluable=false 的条目不带 when。输出类规则中主神各条可分别命中，替人问事时不再取日干。",
+    "featureNote": "glyph.* 取繁体原形；笔画取象、书风和外应标签需由调用方提供。evaluable=true 且 output.spirit / output.sixGod 存在的识别规则应先求值，结果写入 glyph.spirits / glyph.sixGods。 formCounts 等数量阈值为工程约定，原文并无此数。本范围不提供从笔画推出六亲的完整算法，six.* 与 yong.* 由调用方给出。",
+    "paths": {
+      "context.direction": "外应相对问者的方位 FRONT前 / BACK后 / LEFT左 / RIGHT右",
+      "context.season": "季节 SPRING / SUMMER / AUTUMN / WINTER",
+      "context.weather": "天气 CLEAR晴 / RAIN雨",
+      "context.timeOfDay": "昼夜 DAY / NIGHT",
+      "context.hourZhi": "时支，十二地支汉字，如「午」",
+      "context.heard": "书写时所闻 string[]：HAPPY_TALK欢言 / SAD_TALK愁语 / MAGPIE鹊声 / ROOSTER鸡鸣 / HORSE马嘶 / QING石磬或敲击声 / WATER水声 / BREAKING破碎声",
+      "context.seen": "书写时所见外物 string[]（枚举见各规则 when 值）",
+      "context.place": "书写场所 ON_LEAF叶上 / BESIDE_FRUIT_TREE果树旁 / IN_BAMBOO竹间",
+      "context.beltLoosened": "写字时宽解衣带 bool",
+      "context.companions": "同来人数 int",
+      "context.proxy": "是否替人问事 bool",
+      "writing.count": "所写字数 int",
+      "writing.continuousAsk": "是否连续再问 bool",
+      "writing.defects": "书写状况 string[]：NIB_FALLEN笔头落地 / INK_BREAK墨断 / INCOMPLETE字未写全 / CURSIVE带草牵连",
+      "stroke.types": "字中出现的笔画类型 string[]，如 RIGHT_FALLING捺",
+      "stroke.relation": "笔画五行对求测者本命五行的关系：GENERATES相生 / SAME相旺 / CONTROLS相克 / DRAINS相泄 / PUNISH相刑",
+      "stroke.forms": "特定笔形 string[]（由调用方标注，枚举见各规则；笔画取象类标签的识别不在本规则内）",
+      "stroke.lastElement": "末笔五行",
+      "stroke.dominantElement": "字中占优的五行 WOOD/FIRE/EARTH/METAL/WATER",
+      "stroke.formCounts.<五行>": "某五行笔画数 int",
+      "style.tags": "整体书风标签 string[]（由调用方标注）",
+      "glyph.char": "所写之字（繁体原形）",
+      "glyph.classes": "字义类别 string[]",
+      "glyph.components": "字所含部件 string[]，繁体原形",
+      "glyph.spirits": "已识别的测字星神代码 string[]。LUSHEN（禄神）由调用方按 tables.luTable 判定，其余多由本文件识别规则产出；FIVE_ELEMENTS_COMPLETE 仅用于输出",
+      "glyph.sixGods": "字中出现的六神代码 string[]",
+      "glyph.layout": "字形布局 THREE_TALENTS三才俱全 / INNER_SOLID_OUTER_HOLLOW内实外虚 / OUTER_SOLID_INNER_HOLLOW外实内虚",
+      "topic": "所问事项：WEALTH财 / TRAVEL出行 / CAREER功名考试 / TRADE生意 / MARRIAGE婚姻 / VISIT访人 / TRAVELER行人 / DISPUTE争议 / IMMEDIATE眼前小事 / LIFELONG一生概况",
+      "yong.isTrueElement": "用神恰为金木水火土本字 bool",
+      "asker.role": "求测者身份（古文语境）：SCHOLAR / OFFICIAL",
+      "glyph.mountainPos": "字中「土」「山」部件位置 TOP / BOTTOM",
+      "six.relationToYong": "某笔画六亲对用神的关系 GENERATES_YONG / CONTROLS_YONG",
+      "glyph.top": "字首（上部）部件"
+    }
+  },
+  "scoring": "沿用 ti_yong_rules.json 的分值；映射类与不可求值条目 score 为 0。",
+  "fieldNote": "本文件 quote 为核对后的原文（繁体，标点为整理时所加），text 为白话解读，与 ti_yong_rules.json 的 text/plainText 分工不同。",
+  "scope": {
+    "pages": "2-15, 23-31, 52-60",
+    "pageNumbering": "PDF 页序"
+  },
+  "module": "ren_cezi_core",
+  "system": "CEZI",
+  "categories": {
+    "总论": "卷首序",
+    "指迷赋": "指迷賦",
+    "玄黄克应歌": "玄黃剋應歌",
+    "玄黄叙": "玄黃敘",
+    "玄黄歌": "玄黃歌",
+    "花押赋": "花押賦",
+    "探玄赋": "探玄賦",
+    "齐景至理论": "齊景至理論",
+    "八卦断": "八卦斷",
+    "相字心易": "相字心易",
+    "辨字式": "辨字式",
+    "笔法筌蹄": "筆法筌蹄",
+    "相字心法": "隔手、視勢、象人、有所喜、有所聞、有所見、以時而言、以卦而斷、以禽獸而斷、取類而言、以次而言、當添亦添、當減亦減、筆畫長短、偏旁侵客",
+    "字画指迷": "字畫指迷",
+    "五行全备": "五行全備",
+    "六神形式": "六神形式",
+    "八卦辨": "八卦辨",
+    "测字星神": "貴神、喜神、福星、文星、馬星、祿神、會神、生神、文書、科名星、空亡",
+    "主神用神": "宜神、忌神、主神、用神",
+    "七言作用歌": "七言作用歌",
+    "比例歌": "此例歌",
+    "西江月": "西江月"
+  },
+  "tables": {
+    "strokeElement": {
+      "VERTICAL": "WOOD",
+      "HORIZONTAL": "EARTH",
+      "HOOK": "METAL",
+      "DOT": "FIRE",
+      "CURVE": "WATER"
+    },
+    "luTable": {
+      "甲": "寅",
+      "乙": "卯",
+      "丙": "巳",
+      "戊": "巳",
+      "丁": "午",
+      "己": "午",
+      "庚": "申",
+      "辛": "酉",
+      "壬": "亥",
+      "癸": "子"
+    }
+  },
+  "rules": [
+    {
+      "id": "MH-REN-C-001",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "先天与后天之分",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "夫先天者，已露之機。後天者，未成之兆也。",
+      "text": "卷首序把已显露端倪、因事而占的称为先天，把事未成形、仓猝触物而起的称为后天。这是本篇自己的界定，与前几卷以「先得数、先得卦」区分先后天的角度不同。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "夫先天者，已露之機。後天者，未成之兆也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-002",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "触物成卦",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "後天觸物即有卦，此全在人心神之所用也。",
+      "text": "后天之法随眼前所遇之物取卦，序文认为关键在于用心体会。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "後天觸物即有卦，此全在人心神之所用也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-003",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "以身为中：前方为离",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction",
+            "op": "eq",
+            "value": "FRONT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "現於前者為離",
+      "text": "序文以自身所在为中心排布八卦，把出现在前方的事物配属离卦，相当于面南而立时的后天方位。",
+      "output": {
+        "trigram": "LI"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "現於前者為離"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-004",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "以身为中：后方为坎",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction",
+            "op": "eq",
+            "value": "BACK"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "現於後者為坎",
+      "text": "序文以自身所在为中心排布八卦，把出现在后方的事物配属坎卦，相当于面南而立时的后天方位。",
+      "output": {
+        "trigram": "KAN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "現於後者為坎"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-005",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "以身为中：左方为震",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction",
+            "op": "eq",
+            "value": "LEFT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "出於左者為震",
+      "text": "序文以自身所在为中心排布八卦，把出现在左方的事物配属震卦，相当于面南而立时的后天方位。",
+      "output": {
+        "trigram": "ZHEN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "出於左者為震"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-006",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "以身为中：右方为兑",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.direction",
+            "op": "eq",
+            "value": "RIGHT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "出於右者為兌",
+      "text": "序文以自身所在为中心排布八卦，把出现在右方的事物配属兑卦，相当于面南而立时的后天方位。",
+      "output": {
+        "trigram": "DUI"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "出於右者為兌"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-007",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "定克应与体用",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "立八卦而定克應，取時日而定吉凶，觀變爻而定體用。",
+      "text": "序文概括了三个步骤：立八卦以定克应，参看时日以论顺逆，观察变爻以区分体用。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "立八卦而定克應，取時日而定吉凶，觀變爻而定體用。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-008",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "动静与应期迟速",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "大抵坐則靜，行則動，立則半動半靜。靜則應遲，動則應速。",
+      "text": "序文借姿态比拟快慢：安坐属静，应期较缓；行走属动，应期较快；站立介乎其间。",
+      "output": {
+        "posturePace": {
+          "SIT": "SLOW",
+          "WALK": "FAST",
+          "STAND": "MEDIUM"
+        }
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 2,
+          "quote": "大抵坐則靜，行則動，立則半動半靜。靜則應遲，動則應速。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-009",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "依生克刑冲推究",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "仍予以生剋之理，究以刑冲之蘊",
+      "text": "卦画与爻位既定，还要依据五行生克和刑冲的道理继续推究。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 3,
+          "quote": "仍予以生剋之理，究以刑冲之蘊"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-010",
+      "category": "总论",
+      "chapter": "卷首序",
+      "title": "不可拘泥形迹",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "近取諸身，遠取諸物，仍當以心求，不可以迹求，不可拘泥物圓為天卦，物方為地卦",
+      "text": "取象可近观自身、远观万物，但序文提醒要领会其意，不能只看外表，机械地把圆物都归天卦、方物都归地卦。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "卷首序",
+          "page": 3,
+          "quote": "近取諸身，遠取諸物，仍當以心求，不可以迹求，不可拘泥物圓為天卦，物方為地卦"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-011",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "字为心画",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "言，心聲也；字，心畫也。",
+      "text": "这两句本于扬雄《法言》。赋文借以说明：言语是心的声音，文字是心的图画，这是相字之说的立论根本。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 3,
+          "quote": "言，心聲也；字，心畫也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-012",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "先问五行，次看笔画",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "先問人之五行，次看人之筆畫。",
+      "text": "赋中的相字次序是先了解求测者所属的五行，再察看所写字的笔画。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 3,
+          "quote": "先問人之五行，次看人之筆畫。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-013",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "相生相旺",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.relation",
+            "op": "in",
+            "value": [
+              "GENERATES",
+              "SAME"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "相生相旺則吉",
+      "text": "笔画五行与人的五行相生或相同，赋中归为顺遂一类。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 3,
+          "quote": "相生相旺則吉"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-014",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "相克相泄",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.relation",
+            "op": "in",
+            "value": [
+              "CONTROLS",
+              "DRAINS"
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "相剋相泄則凶",
+      "text": "笔画五行克制或耗泄人的五行，赋中归为不顺一类。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 3,
+          "quote": "相剋相泄則凶"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-015",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "以字位分宫",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "坎是田園並祖宅，穩重加官。艮為男女及兄弟，不宜損折。",
+      "text": "赋文把字形各部位分配八卦，例如以坎位对应田园祖宅、艮位对应子女兄弟，看这些部位的笔画是否稳整。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 4,
+          "quote": "坎是田園並祖宅，穩重加官。艮為男女及兄弟，不宜損折。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-016",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "震巽分宫",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "震為長男，巽為驛馬",
+      "text": "在字的分宫中，震位对应长男，巽位对应驿马，后者在旧说中象征迁动。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 4,
+          "quote": "震為長男，巽為驛馬"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-017",
+      "category": "指迷赋",
+      "chapter": "指迷賦",
+      "title": "相克相刑",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.relation",
+            "op": "in",
+            "value": [
+              "CONTROLS",
+              "PUNISH"
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "相剋相刑定凶",
+      "text": "五行相克或相刑，赋末一概视为不利。这里沿用的是传统术数的生克框架。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "指迷賦",
+          "page": 4,
+          "quote": "相剋相刑定凶"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-018",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "玄黄克应释义",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "玄者天也，黃者地也，應者剋應之期也。",
+      "text": "歌前小序解释题名：玄指天，黄指地，应指克应的时机。全歌讲的是写字时借周遭见闻来参详。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 4,
+          "quote": "玄者天也，黃者地也，應者剋應之期也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-019",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "落笔之时听旁语",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "凡是揮毫落楮時，便將吉凶此中推。忽聽傍語如何說，便把斯言究隱微。",
+      "text": "落笔写字的时候，歌诀主张留意旁人偶然说出的话，从中寻找与所问之事相关的线索。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "凡是揮毫落楮時，便將吉凶此中推。忽聽傍語如何說，便把斯言究隱微。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-020",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "闻欢言",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "HAPPY_TALK"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "倘是歡言多吉慶",
+      "text": "听到欢喜的言语，歌中把它联想为喜庆。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "倘是歡言多吉慶"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-021",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "闻愁语",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "SAD_TALK"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "若聞愁語見傷悲",
+      "text": "听到忧愁的言语，歌中把它联想为伤感。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "若聞愁語見傷悲"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-022",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "闻鹊声",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "MAGPIE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "聽得鵲聲云有喜",
+      "text": "喜鹊报喜是民间旧俗，歌诀沿用了这一联想。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "聽得鵲聲云有喜"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-023",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "带花带酒",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "FLOWER_CARRIED"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "WINE_CARRIED"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "帶花帶酒憂還退",
+      "text": "遇见带花或携酒的人，歌中以为忧虑可渐消。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "帶花帶酒憂還退"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-024",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "遇醢逢醯",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "MINCED_SAUCE"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "VINEGAR"
+              }
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "遇醢逢醯事轉迷",
+      "text": "醢是肉酱，醯是醋。歌中遇到这两样，认为事情转趋纷杂难明。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "遇醢逢醯事轉迷"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-025",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "参看来人服色",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "更看來人何服色，五行深處說根基。",
+      "text": "歌诀还要看来人衣着的颜色，再按五行归属去推究。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "更看來人何服色，五行深處說根基。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-026",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "宽解衣带",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.beltLoosened",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "忽然寫字寬衣帶，諸事從今可解圍。",
+      "text": "写字时忽然有人解开衣带，歌中取「解开」之义，比喻诸事可得缓解。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "忽然寫字寬衣帶，諸事從今可解圍。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-027",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见权衡柄印",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "SCALE"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "SEAL"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "權衡柄印主操持",
+      "text": "权是秤锤，衡是秤杆。见到秤或印信，歌中联想为主掌事务。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "權衡柄印主操持"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-028",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见果取成果",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "FRUIT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "見菓斷之能結果",
+      "text": "由果实联想到「结果」，是借字面引申的取象法。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "見菓斷之能結果"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-029",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见画取妆点",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "PAINTING"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "若畫翎毛花果類必然粧點事須知",
+      "text": "见到描绘禽鸟花果的图画，歌中联想到事情带有修饰、装点的成分。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "若畫翎毛花果類"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "必然粧點事須知"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-030",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "闻击磬敲椎",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "QING"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "有時擊磬敲椎響定有佳音早晚期",
+      "text": "听到击磬或敲击之声，歌中取「音」字，联想到早晚会有好消息。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 5,
+          "quote": "有時擊磬敲椎響"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "定有佳音早晚期"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-031",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "鱼雁通音信",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "FISH"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "WILD_GOOSE"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "倘是攜來魚雁物，友朋音信寫相思。",
+      "text": "古人以鱼雁代称书信，所以见到这类物件，便联想到朋友寄来问候。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "倘是攜來魚雁物，友朋音信寫相思。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-032",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见李谐理",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "PLUM_LI"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "見李公私理不虧",
+      "text": "「李」谐「理」，歌中借以表示无论公事私事都能占理。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "見李公私理不虧"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-033",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见梨谐离",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "PEAR"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "見梨怕主有分離",
+      "text": "「梨」谐「离」，这是民间常见的谐音联想。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "見梨怕主有分離"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-034",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "见官员",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "OFFICIAL"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "仕宦官員俄頃至，貴人相遇不移時。",
+      "text": "恰逢官员到来，歌中以为不久将遇到可以相助的人。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "仕宦官員俄頃至，貴人相遇不移時。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-035",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "笔头落地",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.defects",
+            "op": "contains",
+            "value": "NIB_FALLEN"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆頭落地事皆遲",
+      "text": "写字时笔头脱落，歌中把它看作事情迟延的征象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "筆頭落地事皆遲"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-036",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "墨断",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.defects",
+            "op": "contains",
+            "value": "INK_BREAK"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "墨斷須防田土散",
+      "text": "笔画中途断墨，歌中联想为田产分散。可理解为对家业经营多加留意。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "墨斷須防田土散"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-037",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "马嘶有人至",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "HORSE"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "馬嘶必定有人至",
+      "text": "马是古人的交通工具，听见马嘶便联想到有人到来。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "馬嘶必定有人至"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-038",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "鹊噪远客归",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "MAGPIE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "鵲噪還應遠客歸",
+      "text": "鹊声喧噪，歌中联想到远方来客归来。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "鵲噪還應遠客歸"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-039",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "破器添砚水",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.seen",
+            "op": "contains",
+            "value": "BROKEN_VESSEL"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "破器偶來添硯水，切憂財耗物空虛。",
+      "text": "恰巧用破损的器具来添砚水，歌中借器物残缺比喻财物虚耗。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "破器偶來添硯水，切憂財耗物空虛。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-040",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "叶上写字",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.place",
+            "op": "eq",
+            "value": "ON_LEAF"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "葉上寫來多怨望",
+      "text": "在叶子上写字，暗用红叶题诗一类典故，歌中联想为心有怨望。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "葉上寫來多怨望"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-041",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "果树旁写字",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.place",
+            "op": "eq",
+            "value": "BESIDE_FRUIT_TREE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "菓樹邊傍能結果",
+      "text": "在果树旁写字，同样借「结果」一语表示事情可成。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "菓樹邊傍能結果"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-042",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "晴宜书日，雨宜书水",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "path": "context.weather",
+                    "op": "eq",
+                    "value": "CLEAR"
+                  },
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "日"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "path": "context.weather",
+                    "op": "eq",
+                    "value": "RAIN"
+                  },
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "水"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "晴宜書日，雨宜水",
+      "text": "晴天写「日」、雨天写「水」，字义与天时相合，歌中以为相宜。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 6,
+          "quote": "晴宜書日，雨宜水"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-043",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "竹间写字",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.place",
+            "op": "eq",
+            "value": "IN_BAMBOO"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "竹間阻節事遲疑",
+      "text": "竹子多节，歌中借「节」比喻事情有阻、犹疑不决。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 7,
+          "quote": "竹間阻節事遲疑"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-044",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "夏火秋金得其时",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "path": "context.season",
+                    "op": "eq",
+                    "value": "SUMMER"
+                  },
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "火"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "path": "context.season",
+                    "op": "eq",
+                    "value": "AUTUMN"
+                  },
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "金"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "夏火秋金總是時",
+      "text": "按五行时令，火旺于夏、金旺于秋，此时写相应的字便算得时。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 7,
+          "quote": "夏火秋金總是時"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-045",
+      "category": "玄黄克应歌",
+      "chapter": "玄黃剋應歌",
+      "title": "审事分向背",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "更審事情分向背，玄黃剋應細詳推。",
+      "text": "歌末提醒还要细察事情的来去向背，审慎推求。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃剋應歌",
+          "page": 7,
+          "quote": "更審事情分向背，玄黃剋應細詳推。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-046",
+      "category": "玄黄叙",
+      "chapter": "玄黃敘",
+      "title": "分合见字义",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "同田曰富，分貝為貧。兩木相並以成林，每水東歸是為海。",
+      "text": "叙文举几组拆合之例：「富」含田，「贫」拆作分贝，两木成「林」，水旁加每成「海」，借字形构造推求字义。",
+      "doubtfulChars": [
+        {
+          "char": "同",
+          "ocr": "同",
+          "page": 7,
+          "printed": "同",
+          "note": "刻本作「同田曰富」，于义欠通；另一通行录本作「寶田曰富」。此处照刻本录入。后一字刻形近「日」，依文义读作「曰」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃敘",
+          "page": 7,
+          "quote": "同田曰富，分貝為貧。兩木相並以成林，每水東歸是為海。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-047",
+      "category": "玄黄叙",
+      "chapter": "玄黃敘",
+      "title": "由字形触类",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "雖紛紛而莫述，即一一而可知。",
+      "text": "字形虽然纷繁难以尽述，叙文认为可以逐一去领会。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃敘",
+          "page": 7,
+          "quote": "雖紛紛而莫述，即一一而可知。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-048",
+      "category": "玄黄叙",
+      "chapter": "玄黃敘",
+      "title": "象寓毫端",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "春蛇秋蚓，無非歸筆下之功。",
+      "text": "古人常以春蚓秋蛇形容笔画婉转。叙文借此说明，种种笔象都出自笔端。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃敘",
+          "page": 7,
+          "quote": "春蛇秋蚓，無非歸筆下之功。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-049",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "画由心出",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "大抵畫乃由心出，以誠剖決要分明。",
+      "text": "歌诀开篇说笔画出于内心，剖析时要态度诚恳、分辨清楚。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 8,
+          "quote": "大抵畫乃由心出，以誠剖決要分明。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-050",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "墨断主田土散",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.defects",
+            "op": "contains",
+            "value": "INK_BREAK"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "墨斷定知田土散",
+      "text": "与《玄黄克应歌》同义，把中途断墨比作田产分散。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 8,
+          "quote": "墨斷定知田土散"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-051",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "鸡鸣可喜",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "ROOSTER"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "忽見雞鳴知可喜",
+      "text": "写字时忽然听见鸡鸣，歌中取为可喜之象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 8,
+          "quote": "忽見雞鳴知可喜"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-052",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "马嘶行人至",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "HORSE"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "馬嘶必有行人至",
+      "text": "听见马嘶，歌中联想到有行人到来。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 8,
+          "quote": "馬嘶必有行人至"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-053",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "麟凤为吉兆",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "QILIN_IMAGE"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "PHOENIX_IMAGE"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "麒麟鳳凰為吉兆",
+      "text": "麒麟、凤凰是传统的祥瑞形象，歌中沿用作吉祥之兆。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 9,
+          "quote": "麒麟鳳凰為吉兆"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-054",
+      "category": "玄黄歌",
+      "chapter": "玄黃歌",
+      "title": "常见家畜为凡形",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "PIG"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "SHEEP"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "OX"
+              },
+              {
+                "path": "context.seen",
+                "op": "contains",
+                "value": "HORSE"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "豬羊牛馬是凡形",
+      "text": "猪羊牛马是日常家畜，歌中把它们看作平常之象，不另作特别引申。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "玄黃歌",
+          "page": 9,
+          "quote": "豬羊牛馬是凡形"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-055",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "押字为心印",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "夫押字者，人之心印也。古人以結繩為證，今人以押字為名。",
+      "text": "花押即旧时的签名画押。赋文把它看作一个人内心的印记，并比附于上古结绳记事。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "夫押字者，人之心印也。古人以結繩為證，今人以押字為名。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-056",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "先五行后六神",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "先觀五行之衰旺，次察六神之強勝。",
+      "text": "看花押的次序是先观五行衰旺，再察六神强弱。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "先觀五行之衰旺，次察六神之強勝。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-057",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "笔画配五行",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "五行者，立木、臥土、勾金、點火、曲水之象。",
+      "text": "赋中的基本配法：竖画属木，横画属土，勾画属金，点属火，弯曲之画属水。",
+      "output": {
+        "strokeElement": {
+          "VERTICAL": "WOOD",
+          "HORIZONTAL": "EARTH",
+          "HOOK": "METAL",
+          "DOT": "FIRE",
+          "CURVE": "WATER"
+        }
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "五行者，立木、臥土、勾金、點火、曲水之象。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-058",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "六神之名",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "六神者，青龍、朱雀、騰蛇、玄武、勾陳、白虎之形。",
+      "text": "测字借用六神之名来给笔形分类，具体样式见卷五《六神形式》。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "六神者，青龍、朱雀、騰蛇、玄武、勾陳、白虎之形。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-059",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "各行笔形所尚",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "金要方而要圓，土要肥而木要正",
+      "text": "赋文提出各形笔画的审美标准：金形宜方圆得体，土形横画宜丰厚，木形竖画宜端正。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "金要方而要圓，土要肥而木要正"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-060",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "木盛仁义",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.dominantElement",
+            "op": "eq",
+            "value": "WOOD"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "木盛兮仁全義廣",
+      "text": "五行配五常，木主仁。赋文以木形昌盛比拟为人宽厚。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "木盛兮仁全義廣"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-061",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "金旺性急",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.dominantElement",
+            "op": "eq",
+            "value": "METAL"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "金旺兮性急心剛",
+      "text": "金性刚，赋文以金形偏旺比拟性情急切刚直。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "金旺兮性急心剛"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-062",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "土厚绵长",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "THICK_HORIZONTAL"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "土厚而福祿綿綿",
+      "text": "横画丰厚，赋文以为根基稳固、福泽绵长。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 9,
+          "quote": "土厚而福祿綿綿"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-063",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "金少火多",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.formCounts.FIRE",
+            "op": "gte",
+            "value": 3
+          },
+          {
+            "path": "stroke.formCounts.METAL",
+            "op": "lte",
+            "value": 1
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "金少火多，兩窟三窩",
+      "text": "火多而金少，取火克金之义，赋文以「两窟三窝」形容居处不定。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 10,
+          "quote": "金少火多，兩窟三窩"
+        }
+      ],
+      "notes": "「多」取≥3、「少」取≤1，为工程约定。"
+    },
+    {
+      "id": "MH-REN-C-064",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "三才俱全",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.layout",
+            "op": "eq",
+            "value": "THREE_TALENTS"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "蓋畫長兮象天居上，土臥厚兮象地居下，內木停兮象人在於中央。三才全兮如身居其大廈。",
+      "text": "上有长画盖顶象天，下有厚横承托象地，中间竖画停匀象人。三才齐备，赋文比作安居广厦。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 10,
+          "quote": "蓋畫長兮象天居上，土臥厚兮象地居下，內木停兮象人在於中央。三才全兮如身居其大廈。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-065",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "内实外虚",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.layout",
+            "op": "eq",
+            "value": "INNER_SOLID_OUTER_HOLLOW"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "內實外虛兮雖才高無成",
+      "text": "字形内部充实而外围空虚，赋文解为虽有才学而不易施展。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 10,
+          "quote": "內實外虛兮雖才高無成"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-066",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "外实内虚",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.layout",
+            "op": "eq",
+            "value": "OUTER_SOLID_INNER_HOLLOW"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "外實內虛兮終富厚而顯赫",
+      "text": "字形外围充实而内部空虚，赋文认为终能丰厚显达。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 10,
+          "quote": "外實內虛兮終富厚而顯赫"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-067",
+      "category": "花押赋",
+      "chapter": "花押賦",
+      "title": "龙蟠古字",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "COILING_DRAGON"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "龍蟠古字，必有將相之權",
+      "text": "笔势盘曲如龙而有古意，赋文以将相之权来形容其格局。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "花押賦",
+          "page": 10,
+          "quote": "龍蟠古字，必有將相之權"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-068",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "天字体乾健",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "且夫天字者，乃乾健也，君子體之。",
+      "text": "赋文开篇引《易》「天行健」之意，说明测字要兼顾字义与写字之人。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 10,
+          "quote": "且夫天字者，乃乾健也，君子體之。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-069",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "夏木春花得时",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "木"
+                  },
+                  {
+                    "path": "context.season",
+                    "op": "in",
+                    "value": [
+                      "SUMMER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "花"
+                  },
+                  {
+                    "path": "context.season",
+                    "op": "in",
+                    "value": [
+                      "SPRING"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "夏木春花，此乃敷榮之日。",
+      "text": "夏天写「木」、春天写「花」，正值繁茂，赋文视为合时。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 10,
+          "quote": "夏木春花，此乃敷榮"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "之日。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-070",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "冬梅秋菊得时",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "梅"
+                  },
+                  {
+                    "path": "context.season",
+                    "op": "in",
+                    "value": [
+                      "WINTER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "path": "glyph.char",
+                    "op": "eq",
+                    "value": "菊"
+                  },
+                  {
+                    "path": "context.season",
+                    "op": "in",
+                    "value": [
+                      "AUTUMN"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "冬梅秋菊，正是開發之時。",
+      "text": "冬季写「梅」、秋季写「菊」，正当花开之时，赋文视为合时。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "冬梅秋菊，正是開發之時。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-071",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "背时则困",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "一有背違，寧無困頓。",
+      "text": "字义若与时令相违，赋文便认为处境多有困顿。这是本篇以时令衡量字义的总原则。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "一有背違，寧無困頓。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-072",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "雪霜不宜暑月",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "雪",
+              "霜"
+            ]
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "SUMMER"
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "若是雪霜，莫寫炎蒸之候。",
+      "text": "在炎夏写「雪」「霜」，与时令相背，赋文以为不宜。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "若是雪霜，莫寫炎蒸之候。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-073",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "牡丹芍药主虚花",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.classes",
+            "op": "contains",
+            "value": "PEONY"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "牡丹芍藥，只是虛花",
+      "text": "牡丹、芍药以花取胜，赋文借「虚花」比喻好看而少实。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "牡丹芍藥，只是虛花"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-074",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "野杏山桃主结实",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.classes",
+            "op": "contains",
+            "value": "FRUIT_TREE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "野杏山桃，皆為結實",
+      "text": "杏、桃能结果，赋文借「结实」表示有实际收获。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "野杏山桃，皆為結實"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-075",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "松柏为梁栋",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "松",
+              "柏"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "森森松柏，終為梁棟之材",
+      "text": "松柏古来常喻栋梁之材，赋文沿用此意。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "森森松柏，終為梁棟之材"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-076",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "风竹清虚",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "風",
+              "竹"
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "書來風竹，判以清虛",
+      "text": "写到「风」「竹」，赋文取清雅虚淡之意。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "書來風竹，判以清虛"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-077",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "桑蚕饱暖",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "桑",
+              "蠶"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "寫到桑蠶，歸於飽暖",
+      "text": "桑蚕关乎衣食，赋文归为衣食温饱之象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "寫到桑蠶，歸於飽暖"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-078",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "浪船飘流",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.classes",
+                "op": "contains",
+                "value": "WAVE"
+              },
+              {
+                "path": "glyph.classes",
+                "op": "contains",
+                "value": "BOAT"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "浪滾船行，俱作飄流之士",
+      "text": "与浪涛行船相关的字，赋文联想为行旅漂泊。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "浪滾船行，俱作飄流之士"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-079",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "河海江山主广大",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "河",
+              "海",
+              "江",
+              "山"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "河海江山，所為廣大",
+      "text": "大江大海高山一类的字，赋文以为所为开阔。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "河海江山，所為廣大"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-080",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "灯烛夜间耀彩",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "燈",
+              "燭"
+            ]
+          },
+          {
+            "path": "context.timeOfDay",
+            "op": "eq",
+            "value": "NIGHT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "燈燭書在夜間，自行耀彩",
+      "text": "夜间写「灯」「烛」，正当其用，赋文以为光彩自显。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "燈燭書在夜間，自行耀彩"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-081",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "月星日间埋光",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "月",
+              "星"
+            ]
+          },
+          {
+            "path": "context.timeOfDay",
+            "op": "eq",
+            "value": "DAY"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "月星寫於日午，定是埋光",
+      "text": "正午写「月」「星」，星月之光被日光所掩，赋文以此比喻才能未显。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "月星寫於日午，定是埋光"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-082",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "五音会知音",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "宮",
+              "商",
+              "角",
+              "徵",
+              "羽"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "宮商角徵羽，言他會遇知音",
+      "text": "宫商角徵羽是古代五音，赋文由此联想到得遇知音。",
+      "doubtfulChars": [
+        {
+          "char": "徵",
+          "ocr": "微",
+          "page": 11,
+          "printed": "微",
+          "note": "刻形近「微」，依五音之名校作「徵」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "宮商角徵羽，言他會遇知音"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-083",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "兵器用归武士",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "劍",
+              "戟",
+              "戈",
+              "矛"
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "劍戟戈矛，終歸武士",
+      "text": "剑戟戈矛都是兵器，赋文据此把书写者与武事相联系。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "劍戟戈矛，終歸武士"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-084",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "文房用归文人",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "琴",
+              "書",
+              "筆",
+              "硯"
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "琴書筆硯，乃是文人",
+      "text": "琴书笔砚是文房之物，赋文据此联想到读书人。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 11,
+          "quote": "琴書筆硯，乃是文人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-085",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "龙蟠虎踞待变",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CROUCHING_BEAST"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "且如龍蟠虎踞，寧無變化之時",
+      "text": "以下转入以物象形容笔势。笔势如龙虎盘踞，赋文认为蓄势待变。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "且如龍蟠虎踞，寧無變化之時"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-086",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "凤翥鸾翔主腾达",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "SOARING_BIRD"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "鳳翥鸞翔，終有飛騰之日",
+      "text": "笔势舒展上扬如鸾凤高飞，赋文以为有腾达之机。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "鳳翥鸞翔，終有飛騰之日"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-087",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "舞鹤离巢",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CRANE_RISING"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "舞鶴離巢，自有冲霄之志",
+      "text": "笔势如鹤离巢而起，赋文比作志向高远。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "舞鶴離巢，自有冲霄之志"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-088",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "急如鹊跳",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "HASTY"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "急如鵲跳，是子輕浮",
+      "text": "下笔急促跳跃，赋文评为轻浮。这只是古人对书风与性情关系的一种看法。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "急如鵲跳，是子輕浮"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-089",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "缓似鹅行",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UNHURRIED"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "緩似鵝行，斯人穩重",
+      "text": "行笔从容舒缓，赋文评为为人稳重。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "緩似鵝行，斯人穩重"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-090",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "潇洒如梅，温柔如柳",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "style.tags",
+                "op": "contains",
+                "value": "GRACEFUL"
+              },
+              {
+                "path": "style.tags",
+                "op": "contains",
+                "value": "GENTLE"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "為人瀟灑，乃如千樹之汪梅。賦性溫柔，何異數株之岩柳。",
+      "text": "赋文用成片梅花比拟潇洒，用几株垂柳比拟温和。",
+      "doubtfulChars": [
+        {
+          "char": "汪",
+          "ocr": "汪",
+          "page": 12,
+          "printed": "汪",
+          "note": "刻本与 OCR 均作「汪」，疑为「江」之讹，另一通行录本作「江梅」。暂照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "為人瀟灑，乃如千樹之汪梅。賦性溫柔，何異數株之岩柳。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-091",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "藤萝系树",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "VINE_LIKE"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "烟蘿繫樹，卓立全倚於他人",
+      "text": "笔画如藤萝缠树，赋文比喻要依靠他人扶持方能自立。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "烟蘿繫樹，卓立全倚於他人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-092",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "乱丝缠结",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "TANGLED"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "亂絲纏結，定知公事牽連",
+      "text": "笔画纠结如乱丝，赋文联想为事务上有所牵连。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 12,
+          "quote": "亂"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "絲纏結，定知公事牽連"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-093",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "勾似锦靴",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "BOOT_HOOK"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "勾似錦靴，遭逢官貴",
+      "text": "勾画形如锦靴，赋文联想为将遇到有地位的人。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "勾似錦靴，遭逢官貴"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-094",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "横冲半断",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "BROKEN_HORIZONTAL"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "切忌橫冲半斷，不保榮身",
+      "text": "横画中途断开，赋文以为不利于保全地位。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "切忌橫冲半斷，不保榮身"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-095",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "剔成新月",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CRESCENT_RISING"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "剔成新月，出門便見光輝",
+      "text": "挑画如一弯新月，赋文取出门见光之意。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "剔成新月，出門便見光輝"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-096",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "点作星飞",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "SCATTERED_DOTS"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "點作星飛，守舊寧無悔滯",
+      "text": "点画散落如飞星，赋文认为守成之际或有阻滞。",
+      "doubtfulChars": [
+        {
+          "char": "悔",
+          "ocr": "悔",
+          "page": 13,
+          "printed": "悔",
+          "note": "刻本与 OCR 均作「悔滯」，另一通行录本作「晦滯」。暂照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "點作星飛，守舊寧無悔滯"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-097",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "秀气主文章",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "ELEGANT_RISING"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "起騰騰之秀氣，主有文章",
+      "text": "字有向上的秀逸之气，赋文以为长于文辞。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "起騰騰之秀氣，主有文章"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-098",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "半浓半淡",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UNEVEN_INK"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "半濃半淡，作事多乖",
+      "text": "墨色浓淡不一，赋文比喻行事多有不顺。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "半濃半淡，作事多乖"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-099",
+      "category": "探玄赋",
+      "chapter": "探玄賦",
+      "title": "倚东倚西",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "LEANING_BOTH"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "倚東倚西，撐持不暇",
+      "text": "字形左右摇摆，赋文比喻支应不暇。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "探玄賦",
+          "page": 13,
+          "quote": "倚東倚西，撐持不暇"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-100",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "理在先",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "天下之妙，無過一理。",
+      "text": "本篇主张测字以明理为先，反对只拘泥字形。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 13,
+          "quote": "天下之妙，無過一理。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-101",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "应变随机",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "且蒼頡始制之時，觀跡成象。以之運用，應變隨機。",
+      "text": "传说仓颉观察物象造字，所以运用字义也要因时随事而变。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 14,
+          "quote": "且蒼頡始制之時，觀跡成象。以之運用，應變隨機。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-102",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "古书拆字例",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "《國誌》云「口在天上為吳」，《晉書》「黃頭小人為恭，以人負吉為造」",
+      "text": "文中援引史籍里的拆字旧例：「吴」拆为天上有口，「恭」被说成黄头小人，「造」被说成以人负吉。所引书名与出处是古人约略称引，未必逐一精确。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 14,
+          "quote": "《國誌》云「口在天上為吳」，《晉書》「黃頭小人為恭，以人負吉為造」"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-103",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "心正则笔正",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "得之於心，懸之於手。心正則筆正，心亂則筆亂。",
+      "text": "「心正则笔正」化用柳公权笔谏之语。文中认为书写状态会流露出书写者的心绪。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 14,
+          "quote": "得之於心，懸之於手。心正則筆正，心亂則筆亂。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-104",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "达者以理晓",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "達者以理曉，昧者以字拘。",
+      "text": "通达的人从道理上领会，拘执的人被字形束缚。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 14,
+          "quote": "達者以理曉，昧者以字拘。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-105",
+      "category": "齐景至理论",
+      "chapter": "齊景至理論",
+      "title": "立意与言辞",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "難莫難於立意，貴於言辭。立意須在一門，言詞務在必中。",
+      "text": "篇中认为测字最难的是确立意旨，其次重在措辞：立意要专一，言辞要切题。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 14,
+          "quote": "難莫難於立意，貴於言辭。立意須在一門，言詞"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "齊景至理論",
+          "page": 15,
+          "quote": "務在必中。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-106",
+      "category": "八卦断",
+      "chapter": "八卦斷",
+      "title": "八卦断举例",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "離是南方火位居，看他一點定榮枯。",
+      "text": "《八卦断》把字形各部位配属八卦。如离属南方火位，就看该处的一点来论显达与否。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "八卦斷",
+          "page": 23,
+          "quote": "離是南方火位居，看他一點定榮枯。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-107",
+      "category": "相字心易",
+      "chapter": "相字心易",
+      "title": "两字止看一字",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.count",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "凡寫兩字，止看一字，蓋字多必亂。",
+      "text": "同时写了两个字，只取其中一字来看，因为字多容易纷乱。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "相字心易",
+          "page": 23,
+          "quote": "凡寫兩字，止看一字，蓋字多必亂。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-108",
+      "category": "相字心易",
+      "chapter": "相字心易",
+      "title": "移时再看",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.continuousAsk",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "若謀事之類，亦必移時方可再看。",
+      "text": "若接连问事，原文主张隔一段时间再看。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "相字心易",
+          "page": 23,
+          "quote": "若謀事之類，亦必移時方可再看。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-109",
+      "category": "辨字式",
+      "chapter": "辨字式",
+      "title": "辨字总法",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "餘皆濃淡、肥瘦、斜正分明之類斷之。",
+      "text": "《辨字式》篇末归纳：察字可从墨色浓淡、笔画肥瘦、体势斜正是否分明几方面入手。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "辨字式",
+          "page": 24,
+          "quote": "餘皆濃淡、肥瘦、斜正分明之類斷之。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-110",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔法观察维度",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "凡書字法，有濃淡、肥瘦、長短、闊狹、反覆、順逆、曲直、高低、大小、軟硬、開合、清濁、虛實",
+      "text": "本篇列举观察笔法的各种维度，包括浓淡、肥瘦、长短、宽窄、顺逆、曲直、虚实等。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 24,
+          "quote": "凡書字法，有濃淡、肥瘦、長短、闊狹、反覆、順逆、曲直、高低、大小、軟硬、開合、清濁、虛實"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-111",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "各有一体",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "各有一體，難以盡述。學者變化，知機其神。",
+      "text": "各种笔法各成一体，难以说尽，作者寄望学者触类变通。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 24,
+          "quote": "各有一體，難以盡述。學者變化，知機其神。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-112",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画稳重",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "STEADY"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫穩重，衣食豐隆",
+      "text": "笔画稳重，歌诀联系到衣食丰足。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 24,
+          "quote": "筆畫穩重，衣食豐隆"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-113",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画端正",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UPRIGHT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫端正，衣祿鐵定",
+      "text": "笔画端正，歌诀以为生计牢靠。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫端正，衣祿鐵定"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-114",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画分明",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "DISTINCT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫分明，決定前程",
+      "text": "笔画分明，歌诀以为前程可期。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫分明，決定前程"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-115",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画圆静",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "ROUND_CLEAN"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫圓靜，富貴無並",
+      "text": "笔画圆润安静，歌诀以富贵称许。",
+      "doubtfulChars": [
+        {
+          "char": "靜",
+          "ocr": "（缺）",
+          "page": 25,
+          "printed": "靜",
+          "note": "刻字漫漶，形近「靜」；《古今圖書集成》录本作「靜」，另一通行录本作「淨」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫圓靜，富貴無並"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-116",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画肥浓",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "THICK"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫肥濃，富貴無窮",
+      "text": "笔画肥厚浓重，歌诀同样视为丰足之象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫肥濃，富貴無窮"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-117",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画洁净",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "NEAT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫潔淨，功名可決",
+      "text": "笔画洁净，歌诀以为有望取得功名。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫潔淨，功名可決"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-118",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画轻快",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "LIGHT_QUICK"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫輕快，諸事通泰",
+      "text": "笔画轻快，歌诀以为诸事通达。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫輕快，諸事通泰"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-119",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画刚健",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "VIGOROUS"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫剛健，力量識見",
+      "text": "笔画刚健有力，歌诀联系到力量与见识。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫剛健，力量識見"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-120",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画精神",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "SPIRITED"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫精神，必有聲名",
+      "text": "笔画有精神，歌诀以为能得声名。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫精神，必有聲名"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-121",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画光发",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "RADIANT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫光發，榮顯通達",
+      "text": "笔墨光彩焕发，歌诀以为荣耀通达。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫光發，榮顯通達"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-122",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画气势",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "MOMENTUM"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫氣勢，慷慨意志",
+      "text": "笔画有气势，歌诀联系到慷慨有志。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫氣勢，慷慨意志"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-123",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画宽洪",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "BROAD"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫寬洪，逞英逞雄",
+      "text": "字形宽博，歌诀形容为英气外露。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫寬洪，逞英逞雄"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-124",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画如线",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "THREADLIKE"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "筆畫如線，有識有見",
+      "text": "笔画像丝线一样匀细，歌诀以为有见识。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫如線，有識有見"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-125",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画似绳",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "ROPELIKE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆畫似繩，一世平寧",
+      "text": "笔画像绳索一样连贯，歌诀以为平顺安宁。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫似繩，一世平寧"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-126",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画枯槁",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "WITHERED"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆畫枯槁，財物虛耗",
+      "text": "笔画干枯，歌诀联系到财物虚耗。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫枯槁，財物虛耗"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-127",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画结带",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "STICKY"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆畫結帶，是非招怪",
+      "text": "笔画纠结牵带，歌诀联系到招惹是非。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫結帶，是非招怪"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-128",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画大小不一",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UNEVEN_SIZE"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "筆畫大小，有歉有好",
+      "text": "字忽大忽小，歌诀以为有得有失。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 25,
+          "quote": "筆畫大小，有歉有好"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-129",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画高低不一",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UNEVEN_HEIGHT"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆畫高低，說是說非",
+      "text": "字忽高忽低，歌诀联系到口舌是非。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 26,
+          "quote": "筆畫高低，說是說非"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-130",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画反覆",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "REVERSED"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "筆畫反覆，心常不足",
+      "text": "笔画反复，歌诀解为心意常不满足。",
+      "doubtfulChars": [
+        {
+          "char": "覆",
+          "ocr": "常",
+          "page": 26,
+          "note": "刻形简省漫漶，OCR 作「常」，依通行录本作「覆」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 26,
+          "quote": "筆畫反覆，心常不足"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-131",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画破碎",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "BROKEN"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆畫破碎，家事常退",
+      "text": "笔画破碎，歌诀以为家事减退。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 26,
+          "quote": "筆畫破碎，家事常退"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-132",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔画欹斜",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "TILTED"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "筆畫欹斜，飄泊生涯",
+      "text": "笔画倾斜，歌诀比作漂泊不定。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 26,
+          "quote": "筆畫欹斜，飄泊生涯"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-133",
+      "category": "笔法筌蹄",
+      "chapter": "筆法筌蹄",
+      "title": "笔格常奇",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "筆格常奇，訣以別之。",
+      "text": "歌诀末句说笔法格局常常出奇，要凭这些口诀加以分辨。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆法筌蹄",
+          "page": 26,
+          "quote": "筆格常奇，訣以別之。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-134",
+      "category": "相字心法",
+      "chapter": "隔手",
+      "title": "隔手书",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "隔手書來仔細詳，見他紙墨字光芒。",
+      "text": "「隔手」一般指经他人转来的字。歌中说要仔细察看纸墨间字迹的神采。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "隔手",
+          "page": 27,
+          "quote": "隔手書來仔細詳，見他紙墨字光芒。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-135",
+      "category": "相字心法",
+      "chapter": "視勢",
+      "title": "视势：看字形的底子",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "每遇人寫來，必別是何字。如天字，乃是夫字及失字基址。",
+      "text": "先辨认这个字与哪些字形相近。例如「天」是「夫」「失」二字的形体基础，稍改笔画就成别字。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "視勢",
+          "page": 27,
+          "quote": "每遇人寫來，必別是何字。如天字，乃是夫字及失字基址。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-136",
+      "category": "相字心法",
+      "chapter": "象人",
+      "title": "象人而言",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "凡見必別是何人寫，亦象人而言。",
+      "text": "象人法要求先分辨写字的是什么人，同一个字因人而异地解释。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "象人",
+          "page": 27,
+          "quote": "凡見必別是何人寫，亦象人而言。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-137",
+      "category": "相字心法",
+      "chapter": "象人",
+      "title": "秀才书天问科第",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "天"
+          },
+          {
+            "path": "asker.role",
+            "op": "eq",
+            "value": "SCHOLAR"
+          },
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如天字，秀才問科第，今年尚未，當勉力讀書，來年有名望及第。",
+      "text": "「天」字竖画上伸近似「未」，再加点近似「来」。书中据此劝秀才今年勤学，寄望来年。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "象人",
+          "page": 27,
+          "quote": "如天字，秀才問科第，今年尚未，當勉力讀書，來年有名望及第。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-138",
+      "category": "相字心法",
+      "chapter": "象人",
+      "title": "官员书天求官",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "天"
+          },
+          {
+            "path": "asker.role",
+            "op": "eq",
+            "value": "OFFICIAL"
+          },
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "官員求官亦未，宜勉力政事，主來年得人舉薦受恩。",
+      "text": "同一拆法用在官员身上，则劝其勤于政事，等待来年得人举荐。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "象人",
+          "page": 27,
+          "quote": "官員求官亦未，宜勉力政事，主來年得人舉薦受恩。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-139",
+      "category": "相字心法",
+      "chapter": "象人",
+      "title": "天字加笔之变",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "天加直未成，再加點成來",
+      "text": "此句说明前例的加法：「天」添直笔成「未」，再加点成「来」。",
+      "doubtfulChars": [
+        {
+          "char": "未成",
+          "ocr": "未成",
+          "page": 28,
+          "printed": "未成",
+          "note": "刻本作「天加直未成」，与下句「成來」语序不骈，疑为「成未」之倒，暂照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "象人",
+          "page": 28,
+          "quote": "天加直未成，再加點成來"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-140",
+      "category": "相字心法",
+      "chapter": "有所喜",
+      "title": "问财喜金宝禾斗",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "WEALTH"
+          },
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "金"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "釒"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "寶"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "禾"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "斗"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如問財見金寶偏傍及禾斗之類，決好。",
+      "text": "问财时，字中带有金、宝一类偏旁或禾、斗等部件，书中认为吉利。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "有所喜",
+          "page": 28,
+          "quote": "如問財見金寶偏傍及禾斗之類，決好。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-141",
+      "category": "相字心法",
+      "chapter": "有所聞",
+      "title": "问财忌破碎声",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "WEALTH"
+          },
+          {
+            "path": "context.heard",
+            "op": "contains",
+            "value": "BREAKING"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "占財不宜破碎聲",
+      "text": "问财时听到东西破碎的声音，书中以为不宜。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "有所聞",
+          "page": 28,
+          "quote": "占財不宜破碎聲"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-142",
+      "category": "相字心法",
+      "chapter": "有所見",
+      "title": "立字逢雨成泣",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "立"
+          },
+          {
+            "any": [
+              {
+                "path": "context.weather",
+                "op": "eq",
+                "value": "RAIN"
+              },
+              {
+                "path": "context.heard",
+                "op": "contains",
+                "value": "WATER"
+              }
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "如立字，見雨下或水聲，則成泣字",
+      "text": "写「立」字时恰逢下雨或听到水声，便把水加到「立」旁合成「泣」。这是将外物并入字形的方法。",
+      "output": {
+        "combined": "泣"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "有所見",
+          "page": 28,
+          "quote": "如立字，見雨下或水聲，則成泣字"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-143",
+      "category": "相字心法",
+      "chapter": "以時而言",
+      "title": "草木字春夏生旺",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.classes",
+            "op": "contains",
+            "value": "PLANT"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "SPRING",
+              "SUMMER"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如草木字，春夏則生旺有財",
+      "text": "与草木有关的字在春夏正当生长，书中视为生旺有利。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以時而言",
+          "page": 28,
+          "quote": "如草木字，春夏則生旺有財"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-144",
+      "category": "相字心法",
+      "chapter": "以時而言",
+      "title": "草木字秋冬衰替",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.classes",
+            "op": "contains",
+            "value": "PLANT"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "AUTUMN",
+              "WINTER"
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "秋冬則衰替",
+      "text": "到了秋冬，草木字则被视为衰替。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以時而言",
+          "page": 28,
+          "quote": "秋冬則衰替"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-145",
+      "category": "相字心法",
+      "chapter": "以卦而斷",
+      "title": "震字春得时",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "震"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "SPRING"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如震字，春則得時",
+      "text": "震卦属木，旺于春，春天写「震」字为得时。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以卦而斷",
+          "page": 29,
+          "quote": "如震字，春則得時"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-146",
+      "category": "相字心法",
+      "chapter": "以卦而斷",
+      "title": "震字冬无气",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "震"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "WINTER"
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "冬則無氣，皆以其卦言之。",
+      "text": "此例说冬天写「震」为无气，并要求依所属之卦来论。这与冬水生木的通行说法不尽一致，这里照原文记录。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以卦而斷",
+          "page": 29,
+          "quote": "冬則無氣，皆以其卦言之。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-147",
+      "category": "相字心法",
+      "chapter": "以禽獸而斷",
+      "title": "牛字春夏劳苦",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "牛"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "SPRING",
+              "SUMMER"
+            ]
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "如牛字，則勞苦為人，春夏勞苦",
+      "text": "借耕牛的习性取义：春夏是农忙耕作之时，故说劳苦。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以禽獸而斷",
+          "page": 29,
+          "quote": "如牛字，則勞苦為人，春夏勞苦"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-148",
+      "category": "相字心法",
+      "chapter": "以禽獸而斷",
+      "title": "牛字秋冬安逸",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "牛"
+          },
+          {
+            "path": "context.season",
+            "op": "in",
+            "value": [
+              "AUTUMN",
+              "WINTER"
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "秋冬安逸",
+      "text": "接上条「牛」字之例：秋冬耕作渐歇，故说安逸。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以禽獸而斷",
+          "page": 29,
+          "quote": "秋冬安逸"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-149",
+      "category": "相字心法",
+      "chapter": "取類而言",
+      "title": "繁字取类",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "如樓字，筆畫多，不可分解，以樓取義，乃重屋也",
+      "text": "笔画繁多、不便拆分的字，改从整字的意义取象。如「楼」就按多层房屋来理解。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "取類而言",
+          "page": 29,
+          "quote": "如樓字，筆畫多，不可分解，以樓取義，乃重屋也"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-150",
+      "category": "相字心法",
+      "chapter": "以次而言",
+      "title": "以次而言",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "以此加減，亦察人之氣也。",
+      "text": "此节主张按笔画先后分层次来看，据此增减判断，同时观察来人的气度。前半句语义较晦涩，此处只取结句。",
+      "doubtfulChars": [
+        {
+          "char": "此",
+          "ocr": "（缺）",
+          "page": 29,
+          "printed": "此",
+          "note": "此句为双行小注，刻本作「以此」，OCR 整段缺失；另一通行录本作「以次」。照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "以次而言",
+          "page": 29,
+          "quote": "以此加減，亦察人之氣也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-151",
+      "category": "相字心法",
+      "chapter": "當添亦添",
+      "title": "添笔法：君加旁为郡",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "君"
+          },
+          {
+            "path": "asker.role",
+            "op": "eq",
+            "value": "OFFICIAL"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如書君字，乃是郡旁，其人當得郡。",
+      "text": "添笔法是给原字补上部件，另成一字取义。官员写「君」，添上右耳旁便是「郡」，古人据此说将出任郡守。",
+      "output": {
+        "augmented": "郡"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "當添亦添",
+          "page": 29,
+          "quote": "如書君字，乃是郡旁，其人當得郡。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-152",
+      "category": "相字心法",
+      "chapter": "當減亦減",
+      "title": "减笔法：树中取吉",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "樹"
+          },
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "WELL_WRITTEN"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如樹字中有吉字，寫得好者，則減去兩邊，只是言吉。",
+      "text": "减笔法是去掉一些部件，只取余下部分。「樹」字中间上部为「吉」，写得好时便去掉两边，单取「吉」义。",
+      "output": {
+        "reduced": "吉"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "當減亦減",
+          "page": 30,
+          "quote": "如樹字中有吉字，寫得好者，則減去兩邊，只是言吉。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-153",
+      "category": "相字心法",
+      "chapter": "筆畫長短",
+      "title": "辨笔画长短",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "如吉字上作士字，終作士人",
+      "text": "笔画长短会改变字形。「吉」的上部写成合规范的「士」，便往士人上联想。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "筆畫長短",
+          "page": 30,
+          "quote": "如吉字上作士字，終作士人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-154",
+      "category": "相字心法",
+      "chapter": "偏旁侵客",
+      "title": "以宀为家头",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "如宀字乃家頭",
+      "text": "宝盖头「宀」被看作「家」字之头，是以偏旁代表整体取义的一例。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "偏旁侵客",
+          "page": 30,
+          "quote": "如宀字乃家頭"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-155",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "立人傍托人",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "亻"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "立人傍托人",
+      "text": "单人旁「亻」被解作托付、依托他人。",
+      "doubtfulChars": [
+        {
+          "char": "托",
+          "ocr": "扦",
+          "page": 31,
+          "note": "刻字右旁不清，OCR 作「扦」，依通行录本作「托」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "立人傍托人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-156",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "双人傍作动人",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "彳"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "雙人傍作動人",
+      "text": "双人旁「彳」被解作行动之人。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "雙人傍作動人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-157",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "从作两人相从",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "从"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "从作兩人相從",
+      "text": "两「人」相并为「从」，取彼此相随之义。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "从作兩人相從"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-158",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "田字藏器待时",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "田"
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "如田字，藏器待時",
+      "text": "见到「田」字，这里借《易》中成语解为怀藏才具、等待时机。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "如田字，藏器待時"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-159",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "黄字取廿一",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "黃"
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如黃字，作廿一後，方得萌芽",
+      "text": "把「黄」字拆出「廿一」，用来比拟过一段时间方有苗头。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "如黃字，作廿一後，方得萌芽"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-160",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "言字取谋信",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "言"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "訁"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "如言字，有謀有信取之",
+      "text": "「谋」「信」二字都含「言」，所以见到「言」，可往谋划与信实上取义。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "如言字，有謀有信取之"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-161",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "心字清奇之象",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "in",
+            "value": [
+              "心"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如心字，三點連珠，一鉤新月，皆清奇之象",
+      "text": "「心」字三点如连珠、一钩如新月，书中赞为清奇之象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "如心字，三點連珠，一鉤新月，皆清奇之象"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-162",
+      "category": "字画指迷",
+      "chapter": "字畫指迷",
+      "title": "辛字拆数",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "如辛字，乃六七日內見，立見干求，遠作六十一日",
+      "text": "把「辛」拆作「立」「十」等部件，近则应于六七日内，远则取六十一日。这是拆字取数的一例，原文语意简略。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷四",
+          "chapter": "字畫指迷",
+          "page": 31,
+          "quote": "如辛字，乃六七日內見，立見干求，遠作六十一日"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-163",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "五行全备总说",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "一點一畫五行全",
+      "text": "卷五开篇认为，最单纯的一点、一画之中也可以具备五行之象。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "一點一畫五行全"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-164",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "端正之点为五行全",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "PERFECT_DOT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "如一點端正，無破綻鴉嘴等形，則是五行全。",
+      "text": "一点写得端正，没有破绽或鸦嘴般的分叉，就看作五行全备。",
+      "output": {
+        "spirit": "FIVE_ELEMENTS_COMPLETE"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "如一點端正，無破綻鴉嘴等形，則是五行全。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-165",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "不合式之点仍属水",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "IMPERFECT_DOT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如不合式，仍屬水。",
+      "text": "不合上述标准的点仍归为水。这与卷四《花押赋》「点火」的配法不同，是两套系统。",
+      "output": {
+        "element": "WATER"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "如不合式，仍屬水。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-166",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "一画与圆圈",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "亦五行全。此象乃庖羲氏畫卦之初，而混元一氣之數也。",
+      "text": "刻本此句前标有一横画。作者把它比作伏羲画卦之初、混元一气之数，也算五行全。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "亦五行全。此象乃庖羲氏畫卦之初，而混元一氣之數也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-167",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "圆形象太极",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "此太極未分時，亦五行全大之象也。",
+      "text": "此句前标有一个圆圈，作者视之为太极未分的状态。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "此太極未分時，亦五行全大之象也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-168",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "四框封闭为五行全",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "囗"
+          },
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CLOSED_FRAME"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "四匡無風全五行，是亦五行全也。如國字、園字之類，四匡緊緊不透風，乃是。",
+      "text": "「匡」即框。像「国」「园」这样四面边框严密闭合的字，也属五行全备。",
+      "output": {
+        "spirit": "FIVE_ELEMENTS_COMPLETE"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "四匡無風全五行，是亦五行全也。如國字、園字之類，四匡緊緊不透風，乃是。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-169",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "边框不密则否",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "LOOSE_FRAME"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如筆移者不是。",
+      "text": "边框笔画移开、闭合不严，就不算五行全。",
+      "doubtfulChars": [
+        {
+          "char": "移",
+          "ocr": "移",
+          "page": 52,
+          "printed": "移",
+          "note": "刻本与 OCR 均作「移」，可解为笔画移位离缝；另一通行录本作「稀」。照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "如筆移者不是。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-170",
+      "category": "五行全备",
+      "chapter": "五行全備",
+      "title": "小口属金",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "口"
+          },
+          {
+            "not": {
+              "path": "glyph.components",
+              "op": "contains",
+              "value": "囗"
+            }
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "口小者屬金，亦不是",
+      "text": "小的「口」旁归金，不算五行全。",
+      "output": {
+        "element": "METAL"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "五行全備",
+          "page": 52,
+          "quote": "口小者屬金，亦不是"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-171",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "青龙形",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "LONG_SWEEP_WITH_HEAD"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "蠶頭燕額是青龍。凡撇捺長而有頭角之樣，即作青龍。",
+      "text": "撇或捺写得舒长，起笔收笔带有头角之势，称为青龙。",
+      "output": {
+        "sixGod": "QINGLONG"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 52,
+          "quote": "蠶頭燕額是青龍。凡撇捺長而有頭角之樣，即"
+        },
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "作青龍。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-172",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "青龙化木",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.sixGods",
+            "op": "contains",
+            "value": "QINGLONG"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如成青龍之式，不拘撇捺，皆化木。",
+      "text": "一旦构成青龙之式，不论是撇是捺，都转按木来论。",
+      "output": {
+        "element": "WOOD"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "如成青龍之式，不拘撇捺，皆化木。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-173",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "朱雀形",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "SHORT_SHARP_LEFT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "尖短交加朱雀神。撇短而有尖嘴之形，則為朱雀。主文書事，原屬火，無化。",
+      "text": "短而带尖、或相互交叉的撇画称朱雀，主文书之事，五行属火。",
+      "output": {
+        "sixGod": "ZHUQUE",
+        "element": "FIRE",
+        "domain": "文书"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "尖短交加朱雀神。撇短而有尖嘴之形，則為朱雀。主文書事，原屬火，無化。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-174",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "腾蛇形",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "SERPENTINE"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "騰蛇長曲勢如行。其樣如蛇，皆化火看，亦主文書",
+      "text": "长而曲折、形如蛇行的笔画称腾蛇，转按火论，也主文书。",
+      "output": {
+        "sixGod": "TENGSHE",
+        "element": "FIRE",
+        "domain": "文书"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "騰蛇長曲勢如行。其樣如蛇，皆化火看，亦主文書"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-175",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "勾陈形",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "BOW_HOOK"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "彎弓斜月勾陳象。凡帶長者是也，屬土無化，主羈滯。",
+      "text": "形如弯弓斜月、带有一定长度的勾折称勾陈，属土，主牵滞。",
+      "output": {
+        "sixGod": "GOUCHEN",
+        "element": "EARTH"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "彎弓斜月勾陳象。凡帶長者是也，屬土無化，主羈滯。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-176",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "白虎形",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "OPEN_WIDE_FORM"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "尾尖口闊方為虎。口不開者非虎也，化作金用",
+      "text": "尾部尖、开口宽的字形才算白虎，转按金论。",
+      "output": {
+        "sixGod": "BAIHU",
+        "element": "METAL"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "尾尖口闊方為虎。口不開者非虎也，化作金用"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-177",
+      "category": "六神形式",
+      "chapter": "六神形式",
+      "title": "玄武形",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "體態方尖玄武形",
+      "text": "刻本在玄武下列出「厶」「幺」等绞丝状字形。「体态方尖」与图样的对应关系不甚明了，此处仅录其名目。",
+      "output": {
+        "sixGod": "XUANWU"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "六神形式",
+          "page": 53,
+          "quote": "體態方尖玄武形"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-178",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "口形为兑",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.components",
+            "op": "contains",
+            "value": "口"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "口形為兌",
+      "text": "字形中的「口」配兑卦，因《说卦》以兑为口。",
+      "output": {
+        "trigram": "DUI"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "口形為兌"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-179",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "捺为乾",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.types",
+            "op": "contains",
+            "value": "RIGHT_FALLING"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "捺為乾",
+      "text": "捺画配乾卦。",
+      "output": {
+        "trigram": "QIAN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "捺為乾"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-180",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "三画无伤为乾",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "THREE_INTACT_LINES"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "三畫無傷乾亦然",
+      "text": "三道完整无损的横画，如乾卦三连，也配乾。",
+      "output": {
+        "trigram": "QIAN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "三畫無傷乾亦然"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-181",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "三点同来为坎",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "氵"
+              },
+              {
+                "path": "stroke.forms",
+                "op": "contains",
+                "value": "THREE_DOTS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "三點同來方是坎",
+      "text": "三点水一类的三点组合配坎卦。",
+      "output": {
+        "trigram": "KAN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "三點同來方是坎"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-182",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "双撇为离",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "DOUBLE_LEFT"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "撇如雙見作離占",
+      "text": "两撇并见，配作离卦。",
+      "output": {
+        "trigram": "LI"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "撇如雙見作離占"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-183",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "山居上为艮",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.mountainPos",
+            "op": "eq",
+            "value": "TOP"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "土山居上名為艮",
+      "text": "「土」「山」位于字的上部，配艮卦。",
+      "output": {
+        "trigram": "GEN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "土山居上名為艮"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-184",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "山居下为坤",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.mountainPos",
+            "op": "eq",
+            "value": "BOTTOM"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "居下為坤不必言",
+      "text": "承上句，「土」「山」位于字的下部，配坤卦。",
+      "output": {
+        "trigram": "KUN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 53,
+          "quote": "居下為坤不必言"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-185",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "蛇形孤撇为巽",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "stroke.forms",
+                "op": "contains",
+                "value": "SERPENTINE"
+              },
+              {
+                "path": "stroke.forms",
+                "op": "contains",
+                "value": "SINGLE_LEFT"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "蛇形孤撇皆從巽",
+      "text": "蛇形曲笔或单独一撇，都归巽卦。",
+      "output": {
+        "trigram": "XUN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 54,
+          "quote": "蛇形孤撇皆從巽"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-186",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "云首龙头为震",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "stroke.forms",
+                "op": "contains",
+                "value": "CLOUD_HEAD"
+              },
+              {
+                "path": "stroke.forms",
+                "op": "contains",
+                "value": "LONG_SWEEP_WITH_HEAD"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "雲首龍頭震占先",
+      "text": "所谓「云首」「龙头」一类的笔形优先归震，原书未再细说其样式。",
+      "output": {
+        "trigram": "ZHEN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 54,
+          "quote": "雲首龍頭震占先"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-187",
+      "category": "八卦辨",
+      "chapter": "八卦辨",
+      "title": "详明八卦",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "詳明八卦知凶吉，學者參求理自全。",
+      "text": "篇末说把笔画与八卦的对应弄清楚，再参合推求，道理便能周全。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "八卦辨",
+          "page": 54,
+          "quote": "詳明八卦知凶吉，學者參求理自全。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-188",
+      "category": "测字星神",
+      "chapter": "貴神",
+      "title": "贵神部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "中"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "上"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "貝"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "日"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "月"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "大"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "人"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "貴神：中、上、貝、日、月、大、人",
+      "text": "原表把中、上、贝、日、月、大、人七个部件列为贵神。",
+      "output": {
+        "spirit": "GUISHEN",
+        "components": [
+          "中",
+          "上",
+          "貝",
+          "日",
+          "月",
+          "大",
+          "人"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "貴神",
+          "page": 54,
+          "quote": "貴神：中、上、貝、日、月、大、人"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-189",
+      "category": "测字星神",
+      "chapter": "喜神",
+      "title": "喜神部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "士"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "口"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "言"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "鳥"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "喜神：士、口、言、鳥",
+      "text": "原表把士、口、言、鸟列为喜神。",
+      "output": {
+        "spirit": "XISHEN",
+        "components": [
+          "士",
+          "口",
+          "言",
+          "鳥"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "喜神",
+          "page": 54,
+          "quote": "喜神：士、口、言、鳥"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-190",
+      "category": "测字星神",
+      "chapter": "福星",
+      "title": "福星部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "不"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "田"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "福星：不、田。凡子孫動者，亦作福星看。",
+      "text": "原表把「不」「田」列为福星，并说六亲中属子孙的笔画发动时也可看作福星。",
+      "output": {
+        "spirit": "FUXING",
+        "components": [
+          "不",
+          "田"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "福星",
+          "page": 54,
+          "quote": "福星：不、田。凡子孫動者，亦作福星看。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-191",
+      "category": "测字星神",
+      "chapter": "文星",
+      "title": "文星部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "二"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "乂"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "曰"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "子"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "文星：二、乂、曰、子",
+      "text": "原表把二、交叉形、曰、子列为文星。",
+      "output": {
+        "spirit": "WENXING",
+        "components": [
+          "二",
+          "乂",
+          "曰",
+          "子"
+        ]
+      },
+      "doubtfulChars": [
+        {
+          "char": "乂",
+          "ocr": "（缺）",
+          "page": 54,
+          "note": "表中为两笔交叉形，近「乂」，亦可能是「人」「入」一类，OCR 未识出。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "文星",
+          "page": 54,
+          "quote": "文星：二、乂、曰、子"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-192",
+      "category": "测字星神",
+      "chapter": "馬星",
+      "title": "马星部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "灬"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "辶"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "走"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "馬星：灬、辶、走",
+      "text": "原表把四点、走之底和「走」列为马星，都与行走相关。前一字形较难辨，未录。",
+      "output": {
+        "spirit": "MAXING",
+        "components": [
+          "灬",
+          "辶",
+          "走"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "馬星",
+          "page": 54,
+          "quote": "馬星：灬、辶、走"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-193",
+      "category": "测字星神",
+      "chapter": "祿神",
+      "title": "十干禄位",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "甲祿在寅，乙祿在卯，丙戊祿在巳，丁己祿在午，庚祿在申，辛祿在酉，壬祿在亥，癸祿在子。",
+      "text": "这里沿用传统的十干禄位表。注中说以问者出生年的天干为准，再在字中找相应笔画，例如甲年生人的长竖。",
+      "output": {
+        "luTable": {
+          "甲": "寅",
+          "乙": "卯",
+          "丙": "巳",
+          "戊": "巳",
+          "丁": "午",
+          "己": "午",
+          "庚": "申",
+          "辛": "酉",
+          "壬": "亥",
+          "癸": "子"
+        },
+        "spirit": "LUSHEN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "祿神",
+          "page": 54,
+          "quote": "甲祿在寅，乙祿在卯，丙戊祿在巳，丁己祿在午，庚祿在申，辛祿在酉，壬祿在亥，癸祿在子。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-194",
+      "category": "测字星神",
+      "chapter": "會神",
+      "title": "会神部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "田"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "曰"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "云"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "禺"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "會神：田、曰、云、禺",
+      "text": "原表把田、曰、云、禺列为会神，后文用于访人会客。",
+      "output": {
+        "spirit": "HUISHEN",
+        "components": [
+          "田",
+          "曰",
+          "云",
+          "禺"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "會神",
+          "page": 54,
+          "quote": "會神：田、曰、云、禺"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-195",
+      "category": "测字星神",
+      "chapter": "生神",
+      "title": "生神部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "一"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "丶"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "元"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "甲"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "子"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "初"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "生神：一、丶、元、甲、子、初",
+      "text": "「一」、一点、「元」「甲」「子」「初」都有起始之义，原表列为生神。",
+      "output": {
+        "spirit": "SHENGSHEN",
+        "components": [
+          "一",
+          "丶",
+          "元",
+          "甲",
+          "子",
+          "初"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "生神",
+          "page": 55,
+          "quote": "生神：一、丶、元、甲、子、初"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-196",
+      "category": "测字星神",
+      "chapter": "生神",
+      "title": "生神取义",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "甲子者乃干支之首，故皆為生神之用也。",
+      "text": "注文解释：「甲」「子」居天干、地支之首，有起始之义，所以都取作生神。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "生神",
+          "page": 55,
+          "quote": "甲子者乃干支之首，故皆為生神之用也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-197",
+      "category": "测字星神",
+      "chapter": "文書",
+      "title": "六神亦主文书",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.sixGods",
+                "op": "contains",
+                "value": "ZHUQUE"
+              },
+              {
+                "path": "glyph.sixGods",
+                "op": "contains",
+                "value": "TENGSHE"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "朱雀、騰蛇皆是",
+      "text": "文书一项下注：朱雀、腾蛇两种笔形也都算作文书。",
+      "output": {
+        "spirit": "WENSHU"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "文書",
+          "page": 55,
+          "quote": "朱雀、騰蛇皆是"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-198",
+      "category": "测字星神",
+      "chapter": "科名星",
+      "title": "科名星部件",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "禾"
+              },
+              {
+                "path": "glyph.components",
+                "op": "contains",
+                "value": "斗"
+              }
+            ]
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "科名星：禾、斗",
+      "text": "「禾」「斗」合成「科」字，原表列为科名星。",
+      "output": {
+        "spirit": "KEMING",
+        "components": [
+          "禾",
+          "斗"
+        ]
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "科名星",
+          "page": 55,
+          "quote": "科名星：禾、斗"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-199",
+      "category": "测字星神",
+      "chapter": "空亡",
+      "title": "六甲空亡",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "即六甲空亡。甲子旬中空戌亥之類是也。",
+      "text": "空亡沿用六甲旬空：每旬十天配十个天干，余下的两个地支即为空，如甲子旬空戌、亥。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "空亡",
+          "page": 55,
+          "quote": "即六甲空亡。甲子旬中空戌亥之類是也。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-200",
+      "category": "主神用神",
+      "chapter": "宜神",
+      "title": "宜神：生用神者",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "six.relationToYong",
+            "op": "eq",
+            "value": "GENERATES_YONG"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "子為財之宜神",
+      "text": "测字借用六亲：子孙生财，所以子孙是财的「宜神」，即生扶用神的一方。原文依次类推五组。",
+      "output": {
+        "role": "YISHEN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "宜神",
+          "page": 56,
+          "quote": "子為財之宜神"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-201",
+      "category": "主神用神",
+      "chapter": "忌神",
+      "title": "忌神：克用神者",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "six.relationToYong",
+            "op": "eq",
+            "value": "CONTROLS_YONG"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "兄為財之忌神",
+      "text": "兄弟克财，所以兄弟是财的「忌神」，即克制用神的一方。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "忌神",
+          "page": 56,
+          "quote": "兄為財之忌神"
+        }
+      ],
+      "output": {
+        "role": "JISHEN"
+      }
+    },
+    {
+      "id": "MH-REN-C-202",
+      "category": "主神用神",
+      "chapter": "主神",
+      "title": "眼前事取日干",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "in",
+            "value": [
+              "IMMEDIATE",
+              "TRAVEL",
+              "WEALTH"
+            ]
+          },
+          {
+            "not": {
+              "path": "context.proxy",
+              "op": "eq",
+              "value": true
+            }
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "假如占眼前出行、求財等事，俱以日干生剋字中筆畫為主",
+      "text": "若问出行、求财等眼前之事，以当日天干为基准，看它与字中笔画的生克。",
+      "output": {
+        "basis": "DAY_STEM"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "主神",
+          "page": 56,
+          "quote": "假如占眼前出行、求財等事，俱以日干生剋字中筆畫為主"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-203",
+      "category": "主神用神",
+      "chapter": "主神",
+      "title": "代问取纳音",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "context.proxy",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如替人問事，以本日納音為主",
+      "text": "替别人问事，则以当日干支的纳音五行为基准。",
+      "output": {
+        "basis": "DAY_NAYIN"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "主神",
+          "page": 56,
+          "quote": "如替人問事，以本日納音為主"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-204",
+      "category": "主神用神",
+      "chapter": "主神",
+      "title": "争议事取年干",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "DISPUTE"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "官非，又以本人年干為主",
+      "text": "逢诉讼一类事，改以本人出生年的天干为基准。",
+      "output": {
+        "basis": "BIRTH_YEAR_STEM"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "主神",
+          "page": 56,
+          "quote": "官非，又以本人年干為主"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-205",
+      "category": "主神用神",
+      "chapter": "主神",
+      "title": "问终身取末笔",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "LIFELONG"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "如占自己終身，俱以末後一筆為主，看生克衰旺而占詳之。",
+      "text": "问自身一生概况，以全字最后一笔为主，察其生克衰旺。",
+      "output": {
+        "basis": "LAST_STROKE"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "主神",
+          "page": 56,
+          "quote": "如占自己終身，俱以末後一筆為主，看生克衰旺而占詳之。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-206",
+      "category": "主神用神",
+      "chapter": "用神",
+      "title": "认定一笔为用神",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "認定一筆作用神，此為相字真消息。",
+      "text": "作者把选定某一笔作为「用神」，看作相字法的关键。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "用神",
+          "page": 56,
+          "quote": "認定一筆作用神，此為相字真消息。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-207",
+      "category": "主神用神",
+      "chapter": "用神",
+      "title": "生意取财爻",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "TRADE"
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "占生意用財爻",
+      "text": "问生意经营，取代表财物的那一笔（我克者）为用神。",
+      "output": {
+        "yong": "CAI"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "用神",
+          "page": 56,
+          "quote": "占生意用財爻"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-208",
+      "category": "主神用神",
+      "chapter": "用神",
+      "title": "据事取用神",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "據事而取用神，只以一筆為主，詳其旺相休囚，以定吉凶。",
+      "text": "按所问之事选定用神，只以一笔为主，再看它在时令中的旺相休囚。同段另言问功名取克我之爻。",
+      "output": {
+        "yongByTopic": {
+          "CAREER": "GUAN",
+          "TRADE": "CAI"
+        }
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "用神",
+          "page": 56,
+          "quote": "據事而取用神，只以一筆為主，詳其旺相休囚，以定吉凶。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-209",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "用神值五行真",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "yong.isTrueElement",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "用神加值五行真，謀望營為百事成",
+      "text": "用神恰好是金、木、水、火、土这几个本字，称为「五行真」，歌中以为谋划经营多能成就。",
+      "doubtfulChars": [
+        {
+          "char": "值",
+          "ocr": "值",
+          "page": 57,
+          "printed": "值",
+          "note": "刻本作「加值」，义较拗；另一通行录本作「加直」。照刻录入。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "用神加值五行真，謀望營為百事成"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-210",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "五行真释义",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "凡金木水火土真字皆宜用，乃五行真。",
+      "text": "原注说明，「五行真」指直接写出的金木水火土本字。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "凡金木水火土真字皆宜用，乃五行真。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-211",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "得科名",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "KEMING"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "有此求名皆遂意",
+      "text": "承上句：问功名考试而字中见科名星，歌中以为可遂心愿。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "有此求名皆遂意"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-212",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "无科名",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "exists",
+            "value": true
+          },
+          {
+            "not": {
+              "path": "glyph.spirits",
+              "op": "contains",
+              "value": "KEMING"
+            }
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "如無考試定成空",
+      "text": "不见科名星，歌中对考试结果持保留看法。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "如無考試定成空"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-213",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "科名与禄神同见",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "KEMING"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "LUSHEN"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "若遇科名同在數，自然高薦遂生平",
+      "text": "禄神与科名星同时出现，歌中认为更利于获荐。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "若遇科名同在數，自然高薦遂生平"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-214",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "会神利于访人",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "VISIT"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "HUISHEN"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "有田有日會神真，見客逢人不必尋",
+      "text": "字中见「田」「日」等会神，歌中以为拜访会客顺利。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "有田有日會神真，見客逢人不必尋"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-215",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "马星利于行人",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "TRAVELER"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "MAXING"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "行人俱要馬星妙",
+      "text": "原注：问出门在外的人，以见马星为好。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "行人俱要馬星妙"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-216",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "马星形",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "馬星原是灣弓腳，四點原來用亦同",
+      "text": "歌中把弯弓状的字脚和四点底都算作马星。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "馬星原是灣弓腳，四點原來用亦同"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-217",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "喜神宜婚姻",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "MARRIAGE"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "XISHEN"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "士頭口體喜神俱，嫁娶婚姻百事宜",
+      "text": "字头为「士」、字体为「口」，都属喜神，歌中以为宜于婚嫁诸事。",
+      "doubtfulChars": [
+        {
+          "char": "士",
+          "ocr": "土",
+          "page": 57,
+          "printed": "土",
+          "note": "刻形近「土」。据第54页喜神表「士、口、言、鳥」校作「士」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "士頭口體喜神俱，嫁娶婚姻百事宜"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-218",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "喜神忌重见克伐",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "MARRIAGE"
+          },
+          {
+            "path": "glyph.spirits",
+            "op": "contains",
+            "value": "XISHEN"
+          },
+          {
+            "path": "stroke.formCounts.FIRE",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "只怕重重見火土，許多剋伐反非奇",
+      "text": "喜神之旁若叠见克伐之笔，歌中以为反而不美。原注说「士」属土怕木、「口」属金怕火，与歌辞「火土」不尽相合。",
+      "notes": "原文「火土」与注文「木土」不一致，此处仅按注文与歌辞共有的「火」设条件，阈值为工程约定。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "只怕重重見火土，許多剋伐反非奇"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-219",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "笔清墨秀",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "CLEAR_REFINED"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆清墨秀琢磨深，方正無偏必縉紳",
+      "text": "笔墨清秀、结体方正，歌中归于功夫深厚，并以「缙绅」（旧指仕宦之人）相许。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "筆清墨秀琢磨深，方正無偏必縉紳"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-220",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "疾走龙蛇",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "FLYING_CURSIVE"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "疾走龍蛇心志遠",
+      "text": "行笔如龙蛇飞动，歌中以为心志高远。",
+      "doubtfulChars": [
+        {
+          "char": "走",
+          "ocr": "病",
+          "page": 57,
+          "printed": "病",
+          "note": "刻本作「疾病龍蛇」，于义不通，依通行录本校作「走」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 57,
+          "quote": "疾走龍蛇心志遠"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-221",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "字兼骨格有精神",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "SPIRITED"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "字兼骨格有精神，窗下功夫用得深",
+      "text": "字有骨架又有精神，歌中归于长期苦读练习。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "字兼骨格有精神，窗下功夫用得深"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-222",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "笔并清楚主聪明",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "DISTINCT"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "筆并清楚主聰明",
+      "text": "笔画一并清楚，歌中以为人聪明。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "筆并清楚主聰明"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-223",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "方圆端正",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "UPRIGHT"
+          },
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "NEAT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "方圓端正筆無塵",
+      "text": "字形方圆得体、端正洁净，原歌接着以期许早年登科。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "方圓端正筆無塵"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-224",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "木形有精神",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.dominantElement",
+            "op": "eq",
+            "value": "WOOD"
+          },
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "SPIRITED"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "木形之字有精神，可云發達耀門庭",
+      "text": "字形偏于修长的木形而有精神，歌中许以发达。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "木形之字有精神，可云發達耀門庭"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-225",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "火多心燥",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.formCounts.FIRE",
+            "op": "gte",
+            "value": 3
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "火多年少心多燥",
+      "text": "火形笔画多，歌中联想年轻人心性偏急。",
+      "notes": "阈值≥3为工程约定。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "火多年少心多燥"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-226",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "水盛智清",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.dominantElement",
+            "op": "eq",
+            "value": "WATER"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "水盛為人智必清",
+      "text": "五常配五行，水主智，故歌中以水盛比拟头脑清明。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "水盛為人智必清"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-227",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "一直居中",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CENTRAL_VERTICAL"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "一直居中勇更明",
+      "text": "有一道竖画居于正中，歌中以为果敢明智。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "一直居中勇更明"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-228",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "末笔金土厚",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "CENTRAL_VERTICAL"
+          },
+          {
+            "path": "stroke.lastElement",
+            "op": "in",
+            "value": [
+              "METAL",
+              "EARTH"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "末筆再逢金土厚，為官享祿更廉明",
+      "text": "承上句，若末笔又逢厚实的金土之形，歌中以期许居官清廉。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "末筆再逢金土厚，為官享祿更廉明"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-229",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "土形用神清楚",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.dominantElement",
+            "op": "eq",
+            "value": "EARTH"
+          },
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "DISTINCT"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "用神清楚是英賢",
+      "text": "承上句论土形之字：用神一笔清楚，歌中许为英才。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "用神清楚是英賢"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-230",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "笔底无间断",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "style.tags",
+            "op": "contains",
+            "value": "CONTINUOUS"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "筆底到頭無間斷，一家榮耀有餘錢",
+      "text": "行笔一贯到底而不断裂，歌中联系到家道丰足。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 58,
+          "quote": "筆底到頭無間斷，一家榮耀有餘錢"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-231",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "日月当头",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.top",
+            "op": "in",
+            "value": [
+              "日",
+              "月"
+            ]
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "日月當頭筆跡強，精神骨格字無傷",
+      "text": "「日」「月」居于字首而笔力强健，是歌中称许的格局。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 59,
+          "quote": "日月當頭筆跡強，精神骨格字無傷"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-232",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "下笔头高",
+      "level": "FAIR",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "stroke.forms",
+            "op": "contains",
+            "value": "HIGH_START"
+          }
+        ]
+      },
+      "score": 1,
+      "quote": "下筆頭高志必雄",
+      "text": "起笔位置偏高，歌中以为志向雄壮。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 59,
+          "quote": "下筆頭高志必雄"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-233",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "字未写全",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "writing.defects",
+            "op": "contains",
+            "value": "INCOMPLETE"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "一字忙忙寫未全，有頭無尾不須言。作事率然多失錯",
+      "text": "匆匆写字而未写完整，有头无尾，歌中以为做事草率、容易出错。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 59,
+          "quote": "一字忙忙寫未全，有頭無尾不須言。作事率然多失錯"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-234",
+      "category": "七言作用歌",
+      "chapter": "七言作用歌",
+      "title": "问名带草",
+      "level": "CAUTION",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "topic",
+            "op": "eq",
+            "value": "CAREER"
+          },
+          {
+            "path": "writing.defects",
+            "op": "contains",
+            "value": "CURSIVE"
+          }
+        ]
+      },
+      "score": -1,
+      "quote": "問名帶草索連就，滿腹文章亦落空",
+      "text": "问功名时字迹潦草牵连，歌中以为纵有满腹文章也难如愿。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "七言作用歌",
+          "page": 59,
+          "quote": "問名帶草索連就，滿腹文章亦落空"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-235",
+      "category": "比例歌",
+      "chapter": "此例歌",
+      "title": "正午书言为许",
+      "level": "GOOD",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "言"
+          },
+          {
+            "path": "context.hourZhi",
+            "op": "eq",
+            "value": "午"
+          }
+        ]
+      },
+      "score": 2,
+      "quote": "正午書言真是許",
+      "text": "午时写「言」，「言」「午」相合成「许」，取应允之意。",
+      "output": {
+        "combined": "許"
+      },
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "此例歌",
+          "page": 60,
+          "quote": "正午書言真是許"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-236",
+      "category": "比例歌",
+      "chapter": "此例歌",
+      "title": "照例推之",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "照例推之理便通",
+      "text": "歌诀强调按这些例子类推，道理自能贯通。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "此例歌",
+          "page": 60,
+          "quote": "照例推之理便通"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-237",
+      "category": "比例歌",
+      "chapter": "此例歌",
+      "title": "二人同到书余为徐",
+      "level": "MIXED",
+      "evaluable": true,
+      "when": {
+        "all": [
+          {
+            "path": "glyph.char",
+            "op": "eq",
+            "value": "余"
+          },
+          {
+            "path": "context.companions",
+            "op": "eq",
+            "value": 2
+          }
+        ]
+      },
+      "score": 0,
+      "quote": "二人同到行書余，一定其間事必徐",
+      "text": "两人同来而写「余」，双人旁加「余」成「徐」，取迟缓之意。",
+      "output": {
+        "combined": "徐"
+      },
+      "doubtfulChars": [
+        {
+          "char": "行",
+          "ocr": "布",
+          "page": 60,
+          "note": "刻字左旁似「彳」或「扌」，OCR 作「布」；暂录「行」，另一通行录本作「讀」。"
+        }
+      ],
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "此例歌",
+          "page": 60,
+          "quote": "二人同到行書余，一定其間事必徐"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-238",
+      "category": "比例歌",
+      "chapter": "此例歌",
+      "title": "举一反三",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "始為一舉反三隅",
+      "text": "能这样触类旁通，才算举一反三。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "此例歌",
+          "page": 60,
+          "quote": "始為一舉反三隅"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-239",
+      "category": "比例歌",
+      "chapter": "此例歌",
+      "title": "比例之旨",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "此例之類，不過詳其理也。暫錄四首，為後學之門，餘倣此。",
+      "text": "作者说明这类例子无非在于审察事理，暂录四首为初学入门，其余可以仿照。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "此例歌",
+          "page": 60,
+          "quote": "此例之類，不過詳其理也。暫錄四首，為後學之門，餘倣此。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-240",
+      "category": "西江月",
+      "chapter": "西江月",
+      "title": "端详章图",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "要見卦爻衰旺，端詳其內章圖。欲知事物識天機，細把玄黃篇記。",
+      "text": "词中说要明白卦爻的衰旺，须细看其中章图；要领会事物的机微，宜熟记玄黄诸篇。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "西江月",
+          "page": 60,
+          "quote": "要見卦爻衰旺，端詳其內章圖。欲知事物識天機，細把玄黃篇記。"
+        }
+      ]
+    },
+    {
+      "id": "MH-REN-C-241",
+      "category": "西江月",
+      "chapter": "西江月",
+      "title": "观形察物，谐音即义",
+      "level": "FAIR",
+      "evaluable": false,
+      "score": 0,
+      "quote": "臨占觀形察物，叶音即義斷之。",
+      "text": "临场测字时观察字形与外物，或取谐音，或就字义来推说。「观形察物，叶音即义」这八个字概括了前面各篇的主要方法。",
+      "citations": [
+        {
+          "source": "《梅花易数》（邵雍）",
+          "book": "人卷",
+          "volume": "卷五",
+          "chapter": "西江月",
+          "page": 60,
+          "quote": "臨占觀形察物，叶音即義斷之。"
+        }
+      ]
+    }
+  ],
+  "methodNotes": [
+    {
+      "id": "MH-REN-C-001",
+      "category": "总论",
+      "title": "先天与后天之分",
+      "quote": "夫先天者，已露之機。後天者，未成之兆也。",
+      "text": "卷首序把已显露端倪、因事而占的称为先天，把事未成形、仓猝触物而起的称为后天。这是本篇自己的界定，与前几卷以「先得数、先得卦」区分先后天的角度不同。",
+      "page": 2
+    },
+    {
+      "id": "MH-REN-C-002",
+      "category": "总论",
+      "title": "触物成卦",
+      "quote": "後天觸物即有卦，此全在人心神之所用也。",
+      "text": "后天之法随眼前所遇之物取卦，序文认为关键在于用心体会。",
+      "page": 2
+    },
+    {
+      "id": "MH-REN-C-007",
+      "category": "总论",
+      "title": "定克应与体用",
+      "quote": "立八卦而定克應，取時日而定吉凶，觀變爻而定體用。",
+      "text": "序文概括了三个步骤：立八卦以定克应，参看时日以论顺逆，观察变爻以区分体用。",
+      "page": 2
+    },
+    {
+      "id": "MH-REN-C-008",
+      "category": "总论",
+      "title": "动静与应期迟速",
+      "quote": "大抵坐則靜，行則動，立則半動半靜。靜則應遲，動則應速。",
+      "text": "序文借姿态比拟快慢：安坐属静，应期较缓；行走属动，应期较快；站立介乎其间。",
+      "page": 2
+    },
+    {
+      "id": "MH-REN-C-009",
+      "category": "总论",
+      "title": "依生克刑冲推究",
+      "quote": "仍予以生剋之理，究以刑冲之蘊",
+      "text": "卦画与爻位既定，还要依据五行生克和刑冲的道理继续推究。",
+      "page": 3
+    },
+    {
+      "id": "MH-REN-C-010",
+      "category": "总论",
+      "title": "不可拘泥形迹",
+      "quote": "近取諸身，遠取諸物，仍當以心求，不可以迹求，不可拘泥物圓為天卦，物方為地卦",
+      "text": "取象可近观自身、远观万物，但序文提醒要领会其意，不能只看外表，机械地把圆物都归天卦、方物都归地卦。",
+      "page": 3
+    },
+    {
+      "id": "MH-REN-C-011",
+      "category": "指迷赋",
+      "title": "字为心画",
+      "quote": "言，心聲也；字，心畫也。",
+      "text": "这两句本于扬雄《法言》。赋文借以说明：言语是心的声音，文字是心的图画，这是相字之说的立论根本。",
+      "page": 3
+    },
+    {
+      "id": "MH-REN-C-012",
+      "category": "指迷赋",
+      "title": "先问五行，次看笔画",
+      "quote": "先問人之五行，次看人之筆畫。",
+      "text": "赋中的相字次序是先了解求测者所属的五行，再察看所写字的笔画。",
+      "page": 3
+    },
+    {
+      "id": "MH-REN-C-015",
+      "category": "指迷赋",
+      "title": "以字位分宫",
+      "quote": "坎是田園並祖宅，穩重加官。艮為男女及兄弟，不宜損折。",
+      "text": "赋文把字形各部位分配八卦，例如以坎位对应田园祖宅、艮位对应子女兄弟，看这些部位的笔画是否稳整。",
+      "page": 4
+    },
+    {
+      "id": "MH-REN-C-016",
+      "category": "指迷赋",
+      "title": "震巽分宫",
+      "quote": "震為長男，巽為驛馬",
+      "text": "在字的分宫中，震位对应长男，巽位对应驿马，后者在旧说中象征迁动。",
+      "page": 4
+    },
+    {
+      "id": "MH-REN-C-018",
+      "category": "玄黄克应歌",
+      "title": "玄黄克应释义",
+      "quote": "玄者天也，黃者地也，應者剋應之期也。",
+      "text": "歌前小序解释题名：玄指天，黄指地，应指克应的时机。全歌讲的是写字时借周遭见闻来参详。",
+      "page": 4
+    },
+    {
+      "id": "MH-REN-C-019",
+      "category": "玄黄克应歌",
+      "title": "落笔之时听旁语",
+      "quote": "凡是揮毫落楮時，便將吉凶此中推。忽聽傍語如何說，便把斯言究隱微。",
+      "text": "落笔写字的时候，歌诀主张留意旁人偶然说出的话，从中寻找与所问之事相关的线索。",
+      "page": 5
+    },
+    {
+      "id": "MH-REN-C-025",
+      "category": "玄黄克应歌",
+      "title": "参看来人服色",
+      "quote": "更看來人何服色，五行深處說根基。",
+      "text": "歌诀还要看来人衣着的颜色，再按五行归属去推究。",
+      "page": 5
+    },
+    {
+      "id": "MH-REN-C-045",
+      "category": "玄黄克应歌",
+      "title": "审事分向背",
+      "quote": "更審事情分向背，玄黃剋應細詳推。",
+      "text": "歌末提醒还要细察事情的来去向背，审慎推求。",
+      "page": 7
+    },
+    {
+      "id": "MH-REN-C-046",
+      "category": "玄黄叙",
+      "title": "分合见字义",
+      "quote": "同田曰富，分貝為貧。兩木相並以成林，每水東歸是為海。",
+      "text": "叙文举几组拆合之例：「富」含田，「贫」拆作分贝，两木成「林」，水旁加每成「海」，借字形构造推求字义。",
+      "page": 7
+    },
+    {
+      "id": "MH-REN-C-047",
+      "category": "玄黄叙",
+      "title": "由字形触类",
+      "quote": "雖紛紛而莫述，即一一而可知。",
+      "text": "字形虽然纷繁难以尽述，叙文认为可以逐一去领会。",
+      "page": 7
+    },
+    {
+      "id": "MH-REN-C-048",
+      "category": "玄黄叙",
+      "title": "象寓毫端",
+      "quote": "春蛇秋蚓，無非歸筆下之功。",
+      "text": "古人常以春蚓秋蛇形容笔画婉转。叙文借此说明，种种笔象都出自笔端。",
+      "page": 7
+    },
+    {
+      "id": "MH-REN-C-049",
+      "category": "玄黄歌",
+      "title": "画由心出",
+      "quote": "大抵畫乃由心出，以誠剖決要分明。",
+      "text": "歌诀开篇说笔画出于内心，剖析时要态度诚恳、分辨清楚。",
+      "page": 8
+    },
+    {
+      "id": "MH-REN-C-055",
+      "category": "花押赋",
+      "title": "押字为心印",
+      "quote": "夫押字者，人之心印也。古人以結繩為證，今人以押字為名。",
+      "text": "花押即旧时的签名画押。赋文把它看作一个人内心的印记，并比附于上古结绳记事。",
+      "page": 9
+    },
+    {
+      "id": "MH-REN-C-056",
+      "category": "花押赋",
+      "title": "先五行后六神",
+      "quote": "先觀五行之衰旺，次察六神之強勝。",
+      "text": "看花押的次序是先观五行衰旺，再察六神强弱。",
+      "page": 9
+    },
+    {
+      "id": "MH-REN-C-057",
+      "category": "花押赋",
+      "title": "笔画配五行",
+      "quote": "五行者，立木、臥土、勾金、點火、曲水之象。",
+      "text": "赋中的基本配法：竖画属木，横画属土，勾画属金，点属火，弯曲之画属水。",
+      "page": 9
+    },
+    {
+      "id": "MH-REN-C-058",
+      "category": "花押赋",
+      "title": "六神之名",
+      "quote": "六神者，青龍、朱雀、騰蛇、玄武、勾陳、白虎之形。",
+      "text": "测字借用六神之名来给笔形分类，具体样式见卷五《六神形式》。",
+      "page": 9
+    },
+    {
+      "id": "MH-REN-C-059",
+      "category": "花押赋",
+      "title": "各行笔形所尚",
+      "quote": "金要方而要圓，土要肥而木要正",
+      "text": "赋文提出各形笔画的审美标准：金形宜方圆得体，土形横画宜丰厚，木形竖画宜端正。",
+      "page": 9
+    },
+    {
+      "id": "MH-REN-C-068",
+      "category": "探玄赋",
+      "title": "天字体乾健",
+      "quote": "且夫天字者，乃乾健也，君子體之。",
+      "text": "赋文开篇引《易》「天行健」之意，说明测字要兼顾字义与写字之人。",
+      "page": 10
+    },
+    {
+      "id": "MH-REN-C-071",
+      "category": "探玄赋",
+      "title": "背时则困",
+      "quote": "一有背違，寧無困頓。",
+      "text": "字义若与时令相违，赋文便认为处境多有困顿。这是本篇以时令衡量字义的总原则。",
+      "page": 11
+    },
+    {
+      "id": "MH-REN-C-100",
+      "category": "齐景至理论",
+      "title": "理在先",
+      "quote": "天下之妙，無過一理。",
+      "text": "本篇主张测字以明理为先，反对只拘泥字形。",
+      "page": 13
+    },
+    {
+      "id": "MH-REN-C-101",
+      "category": "齐景至理论",
+      "title": "应变随机",
+      "quote": "且蒼頡始制之時，觀跡成象。以之運用，應變隨機。",
+      "text": "传说仓颉观察物象造字，所以运用字义也要因时随事而变。",
+      "page": 14
+    },
+    {
+      "id": "MH-REN-C-102",
+      "category": "齐景至理论",
+      "title": "古书拆字例",
+      "quote": "《國誌》云「口在天上為吳」，《晉書》「黃頭小人為恭，以人負吉為造」",
+      "text": "文中援引史籍里的拆字旧例：「吴」拆为天上有口，「恭」被说成黄头小人，「造」被说成以人负吉。所引书名与出处是古人约略称引，未必逐一精确。",
+      "page": 14
+    },
+    {
+      "id": "MH-REN-C-103",
+      "category": "齐景至理论",
+      "title": "心正则笔正",
+      "quote": "得之於心，懸之於手。心正則筆正，心亂則筆亂。",
+      "text": "「心正则笔正」化用柳公权笔谏之语。文中认为书写状态会流露出书写者的心绪。",
+      "page": 14
+    },
+    {
+      "id": "MH-REN-C-104",
+      "category": "齐景至理论",
+      "title": "达者以理晓",
+      "quote": "達者以理曉，昧者以字拘。",
+      "text": "通达的人从道理上领会，拘执的人被字形束缚。",
+      "page": 14
+    },
+    {
+      "id": "MH-REN-C-105",
+      "category": "齐景至理论",
+      "title": "立意与言辞",
+      "quote": "難莫難於立意，貴於言辭。立意須在一門，言詞務在必中。",
+      "text": "篇中认为测字最难的是确立意旨，其次重在措辞：立意要专一，言辞要切题。",
+      "page": 14
+    },
+    {
+      "id": "MH-REN-C-106",
+      "category": "八卦断",
+      "title": "八卦断举例",
+      "quote": "離是南方火位居，看他一點定榮枯。",
+      "text": "《八卦断》把字形各部位配属八卦。如离属南方火位，就看该处的一点来论显达与否。",
+      "page": 23
+    },
+    {
+      "id": "MH-REN-C-109",
+      "category": "辨字式",
+      "title": "辨字总法",
+      "quote": "餘皆濃淡、肥瘦、斜正分明之類斷之。",
+      "text": "《辨字式》篇末归纳：察字可从墨色浓淡、笔画肥瘦、体势斜正是否分明几方面入手。",
+      "page": 24
+    },
+    {
+      "id": "MH-REN-C-110",
+      "category": "笔法筌蹄",
+      "title": "笔法观察维度",
+      "quote": "凡書字法，有濃淡、肥瘦、長短、闊狹、反覆、順逆、曲直、高低、大小、軟硬、開合、清濁、虛實",
+      "text": "本篇列举观察笔法的各种维度，包括浓淡、肥瘦、长短、宽窄、顺逆、曲直、虚实等。",
+      "page": 24
+    },
+    {
+      "id": "MH-REN-C-111",
+      "category": "笔法筌蹄",
+      "title": "各有一体",
+      "quote": "各有一體，難以盡述。學者變化，知機其神。",
+      "text": "各种笔法各成一体，难以说尽，作者寄望学者触类变通。",
+      "page": 24
+    },
+    {
+      "id": "MH-REN-C-133",
+      "category": "笔法筌蹄",
+      "title": "笔格常奇",
+      "quote": "筆格常奇，訣以別之。",
+      "text": "歌诀末句说笔法格局常常出奇，要凭这些口诀加以分辨。",
+      "page": 26
+    },
+    {
+      "id": "MH-REN-C-134",
+      "category": "相字心法",
+      "title": "隔手书",
+      "quote": "隔手書來仔細詳，見他紙墨字光芒。",
+      "text": "「隔手」一般指经他人转来的字。歌中说要仔细察看纸墨间字迹的神采。",
+      "page": 27
+    },
+    {
+      "id": "MH-REN-C-135",
+      "category": "相字心法",
+      "title": "视势：看字形的底子",
+      "quote": "每遇人寫來，必別是何字。如天字，乃是夫字及失字基址。",
+      "text": "先辨认这个字与哪些字形相近。例如「天」是「夫」「失」二字的形体基础，稍改笔画就成别字。",
+      "page": 27
+    },
+    {
+      "id": "MH-REN-C-136",
+      "category": "相字心法",
+      "title": "象人而言",
+      "quote": "凡見必別是何人寫，亦象人而言。",
+      "text": "象人法要求先分辨写字的是什么人，同一个字因人而异地解释。",
+      "page": 27
+    },
+    {
+      "id": "MH-REN-C-139",
+      "category": "相字心法",
+      "title": "天字加笔之变",
+      "quote": "天加直未成，再加點成來",
+      "text": "此句说明前例的加法：「天」添直笔成「未」，再加点成「来」。",
+      "page": 28
+    },
+    {
+      "id": "MH-REN-C-149",
+      "category": "相字心法",
+      "title": "繁字取类",
+      "quote": "如樓字，筆畫多，不可分解，以樓取義，乃重屋也",
+      "text": "笔画繁多、不便拆分的字，改从整字的意义取象。如「楼」就按多层房屋来理解。",
+      "page": 29
+    },
+    {
+      "id": "MH-REN-C-150",
+      "category": "相字心法",
+      "title": "以次而言",
+      "quote": "以此加減，亦察人之氣也。",
+      "text": "此节主张按笔画先后分层次来看，据此增减判断，同时观察来人的气度。前半句语义较晦涩，此处只取结句。",
+      "page": 29
+    },
+    {
+      "id": "MH-REN-C-153",
+      "category": "相字心法",
+      "title": "辨笔画长短",
+      "quote": "如吉字上作士字，終作士人",
+      "text": "笔画长短会改变字形。「吉」的上部写成合规范的「士」，便往士人上联想。",
+      "page": 30
+    },
+    {
+      "id": "MH-REN-C-154",
+      "category": "相字心法",
+      "title": "以宀为家头",
+      "quote": "如宀字乃家頭",
+      "text": "宝盖头「宀」被看作「家」字之头，是以偏旁代表整体取义的一例。",
+      "page": 30
+    },
+    {
+      "id": "MH-REN-C-162",
+      "category": "字画指迷",
+      "title": "辛字拆数",
+      "quote": "如辛字，乃六七日內見，立見干求，遠作六十一日",
+      "text": "把「辛」拆作「立」「十」等部件，近则应于六七日内，远则取六十一日。这是拆字取数的一例，原文语意简略。",
+      "page": 31
+    },
+    {
+      "id": "MH-REN-C-163",
+      "category": "五行全备",
+      "title": "五行全备总说",
+      "quote": "一點一畫五行全",
+      "text": "卷五开篇认为，最单纯的一点、一画之中也可以具备五行之象。",
+      "page": 52
+    },
+    {
+      "id": "MH-REN-C-166",
+      "category": "五行全备",
+      "title": "一画与圆圈",
+      "quote": "亦五行全。此象乃庖羲氏畫卦之初，而混元一氣之數也。",
+      "text": "刻本此句前标有一横画。作者把它比作伏羲画卦之初、混元一气之数，也算五行全。",
+      "page": 52
+    },
+    {
+      "id": "MH-REN-C-167",
+      "category": "五行全备",
+      "title": "圆形象太极",
+      "quote": "此太極未分時，亦五行全大之象也。",
+      "text": "此句前标有一个圆圈，作者视之为太极未分的状态。",
+      "page": 52
+    },
+    {
+      "id": "MH-REN-C-177",
+      "category": "六神形式",
+      "title": "玄武形",
+      "quote": "體態方尖玄武形",
+      "text": "刻本在玄武下列出「厶」「幺」等绞丝状字形。「体态方尖」与图样的对应关系不甚明了，此处仅录其名目。",
+      "page": 53
+    },
+    {
+      "id": "MH-REN-C-187",
+      "category": "八卦辨",
+      "title": "详明八卦",
+      "quote": "詳明八卦知凶吉，學者參求理自全。",
+      "text": "篇末说把笔画与八卦的对应弄清楚，再参合推求，道理便能周全。",
+      "page": 54
+    },
+    {
+      "id": "MH-REN-C-193",
+      "category": "测字星神",
+      "title": "十干禄位",
+      "quote": "甲祿在寅，乙祿在卯，丙戊祿在巳，丁己祿在午，庚祿在申，辛祿在酉，壬祿在亥，癸祿在子。",
+      "text": "这里沿用传统的十干禄位表。注中说以问者出生年的天干为准，再在字中找相应笔画，例如甲年生人的长竖。",
+      "page": 54
+    },
+    {
+      "id": "MH-REN-C-196",
+      "category": "测字星神",
+      "title": "生神取义",
+      "quote": "甲子者乃干支之首，故皆為生神之用也。",
+      "text": "注文解释：「甲」「子」居天干、地支之首，有起始之义，所以都取作生神。",
+      "page": 55
+    },
+    {
+      "id": "MH-REN-C-199",
+      "category": "测字星神",
+      "title": "六甲空亡",
+      "quote": "即六甲空亡。甲子旬中空戌亥之類是也。",
+      "text": "空亡沿用六甲旬空：每旬十天配十个天干，余下的两个地支即为空，如甲子旬空戌、亥。",
+      "page": 55
+    },
+    {
+      "id": "MH-REN-C-206",
+      "category": "主神用神",
+      "title": "认定一笔为用神",
+      "quote": "認定一筆作用神，此為相字真消息。",
+      "text": "作者把选定某一笔作为「用神」，看作相字法的关键。",
+      "page": 56
+    },
+    {
+      "id": "MH-REN-C-208",
+      "category": "主神用神",
+      "title": "据事取用神",
+      "quote": "據事而取用神，只以一筆為主，詳其旺相休囚，以定吉凶。",
+      "text": "按所问之事选定用神，只以一笔为主，再看它在时令中的旺相休囚。同段另言问功名取克我之爻。",
+      "page": 56
+    },
+    {
+      "id": "MH-REN-C-210",
+      "category": "七言作用歌",
+      "title": "五行真释义",
+      "quote": "凡金木水火土真字皆宜用，乃五行真。",
+      "text": "原注说明，「五行真」指直接写出的金木水火土本字。",
+      "page": 57
+    },
+    {
+      "id": "MH-REN-C-216",
+      "category": "七言作用歌",
+      "title": "马星形",
+      "quote": "馬星原是灣弓腳，四點原來用亦同",
+      "text": "歌中把弯弓状的字脚和四点底都算作马星。",
+      "page": 57
+    },
+    {
+      "id": "MH-REN-C-236",
+      "category": "比例歌",
+      "title": "照例推之",
+      "quote": "照例推之理便通",
+      "text": "歌诀强调按这些例子类推，道理自能贯通。",
+      "page": 60
+    },
+    {
+      "id": "MH-REN-C-238",
+      "category": "比例歌",
+      "title": "举一反三",
+      "quote": "始為一舉反三隅",
+      "text": "能这样触类旁通，才算举一反三。",
+      "page": 60
+    },
+    {
+      "id": "MH-REN-C-239",
+      "category": "比例歌",
+      "title": "比例之旨",
+      "quote": "此例之類，不過詳其理也。暫錄四首，為後學之門，餘倣此。",
+      "text": "作者说明这类例子无非在于审察事理，暂录四首为初学入门，其余可以仿照。",
+      "page": 60
+    },
+    {
+      "id": "MH-REN-C-240",
+      "category": "西江月",
+      "title": "端详章图",
+      "quote": "要見卦爻衰旺，端詳其內章圖。欲知事物識天機，細把玄黃篇記。",
+      "text": "词中说要明白卦爻的衰旺，须细看其中章图；要领会事物的机微，宜熟记玄黄诸篇。",
+      "page": 60
+    },
+    {
+      "id": "MH-REN-C-241",
+      "category": "西江月",
+      "title": "观形察物，谐音即义",
+      "quote": "臨占觀形察物，叶音即義斷之。",
+      "text": "临场测字时观察字形与外物，或取谐音，或就字义来推说。「观形察物，叶音即义」这八个字概括了前面各篇的主要方法。",
+      "page": 60
+    }
+  ]
+}
