@@ -49,11 +49,11 @@
 
 | 状态 | 方法 | 路径 | 请求 | 响应 data |
 |---|---|---|---|---|
-| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward }`，默认 99 / 3 / 30 / 10 |
-| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
+| 已上线 | GET | `/admin/quota-config` | — | `{ initialQuota, guestDailyQuota, guestIpDailyQuota, inviteReward, inviteDailyCap }`，默认 99 / 3 / 30 / 10 / 5；`reportPdfCost`（导出一份八字深度报告 PDF 消耗的次数，默认 1，0–1000，0 表示免费，见 pdf-report 分支 26346d2 契约 6.4 / 6.5）目前联调后端 7d24573 尚未返回，响应中没有该字段时前端显示默认值 1 并标注「需 PDF 报告后端合并后生效」；`inviteDailyCap` 为邀请人每日奖励上限，0–1000，0 表示暂停发放 |
+| 已上线 | PUT | `/admin/quota-config` | 同上，可只传部分字段；`inviteDailyCap` 须为 0–1000 的整数；`reportPdfCost` 须为 0–1000 的整数，PUT 照常带上该字段；7d24573 会忽略未知字段并返回 200（已实测）；写审计 `UPDATE_QUOTA_CONFIG` | 保存后的配置 |
 | 已上线 | GET | `/admin/quotas` | query：`keyword?`（用户名、昵称、手机号、邀请码）、`page`、`size` | `{ items: AdminUserQuota[], total, page, size }` |
 | 已上线 | GET | `/admin/users/{id}/quota` | — | `{ user: AdminUserQuota, rewardsEarned, inviter: AdminInvite \| null, ledger: AdminLedgerEntry[] }`，`ledger` 为最近 50 条 |
-| 已上线 | POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason }`：`delta` 为 ±100000 内非零整数，`reason` 必填且不超过 200 字，调整后不得为负；写审计 `ADJUST_QUOTA` | 调整后的用户详情（同 GET `/admin/users/{id}/quota`） |
+| 已上线 | POST | `/admin/users/{id}/quota/adjust` | `{ delta, reason, requestId? }`：`delta` 为 ±100000 内非零整数，`reason` 必填且不超过 200 字，调整后不得为负；写审计 `ADJUST_QUOTA` | 调整后的用户详情（同 GET `/admin/users/{id}/quota`） |
 | 已上线 | GET | `/admin/users/{id}/invites` | query：`keyword?`、`page`、`size` | `{ items: AdminInvite[], total, page, size }`，该用户邀请的人，含注册时间与发放结果 |
 | 已上线 | GET | `/admin/invites` | query：`keyword?`、`page`、`size` | `{ items: AdminInvite[], total, page, size }`，全站邀请关系 |
 
@@ -70,6 +70,13 @@ AdminLedgerEntry = { id, delta, balanceAfter, reason, reasonText, ref, note, ope
 - 分页响应是 `{ items, total, page, size }`，不是推测的 `{ list, page, size, total }`。
 - `GET /admin/users/{id}/quota` 返回的是详情 `{ user, rewardsEarned, inviter, ledger }`，不是单独的次数账户；没有 `totalGranted`、`totalUsed`、`updatedAt`。
 - `POST .../quota/adjust` 返回调整后的用户详情。
+
+### f33d717 安全修复后的调整规则（第 6.4 节）
+
+- 请求体 `{ delta, reason, requestId? }`。`requestId` 为 8–64 位字母、数字、下划线或短横线（代码允许短横线，因此 `crypto.randomUUID()` 生成的 UUID 可用）；同一管理员重复提交同一 `requestId` 不会重复入账，直接返回当前余额。不带 `requestId` 时，10 秒内相同的调整视为重复。
+- admin-web 在每次打开「确认调整次数」对话框时用 `crypto.randomUUID()` 生成 requestId；提交失败后，若用户、调整值和原因都没变，重试沿用同一个 requestId；成功后重新生成。提交期间禁用按钮，防止重复点击。
+- 管理员不能调整自己账号的次数，后端返回 400 / 40001，message「不能调整自己账号的次数」。admin-web 在前端先拦截并提示，同时识别该后端错误。
+- 409 / 40904 在 f33d717 契约第 8 节中的含义是「命盘档案数量已达上限」（`POST /profiles` 超过 200 条），不是重复请求或冲突；重复的调整请求由后端按 requestId 幂等处理并返回 200。admin-web 仍对 40904 做兜底：提示「操作冲突：…，已刷新数据」并重新加载用户详情。
 - `GET /admin/users/{id}/invites` 是分页的「该用户邀请的人」列表，不包含「被谁邀请」；「被谁邀请」来自详情中的 `inviter` 或列表项的 `invitedBy`。
 - 邀请记录字段为 `reward`、`registeredAt`，并带 `inviteCode`、`status`、`statusText`。
 - 后台流水分页接口 `GET /admin/users/{id}/quota/ledger` 已上线，见第 3 节。
@@ -168,7 +175,7 @@ proposal 补充：
 - 二维码图片上传后存到服务器目录（配置 `UPLOAD_DIR`），只允许 PNG / JPG / WebP 且 ≤ 2 MB，重新编码去除 EXIF，文件名随机；公开读取为 `GET /api/v1/site/contact-qr`。
 - 用户站礼品码兑换：`POST /api/v1/gift-codes/redeem { code }` → `{ grantQuota, remaining }`，成功写流水（`GIFT_CODE`）。
 
-## 9. 与此前建议契约的差异（以 7bba143 真实契约为准）
+## 9. 与此前建议契约的差异（以 f33d717 真实契约为准）
 
 - 新增后台列表（礼品码、兑换记录、流水分页）返回 `{ list, items, page, size, total }`，`list` 与 `items` 内容相同；既有后台接口（用户、分享、次数列表、邀请）仍只返回 `{ items, total, page, size }`。admin-web 统一优先读 `list`，没有 `list` 时读 `items`。
 - 流水分页字段为 `change`、`source`、`reason`（中文说明）、`operator`（管理员用户名），没有建议中的 `operatorId`、`note`。`source` 取值与建议一致。
@@ -176,3 +183,18 @@ proposal 补充：
 - 礼品码、二维码、注销、板块开关、报表的路径与字段与建议契约一致。二维码返回的 `url` 形如 `/api/v1/site/contact-qr?v=<版本>`；公开读取未上传时返回 404 / 40401。
 - 新增错误码：40007 礼品码无效或不可用；40306 板块已关闭；40307 账号已注销。
 - 注销标记会使该账号无法登录（403 / 40307），取消标记后恢复。
+
+### f33d717 邀请状态
+
+`GET /admin/invites` 与 `GET /admin/users/{id}/invites` 的 `status` / `statusText`：
+
+| status | 含义 | admin-web 标签颜色 |
+|---|---|---|
+| `PENDING` | 待发放：等待被邀请人首次测算 | warning |
+| `DAILY_CAP` | 待发放：邀请人当日奖励次数已达上限，次日再结算 | warning |
+| `REWARDED` | 已发放 | success |
+| `IP_LIMIT` | 不发放：同一网络当天使用该邀请码注册的账号过多 | danger |
+| `INVITEE_INACTIVE` | 不发放：被邀请人账号已注销或被禁用 | danger |
+| 其他（`SELF_INVITE`、`SAME_DEVICE`、`DUPLICATE_DEVICE`、`DUPLICATE_PHONE`、`BALANCE_LIMIT`） | 沿用后端文案 | info |
+
+标签文字优先使用后端返回的 `statusText`。

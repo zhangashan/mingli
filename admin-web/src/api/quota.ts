@@ -24,6 +24,10 @@ export interface QuotaConfig {
   guestIpDailyQuota: number
   /** 每成功邀请 1 人给邀请人的奖励，默认 10，0–10000 */
   inviteReward: number
+  /** 每个邀请人每天最多获得的邀请奖励次数，默认 5，0–1000；0 表示暂停发放 */
+  inviteDailyCap: number
+  /** 每生成一份八字深度报告 PDF 消耗的次数，默认 1，0–1000；0 表示免费。PDF 报告后端合并前响应中可能没有该字段 */
+  reportPdfCost?: number
 }
 
 export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
@@ -31,6 +35,8 @@ export const DEFAULT_QUOTA_CONFIG: QuotaConfig = {
   guestDailyQuota: 3,
   guestIpDailyQuota: 30,
   inviteReward: 10,
+  inviteDailyCap: 5,
+  reportPdfCost: 1,
 }
 
 export interface UserRef {
@@ -100,7 +106,28 @@ export interface AdminLedgerEntry {
   createdAt: string
 }
 
-export type InviteStatus = string
+/** 邀请发放状态（6.3）：PENDING 待发放；DAILY_CAP 待发放（当日上限）；REWARDED 已发放；IP_LIMIT / INVITEE_INACTIVE 等不发放 */
+export type InviteStatus = 'PENDING' | 'DAILY_CAP' | 'REWARDED' | 'IP_LIMIT' | 'INVITEE_INACTIVE' | 'SELF_INVITE' | 'SAME_DEVICE' | 'DUPLICATE_DEVICE' | 'DUPLICATE_PHONE' | 'BALANCE_LIMIT' | (string & {})
+
+export const INVITE_STATUS_NAMES: Record<string, string> = {
+  PENDING: '待发放',
+  DAILY_CAP: '待发放：当日上限',
+  REWARDED: '已发放',
+  IP_LIMIT: '不发放：同网络过多',
+  INVITEE_INACTIVE: '不发放：被邀请人不可用',
+}
+
+/** el-tag 颜色：待发放 warning，已发放 success，不发放 danger，其余 info */
+export function inviteStatusTagType(status: string): 'success' | 'warning' | 'danger' | 'info' {
+  if (status === 'REWARDED') return 'success'
+  if (status === 'PENDING' || status === 'DAILY_CAP') return 'warning'
+  if (status === 'IP_LIMIT' || status === 'INVITEE_INACTIVE') return 'danger'
+  return 'info'
+}
+
+export function inviteStatusLabel(row: { status: string; statusText?: string | null }): string {
+  return row.statusText || INVITE_STATUS_NAMES[row.status] || row.status
+}
 
 /** 邀请关系 */
 export interface AdminInvite {
@@ -127,6 +154,8 @@ export interface AdminUserQuotaDetail {
 export interface QuotaAdjustRequest {
   delta: number
   reason: string
+  /** 8–64 位字母、数字、下划线或短横线；同一管理员重复提交同一 requestId 不会重复入账 */
+  requestId?: string
 }
 
 /** 后台分页：从 0 开始，返回 { items, total, page, size } */

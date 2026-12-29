@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 「次数与邀请」：使用真实后台接口（docs/api-contract.md 第 6.4 节），路径见 src/api/quota.ts 的 QUOTA_ENDPOINTS。
 import { computed, onMounted, ref } from 'vue'
-import { quotaApi, type AdminInvite, type AdminUserQuota } from '@/api/quota'
+import { inviteStatusLabel, inviteStatusTagType, quotaApi, type AdminInvite, type AdminUserQuota } from '@/api/quota'
 import type { AdminUser } from '@/api/admin'
 import UserDetailDrawer from '@/components/UserDetailDrawer.vue'
 
@@ -136,7 +136,7 @@ onMounted(() => {
             <el-table-column label="邀请人" min-width="160"><template #default="{ row }">{{ row.inviter.nickname }} <small class="muted">@{{ row.inviter.username }}</small></template></el-table-column>
             <el-table-column label="被邀请人" min-width="160"><template #default="{ row }"><el-link type="primary" @click="openInvitee(row as AdminInvite)">{{ row.invitee.nickname }}</el-link> <small class="muted">@{{ row.invitee.username }}</small></template></el-table-column>
             <el-table-column prop="inviteCode" label="邀请码" width="120" />
-            <el-table-column label="发放结果" width="140"><template #default="{ row }">{{ row.statusText || row.status }}</template></el-table-column>
+            <el-table-column label="发放结果" min-width="260"><template #default="{ row }"><el-tag size="small" :type="inviteStatusTagType(row.status)">{{ inviteStatusLabel(row as AdminInvite) }}</el-tag></template></el-table-column>
             <el-table-column prop="reward" label="奖励次数" width="100" />
             <el-table-column label="注册时间" width="150"><template #default="{ row }">{{ fmtTime(row.registeredAt) }}</template></el-table-column>
           </el-table>

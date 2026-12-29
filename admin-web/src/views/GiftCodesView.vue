@@ -121,6 +121,15 @@ async function submitCreate() {
   }
 }
 
+async function copyCode(code: string) {
+  try {
+    await navigator.clipboard.writeText(code)
+    ElMessage.success('已复制礼品码 ' + code)
+  } catch {
+    ElMessage.error('复制失败，请手动复制')
+  }
+}
+
 async function copyCreated() {
   try {
     await navigator.clipboard.writeText(created.value.map((c) => c.code).join('\n'))
@@ -213,7 +222,12 @@ onMounted(load)
 
     <el-card shadow="never" class="mt">
       <el-table v-loading="loading" :data="list" row-key="id" stripe empty-text="没有符合条件的礼品码">
-        <el-table-column prop="code" label="礼品码" min-width="140" />
+        <el-table-column label="礼品码" min-width="260">
+          <template #default="{ row }">
+            <span class="gift-code">{{ row.code }}</span>
+            <el-button size="small" link type="primary" class="copy-btn" @click="copyCode(row.code)">复制</el-button>
+          </template>
+        </el-table-column>
         <el-table-column label="类型" width="90"><template #default="{ row }"><el-tag size="small">{{ GIFT_CODE_TYPE_NAMES[row.type as GiftCodeType] }}</el-tag></template></el-table-column>
         <el-table-column prop="grantQuota" label="赠送次数" width="90" />
         <el-table-column label="已兑 / 总次数" width="120"><template #default="{ row }">{{ row.redeemedCount }} / {{ row.maxRedemptions == null ? '不限' : row.maxRedemptions }}</template></el-table-column>
@@ -309,4 +323,10 @@ onMounted(load)
 .mt { margin-top: 16px; }
 .ml { margin-left: 10px; }
 .tip { width: 100%; line-height: 1.6; }
+.gift-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.copy-btn { margin-left: 8px; }
 </style>

@@ -2,8 +2,10 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { AdminUser } from '@/api/admin'
-import { LEDGER_SOURCE_NAMES, listUserLedger, quotaApi, type AdminInvite, type AdminLedgerItem, type AdminUserQuotaDetail } from '@/api/quota'
+import { inviteStatusLabel, inviteStatusTagType, LEDGER_SOURCE_NAMES, listUserLedger, quotaApi, type AdminInvite, type AdminLedgerItem, type AdminUserQuotaDetail } from '@/api/quota'
 import { userExtrasApi, type UserCancellation } from '@/api/userExtras'
+import { ApiError } from '@/api/http'
+import { useAuthStore } from '@/stores/auth'
 
 const props = defineProps<{ user: AdminUser | null }>()
 const emit = defineEmits<{ close: [] }>()
@@ -72,8 +74,24 @@ watch(() => props.user?.id, (id) => {
 /* 调整次数：必须填写原因 */
 const adjust = reactive({ delta: 1, reason: '' })
 const adjusting = ref(false)
+const auth = useAuthStore()
+const isSelf = computed(() => !!props.user && !!auth.user && props.user.id === auth.user.id)
+/**
+ * 本次调整的 requestId：每次打开确认对话框时确定；提交失败后若调整内容未变，重试沿用同一个，
+ * 后端据此保证同一 requestId 不会重复入账。成功或内容变化后重新生成。
+ */
+let pendingRequest: { key: string; requestId: string } | null = null
+function requestIdFor(key: string): string {
+  if (pendingRequest && pendingRequest.key === key) return pendingRequest.requestId
+  pendingRequest = { key, requestId: crypto.randomUUID() }
+  return pendingRequest.requestId
+}
 async function submitAdjust() {
   if (!props.user) return
+  if (isSelf.value) {
+    ElMessage.warning('不能调整自己账号的次数')
+    return
+  }
   if (!Number.isInteger(adjust.delta) || adjust.delta === 0 || Math.abs(adjust.delta) > 100000) {
     ElMessage.error('调整次数须为 ±100000 内的非 0 整数，正数增加、负数扣减')
     return
@@ -82,26 +100,41 @@ async function submitAdjust() {
     ElMessage.error('请填写调整原因')
     return
   }
+  if (adjusting.value) return
   const verb = adjust.delta > 0 ? '增加' : '扣减'
+  const delta = adjust.delta
+  const reason = adjust.reason.trim()
+  const userId = props.user.id
+  // 每次打开确认对话框时确定 requestId；同一内容失败后重试沿用
+  const requestId = requestIdFor(userId + '|' + delta + '|' + reason)
   try {
     await ElMessageBox.confirm(
-      `确定为「${props.user.nickname}（${props.user.username}）」${verb} ${Math.abs(adjust.delta)} 次吗？原因：${adjust.reason.trim()}`,
+      '确定为「' + props.user.nickname + '（' + props.user.username + '）」' + verb + ' ' + Math.abs(delta) + ' 次吗？原因：' + reason,
       '确认调整次数',
       { type: 'warning', confirmButtonText: '确认调整', cancelButtonText: '取消' },
     )
   } catch {
     return
   }
+  if (adjusting.value) return
   adjusting.value = true
   try {
-    detail.value = await quotaApi.adjustUserQuota(props.user.id, { delta: adjust.delta, reason: adjust.reason.trim() })
+    detail.value = await quotaApi.adjustUserQuota(userId, { delta, reason, requestId })
+    pendingRequest = null
     ElMessage.success('次数已调整')
     adjust.delta = 1
     adjust.reason = ''
     if (ledgerPage.value === 1) await loadLedger()
     else ledgerPage.value = 1
-  } catch {
-    /* 错误已由请求层提示 */
+  } catch (e) {
+    if (e instanceof ApiError && e.code === 40904) {
+      // 40904：命盘档案数量已达上限（契约第 8 节）。调整接口正常不会返回，这里兜底提示并刷新
+      ElMessage.warning('操作冲突：' + (e.message || '数据已达上限') + '，已刷新数据')
+      await loadAll()
+    } else if (e instanceof ApiError && e.message.includes('不能调整自己')) {
+      ElMessage.warning('不能调整自己账号的次数')
+    }
+    /* 其他错误已由请求层提示；保留 requestId 供重试沿用 */
   } finally {
     adjusting.value = false
   }
@@ -176,9 +209,10 @@ const sourceName = (r: string) => LEDGER_SOURCE_NAMES[r as keyof typeof LEDGER_S
               <el-input v-model="adjust.reason" maxlength="200" placeholder="必填，例如：客服补偿" style="width: 240px" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" native-type="submit" :loading="adjusting">提交调整</el-button>
+              <el-button type="primary" native-type="submit" :loading="adjusting" :disabled="adjusting || isSelf">提交调整</el-button>
             </el-form-item>
           </el-form>
+          <div v-if="isSelf" class="muted small">不能调整自己账号的次数。</div>
           <div class="muted small">正数增加、负数扣减；调整后剩余次数不能小于 0；每次调整都会写入次数流水。</div>
         </el-card>
 
@@ -205,7 +239,7 @@ const sourceName = (r: string) => LEDGER_SOURCE_NAMES[r as keyof typeof LEDGER_S
             被谁邀请：
             <template v-if="detail?.inviter">
               {{ detail.inviter.inviter.nickname }}（{{ detail.inviter.inviter.username }}，ID {{ detail.inviter.inviter.userId }}） · {{ fmtTime(detail.inviter.registeredAt) }}
-              <el-tag size="small" :type="detail.inviter.reward > 0 ? 'success' : 'info'">{{ detail.inviter.statusText || detail.inviter.status }}</el-tag>
+              <el-tag size="small" :type="inviteStatusTagType(detail.inviter.status)">{{ inviteStatusLabel(detail.inviter) }}</el-tag>
             </template>
             <template v-else-if="detail?.user.invitedBy">{{ detail.user.invitedBy.nickname }}（{{ detail.user.invitedBy.username }}，ID {{ detail.user.invitedBy.userId }}）</template>
             <span v-else class="muted">无邀请人</span>
@@ -215,7 +249,7 @@ const sourceName = (r: string) => LEDGER_SOURCE_NAMES[r as keyof typeof LEDGER_S
             <el-table-column label="ID" width="70"><template #default="{ row }">{{ row.invitee.userId }}</template></el-table-column>
             <el-table-column label="账号"><template #default="{ row }">{{ row.invitee.username }}</template></el-table-column>
             <el-table-column label="昵称"><template #default="{ row }">{{ row.invitee.nickname }}</template></el-table-column>
-            <el-table-column label="发放结果" width="120"><template #default="{ row }">{{ row.statusText || row.status }}</template></el-table-column>
+            <el-table-column label="发放结果" min-width="240"><template #default="{ row }"><el-tag size="small" :type="inviteStatusTagType(row.status)">{{ inviteStatusLabel(row as AdminInvite) }}</el-tag></template></el-table-column>
             <el-table-column prop="reward" label="奖励次数" width="90" />
             <el-table-column label="注册时间" width="140"><template #default="{ row }">{{ fmtTime(row.registeredAt) }}</template></el-table-column>
           </el-table>

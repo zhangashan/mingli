@@ -8,16 +8,22 @@ import { QR_ALLOWED_TYPES, QR_MAX_BYTES, contactQrApi, type ContactQr } from '@/
 const errText = (e: unknown) => (e instanceof Error ? e.message : '请求失败')
 const fmtTime = (s: string | null | undefined) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
 
-const cfg = reactive<QuotaConfig>({ ...DEFAULT_QUOTA_CONFIG })
+const cfg = reactive<QuotaConfig & { reportPdfCost: number }>({ ...DEFAULT_QUOTA_CONFIG, reportPdfCost: 1 })
 const cfgLoading = ref(false)
 const cfgSaving = ref(false)
 const cfgError = ref('')
+/** 后端响应是否包含 reportPdfCost；当前联调后端（7d24573）尚未包含 */
+const pdfCostSupported = ref(true)
 
 async function loadConfig() {
   cfgLoading.value = true
   cfgError.value = ''
   try {
-    Object.assign(cfg, await quotaApi.getConfig())
+    const data = await quotaApi.getConfig()
+    Object.assign(cfg, data)
+    // 兼容：响应里没有 reportPdfCost 时显示默认值 1
+    pdfCostSupported.value = typeof data.reportPdfCost === 'number'
+    if (!pdfCostSupported.value) cfg.reportPdfCost = DEFAULT_QUOTA_CONFIG.reportPdfCost ?? 1
   } catch (e) {
     cfgError.value = errText(e)
   } finally {
@@ -37,9 +43,28 @@ async function saveConfig() {
       return
     }
   }
+  const ranges: [keyof QuotaConfig, string, number][] = [
+    ['initialQuota', '注册初始免费次数', 100000],
+    ['guestDailyQuota', '游客每日次数（每设备）', 1000],
+    ['guestIpDailyQuota', '游客每 IP 每日次数', 100000],
+    ['inviteReward', '邀请奖励次数', 10000],
+    ['inviteDailyCap', '邀请人每日奖励上限', 1000],
+    ['reportPdfCost', '导出 PDF 扣次', 1000],
+  ]
+  for (const [k, label, max] of ranges) {
+    if (!Number.isInteger(cfg[k]) || cfg[k] < 0 || cfg[k] > max) {
+      ElMessage.error(label + '须为 0–' + max + ' 的整数')
+      return
+    }
+  }
   cfgSaving.value = true
   try {
-    Object.assign(cfg, await quotaApi.saveConfig({ ...cfg }))
+    // PUT 照常带上 reportPdfCost；7d24573 会忽略未知字段并返回成功（已实测）
+    const saved = await quotaApi.saveConfig({ ...cfg })
+    Object.assign(cfg, saved)
+    pdfCostSupported.value = typeof saved.reportPdfCost === 'number'
+    // 后端未返回该字段说明尚未保存，回到默认值 1，避免误以为已生效
+    if (!pdfCostSupported.value) cfg.reportPdfCost = DEFAULT_QUOTA_CONFIG.reportPdfCost ?? 1
     ElMessage.success('次数配置已保存')
   } catch {
     /* 已提示 */
@@ -151,6 +176,15 @@ onMounted(() => {
         <el-form-item label="邀请奖励次数">
           <el-input-number v-model="cfg.inviteReward" :min="0" :max="100000" :precision="0" />
           <span class="muted small ml">每成功邀请一位新用户，邀请人获得的次数，默认 10</span>
+        </el-form-item>
+        <el-form-item label="邀请人每日奖励上限">
+          <el-input-number v-model="cfg.inviteDailyCap" :min="0" :max="1000" :precision="0" />
+          <span class="muted small ml">每个邀请人每天最多获得的邀请奖励次数，默认 5，范围 0–1000；0 表示暂停发放</span>
+        </el-form-item>
+        <el-form-item label="导出 PDF 扣次">
+          <el-input-number v-model="cfg.reportPdfCost" :min="0" :max="1000" :precision="0" />
+          <span class="muted small ml">每生成一份八字深度报告 PDF 消耗的次数，默认 1，范围 0–1000；0 表示免费</span>
+          <el-tag v-if="!pdfCostSupported" type="warning" size="small" class="ml">需 PDF 报告后端合并后生效</el-tag>
         </el-form-item>
         <el-form-item>
           <el-button :disabled="cfgSaving" @click="loadConfig">重新读取</el-button>
