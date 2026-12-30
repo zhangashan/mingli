@@ -283,12 +283,12 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
             <span>穷通调候</span>
             <span class="cta-pill">独立</span>
           </RouterLink>
+          <RouterLink v-if="extras.isOn('SANMING')" :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
+            <span>《三命通会》</span>
+          </RouterLink>
           <RouterLink v-if="extras.isOn('XIAOLIUREN')" to="/xiaoliuren" class="cta-gold serif">
             <Icon name="palm" :size="18" />
             <span>小六壬起课</span>
-          </RouterLink>
-          <RouterLink v-if="extras.isOn('SANMING')" :to="{ path: '/bazi', query: { topic: 'SANMING' } }" class="cta-gold serif">
-            <span>《三命通会》</span>
           </RouterLink>
           <RouterLink v-if="extras.isOn('MEIHUA')" to="/meihua" class="cta-gold serif">
             <Icon name="plum" :size="18" />
@@ -524,8 +524,9 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
 .hero-desc strong { color: #f4e6c6; font-weight: 600; }
 .hero-study { color: var(--gold-l); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .hero-study:hover { color: #f4e6c6; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
-.mag-wrap { display: inline-flex; }
+.hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; max-width: 640px; }
+.mag-wrap { display: flex; width: 100%; }
+.hero-actions .cta-primary, .hero-actions .cta-jade, .hero-actions .cta-gold { width: 100%; }
 
 .cta-primary, .cta-jade, .cta-gold {
   display: inline-flex;
@@ -879,7 +880,7 @@ watch(() => [auth.isLoggedIn, ui.dataVersion], loadPersonal)
   .hero-bg { width: 260px; height: 260px; right: -80px; margin-top: -130px; }
   .hero-title { font-size: 26px; letter-spacing: 0.1em; }
   .hero-desc { font-size: 14px; }
-  .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; max-width: none; }
   .mag-wrap { width: 100%; }
   .cta-primary, .cta-jade, .cta-gold { width: 100%; min-height: 44px; }
   .systems-grid, .classics-grid, .personal-grid { grid-template-columns: minmax(0, 1fr); }
