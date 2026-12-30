@@ -27,7 +27,11 @@ export function checkOutput(dist, pages, site, rules) {
     titles.add(p.title); descs.add(p.desc)
     if (!html.includes('<link rel="canonical" href="' + site + p.path + '">')) err('缺 canonical')
     if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) err('h1 数量不为 1')
-    if (/<script(?![^>]*ld\+json)/.test(html)) err('残留脚本')
+    // 仅允许带「旧说摘录」的页面引用同源的内容开关脚本，其余脚本一律视为残留
+    const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]).filter((t) => !/ld\+json/.test(t))
+    const allowed = /^<script src="\/seo-content-switches\.js" defer(="")?>$/
+    if (scripts.some((t) => !allowed.test(t)) || (scripts.length && !/<section[^>]*\sdata-excerpt-section/.test(html))) err('残留脚本')
+    if (/<section[^>]*\sdata-excerpt-section/.test(html) && scripts.length !== 1) err('旧说摘录页缺少内容开关脚本')
     if (!html.includes('>去测算</a>')) err('缺去测算入口')
     try { JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]) } catch { err('JSON-LD 无效') }
     for (const [, href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)) if (!known.has(href) && !SPA.has(href)) err('死链 ' + href)

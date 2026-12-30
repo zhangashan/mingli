@@ -146,6 +146,21 @@ class ContentControlApiTest {
     String lastAudit() { return db.queryForObject("select detail from admin_audit_logs where action='UPDATE_CONTENT' and target_id='SHENSHA' order by id desc limit 1", String.class); }
 
     @Test
+    void publicConfigExposesHiddenContentCategoriesWithoutLogin() throws Exception {
+        JsonNode none = get("/site/public-config").get("hiddenContentCategories");
+        assertTrue(none.isArray(), String.valueOf(none));
+        assertEquals(0, none.size());
+        hide("HEALTH", "SHENSHA");
+        List<String> hidden = new ArrayList<>();
+        get("/site/public-config").get("hiddenContentCategories").forEach(x -> hidden.add(x.asText()));
+        List<String> expect = CAT.categories().stream().map(ContentCatalog.Category::key)
+                .filter(k -> k.equals("HEALTH") || k.equals("SHENSHA")).toList();
+        assertEquals(expect, hidden);
+        db.update("update content_switches set hidden = false");
+        assertEquals(0, get("/site/public-config").get("hiddenContentCategories").size());
+    }
+
+    @Test
     void inlineTermIsStrippedFromCitation() throws Exception {
         assertTrue(get("/meta/meihua/trigrams").toString().contains("寡妇之人"));
         hide("OTHER");

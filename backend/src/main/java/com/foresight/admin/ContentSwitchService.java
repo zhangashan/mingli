@@ -41,6 +41,12 @@ public class ContentSwitchService {
 
     public <T> T apply(T o) { return filter().apply(o); }
 
+    /** 当前被隐藏的类别键，按类别定义顺序排列，供公开配置接口返回给静态页做运行时过滤。 */
+    public List<String> hiddenCategories() {
+        Set<String> h = new HashSet<>(db.queryForList("select category from content_switches where hidden = true", String.class));
+        return catalog.categories().stream().map(ContentCatalog.Category::key).filter(h::contains).toList();
+    }
+
     /** 整个占项所属类别被隐藏时，按板块关闭的同一错误码拒绝。 */
     public void requireVisible(boolean hidden) {
         if (hidden) throw new ApiException(ErrorCode.MODULE_DISABLED, "该占问事项暂未开放");

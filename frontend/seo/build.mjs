@@ -65,6 +65,9 @@ function head(p) {
     '<meta name="twitter:card" content="summary_large_image">',
     '<script type="application/ld+json">' + JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') + '<\/script>',
     '<style>' + css + '</style>',
+    // 脚本不可用时仍按构建期内容显示旧说摘录
+    ...(p.sections.some((s) => s.excerpt) ? ['<script src="/seo-content-switches.js" defer>' + '</' + 'script>'] : []),
+    ...(p.sections.some((s) => s.excerpt) ? ['<noscript><style>[data-excerpt-section]:not([data-excerpt-ready]){display:block}</style>' + '</noscript>'] : []),
   ].join('\n')
 }
 

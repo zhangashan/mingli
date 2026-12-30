@@ -24,13 +24,13 @@ defineProps<{ page: SeoPage }>()
     <dl v-if="page.facts.length" class="facts">
       <div v-for="f in page.facts" :key="f[0]"><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
     </dl>
-    <section v-for="s in page.sections" :key="s.h" class="card">
+    <section v-for="s in page.sections" :key="s.h" class="card" :data-excerpt-section="s.excerpt ? '' : undefined">
       <h2>{{ s.h }}</h2>
       <blockquote v-if="s.quote">{{ s.quote }}</blockquote>
       <p v-for="(t, i) in s.paras" :key="i">{{ t }}</p>
       <ul v-if="s.list"><li v-for="t in s.list" :key="t">{{ t }}</li></ul>
       <dl v-if="s.dl" class="toc">
-        <template v-for="d in s.dl" :key="d[0]"><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></template>
+        <template v-for="d in s.dl" :key="d[0]"><dt :data-content-categories="d[2] ? d[2].join(',') : undefined">{{ d[0] }}</dt><dd :data-content-categories="d[2] ? d[2].join(',') : undefined">{{ d[1] }}</dd></template>
       </dl>
       <div v-if="s.table" class="scroll">
         <table>

@@ -327,12 +327,13 @@ export function buildPages() {
     sections: [['子平典籍', '子平'], ['易占典籍', '易占']].map(([h, c]) => ({ h, cards: B.filter((b) => b.cat === c).map((b) => L('《' + b.name + '》', b.href, b.lead)) })),
     related: [SHEN, WX, L('六十四卦', '/gua/')], cta: '/bazi',
   })
-  // 旧说摘录默认全部收录；SEO_HIDE_CONTENT 填逗号分隔的类别键，重新构建后生效。
+  // 旧说摘录默认全部收录，并带上类别键，页面在浏览器中按后台「内容显示控制」实时过滤。
+  // SEO_HIDE_CONTENT 仍可在构建期预先去掉某些类别（这些条目不会写入静态页，后台改为显示也无法恢复）。
   const hide = (process.env.SEO_HIDE_CONTENT ?? '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)
   for (const k of hide) if (!D.supplement.categories.includes(k)) throw new Error('SEO_HIDE_CONTENT 含未知类别 ' + k)
   const extra = (slug) => {
-    const dl = (D.supplement.books[slug] ?? []).filter((x) => !x.categories.some((c) => hide.includes(c))).map((x) => [x.title, x.text])
-    return dl.length ? [{ h: '旧说摘录', dl, src: '摘自《' + book[slug].name + '》，保留古籍原貌，仅供文献参考。' }] : []
+    const dl = (D.supplement.books[slug] ?? []).filter((x) => !x.categories.some((c) => hide.includes(c))).map((x) => [x.title, x.text, x.categories])
+    return dl.length ? [{ h: '旧说摘录', excerpt: true, dl, src: '摘自《' + book[slug].name + '》，保留古籍原貌，仅供文献参考。' }] : []
   }
   B.forEach((b, i) => add({
     cat: 'books', path: b.href, kind: 'book', crumb: b.name, h1: '《' + b.name + '》导读', bookName: b.name,
