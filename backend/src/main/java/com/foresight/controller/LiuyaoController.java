@@ -33,7 +33,7 @@ public class LiuyaoController {
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.LIUYAO);
-        var out = gate.divine(caller, hr, hs, "liuyao", () -> content.apply(engine.divine(req)));
+        var out = gate.divine(caller, hr, hs, "liuyao", () -> content.apply(caller, engine.divine(req)));
         events.record(caller, java.util.List.of("LIUYAO"));
         history.recordLiuyao(caller, req, out);
         return ApiResponse.ok(out);

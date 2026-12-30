@@ -24,6 +24,34 @@ if (fs.existsSync(rules)) {
 
 const pages = buildPages()
 const byPath = new Map(pages.map((p) => [p.path, p]))
+
+// SEC-05：带内容类别的「旧说摘录」不写入静态 HTML，只留空占位；正文导出给后端，由鉴权接口按当前用户可见性下发。
+// 占位编号 = 页面路径最后一段 + '-' + 条目在本页「旧说摘录」中的序号（从 0 开始，含不带类别的条目）。
+const excerptPages = []
+for (const p of pages) {
+  for (const s of p.sections) {
+    if (!s.excerpt || !s.dl) continue
+    const slug = p.path.split('/').filter(Boolean).pop()
+    excerptPages.push({
+      page: p.path,
+      book: p.bookName ?? p.crumb,
+      excerpts: s.dl.map((d, i) => {
+        d[3] = slug + '-' + i
+        return { id: d[3], title: d[0], text: d[1], categories: [...(d[2] ?? [])] }
+      }),
+    })
+  }
+}
+const excerptsFile = path.resolve(here, '../../backend/src/main/resources/seo/excerpts.json')
+if (fs.existsSync(path.dirname(path.dirname(excerptsFile)))) {
+  fs.mkdirSync(path.dirname(excerptsFile), { recursive: true })
+  fs.writeFileSync(excerptsFile, JSON.stringify({
+    version: 1,
+    generatedBy: 'frontend/seo/build.mjs',
+    categories: [...new Set(excerptPages.flatMap((p) => p.excerpts.flatMap((e) => e.categories)))],
+    pages: excerptPages,
+  }, null, 2) + '\n')
+}
 if (byPath.size !== pages.length) throw new Error('存在重复路径')
 const css = fs.readFileSync(path.join(here, 'style.css'), 'utf8').replace(/\r?\n/g, '')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -65,9 +93,8 @@ function head(p) {
     '<meta name="twitter:card" content="summary_large_image">',
     '<script type="application/ld+json">' + JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') + '<\/script>',
     '<style>' + css + '</style>',
-    // 脚本不可用时仍按构建期内容显示旧说摘录
+    // 按用户开放后，未登录访客看不到带类别的旧说摘录；脚本不可用（含禁用 JS）时无法确认授权，保持隐藏
     ...(p.sections.some((s) => s.excerpt) ? ['<script src="/seo-content-switches.js" defer>' + '</' + 'script>'] : []),
-    ...(p.sections.some((s) => s.excerpt) ? ['<noscript><style>[data-excerpt-section]:not([data-excerpt-ready]){display:block}</style>' + '</noscript>'] : []),
   ].join('\n')
 }
 
@@ -114,6 +141,6 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'),
 fs.writeFileSync(path.join(dist, 'robots.txt'),
   'User-agent: *\nAllow: /\n' + PRIVATE.map((x) => 'Disallow: ' + x).join('\n') + '\n\nSitemap: ' + SITE + '/sitemap.xml\n')
 
-checkOutput(dist, pages, SITE, rules)
+checkOutput(dist, pages, SITE, rules, excerptPages)
 const count = (k) => pages.filter((p) => p.cat === k && p.kind !== 'index').length
 console.log('[seo] 静态页共 ' + pages.length + ' 个：' + CATS.map((c) => c.name + ' ' + count(c.key)).join('，') + '，索引页 ' + CATS.length)

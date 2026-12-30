@@ -77,7 +77,7 @@ public class ReadingService {
         Topic t = Topic.parse(req.topic());
         Integer y = year(t, req.targetYear());
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
-        com.foresight.output.ContentFilter filter = content.filter();
+        com.foresight.output.ContentFilter filter = content.filter(c);
         Report report = filter.apply(rules.report(in.chart(), t, in.options().school(), y, t == Topic.DECADE ? req.decadeIndex() : null,
                 Boolean.TRUE.equals(req.includeSanming())));
         LocalDateTime now = Times.now();
@@ -94,7 +94,7 @@ public class ReadingService {
         ChartService.Computed in = input(c, req.profileId(), req.birth(), req.options());
         LocalDateTime now = Times.now();
         List<Report> reports = new ArrayList<>();
-        com.foresight.output.ContentFilter filter = content.filter();
+        com.foresight.output.ContentFilter filter = content.filter(c);
         for (Topic t : ts) reports.add(filter.apply(rules.report(in.chart(), t, in.options().school(), year(t, req.targetYear()),
                 t == Topic.DECADE ? req.decadeIndex() : null, Boolean.TRUE.equals(req.includeSanming()))));
         Writer w = shouldSave(c, req.save()) ? writer(c, req.profileId(), in, now, filter.state()) : null;
@@ -121,7 +121,7 @@ public class ReadingService {
             if (req.profileId() == null && req.birth() == null) throw ApiException.invalid("chartId", "请提供命盘记录 chartId");
             chart = input(c, req.profileId(), req.birth(), req.options()).chart();
         }
-        return content.apply(sanmingEngine.evaluate(chart, modules));
+        return content.apply(c, sanmingEngine.evaluate(chart, modules));
     }
 
     private static boolean shouldSave(Caller c, Boolean save) { return !c.isAnonymous() && !Boolean.FALSE.equals(save); }
@@ -220,7 +220,7 @@ public class ReadingService {
             List<Saved> found = db.query(sql, (rs, n) -> {
                 try {
                     Chart ch = json.read(rs.getString("chart_json"), Chart.class);
-                    Report rep = json.read(rs.getString("report_json"), Report.class);
+                    Report rep = content.apply(c, json.read(rs.getString("report_json"), Report.class));
                     if (rs.getString("dedupe_key") == null
                             && !key.equals(dedupeKey(com.foresight.quota.ReadingPass.fingerprint(ch), rep, state))) return null;
                     return new Saved(rs.getLong("id"), ch, rep);
@@ -272,11 +272,29 @@ public class ReadingService {
         res.forEach(r -> { if (r.getProfileId() != null) pids.add(r.getProfileId()); });
         Map<Long, String> names = new HashMap<>();
         profileRepo.findAllById(pids).forEach(p -> names.put(p.getId(), p.getName()));
+        // 摘要在保存时生成，读取时按当前访问者的有效隐藏集合重新过滤对应报告，避免摘要露出未开放内容
+        com.foresight.output.ContentFilter filter = content.filter(c);
         List<Responses.ReadingItem> list = res.getContent().stream().map(r -> new Responses.ReadingItem(r.getId(), r.getTopic(), r.getTopic().label,
                 r.getTargetYear(), r.getChildrenSchool(), r.getProfileId(), r.getProfileId() == null ? null : names.get(r.getProfileId()),
-                r.getPillarsText(), r.getSummaryText(), r.getFavorite(), Times.format(r.getCreatedAt()))).toList();
+                r.getPillarsText(), visibleSummary(filter, r), r.getFavorite(), Times.format(r.getCreatedAt()))).toList();
         return new PageResult<>(list, pr.getPageNumber() + 1, pr.getPageSize(), res.getTotalElements());
     }
+
+    private String visibleSummary(com.foresight.output.ContentFilter filter, FortuneRecord r) {
+        if (!filter.active() || r.getSummaryText() == null) return r.getSummaryText();
+        try {
+            Report stored = json.read(r.getReportJson(), Report.class);
+            Report shown = filter.apply(stored);
+            if (shown == stored || shown.summary() == null || stored.summary() == null) return r.getSummaryText();
+            String before = stored.summary().text(), after = shown.summary().text();
+            if (before == null || after == null || before.equals(after)) return r.getSummaryText();
+            return r.getSummaryText().equals(before) || r.getSummaryText().equals(cut500(before)) ? cut500(after) : after;
+        } catch (RuntimeException e) {
+            return com.foresight.output.ContentFilter.HIDDEN;
+        }
+    }
+
+    private static String cut500(String s) { return s.length() > 500 ? s.substring(0, 500) : s; }
 
     private static LocalDateTime bound(String s, String field, boolean end) {
         if (s == null || s.isBlank()) return null;
@@ -304,7 +322,8 @@ public class ReadingService {
     public Responses.ReadingDetail get(Caller c, Long id) {
         FortuneRecord r = owned(c, id);
         Requests.Calculate in = json.read(r.getInputJson(), Requests.Calculate.class);
-        return new Responses.ReadingDetail(r.getId(), true, json.read(r.getChartJson(), Chart.class), json.read(r.getReportJson(), Report.class),
+        Report stored = content.apply(c, json.read(r.getReportJson(), Report.class));
+        return new Responses.ReadingDetail(r.getId(), true, json.read(r.getChartJson(), Chart.class), stored,
                 Times.format(r.getCreatedAt()), r.getFavorite(), r.getShareToken(), in.birth(), in.options(), r.getProfileId());
     }
 
@@ -363,8 +382,9 @@ public class ReadingService {
             if (active == null || active == 0) throw new ApiException(ErrorCode.NOT_FOUND, "分享链接不存在或已取消");
 
         }
+        // 分享链接是公开链接，不绑定查看者身份，一律按匿名处理（全部受控类别隐藏）
         Chart ch = json.read(r.getChartJson(), Chart.class);
-        Report rp = json.read(r.getReportJson(), Report.class);
+        Report rp = content.applyAnonymous(json.read(r.getReportJson(), Report.class));
         if (r.getShareShowBirth()) return new Responses.Shared(ch, rp, true);
         return new Responses.Shared(ch.withoutBirthDate(), rp.withoutBirthDate(), false);
     }

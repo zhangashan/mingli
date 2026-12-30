@@ -10,6 +10,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.EnvironmentAware;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,13 +23,20 @@ import java.time.LocalDateTime;
  * 首次启动初始管理员初始化。
  * <ul>
  *   <li>库中无 ADMIN 且配置了符合强密码策略的 ADMIN_INIT_PASSWORD：创建初始管理员（用户名取 ADMIN_INIT_USERNAME，默认 admin）。</li>
- *   <li>库中无 ADMIN 且未配置 ADMIN_INIT_PASSWORD：输出 WARN，说明如何配置以完成首次初始化。</li>
+ *   <li>库中无 ADMIN 且未配置 ADMIN_INIT_PASSWORD：生产环境拒绝启动；其他环境输出 WARN，说明如何配置以完成首次初始化。</li>
  *   <li>库中已有 ADMIN 且环境中仍残留 ADMIN_INIT_PASSWORD：不覆盖已有管理员，输出 WARN 提醒移除该环境变量。</li>
  * </ul>
  * 绝不使用硬编码默认密码，任何分支的日志都不输出密码明文。
  */
 @Component
-public class AdminInitializer implements ApplicationRunner {
+public class AdminInitializer implements ApplicationRunner, EnvironmentAware {
+    private Environment environment;
+
+    @Override
+    public void setEnvironment(Environment environment) {
+        this.environment = environment;
+    }
+
     private static final Logger log = LoggerFactory.getLogger(AdminInitializer.class);
 
     private final UserRepository users;
@@ -52,6 +62,10 @@ public class AdminInitializer implements ApplicationRunner {
             return;
         }
         if (!passwordConfigured) {
+            if (environment != null && environment.acceptsProfiles(Profiles.of("prod"))) {
+                throw new IllegalStateException("生产环境库中尚无管理员（ADMIN）账号，且未配置 ADMIN_INIT_PASSWORD，拒绝启动。"
+                        + "请在 /etc/foresight/foresight.env 中临时设置符合强密码策略的 ADMIN_INIT_PASSWORD 后重启服务。");
+            }
             log.warn("库中尚无管理员（ADMIN）账号，且未配置 ADMIN_INIT_PASSWORD，未创建初始管理员。"
                     + "如需完成首次初始化，请在环境文件中临时设置 ADMIN_INIT_PASSWORD=<符合策略的强密码>"
                     + "（可选 ADMIN_INIT_USERNAME=<初始管理员用户名>，默认 admin；密码须至少 8 位、同时包含字母与数字、UTF-8 不超过 72 字节），"

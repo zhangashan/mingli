@@ -18,6 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'xiaoliuren', label: '小六壬', icon: 'palm', to: '/xiaoliuren' },
   { id: 'meihua', label: '梅花易数', icon: 'plum', to: '/meihua' },
   { id: 'liuyao', label: '六爻纳甲', icon: 'coin', to: '/liuyao' },
+  { id: 'ziwei', label: '紫微斗数', icon: 'star', to: '/ziwei' },
   { id: 'readings', label: '专项推算', icon: 'folder', to: '/reading/overall' },
   { id: 'history', label: '历史与收藏', icon: 'history', to: '/history' },
   { id: 'profiles', label: '命盘档案', icon: 'user', to: { path: '/profile', query: { tab: 'profiles' } } },
@@ -36,6 +37,7 @@ export function activeNav(path: string, query: LocationQuery): string {
   if (path === '/xiaoliuren') return 'xiaoliuren'
   if (path === '/meihua') return 'meihua'
   if (path === '/liuyao') return 'liuyao'
+  if (path === '/ziwei') return 'ziwei'
   if (path.startsWith('/report') || path.startsWith('/reading') || path.startsWith('/deep-report')) return 'readings'
   if (path === '/history') return 'history'
   if (path === '/profile') {

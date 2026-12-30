@@ -34,7 +34,7 @@ public class DeepReportService {
         modules.require(req.includeSanming());
         DeepReportAssembler.Plan p = assembler.plan(c, req);
         String owner = gate.ownerKey(c, hr), ip = gate.guestIpKey(c, hr);
-        DeepReport out = gate.preview(c, hr, hs, p.chart(), free -> limiter.preview(free, owner, ip, () -> assembler.assemble(p)));
+        DeepReport out = gate.preview(c, hr, hs, p.chart(), free -> limiter.preview(free, owner, ip, () -> assembler.assemble(p, c)));
         // 实际扣次的预览与普通测算一样计入测算事件
         if (hs.getHeader(ReadingGate.REMAINING_HEADER) != null) events.record(c, java.util.List.of(BaziModuleHook.MODULE));
         return out;
@@ -52,7 +52,7 @@ public class DeepReportService {
         DeepReportAssembler.Plan p = assembler.plan(c, req);
         String owner = gate.ownerKey(c, hr), ip = gate.guestIpKey(c, hr);
         byte[] out = gate.reportPdf(c, hr, hs, p.chart(), fingerprint(p), grants,
-                free -> limiter.export(free, owner, ip, () -> renderer.render(assembler.assemble(p), Times.now().toLocalDate())));
+                free -> limiter.export(free, owner, ip, () -> renderer.render(assembler.assemble(p, c), Times.now().toLocalDate())));
         if (hs.getHeader(ReadingGate.REMAINING_HEADER) != null) events.record(c, java.util.List.of(BaziModuleHook.MODULE));
         return out;
     }

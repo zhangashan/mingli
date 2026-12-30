@@ -53,6 +53,7 @@ public final class ContentFilter {
         if (o instanceof ApiResponse<?> r) return new ApiResponse<>(r.code(), r.message(), any(r.data()));
         if (o instanceof Report r) return convert(r, Report.class);
         if (o instanceof Sanming s) return sanming(s);
+        if (o instanceof Ziwei.ReadingResult z) return ziwei(z);
         if (o instanceof List<?> l) {
             if (l.isEmpty() || !divination(l.get(0))) return o;
             return convert(l, null);
@@ -78,7 +79,22 @@ public final class ContentFilter {
         return l == null ? null : l.stream().filter(c -> !hidesRule(c.ruleId())).toList();
     }
 
-    private Sanming sanming(Sanming s) {
+    private Ziwei.ReadingResult ziwei(Ziwei.ReadingResult r) {
+        List<Ziwei.Conclusion> kept = r.conclusions() == null ? List.of()
+                : r.conclusions().stream().filter(c -> !hidesRule(c.ruleId())).toList();
+        List<Ziwei.Section> secs = new ArrayList<>();
+        if (r.sections() != null) {
+            for (Ziwei.Section s : r.sections()) {
+                List<Ziwei.Conclusion> cs = s.conclusions().stream().filter(c -> !hidesRule(c.ruleId())).toList();
+                if (!cs.isEmpty()) secs.add(new Ziwei.Section(s.key(), s.title(), cs));
+            }
+        }
+        String sum = "命宫在" + r.chart().mingPalaceBranch() + "（" + r.chart().fiveElementBureau()
+                + "），共命中 " + kept.size() + " 条规则断语。";
+        return new Ziwei.ReadingResult(r.chart(), sum, kept.size(), List.copyOf(secs), kept, r.appliedOptions(), r.disclaimer());
+    }
+
+        private Sanming sanming(Sanming s) {
         List<Sanming.Module> out = new ArrayList<>();
         for (Sanming.Module m : s.modules()) {
             if (m instanceof Sanming.DayHour d) out.add(new Sanming.DayHour(d.module(), d.title(), d.form(), d.available(), d.key(),

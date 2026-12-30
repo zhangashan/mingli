@@ -1,0 +1,15 @@
+{
+  "module": "ziwei",
+  "schemaVersion": "1.0",
+  "ruleSetVersion": "0.1.0",
+  "files": [
+    "classic-ming-patterns.json",
+    "modern-star-palace.json",
+    "modern-batch2b.json",
+    "modern-batch2a.json"
+  ],
+  "notes": [
+    "batch1 的 21 条 ZW-CAST-* 排盘查表公式已实现为 ZiweiChartEngine / ZiweiTables 算法代码，不作为断语输出。",
+    "后续 batch2a / batch2b 规则文件可直接放入本目录并在 files 数组中追加增量合入。"
+  ]
+}

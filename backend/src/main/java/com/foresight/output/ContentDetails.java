@@ -195,6 +195,26 @@ public final class ContentDetails {
                         clean(cond), src, cs, false));
             }
         }
+        JsonNode zwIdx = read("ziwei/index");
+        for (JsonNode fn : zwIdx.path("files")) {
+            String name = fn.asText();
+            String base = name.endsWith(".json") ? name.substring(0, name.length() - 5) : name;
+            JsonNode d = read("ziwei/" + base);
+            for (JsonNode r : d.path("rules")) {
+                String id = str(r, "id");
+                if (id == null || !want.contains(id) || infos.containsKey(id)) continue;
+                boolean modern = r.path("modern").asBoolean(false);
+                JsonNode t = r.path("then");
+                List<Cite> cs = modern ? List.of(new Cite(anon.titleMask(), null, null)) : cites(r.path("citations"));
+                String src = modern ? anon.titleMask() : sourceOf(cs);
+                String cond = join("，", topics(BAZI_TOPIC, ContentCatalog.list(r.path("topics"))),
+                        GENDER.getOrDefault(r.path("gender").asText("ANY"), null),
+                        str(r, "category"));
+                put(id, new Info("RULE", kindName("RULE"),
+                        clean(str(t, "title") != null ? str(t, "title") : str(r, "name")),
+                        clean(str(t, "textTemplate")), null, clean(cond), src, cs, modern));
+            }
+        }
     }
 
     // ---------------- 补录旧说 ----------------

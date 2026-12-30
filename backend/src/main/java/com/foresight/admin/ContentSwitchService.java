@@ -9,6 +9,9 @@ import com.foresight.output.ContentCatalog;
 import com.foresight.output.ContentDetails;
 import com.foresight.output.ContentFilter;
 import com.foresight.service.AdminService;
+import com.foresight.security.Caller;
+import com.foresight.security.JwtService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.Timestamp;
 import java.util.*;
 
-/** 内容类别隐藏开关。每次输出都读取当前状态，修改后立即对所有实例生效。 */
+/** 内容类别隐藏开关，以及按访问者计算的有效隐藏集合（全局隐藏 ∪ 该用户未开放的类别）。每次输出都读取当前状态，修改后立即对所有实例生效。 */
 @Service
 public class ContentSwitchService {
     public record ModuleCount(String module, String name, int count) {}
@@ -28,24 +31,85 @@ public class ContentSwitchService {
     private final AdminService admin;
     private final ObjectMapper om;
     private final ContentCatalog catalog = ContentCatalog.INSTANCE;
-    private final ContentFilter none;
+    private final JwtService jwt;
+    private final com.foresight.repository.UserRepository users;
 
-    public ContentSwitchService(JdbcTemplate db, AdminService admin, ObjectMapper om) {
-        this.db = db; this.admin = admin; this.om = om;
-        this.none = new ContentFilter(Set.of(), om);
+    public ContentSwitchService(JdbcTemplate db, AdminService admin, ObjectMapper om, JwtService jwt,
+                                com.foresight.repository.UserRepository users) {
+        this.db = db; this.admin = admin; this.om = om; this.jwt = jwt; this.users = users;
     }
 
-    public ContentFilter filter() {
-        List<String> h = db.queryForList("select category from content_switches where hidden = true", String.class);
-        return h.isEmpty() ? none : new ContentFilter(new HashSet<>(h), om);
+    /** 当前请求的访问者。只认有效的用户登录态；无登录态、游客、无效或过期登录态都按匿名处理，不抛错。 */
+    public Caller currentCaller() {
+        var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if (!(attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sa)) return Caller.ANONYMOUS;
+        return optionalUser(sa.getRequest());
     }
+
+    /** 从请求头解析有效的登录用户；任何失败都返回匿名。 */
+    public Caller optionalUser(HttpServletRequest r) {
+        String auth = r == null ? null : r.getHeader("Authorization");
+        if (auth == null || !auth.startsWith("Bearer ")) return Caller.ANONYMOUS;
+        try {
+            JwtService.Verified v = jwt.verifyClaims(auth.substring(7).trim());
+            User u = users.findById(v.userId()).orElse(null);
+            if (u == null || v.tokenVersion() != u.getTokenVersion() || u.isDisabled() || u.isCancelled()) return Caller.ANONYMOUS;
+            return new Caller(u.getId(), null);
+        } catch (RuntimeException e) {
+            return Caller.ANONYMOUS;
+        }
+    }
+
+    /** 管理员为该用户单独开放的类别键，按类别定义顺序。非登录用户为空。 */
+    public List<String> grantedCategories(Caller c) {
+        if (c == null || !c.isUser()) return List.of();
+        Set<String> g = new HashSet<>(db.queryForList("select category from user_content_grants where user_id = ?", String.class, c.userId()));
+        return catalog.categories().stream().map(ContentCatalog.Category::key).filter(g::contains).toList();
+    }
+
+    /**
+     * 访问者的有效隐藏集合：全局隐藏的类别，加上该用户未被单独开放的类别。
+     * 非登录用户（匿名、游客）视为未授权，全部类别隐藏。
+     */
+    public Set<String> effectiveHidden(Caller c) {
+        Set<String> hidden = new HashSet<>(db.queryForList("select category from content_switches where hidden = true", String.class));
+        Set<String> granted = c != null && c.isUser()
+                ? new HashSet<>(db.queryForList("select category from user_content_grants where user_id = ?", String.class, c.userId()))
+                : Set.of();
+        Set<String> out = new HashSet<>();
+        for (ContentCatalog.Category k : catalog.categories())
+            if (hidden.contains(k.key()) || !granted.contains(k.key())) out.add(k.key());
+        return out;
+    }
+
+    /** 指定访问者的内容过滤器。 */
+    public ContentFilter filter(Caller c) { return new ContentFilter(effectiveHidden(c), om); }
+
+    /** 当前请求访问者的内容过滤器。不在请求线程中时按匿名处理。 */
+    public ContentFilter filter() { return filter(currentCaller()); }
 
     public <T> T apply(T o) { return filter().apply(o); }
 
-    /** 当前被隐藏的类别键，按类别定义顺序排列，供公开配置接口返回给静态页做运行时过滤。 */
-    public List<String> hiddenCategories() {
-        Set<String> h = new HashSet<>(db.queryForList("select category from content_switches where hidden = true", String.class));
+    public <T> T apply(Caller c, T o) { return filter(c).apply(o); }
+
+    /** 按匿名访问者过滤，用于公开分享页等不绑定查看者身份的输出。 */
+    public <T> T applyAnonymous(T o) { return filter(Caller.ANONYMOUS).apply(o); }
+
+    /** 访问者的有效隐藏类别键，按类别定义顺序排列，供公开配置接口返回给前台做运行时过滤。 */
+    public List<String> hiddenCategories(Caller c) {
+        Set<String> h = effectiveHidden(c);
         return catalog.categories().stream().map(ContentCatalog.Category::key).filter(h::contains).toList();
+    }
+
+    public List<String> hiddenCategories() { return hiddenCategories(currentCaller()); }
+
+    public record Visibility(boolean loggedIn, List<String> hiddenContentCategories, List<String> visibleContentCategories,
+                             List<String> grantedCategories) {}
+
+    public Visibility visibility(Caller c) {
+        List<String> hidden = hiddenCategories(c);
+        List<String> visible = catalog.categories().stream().map(ContentCatalog.Category::key).filter(k -> !hidden.contains(k)).toList();
+        return new Visibility(c != null && c.isUser(), hidden, visible, grantedCategories(c));
     }
 
     /** 整个占项所属类别被隐藏时，按板块关闭的同一错误码拒绝。 */

@@ -52,22 +52,28 @@ public class DisabledAccountInterceptor implements HandlerInterceptor {
         if (verified.tokenVersion() != u.getTokenVersion()) {
             SecurityAuditLogger.log("TOKEN_REVOKED", ip, u.getId(), u.getUsername(), path,
                     "jwt_ver=" + verified.tokenVersion() + ",db_ver=" + u.getTokenVersion());
-            writeError(res, ErrorCode.UNAUTHORIZED);
-            return false;
+            return reject(res, handler, ErrorCode.UNAUTHORIZED);
         }
         if (u.isDisabled()) {
             SecurityAuditLogger.log("ACCOUNT_DISABLED", ip, u.getId(), u.getUsername(), path, "account_disabled");
-            writeError(res, ErrorCode.ACCOUNT_DISABLED);
-            return false;
+            return reject(res, handler, ErrorCode.ACCOUNT_DISABLED);
         }
         if (u.isCancelled()) {
             SecurityAuditLogger.log("ACCOUNT_CANCELLED", ip, u.getId(), u.getUsername(), path, "account_cancelled");
-            writeError(res, ErrorCode.ACCOUNT_CANCELLED);
-            return false;
+            return reject(res, handler, ErrorCode.ACCOUNT_CANCELLED);
         }
         req.setAttribute(ATTR_AUTH_USER, u);
         activity.touch(u.getId());
         return true;
+    }
+
+    private boolean reject(HttpServletResponse res, Object handler, ErrorCode e) throws Exception {
+        // 仅标注了 OptionalLogin 的公开接口：失效登录态交给控制器按匿名处理。
+        if (handler instanceof org.springframework.web.method.HandlerMethod hm
+                && org.springframework.core.annotation.AnnotatedElementUtils.hasAnnotation(hm.getBeanType(), OptionalLogin.class))
+            return true;
+        writeError(res, e);
+        return false;
     }
 
     private void writeError(HttpServletResponse res, ErrorCode e) throws Exception {

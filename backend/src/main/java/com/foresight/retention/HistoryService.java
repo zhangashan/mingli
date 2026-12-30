@@ -51,9 +51,10 @@ public class HistoryService {
     private final ObjectMapper om;
     private final ReadingService readings;
     private final ReadingGate gate;
+    private final com.foresight.admin.ContentSwitchService content;
 
-    public HistoryService(JdbcTemplate db, ObjectMapper om, ReadingService readings, ReadingGate gate) {
-        this.db = db; this.om = om; this.readings = readings; this.gate = gate;
+    public HistoryService(JdbcTemplate db, ObjectMapper om, ReadingService readings, ReadingGate gate, com.foresight.admin.ContentSwitchService content) {
+        this.content = content;        this.db = db; this.om = om; this.readings = readings; this.gate = gate;
     }
 
     // ---------- 自动记录 ----------
@@ -359,12 +360,18 @@ public class HistoryService {
         long total = db.queryForObject("select count(*) from reading_history where " + w, Long.class, args.toArray());
         args.add(s);
         args.add((long) (p - 1) * s);
+        com.foresight.output.ContentFilter filter = content.filter(c);
         List<HistoryItem> list = db.query("select h.*, (select count(*) from user_notes n where n.target_type = 'HISTORY' and n.target_id = h.id) as note_count "
                         + "from reading_history h where " + w.replace("user_id", "h.user_id").replace("guest_session_id", "h.guest_session_id").replace("module =", "h.module =")
                         + " order by h.id desc limit ? offset ?",
-                (rs, i) -> new HistoryItem(rs.getLong("id"), rs.getString("module"), MODULE_NAMES.get(rs.getString("module")),
-                        rs.getString("topic"), rs.getString("title"), rs.getString("input_summary"), rs.getString("result_summary"),
-                        nullableLong(rs, "record_id"), rs.getInt("note_count") > 0, rs.getString("party_a_summary"), rs.getString("party_b_summary"), Times.format(rs.getTimestamp("created_at").toLocalDateTime())),
+                (rs, i) -> {
+                    String summary = rs.getString("result_summary");
+                    // 摘要保存于测算当时，读取时按当前访问者的有效隐藏集合再过滤
+                    if (filter.active() && summary != null) summary = visibleSummary(filter, summary, parse(rs.getString("result_json")));
+                    return new HistoryItem(rs.getLong("id"), rs.getString("module"), MODULE_NAMES.get(rs.getString("module")),
+                        rs.getString("topic"), rs.getString("title"), rs.getString("input_summary"), summary,
+                        nullableLong(rs, "record_id"), rs.getInt("note_count") > 0, rs.getString("party_a_summary"), rs.getString("party_b_summary"), Times.format(rs.getTimestamp("created_at").toLocalDateTime()));
+                },
                 args.toArray());
         return new PageResult<>(list, p, s, total);
     }
@@ -397,6 +404,16 @@ public class HistoryService {
         String module = str(row.get("module"));
         Long recordId = row.get("record_id") == null ? null : ((Number) row.get("record_id")).longValue();
         JsonNode result = parse(str(row.get("result_json")));
+        com.foresight.output.ContentFilter filter = content.filter(c);
+        String storedSummary = str(row.get("result_summary"));
+        String resultSummary = storedSummary;
+        if (filter.active() && result != null) {
+            JsonNode before = result.deepCopy();
+            filter.tree(result);
+            if (storedSummary != null) resultSummary = visibleSummary(filter, storedSummary, before, result);
+        } else if (filter.active() && storedSummary != null) {
+            resultSummary = visibleSummary(filter, storedSummary, null);
+        }
         boolean recordAvailable = false;
         String pass = null;
         if (recordId != null) {
@@ -433,12 +450,48 @@ public class HistoryService {
         // 快照写入时已按测算接口的规则改写，这里原样返回，避免二次改写
         JsonNode safeResult = result;
         return new HistoryDetail(id, module, MODULE_NAMES.get(module), str(row.get("topic")), str(row.get("title")),
-                str(row.get("input_summary")), str(row.get("result_summary")), recordId, recordAvailable,
+                str(row.get("input_summary")), resultSummary, recordId, recordAvailable,
                 str(row.get("party_a_summary")), str(row.get("party_b_summary")),
                 parse(str(row.get("input_json"))), safeResult, pass, Times.format(t));
     }
 
     @Transactional
+    private String visibleSummary(com.foresight.output.ContentFilter filter, String summary, JsonNode stored) {
+        if (stored == null) return summary;
+        JsonNode before = stored.deepCopy();
+        JsonNode after = stored.deepCopy();
+        filter.tree(after);
+        return visibleSummary(filter, summary, before, after);
+    }
+
+    /**
+     * 历史摘要取自保存时的结果。结果快照被再次过滤时，若摘要就是结果中的摘要文字（或其组合），换成过滤后的文字；
+     * 若摘要文字已不在过滤后的结果中，说明它来自被隐藏的内容，改为占位文字。
+     */
+    private String visibleSummary(com.foresight.output.ContentFilter filter, String summary, JsonNode before, JsonNode after) {
+        if (before == null || after == null || before.equals(after)) return summary;
+        for (String ptr : new String[]{"/report/summary/text", "/summary/text", "/summary/plainText"}) {
+            JsonNode b = before.at(ptr), a = after.at(ptr);
+            if (b.isTextual() && summary.equals(b.asText())) return a.isTextual() ? a.asText() : com.foresight.output.ContentFilter.HIDDEN;
+        }
+        JsonNode bt = before.at("/summary/title"), bv = before.at("/summary/verdict");
+        if (bt.isTextual() || bv.isTextual()) {
+            String joined = join("：", bt.isTextual() ? bt.asText() : null, bv.isTextual() ? bv.asText() : null);
+            if (summary.equals(joined)) {
+                JsonNode at = after.at("/summary/title"), av = after.at("/summary/verdict");
+                String now = join("：", at.isTextual() ? at.asText() : null, av.isTextual() ? av.asText() : null);
+                return now == null ? com.foresight.output.ContentFilter.HIDDEN : now;
+            }
+        }
+        if (!after.toString().contains(jsonText(summary))) return com.foresight.output.ContentFilter.HIDDEN;
+        return summary;
+    }
+
+    private String jsonText(String s) {
+        try { String q = om.writeValueAsString(s); return q.substring(1, q.length() - 1); }
+        catch (Exception e) { return s; }
+    }
+
     public void delete(Caller c, long id) {
         owned(c, id);
         db.update("delete from user_notes where target_type = 'HISTORY' and target_id = ?", id);

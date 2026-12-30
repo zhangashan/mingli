@@ -6,6 +6,7 @@ import { adminApi, type AdminUser, type UserStatus } from '@/api/admin'
 import { useAuthStore } from '@/stores/auth'
 import { PASSWORD_HINT, validatePassword } from '@/utils/password'
 import UserDetailDrawer from '@/components/UserDetailDrawer.vue'
+import UserContentGrantsDialog from '@/components/UserContentGrantsDialog.vue'
 
 const auth = useAuthStore()
 const SIZE = 20
@@ -167,6 +168,9 @@ async function submitReset() {
 /* 用户详情抽屉：次数、流水、邀请关系、注销标记 */
 const detailUser = ref<AdminUser | null>(null)
 
+/* 按用户开放内容类别：弹窗按模块分组勾选，保存时整体提交 */
+const grantsUser = ref<AdminUser | null>(null)
+
 onMounted(loadUsers)
 onBeforeUnmount(() => window.clearTimeout(debounce))
 </script>
@@ -218,6 +222,7 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
         <el-table-column label="操作" min-width="320" fixed="right">
           <template #default="{ row }">
             <el-button size="small" type="primary" plain @click="detailUser = row as AdminUser">详情</el-button>
+            <el-button size="small" type="warning" plain @click="grantsUser = row as AdminUser">内容开放</el-button>
             <el-button size="small" :disabled="isProtectedAdmin(row as AdminUser)" :title="isProtectedAdmin(row as AdminUser) ? ADMIN_PROTECTED_TIP : undefined" @click="openReset(row as AdminUser)">重置密码</el-button>
             <el-button size="small" @click="askUnbind(row as AdminUser)">解绑设备</el-button>
             <el-button size="small" :type="row.status !== 'DISABLED' ? 'danger' : 'success'" plain :disabled="isSelf(row as AdminUser) || isProtectedAdmin(row as AdminUser)" :title="isProtectedAdmin(row as AdminUser) ? ADMIN_PROTECTED_TIP : isSelf(row as AdminUser) ? '不能封禁当前登录的管理员账号' : undefined" @click="askStatus(row as AdminUser)">
@@ -233,6 +238,7 @@ onBeforeUnmount(() => window.clearTimeout(debounce))
     </el-card>
 
     <UserDetailDrawer :user="detailUser" @close="detailUser = null" />
+    <UserContentGrantsDialog :user="grantsUser" @close="grantsUser = null" />
 
     <!-- 二次确认 -->
     <el-dialog :model-value="!!confirm" :title="confirm?.title ?? ''" width="440px" :close-on-click-modal="!confirming" @close="!confirming && (confirm = null)">

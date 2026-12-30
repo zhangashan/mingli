@@ -1,0 +1,3866 @@
+{
+  "ruleSetVersion": "0.1.0-draft",
+  "schemaVersion": "1.0",
+  "module": "ziwei",
+  "batch": "batch2b",
+  "status": "draft",
+  "sources": {
+    "B2B-M01": "extracted/lunming.txt",
+    "B2B-M02": "extracted/wuxiang.txt",
+    "B2B-M03": "extracted/zinv.txt",
+    "B2B-M04": "extracted/tianzhai.txt",
+    "B2B-M06": "extracted/fumu.txt",
+    "B2B-M07": "extracted/mingyun.txt",
+    "B2B-M08": "extracted/xiandai4.txt",
+    "B2B-M09": "extracted/mingren.txt",
+    "B2B-M10": "extracted/tanzhen.txt",
+    "B2B-M11": "extracted/gongzuo.txt"
+  },
+  "excludedSources": {
+    "B2B-M05": "extracted/fengshui.txt（纯风水，未做规则提取）"
+  },
+  "notes": [
+    "草案，未审核。来源为第二批 B 组去重后的 10 本紫微著作，全部为扫描版，文本来自 Windows OCR，繁体且有错字。",
+    "B2B-M05 为堪舆玄空风水书，排除，不做规则提取。",
+    "现代资料只以 B2B-M 编号引用，quote 为 null，条文为改写。编号与真实书名、作者、文件名对照见 private-mapping.md（仅内部使用）。",
+    "contentCategories 为空数组表示未归入内容显示控制类别。类别名取自 rules/content/categories.json。",
+    "when 中的特征路径为紫微拟定，引擎尚未实现；命名沿用第一批、第二批 A 组草案（如 ming.stars、career.stars、property.*）。",
+    "citations 增加 page 字段，表示 PDF 页序（非书内页码），便于回查 OCR 文本。",
+    "confidence 为本次整理者依据 OCR 可读程度给出的置信度：高、中、低。",
+    "requiresHourPillar 统一为 true：紫微排盘依赖出生时辰。",
+    "topics 沿用 rule-schema 枚举；田宅类规则归入 WEALTH，并以标签“田宅”区分。"
+  ],
+  "tables": {},
+  "rules": [
+    {
+      "id": "ZW-B2B-M01-METHOD-001",
+      "name": "先立观念再论个案，不以单星定吉凶",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "method.overall",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "chart.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "综合推论",
+        "textTemplate": "论命宜先掌握宫位之间的相互关系与星曜组合，再落到具体事项；只凭某一颗星的吉凶下结论，容易与实际经历不符。",
+        "plainTextTemplate": "论命宜先掌握宫位之间的相互关系与星曜组合，再落到具体事项；只凭某一颗星的吉凶下结论，容易与实际经历不符。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "方法论",
+          "命盘总论"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "自序与总论",
+          "page": 3,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "方法论提示，不计分。"
+    },
+    {
+      "id": "ZW-B2B-M01-METHOD-002",
+      "name": "以已发生的事件核对出生时辰",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "method.birthtime",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "birth.hourUncertain",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "时辰校正",
+        "textTemplate": "出生时辰不确定时，可用已经发生的婚姻、生育、置产、投资得失等事件，分别代入相邻时辰的命盘，看哪一张与经历更吻合，再据此校正时辰。",
+        "plainTextTemplate": "出生时辰不确定时，可用已经发生的婚姻、生育、置产、投资得失等事件，分别代入相邻时辰的命盘，看哪一张与经历更吻合，再据此校正时辰。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "方法论",
+          "定盘"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "时辰校正案例",
+          "page": 19,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "案例中以结婚年份、生育年份和投资亏损年份比对子时与亥时两张盘。"
+    },
+    {
+      "id": "ZW-B2B-M07-BALANCE-001",
+      "name": "同宫煞忌聚集失衡，该宫所主事项多阻滞",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "balance.palace",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "palace.any.maleficCount",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "path": "palace.any.balancedByBenefic",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "宫位失衡",
+        "textTemplate": "同一宫内煞星、忌星聚集而缺少吉星调和时，该宫所代表的人事容易失去平衡，相关事项多有阻碍；若是本命盘如此，影响往往贯穿一生，若只出现在大限，则多限于该十年。",
+        "plainTextTemplate": "同一宫内煞星、忌星聚集而缺少吉星调和时，该宫所代表的人事容易失去平衡，相关事项多有阻碍；若是本命盘如此，影响往往贯穿一生，若只出现在大限，则多限于该十年。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "平衡",
+          "煞星"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星宿组合的平衡关系",
+          "page": 101,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-BALANCE-002",
+      "name": "凶组合遇禄、科同宫可减轻，遇忌加重",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "balance.sihua",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "any": [
+          {
+            "path": "palace.focus.patternBad",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "四化调节凶格",
+        "textTemplate": "原本不利的星曜组合，若有化禄或化科同宫，遇到困难时较有转圜余地，损失可减轻；若再逢化忌，不利作用会被加重。吉利组合遇化忌则进程较辛苦，遇禄、权、科则更顺。",
+        "plainTextTemplate": "原本不利的星曜组合，若有化禄或化科同宫，遇到困难时较有转圜余地，损失可减轻；若再逢化忌，不利作用会被加重。吉利组合遇化忌则进程较辛苦，遇禄、权、科则更顺。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "四化",
+          "平衡"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "生年四化对组合的影响",
+          "page": 101,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-BALANCE-003",
+      "name": "两颗以上吉化同入一宫，过旺未必作吉",
+      "topics": [
+        "OVERALL",
+        "WEALTH"
+      ],
+      "category": "balance.excess",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "palace.focus.beneficSihuaCount",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "过旺失衡",
+        "textTemplate": "两颗以上吉利化星落入同一宫，有时反而过旺而失去平衡，不宜一律视为吉；是否为吉还要看是哪一个宫位，例如财帛、事业宫多主得利，疾厄、夫妻宫过旺则另有解释。",
+        "plainTextTemplate": "两颗以上吉利化星落入同一宫，有时反而过旺而失去平衡，不宜一律视为吉；是否为吉还要看是哪一个宫位，例如财帛、事业宫多主得利，疾厄、夫妻宫过旺则另有解释。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "四化",
+          "平衡"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "化星过旺",
+          "page": 102,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "HEALTH"
+      ],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "OCR 对宫位举例有缺字，疾厄、夫妻的具体说法需人工复核。"
+    },
+    {
+      "id": "ZW-B2B-M07-JI-001",
+      "name": "化忌冲本命或大限的同类宫位，主分离与不利",
+      "topics": [
+        "OVERALL",
+        "YEAR"
+      ],
+      "category": "sihua.ji",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "sihua.ji.chongSameKindPalace",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "忌冲同类宫",
+        "textTemplate": "化忌冲入命宫，或本命与大限之间同类宫位（如本命夫妻冲大限夫妻）被忌冲时，多主该方面的人事有分离、脱节或不利的变化。",
+        "plainTextTemplate": "化忌冲入命宫，或本命与大限之间同类宫位（如本命夫妻冲大限夫妻）被忌冲时，多主该方面的人事有分离、脱节或不利的变化。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "四化",
+          "化忌",
+          "冲"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "本命与大限的冲",
+          "page": 102,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M10-JI-002",
+      "name": "化忌不宜一概视为破败",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "sihua.ji",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "chart.hasHuaJi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "化忌多主是非",
+        "textTemplate": "化忌主要表示是非、阻滞与收藏之意，不一定会破坏格局；判断时要结合所在宫位、星曜本身的性质以及是否冲照，不能见到化忌就直接断凶。",
+        "plainTextTemplate": "化忌主要表示是非、阻滞与收藏之意，不一定会破坏格局；判断时要结合所在宫位、星曜本身的性质以及是否冲照，不能见到化忌就直接断凶。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "四化",
+          "化忌"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M10",
+          "chapter": "化忌星诠释",
+          "page": 82,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-ENV-001",
+      "name": "运势判断须考虑时代与外在环境",
+      "topics": [
+        "OVERALL",
+        "CAREER"
+      ],
+      "category": "method.environment",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "chart.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "时势影响",
+        "textTemplate": "命盘显示的运势会受外在景气、社会环境和个人条件影响。整体环境低迷时，命盘再好也难以充分发挥；环境向好时，运势平平的人也可能随之受益。给出事业或投资建议时宜一并考虑时势。",
+        "plainTextTemplate": "命盘显示的运势会受外在景气、社会环境和个人条件影响。整体环境低迷时，命盘再好也难以充分发挥；环境向好时，运势平平的人也可能随之受益。给出事业或投资建议时宜一并考虑时势。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "方法论",
+          "时势"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "职业适性与时势",
+          "page": 134,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M08-ABS-001",
+      "name": "相同生辰不等于相同际遇，六亲类事项不宜绝对化",
+      "topics": [
+        "OVERALL",
+        "PARENTS",
+        "SIBLINGS",
+        "CHILDREN"
+      ],
+      "category": "method.relative",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "chart.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "同盘异命",
+        "textTemplate": "同一时辰出生的人排出的命盘相同，但父母、兄弟、子女等六亲的实际状况往往不同。此类事项受家庭背景等盘外因素影响较大，推论时宜作为倾向参考，不宜作绝对断语。",
+        "plainTextTemplate": "同一时辰出生的人排出的命盘相同，但父母、兄弟、子女等六亲的实际状况往往不同。此类事项受家庭背景等盘外因素影响较大，推论时宜作为倾向参考，不宜作绝对断语。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "方法论",
+          "同盘异命"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M08",
+          "chapter": "绝对事项与相对事项",
+          "page": 5,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "该来源把父母、兄弟、子女、疾厄归为较难由单盘确定的事项，事业、财帛、夫妻等则较可由当事人选择而改变。"
+    },
+    {
+      "id": "ZW-B2B-M08-DEATH-001",
+      "name": "不以命盘推算寿限或死期",
+      "topics": [
+        "OVERALL"
+      ],
+      "category": "method.death",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "LIFESPAN"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "寿限不论",
+        "textTemplate": "关于能否由命盘推算寿限，现代作者之间存在争论，且此类推断缺乏可验证的准确性。本系统不输出寿限或死期类结论。",
+        "plainTextTemplate": "关于能否由命盘推算寿限，现代作者之间存在争论，且此类推断缺乏可验证的准确性。本系统不输出寿限或死期类结论。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "方法论",
+          "寿限"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M08",
+          "chapter": "死期能否推算的讨论",
+          "page": 104,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "DEATH_DATE"
+      ],
+      "confidence": "高",
+      "status": "draft",
+      "notes": "仅作排除性说明，标记内容显示控制。"
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-001",
+      "name": "不以本人单盘断定子女人数",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.method",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "CHILDREN_COUNT"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子女数不单盘定",
+        "textTemplate": "传统上按子女宫或星曜推算子女数目的说法，在现代节育观念下已缺少实际意义；而且生育是夫妻双方共同的结果，只凭本人一张命盘推断子女人数并不可靠。",
+        "plainTextTemplate": "传统上按子女宫或星曜推算子女数目的说法，在现代节育观念下已缺少实际意义；而且生育是夫妻双方共同的结果，只凭本人一张命盘推断子女人数并不可靠。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "方法论"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "子女数与生男生女",
+          "page": 16,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM"
+      ],
+      "confidence": "高",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-002",
+      "name": "生育能力需参考母亲的出生资料",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.fertility",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "in",
+            "value": [
+              "FERTILITY",
+              "CHILDREN"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "生育与母系资料",
+        "textTemplate": "生育能力属于与生俱来的体质条件，会受父母遗传影响。讨论能否顺利怀孕、生育时，除本人命盘外，宜参考母亲的出生资料，并结合配偶资料作个别差异的比对。",
+        "plainTextTemplate": "生育能力属于与生俱来的体质条件，会受父母遗传影响。讨论能否顺利怀孕、生育时，除本人命盘外，宜参考母亲的出生资料，并结合配偶资料作个别差异的比对。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "生育",
+          "个别差异"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "生育篇导论",
+          "page": 5,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "HEALTH"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "涉及生育能力，归入健康类显示控制。"
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-003",
+      "name": "怀孕与生产过程是否顺利，参考父母双方资料",
+      "topics": [
+        "CHILDREN",
+        "HEALTH"
+      ],
+      "category": "children.birth",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "CHILDBIRTH"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "生产过程",
+        "textTemplate": "怀孕过程是否平稳、生产是否顺利，与本人先天体质有关，而这种体质受父母遗传影响。判断时应把父母的出生资料纳入，配偶资料的影响相对较小。",
+        "plainTextTemplate": "怀孕过程是否平稳、生产是否顺利，与本人先天体质有关，而这种体质受父母遗传影响。判断时应把父母的出生资料纳入，配偶资料的影响相对较小。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "生产",
+          "个别差异"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "生育篇：难产与剖腹案例",
+          "page": 9,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "HEALTH"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "OCR 第 9 页对配偶资料影响的表述有缺字，按后文案例（第 69–73 页）归纳为以父母资料为主。"
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-004",
+      "name": "子女宫本身不凶，不能排除子女方面的刑伤",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.palace",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "children.natal.looksGood",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子女宫需配合个别资料",
+        "textTemplate": "先天子女宫看起来没有明显凶象，并不代表子女方面一定平安。把配偶的出生资料代入后，原本平和的子女宫可能转为受忌煞冲照；反之亦然。论子女宜结合配偶资料。",
+        "plainTextTemplate": "先天子女宫看起来没有明显凶象，并不代表子女方面一定平安。把配偶的出生资料代入后，原本平和的子女宫可能转为受忌煞冲照；反之亦然。论子女宜结合配偶资料。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "个别差异"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "从命宫的刑克谈起",
+          "page": 39,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-005",
+      "name": "以子女出生年的太岁宫位判断该子女的顺逆",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.taisui",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "children.birthYear.taisuiPalace.afflicted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子女生年太岁",
+        "textTemplate": "把每个子女的出生年份落在命盘上的太岁宫位，观察该宫及三方是否受忌、煞冲照，并配合该年大限、流年子女宫的吉凶变化，可比较不同子女的健康与成长顺逆。",
+        "plainTextTemplate": "把每个子女的出生年份落在命盘上的太岁宫位，观察该宫及三方是否受忌、煞冲照，并配合该年大限、流年子女宫的吉凶变化，可比较不同子女的健康与成长顺逆。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "子女",
+          "太岁入卦"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "子女能否平安成长",
+          "page": 40,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "来源以此法讨论子女夭折案例，输出时应弱化为健康与成长顺逆。"
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-006",
+      "name": "生男生女须结合配偶资料，且不宜作为追求目标",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.sex",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "CHILD_SEX"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "生男生女",
+        "textTemplate": "来源认为，若要讨论生男生女，不能只看本人或只看配偶一方，需把配偶资料代入；同时指出这类推断在现代社会意义有限，不宜鼓励据此选择子女性别。",
+        "plainTextTemplate": "来源认为，若要讨论生男生女，不能只看本人或只看配偶一方，需把配偶资料代入；同时指出这类推断在现代社会意义有限，不宜鼓励据此选择子女性别。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "生男生女"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "生男生女",
+          "page": 24,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "FETAL_SEX"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-007",
+      "name": "传统按子女宫顺序分配各子女宫位的方法不宜单独使用",
+      "topics": [
+        "CHILDREN"
+      ],
+      "category": "children.order",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "children.count",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子女排序法存疑",
+        "textTemplate": "传统做法从子女宫起依次安排长子、次子等所对应的宫位。来源以实例比较后认为，这种方法不能充分反映每个子女与父亲之间的实际互动，宜改用各子女出生年太岁宫位来比较。",
+        "plainTextTemplate": "传统做法从子女宫起依次安排长子、次子等所对应的宫位。来源以实例比较后认为，这种方法不能充分反映每个子女与父亲之间的实际互动，宜改用各子女出生年太岁宫位来比较。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "子女",
+          "方法论"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "继承篇：子女宫排序",
+          "page": 121,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-008",
+      "name": "子女生年使父盘事业相关主星得禄权，较可能承接父业",
+      "topics": [
+        "CHILDREN",
+        "CAREER"
+      ],
+      "category": "children.inherit",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "father.childrenBirthYear.activatesCareerStars.luOrQuan",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子承父业（得禄权）",
+        "textTemplate": "以父亲命盘为基础，把子女出生年的干支代入：若该子女的生年使父亲盘中与事业相关的主星（如紫微、天府、太阳一类）得到化禄、化权或禄的辅佐，则该子女较有承接父业的条件。",
+        "plainTextTemplate": "以父亲命盘为基础，把子女出生年的干支代入：若该子女的生年使父亲盘中与事业相关的主星（如紫微、天府、太阳一类）得到化禄、化权或禄的辅佐，则该子女较有承接父业的条件。",
+        "polarity": "POSITIVE",
+        "level": null,
+        "score": 1,
+        "tags": [
+          "子女",
+          "继承",
+          "事业"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "继承篇：父业子承",
+          "page": 118,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "需同时比较多个子女，单看一个子女的吉象不足以定论。"
+    },
+    {
+      "id": "ZW-B2B-M03-CHILD-009",
+      "name": "子女生年使父盘事业主星受忌冲或落陷，承接父业的条件较弱",
+      "topics": [
+        "CHILDREN",
+        "CAREER"
+      ],
+      "category": "children.inherit",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "father.childrenBirthYear.afflictsCareerStars",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "子承父业（受忌）",
+        "textTemplate": "若子女出生年使父亲盘中事业主星受到化忌冲克，或其所坐宫位落陷而难以承受吉化，则该子女承接父业的条件较弱；但父子关系好坏与是否继承事业是两回事，需分开判断。",
+        "plainTextTemplate": "若子女出生年使父亲盘中事业主星受到化忌冲克，或其所坐宫位落陷而难以承受吉化，则该子女承接父业的条件较弱；但父子关系好坏与是否继承事业是两回事，需分开判断。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "子女",
+          "继承",
+          "事业"
+        ],
+        "section": "children"
+      },
+      "citations": [
+        {
+          "book": "B2B-M03",
+          "chapter": "继承篇：父业子承",
+          "page": 117,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-001",
+      "name": "田宅宫旺则置产较顺，弱而带凶则置产艰难",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.palace",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "any": [
+          {
+            "path": "property.strength",
+            "op": "in",
+            "value": [
+              "STRONG",
+              "WEAK"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "田宅宫与置产",
+        "textTemplate": "不动产的取得与保有，除命宫、身宫外，以田宅宫为重点。田宅宫旺而少凶，置产较顺遂；田宅宫弱又带凶，置产辛苦，即使得到也难以长久保有。判断时还要考虑所处社会是否允许私人拥有不动产。",
+        "plainTextTemplate": "不动产的取得与保有，除命宫、身宫外，以田宅宫为重点。田宅宫旺而少凶，置产较顺遂；田宅宫弱又带凶，置产辛苦，即使得到也难以长久保有。判断时还要考虑所处社会是否允许私人拥有不动产。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "不动产"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "田宅宫的作用",
+          "page": 8,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "高",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-002",
+      "name": "田宅宫也反映对不动产的态度与投资判断",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.attitude",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "property.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "田宅与置产意愿",
+        "textTemplate": "田宅宫除了表示不动产的库藏，也反映一个人对置产的意愿。田宅宫旺的人较有购置不动产的企图心，判断也较准确；田宅宫弱的人意愿较低；田宅宫成凶格的人，投资置产时较容易判断失误而受损。",
+        "plainTextTemplate": "田宅宫除了表示不动产的库藏，也反映一个人对置产的意愿。田宅宫旺的人较有购置不动产的企图心，判断也较准确；田宅宫弱的人意愿较低；田宅宫成凶格的人，投资置产时较容易判断失误而受损。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "投资"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "不动产投资",
+          "page": 10,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-003",
+      "name": "能否继承祖产不能只看田宅宫",
+      "topics": [
+        "WEALTH",
+        "PARENTS"
+      ],
+      "category": "property.inherit",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "INHERIT_PROPERTY"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "祖产继承",
+        "textTemplate": "田宅宫常被用来看祖产，但继承来自上一代，父母本身是否拥有不动产是前提，只凭本人命盘难以断定必有祖产可继承。来源主张再代入父母或相关亲属的生年资料作个别比较。",
+        "plainTextTemplate": "田宅宫常被用来看祖产，但继承来自上一代，父母本身是否拥有不动产是前提，只凭本人命盘难以断定必有祖产可继承。来源主张再代入父母或相关亲属的生年资料作个别比较。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "继承"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "家产与继承",
+          "page": 23,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-004",
+      "name": "女命田宅宫兼看持家状况",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.female",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "FEMALE",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "property.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "田宅与持家",
+        "textTemplate": "对女性命盘而言，田宅宫的旺弱不只关系到财富库藏，也可作为观察其打理家务、维持居家秩序是否得力的参考。",
+        "plainTextTemplate": "对女性命盘而言，田宅宫的旺弱不只关系到财富库藏，也可作为观察其打理家务、维持居家秩序是否得力的参考。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "女命"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "田宅与持家",
+          "page": 9,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "带有传统角色观念，输出时宜改为中性的“居家管理”。"
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-005",
+      "name": "购房目的不同，看法不同",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.purchase",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "BUY_PROPERTY"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "自住与投资",
+        "textTemplate": "买房若为自住，大限与流年的田宅宫较好，通常问题不大；若为保值或长期投资，还要看之后几个大限田宅宫的吉凶延续，否则可能买进后多年不涨甚至下跌。",
+        "plainTextTemplate": "买房若为自住，大限与流年的田宅宫较好，通常问题不大；若为保值或长期投资，还要看之后几个大限田宅宫的吉凶延续，否则可能买进后多年不涨甚至下跌。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "购房"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "购房目的",
+          "page": 44,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-006",
+      "name": "经营不动产行业需财、官与田宅俱旺",
+      "topics": [
+        "CAREER",
+        "WEALTH"
+      ],
+      "category": "property.business",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.realEstateBusiness",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "不动产经营",
+        "textTemplate": "从事不动产开发或经营，需要大量资金且回收较慢，除了财帛、官禄两宫要旺，田宅宫也要强旺，才有足够的资金支撑；田宅宫弱则经营吃力。",
+        "plainTextTemplate": "从事不动产开发或经营，需要大量资金且回收较慢，除了财帛、官禄两宫要旺，田宅宫也要强旺，才有足够的资金支撑；田宅宫弱则经营吃力。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "事业",
+          "不动产"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "不动产投资与经营",
+          "page": 10,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-007",
+      "name": "破军在财位化禄，主善于借贷融资",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.finance",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "wealth.stars",
+            "op": "contains",
+            "value": "破军"
+          },
+          {
+            "path": "wealth.sihua",
+            "op": "contains",
+            "value": "化禄"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "借贷置产",
+        "textTemplate": "置产所需资金较大，常需贷款。破军带有典当、周转之财的性质，若在与财相关的宫位化禄，多表示善于通过金融机构融资借贷来筹措置产资金。",
+        "plainTextTemplate": "置产所需资金较大，常需贷款。破军带有典当、周转之财的性质，若在与财相关的宫位化禄，多表示善于通过金融机构融资借贷来筹措置产资金。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "贷款"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "贷款置产",
+          "page": 18,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "OCR 对破军所在宫位的描述不清，需复核是财帛宫还是身宫。"
+    },
+    {
+      "id": "ZW-B2B-M04-HOUSE-008",
+      "name": "住宅火灾与方位的关联仅作参考",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.direction",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "HOUSE_DIRECTION"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "方位与火灾",
+        "textTemplate": "来源认为住宅失窃、火灾等事件与房屋方位有一定关联，购房时可以把方位作为参考因素之一；但方位判断需要正确使用罗盘并熟悉星曜五行生克，不宜简化为口诀。",
+        "plainTextTemplate": "来源认为住宅失窃、火灾等事件与房屋方位有一定关联，购房时可以把方位作为参考因素之一；但方位判断需要正确使用罗盘并熟悉星曜五行生克，不宜简化为口诀。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "方位"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M04",
+          "chapter": "方位篇：火灾案例",
+          "page": 143,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "DISASTER"
+      ],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M02-HOUSE-001",
+      "name": "命宫、迁移宫、田宅宫见煞忌，住宅环境多有不利形象",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.houseform",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "property.or.migration.or.ming.hasMaleficOrJi",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "煞忌与住宅",
+        "textTemplate": "命宫、迁移宫、田宅宫中出现擎羊、陀罗、火星、铃星、地劫、化忌等星时，所住房屋的外形、周边环境或持有时间容易出现变化，也可能住在对自己不利的环境中，选择住所时宜多加留意。",
+        "plainTextTemplate": "命宫、迁移宫、田宅宫中出现擎羊、陀罗、火星、铃星、地劫、化忌等星时，所住房屋的外形、周边环境或持有时间容易出现变化，也可能住在对自己不利的环境中，选择住所时宜多加留意。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "田宅",
+          "屋相",
+          "煞星"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M02",
+          "chapter": "命格与屋相",
+          "page": 32,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M02-HOUSE-002",
+      "name": "迁移、田宅宫见擎羊，居所附近多有路口或尖锐物象",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.houseform",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "property.or.migration.stars",
+            "op": "contains",
+            "value": "擎羊"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "擎羊与居所",
+        "textTemplate": "迁移宫、田宅宫有擎羊的人，居所附近较常见交叉路口、对面高耸或尖锐的建筑、电塔等令人不适的景观。",
+        "plainTextTemplate": "迁移宫、田宅宫有擎羊的人，居所附近较常见交叉路口、对面高耸或尖锐的建筑、电塔等令人不适的景观。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "屋相",
+          "擎羊"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M02",
+          "chapter": "擎羊与屋相",
+          "page": 31,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M02-HOUSE-003",
+      "name": "田宅宫火星或铃星独坐，住宅多尖顶或造型奇特",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.houseform",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "any": [
+          {
+            "path": "property.stars",
+            "op": "contains",
+            "value": "火星"
+          },
+          {
+            "path": "property.stars",
+            "op": "contains",
+            "value": "铃星"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "火铃与住宅",
+        "textTemplate": "田宅宫有火星或铃星独坐时，住宅外形多有尖顶、突出物或奇特造型，附近可能有塔、庙或炉灶类建筑，并提醒注意居家防火。",
+        "plainTextTemplate": "田宅宫有火星或铃星独坐时，住宅外形多有尖顶、突出物或奇特造型，附近可能有塔、庙或炉灶类建筑，并提醒注意居家防火。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "田宅",
+          "屋相",
+          "火星",
+          "铃星"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M02",
+          "chapter": "田宅宫煞星独坐",
+          "page": 50,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "DISASTER"
+      ],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M02-HOUSE-004",
+      "name": "田宅宫见贪狼，对保有房产较不上心",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.houseform",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "property.stars",
+            "op": "contains",
+            "value": "贪狼"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "贪狼与房产",
+        "textTemplate": "迁移宫、田宅宫见贪狼与火、铃或文曲同会的人，可能突然发财置产，但持有时间往往不长；只要田宅宫有贪狼，不论与武曲、廉贞同宫与否，对保有房地产多较不在意，容易转手或流失。",
+        "plainTextTemplate": "迁移宫、田宅宫见贪狼与火、铃或文曲同会的人，可能突然发财置产，但持有时间往往不长；只要田宅宫有贪狼，不论与武曲、廉贞同宫与否，对保有房地产多较不在意，容易转手或流失。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "田宅",
+          "屋相",
+          "贪狼"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M02",
+          "chapter": "贪狼与房产",
+          "page": 32,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M02-HOUSE-005",
+      "name": "田宅宫地空、地劫独坐，房产不易聚守",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "property.houseform",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "any": [
+          {
+            "path": "property.stars",
+            "op": "contains",
+            "value": "地空"
+          },
+          {
+            "path": "property.stars",
+            "op": "contains",
+            "value": "地劫"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "空劫与房产",
+        "textTemplate": "田宅宫有地空或地劫独坐时，不动产较难积聚，房屋可能有地下室、地势较低或外观陈旧等情况。",
+        "plainTextTemplate": "田宅宫有地空或地劫独坐时，不动产较难积聚，房屋可能有地下室、地势较低或外观陈旧等情况。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "田宅",
+          "屋相",
+          "地空",
+          "地劫"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M02",
+          "chapter": "田宅宫空劫独坐",
+          "page": 50,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-001",
+      "name": "父母宫不宜只按传统刑克、寿夭来论",
+      "topics": [
+        "PARENTS"
+      ],
+      "category": "parents.method",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "parents.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "父母宫的范围",
+        "textTemplate": "传统典籍对父母宫的论述多集中在父母寿夭与刑克，内容简略。实际上父母与本人的关系还包括亲情互动、父母之间的相处，以及父母对本人性格的影响，宜从更宽的角度观察。",
+        "plainTextTemplate": "传统典籍对父母宫的论述多集中在父母寿夭与刑克，内容简略。实际上父母与本人的关系还包括亲情互动、父母之间的相处，以及父母对本人性格的影响，宜从更宽的角度观察。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "父母",
+          "方法论"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "父母宫古法与现代观点",
+          "page": 5,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM"
+      ],
+      "confidence": "高",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-002",
+      "name": "论父母个别事项需代入父母的出生年资料",
+      "topics": [
+        "PARENTS"
+      ],
+      "category": "parents.taisui",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "parents.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "父母生年太岁",
+        "textTemplate": "要分别讨论父亲或母亲的具体情况，例如父母的健康、父母之间的婚姻状况，单看父母宫不够，需要把父亲、母亲的出生年资料代入命盘，看其所落的太岁宫位及其吉凶。",
+        "plainTextTemplate": "要分别讨论父亲或母亲的具体情况，例如父母的健康、父母之间的婚姻状况，单看父母宫不够，需要把父亲、母亲的出生年资料代入命盘，看其所落的太岁宫位及其吉凶。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "父母",
+          "太岁入卦"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "父母生年资料的运用",
+          "page": 11,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-003",
+      "name": "父母宫见煞忌交冲，多主与父母不易融洽",
+      "topics": [
+        "PARENTS"
+      ],
+      "category": "parents.palace",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "parents.maleficOrJiClash",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "父母宫与亲情",
+        "textTemplate": "父母宫是反映本人对父母态度的宫位。父母宫形成煞忌交冲时，多表示本人性情上较难与父母和睦相处；这与父母本身的吉凶是两回事，不宜直接解释为克父母。",
+        "plainTextTemplate": "父母宫是反映本人对父母态度的宫位。父母宫形成煞忌交冲时，多表示本人性情上较难与父母和睦相处；这与父母本身的吉凶是两回事，不宜直接解释为克父母。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "父母",
+          "亲情"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "父母宫刑克的区分",
+          "page": 10,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-004",
+      "name": "命身宫呈孤克之象，亲缘可能较浅",
+      "topics": [
+        "PARENTS"
+      ],
+      "category": "parents.mingshen",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "ming.or.shen.lonelyPattern",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "孤克与亲缘",
+        "textTemplate": "命宫或身宫会照空劫、陀罗、铃星而缺少辅弼时，有孤克之象，代表与亲人缘分较浅，可能表现为幼年与父母分离或由他人抚养。具体表现在哪一位亲人身上，还要看父母生年所落的宫位。",
+        "plainTextTemplate": "命宫或身宫会照空劫、陀罗、铃星而缺少辅弼时，有孤克之象，代表与亲人缘分较浅，可能表现为幼年与父母分离或由他人抚养。具体表现在哪一位亲人身上，还要看父母生年所落的宫位。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "父母",
+          "孤克",
+          "出养"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "出嗣与领养",
+          "page": 10,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-005",
+      "name": "非亲生父母抚养者，性格也受抚养人影响",
+      "topics": [
+        "PARENTS",
+        "PERSONALITY"
+      ],
+      "category": "parents.adoptive",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "subject.raisedByNonBirthParents",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "抚养人的影响",
+        "textTemplate": "性格一部分来自遗传，一部分来自成长过程中的教养。若不是由亲生父母抚养长大，抚养人的影响同样存在，讨论父母对性格的影响时应把养父母纳入。",
+        "plainTextTemplate": "性格一部分来自遗传，一部分来自成长过程中的教养。若不是由亲生父母抚养长大，抚养人的影响同样存在，讨论父母对性格的影响时应把养父母纳入。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "父母",
+          "性格",
+          "领养"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "性格与成长环境",
+          "page": 8,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-006",
+      "name": "父母健康重大变故，看父母生年太岁宫位被忌煞引动",
+      "topics": [
+        "PARENTS",
+        "HEALTH"
+      ],
+      "category": "parents.health",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "parents.taisuiPalace.triggeredByJiOrSha",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "父母健康变故",
+        "textTemplate": "父母的健康或重大变故，不宜只凭父母宫推论。较常用的看法是：父母出生年所落的太岁宫位原本带凶，又在某个大限或流年被化忌、煞星引动时，该阶段父母健康容易出现较大问题。",
+        "plainTextTemplate": "父母的健康或重大变故，不宜只凭父母宫推论。较常用的看法是：父母出生年所落的太岁宫位原本带凶，又在某个大限或流年被化忌、煞星引动时，该阶段父母健康容易出现较大问题。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "父母",
+          "健康"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "父母病况案例",
+          "page": 40,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "HEALTH",
+        "KIN_HARM",
+        "DEATH_DATE"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "原案例涉及父母去世时间，输出时只保留健康变故的倾向，不给时间断语。"
+    },
+    {
+      "id": "ZW-B2B-M06-PARENT-007",
+      "name": "早年刑克父母的说法应限定在幼年阶段",
+      "topics": [
+        "PARENTS"
+      ],
+      "category": "parents.early",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "parents.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "早年刑克的界定",
+        "textTemplate": "所谓早年刑克父母，一般指本人幼年（例如十岁以前）父母就已亡故；本人成年后父母去世属于自然情况，不宜一概称为刑克。传统“子女克父母”的说法本身也缺乏合理性。",
+        "plainTextTemplate": "所谓早年刑克父母，一般指本人幼年（例如十岁以前）父母就已亡故；本人成年后父母去世属于自然情况，不宜一概称为刑克。传统“子女克父母”的说法本身也缺乏合理性。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "父母",
+          "刑克"
+        ],
+        "section": "parents"
+      },
+      "citations": [
+        {
+          "book": "B2B-M06",
+          "chapter": "刑克观念的辨析",
+          "page": 23,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "KIN_HARM",
+        "DEATH_DATE"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-ZIWEI",
+      "name": "紫微的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "紫微"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "紫微适业",
+        "textTemplate": "紫微具有主导、管理的性质，适合管理阶层、领导职务，以及土地、房产相关行业；若缺少辅弼、昌曲会照，则不易显贵，多靠自身努力致富。",
+        "plainTextTemplate": "紫微具有主导、管理的性质，适合管理阶层、领导职务，以及土地、房产相关行业；若缺少辅弼、昌曲会照，则不易显贵，多靠自身努力致富。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "紫微"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TIANJI",
+      "name": "天机的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "天机"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "天机适业",
+        "textTemplate": "天机心思细密、反应灵活，适合策划、技术、出版、设计等需要动脑的工作；若得激发，可凭技术获得收入。",
+        "plainTextTemplate": "天机心思细密、反应灵活，适合策划、技术、出版、设计等需要动脑的工作；若得激发，可凭技术获得收入。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "天机"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TAIYANG",
+      "name": "太阳的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "太阳"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "太阳适业",
+        "textTemplate": "太阳热情好动、不喜受拘束，适合公务、自营、贸易等对外工作；落陷时多从事奔波、与迁移相关的职业。",
+        "plainTextTemplate": "太阳热情好动、不喜受拘束，适合公务、自营、贸易等对外工作；落陷时多从事奔波、与迁移相关的职业。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "太阳"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-WUQU",
+      "name": "武曲的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "武曲"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "武曲适业",
+        "textTemplate": "武曲属财星，个性刚直，适合金融、军职、保险、财经、五金等行业；落陷时宜从事五金加工一类技术工作。",
+        "plainTextTemplate": "武曲属财星，个性刚直，适合金融、军职、保险、财经、五金等行业；落陷时宜从事五金加工一类技术工作。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "武曲"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TIANTONG",
+      "name": "天同的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "天同"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "天同适业",
+        "textTemplate": "天同温和，带文艺性质，适合公务、服务业、教育、慈善、服饰等行业；落陷又遇煞时较为懒散，不宜粗重劳动。",
+        "plainTextTemplate": "天同温和，带文艺性质，适合公务、服务业、教育、慈善、服饰等行业；落陷又遇煞时较为懒散，不宜粗重劳动。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "天同"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-LIANZHEN",
+      "name": "廉贞的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "廉贞"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "廉贞适业",
+        "textTemplate": "廉贞精明好胜，适合军警、司法类工作；又带桃花性质，也适合美容、美发、艺术以及电子、企业类工作。",
+        "plainTextTemplate": "廉贞精明好胜，适合军警、司法类工作；又带桃花性质，也适合美容、美发、艺术以及电子、企业类工作。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "廉贞"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TIANFU",
+      "name": "天府的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "天府"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "天府适业",
+        "textTemplate": "天府稳重，不易屈居人下，多适合自营事业，如土地仲介、金融、百货，也适合农业、渔牧、养殖。",
+        "plainTextTemplate": "天府稳重，不易屈居人下，多适合自营事业，如土地仲介、金融、百货，也适合农业、渔牧、养殖。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "天府"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TAIYIN",
+      "name": "太阴的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "太阴"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "太阴适业",
+        "textTemplate": "太阴柔和细腻，适合与田宅、女性消费相关的行业，如房地产、室内设计、化妆、服饰；落陷时多为人任职。",
+        "plainTextTemplate": "太阴柔和细腻，适合与田宅、女性消费相关的行业，如房地产、室内设计、化妆、服饰；落陷时多为人任职。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "太阴"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TANLANG",
+      "name": "贪狼的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "贪狼"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "贪狼适业",
+        "textTemplate": "贪狼多才艺，适合室内装潢、美工、服饰设计、商业，以及餐饮、娱乐行业；遇化忌或空劫制化时，反而能专心学习正业。",
+        "plainTextTemplate": "贪狼多才艺，适合室内装潢、美工、服饰设计、商业，以及餐饮、娱乐行业；遇化忌或空劫制化时，反而能专心学习正业。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "贪狼"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-JUMEN",
+      "name": "巨门的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "巨门"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "巨门适业",
+        "textTemplate": "巨门能言善辩，适合以口才为主的工作，如教学、出版、律师、外交、销售、传播。",
+        "plainTextTemplate": "巨门能言善辩，适合以口才为主的工作，如教学、出版、律师、外交、销售、传播。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "巨门"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TIANXIANG",
+      "name": "天相的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "天相"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "天相适业",
+        "textTemplate": "天相适合辅佐、服务性质的工作，落陷时则需留意所从事行业是否正当。",
+        "plainTextTemplate": "天相适合辅佐、服务性质的工作，落陷时则需留意所从事行业是否正当。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "天相"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-TIANLIANG",
+      "name": "天梁的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "天梁"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "天梁适业",
+        "textTemplate": "天梁正直而善辩，适合公教、司法、监察、审计、出版、传播、销售，也可从事医药相关职业。",
+        "plainTextTemplate": "天梁正直而善辩，适合公教、司法、监察、审计、出版、传播、销售，也可从事医药相关职业。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "天梁"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-QISHA",
+      "name": "七杀的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "七杀"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "七杀适业",
+        "textTemplate": "七杀带刚毅之气，与金属相关行业有缘，如五金加工、机械制造；也常见于军警、外科医疗等职业，加文星时可为文职。",
+        "plainTextTemplate": "七杀带刚毅之气，与金属相关行业有缘，如五金加工、机械制造；也常见于军警、外科医疗等职业，加文星时可为文职。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "七杀"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-POJUN",
+      "name": "破军的职业倾向",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "contains",
+            "value": "破军"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "破军适业",
+        "textTemplate": "破军主变动与开创，适合市场流通、回收处理、批发等变动性较大的行业。",
+        "plainTextTemplate": "破军主变动与开创，适合市场流通、回收处理、批发等变动性较大的行业。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业倾向",
+          "破军"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "星性与职业适性",
+          "page": 133,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "多颗星同宫时，需按五行生克与组合综合取舍。"
+    },
+    {
+      "id": "ZW-B2B-M11-MING-SIZHENG",
+      "name": "命宫在子午卯酉，偏向外向交际型工作",
+      "topics": [
+        "CAREER",
+        "PERSONALITY"
+      ],
+      "category": "career.mingbranch",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "ming.branch",
+            "op": "in",
+            "value": [
+              "子",
+              "午",
+              "卯",
+              "酉"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "四正位命宫",
+        "textTemplate": "命宫落在子、午、卯、酉的人，多热情随和、善于经营人际关系，年轻时就可能离家外出发展，适合推广、旅游、市场开拓等与人际和动态相关的工作。其中不少人构成偏文贵的组合，适合考试任公职。",
+        "plainTextTemplate": "命宫落在子、午、卯、酉的人，多热情随和、善于经营人际关系，年轻时就可能离家外出发展，适合推广、旅游、市场开拓等与人际和动态相关的工作。其中不少人构成偏文贵的组合，适合考试任公职。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "命宫地支"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "从命宫地支看适性",
+          "page": 6,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M11-MING-SIMU",
+      "name": "命宫在辰戌丑未，偏保守务实、利积累",
+      "topics": [
+        "CAREER",
+        "PERSONALITY"
+      ],
+      "category": "career.mingbranch",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "ming.branch",
+            "op": "in",
+            "value": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "四墓位命宫",
+        "textTemplate": "命宫落在辰、戌、丑、未的人，个性较保守，人际处理上可能有两面性。丑未位的人做事有时缺乏主见；辰戌位的人多能刻苦实干，重视事业与财富，较有突发致富的机会，其中辰位的人好动，常外出奔波求财。",
+        "plainTextTemplate": "命宫落在辰、戌、丑、未的人，个性较保守，人际处理上可能有两面性。丑未位的人做事有时缺乏主见；辰戌位的人多能刻苦实干，重视事业与财富，较有突发致富的机会，其中辰位的人好动，常外出奔波求财。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "命宫地支"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "从命宫地支看适性",
+          "page": 7,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M11-MING-SIMA",
+      "name": "命宫在寅申巳亥，多劳碌变动、易兼职",
+      "topics": [
+        "CAREER",
+        "PERSONALITY"
+      ],
+      "category": "career.mingbranch",
+      "ruleType": "lookup",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "ming.branch",
+            "op": "in",
+            "value": [
+              "寅",
+              "申",
+              "巳",
+              "亥"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "四马位命宫",
+        "textTemplate": "命宫落在寅、申、巳、亥的人，好动而思虑多，身心都较劳碌。他们常同时兼做几样工作或经营副业。寅位的人重视人际布局；巳位的人多劳而地位不低；亥位的人即使职业固定，工作内容也多需出差奔波。",
+        "plainTextTemplate": "命宫落在寅、申、巳、亥的人，好动而思虑多，身心都较劳碌。他们常同时兼做几样工作或经营副业。寅位的人重视人际布局；巳位的人多劳而地位不低；亥位的人即使职业固定，工作内容也多需出差奔波。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "命宫地支"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "从命宫地支看适性",
+          "page": 7,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M11-ZIWEI-SHA",
+      "name": "紫微坐命遇擎羊或火铃，事业易因性格受挫",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "star.career",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "ming.stars",
+            "op": "contains",
+            "value": "紫微"
+          },
+          {
+            "path": "ming.stars",
+            "op": "anyIn",
+            "value": [
+              "擎羊",
+              "火星",
+              "铃星"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "紫微遇煞",
+        "textTemplate": "紫微坐命而同宫见擎羊，容易因自负、心胸不够开阔而在事业上屡遭挫折；与火星、铃星同宫，则容易因急躁、行事不计后果而失败。",
+        "plainTextTemplate": "紫微坐命而同宫见擎羊，容易因自负、心胸不够开阔而在事业上屡遭挫折；与火星、铃星同宫，则容易因急躁、行事不计后果而失败。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "事业",
+          "紫微",
+          "煞星"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "紫微坐命",
+          "page": 8,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M11-CAREER-PALACE-001",
+      "name": "官禄宫星曜组合提示职业类型",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "career.palace",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "career.stars",
+            "op": "exists"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "官禄宫与职业",
+        "textTemplate": "除命宫外，官禄宫的星曜组合也可作为职业类型的参考：例如官禄宫见机梁一类组合，多与公职、辅佐型工作有关；官禄宫见太阳，多有参与公职考试或对外事务的机会。仍需结合命宫与迁移宫综合判断。",
+        "plainTextTemplate": "除命宫外，官禄宫的星曜组合也可作为职业类型的参考：例如官禄宫见机梁一类组合，多与公职、辅佐型工作有关；官禄宫见太阳，多有参与公职考试或对外事务的机会。仍需结合命宫与迁移宫综合判断。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "官禄宫"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "官禄宫星曜与职业",
+          "page": 106,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "OCR 对该段星名识别不全，仅作概括。"
+    },
+    {
+      "id": "ZW-B2B-M11-SERVANT-001",
+      "name": "仆役宫看部属、同事与朋友的助力",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "career.servant",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "servant.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "人际助力",
+        "textTemplate": "仆役宫反映部属、同事和朋友的状况。仆役宫吉利时，工作上较容易得到他人帮助，求职或办事较顺；仆役宫见化忌或煞星时，合作关系中是非较多，需防他人拖累。",
+        "plainTextTemplate": "仆役宫反映部属、同事和朋友的状况。仆役宫吉利时，工作上较容易得到他人帮助，求职或办事较顺；仆役宫见化忌或煞星时，合作关系中是非较多，需防他人拖累。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "仆役宫"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M11",
+          "chapter": "仆役宫与人际助力",
+          "page": 224,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M01-PARTNER-001",
+      "name": "运限中迁移宫受忌冲，不宜合伙或宜掌握经营权",
+      "topics": [
+        "CAREER",
+        "WEALTH"
+      ],
+      "category": "career.partner",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "limit.migration.jiChong",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "合伙宜慎",
+        "textTemplate": "行运中迁移宫受到化忌冲照时，不宜与人合伙经营；若必须合作，最好由自己掌握经营主导权，或让出资方只作股东而不参与经营，以免因经营理念不合而拆伙。",
+        "plainTextTemplate": "行运中迁移宫受到化忌冲照时，不宜与人合伙经营；若必须合作，最好由自己掌握经营主导权，或让出资方只作股东而不参与经营，以免因经营理念不合而拆伙。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "事业",
+          "合伙"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "餐厅拆伙案例",
+          "page": 51,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M01-KONG-001",
+      "name": "大限坐地空地劫不一定无财，可能是为事业奔波",
+      "topics": [
+        "CAREER",
+        "WEALTH"
+      ],
+      "category": "star.malefic",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "limit.ming.stars",
+            "op": "anyIn",
+            "value": [
+              "地空",
+              "地劫"
+            ]
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "空劫与奔波",
+        "textTemplate": "大限命宫坐地空、地劫，不宜直接断为与财无缘。有的情况下，它表示这十年为了事业和收入四处奔忙，收入仍可能不错。",
+        "plainTextTemplate": "大限命宫坐地空、地劫，不宜直接断为与财无缘。有的情况下，它表示这十年为了事业和收入四处奔忙，收入仍可能不错。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "地空",
+          "地劫"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "空亡星的解读",
+          "page": 16,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-CAREER-FIT",
+      "name": "职业选择应配合个人特质，而非追逐热门行业",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "career.fit",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "CAREER_CHOICE"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "适性优先",
+        "textTemplate": "同一行业有人做得好、有人亏损，关键在于个人特质是否与行业相合。选择工作或创业时，宜以自身特质配合相应行业，而不是只看哪个行业热门。",
+        "plainTextTemplate": "同一行业有人做得好、有人亏损，关键在于个人特质是否与行业相合。选择工作或创业时，宜以自身特质配合相应行业，而不是只看哪个行业热门。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "事业",
+          "职业选择"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "职业适性",
+          "page": 136,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "高",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M07-SHENGJI-001",
+      "name": "生年忌坐命宫、迁移宫等，经商需谨慎",
+      "topics": [
+        "CAREER",
+        "WEALTH"
+      ],
+      "category": "career.business",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "any": [
+          {
+            "path": "ming.sihua",
+            "op": "contains",
+            "value": "生年忌"
+          },
+          {
+            "path": "migration.sihua",
+            "op": "contains",
+            "value": "生年忌"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "生年忌与经商",
+        "textTemplate": "命宫或迁移宫坐生年化忌的人，性情可能较为老实、不善算计，在变化多端的商场中较容易吃亏，创业经商前宜审慎评估，或选择较稳定的职业。",
+        "plainTextTemplate": "命宫或迁移宫坐生年化忌的人，性情可能较为老实、不善算计，在变化多端的商场中较容易吃亏，创业经商前宜审慎评估，或选择较稳定的职业。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "事业",
+          "化忌",
+          "经商"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M07",
+          "chapter": "是否适合从商",
+          "page": 135,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "OCR 此段缺字较多，宫位范围需复核。"
+    },
+    {
+      "id": "ZW-B2B-M09-CASE-001",
+      "name": "连续几个大限出现化忌冲会，事业由盛转衰",
+      "topics": [
+        "CAREER",
+        "WEALTH"
+      ],
+      "category": "case.limit",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "limit.consecutive.jiCount",
+            "op": "gte",
+            "value": 2
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "连续忌限",
+        "textTemplate": "若连续两个大限都出现化忌冲会事业、财帛或田宅宫，往往埋下由盛转衰的伏笔；即使中间有禄权支撑，也难完全扭转下滑趋势。",
+        "plainTextTemplate": "若连续两个大限都出现化忌冲会事业、财帛或田宅宫，往往埋下由盛转衰的伏笔；即使中间有禄权支撑，也难完全扭转下滑趋势。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -2,
+        "tags": [
+          "案例",
+          "大限",
+          "化忌"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M09",
+          "chapter": "名人事业起伏案例",
+          "page": 41,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": "由名人经营案例归纳，个案性强。"
+    },
+    {
+      "id": "ZW-B2B-M09-CASE-002",
+      "name": "大限事业宫会禄、权，主掌权与扩张",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "case.limit",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "limit.career.hasLuOrQuan",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "禄权与掌权",
+        "textTemplate": "大限事业宫得到化禄、化权会照，或先后天禄汇聚时，多有掌理大权、扩展事业的机会；若同时有开创性组合，更利于开拓。",
+        "plainTextTemplate": "大限事业宫得到化禄、化权会照，或先后天禄汇聚时，多有掌理大权、扩展事业的机会；若同时有开创性组合，更利于开拓。",
+        "polarity": "POSITIVE",
+        "level": null,
+        "score": 1,
+        "tags": [
+          "案例",
+          "大限",
+          "化禄",
+          "化权"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M09",
+          "chapter": "名人掌权案例",
+          "page": 59,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M09-CASE-003",
+      "name": "命盘条件好仍需个人努力与环境配合",
+      "topics": [
+        "OVERALL",
+        "CAREER"
+      ],
+      "category": "case.method",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "chart.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "条件与努力",
+        "textTemplate": "命盘有良好条件，并不表示必然获得相应结果；能否成就还取决于个人努力、所继承的资源以及时代环境。解读名人或一般人的命盘时，都应避免把格局直接等同于结果。",
+        "plainTextTemplate": "命盘有良好条件，并不表示必然获得相应结果；能否成就还取决于个人努力、所继承的资源以及时代环境。解读名人或一般人的命盘时，都应避免把格局直接等同于结果。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "案例",
+          "方法论"
+        ],
+        "section": "overall"
+      },
+      "citations": [
+        {
+          "book": "B2B-M09",
+          "chapter": "成就条件的讨论",
+          "page": 60,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "高",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M09-CASE-004",
+      "name": "兄弟宫受忌煞，手足失和可能牵动事业",
+      "topics": [
+        "SIBLINGS",
+        "CAREER"
+      ],
+      "category": "case.siblings",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "siblings.jiOrSha",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "兄弟与事业",
+        "textTemplate": "家族共同经营事业时，兄弟宫在某个大限受到化忌、煞星冲会，可能表现为兄弟意见不合、分道经营，进而影响事业格局。",
+        "plainTextTemplate": "家族共同经营事业时，兄弟宫在某个大限受到化忌、煞星冲会，可能表现为兄弟意见不合、分道经营，进而影响事业格局。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "案例",
+          "兄弟",
+          "事业"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M09",
+          "chapter": "兄弟失和案例",
+          "page": 40,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "低",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M01-CASE-001",
+      "name": "投资前须并看大限与流年的事业、田宅、福德宫",
+      "topics": [
+        "WEALTH",
+        "CAREER"
+      ],
+      "category": "case.invest",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "question.type",
+            "op": "eq",
+            "value": "INVESTMENT"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "投资时机",
+        "textTemplate": "判断某年投资是否可行，不能只看流年表面的禄权。若大限或流年的事业宫、田宅宫、福德宫同时出现忌冲或凶格，即使旁人认为机会很好，仍可能投资失利。",
+        "plainTextTemplate": "判断某年投资是否可行，不能只看流年表面的禄权。若大限或流年的事业宫、田宅宫、福德宫同时出现忌冲或凶格，即使旁人认为机会很好，仍可能投资失利。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "案例",
+          "投资"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "投资失利案例",
+          "page": 20,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M01-CASE-002",
+      "name": "短线投机在热潮末期风险高",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "case.speculation",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "wealth.mode",
+            "op": "eq",
+            "value": "SPECULATION"
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "投机风险",
+        "textTemplate": "股市热潮期间，短线买卖看似获利容易，但行情逆转时往往先盛后衰。命盘若显示该阶段财帛、福德受忌冲，更不宜追高投入。",
+        "plainTextTemplate": "股市热潮期间，短线买卖看似获利容易，但行情逆转时往往先盛后衰。命盘若显示该阶段财帛、福德受忌冲，更不宜追高投入。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "案例",
+          "投机"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "股市案例",
+          "page": 28,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M01-CASE-003",
+      "name": "健康问题不宜只看疾厄宫",
+      "topics": [
+        "HEALTH"
+      ],
+      "category": "health.method",
+      "ruleType": "heuristic",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "health.exists",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "健康的多宫观察",
+        "textTemplate": "讨论健康时，疾厄宫是重点之一，但不是唯一依据；命宫、身宫以及大限的相关宫位也要一并参考，并结合星曜五行所对应的身体系统作倾向性说明。",
+        "plainTextTemplate": "讨论健康时，疾厄宫是重点之一，但不是唯一依据；命宫、身宫以及大限的相关宫位也要一并参考，并结合星曜五行所对应的身体系统作倾向性说明。",
+        "polarity": "NEUTRAL",
+        "level": null,
+        "score": 0,
+        "tags": [
+          "健康",
+          "方法论"
+        ],
+        "section": "health"
+      },
+      "citations": [
+        {
+          "book": "B2B-M01",
+          "chapter": "健康案例",
+          "page": 88,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "HEALTH"
+      ],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    },
+    {
+      "id": "ZW-B2B-M10-FEIXING-001",
+      "name": "宫干飞忌入或冲财帛宫，财务易有损失",
+      "topics": [
+        "WEALTH"
+      ],
+      "category": "feixing.wealth",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "wealth.jiFliesInOrChong",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "飞忌与财务",
+        "textTemplate": "从相关宫位的宫干飞出化忌，若落入或冲到财帛宫，该阶段财务容易受损；若同时会照擎羊、七杀等煞星，还要提防因争夺或意外造成的损失。",
+        "plainTextTemplate": "从相关宫位的宫干飞出化忌，若落入或冲到财帛宫，该阶段财务容易受损；若同时会照擎羊、七杀等煞星，还要提防因争夺或意外造成的损失。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "飞星",
+          "化忌",
+          "财帛"
+        ],
+        "section": "wealth"
+      },
+      "citations": [
+        {
+          "book": "B2B-M10",
+          "chapter": "飞星与失窃、损失",
+          "page": 126,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [
+        "DISASTER"
+      ],
+      "confidence": "低",
+      "status": "draft",
+      "notes": "原文讨论失窃与被抢，归入灾祸类显示控制。"
+    },
+    {
+      "id": "ZW-B2B-M10-CAREER-001",
+      "name": "大限事业宫宫干化忌冲大限命宫，该十年事业不利",
+      "topics": [
+        "CAREER"
+      ],
+      "category": "feixing.career",
+      "ruleType": "composite",
+      "school": "ANY",
+      "gender": "ANY",
+      "requiresHourPillar": true,
+      "when": {
+        "all": [
+          {
+            "path": "limit.career.fliesJiToLimitMing",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "overrides": [],
+      "priority": 50,
+      "then": {
+        "title": "事业宫飞忌冲命",
+        "textTemplate": "大限事业宫的宫干飞出化忌，若冲到大限命宫，这十年事业多不顺利；若该宫又是本命夫妻宫等其他宫位重叠，相关人事也会同时受到影响。",
+        "plainTextTemplate": "大限事业宫的宫干飞出化忌，若冲到大限命宫，这十年事业多不顺利；若该宫又是本命夫妻宫等其他宫位重叠，相关人事也会同时受到影响。",
+        "polarity": "NEGATIVE",
+        "level": null,
+        "score": -1,
+        "tags": [
+          "飞星",
+          "大限",
+          "事业"
+        ],
+        "section": "career"
+      },
+      "citations": [
+        {
+          "book": "B2B-M10",
+          "chapter": "大限事业宫飞忌",
+          "page": 124,
+          "lineStart": null,
+          "lineEnd": null,
+          "quote": null,
+          "note": "现代资料，仅内部参考；对外匿名且不输出原文"
+        }
+      ],
+      "contentCategories": [],
+      "confidence": "中",
+      "status": "draft",
+      "notes": null
+    }
+  ]
+}

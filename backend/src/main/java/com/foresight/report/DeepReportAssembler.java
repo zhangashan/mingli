@@ -84,7 +84,24 @@ public class DeepReportAssembler {
     }
 
     /** 返回已经过匿名化与现代引文隐藏层的报告。 */
+    /** 按匿名访问者过滤（不在请求线程中执行时无法得知访问者，调用方应使用带 Caller 的重载）。 */
     public DeepReport assemble(Plan p) {
+        return assemble(p, com.foresight.security.Caller.ANONYMOUS);
+    }
+
+    /** 按指定访问者的有效隐藏集合过滤。报告在线程池中生成，访问者须由请求线程显式传入。 */
+    public DeepReport assemble(Plan p, com.foresight.security.Caller caller) {
+        this.viewer.set(caller == null ? com.foresight.security.Caller.ANONYMOUS : caller);
+        try {
+            return assembleAll(p);
+        } finally {
+            this.viewer.remove();
+        }
+    }
+
+    private final ThreadLocal<com.foresight.security.Caller> viewer = new ThreadLocal<>();
+
+    private DeepReport assembleAll(Plan p) {
         Report overall = run(p, Topic.OVERALL, BASE, null);
         List<Report.Section> pattern = overall.sections().stream().filter(s -> PATTERN_SECTION.equals(s.key())).toList();
         List<Report.Section> rest = overall.sections().stream().filter(s -> !PATTERN_SECTION.equals(s.key())).toList();
@@ -119,7 +136,8 @@ public class DeepReportAssembler {
 
     private Report run(Plan p, Topic t, ChildrenSchool school, Integer year) {
         ReportLimiter.checkCancelled();
-        return content.apply(rules.report(p.chart(), t, school, year, t == Topic.DECADE ? p.decade() : null, p.sanming()));
+        com.foresight.security.Caller v = viewer.get();
+        return content.apply(v == null ? com.foresight.security.Caller.ANONYMOUS : v, rules.report(p.chart(), t, school, year, t == Topic.DECADE ? p.decade() : null, p.sanming()));
     }
 
     private static DeepReport.Chapter one(String key, String title, Report r) {

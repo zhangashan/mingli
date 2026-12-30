@@ -36,3 +36,19 @@ application-prod*.yml
 *.pem
 *.key
 backend-backup-*
+
+# Ziwei OCR intermediates, vendored libs, and private source mappings (never commit)
+docs/ziwei/verification/vendor/
+docs/ziwei/batch*/_ocr/
+docs/ziwei/batch*/_ocr_txt/
+docs/ziwei/batch*/_probe/
+docs/ziwei/batch*/_rot/
+docs/ziwei/batch*/_samples/
+docs/ziwei/batch*/_work/
+docs/ziwei/batch*/extracted/
+docs/ziwei/batch*/_*.py
+docs/ziwei/batch*/_*.ps1
+docs/ziwei/batch*/_*.err
+**/private-mapping.md
+docs/security-tests/_tmp/
+**/__pycache__/

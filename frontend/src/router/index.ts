@@ -21,6 +21,7 @@ const router = createRouter({
         { path: 'xiaoliuren', name: 'xiaoliuren', component: () => import('@/views/XiaoLiuRenView.vue'), meta: { title: '小六壬' } },
         { path: 'meihua', name: 'meihua', component: () => import('@/views/MeihuaView.vue'), meta: { title: '梅花易数' } },
         { path: 'liuyao', name: 'liuyao', component: () => import('@/views/LiuyaoView.vue'), meta: { title: '六爻' } },
+        { path: 'ziwei', name: 'ziwei', component: () => import('@/views/ZiweiView.vue'), meta: { title: '紫微斗数' } },
         { path: 'history', redirect: { path: '/profile', query: { tab: 'history' } } },
         { path: 'notices/:id?', name: 'notices', component: () => import('@/views/NoticesView.vue'), meta: { title: '公告中心' } },
         { path: 'invite', name: 'invite', component: () => import('@/views/InviteView.vue'), meta: { title: '我的邀请' } },

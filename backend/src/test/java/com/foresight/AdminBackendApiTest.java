@@ -50,7 +50,7 @@ class AdminBackendApiTest {
     static final Map<String, Object> XLR = Map.of("mode", "TIME", "topic", "WEALTH", "gender", "MALE",
             "moment", Map.of("calendarType", "SOLAR", "solarDate", "2010-07-20", "time", "20:00"));
     static final AtomicInteger SEQ = new AtomicInteger(5000);
-    static final String[] MODULES = {"BAZI", "MEIHUA", "QIONGTONG", "LIUYAO", "XIAOLIUREN", "SANMING"};
+    static final String[] MODULES = {"BAZI", "MEIHUA", "QIONGTONG", "LIUYAO", "XIAOLIUREN", "SANMING", "ZIWEI"};
 
     record Who(long id, String jwt, String device, String ip, String name) {}
     record Res(int status, JsonNode body, MockHttpServletResponse raw) {
@@ -316,7 +316,8 @@ class AdminBackendApiTest {
     void moduleSwitchesAreIndependentAndDoNotCharge() throws Exception {
         Who a = admin(), u = reg();
         JsonNode list = get("/admin/modules", a);
-        assertEquals(6, list.size());
+        assertEquals(7, list.size());
+        assertTrue(get("/site/public-config", anon()).at("/modules/ZIWEI").asBoolean());
         for (JsonNode m : list) { assertTrue(m.get("enabled").asBoolean()); assertTrue(m.has("updatedAt")); }
         expect(call(HttpMethod.PUT, "/admin/modules/UNKNOWN", a, Map.of("enabled", false)), 404, 40401);
         expect(call(HttpMethod.PUT, "/admin/modules/BAZI", a, Map.of()), 400, 40001);
@@ -381,6 +382,16 @@ class AdminBackendApiTest {
         expect(call(HttpMethod.GET, "/xiaoliuren/meta", anon(), null), 403, 40306);
         assertEquals(before, left(u));
         setModule(a, "XIAOLIUREN", true);
+
+        setModule(a, "ZIWEI", false);
+        assertFalse(get("/site/public-config", anon()).at("/modules/ZIWEI").asBoolean());
+        expect(call(HttpMethod.GET, "/ziwei/meta", anon(), null), 403, 40306);
+        Map<String, Object> ziwei = Map.of("birth", Map.of("calendarType", "SOLAR", "year", 1995,
+                "month", 6, "day", 15, "hour", 14, "gender", "MALE"));
+        expect(call(HttpMethod.POST, "/ziwei/chart", u, ziwei), 403, 40306);
+        expect(call(HttpMethod.POST, "/ziwei/reading", u, ziwei), 403, 40306);
+        setModule(a, "ZIWEI", true);
+        post("/ziwei/chart", u, ziwei);
 
         JsonNode mods = get("/admin/modules", a);
         for (JsonNode m : mods) if (m.get("key").asText().equals("XIAOLIUREN")) assertEquals("admin", m.get("updatedBy").asText());
@@ -502,7 +513,8 @@ class AdminBackendApiTest {
         assertEquals(1, r.at("/registrations/daily").size());
         Map<String, Long> by = new HashMap<>();
         for (JsonNode m : r.at("/readings/byModule")) by.put(m.get("module").asText(), m.get("count").asLong());
-        assertEquals(6, by.size());
+        assertEquals(7, by.size());
+        assertTrue(by.containsKey("ZIWEI"));
         assertTrue(by.get("BAZI") >= 1);
         assertTrue(by.get("SANMING") >= 1);
         assertTrue(by.get("QIONGTONG") >= 1);

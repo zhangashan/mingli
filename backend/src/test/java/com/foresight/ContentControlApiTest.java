@@ -56,6 +56,8 @@ class ContentControlApiTest {
     @BeforeEach void before() { limiter.resetAll(); }
     @AfterEach void after() {
         db.update("update content_switches set hidden = false");
+        db.update("delete from user_content_grants");
+        viewer = null;
         gate.setEnabled(false);
         limiter.resetAll();
     }
@@ -76,8 +78,22 @@ class ContentControlApiTest {
         assertEquals(200, r.status(), r.body().toString());
         return r.data();
     }
-    JsonNode post(String p, Object b) throws Exception { return ok(HttpMethod.POST, p, anon(), b); }
-    JsonNode get(String p) throws Exception { return ok(HttpMethod.GET, p, anon(), null); }
+    /** 旧用例验证的是「全局开关显示时可见」；新规则下还需要该用户被开放全部类别，因此默认以全开放用户身份请求。 */
+    Who viewer;
+
+    Who viewer() throws Exception {
+        if (viewer == null) { viewer = reg(); grantAll(viewer); }
+        return viewer;
+    }
+    void grantAll(Who w) {
+        for (var c : CAT.categories()) db.update("insert into user_content_grants (user_id, category, granted_by, created_at) select ?, ?, 'test', now() where not exists (select 1 from user_content_grants where user_id = ? and category = ?)",
+                w.id(), c.key(), w.id(), c.key());
+    }
+    void grant(Who w, String... cats) {
+        for (String c : cats) db.update("insert into user_content_grants (user_id, category, granted_by, created_at) values (?, ?, 'test', now())", w.id(), c);
+    }
+    JsonNode post(String p, Object b) throws Exception { return ok(HttpMethod.POST, p, viewer(), b); }
+    JsonNode get(String p) throws Exception { return ok(HttpMethod.GET, p, viewer(), null); }
 
     Who reg() throws Exception {
         Who g = anon();
@@ -277,10 +293,10 @@ class ContentControlApiTest {
     void hiddenTopicsAreRejected() throws Exception {
         var xlr = Map.of("mode", "TIME", "topic", "FIRSTBORN", "gender", "MALE", "moment", Map.of("calendarType", "SOLAR", "solarDate", "2010-07-10", "time", "02:00"));
         var cz = Map.of("text", "云", "topic", "VISIT", "datetime", "2024-03-15T10:00");
-        post("/xiaoliuren/divine", xlr);
-        post("/meihua/cezi", cz);
+        ok(HttpMethod.POST, "/xiaoliuren/divine", viewer(), xlr);
+        ok(HttpMethod.POST, "/meihua/cezi", viewer(), cz);
         hide("FETAL_SEX", "SHENSHA");
-        for (Res r : List.of(call(HttpMethod.POST, "/xiaoliuren/divine", anon(), xlr, null), call(HttpMethod.POST, "/meihua/cezi", anon(), cz, null))) {
+        for (Res r : List.of(call(HttpMethod.POST, "/xiaoliuren/divine", viewer(), xlr, null), call(HttpMethod.POST, "/meihua/cezi", viewer(), cz, null))) {
             assertEquals(403, r.status());
             assertEquals(40306, r.code());
         }
@@ -320,7 +336,7 @@ class ContentControlApiTest {
     }
 
     String pdfText(com.foresight.report.DeepReportAssembler.Plan plan) throws Exception {
-        try (PDDocument doc = Loader.loadPDF(pdf.render(assembler.assemble(plan), java.time.LocalDate.of(2026, 12, 29)))) {
+        try (PDDocument doc = Loader.loadPDF(pdf.render(assembler.assemble(plan, new com.foresight.security.Caller(viewer().id(), null)), java.time.LocalDate.of(2026, 12, 29)))) {
             return new PDFTextStripper().getText(doc).replaceAll("\\s+", "");
         }
     }
@@ -329,6 +345,7 @@ class ContentControlApiTest {
     void dedupeKeyFollowsSwitchState() throws Exception {
         gate.setEnabled(true);
         Who u = reg();
+        grantAll(u);
         var req = reading("2001-08-11", "07:30", "MALE", "OVERALL");
         Res first = call(HttpMethod.POST, "/readings", u, req, null);
         assertTrue(ids(first.data()).contains("SUP-BZ-001"));

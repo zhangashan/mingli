@@ -6,9 +6,9 @@ export interface SeoSection {
   src?: string
   paras?: string[]
   list?: string[]
-  /** 第三项为旧说摘录条目的内容类别键，供运行时按后台开关过滤 */
-  dl?: [string, string, string[]?][]
-  /** 旧说摘录区块：加载后台内容开关前先隐藏，再按开关显示 */
+  /** 旧说摘录条目：[标题, 正文, 内容类别键, 占位编号]。带类别的条目不写入静态 HTML，只留按占位编号标识的空占位 */
+  dl?: [string, string, string[]?, string?][]
+  /** 旧说摘录区块：脚本确认当前用户可见内容前先隐藏，再按结果显示 */
   excerpt?: boolean
   table?: { head: string[]; rows: string[][] }
   grid?: SeoLink[]

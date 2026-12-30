@@ -2,6 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import { contentSwitchesApi, type ContentDetail, type ContentItem, type ContentSwitch } from '@/api/contentSwitches'
+import { ziweiRulesApi, type ZiweiRule } from '@/api/ziweiRules'
+import { SEO_EXCERPT_PAGES, SEO_EXCERPT_TOTAL, seoExcerptsOf, type SeoExcerpt } from '@/api/seoExcerpts'
 
 const props = defineProps<{ category: ContentSwitch | null; module: string }>()
 const emit = defineEmits<{ close: [] }>()
@@ -47,7 +49,8 @@ const total = computed(() => detail.value?.items.length ?? props.category?.count
 
 function haystack(it: ContentItem) {
   return [it.id, it.title, it.text, it.plainText, it.condition, it.source, it.moduleName, it.kindName,
-    ...it.citations.flatMap((c) => [c.book, c.chapter, c.quote]), ...it.categories.map((c) => c.name)]
+    ...it.citations.flatMap((c) => [citeBook(it, c.book), c.chapter, c.quote]), ...it.categories.map((c) => c.name),
+    sourceOf(it), ...(ziweiOf(it) ? [...ziweiOf(it)!.stars, ...ziweiOf(it)!.palaces, ziweiOf(it)!.condition] : [])]
     .filter(Boolean)
     .join('\n')
     .toLowerCase()
@@ -59,8 +62,63 @@ const filtered = computed(() => {
   return items.filter((it) => (!moduleFilter.value || it.module === moduleFilter.value) && (!kw || haystack(it).includes(kw)))
 })
 
+/**
+ * 紫微斗数条目的补充信息：从「紫微规则库」只读接口按编号取星曜、宫位、条件与匿名来源编号。
+ * 内容详情接口对现代著作只给出「不知名著作」，这里改用规则库返回的匿名编号（如 B3-M01）；取不到时保持原样。
+ */
+const ZIWEI = 'ziwei'
+const ziweiRules = ref<Record<string, ZiweiRule>>({})
+let ziweiLoaded = false
+async function loadZiwei() {
+  if (ziweiLoaded) return
+  const map: Record<string, ZiweiRule> = {}
+  try {
+    for (let page = 0; page < 50; page++) {
+      const res = await ziweiRulesApi.list({ page, size: 100 })
+      for (const r of res.list) map[r.id] = r
+      if (!res.list.length || (page + 1) * 100 >= res.total) break
+    }
+    ziweiRules.value = map
+    ziweiLoaded = true
+  } catch {
+    // 规则库接口不可用时不影响内容详情展示
+  }
+}
+watch(
+  () => detail.value,
+  (d) => {
+    if (d?.items.some((it) => it.module === ZIWEI)) loadZiwei()
+  },
+)
+const ziweiOf = (it: ContentItem) => (it.module === ZIWEI ? ziweiRules.value[it.id] : undefined)
+const isMasked = (s: string | null | undefined) => !!s && s.includes('不知名著作')
+/** 出处：紫微现代著作显示匿名编号 */
+function sourceOf(it: ContentItem) {
+  const z = ziweiOf(it)
+  if (z?.modern) return z.sourceLabel
+  return it.source
+}
+function citeBook(it: ContentItem, book: string | null) {
+  const z = ziweiOf(it)
+  if (z?.modern && (isMasked(book) || !book)) return z.sourceLabel
+  return book
+}
+const citeLabelOf = (it: ContentItem, c: { book: string | null; chapter: string | null }) =>
+  [citeBook(it, c.book), c.chapter].filter(Boolean).join(' · ')
+
+/** 本类别在公开古籍导读页「旧说摘录」中的条目（含《紫微斗数全书》导读页），静态清单，不受板块筛选影响 */
+const seoExcerpts = computed(() => (props.category ? seoExcerptsOf(props.category.key) : []))
+const seoPages = computed(() => {
+  const m = new Map<string, { page: string; book: string; items: SeoExcerpt[] }>()
+  for (const e of seoExcerpts.value) {
+    const cur = m.get(e.page)
+    if (cur) cur.items.push(e)
+    else m.set(e.page, { page: e.page, book: e.book, items: [e] })
+  }
+  return [...m.values()]
+})
+
 const others = (it: ContentItem) => it.categories.filter((c) => c.key !== detail.value?.key)
-const citeLabel = (c: { book: string | null; chapter: string | null }) => [c.book, c.chapter].filter(Boolean).join(' · ')
 </script>
 
 <template>
@@ -104,20 +162,25 @@ const citeLabel = (c: { book: string | null; chapter: string | null }) => [c.boo
             <span class="idx">{{ idx + 1 }}</span>
             <el-tag size="small" type="info">{{ it.moduleName }}</el-tag>
             <el-tag size="small" :type="it.kind === 'SUPPLEMENT' ? 'warning' : 'info'" effect="plain">{{ it.kindName }}</el-tag>
+            <template v-if="ziweiOf(it)">
+              <el-tag v-for="s in ziweiOf(it)!.stars" :key="'s' + s" size="small" effect="plain">{{ s }}</el-tag>
+              <el-tag v-for="p in ziweiOf(it)!.palaces" :key="'p' + p" size="small" type="warning" effect="plain">{{ p }}</el-tag>
+            </template>
             <b class="title">{{ it.title || it.id }}</b>
             <code class="muted small id">{{ it.id }}</code>
           </div>
           <div v-if="it.condition" class="line"><span class="label">适用</span><span>{{ it.condition }}</span></div>
+          <div v-if="ziweiOf(it)?.condition" class="line"><span class="label">条件</span><span>{{ ziweiOf(it)!.condition }}</span></div>
           <div v-if="it.text" class="line"><span class="label">原文</span><span class="text">{{ it.text }}</span></div>
           <div v-if="it.plainText && it.plainText !== it.text" class="line"><span class="label">白话</span><span class="plain">{{ it.plainText }}</span></div>
           <div v-for="(c, ci) in it.citations" :key="ci" class="line">
             <span class="label">{{ ci === 0 ? '出处' : '' }}</span>
             <span>
-              <span v-if="citeLabel(c)" class="src">{{ citeLabel(c) }}</span>
+              <span v-if="citeLabelOf(it, c)" class="src">{{ citeLabelOf(it, c) }}</span>
               <span v-if="c.quote" class="quote">「{{ c.quote }}」</span>
             </span>
           </div>
-          <div v-if="!it.citations.length && it.source" class="line"><span class="label">出处</span><span class="src">{{ it.source }}</span></div>
+          <div v-if="!it.citations.length && sourceOf(it)" class="line"><span class="label">出处</span><span class="src">{{ sourceOf(it) }}</span></div>
           <div v-if="others(it).length" class="line">
             <span class="label">同属</span>
             <span>
@@ -126,6 +189,28 @@ const citeLabel = (c: { book: string | null; chapter: string | null }) => [c.boo
               </el-tag>
             </span>
           </div>
+        </div>
+
+        <div class="seo mb">
+          <div class="seo-head">
+            <b>古籍导读页「旧说摘录」</b>
+            <span class="muted small">本类别 {{ seoExcerpts.length }} 条，分布在 {{ seoPages.length }} 个导读页；全部 {{ SEO_EXCERPT_PAGES.length }} 个导读页共 {{ SEO_EXCERPT_TOTAL }} 条</span>
+          </div>
+          <div class="muted small">
+            导读页：
+            <el-tag v-for="p in SEO_EXCERPT_PAGES" :key="p.page" size="small" :type="seoPages.some((x) => x.page === p.page) ? 'primary' : 'info'" effect="plain" class="tag">
+              {{ p.book }} {{ seoPages.find((x) => x.page === p.page)?.items.length ?? 0 }}
+            </el-tag>
+          </div>
+          <el-empty v-if="!seoExcerpts.length" description="本类别没有出现在古籍导读页的旧说摘录中" :image-size="48" />
+          <div v-for="pg in seoPages" :key="pg.page" class="line seo-line">
+            <span class="seo-book">{{ pg.book }}</span>
+            <span>
+              <el-tag v-for="e in pg.items" :key="e.title" size="small" type="info" effect="plain" class="tag">{{ e.title }}</el-tag>
+              <code class="muted small">{{ pg.page }}</code>
+            </span>
+          </div>
+          <div class="muted small">此处不受上方板块筛选与搜索影响。本类别隐藏时，这些摘录在访客打开或刷新导读页后不再展示。</div>
         </div>
       </template>
     </div>
@@ -148,4 +233,8 @@ const citeLabel = (c: { book: string | null; chapter: string | null }) => [c.boo
 .plain { white-space: pre-line; color: #4a443d; }
 .src { color: #6b6258; margin-right: 6px; }
 .quote { color: #2b2723; }
+.seo { border: 1px solid #e6e0d4; border-radius: 6px; padding: 8px 12px; margin-top: 12px; background: #fff; font-size: 13px; line-height: 1.6; }
+.seo-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.seo-line { margin-top: 4px; }
+.seo-book { flex: 0 0 96px; color: #6b6258; }
 </style>

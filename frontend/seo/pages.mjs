@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ziweiPages, ZIWEI_CTA } from './ziwei.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const load = (f) => JSON.parse(fs.readFileSync(path.join(here, f), 'utf8'))
@@ -19,6 +20,7 @@ const CTA = {
   '/bazi?topic=SANMING': { href: '/bazi?topic=SANMING', label: '去测算', hint: '打开《三命通会》参考模式，对照排盘阅读。' },
   '/meihua': { href: '/meihua', label: '去测算', hint: '打开梅花易数起卦页，查看本卦、互卦与变卦。' },
   '/liuyao': { href: '/liuyao', label: '去测算', hint: '打开六爻排盘页，查看装卦与动变。' },
+  '/ziwei': ZIWEI_CTA,
 }
 
 const EL = { WOOD: '木', FIRE: '火', EARTH: '土', METAL: '金', WATER: '水' }
@@ -72,7 +74,7 @@ export function buildPages() {
     const c = cat(p.cat)
     const crumbs = [{ text: '首页', href: '/' }, { text: c.name, href: c.path }]
     if (p.path !== c.path) crumbs.push({ text: p.crumb, href: p.path })
-    pages.push({ facts: [], sections: [], related: [], prev: null, next: null, glyph: null, ...p, crumbs, cta: CTA[p.cta], desc: clip(p.desc) })
+    pages.push({ facts: [], sections: [], related: [], prev: null, next: null, glyph: null, ...p, crumbs: p.crumbs ?? crumbs, cta: CTA[p.cta], desc: clip(p.desc) })
   }
   const L = (text, href, note) => (note ? { text, href, note } : { text, href })
 
@@ -349,5 +351,13 @@ export function buildPages() {
     related: [...b.rel.map(kL), ...b.terms.map(anyTerm), ...(b.cat === '易占' ? [L('六十四卦', '/gua/')] : [L('六十甲子', '/jiazi/')])],
     prev: kL(B[(i + 7) % 8].slug), next: kL(B[(i + 1) % 8].slug), cta: b.cta,
   }))
+  // ---------- 紫微斗数 ----------
+  ziweiPages(add, L)
+  const booksIndex = pages.find((x) => x.path === '/books/')
+  booksIndex.sections.push({ h: '紫微斗数', cards: [
+    L('紫微斗数入门', '/books/ziwei/', '介绍紫微命盘的基本结构、十四主星、十二宫与四化，供传统文化学习与休闲阅读。'),
+    L('《紫微斗数全书》导读', '/books/ziweidoushuquanshu/', '紫微斗数的主要传世典籍，介绍内容结构、主要篇章与阅读次序，并附旧说摘录。'),
+  ] })
+
   return pages
 }

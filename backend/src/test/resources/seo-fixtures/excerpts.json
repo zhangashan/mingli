@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "generatedBy": "test fixture",
+  "categories": [
+    "SHENSHA",
+    "HEALTH",
+    "OTHER",
+    "DISASTER"
+  ],
+  "pages": [
+    {
+      "page": "/books/yuanhaiziping/",
+      "book": "测试书",
+      "excerpts": [
+        {
+          "id": "T-1",
+          "title": "测试神煞",
+          "text": "测试神煞原文",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "T-2",
+          "title": "测试健康",
+          "text": "测试健康原文",
+          "categories": [
+            "HEALTH"
+          ]
+        },
+        {
+          "id": "T-3",
+          "title": "测试多类别",
+          "text": "测试多类别原文",
+          "categories": [
+            "SHENSHA",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "T-4",
+          "title": "测试公开",
+          "text": "测试公开原文",
+          "categories": []
+        },
+        {
+          "id": "T-5",
+          "title": "测试未知类别",
+          "text": "测试未知类别原文",
+          "categories": [
+            "UNKNOWN"
+          ]
+        },
+        {
+          "id": "T-6",
+          "title": "测试缺少类别",
+          "text": "测试缺少类别原文"
+        },
+        {
+          "id": "SUP-BZ-004",
+          "title": "测试登记类别",
+          "text": "测试登记类别原文",
+          "categories": [
+            "SHENSHA"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/sanmingtonghui/",
+      "book": "另一书",
+      "excerpts": [
+        {
+          "id": "T-7",
+          "title": "另一页",
+          "text": "另一页原文",
+          "categories": [
+            "SHENSHA"
+          ]
+        }
+      ]
+    }
+  ]
+}

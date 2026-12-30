@@ -12,11 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
-/** 六个板块的独立开关，存放在 site_configs（module_enabled_<KEY> 及更新人 module_updated_by_<KEY>）。 */
+/** 七个板块的独立开关，存放在 site_configs（module_enabled_<KEY> 及更新人 module_updated_by_<KEY>）。 */
 @Service
 public class ModuleSwitchService {
     public enum Module {
-        BAZI("八字排盘"), MEIHUA("梅花易数"), QIONGTONG("穷通调候"), LIUYAO("六爻纳甲"), XIAOLIUREN("小六壬起课"), SANMING("《三命通会》");
+        BAZI("八字排盘"), MEIHUA("梅花易数"), QIONGTONG("穷通调候"), LIUYAO("六爻纳甲"), XIAOLIUREN("小六壬起课"), SANMING("《三命通会》"), ZIWEI("紫微斗数");
         public final String label;
         Module(String label) { this.label = label; }
     }

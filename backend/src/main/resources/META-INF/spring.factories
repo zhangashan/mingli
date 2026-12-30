@@ -1,1 +1,2 @@
 org.springframework.boot.diagnostics.FailureAnalyzer=com.foresight.config.MissingJwtSecretFailureAnalyzer
+org.springframework.boot.env.EnvironmentPostProcessor=com.foresight.config.ProdDatabaseEnvironmentPostProcessor

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <!-- %maskPhone 与 %maskEx 共用脱敏：手机号、token、Authorization 头、password/密码 -->
     <conversionRule conversionWord="maskPhone" class="com.foresight.config.PhoneMaskingConverter"/>
     <conversionRule conversionWord="maskEx" class="com.foresight.config.PhoneMaskingThrowableConverter"/>
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

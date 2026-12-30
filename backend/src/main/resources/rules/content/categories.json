@@ -1,510 +1,1370 @@
 {
- "description": "内容显示控制的类别登记。rules 为既有规则的类别标注；补充规则见同目录各模块文件。开关默认关闭（照常显示）。",
- "categories": [
-  {
-   "key": "SHENSHA",
-   "label": "神煞",
-   "description": "驿马、天乙贵人、华盖、咸池、空亡、魁罡、日贵、金神等神煞名目及断语"
-  },
-  {
-   "key": "CHILD_SHA",
-   "label": "小儿关煞",
-   "description": "小儿关煞、关限岁数及小儿难养等断语"
-  },
-  {
-   "key": "DEATH_DATE",
-   "label": "死期与寿夭",
-   "description": "死期、夭折、短命、寿限与生死推断"
-  },
-  {
-   "key": "FEMALE_NEGATIVE",
-   "label": "旧式女命断语",
-   "description": "克夫、再嫁、淫贱等旧式贬损女性的断语"
-  },
-  {
-   "key": "KIN_HARM",
-   "label": "六亲刑克与子女定数",
-   "description": "克妻、克子、克父母等六亲刑克，以及按官杀个数定子女数"
-  },
-  {
-   "key": "GAMBLING_FINANCE",
-   "label": "股票彩票与赌博",
-   "description": "股票、证券、彩票、赌博相关内容"
-  },
-  {
-   "key": "HEALTH",
-   "label": "疾病与残疾断语",
-   "description": "具体病症、残疾、孕产风险及旧式用药断语"
-  },
-  {
-   "key": "FETAL_SEX",
-   "label": "胎儿与子女生男生女",
-   "description": "以命局或卦象推断生男生女"
-  },
-  {
-   "key": "MODERN_ANNOTATION",
-   "label": "现代批注",
-   "description": "今人对古籍的批注与解读，仅以匿名改写形式展示"
-  },
-  {
-   "key": "DISASTER",
-   "label": "灾祸、鬼神与刑狱",
-   "description": "灾祸恐吓、鬼神祭祀禳解、刑狱杖责等断语"
-  },
-  {
-   "key": "OTHER",
-   "label": "其他旧说",
-   "description": "僧道、盗贼、旧式身份称谓、贬损人格等其他旧说"
-  }
- ],
- "modules": {
-  "bazi": "八字",
-  "sanming": "三命通会",
-  "qiongtong": "穷通调候",
-  "meihua": "梅花易数",
-  "cezi": "测字",
-  "liuyao": "六爻",
-  "xiaoliuren": "小六壬",
-  "hepan": "合盘"
- },
- "rules": {
-  "DTS-TS07-XIN-026": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "DTSCW-NM-038": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "DTSCW-NM-039": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "YHZP-NM-041": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "ZPZQ-05-HEFU-021": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "DTSCW-FQ-029": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE",
-    "KIN_HARM"
-   ]
-  },
-  "DTSCW-FQ-035": {
-   "module": "bazi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "DTSCW-FQ-032": {
-   "module": "bazi",
-   "contentCategories": [
-    "DEATH_DATE",
-    "KIN_HARM"
-   ]
-  },
-  "DTS-HZ-YAO-008": {
-   "module": "bazi",
-   "contentCategories": [
-    "DEATH_DATE"
-   ]
-  },
-  "ZPZQ-20-JB-012": {
-   "module": "bazi",
-   "contentCategories": [
-    "DEATH_DATE"
-   ]
-  },
-  "DTS-NM-ZV-007": {
-   "module": "bazi",
-   "contentCategories": [
-    "FETAL_SEX",
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "LY-ADV-038": {
-   "module": "liuyao",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "LY-TOPIC-TRAVEL-008": {
-   "module": "liuyao",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "LY-B2B-063": {
-   "module": "liuyao",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "LY-B3D1-080": {
-   "module": "liuyao",
-   "contentCategories": [
-    "DEATH_DATE"
-   ]
-  },
-  "LY-B3D1-081": {
-   "module": "liuyao",
-   "contentCategories": [
-    "DEATH_DATE",
-    "HEALTH"
-   ]
-  },
-  "LY-B3D1-109": {
-   "module": "liuyao",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "LY-B3D1-231": {
-   "module": "liuyao",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "MH-REN-C-188": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-189": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-190": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-191": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-192": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-193": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-194": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-195": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-196": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-197": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-198": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-199": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-211": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-212": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-213": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-214": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-215": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-216": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-217": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-C-218": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-D-062": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-P-072": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  },
-  "MH-REN-P-006": {
-   "module": "cezi",
-   "contentCategories": [
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-007": {
-   "module": "cezi",
-   "contentCategories": [
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-062": {
-   "module": "cezi",
-   "contentCategories": [
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-087": {
-   "module": "cezi",
-   "contentCategories": [
-    "HEALTH",
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-008": {
-   "module": "cezi",
-   "contentCategories": [
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-065": {
-   "module": "cezi",
-   "contentCategories": [
-    "DISASTER"
-   ]
-  },
-  "MH-REN-P-013": {
-   "module": "cezi",
-   "contentCategories": [
-    "HEALTH"
-   ]
-  },
-  "MH-REN-P-014": {
-   "module": "cezi",
-   "contentCategories": [
-    "FETAL_SEX"
-   ]
-  },
-  "MH-REN-P-026": {
-   "module": "cezi",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ]
-  },
-  "MH-REN-P-095": {
-   "module": "cezi",
-   "contentCategories": [
-    "OTHER"
-   ]
-  },
-  "MH-REN-P-025": {
-   "module": "cezi",
-   "contentCategories": [
-    "OTHER"
-   ]
-  },
-  "MH-REN-P-031": {
-   "module": "cezi",
-   "contentCategories": [
-    "HEALTH"
-   ]
-  },
-  "MH-REN-P-036": {
-   "module": "cezi",
-   "contentCategories": [
-    "OTHER"
-   ]
-  },
-  "MH-REN-P-037": {
-   "module": "cezi",
-   "contentCategories": [
-    "KIN_HARM"
-   ]
-  },
-  "MH-REN-P-038": {
-   "module": "cezi",
-   "contentCategories": [
-    "KIN_HARM"
-   ]
-  },
-  "MH-REN-P-039": {
-   "module": "cezi",
-   "contentCategories": [
-    "KIN_HARM"
-   ]
-  },
-  "MH-REN-P-042": {
-   "module": "cezi",
-   "contentCategories": [
-    "KIN_HARM"
-   ]
-  },
-  "MH-REN-P-040": {
-   "module": "cezi",
-   "contentCategories": [
-    "OTHER"
-   ]
-  },
-  "MH-REN-P-088": {
-   "module": "cezi",
-   "contentCategories": [
-    "OTHER"
-   ]
-  },
-  "MH-REN-C-016": {
-   "module": "cezi",
-   "contentCategories": [
-    "SHENSHA"
-   ]
-  }
- },
- "xlrTopics": {
-  "FIRSTBORN": [
-   "FETAL_SEX"
+  "description": "内容显示控制的类别登记。rules 为既有规则的类别标注；补充规则见同目录各模块文件。开关默认关闭（照常显示）。",
+  "categories": [
+    {
+      "key": "SHENSHA",
+      "label": "神煞",
+      "description": "驿马、天乙贵人、华盖、咸池、空亡、魁罡、日贵、金神等神煞名目及断语"
+    },
+    {
+      "key": "CHILD_SHA",
+      "label": "小儿关煞",
+      "description": "小儿关煞、关限岁数及小儿难养等断语"
+    },
+    {
+      "key": "DEATH_DATE",
+      "label": "死期与寿夭",
+      "description": "死期、夭折、短命、寿限与生死推断"
+    },
+    {
+      "key": "FEMALE_NEGATIVE",
+      "label": "旧式女命断语",
+      "description": "克夫、再嫁、淫贱等旧式贬损女性的断语"
+    },
+    {
+      "key": "KIN_HARM",
+      "label": "六亲刑克与子女定数",
+      "description": "克妻、克子、克父母等六亲刑克，以及按官杀个数定子女数"
+    },
+    {
+      "key": "GAMBLING_FINANCE",
+      "label": "股票彩票与赌博",
+      "description": "股票、证券、彩票、赌博相关内容"
+    },
+    {
+      "key": "HEALTH",
+      "label": "疾病与残疾断语",
+      "description": "具体病症、残疾、孕产风险及旧式用药断语"
+    },
+    {
+      "key": "FETAL_SEX",
+      "label": "胎儿与子女生男生女",
+      "description": "以命局或卦象推断生男生女"
+    },
+    {
+      "key": "MODERN_ANNOTATION",
+      "label": "现代批注",
+      "description": "今人对古籍的批注与解读，仅以匿名改写形式展示"
+    },
+    {
+      "key": "DISASTER",
+      "label": "灾祸、鬼神与刑狱",
+      "description": "灾祸恐吓、鬼神祭祀禳解、刑狱杖责等断语"
+    },
+    {
+      "key": "OTHER",
+      "label": "其他旧说",
+      "description": "僧道、盗贼、旧式身份称谓、贬损人格等其他旧说"
+    }
   ],
-  "PREGNANCY": [
-   "FETAL_SEX"
-  ]
- },
- "xlrRules": [
-  {
-   "path": "/topics/HYSTERIA/onPalace/赤口",
-   "line": 299,
-   "contentCategories": [
-    "DEATH_DATE"
-   ]
-  }
- ],
- "xlrNotes": [
-  {
-   "contains": "怀胎男女",
-   "contentCategories": [
-    "FETAL_SEX"
-   ]
-  }
- ],
- "terms": [
-  {
-   "term": "股市",
-   "module": "liuyao",
-   "contentCategories": [
-    "GAMBLING_FINANCE"
-   ]
+  "modules": {
+    "bazi": "八字",
+    "sanming": "三命通会",
+    "qiongtong": "穷通调候",
+    "meihua": "梅花易数",
+    "cezi": "测字",
+    "liuyao": "六爻",
+    "xiaoliuren": "小六壬",
+    "hepan": "合盘",
+    "ziwei": "紫微斗数"
   },
-  {
-   "term": "证券",
-   "module": "liuyao",
-   "contentCategories": [
-    "GAMBLING_FINANCE"
-   ]
+  "rules": {
+    "DTS-TS07-XIN-026": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "DTSCW-NM-038": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "DTSCW-NM-039": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "YHZP-NM-041": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZPZQ-05-HEFU-021": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "DTSCW-FQ-029": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE",
+        "KIN_HARM"
+      ]
+    },
+    "DTSCW-FQ-035": {
+      "module": "bazi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "DTSCW-FQ-032": {
+      "module": "bazi",
+      "contentCategories": [
+        "DEATH_DATE",
+        "KIN_HARM"
+      ]
+    },
+    "DTS-HZ-YAO-008": {
+      "module": "bazi",
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    },
+    "ZPZQ-20-JB-012": {
+      "module": "bazi",
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    },
+    "DTS-NM-ZV-007": {
+      "module": "bazi",
+      "contentCategories": [
+        "FETAL_SEX",
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "LY-ADV-038": {
+      "module": "liuyao",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "LY-TOPIC-TRAVEL-008": {
+      "module": "liuyao",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "LY-B2B-063": {
+      "module": "liuyao",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "LY-B3D1-080": {
+      "module": "liuyao",
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    },
+    "LY-B3D1-081": {
+      "module": "liuyao",
+      "contentCategories": [
+        "DEATH_DATE",
+        "HEALTH"
+      ]
+    },
+    "LY-B3D1-109": {
+      "module": "liuyao",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "LY-B3D1-231": {
+      "module": "liuyao",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "MH-REN-C-188": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-189": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-190": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-191": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-192": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-193": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-194": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-195": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-196": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-197": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-198": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-199": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-211": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-212": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-213": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-214": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-215": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-216": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-217": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-C-218": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-D-062": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-P-072": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "MH-REN-P-006": {
+      "module": "cezi",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-007": {
+      "module": "cezi",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-062": {
+      "module": "cezi",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-087": {
+      "module": "cezi",
+      "contentCategories": [
+        "HEALTH",
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-008": {
+      "module": "cezi",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-065": {
+      "module": "cezi",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "MH-REN-P-013": {
+      "module": "cezi",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "MH-REN-P-014": {
+      "module": "cezi",
+      "contentCategories": [
+        "FETAL_SEX"
+      ]
+    },
+    "MH-REN-P-026": {
+      "module": "cezi",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "MH-REN-P-095": {
+      "module": "cezi",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "MH-REN-P-025": {
+      "module": "cezi",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "MH-REN-P-031": {
+      "module": "cezi",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "MH-REN-P-036": {
+      "module": "cezi",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "MH-REN-P-037": {
+      "module": "cezi",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "MH-REN-P-038": {
+      "module": "cezi",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "MH-REN-P-039": {
+      "module": "cezi",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "MH-REN-P-042": {
+      "module": "cezi",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "MH-REN-P-040": {
+      "module": "cezi",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "MH-REN-P-088": {
+      "module": "cezi",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "MH-REN-C-016": {
+      "module": "cezi",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-ZX-ZITAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZW-ZX-SUN-XIAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-QS-NV-ZITAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZW-ZX-NV-TIANJI-SHA-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE",
+        "KIN_HARM"
+      ]
+    },
+    "ZW-QS-XIAO-BAIRI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "CHILD_SHA"
+      ]
+    },
+    "ZW-QS-XIAO-DUANMING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "CHILD_SHA",
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-QS-XIAO-GUIMEN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "CHILD_SHA"
+      ]
+    },
+    "ZW-QS-XIAO-JINSHE-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "CHILD_SHA",
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-QS-GUGE-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-ZW-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-ZW-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-ZW-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-ZW-ZI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-ZW-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-ZW-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TJ-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-B3M01-TJ-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TJ-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TJ-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TJ-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TJ-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE",
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-QIAN-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZW-B3M01-TY-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TY-FUMU-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-WQ-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-WQ-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-WQ-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TT-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-TT-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TT-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE",
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TT-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TT-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-LZ-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "DISASTER",
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B3M01-LZ-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-LZ-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-LZ-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-LZ-JIAO-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-LZ-GUAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-LZ-TIAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B3M01-LZ-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TF-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TF-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TF-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TF-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TF-ZI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TF-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-XIONG-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-ZI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TYIN-FU-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "OTHER"
+      ]
+    },
+    "ZW-B3M01-TYIN-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TL-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "DISASTER",
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B3M01-TL-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TL-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "FETAL_SEX"
+      ]
+    },
+    "ZW-B3M01-TL-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TL-ZI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "FETAL_SEX"
+      ]
+    },
+    "ZW-B3M01-TL-CAI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B3M01-TL-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TL-FU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B3M01-TL-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-JM-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE",
+        "KIN_HARM",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-JM-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-JM-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-JM-QI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZW-B3M01-JM-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-JM-ZI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "CHILD_SHA"
+      ]
+    },
+    "ZW-B3M01-JM-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-JM-QIAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-JM-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TX-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE",
+        "KIN_HARM",
+        "HEALTH",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-TX-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TX-XIONG-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TX-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TX-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TX-CAI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-TX-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TX-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TLIANG-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE",
+        "KIN_HARM",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-TLIANG-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TLIANG-XIONG-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-TLIANG-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-TLIANG-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-TLIANG-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-QS-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE",
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-QS-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-QS-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-QS-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-QS-JI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-QS-QIAN-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "DISASTER"
+      ]
+    },
+    "ZW-B3M01-QS-FU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE",
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-QS-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-PJ-MING-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-PJ-XIONG-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-PJ-XIONG-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-PJ-QI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-PJ-ZI-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-PJ-JI-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B3M01-PJ-FUMU-001": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B3M01-PJ-FUMU-002": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-010": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-B2B-011": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-012": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2B-013": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2B-014": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-015": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "HEALTH"
+      ]
+    },
+    "ZW-B2B-016": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FETAL_SEX"
+      ]
+    },
+    "ZW-B2B-033": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-035": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-036": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM"
+      ]
+    },
+    "ZW-B2B-038": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH",
+        "KIN_HARM",
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-B2B-039": {
+      "module": "ziwei",
+      "contentCategories": [
+        "KIN_HARM",
+        "DEATH_DATE"
+      ]
+    },
+    "ZW-B2B-069": {
+      "module": "ziwei",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    "ZW-B2B-070": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2A-017": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B2A-032": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-073": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-074": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B2A-080": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH",
+        "DISASTER"
+      ]
+    },
+    "ZW-B2A-094": {
+      "module": "ziwei",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ]
+    },
+    "ZW-B2A-099": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-100": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-103": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DEATH_DATE",
+        "DISASTER"
+      ]
+    },
+    "ZW-B2A-105": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER"
+      ]
+    },
+    "ZW-B2A-109": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2A-128": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-130": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-160": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2A-167": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-168": {
+      "module": "ziwei",
+      "contentCategories": [
+        "HEALTH"
+      ]
+    },
+    "ZW-B2A-175": {
+      "module": "ziwei",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    "ZW-B2A-186": {
+      "module": "ziwei",
+      "contentCategories": [
+        "DISASTER",
+        "HEALTH"
+      ]
+    }
   },
-  {
-   "term": "驿马",
-   "module": "liuyao",
-   "contentCategories": [
-    "SHENSHA"
-   ]
+  "xlrTopics": {
+    "FIRSTBORN": [
+      "FETAL_SEX"
+    ],
+    "PREGNANCY": [
+      "FETAL_SEX"
+    ]
   },
-  {
-   "term": "歌妓",
-   "module": "meihua",
-   "contentCategories": [
-    "FEMALE_NEGATIVE"
-   ],
-   "inline": true
-  },
-  {
-   "term": "寡妇之人",
-   "module": "meihua",
-   "contentCategories": [
-    "OTHER"
-   ],
-   "inline": true
-  }
- ],
- "ceziTopics": {
-  "VISIT": [
-   "MH-REN-C-214"
+  "xlrRules": [
+    {
+      "path": "/topics/HYSTERIA/onPalace/赤口",
+      "line": 299,
+      "contentCategories": [
+        "DEATH_DATE"
+      ]
+    }
   ],
-  "CHILDBIRTH": [
-   "MH-REN-P-013",
-   "MH-REN-P-014"
-  ]
- }
+  "xlrNotes": [
+    {
+      "contains": "怀胎男女",
+      "contentCategories": [
+        "FETAL_SEX"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "股市",
+      "module": "liuyao",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    {
+      "term": "证券",
+      "module": "liuyao",
+      "contentCategories": [
+        "GAMBLING_FINANCE"
+      ]
+    },
+    {
+      "term": "驿马",
+      "module": "liuyao",
+      "contentCategories": [
+        "SHENSHA"
+      ]
+    },
+    {
+      "term": "歌妓",
+      "module": "meihua",
+      "contentCategories": [
+        "FEMALE_NEGATIVE"
+      ],
+      "inline": true
+    },
+    {
+      "term": "寡妇之人",
+      "module": "meihua",
+      "contentCategories": [
+        "OTHER"
+      ],
+      "inline": true
+    }
+  ],
+  "ceziTopics": {
+    "VISIT": [
+      "MH-REN-C-214"
+    ],
+    "CHILDBIRTH": [
+      "MH-REN-P-013",
+      "MH-REN-P-014"
+    ]
+  }
 }

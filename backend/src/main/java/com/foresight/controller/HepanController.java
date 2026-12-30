@@ -34,7 +34,7 @@ public class HepanController {
                                              HttpServletRequest hr, HttpServletResponse hs) {
         // 合盘归 BAZI 板块，先于扣次检查
         modules.require(ModuleSwitchService.Module.BAZI);
-        Hepan.Result out = gate.hepan(c, hr, hs, () -> content.apply(hepan.compare(c, req)), r -> r.partyA().chart(), r -> r.partyB().chart());
+        Hepan.Result out = gate.hepan(c, hr, hs, () -> content.apply(c, hepan.compare(c, req)), r -> r.partyA().chart(), r -> r.partyB().chart());
         events.record(c, java.util.List.of("BAZI"));
         // 凭同一组凭证续看时不再重复写入历史
         if (!gate.enabled() || hs.getHeader(ReadingGate.REMAINING_HEADER) != null) history.recordHepan(c, req, out);

@@ -1,6 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 
-export const MODULE_KEYS = ['BAZI', 'MEIHUA', 'QIONGTONG', 'LIUYAO', 'XIAOLIUREN', 'SANMING'] as const
+export const MODULE_KEYS = ['BAZI', 'MEIHUA', 'QIONGTONG', 'LIUYAO', 'XIAOLIUREN', 'SANMING', 'ZIWEI'] as const
 export type ModuleKey = (typeof MODULE_KEYS)[number]
 export type ModuleFlags = Record<ModuleKey, boolean>
 
@@ -11,6 +11,7 @@ export const MODULE_NAMES: Record<ModuleKey, string> = {
   LIUYAO: '六爻纳甲',
   XIAOLIUREN: '小六壬起课',
   SANMING: '《三命通会》',
+  ZIWEI: '紫微斗数',
 }
 
 export const MODULE_DISABLED_CODE = 40306
@@ -61,6 +62,7 @@ export function modulesOfPath(fullPath: string, queryTopic?: unknown): ModuleKey
     case '/meihua': return ['MEIHUA']
     case '/liuyao': return ['LIUYAO']
     case '/xiaoliuren': return ['XIAOLIUREN']
+    case '/ziwei': return ['ZIWEI']
   }
   if (path.startsWith('/reading/')) return [moduleOfTopic(decodeSafe(path.slice(9)))]
   return []
@@ -83,6 +85,7 @@ export function moduleOfApi(url: string, data: unknown): ModuleKey | null {
   if (/^\/(meta\/)?meihua\//.test(url)) return 'MEIHUA'
   if (/^\/(meta\/)?liuyao\//.test(url)) return 'LIUYAO'
   if (/^\/xiaoliuren\//.test(url)) return 'XIAOLIUREN'
+  if (/^\/ziwei\//.test(url)) return 'ZIWEI'
   if (/^\/(meta\/sanming\/|readings\/sanming)/.test(url)) return 'SANMING'
   return null
 }

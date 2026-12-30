@@ -45,7 +45,8 @@ class XiaoLiuRenApiTest {
         assertEquals("不知名著作", d.get("book").asText());
         assertEquals(6, d.get("palaces").size());
         assertEquals(6, d.get("modes").size());
-        assertEquals(31, d.get("topics").size());
+        // 匿名访问者未获内容类别开放，只为补录开设的专题不展示
+        assertEquals(29, d.get("topics").size());
     }
 
     @Test

@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "generatedBy": "frontend/seo/build.mjs",
+  "categories": [
+    "SHENSHA",
+    "CHILD_SHA",
+    "FETAL_SEX",
+    "OTHER",
+    "HEALTH",
+    "DISASTER",
+    "GAMBLING_FINANCE",
+    "KIN_HARM",
+    "DEATH_DATE",
+    "FEMALE_NEGATIVE"
+  ],
+  "pages": [
+    {
+      "page": "/books/yuanhaiziping/",
+      "book": "渊海子平",
+      "excerpts": [
+        {
+          "id": "yuanhaiziping-0",
+          "title": "日德",
+          "text": "日德有五：甲寅、戊辰、丙辰、庚辰、壬戌日是也。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "yuanhaiziping-1",
+          "title": "日贵",
+          "text": "止有四日：丁酉、丁亥、癸巳、癸卯耳；最怕刑冲破害。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "yuanhaiziping-2",
+          "title": "魁罡",
+          "text": "夫魁罡者有四：壬辰、庚戌、戊戌、庚辰日是也；如日位加临者众，必是福。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "yuanhaiziping-3",
+          "title": "时上金神",
+          "text": "夫金神者，止有三时：癸酉、己巳、乙丑。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "yuanhaiziping-4",
+          "title": "小儿有关无煞",
+          "text": "日主强，财官旺，有关无煞。",
+          "categories": [
+            "CHILD_SHA"
+          ]
+        },
+        {
+          "id": "yuanhaiziping-5",
+          "title": "旧说男重见",
+          "text": "阳日阳时男重见；阳日阴时，先男后女；阴日阴时女重见；阴日阳时，先女后男。",
+          "categories": [
+            "FETAL_SEX"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/qiongtongbaojian/",
+      "book": "穷通宝鉴",
+      "excerpts": [
+        {
+          "id": "qiongtongbaojian-0",
+          "title": "木局无庚主鳏独僧道",
+          "text": "支成木局，有庚万贵，无庚，男命鳏独僧道",
+          "categories": [
+            "OTHER"
+          ]
+        },
+        {
+          "id": "qiongtongbaojian-1",
+          "title": "庚多无丁主残疾",
+          "text": "或庚多无丁，残疾病人",
+          "categories": [
+            "HEALTH"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/sanmingtonghui/",
+      "book": "三命通会",
+      "excerpts": [
+        {
+          "id": "sanmingtonghui-0",
+          "title": "天乙贵人",
+          "text": "其神最尊贵，所至之处，一切凶煞隐然而避。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "sanmingtonghui-1",
+          "title": "驿马",
+          "text": "驿马者，三命中发用，喜庆之神。若人遇之，君子常居荣位，小人主丰赡。",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "sanmingtonghui-2",
+          "title": "将星",
+          "text": "将星者，如将札中军也，故以三合中位谓之将星",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "sanmingtonghui-3",
+          "title": "华盖",
+          "text": "凡人命得华盖，多主孤寡，总贵亦不免孤独，作僧道艺术论。",
+          "categories": [
+            "SHENSHA",
+            "OTHER"
+          ]
+        },
+        {
+          "id": "sanmingtonghui-4",
+          "title": "小儿九岁关",
+          "text": "甲日见庚九岁关",
+          "categories": [
+            "CHILD_SHA"
+          ]
+        },
+        {
+          "id": "sanmingtonghui-5",
+          "title": "木被金伤",
+          "text": "甲乙见庚辛申酉多者，内主肝胆惊悸、劳瘵、手足顽麻、筋骨疼痛",
+          "categories": [
+            "HEALTH"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/zengshanbuyi/",
+      "book": "增删卜易",
+      "excerpts": [
+        {
+          "id": "zengshanbuyi-0",
+          "title": "六合占胎产",
+          "text": "占孕胎安，占产难生",
+          "categories": [
+            "HEALTH"
+          ]
+        },
+        {
+          "id": "zengshanbuyi-1",
+          "title": "勾陈鬼克世",
+          "text": "勾陈鬼伤身牢狱",
+          "categories": [
+            "DISASTER"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/bushizhengzong/",
+      "book": "卜筮正宗",
+      "excerpts": [
+        {
+          "id": "bushizhengzong-0",
+          "title": "天喜吉星",
+          "text": "又如天喜吉星也",
+          "categories": [
+            "SHENSHA"
+          ]
+        },
+        {
+          "id": "bushizhengzong-1",
+          "title": "兄弟持世好赌",
+          "text": "临兄弟则爱赌",
+          "categories": [
+            "GAMBLING_FINANCE"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/meihuayishu/",
+      "book": "梅花易数",
+      "excerpts": [
+        {
+          "id": "meihuayishu-0",
+          "title": "乾卦秋占生贵子",
+          "text": "秋占生贵子",
+          "categories": [
+            "FETAL_SEX"
+          ]
+        },
+        {
+          "id": "meihuayishu-1",
+          "title": "乾卦夏占家宅",
+          "text": "夏占有祸",
+          "categories": [
+            "DISASTER"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "/books/ziweidoushuquanshu/",
+      "book": "紫微斗数全书",
+      "excerpts": [
+        {
+          "id": "ziweidoushuquanshu-0",
+          "title": "紫微为帝座",
+          "text": "紫微属土，乃中天之尊星，为帝座，主掌造化，枢机人生主宰，仗五行育万物",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-1",
+          "title": "有相为有用",
+          "text": "紫微原属土  官禄宫主星  有相为有用  无相为孤君  诸宫皆降福  逢凶福自申",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-2",
+          "title": "紫府夹命",
+          "text": "紫府夹命为贵格，然而三方遇煞不足论。",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-3",
+          "title": "天府为禄库",
+          "text": "天府为禄库  入命终是富  万顷置田庄  家资无论数",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-4",
+          "title": "天梁主寿",
+          "text": "天梁守命或对宫天梁冲照，皆主寿考。",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-5",
+          "title": "化禄为福德之神",
+          "text": "禄为福德之神，守身命官禄之位，科权相逢必作柱石之臣，小限逢之主进财之喜",
+          "categories": []
+        },
+        {
+          "id": "ziweidoushuquanshu-6",
+          "title": "兄弟宫口舌",
+          "text": "在兄弟则骨肉相残，手足相欺。",
+          "categories": [
+            "KIN_HARM"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-7",
+          "title": "太阳化忌",
+          "text": "太阳守命遇化忌，是非日有目还伤。",
+          "categories": [
+            "HEALTH"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-8",
+          "title": "水厄之限",
+          "text": "水厄命：铃、昌、陀、武，限至投河。",
+          "categories": [
+            "DISASTER"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-9",
+          "title": "七杀陷地",
+          "text": "杀居陷地不堪言  凶祸犹如抱虎眠  若是杀强无制伏  少年恶死到黄泉",
+          "categories": [
+            "DEATH_DATE"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-10",
+          "title": "女命紫贪同守",
+          "text": "与贪狼同守于身命，则主堕落风尘，得左右冲照则不作此论",
+          "categories": [
+            "FEMALE_NEGATIVE"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-11",
+          "title": "廉贞次桃花",
+          "text": "廉贞在命身宫为次桃花，若居陷地，则赌博迷花而致讼。",
+          "categories": [
+            "GAMBLING_FINANCE"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-12",
+          "title": "子女宫与生育",
+          "text": "子女宫南斗吉星多者，多生男；北斗星多者，多主生女。",
+          "categories": [
+            "FETAL_SEX"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-13",
+          "title": "百日关",
+          "text": "寅申巳亥月  忌辰戌丑未时  辰戌丑未月 忌子午卯酉时  子午卯酉月 忌寅申巳亥时",
+          "categories": [
+            "CHILD_SHA"
+          ]
+        },
+        {
+          "id": "ziweidoushuquanshu-14",
+          "title": "金锁铁蛇关",
+          "text": "当从戌上起子年 顺数生年月逆推 日又顺数时逆转 小儿寿夭可预知",
+          "categories": [
+            "CHILD_SHA",
+            "DEATH_DATE"
+          ]
+        }
+      ]
+    }
+  ]
+}

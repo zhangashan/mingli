@@ -57,6 +57,7 @@ watch(mobile, () => (ui.drawerOpen = false))
           <RouterLink v-if="extras.isOn('XIAOLIUREN')" to="/xiaoliuren" exact-active-class="on">小六壬</RouterLink>
           <RouterLink v-if="extras.isOn('MEIHUA')" to="/meihua" exact-active-class="on">梅花易数</RouterLink>
           <RouterLink v-if="extras.isOn('LIUYAO')" to="/liuyao" exact-active-class="on">六爻</RouterLink>
+          <RouterLink v-if="extras.isOn('ZIWEI')" to="/ziwei" exact-active-class="on">紫微斗数</RouterLink>
         </nav>
         <span class="spacer" />
         <QuotaBadge />

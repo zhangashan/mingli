@@ -30,7 +30,7 @@ defineProps<{ page: SeoPage }>()
       <p v-for="(t, i) in s.paras" :key="i">{{ t }}</p>
       <ul v-if="s.list"><li v-for="t in s.list" :key="t">{{ t }}</li></ul>
       <dl v-if="s.dl" class="toc">
-        <template v-for="d in s.dl" :key="d[0]"><dt :data-content-categories="d[2] ? d[2].join(',') : undefined">{{ d[0] }}</dt><dd :data-content-categories="d[2] ? d[2].join(',') : undefined">{{ d[1] }}</dd></template>
+        <template v-for="(d, k) in s.dl" :key="k"><template v-if="s.excerpt && d[2] && d[2].length"><dt data-excerpt-slot="" :data-excerpt-id="d[3]"></dt><dd data-excerpt-slot="" :data-excerpt-id="d[3]"></dd></template><template v-else><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></template></template>
       </dl>
       <div v-if="s.table" class="scroll">
         <table>

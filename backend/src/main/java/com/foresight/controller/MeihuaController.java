@@ -36,7 +36,7 @@ public class MeihuaController {
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.MEIHUA);
-        var out = gate.divine(caller, hr, hs, "meihua", () -> content.apply(engine.divine(req)));
+        var out = gate.divine(caller, hr, hs, "meihua", () -> content.apply(caller, engine.divine(req)));
         events.record(caller, java.util.List.of("MEIHUA"));
         history.recordMeihua(caller, req, out);
         return ApiResponse.ok(out);
@@ -44,14 +44,14 @@ public class MeihuaController {
 
     /** 测字可选项，属 MEIHUA 板块。 */
     @GetMapping("/cezi/meta")
-    public ApiResponse<Cezi.Meta> ceziMeta() { modules.require(ModuleSwitchService.Module.MEIHUA); return ApiResponse.ok(content.apply(cezi.meta())); }
+    public ApiResponse<Cezi.Meta> ceziMeta(@ReadOnlyCaller Caller caller) { modules.require(ModuleSwitchService.Module.MEIHUA); return ApiResponse.ok(content.apply(caller, cezi.meta())); }
 
     /** 测字，属 MEIHUA 板块，与起卦一样扣 1 次；同一组字切换专题凭 X-Reading-Pass 免扣。 */
     @PostMapping("/cezi")
     public ApiResponse<Cezi.Result> cezi(@ReadOnlyCaller Caller caller, @Valid @RequestBody Cezi.Request req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.MEIHUA);
-        var filter = content.filter();
+        var filter = content.filter(caller);
         content.requireVisible(filter.hidesCeziTopic(req.topic()));
         var out = gate.divineWithPass(caller, hr, hs, "meihua", () -> filter.apply(cezi.divine(req)), CeziEngine::fingerprint);
         events.record(caller, java.util.List.of("MEIHUA"));

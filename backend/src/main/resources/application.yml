@@ -11,6 +11,7 @@ spring:
   application:
     name: foresight-backend
   datasource:
+    # 此处 root、空密码及自动建库默认值仅限本地开发。线上及测试/预发服务器必须启用 prod profile。
     url: ${DB_URL:jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:foresight}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true&connectionCollation=utf8mb4_0900_ai_ci}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
@@ -76,7 +77,7 @@ app:
     admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
     init-username: ${ADMIN_INIT_USERNAME:admin}
-    init-password: ${ADMIN_INIT_PASSWORD:123456}
+    init-password: ${ADMIN_INIT_PASSWORD:}
   security:
     rate-limit:
       auth-per-minute: ${RATE_LIMIT_AUTH_PER_MIN:20}

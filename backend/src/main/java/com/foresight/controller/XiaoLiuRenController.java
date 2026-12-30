@@ -29,7 +29,7 @@ public class XiaoLiuRenController {
     private com.foresight.admin.ContentSwitchService content;
 
     @GetMapping("/meta")
-    public ApiResponse<Meta> meta() { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(content.apply(engine.meta())); }
+    public ApiResponse<Meta> meta(@ReadOnlyCaller Caller caller) { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(content.apply(caller, engine.meta())); }
 
     @GetMapping("/strokes")
     public ApiResponse<Strokes> strokes(@RequestParam String text) { modules.require(ModuleSwitchService.Module.XIAOLIUREN); return ApiResponse.ok(engine.strokes(text)); }
@@ -38,7 +38,7 @@ public class XiaoLiuRenController {
     public ApiResponse<DivineResult> divine(@ReadOnlyCaller Caller caller, @Valid @RequestBody DivineRequest req,
             HttpServletRequest hr, HttpServletResponse hs) {
         modules.require(ModuleSwitchService.Module.XIAOLIUREN);
-        var filter = content.filter();
+        var filter = content.filter(caller);
         content.requireVisible(filter.hidesXlrTopic(req.topic()));
         var out = gate.divine(caller, hr, hs, "xiaoliuren", () -> filter.apply(engine.divine(req)));
         events.record(caller, java.util.List.of("XIAOLIUREN"));
