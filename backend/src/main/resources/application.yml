@@ -76,7 +76,7 @@ app:
     admin-ttl-hours: ${JWT_ADMIN_TTL_HOURS:4}
   admin:
     init-username: ${ADMIN_INIT_USERNAME:admin}
-    init-password: ${ADMIN_INIT_PASSWORD:}
+    init-password: ${ADMIN_INIT_PASSWORD:123456}
   security:
     rate-limit:
       auth-per-minute: ${RATE_LIMIT_AUTH_PER_MIN:20}
