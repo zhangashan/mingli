@@ -342,4 +342,102 @@ class ContentControlApiTest {
         String stored = db.queryForObject("select result_json from reading_history where user_id=? order by id desc limit 1", String.class, u.id());
         assertFalse(stored.contains("SUP-BZ-001"));
     }
+
+    @Test
+    void adminCanViewCategoryItemsMatchingSummary() throws Exception {
+        Who a = admin(), u = reg();
+        JsonNode list = ok(HttpMethod.GET, "/admin/content-switches", a, null);
+        hide("SHENSHA", "HEALTH");
+        list = ok(HttpMethod.GET, "/admin/content-switches", a, null);
+        int total = 0, multi = 0;
+        for (JsonNode s : list) {
+            String key = s.get("key").asText();
+            assertEquals(403, call(HttpMethod.GET, "/admin/content-switches/" + key + "/items", u, null, null).status());
+            JsonNode d = ok(HttpMethod.GET, "/admin/content-switches/" + key.toLowerCase(Locale.ROOT) + "/items", a, null);
+            assertEquals(key, d.get("key").asText());
+            assertEquals(s.get("name").asText(), d.get("name").asText());
+            assertEquals(s.get("hidden").asBoolean(), d.get("hidden").asBoolean());
+            assertEquals(s.get("count").asInt(), d.get("count").asInt());
+            assertEquals(s.get("modules"), d.get("modules"));
+            JsonNode items = d.get("items");
+            assertEquals(s.get("count").asInt(), items.size(), key);
+            total += items.size();
+            Map<String, Integer> byModule = new LinkedHashMap<>();
+            Set<String> seen = new HashSet<>();
+            for (JsonNode it : items) {
+                String id = it.get("id").asText();
+                assertTrue(seen.add(id), id + " 重复");
+                var e = CAT.entry(id);
+                assertNotNull(e, id);
+                assertEquals(e.module(), it.get("module").asText(), id);
+                assertTrue(e.categories().contains(key), id);
+                byModule.merge(e.module(), 1, Integer::sum);
+                assertFalse(it.get("title").asText("").isBlank(), id + " 缺少标题");
+                assertFalse(it.get("kind").asText("").isBlank(), id);
+                Set<String> cats = new LinkedHashSet<>();
+                for (JsonNode c : it.get("categories")) {
+                    cats.add(c.get("key").asText());
+                    boolean h = c.get("key").asText().equals("SHENSHA") || c.get("key").asText().equals("HEALTH");
+                    assertEquals(h, c.get("hidden").asBoolean(), id + " " + c);
+                }
+                assertEquals(e.categories(), cats, id);
+                if (cats.size() > 1) multi++;
+                if (!it.get("kind").asText().equals("TERM"))
+                    assertTrue(!it.path("text").asText("").isBlank() || !it.get("citations").isEmpty(), id + " 缺少原文与引文：" + it);
+            }
+            Map<String, Integer> expect = new LinkedHashMap<>();
+            for (JsonNode m : s.get("modules")) expect.put(m.get("module").asText(), m.get("count").asInt());
+            assertEquals(expect, byModule, key);
+        }
+        assertTrue(multi > 0);
+        assertEquals(CAT.entries().size() > 0, total > 0);
+        Res nope = call(HttpMethod.GET, "/admin/content-switches/NOPE/items", a, null, null);
+        assertEquals(404, nope.status());
+        assertEquals(40401, nope.code());
+        Res anon = call(HttpMethod.GET, "/admin/content-switches/SHENSHA/items", anon(), null, null);
+        assertTrue(anon.status() == 401 || anon.status() == 403, anon.body().toString());
+        Res denied = call(HttpMethod.GET, "/admin/content-switches/SHENSHA/items", u, null, null);
+        assertEquals(403, denied.status());
+        assertEquals(40300, denied.code());
+    }
+
+    @Test
+    void categoryItemsCarryReadableContent() throws Exception {
+        Who a = admin();
+        JsonNode d = ok(HttpMethod.GET, "/admin/content-switches/SHENSHA/items", a, null);
+        Map<String, JsonNode> byId = new HashMap<>();
+        d.get("items").forEach(it -> byId.put(it.get("id").asText(), it));
+        JsonNode bz = byId.get("SUP-BZ-001");
+        assertEquals("命带阳刃", bz.get("title").asText());
+        assertTrue(bz.get("text").asText().contains("阳刃"));
+        assertTrue(bz.get("source").asText().contains("渊海子平"), bz.toString());
+        assertEquals("SUPPLEMENT", bz.get("kind").asText());
+        JsonNode term = byId.get("term:驿马");
+        assertNotNull(term);
+        assertEquals("TERM", term.get("kind").asText());
+        assertTrue(term.get("title").asText().contains("驿马"), term.toString());
+        JsonNode rule = byId.get("MH-REN-C-188");
+        assertNotNull(rule);
+        assertEquals("RULE", rule.get("kind").asText());
+        assertFalse(rule.get("citations").isEmpty());
+        JsonNode fetal = ok(HttpMethod.GET, "/admin/content-switches/FETAL_SEX/items", a, null);
+        Map<String, JsonNode> f = new HashMap<>();
+        fetal.get("items").forEach(it -> f.put(it.get("id").asText(), it));
+        assertTrue(f.get("xlr:FIRSTBORN").get("title").asText().contains("头胎男女"));
+        assertTrue(f.get("xlr:FIRSTBORN").get("text").asText().contains("头胎"));
+        JsonNode death = ok(HttpMethod.GET, "/admin/content-switches/DEATH_DATE/items", a, null);
+        Map<String, JsonNode> dd = new HashMap<>();
+        death.get("items").forEach(it -> dd.put(it.get("id").asText(), it));
+        assertEquals("腾蛇临赤口为横死鬼", dd.get("xlr:/topics/HYSTERIA/onPalace/赤口").get("text").asText());
+        JsonNode modern = ok(HttpMethod.GET, "/admin/content-switches/MODERN_ANNOTATION/items", a, null);
+        for (JsonNode it : modern.get("items")) {
+            assertFalse(it.toString().contains(".txt"), it.toString());
+        }
+        // 所有条目都能解析出标题，且没有条目退回为只有编码
+        for (var e : CAT.entries()) {
+            var info = com.foresight.output.ContentDetails.INSTANCE.info(e.id());
+            assertNotNull(info, e.id());
+            assertNotEquals(e.id(), info.title(), e.id() + " 未解析到内容");
+        }
+    }
 }

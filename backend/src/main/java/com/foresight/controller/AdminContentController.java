@@ -26,6 +26,13 @@ public class AdminContentController {
         return ApiResponse.ok(content.list());
     }
 
+    /** 某类别下的具体条目，供后台「查看详情」展示。 */
+    @GetMapping("/{key}/items")
+    public ApiResponse<ContentSwitchService.ContentDetail> items(Caller c, HttpServletRequest req, @PathVariable String key) {
+        auth.requireAdmin(c, req);
+        return ApiResponse.ok(content.detail(key));
+    }
+
     @PutMapping("/{key}")
     public ApiResponse<ContentSwitchService.ContentSwitch> update(Caller c, HttpServletRequest req, @PathVariable String key,
             @RequestBody(required = false) ContentSwitchService.ContentUpdate body) {

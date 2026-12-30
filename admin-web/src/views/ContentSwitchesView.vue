@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Refresh } from '@element-plus/icons-vue'
 import { contentSwitchesApi, type ContentSwitch } from '@/api/contentSwitches'
+import ContentSwitchDetailDrawer from '@/components/ContentSwitchDetailDrawer.vue'
 
 const list = ref<ContentSwitch[]>([])
 const loading = ref(false)
@@ -51,6 +52,14 @@ async function onToggle(row: ContentSwitch) {
   }
 }
 
+/** 详情抽屉：module 为打开时预选的板块，空串表示全部 */
+const detailRow = ref<ContentSwitch | null>(null)
+const detailModule = ref('')
+function openDetail(row: ContentSwitch, module = '') {
+  detailModule.value = module
+  detailRow.value = row
+}
+
 onMounted(load)
 </script>
 
@@ -80,7 +89,15 @@ onMounted(load)
         <el-table-column label="条目数" width="90"><template #default="{ row }">{{ row.count }}</template></el-table-column>
         <el-table-column label="涉及板块" min-width="260">
           <template #default="{ row }">
-            <el-tag v-for="m in (row as ContentSwitch).modules" :key="m.module" size="small" type="info" class="tag">{{ m.name }} {{ m.count }}</el-tag>
+            <el-tag
+              v-for="m in (row as ContentSwitch).modules"
+              :key="m.module"
+              size="small"
+              type="info"
+              class="tag clickable"
+              :title="'查看「' + row.name + '」在' + m.name + '的条目'"
+              @click="openDetail(row as ContentSwitch, m.module)"
+            >{{ m.name }} {{ m.count }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="隐藏" width="170">
@@ -100,8 +117,14 @@ onMounted(load)
         </el-table-column>
         <el-table-column label="更新时间" width="150"><template #default="{ row }">{{ fmtTime(row.updatedAt) }}</template></el-table-column>
         <el-table-column label="更新人" width="100"><template #default="{ row }">{{ row.updatedBy || '—' }}</template></el-table-column>
+        <el-table-column label="操作" width="100" fixed="right">
+          <template #default="{ row }">
+            <el-button link type="primary" @click="openDetail(row as ContentSwitch)">查看详情</el-button>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
+    <ContentSwitchDetailDrawer :category="detailRow" :module="detailModule" @close="detailRow = null" />
   </div>
 </template>
 
@@ -112,4 +135,5 @@ onMounted(load)
 .tag { margin: 2px 6px 2px 0; }
 .on { color: #2e7d32; }
 .off { color: #c62828; }
+.clickable { cursor: pointer; }
 </style>

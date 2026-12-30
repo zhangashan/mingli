@@ -6,6 +6,7 @@ import com.foresight.entity.User;
 import com.foresight.exception.ApiException;
 import com.foresight.exception.ErrorCode;
 import com.foresight.output.ContentCatalog;
+import com.foresight.output.ContentDetails;
 import com.foresight.output.ContentFilter;
 import com.foresight.service.AdminService;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -81,5 +82,40 @@ public class ContentSwitchService {
                 next, adminUser.getUsername(), Timestamp.valueOf(Times.now()), c.key());
         admin.audit(adminUser.getId(), "UPDATE_CONTENT", "CONTENT", c.key(), ip, "hidden=" + old + "->" + next);
         return query(c.key()).get(0);
+    }
+
+
+    // ---------------- 类别详情 ----------------
+
+    public record CategoryRef(String key, String name, boolean hidden) {}
+    public record ContentItem(String id, String module, String moduleName, String kind, String kindName, String title,
+                              String text, String plainText, String condition, String source,
+                              List<ContentDetails.Cite> citations, List<CategoryRef> categories) {}
+    public record ContentDetail(String key, String name, String description, boolean hidden, int count,
+                                List<ModuleCount> modules, String updatedAt, String updatedBy, List<ContentItem> items) {}
+
+    /**
+     * 某类别下的全部条目详情。条目与各板块条数和列表接口的「条目数」「涉及板块」一致，
+     * 按板块定义顺序、登记顺序排列；跨类别条目附带其所属的全部类别及当前隐藏状态。
+     */
+    public ContentDetail detail(String key) {
+        ContentCatalog.Category c = catalog.category(key == null ? null : key.trim().toUpperCase(Locale.ROOT));
+        if (c == null) throw new ApiException(ErrorCode.NOT_FOUND, "内容类别不存在");
+        List<ContentSwitch> rows = query(c.key());
+        if (rows.isEmpty()) throw new ApiException(ErrorCode.NOT_FOUND, "内容类别不存在");
+        ContentSwitch s = rows.get(0);
+        Set<String> hidden = new HashSet<>(db.queryForList("select category from content_switches where hidden = true", String.class));
+        ContentDetails details = ContentDetails.INSTANCE;
+        List<ContentItem> items = new ArrayList<>();
+        for (String m : catalog.modules().keySet()) for (ContentCatalog.Entry e : catalog.entries()) {
+            if (!e.module().equals(m) || !e.categories().contains(c.key())) continue;
+            ContentDetails.Info i = details.info(e.id());
+            List<CategoryRef> refs = new ArrayList<>();
+            for (ContentCatalog.Category k : catalog.categories())
+                if (e.categories().contains(k.key())) refs.add(new CategoryRef(k.key(), k.label(), hidden.contains(k.key())));
+            items.add(new ContentItem(e.id(), m, catalog.modules().get(m), i.kind(), i.kindName(), i.title(), i.text(), i.plainText(),
+                    i.condition(), i.source(), i.citations(), refs));
+        }
+        return new ContentDetail(s.key(), s.name(), s.description(), s.hidden(), s.count(), s.modules(), s.updatedAt(), s.updatedBy(), items);
     }
 }
